@@ -44,3 +44,22 @@ it('keeps Mermaid diagrams rendered and inline code unchanged without copy butto
   expect(screen.queryByRole('button', { name: 'Copy code' })).toBeNull();
   expect(page.container.querySelector('pre')).toBeNull();
 });
+
+
+it.each(['', 'text', 'txt', 'plaintext'])('keeps %s examples in the surrounding template while preserving exact copy text', async language => {
+  const writeText = clipboard();
+  const source = 'Input:  items = [[1,2]]\n  Output: 1\n';
+  const page = render(<ReactMarkdown components={{ pre: MarkdownCodeBlock }}>{`\`\`\`${language}\n${source}\`\`\``}</ReactMarkdown>);
+  const pre = page.container.querySelector('pre');
+  expect(pre?.classList.contains('code-block')).toBe(false);
+  expect(pre?.querySelector('code')?.getAttribute('class')).toBeNull();
+  expect(pre?.getAttribute('tabindex')).toBe('0');
+  expect(pre?.textContent).toBe(source);
+  fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+  await waitFor(() => expect(writeText).toHaveBeenCalledWith(source));
+});
+
+it('preserves source-code presentation for explicitly named unsupported languages', () => {
+  const page = render(<ReactMarkdown components={{ pre: MarkdownCodeBlock }}>{'```customlang\nvalue := 1\n```'}</ReactMarkdown>);
+  expect(page.container.querySelector('pre.code-block code.language-customlang')?.textContent).toBe('value := 1\n');
+});

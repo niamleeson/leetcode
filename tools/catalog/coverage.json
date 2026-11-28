@@ -1,8 +1,8 @@
 {
-  "revision": "85fc25d54ade6e2d",
+  "revision": "6f9405b7c2eaa936",
   "snapshotDate": "2026-11-07",
   "total": 4101,
-  "contentBase": "catalog/85fc25d54ade6e2d",
+  "contentBase": "catalog/6f9405b7c2eaa936",
   "licenseBase": "catalog/licenses",
   "sources": {
     "doocs": {
@@ -33,6 +33,7 @@
     "kamyu": 116
   },
   "authoredExplanationIds": [
+    3947,
     4047,
     4054,
     4055,
@@ -50,5 +51,5 @@
   ],
   "missingIds": [],
   "totalSolutions": 19887,
-  "contentBytes": 31110800
+  "contentBytes": 31113270
 }

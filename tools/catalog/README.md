@@ -23,7 +23,7 @@ The importer uses each doocs entry's first approach and its populated code
 blocks. Empty implementations are filled from walkccc, then from kamyu's C++
 sources. Raw kamyu Python 2 code is never labeled Python 3. A fallback is marked
 as an alternative implementation when its algorithm may differ from the
-upstream approach discussion. Fourteen new explanation entries document the
+upstream approach discussion. Fifteen authored explanation entries document the
 selected implementation directly, with independent validation notes kept in
 the authored JSON files.
 

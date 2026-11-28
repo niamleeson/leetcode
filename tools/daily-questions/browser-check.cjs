@@ -32,6 +32,7 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
   const makePage = async width => {
     const context = await browser.newContext({ viewport: { width, height: 900 }, ...(width < 600 ? { isMobile: true, hasTouch: true } : {}) });
     contexts.push(context);
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') consoleErrors.push({ text: message.text(), location: message.location() }); });
@@ -68,7 +69,7 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
   })));
   const typography = locator => locator.evaluate(element => {
     const style = getComputedStyle(element);
-    return Object.fromEntries(['fontSize', 'lineHeight', 'fontFamily', 'padding', 'borderRadius', 'whiteSpace']
+    return Object.fromEntries(['fontSize', 'lineHeight', 'fontFamily', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'borderRadius', 'whiteSpace']
       .map(key => [key, style[key]]));
   });
   const checkProblemTemplate = async page => {
@@ -79,35 +80,60 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
     assert.equal(text.lineHeight, referenceProblemText.lineHeight, 'Problem text line height matches #2');
     const example = description.locator('pre, .problem-template-example').first();
     const actual = await typography(example);
-    if (await example.evaluate(element => element.tagName !== 'PRE')) actual.whiteSpace = referenceExample.whiteSpace;
+    if (await example.evaluate(element => element.tagName !== 'PRE')) {
+      actual.whiteSpace = referenceExample.whiteSpace;
+      // Rich examples are prose, while the reference pre reserves a copy-button
+      // header. Their content padding matches; only that header adds top space.
+      assert.equal(actual.paddingTop, actual.paddingBottom, 'Rich examples have even vertical padding');
+      actual.paddingTop = referenceExample.paddingTop;
+    }
     assert.deepEqual(actual, referenceExample, 'Example typography matches #2');
   };
-  const checkComparison = async (page, width) => {
+  const hasComparison = entry => entry.solutions[0]?.title.startsWith('DFS') && entry.solutions[1]?.title.startsWith('Bottom-up DP');
+  const checkSolutionCopies = async (page, entry, language) => {
+    for (const solution of entry.solutions) {
+      const region = page.getByRole('region', { name: `Saved solution: ${solution.title}`, exact: true });
+      const code = region.locator('[data-solution-section="solution"] > .copyable-block');
+      const button = code.getByRole('button', { name: 'Copy code', exact: true });
+      await button.click();
+      await page.waitForFunction(element => element.textContent === 'Copied!', await button.elementHandle());
+      const expected = language === 'Python' ? solution.pythonCode : solution.code;
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected, `${entry.id}: ${language} code copies exactly`);
+    }
+  };
+  const checkComparison = async (page, width, entry) => {
+    const [dfsSolution, dpSolution, memoSolution] = entry.solutions;
     const variants = page.getByRole('region', { name: 'DFS and DP solutions', exact: true }).locator(':scope > section');
-    assert.equal(await variants.count(), 3);
-    assert.deepEqual(await variants.locator(':scope > div > h2').allTextContents(), [
-      'DFS without memoization', 'DFS with memoization', 'Bottom-up DP (Mixed Knapsack)',
-    ], 'Read plain DFS, then memoized DFS, then DP on mobile and with assistive technology');
-    const dfs = page.getByRole('region', { name: 'Saved solution: DFS without memoization', exact: true });
-    const memo = page.getByRole('region', { name: 'Saved solution: DFS with memoization', exact: true });
-    const dp = page.getByRole('region', { name: 'Saved solution: Bottom-up DP (Mixed Knapsack)', exact: true });
+    const order = [dfsSolution, memoSolution, dpSolution].filter(Boolean);
+    assert.equal(await variants.count(), order.length);
+    assert.deepEqual(await variants.locator(':scope > div > h2').allTextContents(), order.map(solution => solution.title),
+      'Read plain DFS, optional memoized DFS, then DP on mobile and with assistive technology');
+    const dfs = page.getByRole('region', { name: `Saved solution: ${dfsSolution.title}`, exact: true });
+    const dp = page.getByRole('region', { name: `Saved solution: ${dpSolution.title}`, exact: true });
     const left = await dfs.boundingBox();
-    const below = await memo.boundingBox();
     const right = await dp.boundingBox();
+    const below = memoSolution
+      ? await page.getByRole('region', { name: `Saved solution: ${memoSolution.title}`, exact: true }).boundingBox()
+      : null;
     if (width >= 1024) {
       assert.ok(left.x + left.width <= right.x, 'DFS is left of DP');
       assert.ok(Math.abs(left.y - right.y) <= 1, 'Plain DFS and DP start together');
-      assert.ok(Math.abs(left.x - below.x) <= 1 && Math.abs(left.width - below.width) <= 1, 'Memoized DFS uses the same left column');
-      assert.ok(left.y + left.height <= below.y, 'The complete memoized solution sits below plain DFS');
+      if (below) {
+        assert.ok(Math.abs(left.x - below.x) <= 1 && Math.abs(left.width - below.width) <= 1, 'Memoized DFS uses the same left column');
+        assert.ok(left.y + left.height <= below.y, 'The complete memoized solution sits below plain DFS');
+      }
       for (const name of referenceSections.map(section => section.name)) {
         const first = await dfs.locator(`[data-solution-section="${name}"]`).boundingBox();
         const second = await dp.locator(`[data-solution-section="${name}"]`).boundingBox();
         assert.ok(Math.abs(first.y - second.y) <= 1, `${name}: comparison columns align`);
       }
     } else {
-      assert.ok(left.y + left.height <= below.y, 'Plain DFS stacks above memoized DFS on mobile');
-      assert.ok(below.y + below.height <= right.y, 'Memoized DFS stacks above DP on mobile');
-      assert.ok(Math.abs(left.x - below.x) <= 1 && Math.abs(left.x - right.x) <= 1, 'All mobile solutions use the same column');
+      assert.ok(left.y + left.height <= (below || right).y, 'Plain DFS precedes the next solution on mobile');
+      if (below) {
+        assert.ok(below.y + below.height <= right.y, 'Memoized DFS stacks above DP on mobile');
+        assert.ok(Math.abs(left.x - below.x) <= 1, 'Memoized DFS uses the same mobile column');
+      }
+      assert.ok(Math.abs(left.x - right.x) <= 1, 'DFS and DP use the same mobile column');
     }
   };
   const rollingWalkthrough = page => page.getByRole('region', { name: 'Binary search + rolling hash walkthrough', exact: true });
@@ -221,7 +247,7 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
   };
 
   try {
-    assert.equal(entries.length, 9);
+    assert.ok(entries.length > 0, 'At least one daily question is saved');
     const page = await makePage(1280);
     await page.goto(`${base}#/problem/2`);
     await page.getByRole('heading', { name: 'Pseudocode (for memorization)', exact: true }).waitFor();
@@ -281,13 +307,15 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
           'Binary search + exact sequence IDs', 'Binary search + rolling hash', 'Simple suffix sorting + LCP', 'Optimized suffix array + LCP', 'Suffix automaton',
         ]);
       }
-      if (entry.id === 3946) {
+      if (hasComparison(entry)) {
         await variants.nth(0).getByRole('button', { name: 'JavaScript', exact: true }).click();
         await checkTemplate(page, entry.solutions);
-        await checkComparison(page, 1280);
+        await checkComparison(page, 1280, entry);
+        await checkSolutionCopies(page, entry, 'JavaScript');
         await variants.nth(1).getByRole('button', { name: 'Python', exact: true }).click();
         await checkTemplate(page, entry.solutions);
-        await checkComparison(page, 1280);
+        await checkComparison(page, 1280, entry);
+        await checkSolutionCopies(page, entry, 'Python');
       }
       if (entry.id === 2914) await page.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, 'daily-template-desktop.png'), fullPage: true });
       if (entry.id === 1352) {
@@ -334,7 +362,7 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
         await checkDaily(themedPage, entries[0], 0);
         await themedPage.getByRole('region', { name: 'Saved solution: DFS without memoization', exact: true }).getByRole('button', { name: 'JavaScript', exact: true }).click();
         await checkTemplate(themedPage, entries[0].solutions);
-        await checkComparison(themedPage, width);
+        await checkComparison(themedPage, width, entries[0]);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `problem-${width}-${theme}.png`) });
         await themedPage.locator('[data-solution-section="intuition"]').first().scrollIntoViewIfNeeded();
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `intuition-${width}-${theme}.png`) });
@@ -342,22 +370,33 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
         await firstCode.scrollIntoViewIfNeeded();
         await checkOverflow(themedPage);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `code-${width}-${theme}.png`) });
-        const memoCode = themedPage.getByRole('region', { name: 'Saved solution: DFS with memoization', exact: true }).locator('[data-solution-section="solution"]');
-        await memoCode.evaluate(element => element.scrollIntoView({ block: 'start' }));
-        await checkOverflow(themedPage);
-        await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-memo-javascript-${width}-${theme}.png`) });
-        await themedPage.getByRole('region', { name: 'Saved solution: Bottom-up DP (Mixed Knapsack)', exact: true }).getByRole('button', { name: 'Python', exact: true }).click();
+        await themedPage.getByRole('region', { name: `Saved solution: ${entries[0].solutions[1].title}`, exact: true }).getByRole('button', { name: 'Python', exact: true }).click();
         await checkTemplate(themedPage, entries[0].solutions);
-        await checkComparison(themedPage, width);
-        await memoCode.evaluate(element => element.scrollIntoView({ block: 'start' }));
+        await checkComparison(themedPage, width, entries[0]);
+        await firstCode.scrollIntoViewIfNeeded();
         await checkOverflow(themedPage);
-        await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-memo-python-${width}-${theme}.png`) });
+        await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-python-${width}-${theme}.png`) });
         await themedPage.locator('section[aria-label$=" walkthrough"]').first().getByRole('heading', { name: 'Step-by-Step Walkthrough', exact: true }).scrollIntoViewIfNeeded();
         await checkOverflow(themedPage);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-walkthrough-${width}-${theme}.png`) });
         await themedPage.locator('[data-solution-section="pseudocode"]').first().scrollIntoViewIfNeeded();
         await checkOverflow(themedPage);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `pseudocode-${width}-${theme}.png`) });
+        // Earlier comparisons retain their full layout coverage after a new daily is added.
+        for (const entry of entries.slice(1).filter(hasComparison)) {
+          await themedPage.goto(`${base}#/problem/${entry.id}?daily=${entry.date}`);
+          await checkDaily(themedPage, entry, entries.indexOf(entry));
+          const first = themedPage.getByRole('region', { name: `Saved solution: ${entry.solutions[0].title}`, exact: true });
+          for (const language of ['JavaScript', 'Python']) {
+            await first.getByRole('button', { name: language, exact: true }).click();
+            await checkTemplate(themedPage, entry.solutions);
+            await checkComparison(themedPage, width, entry);
+            const code = themedPage.getByRole('region', { name: `Saved solution: ${(entry.solutions[2] || entry.solutions[0]).title}`, exact: true }).locator('[data-solution-section="solution"]');
+            await code.evaluate(element => element.scrollIntoView({ block: 'start' }));
+            await checkOverflow(themedPage);
+            await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-${entry.id}-${language.toLowerCase()}-${width}-${theme}.png`) });
+          }
+        }
         const suffixEntry = entries.find(entry => entry.id === 3934);
         await themedPage.goto(`${base}#/problem/3934?daily=${suffixEntry.date}`);
         await checkDaily(themedPage, suffixEntry, entries.indexOf(suffixEntry));

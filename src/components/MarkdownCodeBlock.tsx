@@ -17,8 +17,14 @@ export default function MarkdownCodeBlock({ node, children, ...props }: Componen
   const code = node?.children.find(child => child.type === 'element' && child.tagName === 'code');
   if (code?.type === 'element') {
     const classes = Array.isArray(code.properties.className) ? code.properties.className.map(String) : [];
-    const language = classes.find(name => name.startsWith('language-'))?.slice('language-'.length) || 'text';
-    return <CodeBlock code={markdownCodeText(code)} language={language} />;
+    const language = classes.find(name => name.startsWith('language-'))?.slice('language-'.length);
+    const text = markdownCodeText(code);
+    if (language && !['text', 'txt', 'plaintext'].includes(language.toLowerCase())) {
+      return <CodeBlock code={text} language={language} />;
+    }
+    // Plain examples inherit the surrounding problem template's typography.
+    // Avoid Prism classes and CodeBlock overrides intended for source code.
+    return <CopyableBlock text={text}><pre {...props} tabIndex={0}><code>{text}</code></pre></CopyableBlock>;
   }
-  return <CopyableBlock text={markdownCodeText(node)}><pre {...props}>{children}</pre></CopyableBlock>;
+  return <CopyableBlock text={markdownCodeText(node)}><pre {...props} tabIndex={0}>{children}</pre></CopyableBlock>;
 }

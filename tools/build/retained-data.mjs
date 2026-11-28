@@ -5,7 +5,7 @@ import { generationFor, mergeAssets, readHistory, requireName, writeHistory } fr
 export const DATA_MANIFEST_NAME = 'data-generations.json';
 const revisionName = /^[a-f0-9]{16}$/;
 const solutionName = /^\d+-[a-f0-9]{16}\.json$/;
-const immutablePath = /^(?:logic\/lessons\/[a-f0-9]{16}\/[^/]+\.json|solutions\/\d+-[a-f0-9]{16}\.json)$/;
+const immutablePath = /^(?:logic\/lessons\/[a-f0-9]{16}\/[^/]+\.json|solutions\/\d+-[a-f0-9]{16}\.json|catalog\/[a-f0-9]{16}\/\d+\.json)$/;
 
 function requireDataName(name) {
   requireName(name);
@@ -42,6 +42,12 @@ export function readImmutableData(outputDirectory) {
   for (const file of entries(path.join(outputDirectory, 'solutions'))) {
     if (solutionName.test(file.name)) add(`solutions/${file.name}`);
   }
+  for (const revision of entries(path.join(outputDirectory, 'catalog'))) {
+    if (!revisionName.test(revision.name)) continue;
+    for (const file of entries(path.join(outputDirectory, 'catalog', revision.name))) {
+      if (/^\d+\.json$/.test(file.name)) add(`catalog/${revision.name}/${file.name}`);
+    }
+  }
   return assets;
 }
 
@@ -52,7 +58,32 @@ const dataProfile = {
   directoryPrefix: '',
 };
 
-export const readDataHistory = outputDirectory => readHistory(outputDirectory, dataProfile);
+export function readDataHistory(outputDirectory) {
+  const manifestPath = path.join(outputDirectory, DATA_MANIFEST_NAME);
+  const stat = lstatSync(manifestPath, { throwIfNoEntry: false });
+  if (!stat) return readHistory(outputDirectory, dataProfile);
+  if (!stat.isFile()) throw new Error(`Retention manifest is not a regular file: ${manifestPath}`);
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const tracksCatalog = Array.isArray(manifest.generations) && manifest.generations.some(generation =>
+    Array.isArray(generation?.files) && generation.files.some(name => typeof name === 'string' && name.startsWith('catalog/')));
+  if (tracksCatalog) return readHistory(outputDirectory, dataProfile);
+
+  // Before catalog retention was introduced, these files existed alongside a
+  // manifest covering only lessons and solutions. Validate that manifest exactly
+  // as before, then seed the previously untracked catalog into its newest group.
+  const assets = readImmutableData(outputDirectory);
+  const history = readHistory(outputDirectory, {
+    ...dataProfile,
+    readFiles: () => new Map([...assets].filter(([name]) => !name.startsWith('catalog/'))),
+  });
+  const catalog = new Map([...assets].filter(([name]) => name.startsWith('catalog/')));
+  if (!catalog.size) return history;
+  const latest = new Map((history.generations[0]?.files || []).map(name => [name, history.assets.get(name)]));
+  return {
+    assets,
+    generations: [generationFor(mergeAssets(latest, catalog)), ...history.generations.slice(1)],
+  };
+}
 
 export function retainPreviousData(outputDirectory, history) {
   const current = readImmutableData(outputDirectory);
