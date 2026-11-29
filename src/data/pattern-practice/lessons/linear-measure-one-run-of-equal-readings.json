@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Given a nonempty row of integers and a valid starting index, return how many consecutive entries from that index equal its first value.\n\n**Examples**\n\n```text\nreadings = [7, 0, 0, 9]\nstart = 1\nOutput = 2\n```\n\n```text\nreadings = [4]\nstart = 0\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Measure one run of equal readings",
+      "intuition": "A run ends exactly where the sensor reading changes.",
+      "approach": "Keep the starting value and count consecutive copies before a different value or the row end.",
+      "hints": [
+        "If the next reading differs, how many readings already belong to the run?"
+      ],
+      "code": "function solve(readings, start) {\n    let end = start + 1;\n    while (end < readings.length && readings[end] === readings[start]) end++;\n    return end - start;\n}",
+      "pythonCode": "def solve(readings, start):\n    end = start + 1\n    while end < len(readings) and readings[end] == readings[start]:\n        end += 1\n    return end - start",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure one run of equal readings\n    Remember the first reading in the run\n    Advance over each consecutive reading equal to it\n    Return the number of readings covered",
+        "python": "FUNCTION measure one run of equal readings\n    Remember the first reading in the run\n    Advance over each consecutive reading equal to it\n    Return the number of readings covered"
+      },
+      "walkthrough": "1. For [7, 0, 0, 9] at start 1, the readings at 1 and 2 are both zero.\n2. The 9 at index 3 ends the run.\n3. Return 2.",
+      "pythonWalkthrough": "1. For [7, 0, 0, 9] at start 1, the readings at 1 and 2 are both zero.\n2. The 9 at index 3 ends the run.\n3. Return 2.",
+      "explanation": "The first unprocessed position is one step past the run. Subtracting its start gives its length.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "number of consecutive matching readings at this start"
+      },
+      "example": "readings = [7, 0, 0, 9]\nstart = 1\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          7,
+          0,
+          0,
+          9
+        ],
+        1
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          5
+        ],
+        1
+      ],
+      "want": 2
+    }
+  ]
+}

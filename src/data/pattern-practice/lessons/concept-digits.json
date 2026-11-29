@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Return the sum of the decimal digits of a nonnegative locker number below one million.\n\n**Examples**\n\n```text\nn = 307\nOutput = 10\n```\n\n```text\nn = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Add the digits on a locker",
+      "intuition": "After removing the units digit, the tens digit becomes the new units digit.",
+      "approach": "Read and add the units digit, then remove it. Repeat until the locker number is empty.",
+      "hints": [
+        "Which smaller number contains exactly the digits you still need?"
+      ],
+      "code": "function solve(n) {\n    let total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n = Math.floor(n / 10);\n    }\n    return total;\n}",
+      "pythonCode": "def solve(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add the digits on a locker\n    Start a total at zero\n    While digits remain:\n        Add the rightmost digit to the total\n        Remove that digit from the number\n    Return the accumulated total",
+        "python": "FUNCTION add the digits on a locker\n    Start a total at zero\n    While digits remain:\n        Add the rightmost digit to the total\n        Remove that digit from the number\n    Return the accumulated total"
+      },
+      "walkthrough": "Start with 307 and total 0.\nTake 7, leaving 30. The total is 7.\nTake 0, leaving 3. The total stays 7.\nTake 3, leaving 0. Return 10.",
+      "pythonWalkthrough": "Start with 307 and total 0.\nTake 7, leaving 30. The total is 7.\nTake 0, leaving 3. The total stays 7.\nTake 3, leaving 0. Return 10.",
+      "explanation": "Every digit appears in the units position once, including any zero between two other digits.",
+      "timeComplexity": "O(D)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "D": "number of decimal digits"
+      },
+      "example": "n = 307\nOutput = 10"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        307
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        909
+      ],
+      "want": 18
+    }
+  ]
+}

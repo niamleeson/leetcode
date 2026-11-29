@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "Four shelves have counts a, b, c, d. Your summary stores [a+b, c+d, a+b+c+d]. Changing one shelf by delta affects that shelf’s pair and the root. Given the three summaries, a shelf index from 0 to 3, and delta, return the updated summaries. The new shelf count stays nonnegative.\n\n**Examples**\n\n```text\ntotals = [8, 6, 14]\nshelf = 2\ndelta = 3\nOutput = [8, 9, 17]\n```\n\n```text\ntotals = [5, 4, 9]\nshelf = 1\ndelta = -2\nOutput = [3, 4, 7]\n```",
+  "solutions": [
+    {
+      "title": "Repair one path in a four-shelf tree",
+      "intuition": "Only summaries containing the changed shelf can change.",
+      "hints": [
+        "Which pair contains shelf 2?"
+      ],
+      "approach": "Find the shelf’s pair, apply the change to that pair and to the root, and preserve the other pair.",
+      "explanation": "An update travels along one chain of containing ranges. Four shelves keep that chain small enough to see in full.",
+      "code": "function solve(totals, shelf, delta) {\n    const result = totals.slice();\n    const pair = Math.floor(shelf / 2);\n    result[pair] += delta;\n    result[2] += delta;\n    return result;\n}",
+      "pythonCode": "def solve(totals, shelf, delta):\n    result = totals.copy()\n    pair = shelf // 2\n    result[pair] += delta\n    result[2] += delta\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION repair one path in a four-shelf tree\n    Copy the three summaries.\n    Locate the pair that owns the changed shelf.\n    Apply the change to that pair and to the root.\n    Return the repaired summaries.",
+        "python": "FUNCTION repair one path in a four-shelf tree\n    Copy the three summaries.\n    Locate the pair that owns the changed shelf.\n    Apply the change to that pair and to the root.\n    Return the repaired summaries."
+      },
+      "walkthrough": "The pairs initially hold 8 and 6, with total 14.\nShelf 2 belongs to the right pair. Add 3 to 6 to get 9.\nThe root gains the same 3, becoming 17. Return [8, 9, 17].",
+      "pythonWalkthrough": "The pairs initially hold 8 and 6, with total 14.\nShelf 2 belongs to the right pair. Add 3 to 6 to get 9.\nThe root gains the same 3, becoming 17. Return [8, 9, 17].",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "totals = [8, 6, 14]\nshelf = 2\ndelta = 3\nOutput = [8, 9, 17]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          6,
+          14
+        ],
+        2,
+        3
+      ],
+      "want": [
+        8,
+        9,
+        17
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          4,
+          9
+        ],
+        1,
+        -2
+      ],
+      "want": [
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          5,
+          8
+        ],
+        0,
+        0
+      ],
+      "want": [
+        3,
+        5,
+        8
+      ]
+    }
+  ]
+}

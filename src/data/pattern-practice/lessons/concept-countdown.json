@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "A counter shows a nonnegative integer n at most 20. Record its value just before each decrement. Stop when it reaches zero, and return the recorded numbers.\n\n**Examples**\n\n```text\nn = 3\nOutput = [3, 2, 1]\n```\n\n```text\nn = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Drain a small counter",
+      "intuition": "The loop can decide whether to take another step just by reading the remaining count.",
+      "approach": "Append the current count and decrement it while the count is positive.",
+      "hints": [
+        "Should zero be recorded if decrements happen only when something remains?"
+      ],
+      "code": "function solve(n) {\n    const seen = [];\n    while (n > 0) {\n        seen.push(n);\n        n--;\n    }\n    return seen;\n}",
+      "pythonCode": "def solve(n):\n    seen = []\n    while n > 0:\n        seen.append(n)\n        n -= 1\n    return seen",
+      "englishPseudocode": {
+        "javascript": "FUNCTION drain a small counter\n    While the counter is positive:\n        Record its current value\n        Use one unit\n    Return the values recorded before the counter emptied",
+        "python": "FUNCTION drain a small counter\n    While the counter is positive:\n        Record its current value\n        Use one unit\n    Return the values recorded before the counter emptied"
+      },
+      "walkthrough": "Starting with 3, record 3 and reduce to 2.\nRecord 2 and reduce to 1. Record 1 and reduce to 0.\nThe condition now fails. Return [3, 2, 1].",
+      "pythonWalkthrough": "Starting with 3, record 3 and reduce to 2.\nRecord 2 and reduce to 1. Record 1 and reduce to 0.\nThe condition now fails. Return [3, 2, 1].",
+      "explanation": "Decrementing moves the counter toward zero, so the loop terminates after recording every positive value.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "initial counter value and number of recorded values"
+      },
+      "example": "n = 3\nOutput = [3, 2, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3
+      ],
+      "want": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": [
+        1
+      ]
+    }
+  ]
+}

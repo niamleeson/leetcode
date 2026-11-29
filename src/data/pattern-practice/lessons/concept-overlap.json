@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Two strips cover closed stretches [left, right] on a ruler. Return the length they share. A single touching point has length zero. Endpoints are integers in nondecreasing order.\n\n**Examples**\n\n```text\na = [1, 5]\nb = [3, 8]\nOutput = 2\n```\n\n```text\na = [0, 2]\nb = [2, 5]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "How wide is the shared strip?",
+      "intuition": "The overlap starts only when both strips have begun and ends as soon as either stops.",
+      "approach": "Take the later start and the earlier end. Clamp a negative gap to zero.",
+      "hints": [
+        "Which left edge is inside both strips?"
+      ],
+      "code": "function solve(a, b) {\n    const start = Math.max(a[0], b[0]);\n    const end = Math.min(a[1], b[1]);\n    return Math.max(0, end - start);\n}",
+      "pythonCode": "def solve(a, b):\n    start = max(a[0], b[0])\n    end = min(a[1], b[1])\n    return max(0, end - start)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION how wide is the shared strip?\n    Start the shared stretch at the later left edge\n    End it at the earlier right edge\n    Return its length, using zero if the edges cross",
+        "python": "FUNCTION how wide is the shared strip?\n    Start the shared stretch at the later left edge\n    End it at the earlier right edge\n    Return its length, using zero if the edges cross"
+      },
+      "walkthrough": "For [1, 5] and [3, 8], both strips cover the ruler starting at 3.\nThe first strip ends at 5. The overlap is 2 units wide.\nReturn 2.",
+      "pythonWalkthrough": "For [1, 5] and [3, 8], both strips cover the ruler starting at 3.\nThe first strip ends at 5. The overlap is 2 units wide.\nReturn 2.",
+      "explanation": "Only the interval lying after both starts and before both ends can belong to both strips.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = [1, 5]\nb = [3, 8]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          8,
+          9
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

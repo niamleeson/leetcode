@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Two decimal digits a and b have no incoming carry. Return [digit written, carry forwarded] when adding this single column by hand.\n\n**Examples**\n\n```text\na = 6\nb = 8\nOutput = [4, 1]\n```\n\n```text\na = 2\nb = 3\nOutput = [5, 0]\n```",
+  "solutions": [
+    {
+      "title": "Add one pair of decimal digits",
+      "intuition": "A decimal column keeps its units digit and passes each full group of ten to the next column.",
+      "approach": "Add the two digits. Return the units digit to write and the number of tens to carry.",
+      "hints": [
+        "Write the units digit even if the sum is exactly ten."
+      ],
+      "code": "function solve(a, b) {\n    const total = a + b;\n    return [total % 10, Math.floor(total / 10)];\n}",
+      "pythonCode": "def solve(a, b):\n    total = a + b\n    return [total % 10, total // 10]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Add one pair of decimal digits with a, b\n    Add the two digits.\n    Return the units digit to write and the number of tens to carry.",
+        "python": "FUNCTION Add one pair of decimal digits with a, b\n    Add the two digits.\n    Return the units digit to write and the number of tens to carry."
+      },
+      "walkthrough": "1. The two digits total 14.\n2. Write 4 in this column and carry 1 to the next. Return [4, 1].",
+      "pythonWalkthrough": "1. The two digits total 14.\n2. Write 4 in this column and carry 1 to the next. Return [4, 1].",
+      "explanation": "Repeating this column rule allows digit-by-digit addition even when the whole number cannot be stored directly.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 6\nb = 8\nOutput = [4, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        8
+      ],
+      "want": [
+        4,
+        1
+      ]
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": [
+        5,
+        0
+      ]
+    },
+    {
+      "args": [
+        9,
+        1
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ]
+}

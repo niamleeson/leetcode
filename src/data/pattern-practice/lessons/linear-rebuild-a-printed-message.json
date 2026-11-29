@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Return the message produced by doubling every x, omitting every period, and keeping other lowercase ASCII letters in order.\n\n**Examples**\n\n```text\ntext = \"x.a\"\nOutput = \"xxa\"\n```\n\n```text\ntext = \"...\"\nOutput = \"\"\n```",
+  "solutions": [
+    {
+      "title": "Rebuild a printed message",
+      "intuition": "Rewriting each symbol independently lets the output grow and shrink without shifting the unread input.",
+      "approach": "Append each rewritten piece to a buffer and join the pieces after the scan.",
+      "hints": [
+        "Where should the next output piece go when an earlier symbol was deleted?"
+      ],
+      "code": "function solve(text) {\n    const parts = [];\n    for (const ch of text) {\n        if (ch === '.') continue;\n        parts.push(ch === 'x' ? 'xx' : ch);\n    }\n    return parts.join('');\n}",
+      "pythonCode": "def solve(text):\n    parts = []\n    for ch in text:\n        if ch == '.':\n            continue\n        parts.append('xx' if ch == 'x' else ch)\n    return ''.join(parts)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rebuild a printed message\n    Begin with an empty list of output pieces\n    For each input symbol in order:\n        If it is a period, skip it\n        Otherwise add two copies of x or one copy of an ordinary letter\n    Join the pieces and return the printed message",
+        "python": "FUNCTION rebuild a printed message\n    Begin with an empty list of output pieces\n    For each input symbol in order:\n        If it is a period, skip it\n        Otherwise add two copies of x or one copy of an ordinary letter\n    Join the pieces and return the printed message"
+      },
+      "walkthrough": "1. For 'x.a', x adds 'xx'.\n2. The period contributes nothing.\n3. The final a adds 'a'.\n4. Joining the pieces gives 'xxa'.",
+      "pythonWalkthrough": "1. For 'x.a', x adds 'xx'.\n2. The period contributes nothing.\n3. The final a adds 'a'.\n4. Joining the pieces gives 'xxa'.",
+      "explanation": "Appending pieces keeps output order independent of the lengths of earlier replacements.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of input symbols; each writes at most two letters"
+      },
+      "example": "text = \"x.a\"\nOutput = \"xxa\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "x.a"
+      ],
+      "want": "xxa"
+    },
+    {
+      "args": [
+        "..."
+      ],
+      "want": ""
+    },
+    {
+      "args": [
+        "xa.x"
+      ],
+      "want": "xxaxx"
+    }
+  ]
+}

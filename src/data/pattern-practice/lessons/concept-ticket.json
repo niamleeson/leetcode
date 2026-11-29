@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A fair draw is already supplied as an integer from 0 through size minus 1. There are size equally likely tickets. Return whether the first ticket wins. The problem consumes the draw rather than generating randomness.\n\n**Examples**\n\n```text\ndraw = 2\nsize = 4\nOutput = false\n```\n\n```text\ndraw = 0\nsize = 1\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Choose a ticket from an even draw",
+      "intuition": "Exactly one of the equally likely outcomes belongs to the first ticket.",
+      "approach": "Associate the first ticket with draw zero and compare the supplied draw with that outcome.",
+      "hints": [
+        "How many draw values should count as a win?"
+      ],
+      "code": "function solve(draw, size) {\n    return draw === 0;\n}",
+      "pythonCode": "def solve(draw, size):\n    return draw == 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose a ticket from an even draw\n    Give the first ticket one winning outcome\n    Return whether the draw selected that outcome",
+        "python": "FUNCTION choose a ticket from an even draw\n    Give the first ticket one winning outcome\n    Return whether the draw selected that outcome"
+      },
+      "walkthrough": "With four tickets, the outcomes are 0, 1, 2 and 3.\nOnly 0 belongs to the first ticket. For a draw of 2, return false.",
+      "pythonWalkthrough": "With four tickets, the outcomes are 0, 1, 2 and 3.\nOnly 0 belongs to the first ticket. For a draw of 2, return false.",
+      "explanation": "Exactly one out of the equally likely draws selects this ticket, even in the single-ticket case.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "draw = 2\nsize = 4\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        4
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        0,
+        4
+      ],
+      "want": true
+    }
+  ]
+}

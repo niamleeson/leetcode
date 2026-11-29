@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A nonnegative integer below 256 stores eight switches. Bit zero is the rightmost switch. Return whether switch bit is on, where bit is between 0 and 7.\n\n**Examples**\n\n```text\nmask = 10\nbit = 1\nOutput = true\n```\n\n```text\nmask = 10\nbit = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Read one switch",
+      "intuition": "Moving the requested switch to the units position makes it easy to inspect.",
+      "approach": "Shift the requested position to the right edge and inspect that single bit.",
+      "hints": [
+        "What value isolates the rightmost switch?"
+      ],
+      "code": "function solve(mask, bit) {\n    return ((mask >> bit) & 1) === 1;\n}",
+      "pythonCode": "def solve(mask, bit):\n    return ((mask >> bit) & 1) == 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read one switch\n    Move the requested switch to the rightmost position\n    Ignore every other switch\n    Return whether the selected switch is on",
+        "python": "FUNCTION read one switch\n    Move the requested switch to the rightmost position\n    Ignore every other switch\n    Return whether the selected switch is on"
+      },
+      "walkthrough": "The mask 10 is binary 1010. Read bit 1.\nMoving it right once gives 0101.\nThe rightmost switch is on. Return true.",
+      "pythonWalkthrough": "The mask 10 is binary 1010. Read bit 1.\nMoving it right once gives 0101.\nThe rightmost switch is on. Return true.",
+      "explanation": "Bits originally to its left are ignored when the final mask keeps only the units bit.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "mask = 10\nbit = 1\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        10,
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        10,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        128,
+        7
+      ],
+      "want": true
+    }
+  ]
+}

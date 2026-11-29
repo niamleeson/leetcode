@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Return all nonzero ticket numbers in their original order. Build the kept list as you scan.\n\n**Examples**\n\n```text\nnums = [0, 4, 0, 7]\nOutput = [4, 7]\n```\n\n```text\nnums = [0, 0]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Drop the zero tickets",
+      "intuition": "The read position sees every ticket, while the output grows only when a ticket qualifies.",
+      "approach": "Append each nonzero value to an initially empty list.",
+      "hints": [
+        "Which positions affect the output length?"
+      ],
+      "code": "function solve(nums) {\n    const kept = [];\n    for (const n of nums) {\n        if (n !== 0) kept.push(n);\n    }\n    return kept;\n}",
+      "pythonCode": "def solve(nums):\n    kept = []\n    for n in nums:\n        if n != 0:\n            kept.append(n)\n    return kept",
+      "englishPseudocode": {
+        "javascript": "FUNCTION drop the zero tickets\n    Start with no kept tickets\n    For each ticket:\n        If the number is nonzero, add it to the end of the kept tickets\n    Return the kept tickets",
+        "python": "FUNCTION drop the zero tickets\n    Start with no kept tickets\n    For each ticket:\n        If the number is nonzero, add it to the end of the kept tickets\n    Return the kept tickets"
+      },
+      "walkthrough": "1. Scan [0, 4, 0, 7].\n2. Ignore zero, keep 4, ignore zero, keep 7.\n3. Return [4, 7].",
+      "pythonWalkthrough": "1. Scan [0, 4, 0, 7].\n2. Ignore zero, keep 4, ignore zero, keep 7.\n3. Return [4, 7].",
+      "explanation": "Scanning from left to right preserves the order of all tickets that qualify.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of tickets"
+      },
+      "example": "nums = [0, 4, 0, 7]\nOutput = [4, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          4,
+          0,
+          7
+        ]
+      ],
+      "want": [
+        4,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ]
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

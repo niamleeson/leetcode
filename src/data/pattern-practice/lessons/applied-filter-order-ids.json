@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "Each row is [order ID, amount]. Return the IDs of orders that meet the minimum amount, in input order. This models filtering then selecting one database column.\n\n**Examples**\n\n```text\norders = [[9, 4], [5, 8], [3, 7]]\nminimum = 7\nOutput = [5, 3]\n```\n\n```text\norders = [[8, 1]]\nminimum = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep the IDs of qualifying orders",
+      "intuition": "Filtering chooses rows. Projection chooses which field survives.",
+      "approach": "Start with an empty list of IDs. For each order: If its amount reaches the minimum, keep its ID. Return the IDs in the order they were kept.",
+      "hints": [
+        "Compare the amount but keep the ID."
+      ],
+      "code": "function solve(orders, minimum) {\n    const ids = [];\n    for (const [id, amount] of orders) {\n        if (amount >= minimum) ids.push(id);\n    }\n    return ids;\n}",
+      "pythonCode": "def solve(orders, minimum):\n    ids = []\n    for id, amount in orders:\n        if amount >= minimum:\n            ids.append(id)\n    return ids",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Keep the IDs of qualifying orders with orders, minimum\n    Start with an empty list of IDs.\n    For each order:\n        If its amount reaches the minimum, keep its ID.\n    Return the IDs in the order they were kept.",
+        "python": "FUNCTION Keep the IDs of qualifying orders with orders, minimum\n    Start with an empty list of IDs.\n    For each order:\n        If its amount reaches the minimum, keep its ID.\n    Return the IDs in the order they were kept."
+      },
+      "walkthrough": "1. Order 9 has amount 4, below 7. Keep nothing.\n2. Order 5 has amount 8. Keep 5.\n3. Order 3 has amount 7. Keep 3. Return [5, 3].",
+      "pythonWalkthrough": "1. Order 9 has amount 4, below 7. Keep nothing.\n2. Order 5 has amount 8. Keep 5.\n3. Order 3 has amount 7. Keep 3. Return [5, 3].",
+      "explanation": "In SQL the clauses are `SELECT id FROM orders WHERE amount >= minimum`. A SQL result needs an explicit ORDER BY when ordering matters.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(K) including the output",
+      "variables": {
+        "N": "number of orders",
+        "K": "number of qualifying orders"
+      },
+      "example": "orders = [[9, 4], [5, 8], [3, 7]]\nminimum = 7\nOutput = [5, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            9,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        7
+      ],
+      "want": [
+        5,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            8,
+            1
+          ]
+        ],
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": []
+    }
+  ]
+}

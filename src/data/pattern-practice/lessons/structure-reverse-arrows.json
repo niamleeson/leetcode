@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "A directed graph is given as a list of [from, to] edges. Return the same list in the same order, reversing the direction of every edge.\n\n**Examples**\n\n```text\nedges = [[0, 1], [2, 1]]\nOutput = [[1, 0], [1, 2]]\n```\n\n```text\nedges = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Reverse a list of arrows",
+      "intuition": "Following a reversed edge tells you who could reach your current vertex in the original graph.",
+      "hints": [
+        "Which end becomes the starting point after reversal?"
+      ],
+      "approach": "Exchange the two endpoints of each arrow.",
+      "explanation": "Reversing every edge also reverses every directed path.",
+      "code": "function solve(edges) {\n    return edges.map(([from, to]) => [to, from]);\n}",
+      "pythonCode": "def solve(edges):\n    return [[end, start] for start, end in edges]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION reverse a list of arrows\n    For every original arrow:\n        Record an arrow from its old destination to its old source.\n    Return the reversed arrows in their original list order.",
+        "python": "FUNCTION reverse a list of arrows\n    For every original arrow:\n        Record an arrow from its old destination to its old source.\n    Return the reversed arrows in their original list order."
+      },
+      "walkthrough": "Reverse 0 → 1 into 1 → 0.\nReverse 2 → 1 into 1 → 2.\nReturn [[1, 0], [1, 2]].",
+      "pythonWalkthrough": "Reverse 0 → 1 into 1 → 0.\nReverse 2 → 1 into 1 → 2.\nReturn [[1, 0], [1, 2]].",
+      "timeComplexity": "O(E)",
+      "spaceComplexity": "O(E)",
+      "variables": {
+        "E": "Number of arrows."
+      },
+      "example": "edges = [[0, 1], [2, 1]]\nOutput = [[1, 0], [1, 2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "want": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

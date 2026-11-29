@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Each entry in links gives the next node index or -1 for the end. Both starting indices are valid. Move slow once and fast twice. Return true if they finish on the same actual node.\n\n**Examples**\n\n```text\nlinks = [1, 2, 1]\nslow = 1\nfast = 2\nOutput = true\n```\n\n```text\nlinks = [-1]\nslow = 0\nfast = 0\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Meet after one fast and slow turn",
+      "intuition": "A faster walker can close a gap in a cycle. Reaching the end stops a walk.",
+      "approach": "Take one safe hop for slow and two for fast, then compare their destinations.",
+      "hints": [
+        "Do two end markers count as a meeting?"
+      ],
+      "code": "function solve(links, slow, fast) {\n    const hop = node => node === -1 ? -1 : links[node];\n    slow = hop(slow);\n    fast = hop(hop(fast));\n    return slow !== -1 && slow === fast;\n}",
+      "pythonCode": "def solve(links, slow, fast):\n    def hop(node):\n        return -1 if node == -1 else links[node]\n    slow = hop(slow)\n    fast = hop(hop(fast))\n    return slow != -1 and slow == fast",
+      "englishPseudocode": {
+        "javascript": "FUNCTION meet after one fast and slow turn\n    A hop follows the link or stays at the end if the chain is over\n    Move the slower walker one hop\n    Move the faster walker two hops\n    Report whether both walkers reached the same real node",
+        "python": "FUNCTION meet after one fast and slow turn\n    A hop follows the link or stays at the end if the chain is over\n    Move the slower walker one hop\n    Move the faster walker two hops\n    Report whether both walkers reached the same real node"
+      },
+      "walkthrough": "1. Links [1, 2, 1], slow starts at 1 and fast at 2.\n2. Slow follows 1 → 2.\n3. Fast follows 2 → 1 → 2.\n4. Both finish at node 2.\n5. Return true.",
+      "pythonWalkthrough": "1. Links [1, 2, 1], slow starts at 1 and fast at 2.\n2. Slow follows 1 → 2.\n3. Fast follows 2 → 1 → 2.\n4. Both finish at node 2.\n5. Return true.",
+      "explanation": "The end marker can be shared by walkers in an ordinary terminating chain. Only a shared node counts.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "links = [1, 2, 1]\nslow = 1\nfast = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          1
+        ],
+        1,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          -1
+        ],
+        0,
+        0
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ],
+        0,
+        0
+      ],
+      "want": false
+    }
+  ]
+}

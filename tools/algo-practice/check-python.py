@@ -24,7 +24,8 @@ def equivalent(result, expected):
 
 directory = Path(__file__).resolve().parents[2] / 'src/data/algo-practice/lessons'
 checked = 0
-for file in sorted(directory.glob('*.json')):
+pattern_lessons = directory.parents[1] / 'pattern-practice/lessons'
+for file in sorted(directory.glob('*.json')) + sorted(pattern_lessons.glob('*.json')):
     doc = json.loads(file.read_text())
     for solution in doc['solutions']:
         for i, example in enumerate(doc['cases'], 1):

@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "label is a nonempty lowercase ASCII word. borders gives the correct longest proper prefix-suffix lengths for every prefix except the full word. Return the missing last length.\n\n**Examples**\n\n```text\nlabel = \"ababb\"\nborders = [0, 0, 1, 2]\nOutput = 0\n```\n\n```text\nlabel = \"ababa\"\nborders = [0, 0, 1, 2]\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Extend one prefix table entry",
+      "intuition": "The longest previous border is the first candidate to extend. If it fails, its own border is the next possible candidate.",
+      "approach": "Compare the new letter to the continuation of the previous border. Follow shorter saved borders until a continuation fits or no border remains.",
+      "hints": [
+        "Which smaller border is already known when a longer border fails?"
+      ],
+      "code": "function solve(label, borders) {\n    if (label.length === 1) return 0;\n    let k = borders[borders.length - 1];\n    const last = label[label.length - 1];\n    while (k > 0 && label[k] !== last) {\n        k = borders[k - 1];\n    }\n    if (label[k] === last) k++;\n    return k;\n}",
+      "pythonCode": "def solve(label, borders):\n    if len(label) == 1:\n        return 0\n    k = borders[-1]\n    last = label[-1]\n    while k > 0 and label[k] != last:\n        k = borders[k - 1]\n    if label[k] == last:\n        k += 1\n    return k",
+      "englishPseudocode": {
+        "javascript": "FUNCTION extend one prefix table entry\n    A single letter has no shorter nonempty border\n    Take the longest border of the word before its final letter\n    While that border is nonempty and its next letter differs:\n        Fall back to the saved border of that shorter prefix\n    If the next letter agrees, extend by one letter\n    Return the resulting border length",
+        "python": "FUNCTION extend one prefix table entry\n    A single letter has no shorter nonempty border\n    Take the longest border of the word before its final letter\n    While that border is nonempty and its next letter differs:\n        Fall back to the saved border of that shorter prefix\n    If the next letter agrees, extend by one letter\n    Return the resulting border length"
+      },
+      "walkthrough": "1. For 'ababb' with borders [0, 0, 1, 2], the previous border is 'ab', length 2.\n2. Its next letter 'a' differs from the final 'b', so fall back to the length-2 prefix's border, zero.\n3. The first letter 'a' also differs from 'b'.\n4. Return 0.",
+      "pythonWalkthrough": "1. For 'ababb' with borders [0, 0, 1, 2], the previous border is 'ab', length 2.\n2. Its next letter 'a' differs from the final 'b', so fall back to the length-2 prefix's border, zero.\n3. The first letter 'a' also differs from 'b'.\n4. Return 0.",
+      "explanation": "The fallback compares every still-possible border through saved lengths. This is the update used to construct a KMP prefix table.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "length of the label"
+      },
+      "example": "label = \"ababb\"\nborders = [0, 0, 1, 2]\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ababb",
+        [
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "ababa",
+        [
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "a",
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

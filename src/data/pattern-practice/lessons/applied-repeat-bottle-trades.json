@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Starting with empty bottles, trade rate empties for one drink, keeping its empty bottle. Return how many additional drinks you receive. The rate is at least two.\n\n**Examples**\n\n```text\nempty = 5\nrate = 3\nOutput = 2\n```\n\n```text\nempty = 2\nrate = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Repeat bottle exchanges until none fits",
+      "intuition": "After each trade, the new empty count is the input to the same decision.",
+      "approach": "Begin with zero additional drinks. While there are enough empties for another exchange: Pay the price, drink the bottle and collect its empty. Record one more drink. Return the number of drinks.",
+      "hints": [
+        "Keep trading only while the stock can pay the rate."
+      ],
+      "code": "function solve(empty, rate) {\n    let drinks = 0;\n    while (empty >= rate) {\n        empty = empty - rate + 1;\n        drinks++;\n    }\n    return drinks;\n}",
+      "pythonCode": "def solve(empty, rate):\n    drinks = 0\n    while empty >= rate:\n        empty = empty - rate + 1\n        drinks += 1\n    return drinks",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Repeat bottle exchanges until none fits with empty, rate\n    Begin with zero additional drinks.\n    While there are enough empties for another exchange:\n        Pay the price, drink the bottle and collect its empty.\n        Record one more drink.\n    Return the number of drinks.",
+        "python": "FUNCTION Repeat bottle exchanges until none fits with empty, rate\n    Begin with zero additional drinks.\n    While there are enough empties for another exchange:\n        Pay the price, drink the bottle and collect its empty.\n        Record one more drink.\n    Return the number of drinks."
+      },
+      "walkthrough": "1. Start with 5 empties. Trade 3 and receive 1 back. Stock is 3; count is 1.\n2. Trade again. Stock is 1; count is 2.\n3. One empty cannot pay for another drink. Return 2.",
+      "pythonWalkthrough": "1. Start with 5 empties. Trade 3 and receive 1 back. Stock is 3; count is 1.\n2. Trade again. Stock is 1; count is 2.\n3. One empty cannot pay for another drink. Return 2.",
+      "explanation": "Every successful trade decreases stock, so eventually the trade becomes impossible.",
+      "timeComplexity": "O(T)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "T": "number of successful exchanges plus one final eligibility check"
+      },
+      "example": "empty = 5\nrate = 3\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        3
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        4,
+        2
+      ],
+      "want": 3
+    }
+  ]
+}

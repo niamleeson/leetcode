@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "Return the total before the first value and after each value in nums. The first entry should be zero.\n\n**Examples**\n\n```text\nnums = [4, -1, 2]\nOutput = [0, 4, 3, 5]\n```\n\n```text\nnums = []\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Build a running total table",
+      "intuition": "The previous total has already counted everything to the left of the next value.",
+      "approach": "Start the table with zero and extend it by adding one new value at a time.",
+      "hints": [
+        "Which total should represent an empty prefix?"
+      ],
+      "code": "function solve(nums) {\n    const totals = [0];\n    let sum = 0;\n    for (const n of nums) {\n        sum += n;\n        totals.push(sum);\n    }\n    return totals;\n}",
+      "pythonCode": "def solve(nums):\n    totals = [0]\n    total = 0\n    for n in nums:\n        total += n\n        totals.append(total)\n    return totals",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build a running total table\n    Record zero before reading any values\n    For each value:\n        Add it to the running total\n        Record the new total\n    Return the whole table",
+        "python": "FUNCTION build a running total table\n    Record zero before reading any values\n    For each value:\n        Add it to the running total\n        Record the new total\n    Return the whole table"
+      },
+      "walkthrough": "1. For [4, -1, 2], record 0 first.\n2. Add 4 to record 4, add -1 to record 3, and add 2 to record 5.\n3. Return [0, 4, 3, 5].",
+      "pythonWalkthrough": "1. For [4, -1, 2], record 0 first.\n2. Add 4 to record 4, add -1 to record 3, and add 2 to record 5.\n3. Return [0, 4, 3, 5].",
+      "explanation": "Entry i counts exactly the first i values. Two entries can therefore isolate the sum lying between them.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "number of input values"
+      },
+      "example": "nums = [4, -1, 2]\nOutput = [0, 4, 3, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          -1,
+          2
+        ]
+      ],
+      "want": [
+        0,
+        4,
+        3,
+        5
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ]
+      ],
+      "want": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

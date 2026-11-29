@@ -1,0 +1,81 @@
+{
+  "descriptionMarkdown": "A newcomer can only do job A, which already has an owner. The current owner can move to any job in alternatives, listed in preference order. Owners is an array of worker IDs with -1 for empty jobs. A is a valid occupied job, alternatives excludes A, and the newcomer is unmatched. Return a new owners array after the first possible move, or a copy of the original if no move fits.\n\n**Examples**\n\n```text\nowners = [7, -1, 8]\na = 0\nalternatives = [2, 1]\nnewcomer = 4\nOutput = [4, 7, 8]\n```\n\n```text\nowners = [7, 8]\na = 0\nalternatives = [1]\nnewcomer = 4\nOutput = [7, 8]\n```",
+  "solutions": [
+    {
+      "title": "Make room with one reassignment",
+      "intuition": "An occupied job can still serve a newcomer when its current owner has a free alternative.",
+      "hints": [
+        "Whose assignment must you remember before filling job A?"
+      ],
+      "approach": "Copy the owners, find the first vacancy permitted for the old owner, then perform both assignments.",
+      "explanation": "One existing match moves and a new match appears. Longer augmenting paths repeat this idea.",
+      "code": "function solve(owners, a, alternatives, newcomer) {\n    const result = owners.slice();\n    for (const job of alternatives) {\n        if (result[job] === -1) {\n            result[job] = result[a];\n            result[a] = newcomer;\n            break;\n        }\n    }\n    return result;\n}",
+      "pythonCode": "def solve(owners, a, alternatives, newcomer):\n    result = owners.copy()\n    for job in alternatives:\n        if result[job] == -1:\n            result[job] = result[a]\n            result[a] = newcomer\n            break\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION make room with one reassignment\n    Copy the current job assignments.\n    For each alternative:\n        If the job is empty:\n            Move the old owner there.\n            Give the freed job to the newcomer and stop looking.\n    Return the resulting assignments.",
+        "python": "FUNCTION make room with one reassignment\n    Copy the current job assignments.\n    For each alternative:\n        If the job is empty:\n            Move the old owner there.\n            Give the freed job to the newcomer and stop looking.\n    Return the resulting assignments."
+      },
+      "walkthrough": "Job 0 belongs to worker 7.\nJob 2 is occupied by 8. Job 1 is free.\nMove worker 7 to job 1. Give job 0 to worker 4.\nReturn [4, 7, 8].",
+      "pythonWalkthrough": "Job 0 belongs to worker 7.\nJob 2 is occupied by 8. Job 1 is free.\nMove worker 7 to job 1. Give job 0 to worker 4.\nReturn [4, 7, 8].",
+      "timeComplexity": "O(J + C)",
+      "spaceComplexity": "O(J)",
+      "variables": {
+        "J": "Number of jobs in the returned copy.",
+        "C": "Number of alternatives."
+      },
+      "example": "owners = [7, -1, 8]\na = 0\nalternatives = [2, 1]\nnewcomer = 4\nOutput = [4, 7, 8]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          7,
+          -1,
+          8
+        ],
+        0,
+        [
+          2,
+          1
+        ],
+        4
+      ],
+      "want": [
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          7,
+          8
+        ],
+        0,
+        [
+          1
+        ],
+        4
+      ],
+      "want": [
+        7,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ],
+        0,
+        [],
+        4
+      ],
+      "want": [
+        7
+      ]
+    }
+  ]
+}

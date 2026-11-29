@@ -1,0 +1,84 @@
+{
+  "descriptionMarkdown": "Fares is a small square matrix of nonnegative direct fares between every pair of stations. Its diagonal is zero. Given one valid station index stop, return a new matrix allowing each trip to use that station as an intermediate if cheaper.\n\n**Examples**\n\n```text\nfares = [[0, 2, 9], [2, 0, 3], [9, 3, 0]]\nstop = 1\nOutput = [[0, 2, 5], [2, 0, 3], [5, 3, 0]]\n```\n\n```text\nfares = [[0]]\nstop = 0\nOutput = [[0]]\n```",
+  "solutions": [
+    {
+      "title": "Allow one stopover in every fare",
+      "intuition": "Apply the same one-stop comparison independently for every ordered pair of stations.",
+      "hints": [
+        "Where do you read the fare from a starting station to the chosen stop?"
+      ],
+      "approach": "Build each output row using the cheaper of the direct fare and the two legs through the given station.",
+      "explanation": "Running a corresponding pass for every allowed stop gives the Floyd–Warshall recurrence.",
+      "code": "function solve(fares, stop) {\n    return fares.map((row, a) => row.map((direct, b) => {\n        const through = fares[a][stop] + fares[stop][b];\n        return Math.min(direct, through);\n    }));\n}",
+      "pythonCode": "def solve(fares, stop):\n    result = []\n    for a, row in enumerate(fares):\n        updated = []\n        for b, direct in enumerate(row):\n            through = fares[a][stop] + fares[stop][b]\n            updated.append(min(direct, through))\n        result.append(updated)\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION allow one stopover in every fare\n    For every departure station:\n        For every destination:\n            Add the fare to the stop and the fare onward.\n            Save the cheaper of this price and the original fare.\n    Return all completed rows.",
+        "python": "FUNCTION allow one stopover in every fare\n    For every departure station:\n        For every destination:\n            Add the fare to the stop and the fare onward.\n            Save the cheaper of this price and the original fare.\n    Return all completed rows."
+      },
+      "walkthrough": "Use stop 1.\nFrom 0: via fares are 4, 2, 5. Compare with 0, 2, 9 to save [0, 2, 5].\nFrom 1: via fares are 2, 0, 3. All stay the same.\nFrom 2: via fares are 5, 3, 6. Compare with 9, 3, 0 to save [5, 3, 0].\nReturn those three rows.",
+      "pythonWalkthrough": "Use stop 1.\nFrom 0: via fares are 4, 2, 5. Compare with 0, 2, 9 to save [0, 2, 5].\nFrom 1: via fares are 2, 0, 3. All stay the same.\nFrom 2: via fares are 5, 3, 6. Compare with 9, 3, 0 to save [5, 3, 0].\nReturn those three rows.",
+      "timeComplexity": "O(V²)",
+      "spaceComplexity": "O(V²)",
+      "variables": {
+        "V": "Number of stations."
+      },
+      "example": "fares = [[0, 2, 9], [2, 0, 3], [9, 3, 0]]\nstop = 1\nOutput = [[0, 2, 5], [2, 0, 3], [5, 3, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            2,
+            9
+          ],
+          [
+            2,
+            0,
+            3
+          ],
+          [
+            9,
+            3,
+            0
+          ]
+        ],
+        1
+      ],
+      "want": [
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          5,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ]
+        ],
+        0
+      ],
+      "want": [
+        [
+          0
+        ]
+      ]
+    }
+  ]
+}

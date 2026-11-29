@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A route has already cost spent. A lower bound on its remaining cost is estimate. Return the smallest total cost that could still be possible under this estimate. Both costs are nonnegative.\n\n**Examples**\n\n```text\nspent = 3\nestimate = 4\nOutput = 7\n```\n\n```text\nspent = 9\nestimate = 0\nOutput = 9\n```",
+  "solutions": [
+    {
+      "title": "Score one unfinished route",
+      "intuition": "Money already spent cannot be recovered. Add it to the most optimistic remaining estimate.",
+      "hints": [
+        "Which part of the total is already known exactly?"
+      ],
+      "approach": "Add the cost so far to the lower bound for what lies ahead.",
+      "explanation": "A* uses this lower-bound score when deciding which unfinished route to explore.",
+      "code": "function solve(spent, estimate) {\n    return spent + estimate;\n}",
+      "pythonCode": "def solve(spent, estimate):\n    return spent + estimate",
+      "englishPseudocode": {
+        "javascript": "FUNCTION score one unfinished route\n    Return the cost already paid together with the least possible remaining cost.",
+        "python": "FUNCTION score one unfinished route\n    Return the cost already paid together with the least possible remaining cost."
+      },
+      "walkthrough": "Three units are already spent.\nAt least four more are needed.\nThe route therefore costs at least 7. Return 7.",
+      "pythonWalkthrough": "Three units are already spent.\nAt least four more are needed.\nThe route therefore costs at least 7. Return 7.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "spent = 3\nestimate = 4\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        4
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        9,
+        0
+      ],
+      "want": 9
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": 2
+    }
+  ]
+}

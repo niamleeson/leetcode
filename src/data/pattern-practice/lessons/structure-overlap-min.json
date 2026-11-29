@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Two ranges together cover a query and may overlap. Given their minimum values, return the minimum of the full query.\n\n**Examples**\n\n```text\nleftMin = 5\nrightMin = 2\nOutput = 2\n```\n\n```text\nleftMin = 3\nrightMin = 3\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Take the smaller of overlapping range minima",
+      "intuition": "Repeating a shared value cannot change which value is smallest.",
+      "hints": [
+        "Does seeing the same minimum twice change its value?"
+      ],
+      "approach": "Compare the two supplied minima.",
+      "explanation": "This merge works for minimum even if the ranges overlap.",
+      "code": "function solve(leftMin, rightMin) {\n    return Math.min(leftMin, rightMin);\n}",
+      "pythonCode": "def solve(left_min, right_min):\n    return min(left_min, right_min)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION take the smaller of overlapping range minima\n    Return the smaller of the two saved range minima.",
+        "python": "FUNCTION take the smaller of overlapping range minima\n    Return the smaller of the two saved range minima."
+      },
+      "walkthrough": "The left range has minimum 5.\nThe right range has minimum 2.\nEvery query position belongs to at least one range. Return 2.",
+      "pythonWalkthrough": "The left range has minimum 5.\nThe right range has minimum 2.\nEvery query position belongs to at least one range. Return 2.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "leftMin = 5\nrightMin = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        -2,
+        8
+      ],
+      "want": -2
+    }
+  ]
+}

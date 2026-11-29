@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A board stores its cells one row after another. Each row contains width cells. A valid zero-based flat position is given. Return only its zero-based row number. The width is positive.\n\n**Examples**\n\n```text\nslot = 7\nwidth = 3\nOutput = 2\n```\n\n```text\nslot = 2\nwidth = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find the row of a flat position",
+      "intuition": "Each complete row before the cell accounts for one whole group of width slots.",
+      "approach": "Count how many full rows fit before the slot. Return that count as the row number.",
+      "hints": [
+        "Count full groups. Ignore the incomplete group holding the cell."
+      ],
+      "code": "function solve(slot, width) {\n    return Math.floor(slot / width);\n}",
+      "pythonCode": "def solve(slot, width):\n    return slot // width",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Find the row of a flat position with slot, width\n    Count how many full rows fit before the slot.\n    Return that count as the row number.",
+        "python": "FUNCTION Find the row of a flat position with slot, width\n    Count how many full rows fit before the slot.\n    Return that count as the row number."
+      },
+      "walkthrough": "1. With width 3, row 0 covers slots 0, 1, 2 and row 1 covers 3, 4, 5.\n2. Slot 7 is after those two complete rows. Return 2.",
+      "pythonWalkthrough": "1. With width 3, row 0 covers slots 0, 1, 2 and row 1 covers 3, 4, 5.\n2. Slot 7 is after those two complete rows. Return 2.",
+      "explanation": "The leftover positions within the current row can later identify the column.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "slot = 7\nwidth = 3\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        3
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": 1
+    }
+  ]
+}

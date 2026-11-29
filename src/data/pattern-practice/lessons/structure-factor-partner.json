@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Given a positive whole number n and a known positive divisor d, return its partner factor in n and whether the pair uses the same number twice. Return [partner, same].\n\n**Examples**\n\n```text\nn = 12\nd = 3\nOutput = [4, false]\n```\n\n```text\nn = 16\nd = 4\nOutput = [4, true]\n```",
+  "solutions": [
+    {
+      "title": "Pair a factor with its partner",
+      "intuition": "Every factor has a partner that completes the product. At a perfect square, the square root partners with itself.",
+      "hints": [
+        "What number times d would reproduce n?"
+      ],
+      "approach": "Divide the whole number by its known factor and compare the partners.",
+      "explanation": "Ordinary pairs account for two distinct divisors. A self-pair contributes only one.",
+      "code": "function solve(n, d) {\n    const partner = n / d;\n    return [partner, partner === d];\n}",
+      "pythonCode": "def solve(n, d):\n    partner = n // d\n    return [partner, partner == d]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION pair a factor with its partner\n    Find the other factor in the same product.\n    Return that partner and whether the two factors coincide.",
+        "python": "FUNCTION pair a factor with its partner\n    Find the other factor in the same product.\n    Return that partner and whether the two factors coincide."
+      },
+      "walkthrough": "For 12 and factor 3, the partner is 4 because 3 times 4 is 12.\nThe partners differ, so return [4, false].",
+      "pythonWalkthrough": "For 12 and factor 3, the partner is 4 because 3 times 4 is 12.\nThe partners differ, so return [4, false].",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 12\nd = 3\nOutput = [4, false]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        12,
+        3
+      ],
+      "want": [
+        4,
+        false
+      ]
+    },
+    {
+      "args": [
+        16,
+        4
+      ],
+      "want": [
+        4,
+        true
+      ]
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "want": [
+        1,
+        true
+      ]
+    }
+  ]
+}

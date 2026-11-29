@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "There are n switches numbered 1 through n, initially off. Each switch is toggled once per positive divisor of its label. Return how many finish on. For this exercise n is between 0 and 100. Use the fact that unequal factor pairs toggle twice.\n\n**Examples**\n\n```text\nn = 10\nOutput = 3\n```\n\n```text\nn = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count switches with an unpaired divisor",
+      "intuition": "Only a square label has a factor without a distinct partner. Its final toggle remains.",
+      "hints": [
+        "Which labels have the same factor twice in their middle pair?"
+      ],
+      "approach": "Count successive square labels while they are within the limit.",
+      "explanation": "The same count equals the integer square root of n.",
+      "code": "function solve(n) {\n    let count = 0;\n    for (let root = 1; root * root <= n; root++) {\n        count++;\n    }\n    return count;\n}",
+      "pythonCode": "def solve(n):\n    count = 0\n    root = 1\n    while root * root <= n:\n        count += 1\n        root += 1\n    return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count switches with an unpaired divisor\n    Start with no switches on.\n    For each positive square within the labels:\n        Count its single unpaired toggle.\n    Return the number counted.",
+        "python": "FUNCTION count switches with an unpaired divisor\n    Start with no switches on.\n    For each positive square within the labels:\n        Count its single unpaired toggle.\n    Return the number counted."
+      },
+      "walkthrough": "For n = 10, square labels 1, 4 and 9 each keep one unmatched divisor.\nThe next square is 16, beyond the labels. Return 3.",
+      "pythonWalkthrough": "For n = 10, square labels 1, 4 and 9 each keep one unmatched divisor.\nThe next square is 16, beyond the labels. Return 3.",
+      "timeComplexity": "O(√N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of switches."
+      },
+      "example": "n = 10\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        10
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        15
+      ],
+      "want": 3
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "A nonempty rectangular grid has zero-based row and column labels. Given valid labels, return the value in that cell.\n\n**Examples**\n\n```text\ngrid = [[7, 8], [2, 3]]\nrow = 1\ncol = 0\nOutput = 2\n```\n\n```text\ngrid = [[4]]\nrow = 0\ncol = 0\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Read one matrix cell",
+      "intuition": "Select the row first. A column then names one value in that row.",
+      "approach": "Choose the named row. Return the entry in its named column.",
+      "hints": [
+        "Which label selects a whole row?"
+      ],
+      "code": "function solve(grid, row, col) {\n    const cells = grid[row];\n    return cells[col];\n}",
+      "pythonCode": "def solve(grid, row, col):\n    cells = grid[row]\n    return cells[col]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Read one matrix cell with grid, row, col\n    Choose the named row.\n    Return the entry in its named column.",
+        "python": "FUNCTION Read one matrix cell with grid, row, col\n    Choose the named row.\n    Return the entry in its named column."
+      },
+      "walkthrough": "1. Row 1 is the second row, [2, 3].\n2. Column 0 selects its first entry. Return 2.",
+      "pythonWalkthrough": "1. Row 1 is the second row, [2, 3].\n2. Column 0 selects its first entry. Return 2.",
+      "explanation": "Two fixed array lookups reach the cell regardless of grid dimensions.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "grid = [[7, 8], [2, 3]]\nrow = 1\ncol = 0\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            7,
+            8
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        1,
+        0
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          [
+            4
+          ]
+        ],
+        0,
+        0
+      ],
+      "want": 4
+    }
+  ]
+}

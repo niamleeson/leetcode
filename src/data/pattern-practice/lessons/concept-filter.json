@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Given a list of scores and an inclusive passing mark, return every passing score in original order.\n\n**Examples**\n\n```text\nscores = [3, 5, 2, 5]\nminimum = 5\nOutput = [5, 5]\n```\n\n```text\nscores = []\nminimum = 3\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep the passing scores",
+      "intuition": "Each element makes the same independent keep-or-skip decision.",
+      "approach": "Visit the scores in order and keep the ones at or above the passing mark.",
+      "hints": [
+        "What decision should a score exactly equal to the mark produce?"
+      ],
+      "code": "function solve(scores, minimum) {\n    return scores.filter(score => score >= minimum);\n}",
+      "pythonCode": "def solve(scores, minimum):\n    return [score for score in scores if score >= minimum]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the passing scores\n    Check the passing condition for each score in order\n    Collect each passing score and return the collection",
+        "python": "FUNCTION keep the passing scores\n    Check the passing condition for each score in order\n    Collect each passing score and return the collection"
+      },
+      "walkthrough": "For scores [3, 5, 2, 5] with a mark of 5, skip 3 and keep 5.\nSkip 2 and keep the final 5.\nReturn [5, 5].",
+      "pythonWalkthrough": "For scores [3, 5, 2, 5] with a mark of 5, skip 3 and keep 5.\nSkip 2 and keep the final 5.\nReturn [5, 5].",
+      "explanation": "The inclusive comparison keeps a score equal to the mark. Iterating forward preserves the input order.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "N": "number of scores",
+        "K": "number of scores returned"
+      },
+      "example": "scores = [3, 5, 2, 5]\nminimum = 5\nOutput = [5, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          5,
+          2,
+          5
+        ],
+        5
+      ],
+      "want": [
+        5,
+        5
+      ]
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        3
+      ],
+      "want": []
+    }
+  ]
+}

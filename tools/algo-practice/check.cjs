@@ -77,8 +77,12 @@ assert.deepEqual(numberList, [
 ]);
 const local = fs.readdirSync(path.join(dir, 'lessons')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
 assert.deepEqual([...sources].sort(), local.sort(), 'Each lesson file must be reachable');
-for (const name of sources) {
-  const doc = read(path.join(dir, 'lessons', name + '.json'));
+const patternLessons = path.join(dir, '../pattern-practice/lessons');
+const files = [...sources].map(name => path.join(dir, 'lessons', name + '.json'))
+  .concat(fs.readdirSync(patternLessons).filter(name => name.endsWith('.json')).map(name => path.join(patternLessons, name)));
+for (const file of files) {
+  const name = path.basename(file);
+  const doc = read(file);
   assert.ok(doc.descriptionMarkdown.includes('**Examples**'), name);
   assert.ok(doc.cases.length && doc.solutions.length, name);
   for (const solution of doc.solutions) {
@@ -104,5 +108,5 @@ for (const name of sources) {
     }
   }
 }
-console.log(sources.size + ' lesson files, '+javascriptCases+' JavaScript examples passed.');
+console.log(files.length + ' lesson files, '+javascriptCases+' JavaScript examples passed.');
 execFileSync('python3', ['-B', path.join(__dirname, 'check-python.py')], { stdio: 'inherit' });

@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "A text line contains lowercase words separated by spaces. Return each word’s frequency as a dictionary. An empty or spaces-only line contains no words. This models the counting stage of a word-frequency shell pipeline.\n\n**Examples**\n\n```text\nline = \"  red blue red \"\nOutput = {\"red\": 2, \"blue\": 1}\n```\n\n```text\nline = \"   \"\nOutput = {}\n```",
+  "solutions": [
+    {
+      "title": "Count occurrences of each word",
+      "intuition": "The first occurrence starts a tally. Each later occurrence of the same word increases it.",
+      "approach": "Begin with an empty dictionary of tallies. For every word on the line: Add one to that word’s tally, starting it at zero if needed. Return the tallies.",
+      "hints": [
+        "Split into whole words before counting."
+      ],
+      "code": "function solve(line) {\n    const counts = Object.create(null);\n    const words = line.trim() === \"\" ? [] : line.trim().split(/\\s+/);\n    for (const word of words) {\n        counts[word] = (counts[word] ?? 0) + 1;\n    }\n    return counts;\n}",
+      "pythonCode": "def solve(line):\n    counts = {}\n    for word in line.split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Count occurrences of each word with line\n    Begin with an empty dictionary of tallies.\n    For every word on the line:\n        Add one to that word’s tally, starting it at zero if needed.\n    Return the tallies.",
+        "python": "FUNCTION Count occurrences of each word with line\n    Begin with an empty dictionary of tallies.\n    For every word on the line:\n        Add one to that word’s tally, starting it at zero if needed.\n    Return the tallies."
+      },
+      "walkthrough": "1. Split into red, blue and red.\n2. Start red at 1. Start blue at 1.\n3. The last word raises red to 2. Return {\"red\": 2, \"blue\": 1}.",
+      "pythonWalkthrough": "1. Split into red, blue and red.\n2. Start red at 1. Start blue at 1.\n3. The last word raises red to 2. Return {\"red\": 2, \"blue\": 1}.",
+      "explanation": "The usual shell pipeline sorts word lines before `uniq -c` so equal words are adjacent. Here a dictionary accumulates the same tallies.",
+      "timeComplexity": "O(C) expected",
+      "spaceComplexity": "O(C)",
+      "variables": {
+        "C": "characters in the input line"
+      },
+      "example": "line = \"  red blue red \"\nOutput = {\"red\": 2, \"blue\": 1}"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "  red blue red "
+      ],
+      "want": {
+        "red": 2,
+        "blue": 1
+      }
+    },
+    {
+      "args": [
+        "   "
+      ],
+      "want": {}
+    },
+    {
+      "args": [
+        "blue"
+      ],
+      "want": {
+        "blue": 1
+      }
+    }
+  ]
+}

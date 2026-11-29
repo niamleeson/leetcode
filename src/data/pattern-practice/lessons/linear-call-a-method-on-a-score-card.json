@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Create a card that stores one integer score and has a method for reading it. Call that method and return its result.\n\n**Examples**\n\n```text\nvalue = 7\nOutput = 7\n```\n\n```text\nvalue = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Call a method on a score card",
+      "intuition": "A method can read the particular object that received the call.",
+      "approach": "Store the score when creating the card. Define a shared read method and call it on the card.",
+      "hints": [
+        "If two cards share one method, where should their individual scores live?"
+      ],
+      "code": "function solve(value) {\n    class Card {\n        constructor(score) { this.score = score; }\n        read() { return this.score; }\n    }\n    const card = new Card(value);\n    return card.read();\n}",
+      "pythonCode": "def solve(value):\n    class Card:\n        def __init__(self, score):\n            self.score = score\n        def read(self):\n            return self.score\n    card = Card(value)\n    return card.read()",
+      "englishPseudocode": {
+        "javascript": "FUNCTION call a method on a score card\n    Define a card:\n        When created, store its own score\n        When asked to read, return this card's score\n    Create a card with the supplied value\n    Ask the card to read its score and return it",
+        "python": "FUNCTION call a method on a score card\n    Define a card:\n        When created, store its own score\n        When asked to read, return this card's score\n    Create a card with the supplied value\n    Ask the card to read its score and return it"
+      },
+      "walkthrough": "1. Create a card with score 7.\n2. Calling its read method passes that card as the receiver.\n3. The method reads its stored 7.\n4. Return 7.",
+      "pythonWalkthrough": "1. Create a card with score 7.\n2. Calling its read method passes that card as the receiver.\n3. The method reads its stored 7.\n4. Return 7.",
+      "explanation": "The method belongs to the class, while each card keeps its own score. JavaScript resolves this method on the prototype.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 7\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        -2
+      ],
+      "want": -2
+    }
+  ]
+}

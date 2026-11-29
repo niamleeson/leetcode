@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Transactions are signed amounts for one account in chronological order. Start with balance zero. Return the balance after each transaction, in the same order. This models an ordered SUM window.\n\n**Examples**\n\n```text\nchanges = [3, -2, 4]\nOutput = [3, 1, 5]\n```\n\n```text\nchanges = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Record the balance beside every row",
+      "intuition": "Each ordered row contributes one change to everything credited or debited so far.",
+      "approach": "Start the balance at zero and start with no reported balances. For each transaction in order: Apply the change to the previous balance. Record the resulting balance beside this transaction. Return all balances.",
+      "hints": [
+        "Keep one output for every transaction, even a change of zero."
+      ],
+      "code": "function solve(changes) {\n    let balance = 0;\n    const balances = [];\n    for (const change of changes) {\n        balance += change;\n        balances.push(balance);\n    }\n    return balances;\n}",
+      "pythonCode": "def solve(changes):\n    balance = 0\n    balances = []\n    for change in changes:\n        balance += change\n        balances.append(balance)\n    return balances",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Record the balance beside every row with changes\n    Start the balance at zero and start with no reported balances.\n    For each transaction in order:\n        Apply the change to the previous balance.\n        Record the resulting balance beside this transaction.\n    Return all balances.",
+        "python": "FUNCTION Record the balance beside every row with changes\n    Start the balance at zero and start with no reported balances.\n    For each transaction in order:\n        Apply the change to the previous balance.\n        Record the resulting balance beside this transaction.\n    Return all balances."
+      },
+      "walkthrough": "1. Add 3 to the initial 0 and record 3.\n2. Subtract 2 and record 1.\n3. Add 4 and record 5. Return [3, 1, 5].",
+      "pythonWalkthrough": "1. Add 3 to the initial 0 and record 3.\n2. Subtract 2 and record 1.\n3. Add 4 and record 5. Return [3, 1, 5].",
+      "explanation": "The SQL frame `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` includes exactly the prefix ending at the row being reported.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N) including the output",
+      "variables": {
+        "N": "number of transactions"
+      },
+      "example": "changes = [3, -2, 4]\nOutput = [3, 1, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          -2,
+          4
+        ]
+      ],
+      "want": [
+        3,
+        1,
+        5
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          -1
+        ]
+      ],
+      "want": [
+        -1
+      ]
+    }
+  ]
+}

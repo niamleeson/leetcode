@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "A numeric column contains null gaps. Replace each gap by the last observed reading. Use initial until the first reading arrives. Return a new column.\n\n**Examples**\n\n```text\nvalues = [null, 0, null, 3]\ninitial = 8\nOutput = [8, 0, 0, 3]\n```\n\n```text\nvalues = []\ninitial = 5\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Fill gaps from the last reading",
+      "intuition": "After each row the most recent real observation is enough to fill the next gap.",
+      "approach": "Keep a last-reading variable. Update it only when the arriving value is present.",
+      "hints": [
+        "Should a missing row erase the remembered reading?"
+      ],
+      "code": "function solve(values, initial) {\n    let last = initial;\n    return values.map(value => {\n        if (value !== null) last = value;\n        return last;\n    });\n}",
+      "pythonCode": "def solve(values, initial):\n    last = initial\n    filled = []\n    for value in values:\n        if value is not None:\n            last = value\n        filled.append(last)\n    return filled",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill gaps from the last reading\n    Remember the initial reading\n    For each row:\n        If a reading is present, remember it\n        Write the remembered reading into the result\n    Return the filled column",
+        "python": "FUNCTION fill gaps from the last reading\n    Remember the initial reading\n    For each row:\n        If a reading is present, remember it\n        Write the remembered reading into the result\n    Return the filled column"
+      },
+      "walkthrough": "For [null, 0, null, 3] start with 8.\nThe first gap uses 8. The next row updates the remembered reading to 0.\nThe second gap uses 0. The last row updates it to 3. Return [8, 0, 0, 3].",
+      "pythonWalkthrough": "For [null, 0, null, 3] start with 8.\nThe first gap uses 8. The next row updates the remembered reading to 0.\nThe second gap uses 0. The last row updates it to 3. Return [8, 0, 0, 3].",
+      "explanation": "A run of gaps repeats the last observation even when that observation was zero.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of rows, including the filled output"
+      },
+      "example": "values = [null, 0, null, 3]\ninitial = 8\nOutput = [8, 0, 0, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          null,
+          0,
+          null,
+          3
+        ],
+        8
+      ],
+      "want": [
+        8,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "args": [
+        [],
+        5
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          null,
+          null
+        ],
+        1
+      ],
+      "want": [
+        1,
+        1
+      ]
+    }
+  ]
+}

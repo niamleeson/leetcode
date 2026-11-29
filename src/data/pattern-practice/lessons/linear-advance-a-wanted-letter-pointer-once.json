@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "You are matching the lowercase ASCII word as a subsequence. pos is the number of already matched letters, from zero through the word length. One new text letter arrives. Return the updated position.\n\n**Examples**\n\n```text\nword = \"cat\"\npos = 1\nletter = \"a\"\nOutput = 2\n```\n\n```text\nword = \"cat\"\npos = 1\nletter = \"t\"\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Advance a wanted-letter pointer once",
+      "intuition": "Only the next wanted letter can add to the matched prefix. Other text letters are skipped.",
+      "approach": "Compare the arriving letter with the next wanted letter if one remains.",
+      "hints": [
+        "If all letters have already matched, what should a new text letter change?"
+      ],
+      "code": "function solve(word, pos, letter) {\n    if (pos < word.length && word[pos] === letter) return pos + 1;\n    return pos;\n}",
+      "pythonCode": "def solve(word, pos, letter):\n    if pos < len(word) and word[pos] == letter:\n        return pos + 1\n    return pos",
+      "englishPseudocode": {
+        "javascript": "FUNCTION advance a wanted-letter pointer once\n    If a wanted letter remains and the incoming letter matches it:\n        Advance the wanted-letter position once\n    Otherwise keep the same position\n    Return the resulting position",
+        "python": "FUNCTION advance a wanted-letter pointer once\n    If a wanted letter remains and the incoming letter matches it:\n        Advance the wanted-letter position once\n    Otherwise keep the same position\n    Return the resulting position"
+      },
+      "walkthrough": "1. For 'cat', position 1 means 'c' is already matched.\n2. The next wanted letter is 'a'.\n3. Incoming 'a' advances the position to 2.\n4. Return 2.",
+      "pythonWalkthrough": "1. For 'cat', position 1 means 'c' is already matched.\n2. The next wanted letter is 'a'.\n3. Incoming 'a' advances the position to 2.\n4. Return 2.",
+      "explanation": "Skipping a nonmatching letter preserves the chance to match the wanted letter later.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "word = \"cat\"\npos = 1\nletter = \"a\"\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "cat",
+        1,
+        "a"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "cat",
+        1,
+        "t"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "cat",
+        3,
+        "a"
+      ],
+      "want": 3
+    }
+  ]
+}

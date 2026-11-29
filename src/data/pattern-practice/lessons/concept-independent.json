@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Use the same counter factory to create two counters with independent starting values a and b. Call the first, then the second, then the first again. Return the three answers.\n\n**Examples**\n\n```text\na = 4\nb = 9\nOutput = [4, 9, 5]\n```\n\n```text\na = 0\nb = 0\nOutput = [0, 0, 1]\n```",
+  "solutions": [
+    {
+      "title": "Keep two counters independent",
+      "intuition": "Each call to a factory creates a separate place to store its captured state.",
+      "approach": "Call the factory twice, save both returned functions, and alternate the three calls in the requested order.",
+      "hints": [
+        "Which counter should notice that you called the first one?"
+      ],
+      "code": "function solve(a, b) {\n    function make(start) {\n        return function count() {\n            const value = start;\n            start++;\n            return value;\n        };\n    }\n    const first = make(a);\n    const second = make(b);\n    return [first(), second(), first()];\n}",
+      "pythonCode": "def solve(a, b):\n    def make(start):\n        def count():\n            nonlocal start\n            value = start\n            start += 1\n            return value\n        return count\n    first = make(a)\n    second = make(b)\n    return [first(), second(), first()]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep two counters independent\n    FUNCTION make a counter with its own starting value:\n        Return a function that advances this saved value after remembering the answer\n    Make one counter for each input\n    Call the first, the second, and the first again\n    Return those three results",
+        "python": "FUNCTION keep two counters independent\n    FUNCTION make a counter with its own starting value:\n        Return a function that advances this saved value after remembering the answer\n    Make one counter for each input\n    Call the first, the second, and the first again\n    Return those three results"
+      },
+      "walkthrough": "Start the counters at 4 and 9.\nThe first call returns 4 and advances only the first counter.\nThe second returns 9. The next first-counter call returns 5.\nReturn [4, 9, 5].",
+      "pythonWalkthrough": "Start the counters at 4 and 9.\nThe first call returns 4 and advances only the first counter.\nThe second returns 9. The next first-counter call returns 5.\nReturn [4, 9, 5].",
+      "explanation": "The first function can advance its own variable without changing what the second function will return.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 4\nb = 9\nOutput = [4, 9, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        9
+      ],
+      "want": [
+        4,
+        9,
+        5
+      ]
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        -1,
+        2
+      ],
+      "want": [
+        -1,
+        2,
+        0
+      ]
+    }
+  ]
+}

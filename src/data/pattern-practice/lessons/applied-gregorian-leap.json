@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given a Gregorian year from 1900 through 2399, return whether February has 29 days. A year divisible by four normally qualifies. A multiple of 100 qualifies only when it is also divisible by 400.\n\n**Examples**\n\n```text\nyear = 2000\nOutput = true\n```\n\n```text\nyear = 1900\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Decide whether February gets an extra day",
+      "intuition": "The four-year rule has two nested corrections. Whole centuries usually lose the leap day, except at multiples of four hundred.",
+      "approach": "If the year is divisible by four hundred, give it the extra day. If it is another century year, leave February unchanged. Otherwise return whether the regular four-year rule applies.",
+      "hints": [
+        "Test the most specific exception first."
+      ],
+      "code": "function solve(year) {\n    if (year % 400 === 0) return true;\n    if (year % 100 === 0) return false;\n    return year % 4 === 0;\n}",
+      "pythonCode": "def solve(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Decide whether February gets an extra day with year\n    If the year is divisible by four hundred, give it the extra day.\n    If it is another century year, leave February unchanged.\n    Otherwise return whether the regular four-year rule applies.",
+        "python": "FUNCTION Decide whether February gets an extra day with year\n    If the year is divisible by four hundred, give it the extra day.\n    If it is another century year, leave February unchanged.\n    Otherwise return whether the regular four-year rule applies."
+      },
+      "walkthrough": "1. The year 2000 is divisible by 400.\n2. The most specific exception applies. Return true.",
+      "pythonWalkthrough": "1. The year 2000 is divisible by 400.\n2. The most specific exception applies. Return true.",
+      "explanation": "February is the only month whose length depends on the year.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "year = 2000\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2000
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        1900
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        2024
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        2023
+      ],
+      "want": false
+    }
+  ]
+}

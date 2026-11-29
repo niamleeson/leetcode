@@ -1,0 +1,1531 @@
+[
+  {
+    "slug": "arrays-hashing",
+    "title": "Arrays & Hashing",
+    "tags": [
+      "array",
+      "hash-table",
+      "prefix-sum",
+      "counting",
+      "hash-function",
+      "boyer-moore-majority-vote-algorithm"
+    ],
+    "patterns": [
+      {
+        "slug": "membership-and-key-lookup",
+        "title": "Membership and key lookup",
+        "lessons": [
+          {
+            "source": "arrays-hashing--mark-one-integer-as-present",
+            "title": "Mark one integer as present"
+          },
+          {
+            "source": "arrays-hashing--find-the-first-repeated-integer",
+            "title": "Find the first repeated integer"
+          },
+          {
+            "source": "arrays-hashing--find-the-earlier-partner",
+            "title": "Find the earlier partner"
+          }
+        ],
+        "tags": [
+          "hash-table"
+        ],
+        "terms": [
+          "\\bhash set\\b"
+        ]
+      },
+      {
+        "slug": "count-occurrences",
+        "title": "Count occurrences",
+        "lessons": [
+          {
+            "source": "arrays-hashing--count-three-letter-frequencies",
+            "title": "Count three letter frequencies"
+          },
+          {
+            "source": "arrays-hashing--collect-keys-in-a-frequency-bucket",
+            "title": "Collect keys in a frequency bucket"
+          },
+          {
+            "source": "arrays-hashing--first-single-use-badge",
+            "title": "First single-use badge"
+          }
+        ],
+        "terms": [
+          "\\bfrequenc(?:y|ies)\\b|\\boccurrence counts?\\b"
+        ]
+      },
+      {
+        "slug": "prefix-totals-and-range-sums",
+        "title": "Prefix totals and range sums",
+        "lessons": [
+          {
+            "source": "dp-e29",
+            "title": "Add a window of counts"
+          },
+          {
+            "source": "linear-build-a-running-total-table",
+            "title": "Build a running total table"
+          },
+          {
+            "source": "arrays-hashing--subtract-two-prefix-totals",
+            "title": "Subtract two prefix totals"
+          },
+          {
+            "source": "arrays-hashing--count-matching-earlier-totals",
+            "title": "Count matching earlier totals"
+          }
+        ],
+        "tags": [
+          "prefix-sum"
+        ]
+      },
+      {
+        "slug": "track-changes-with-a-difference-array",
+        "title": "Track changes with a difference array",
+        "lessons": [
+          {
+            "source": "linear-read-each-adjacent-price-change",
+            "title": "Read each adjacent price change"
+          },
+          {
+            "source": "linear-rebuild-prices-from-daily-changes",
+            "title": "Rebuild prices from daily changes"
+          },
+          {
+            "source": "heap-priority-queue--record-a-trip-at-its-two-stops",
+            "title": "Record a trip at its two stops"
+          },
+          {
+            "source": "heap-priority-queue--check-a-route-from-its-stop-changes",
+            "title": "Check a route from its stop changes"
+          }
+        ],
+        "terms": [
+          "\\bdifference array\\b"
+        ]
+      },
+      {
+        "slug": "build-key-indexed-storage",
+        "title": "Build key-indexed storage",
+        "lessons": [
+          {
+            "source": "arrays-hashing--mark-one-integer-as-present",
+            "title": "Mark one integer as present"
+          },
+          {
+            "source": "arrays-hashing--send-a-key-to-one-bucket",
+            "title": "Send a key to one bucket"
+          },
+          {
+            "source": "arrays-hashing--add-a-key-to-an-occupied-bucket",
+            "title": "Add a key to an occupied bucket"
+          },
+          {
+            "source": "arrays-hashing--search-one-collision-bucket",
+            "title": "Search one collision bucket"
+          }
+        ],
+        "terms": [
+          "keys? (?:itself is a valid index|are already non-negative integers|can be indices)|direct addressing|\\bhash buckets?\\b|\\bcollision buckets?\\b|\\bseparate chaining\\b|\\bhash collisions?\\b"
+        ]
+      },
+      {
+        "slug": "majority-voting",
+        "title": "Majority voting",
+        "lessons": [
+          {
+            "source": "arrays-hashing--cast-one-cancellation-vote",
+            "title": "Cast one cancellation vote"
+          },
+          {
+            "source": "linear-keep-a-majority-candidate-after-cancellations",
+            "title": "Keep a majority candidate after cancellations"
+          }
+        ],
+        "tags": [
+          "boyer-moore-majority-vote-algorithm"
+        ],
+        "terms": [
+          "\\bmajority vot(?:e|ing)\\b"
+        ]
+      },
+      {
+        "slug": "compare-neighboring-entries",
+        "title": "Compare neighboring entries",
+        "terms": [
+          "\\b(?:adjacent|consecutive|neighboring) (?:pairs? of )?(?:elements|entries|values)\\b"
+        ],
+        "codeTerms": {
+          "python": "\\bpairwise\\("
+        },
+        "lessons": [
+          {
+            "source": "linear-compare-two-neighboring-readings",
+            "title": "Compare two neighboring readings"
+          },
+          {
+            "source": "linear-count-the-drops-between-readings",
+            "title": "Count the drops between readings"
+          },
+          {
+            "source": "linear-read-each-adjacent-price-change",
+            "title": "Read each adjacent price change"
+          }
+        ]
+      },
+      {
+        "slug": "track-the-smallest-and-largest",
+        "title": "Track the smallest and largest",
+        "terms": [
+          "\\bminimum and maximum values?\\b|\\bmaximum and minimum values?\\b"
+        ],
+        "codeTerms": {
+          "python": "\\b(?:min\\(([a-zA-Z_]\\w*)\\).{0,100}max\\(\\1\\)|max\\(([a-zA-Z_]\\w*)\\).{0,100}min\\(\\2\\))"
+        },
+        "lessons": [
+          {
+            "source": "linear-update-the-endpoints-of-a-range",
+            "title": "Update the endpoints of a range"
+          },
+          {
+            "source": "linear-find-the-spread-of-a-short-row",
+            "title": "Find the spread of a short row"
+          }
+        ]
+      },
+      {
+        "slug": "place-values-at-destination-indices",
+        "title": "Place values at destination indices",
+        "terms": [
+          "\\b(?:original|destination) (?:indices|index|positions?)\\b"
+        ],
+        "lessons": [
+          {
+            "source": "arrays-hashing--write-the-next-keeper",
+            "title": "Write the next keeper"
+          },
+          {
+            "source": "intervals--give-each-request-a-return-address",
+            "title": "Give each request a return address"
+          },
+          {
+            "source": "intervals--deliver-answers-to-their-original-slots",
+            "title": "Deliver answers to their original slots"
+          }
+        ]
+      },
+      {
+        "slug": "group-consecutive-equal-readings",
+        "title": "Group consecutive equal readings",
+        "terms": [
+          "\\brun.length encod|consecutive equal (?:values|elements)"
+        ],
+        "lessons": [
+          {
+            "source": "linear-compare-two-neighboring-readings",
+            "title": "Compare two neighboring readings"
+          },
+          {
+            "source": "linear-measure-one-run-of-equal-readings",
+            "title": "Measure one run of equal readings"
+          },
+          {
+            "source": "linear-expand-a-list-of-reading-runs",
+            "title": "Expand a list of reading runs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "strings",
+    "title": "Strings",
+    "tags": [
+      "string",
+      "string-matching",
+      "rolling-hash",
+      "z-algorithm",
+      "knuth-morris-pratt-algorithm",
+      "boyer-moore-string-search-algorithm",
+      "suffix-array",
+      "suffix-tree",
+      "suffix-automaton",
+      "aho-corasick-algorithm",
+      "manacher",
+      "palindromic-tree",
+      "lexicographically-minimal-string-rotation",
+      "lyndon-factorization",
+      "bracket-sequences",
+      "longest-common-subsequence"
+    ],
+    "patterns": [
+      {
+        "slug": "count-and-compare-letters",
+        "title": "Count and compare letters",
+        "lessons": [
+          {
+            "source": "arrays-hashing--count-three-letter-frequencies",
+            "title": "Count three letter frequencies"
+          },
+          {
+            "source": "sliding-window--shift-a-two-letter-frequency-window",
+            "title": "Shift a two-letter frequency window"
+          },
+          {
+            "source": "sliding-window--update-one-exactly-matched-count",
+            "title": "Update one exactly matched count"
+          }
+        ],
+        "terms": [
+          "\\bcharacter frequenc(?:y|ies)\\b|\\bfrequency of (?:each |the )?(?:letter|character)|\\bletter counts?\\b|\\bcount the occurrences of each character"
+        ]
+      },
+      {
+        "slug": "grow-or-test-a-palindrome",
+        "title": "Grow or test a palindrome",
+        "lessons": [
+          {
+            "source": "dp-142",
+            "title": "Check a one-letter or two-letter range"
+          },
+          {
+            "source": "dp-143",
+            "title": "Grow around a known inside"
+          },
+          {
+            "source": "two-pointers--test-a-remaining-mirror-range",
+            "title": "Test a remaining mirror range"
+          }
+        ],
+        "tags": [
+          "manacher",
+          "palindromic-tree"
+        ],
+        "terms": [
+          "\\bpalindrom(?:e|ic)\\b"
+        ]
+      },
+      {
+        "slug": "compare-string-prefixes",
+        "title": "Compare string prefixes",
+        "lessons": [
+          {
+            "source": "arrays-hashing--compare-one-prefix-column",
+            "title": "Compare one prefix column"
+          },
+          {
+            "source": "linear-find-a-shared-starting-word",
+            "title": "Find a shared starting word"
+          }
+        ],
+        "terms": [
+          "\\bcommon prefix\\b|compare column by column|prefix only ever shrinks"
+        ]
+      },
+      {
+        "slug": "match-a-substring",
+        "title": "Match a substring",
+        "lessons": [
+          {
+            "source": "linear-match-a-label-at-one-position",
+            "title": "Match a label at one position"
+          },
+          {
+            "source": "linear-find-every-matching-label-start",
+            "title": "Find every matching label start"
+          }
+        ],
+        "tags": [
+          "string-matching",
+          "boyer-moore-string-search-algorithm",
+          "aho-corasick-algorithm"
+        ],
+        "terms": [
+          "\\bsubstring match(?:es|ing)?\\b"
+        ]
+      },
+      {
+        "slug": "reuse-a-prefix-after-a-mismatch",
+        "title": "Reuse a prefix after a mismatch",
+        "lessons": [
+          {
+            "source": "linear-count-matching-letters-from-a-start",
+            "title": "Count matching letters from a start"
+          },
+          {
+            "source": "linear-find-the-overlap-a-label-can-reuse",
+            "title": "Find the overlap a label can reuse"
+          },
+          {
+            "source": "linear-extend-one-prefix-table-entry",
+            "title": "Extend one prefix table entry"
+          }
+        ],
+        "tags": [
+          "knuth-morris-pratt-algorithm"
+        ],
+        "terms": [
+          "\\bKMP\\b|\\bprefix function\\b"
+        ]
+      },
+      {
+        "slug": "reuse-a-z-prefix-match-box",
+        "title": "Reuse a Z prefix-match box",
+        "lessons": [
+          {
+            "source": "linear-count-matching-letters-from-a-start",
+            "title": "Count matching letters from a start"
+          },
+          {
+            "source": "linear-count-the-positions-still-inside-a-match",
+            "title": "Count the positions still inside a match"
+          },
+          {
+            "source": "linear-carry-one-z-match-into-the-next-position",
+            "title": "Carry one Z match into the next position"
+          }
+        ],
+        "tags": [
+          "z-algorithm"
+        ],
+        "terms": [
+          "\\bZ.function\\b"
+        ]
+      },
+      {
+        "slug": "rolling-fingerprints",
+        "title": "Rolling fingerprints",
+        "lessons": [
+          {
+            "source": "linear-read-one-two-digit-fingerprint",
+            "title": "Read one two-digit fingerprint"
+          },
+          {
+            "source": "linear-roll-a-two-digit-fingerprint",
+            "title": "Roll a two-digit fingerprint"
+          }
+        ],
+        "tags": [
+          "rolling-hash"
+        ],
+        "terms": [
+          "\\brolling hash\\b"
+        ]
+      },
+      {
+        "slug": "index-substring-starts-with-suffixes",
+        "title": "Index substring starts with suffixes",
+        "lessons": [
+          {
+            "source": "linear-list-the-suffixes-of-a-label",
+            "title": "List the suffixes of a label"
+          },
+          {
+            "source": "linear-order-suffix-starting-positions",
+            "title": "Order suffix starting positions"
+          }
+        ],
+        "tags": [
+          "suffix-array",
+          "suffix-tree",
+          "suffix-automaton"
+        ],
+        "terms": [
+          "\\bsuffix array\\b"
+        ]
+      },
+      {
+        "slug": "match-a-common-subsequence",
+        "title": "Match a common subsequence",
+        "lessons": [
+          {
+            "source": "dp-115",
+            "title": "Match two letters"
+          },
+          {
+            "source": "dp-116",
+            "title": "Locate two prefixes"
+          },
+          {
+            "source": "dp-117",
+            "title": "Match one letter against a word"
+          },
+          {
+            "source": "dp-118",
+            "title": "Extend a match"
+          },
+          {
+            "source": "dp-119",
+            "title": "Choose what to skip"
+          }
+        ],
+        "tags": [
+          "longest-common-subsequence"
+        ],
+        "terms": [
+          "\\bcommon subsequence\\b"
+        ]
+      },
+      {
+        "slug": "split-text-into-dictionary-words",
+        "title": "Split text into dictionary words",
+        "lessons": [
+          {
+            "source": "dp-133",
+            "title": "Cut a word once"
+          },
+          {
+            "source": "dp-134",
+            "title": "Choose the first piece"
+          },
+          {
+            "source": "dp-135",
+            "title": "Try every legal first word"
+          }
+        ],
+        "terms": [
+          "\\bword break\\b|\\bword segmentation\\b|\\b(?:split|segment|break).{0,40}dictionary words\\b"
+        ]
+      },
+      {
+        "slug": "parse-tokens-with-a-cursor",
+        "title": "Parse tokens with a cursor",
+        "terms": [
+          "\\b(?:parse|split) (?:the )?(?:sentence|path|string) (?:by |into |using )"
+        ],
+        "codeTerms": {
+          "python": "\\.split\\((?:\\)|['\\\"][, /:.\\-]['\\\"]\\))"
+        },
+        "lessons": [
+          {
+            "source": "linear-read-one-field-up-to-a-separator",
+            "title": "Read one field up to a separator"
+          },
+          {
+            "source": "linear-read-a-line-of-comma-separated-fields",
+            "title": "Read a line of comma-separated fields"
+          }
+        ]
+      },
+      {
+        "slug": "measure-consecutive-runs",
+        "title": "Measure consecutive runs",
+        "terms": [
+          "\\b(?:run.length encod|consecutive (?:equal|identical|repeating) (?:letters|characters)|groups? of consecutive (?:identical|equal|repeating) characters)"
+        ],
+        "codeTerms": {
+          "python": "\\bgroupby\\((?:s|word|text)\\)|\\bwhile\\s+(?:j|r|end)\\s*<[^:\\n]{0,50}(?:word|s|text)\\[(?:j|r|end)\\]\\s*==\\s*(?:word|s|text)\\["
+        },
+        "lessons": [
+          {
+            "source": "linear-measure-one-run-of-letters",
+            "title": "Measure one run of letters"
+          },
+          {
+            "source": "linear-write-down-the-letter-runs",
+            "title": "Write down the letter runs"
+          }
+        ]
+      },
+      {
+        "slug": "transform-and-rebuild-text",
+        "title": "Transform and rebuild text",
+        "terms": [
+          "\\b(?:string replacement|direct replacement)\\b"
+        ],
+        "codeTerms": {
+          "python": "\\.(?:replace|translate)\\(|['\"]{2}\\.join\\("
+        },
+        "lessons": [
+          {
+            "source": "linear-rewrite-one-print-symbol",
+            "title": "Rewrite one print symbol"
+          },
+          {
+            "source": "linear-rebuild-a-printed-message",
+            "title": "Rebuild a printed message"
+          }
+        ]
+      },
+      {
+        "slug": "compare-aligned-characters",
+        "title": "Compare aligned characters",
+        "terms": [
+          "\\bcorresponding characters\\b|\\bHamming distance\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-count-mismatched-letter-positions",
+            "title": "Count mismatched letter positions"
+          },
+          {
+            "source": "linear-compare-a-printed-code-with-blanks",
+            "title": "Compare a printed code with blanks"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "two-pointers",
+    "title": "Two Pointers",
+    "tags": [
+      "two-pointers",
+      "floyds-cycle-finding-algorithm"
+    ],
+    "patterns": [
+      {
+        "slug": "walk-inward-from-both-ends",
+        "title": "Walk inward from both ends",
+        "lessons": [
+          {
+            "source": "two-pointers--swap-the-two-ends",
+            "title": "Swap the two ends"
+          },
+          {
+            "source": "two-pointers--reverse-a-marked-interval",
+            "title": "Reverse a marked interval"
+          },
+          {
+            "source": "two-pointers--test-a-remaining-mirror-range",
+            "title": "Test a remaining mirror range"
+          }
+        ],
+        "terms": [
+          "\\bboth ends\\b|\\bopposite ends\\b|\\b(?:move|moving) (?:them |the pointers )?(?:towards? (?:the )?(?:middle|center|each other)|inward)"
+        ]
+      },
+      {
+        "slug": "search-for-pairs-in-sorted-order",
+        "title": "Search for pairs in sorted order",
+        "lessons": [
+          {
+            "source": "two-pointers--move-one-sorted-pair-pointer",
+            "title": "Move one sorted pair pointer"
+          },
+          {
+            "source": "two-pointers--move-past-a-pair-already-reported",
+            "title": "Move past a pair already reported"
+          },
+          {
+            "source": "two-pointers--count-ticket-price-offers",
+            "title": "Count ticket-price offers"
+          }
+        ],
+        "terms": [
+          "\\b(?:sorted (?:two.sum|pair)|two.sum on (?:a |the )?sorted|sorted array.{0,60}pair|pair sum|sum is (?:too (?:small|large)|less than the target))"
+        ]
+      },
+      {
+        "slug": "read-and-write-at-different-speeds",
+        "title": "Read and write at different speeds",
+        "lessons": [
+          {
+            "source": "linear-drop-the-zero-tickets",
+            "title": "Drop the zero tickets"
+          },
+          {
+            "source": "arrays-hashing--write-the-next-keeper",
+            "title": "Write the next keeper"
+          },
+          {
+            "source": "two-pointers--keep-one-copy-of-each-sorted-run",
+            "title": "Keep one copy of each sorted run"
+          },
+          {
+            "source": "linear-keep-one-unique-copy-with-a-write-pointer",
+            "title": "Keep one unique copy with a write pointer"
+          }
+        ],
+        "terms": [
+          "\\b(?:read (?:and |pointer.{0,25})write|write (?:pointer|index)|next write position|in.place compaction|in.place deduplication|next slot for a nonzero|overwrite the front)\\b"
+        ]
+      },
+      {
+        "slug": "merge-two-sorted-inputs",
+        "title": "Merge two sorted inputs",
+        "lessons": [
+          {
+            "source": "linked-list--choose-the-next-merge-node",
+            "title": "Choose the next merge node"
+          },
+          {
+            "source": "linear-merge-two-short-sorted-rows",
+            "title": "Merge two short sorted rows"
+          },
+          {
+            "source": "two-pointers--choose-the-next-value-from-the-back",
+            "title": "Choose the next value from the back"
+          },
+          {
+            "source": "two-pointers--write-one-merged-value-without-overwriting-input",
+            "title": "Write one merged value without overwriting input"
+          }
+        ],
+        "terms": [
+          "\\bmerge from the (?:back|front)\\b|\\bmerg(?:e|ing) (?:the |two |both |these )*(?:sorted|ordered) (?:arrays|lists|halves|sequences)\\b"
+        ]
+      },
+      {
+        "slug": "match-a-subsequence-with-two-forward-scans",
+        "title": "Match a subsequence with two forward scans",
+        "lessons": [
+          {
+            "source": "linear-advance-a-wanted-letter-pointer-once",
+            "title": "Advance a wanted-letter pointer once"
+          },
+          {
+            "source": "linear-read-a-message-in-order",
+            "title": "Read a message in order"
+          }
+        ],
+        "terms": [
+          "\\bsubsequence judgment\\b|\\bsubsequence check\\b|whether.{0,30}is a subsequence"
+        ]
+      },
+      {
+        "slug": "fast-and-slow-walkers",
+        "title": "Fast and slow walkers",
+        "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
+          {
+            "source": "linked-list--move-one-walker-twice",
+            "title": "Move one walker twice"
+          },
+          {
+            "source": "linear-meet-after-one-fast-and-slow-turn",
+            "title": "Meet after one fast and slow turn"
+          },
+          {
+            "source": "linear-find-a-cycle-with-two-walkers",
+            "title": "Find a cycle with two walkers"
+          }
+        ],
+        "tags": [
+          "floyds-cycle-finding-algorithm"
+        ],
+        "terms": [
+          "\\b(?:fast and slow|slow and fast|tortoise and hare|fast pointer|slow pointer)\\b"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sliding-window",
+    "title": "Sliding Window",
+    "tags": [
+      "sliding-window"
+    ],
+    "patterns": [
+      {
+        "slug": "maintain-a-fixed-width-window",
+        "title": "Maintain a fixed-width window",
+        "lessons": [
+          {
+            "source": "sliding-window--mark-the-entries-in-one-window",
+            "title": "Mark the entries in one window"
+          },
+          {
+            "source": "sliding-window--slide-a-window-sum-one-place",
+            "title": "Slide a window sum one place"
+          },
+          {
+            "source": "linear-find-the-cheapest-plain-shift",
+            "title": "Find the cheapest plain shift"
+          },
+          {
+            "source": "sliding-window--cheapest-inspection-shift",
+            "title": "Cheapest inspection shift"
+          }
+        ],
+        "terms": [
+          "\\bfixed.(?:length|size|width)\\b|\\bwindow of (?:length|size|width)\\b"
+        ]
+      },
+      {
+        "slug": "shrink-a-window-to-restore-a-condition",
+        "title": "Grow and shrink a variable-width window",
+        "lessons": [
+          {
+            "source": "arrays-hashing--count-three-letter-frequencies",
+            "title": "Count three letter frequencies"
+          },
+          {
+            "source": "linear-count-live-designs-after-one-removal",
+            "title": "Count live designs after one removal"
+          },
+          {
+            "source": "linear-trim-one-three-design-window",
+            "title": "Trim one three-design window"
+          },
+          {
+            "source": "sliding-window--longest-two-design-streak",
+            "title": "Longest two-design streak"
+          },
+          {
+            "source": "sliding-window--shrink-a-qualifying-positive-sum",
+            "title": "Shrink a qualifying positive sum"
+          }
+        ],
+        "terms": [
+          "\\bshrink(?:ing)? (?:the |our |this )?window\\b|\\bcontract(?:ing)? the window\\b|\\bshrink (?:from |on )the left\\b"
+        ]
+      },
+      {
+        "slug": "maintain-character-counts-while-sliding",
+        "title": "Maintain character counts while sliding",
+        "lessons": [
+          {
+            "source": "arrays-hashing--count-three-letter-frequencies",
+            "title": "Count three letter frequencies"
+          },
+          {
+            "source": "sliding-window--shift-a-two-letter-frequency-window",
+            "title": "Shift a two-letter frequency window"
+          },
+          {
+            "source": "sliding-window--update-one-exactly-matched-count",
+            "title": "Update one exactly matched count"
+          },
+          {
+            "source": "sliding-window--slide-the-exact-match-score-across-two-letters",
+            "title": "Slide the exact-match score across two letters"
+          }
+        ],
+        "terms": [
+          "\\b(?:character|letter) frequenc(?:y|ies)\\b|\\bfrequency (?:counter|map|table|array)\\b|\\bfrequency of (?:each|the) character"
+        ]
+      },
+      {
+        "slug": "maintain-extrema-with-a-deque",
+        "title": "Maintain extrema with a deque",
+        "lessons": [
+          {
+            "title": "Mark the entries in one window",
+            "source": "sliding-window--mark-the-entries-in-one-window"
+          },
+          {
+            "source": "sliding-window--expire-a-maximum-candidate",
+            "title": "Expire a maximum candidate"
+          },
+          {
+            "source": "sliding-window--discard-a-dominated-maximum",
+            "title": "Discard a dominated maximum"
+          },
+          {
+            "source": "sliding-window--update-both-ends-of-a-maximum-deque",
+            "title": "Update both ends of a maximum deque"
+          }
+        ],
+        "tags": [
+          "monotonic-queue"
+        ],
+        "terms": [
+          "\\bmonotoni(?:c|cally) (?:queue|deque)\\b"
+        ]
+      },
+      {
+        "slug": "find-a-window-by-binary-search",
+        "title": "Find a window by binary search",
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          },
+          {
+            "source": "binary-search--find-the-first-passing-test",
+            "title": "Find the first passing test"
+          },
+          {
+            "source": "sliding-window--choose-between-neighboring-closest-windows",
+            "title": "Choose between neighboring closest windows"
+          },
+          {
+            "source": "sliding-window--keep-one-possible-first-passing-window",
+            "title": "Keep one possible first passing window"
+          },
+          {
+            "source": "sliding-window--find-the-first-window-that-can-stay",
+            "title": "Find the first window that can stay"
+          }
+        ],
+        "tags": [
+          "binary-search"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "stack",
+    "title": "Stack",
+    "tags": [
+      "stack",
+      "monotonic-stack",
+      "bracket-sequences"
+    ],
+    "patterns": [
+      {
+        "slug": "monotonic-stack",
+        "title": "Monotonic stack",
+        "lessons": [
+          {
+            "source": "stack--write-a-wait-time-for-one-earlier-day",
+            "title": "Write a wait time for one earlier day"
+          },
+          {
+            "source": "stack--resolve-the-cooler-days-on-top",
+            "title": "Resolve the cooler days on top"
+          },
+          {
+            "source": "stack--extend-a-price-span-by-one-block",
+            "title": "Extend a price span by one block"
+          }
+        ],
+        "tags": [
+          "monotonic-stack"
+        ],
+        "terms": [
+          "\\bmonotonic stack\\b"
+        ]
+      },
+      {
+        "slug": "match-nested-brackets",
+        "title": "Match nested brackets",
+        "lessons": [
+          {
+            "source": "stack--match-one-closing-bracket",
+            "title": "Match one closing bracket"
+          },
+          {
+            "source": "linear-check-a-nested-bracket-note",
+            "title": "Check a nested bracket note"
+          }
+        ],
+        "tags": [
+          "bracket-sequences"
+        ],
+        "terms": [
+          "\\b(?:matching bracket|matching parenthes|unmatched opening|opening bracket|opening parenthes)"
+        ]
+      },
+      {
+        "slug": "evaluate-a-stack-of-operands",
+        "title": "Evaluate a stack of operands",
+        "lessons": [
+          {
+            "source": "stack--undo-the-newest-score",
+            "title": "Undo the newest score"
+          },
+          {
+            "source": "stack--build-a-score-from-the-top-two",
+            "title": "Build a score from the top two"
+          },
+          {
+            "source": "stack--apply-one-subtraction-token",
+            "title": "Apply one subtraction token"
+          }
+        ],
+        "terms": [
+          "\\b(?:operand|postfix|reverse polish)\\b"
+        ]
+      },
+      {
+        "slug": "keep-unfinished-work-on-a-stack",
+        "title": "Keep unfinished work on a stack",
+        "lessons": [
+          {
+            "source": "trees--read-the-children-of-one-node",
+            "title": "Read the children of one node"
+          },
+          {
+            "source": "trees--place-the-parent-in-traversal-order",
+            "title": "Place the parent in traversal order"
+          },
+          {
+            "source": "trees--schedule-children-for-left-first-visits",
+            "title": "Schedule children for left-first visits"
+          }
+        ],
+        "tags": [
+          "depth-first-search"
+        ],
+        "terms": [
+          "\\bexplicit stack\\b|\\biterative (?:DFS|traversal)\\b"
+        ]
+      },
+      {
+        "slug": "implement-a-queue-using-stacks",
+        "title": "Implement a queue using stacks",
+        "lessons": [
+          {
+            "source": "stack--undo-the-newest-score",
+            "title": "Undo the newest score"
+          },
+          {
+            "source": "stack--turn-arrivals-into-departures",
+            "title": "Turn arrivals into departures"
+          },
+          {
+            "source": "stack--choose-when-a-queue-may-transfer-arrivals",
+            "title": "Choose when a queue may transfer arrivals"
+          }
+        ],
+        "terms": [
+          "\\bqueue using stacks?\\b|\\bqueue is FIFO, so one stack\\b|one stack.{0,80}enqueue.{0,80}dequeue"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "queue",
+    "title": "Queue",
+    "tags": [
+      "queue",
+      "monotonic-queue",
+      "breadth-first-search",
+      "0-1-bfs"
+    ],
+    "patterns": [
+      {
+        "slug": "breadth-first-frontiers",
+        "title": "Breadth-first frontiers",
+        "lessons": [
+          {
+            "source": "graphs--list-the-outgoing-neighbors",
+            "title": "List the outgoing neighbors"
+          },
+          {
+            "source": "graphs--discover-neighbors-from-one-popped-vertex",
+            "title": "Discover neighbors from one popped vertex"
+          },
+          {
+            "source": "graphs--expand-one-bfs-layer",
+            "title": "Expand one BFS layer"
+          },
+          {
+            "source": "graphs--spread-rot-for-exactly-one-minute",
+            "title": "Spread rot for exactly one minute"
+          }
+        ],
+        "tags": [
+          "breadth-first-search",
+          "0-1-bfs"
+        ]
+      },
+      {
+        "slug": "serve-arrivals-in-fifo-order",
+        "title": "Serve arrivals in FIFO order",
+        "lessons": [
+          {
+            "source": "linear-read-the-oldest-ticket",
+            "title": "Read the oldest ticket"
+          },
+          {
+            "source": "linear-record-the-order-tickets-leave",
+            "title": "Record the order tickets leave"
+          },
+          {
+            "source": "linked-list--serve-the-next-waiting-customer",
+            "title": "Serve the next waiting customer"
+          }
+        ],
+        "terms": [
+          "\\bFIFO\\b|\\bfirst.in.first.out\\b|in a queue and pop from the front|front student|\\bdequeu(?:e|ed|ing)\\b|\\bqueues? (?:to |that )?(?:simulate|store|track) (?:the )?(?:order|customers|requests|arrivals|people)\\b"
+        ]
+      },
+      {
+        "slug": "reuse-slots-in-a-circular-queue",
+        "title": "Reuse slots in a circular queue",
+        "lessons": [
+          {
+            "source": "linear-advance-one-slot-on-a-ring",
+            "title": "Advance one slot on a ring"
+          },
+          {
+            "source": "linked-list--wrap-the-queue-s-insertion-slot",
+            "title": "Wrap the queue’s insertion slot"
+          },
+          {
+            "source": "linked-list--remove-a-rider-from-a-circular-queue",
+            "title": "Remove a rider from a circular queue"
+          },
+          {
+            "source": "linked-list--read-the-ends-after-reusing-a-queue-slot",
+            "title": "Read the ends after reusing a queue slot"
+          }
+        ],
+        "terms": [
+          "\\b(?:circular|ring) (?:array|queue|buffer|deque)\\b"
+        ]
+      },
+      {
+        "slug": "discard-dominated-deque-entries",
+        "title": "Discard dominated deque entries",
+        "lessons": [
+          {
+            "title": "Mark the entries in one window",
+            "source": "sliding-window--mark-the-entries-in-one-window"
+          },
+          {
+            "source": "sliding-window--expire-a-maximum-candidate",
+            "title": "Expire a maximum candidate"
+          },
+          {
+            "source": "sliding-window--discard-a-dominated-maximum",
+            "title": "Discard a dominated maximum"
+          },
+          {
+            "source": "sliding-window--update-both-ends-of-a-maximum-deque",
+            "title": "Update both ends of a maximum deque"
+          }
+        ],
+        "tags": [
+          "monotonic-queue"
+        ],
+        "terms": [
+          "\\bmonotonic (?:queue|deque)\\b"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "linked-list",
+    "title": "Linked List",
+    "tags": [
+      "linked-list",
+      "doubly-linked-list",
+      "floyds-cycle-finding-algorithm"
+    ],
+    "patterns": [
+      {
+        "slug": "traverse-a-chain",
+        "title": "Traverse a chain",
+        "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
+          {
+            "source": "linked-list--read-a-chain-until-it-ends",
+            "title": "Read a chain until it ends"
+          }
+        ],
+        "terms": [
+          "\\b(?:traverse|traversing|walk|scan) (?:both |the |each )?(?:linked )?lists?\\b|\\bnext pointer\\b"
+        ]
+      },
+      {
+        "slug": "reverse-links",
+        "title": "Reverse links",
+        "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
+          {
+            "source": "linked-list--reverse-one-arrow-without-losing-the-rest",
+            "title": "Reverse one arrow without losing the rest"
+          },
+          {
+            "source": "linear-reverse-all-arrows-in-a-tiny-chain",
+            "title": "Reverse all arrows in a tiny chain"
+          },
+          {
+            "source": "linked-list--reconnect-a-reversed-segment",
+            "title": "Reconnect a reversed segment"
+          }
+        ],
+        "terms": [
+          "\\b(?:head insertion method|list reversal)\\b|\\brevers(?:e|ing) (?:the |a |each |every |this )?(?:linked list|list|second half|links?|nodes?|group|sublist|chain)\\b"
+        ]
+      },
+      {
+        "slug": "detect-cycles-with-two-walkers",
+        "title": "Detect cycles with two walkers",
+        "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
+          {
+            "source": "linked-list--move-one-walker-twice",
+            "title": "Move one walker twice"
+          },
+          {
+            "source": "linear-meet-after-one-fast-and-slow-turn",
+            "title": "Meet after one fast and slow turn"
+          },
+          {
+            "source": "linear-find-a-cycle-with-two-walkers",
+            "title": "Find a cycle with two walkers"
+          }
+        ],
+        "tags": [
+          "floyds-cycle-finding-algorithm"
+        ],
+        "terms": [
+          "\\bcycle detection\\b|\\bdetect (?:a |the )?cycle\\b|\\bcycle entry\\b"
+        ]
+      },
+      {
+        "slug": "maintain-a-gap-between-walkers",
+        "title": "Maintain a gap between walkers",
+        "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
+          {
+            "source": "linked-list--preserve-a-fixed-gap",
+            "title": "Preserve a fixed gap"
+          },
+          {
+            "source": "linked-list--set-the-gap-before-deleting-from-the-end",
+            "title": "Set the gap before deleting from the end"
+          },
+          {
+            "source": "linked-list--bypass-the-node-after-a-predecessor",
+            "title": "Bypass the node after a predecessor"
+          }
+        ],
+        "terms": [
+          "\\bfixed gap\\b|\\bgap between the two pointers\\b|\\bahead of the slow pointer"
+        ]
+      },
+      {
+        "slug": "relink-a-doubly-linked-list",
+        "title": "Relink a doubly linked list",
+        "lessons": [
+          {
+            "source": "linear-find-the-two-neighbors-of-a-node",
+            "title": "Find the two neighbors of a node"
+          },
+          {
+            "source": "linked-list--detach-a-node-between-two-sentinels",
+            "title": "Detach a node between two sentinels"
+          },
+          {
+            "source": "linked-list--attach-a-node-beside-the-recent-sentinel",
+            "title": "Attach a node beside the recent sentinel"
+          },
+          {
+            "source": "linked-list--make-a-cache-key-most-recent",
+            "title": "Make a cache key most recent"
+          }
+        ],
+        "tags": [
+          "doubly-linked-list"
+        ]
+      },
+      {
+        "slug": "merge-sorted-chains",
+        "title": "Merge sorted chains",
+        "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
+          {
+            "source": "linked-list--choose-the-next-merge-node",
+            "title": "Choose the next merge node"
+          },
+          {
+            "source": "linked-list--splice-the-first-winning-head",
+            "title": "Splice the first winning head"
+          }
+        ],
+        "tags": [
+          "merge-sort"
+        ],
+        "terms": [
+          "\\bmerg(?:e|ing) (?:two |the |k |both )*sorted (?:linked )?lists\\b"
+        ]
+      },
+      {
+        "slug": "splice-the-links-around-a-node",
+        "title": "Splice the links around a node",
+        "terms": [
+          "\\b(?:insert|remove|delete) (?:a |the )?node (?:after|before|from|between)"
+        ],
+        "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
+          {
+            "source": "linked-list--bypass-the-node-after-a-predecessor",
+            "title": "Bypass the node after a predecessor"
+          },
+          {
+            "source": "linked-list--reconnect-a-reversed-segment",
+            "title": "Reconnect a reversed segment"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sorting",
+    "title": "Sorting",
+    "tags": [
+      "sorting",
+      "sort",
+      "merge-sort",
+      "quicksort",
+      "quickselect",
+      "bubble-sort",
+      "counting-sort",
+      "bucket-sort",
+      "radix-sort",
+      "timsort",
+      "tournament-sort"
+    ],
+    "patterns": [
+      {
+        "slug": "order-records-by-keys-and-tie-breaks",
+        "title": "Order records by keys and tie-breaks",
+        "lessons": [
+          {
+            "source": "linear-choose-the-earlier-delivery-label",
+            "title": "Choose the earlier delivery label"
+          },
+          {
+            "source": "linear-put-jobs-into-arrival-order",
+            "title": "Put jobs into arrival order"
+          },
+          {
+            "source": "intervals--give-each-request-a-return-address",
+            "title": "Give each request a return address"
+          }
+        ],
+        "terms": [
+          "\\bcustom sort(?:ing)?\\b|\\bsort (?:by|in order of)\\b|\\bsort.{0,35}(?:tie.break|break ties)\\b"
+        ]
+      },
+      {
+        "slug": "merge-sorted-runs",
+        "title": "Merge sorted runs",
+        "lessons": [
+          {
+            "source": "linked-list--choose-the-next-merge-node",
+            "title": "Choose the next merge node"
+          },
+          {
+            "source": "linear-merge-two-short-sorted-rows",
+            "title": "Merge two short sorted rows"
+          },
+          {
+            "source": "two-pointers--choose-the-next-value-from-the-back",
+            "title": "Choose the next value from the back"
+          },
+          {
+            "source": "two-pointers--write-one-merged-value-without-overwriting-input",
+            "title": "Write one merged value without overwriting input"
+          }
+        ],
+        "tags": [
+          "merge-sort",
+          "timsort"
+        ],
+        "terms": [
+          "\\bmerge sort\\b"
+        ]
+      },
+      {
+        "slug": "count-or-bucket-equal-keys",
+        "title": "Count or bucket equal keys",
+        "lessons": [
+          {
+            "source": "linear-collect-the-digits-by-bin",
+            "title": "Collect the digits by bin"
+          },
+          {
+            "source": "linear-rebuild-sorted-digits-from-bins",
+            "title": "Rebuild sorted digits from bins"
+          },
+          {
+            "source": "arrays-hashing--collect-keys-in-a-frequency-bucket",
+            "title": "Collect keys in a frequency bucket"
+          }
+        ],
+        "tags": [
+          "counting-sort",
+          "bucket-sort"
+        ],
+        "terms": [
+          "\\b(?:counting|bucket) sort\\b"
+        ]
+      },
+      {
+        "slug": "partition-around-a-pivot",
+        "title": "Partition around a pivot",
+        "lessons": [
+          {
+            "source": "linear-place-values-around-a-pivot",
+            "title": "Place values around a pivot"
+          },
+          {
+            "source": "heap-priority-queue--locate-a-descending-rank-in-ascending-order",
+            "title": "Locate a descending rank in ascending order"
+          },
+          {
+            "source": "heap-priority-queue--choose-the-remaining-partition",
+            "title": "Choose the remaining partition"
+          }
+        ],
+        "tags": [
+          "quicksort",
+          "quickselect"
+        ],
+        "terms": [
+          "\\b(?:partition around|partitioning around|partitioned around) (?:a |the )?pivot\\b|\\b(?:quickselect|quicksort)\\b"
+        ]
+      },
+      {
+        "slug": "order-values-with-a-heap",
+        "title": "Order values with a heap",
+        "lessons": [
+          {
+            "source": "heap-priority-queue--read-the-smallest-heap-value",
+            "title": "Read the smallest heap value"
+          },
+          {
+            "source": "heap-priority-queue--find-a-heap-node-s-relatives",
+            "title": "Find a heap node’s relatives"
+          },
+          {
+            "source": "arrays-hashing--choose-the-larger-heap-child",
+            "title": "Choose the larger heap child"
+          },
+          {
+            "source": "arrays-hashing--sink-the-root-through-a-max-heap",
+            "title": "Sink the root through a max heap"
+          },
+          {
+            "source": "arrays-hashing--choose-a-safe-bottom-up-heap-repair-order",
+            "title": "Choose a safe bottom-up heap repair order"
+          },
+          {
+            "source": "arrays-hashing--seal-one-maximum-outside-the-active-heap",
+            "title": "Seal one maximum outside the active heap"
+          }
+        ],
+        "tags": [
+          "heap-priority-queue"
+        ],
+        "terms": [
+          "\\bheap.?sort\\b"
+        ]
+      },
+      {
+        "slug": "settle-values-with-adjacent-swaps",
+        "title": "Settle values with adjacent swaps",
+        "lessons": [
+          {
+            "source": "linear-move-the-larger-neighbor-right",
+            "title": "Move the larger neighbor right"
+          },
+          {
+            "source": "linear-settle-one-largest-value-per-pass",
+            "title": "Settle one largest value per pass"
+          }
+        ],
+        "tags": [
+          "bubble-sort"
+        ],
+        "terms": [
+          "\\bbubble sort\\b"
+        ]
+      },
+      {
+        "slug": "stable-digit-passes",
+        "title": "Stable digit passes",
+        "lessons": [
+          {
+            "source": "linear-read-a-selected-decimal-place",
+            "title": "Read a selected decimal place"
+          },
+          {
+            "source": "linear-group-tickets-by-one-decimal-place",
+            "title": "Group tickets by one decimal place"
+          },
+          {
+            "source": "linear-sort-two-digit-tickets-in-two-passes",
+            "title": "Sort two-digit tickets in two passes"
+          }
+        ],
+        "tags": [
+          "radix-sort"
+        ],
+        "terms": [
+          "\\bradix sort\\b"
+        ]
+      },
+      {
+        "slug": "check-neighbors-after-sorting",
+        "title": "Check neighbors after sorting",
+        "terms": [
+          "\\b(?:after sorting|sort(?:ed)? (?:the |this )?(?:array|values)).{0,70}(?:adjacent|neighboring|consecutive)\\b"
+        ],
+        "codeTerms": {
+          "python": "\\b(\\w+)\\.sort\\(\\)[\\s\\S]{0,800}\\bpairwise\\(\\1\\)"
+        },
+        "lessons": [
+          {
+            "source": "linear-compare-two-neighboring-readings",
+            "title": "Compare two neighboring readings"
+          },
+          {
+            "source": "linear-read-each-adjacent-price-change",
+            "title": "Read each adjacent price change"
+          },
+          {
+            "source": "linear-find-the-closest-gap-after-sorting",
+            "title": "Find the closest gap after sorting"
+          }
+        ]
+      },
+      {
+        "slug": "read-rank-positions-after-sorting",
+        "title": "Read rank positions after sorting",
+        "terms": [
+          "\\b(?:sorting|sort the array).{0,60}\\b(?:median|k.th (?:smallest|largest))\\b"
+        ],
+        "lessons": [
+          {
+            "source": "heap-priority-queue--locate-a-descending-rank-in-ascending-order",
+            "title": "Locate a descending rank in ascending order"
+          },
+          {
+            "source": "linear-read-a-middle-ticket-after-sorting",
+            "title": "Read a middle ticket after sorting"
+          }
+        ]
+      },
+      {
+        "slug": "holes-in-an-ordered-span",
+        "title": "Use the gaps between ordered positions",
+        "lessons": [
+          {
+            "source": "structure-stone-gaps",
+            "title": "Count the holes between three stones"
+          },
+          {
+            "source": "structure-stone-one-move",
+            "title": "Decide if one stone move suffices"
+          }
+        ],
+        "terms": []
+      }
+    ]
+  }
+]

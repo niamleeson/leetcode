@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given current bits a and b and the required first bit goal, repair a, leaving b available for later. You can raise one bit or clear a pair 11 to 00. Return [fewest moves to repair a, new b]. If a already matches goal, do nothing.\n\n**Examples**\n\n```text\na = 1\nb = 0\ngoal = 0\nOutput = [2, 0]\n```\n\n```text\na = 0\nb = 1\ngoal = 1\nOutput = [1, 1]\n```",
+  "solutions": [
+    {
+      "title": "Repair the first bit of a two-bit window",
+      "intuition": "An already-correct first bit needs no work. A required increase stands alone. A required decrease must use the pair rule.",
+      "hints": [
+        "Which mismatch can you fix without touching the neighbor?"
+      ],
+      "approach": "Handle a match or a single-bit increase first. For a decrease, prepare the neighbor if necessary before clearing the pair.",
+      "explanation": "Finishing the earliest mismatch exposes a new neighbor state for the next window.",
+      "code": "function solve(a, b, goal) {\n    if (a === goal) return [0, b];\n    if (a === 0) return [1, b];\n    if (b === 1) return [1, 0];\n    return [2, 0];\n}",
+      "pythonCode": "def solve(a, b, goal):\n    if a == goal:\n        return [0, b]\n    if a == 0:\n        return [1, b]\n    if b == 1:\n        return [1, 0]\n    return [2, 0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION repair the first bit of a two-bit window\n    If the first bit matches, keep the neighbor and spend no moves.\n    If the first bit must rise, raise it and keep the neighbor.\n    If the first bit must fall:\n        Count a preparation move only when the neighbor is zero.\n        Clear the pair and report the neighbor as zero.",
+        "python": "FUNCTION repair the first bit of a two-bit window\n    If the first bit matches, keep the neighbor and spend no moves.\n    If the first bit must rise, raise it and keep the neighbor.\n    If the first bit must fall:\n        Count a preparation move only when the neighbor is zero.\n        Clear the pair and report the neighbor as zero."
+      },
+      "walkthrough": "The bits are 10 and the first must be 0.\nRaise the neighbor to form 11. Clear the pair to form 00.\nThe first bit is repaired in two moves and the neighbor is now 0. Return [2, 0].",
+      "pythonWalkthrough": "The bits are 10 and the first must be 0.\nRaise the neighbor to form 11. Clear the pair to form 00.\nThe first bit is repaired in two moves and the neighbor is now 0. Return [2, 0].",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 1\nb = 0\ngoal = 0\nOutput = [2, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        0,
+        0
+      ],
+      "want": [
+        2,
+        0
+      ]
+    },
+    {
+      "args": [
+        0,
+        1,
+        1
+      ],
+      "want": [
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ]
+}

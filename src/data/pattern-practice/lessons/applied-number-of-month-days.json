@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Given a month numbered 1 through 12 and a boolean indicating a leap year, return the number of days in the month.\n\n**Examples**\n\n```text\nmonth = 2\nleap = true\nOutput = 29\n```\n\n```text\nmonth = 2\nleap = false\nOutput = 28\n```",
+  "solutions": [
+    {
+      "title": "Look up a month in an ordinary or leap year",
+      "intuition": "Only February needs a correction to the ordinary month-length table.",
+      "approach": "If this is February in a leap year, return twenty-nine days. Otherwise look up the selected month in the ordinary month-length table. Return its number of days.",
+      "hints": [
+        "Month one should access the first table entry."
+      ],
+      "code": "function solve(month, leap) {\n    if (month === 2 && leap) return 29;\n    const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\n    return days[month - 1];\n}",
+      "pythonCode": "def solve(month, leap):\n    if month == 2 and leap:\n        return 29\n    days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n    return days[month - 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Look up a month in an ordinary or leap year with month, leap\n    If this is February in a leap year, return twenty-nine days.\n    Otherwise look up the selected month in the ordinary month-length table.\n    Return its number of days.",
+        "python": "FUNCTION Look up a month in an ordinary or leap year with month, leap\n    If this is February in a leap year, return twenty-nine days.\n    Otherwise look up the selected month in the ordinary month-length table.\n    Return its number of days."
+      },
+      "walkthrough": "1. Month 2 is February.\n2. The leap-year flag is true. Return 29.",
+      "pythonWalkthrough": "1. Month 2 is February.\n2. The leap-year flag is true. Return 29.",
+      "explanation": "A one-based month number selects the corresponding entry in a fixed twelve-entry table.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "month = 2\nleap = true\nOutput = 29"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        true
+      ],
+      "want": 29
+    },
+    {
+      "args": [
+        2,
+        false
+      ],
+      "want": 28
+    },
+    {
+      "args": [
+        4,
+        true
+      ],
+      "want": 30
+    },
+    {
+      "args": [
+        12,
+        false
+      ],
+      "want": 31
+    }
+  ]
+}

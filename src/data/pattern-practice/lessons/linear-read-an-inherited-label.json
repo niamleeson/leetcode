@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Every badge inherits the label member from a shared badge type. If override is a string, set that badge’s own label to it. If override is null, leave the badge alone. Return the visible label.\n\n**Examples**\n\n```text\noverride = null\nOutput = \"member\"\n```\n\n```text\noverride = \"guest\"\nOutput = \"guest\"\n```",
+  "solutions": [
+    {
+      "title": "Read an inherited label",
+      "intuition": "Property lookup checks the badge itself before following its shared prototype or class.",
+      "approach": "Define the shared label, create a badge and optionally set an instance label, then read it.",
+      "hints": [
+        "Does an empty string count as an explicitly supplied label?"
+      ],
+      "code": "function solve(override) {\n    const badgeType = { label: 'member' };\n    const badge = Object.create(badgeType);\n    if (override !== null) badge.label = override;\n    return badge.label;\n}",
+      "pythonCode": "def solve(override):\n    class Badge:\n        label = 'member'\n    badge = Badge()\n    if override is not None:\n        badge.label = override\n    return badge.label",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read an inherited label\n    Give the shared badge type the label member\n    Create a badge with that type\n    If an override was supplied, give this badge its own label\n    Read the first label found on the badge or its shared type",
+        "python": "FUNCTION read an inherited label\n    Give the shared badge type the label member\n    Create a badge with that type\n    If an override was supplied, give this badge its own label\n    Read the first label found on the badge or its shared type"
+      },
+      "walkthrough": "1. With override null, the badge has no label of its own.\n2. Lookup reaches the shared type and reads 'member'.\n3. Return 'member'.",
+      "pythonWalkthrough": "1. With override null, the badge has no label of its own.\n2. Lookup reaches the shared type and reads 'member'.\n3. Return 'member'.",
+      "explanation": "An own value shadows the shared default. JavaScript uses its prototype chain; Python uses instance and class lookup.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "override = null\nOutput = \"member\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        null
+      ],
+      "want": "member"
+    },
+    {
+      "args": [
+        "guest"
+      ],
+      "want": "guest"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": ""
+    }
+  ]
+}

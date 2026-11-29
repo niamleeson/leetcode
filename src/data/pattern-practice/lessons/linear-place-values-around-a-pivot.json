@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "Arrange the values from nums into a smaller-than-pivot group, an equal group, then a greater group. Preserve original order within each group.\n\n**Examples**\n\n```text\nnums = [4, 2, 3, 2]\npivot = 3\nOutput = [2, 2, 3, 4]\n```\n\n```text\nnums = [5, 1, 4, 2]\npivot = 3\nOutput = [1, 2, 5, 4]\n```",
+  "solutions": [
+    {
+      "title": "Place values around a pivot",
+      "intuition": "Comparing a value to one pivot identifies the only group it belongs in.",
+      "approach": "Append values to three buckets and concatenate the buckets in order.",
+      "hints": [
+        "Should repeated copies of the pivot appear on both sides?"
+      ],
+      "code": "function solve(nums, pivot) {\n    const lower = [], equal = [], higher = [];\n    for (const n of nums) {\n        if (n < pivot) lower.push(n);\n        else if (n > pivot) higher.push(n);\n        else equal.push(n);\n    }\n    return lower.concat(equal, higher);\n}",
+      "pythonCode": "def solve(nums, pivot):\n    lower, equal, higher = [], [], []\n    for n in nums:\n        if n < pivot:\n            lower.append(n)\n        elif n > pivot:\n            higher.append(n)\n        else:\n            equal.append(n)\n    return lower + equal + higher",
+      "englishPseudocode": {
+        "javascript": "FUNCTION place values around a pivot\n    Prepare three empty groups\n    For every value:\n        Put it in the lower, equal, or higher group according to the pivot\n    Return the three groups together from lower to higher",
+        "python": "FUNCTION place values around a pivot\n    Prepare three empty groups\n    For every value:\n        Put it in the lower, equal, or higher group according to the pivot\n    Return the three groups together from lower to higher"
+      },
+      "walkthrough": "1. For [4, 2, 3, 2] and pivot 3, put 4 in higher, 2 in lower, 3 in equal, and the final 2 in lower.\n2. Read the groups to get [2, 2, 3, 4].",
+      "pythonWalkthrough": "1. For [4, 2, 3, 2] and pivot 3, put 4 in higher, 2 in lower, 3 in equal, and the final 2 in lower.\n2. Read the groups to get [2, 2, 3, 4].",
+      "explanation": "Every value goes to exactly one group. Their group order locates the pivot’s sorted rank interval.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of values"
+      },
+      "example": "nums = [4, 2, 3, 2]\npivot = 3\nOutput = [2, 2, 3, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          3,
+          2
+        ],
+        3
+      ],
+      "want": [
+        2,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          1,
+          4,
+          2
+        ],
+        3
+      ],
+      "want": [
+        1,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "want": []
+    }
+  ]
+}

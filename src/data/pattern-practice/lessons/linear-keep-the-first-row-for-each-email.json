@@ -1,0 +1,85 @@
+{
+  "descriptionMarkdown": "Each row is [ID, email]. Return the first full row for each distinct email, preserving input order. All emails are lowercase ASCII strings.\n\n**Examples**\n\n```text\nrows = [[4, \"a\"], [7, \"b\"], [2, \"a\"]]\nOutput = [[4, \"a\"], [7, \"b\"]]\n```\n\n```text\nrows = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep the first row for each email",
+      "intuition": "Once an email has been accepted, all later rows with that same email are duplicates for this task.",
+      "approach": "Record seen emails while scanning the rows. Append an entire row only on its email’s first appearance.",
+      "hints": [
+        "Why should a different ID with the same email still be skipped?"
+      ],
+      "code": "function solve(rows) {\n    const seen = new Set();\n    const kept = [];\n    for (const row of rows) {\n        const email = row[1];\n        if (seen.has(email)) continue;\n        seen.add(email);\n        kept.push(row);\n    }\n    return kept;\n}",
+      "pythonCode": "def solve(rows):\n    seen = set()\n    kept = []\n    for row in rows:\n        email = row[1]\n        if email not in seen:\n            seen.add(email)\n            kept.append(row)\n    return kept",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the first row for each email\n    Start with no saved emails and an empty result\n    For each row in arrival order:\n        Read its email\n        If the email is new:\n            Remember it and append the complete row\n    Return the retained rows",
+        "python": "FUNCTION keep the first row for each email\n    Start with no saved emails and an empty result\n    For each row in arrival order:\n        Read its email\n        If the email is new:\n            Remember it and append the complete row\n    Return the retained rows"
+      },
+      "walkthrough": "1. For [[4, 'a'], [7, 'b'], [2, 'a']], keep the first row for a and the first for b.\n2. The last row repeats a, so skip it.\n3. Return [[4, 'a'], [7, 'b']].",
+      "pythonWalkthrough": "1. For [[4, 'a'], [7, 'b'], [2, 'a']], keep the first row for a and the first for b.\n2. The last row repeats a, so skip it.\n3. Return [[4, 'a'], [7, 'b']].",
+      "explanation": "The choice of email as the duplicate key matches dropping duplicate DataFrame rows on a subset of the columns while keeping the first.",
+      "timeComplexity": "O(R × L) expected",
+      "spaceComplexity": "O(R)",
+      "variables": {
+        "R": "number of rows",
+        "L": "maximum email length, at least one, for hashing and comparison"
+      },
+      "example": "rows = [[4, \"a\"], [7, \"b\"], [2, \"a\"]]\nOutput = [[4, \"a\"], [7, \"b\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            4,
+            "a"
+          ],
+          [
+            7,
+            "b"
+          ],
+          [
+            2,
+            "a"
+          ]
+        ]
+      ],
+      "want": [
+        [
+          4,
+          "a"
+        ],
+        [
+          7,
+          "b"
+        ]
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            "a"
+          ],
+          [
+            1,
+            "a"
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1,
+          "a"
+        ]
+      ]
+    }
+  ]
+}

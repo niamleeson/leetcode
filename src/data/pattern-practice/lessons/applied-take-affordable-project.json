@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "Each project has [required capital, profit]. You may take at most one of two projects. Return the highest nonnegative profit you can earn with the available capital. The required amount is a threshold and does not reduce profit.\n\n**Examples**\n\n```text\nprojects = [[4, 9], [1, 3]]\ncapital = 2\nOutput = 3\n```\n\n```text\nprojects = [[1, 2], [2, 7]]\ncapital = 2\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Choose a project from two offers",
+      "intuition": "A high profit is useful only if its project is currently eligible.",
+      "approach": "Begin with zero attainable profit. For each of the two projects: If its capital requirement fits, compare its profit to the best eligible profit. Return the best attainable profit.",
+      "hints": [
+        "Treat doing nothing as profit zero."
+      ],
+      "code": "function solve(projects, capital) {\n    let best = 0;\n    for (const [required, profit] of projects) {\n        if (required <= capital) best = Math.max(best, profit);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(projects, capital):\n    best = 0\n    for required, profit in projects:\n        if required <= capital:\n            best = max(best, profit)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Choose a project from two offers with projects, capital\n    Begin with zero attainable profit.\n    For each of the two projects:\n        If its capital requirement fits, compare its profit to the best eligible profit.\n    Return the best attainable profit.",
+        "python": "FUNCTION Choose a project from two offers with projects, capital\n    Begin with zero attainable profit.\n    For each of the two projects:\n        If its capital requirement fits, compare its profit to the best eligible profit.\n    Return the best attainable profit."
+      },
+      "walkthrough": "1. The first project requires 4, above the available 2. Skip it.\n2. The second requires 1, so its profit 3 is eligible. Return 3.",
+      "pythonWalkthrough": "1. The first project requires 4, above the available 2. Skip it.\n2. The second requires 1, so its profit 3 is eligible. Return 3.",
+      "explanation": "With one selection remaining, the best eligible profit is the optimal choice. The exercise always supplies exactly two projects.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "projects = [[4, 9], [1, 3]]\ncapital = 2\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            4,
+            9
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        2
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

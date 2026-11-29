@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "labels contains only A, B, C. Remove the shortest possible prefix until at most two designs remain. Return the number of letters removed.\n\n**Examples**\n\n```text\nlabels = \"ABAC\"\nOutput = 2\n```\n\n```text\nlabels = \"AB\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Trim one three-design window",
+      "intuition": "Moving the left edge right can only lower counts. Stop as soon as one design has no copies.",
+      "approach": "Count the designs. While all three remain represented, discard one letter from the front and update its count.",
+      "hints": [
+        "Why must you keep removing after the first A if there is another A later?"
+      ],
+      "code": "function solve(labels) {\n    const counts = [0, 0, 0];\n    for (const ch of labels) counts['ABC'.indexOf(ch)]++;\n    let left = 0;\n    while (counts.every(count => count > 0)) {\n        counts['ABC'.indexOf(labels[left])]--;\n        left++;\n    }\n    return left;\n}",
+      "pythonCode": "def solve(labels):\n    counts = [0, 0, 0]\n    for ch in labels:\n        counts['ABC'.index(ch)] += 1\n    left = 0\n    while all(count > 0 for count in counts):\n        counts['ABC'.index(labels[left])] -= 1\n        left += 1\n    return left",
+      "englishPseudocode": {
+        "javascript": "FUNCTION trim one three-design window\n    Count the copies of each design in the initial window\n    Keep the left edge at the first label\n    While all three designs remain:\n        Remove the leftmost copy and advance the left edge\n    Return the number of labels removed",
+        "python": "FUNCTION trim one three-design window\n    Count the copies of each design in the initial window\n    Keep the left edge at the first label\n    While all three designs remain:\n        Remove the leftmost copy and advance the left edge\n    Return the number of labels removed"
+      },
+      "walkthrough": "1. 'ABAC' starts with counts [2, 1, 1].\n2. Remove the first A, leaving [1, 1, 1] and three designs.\n3. Remove B, leaving [1, 0, 1] and two designs.\n4. Return 2.",
+      "pythonWalkthrough": "1. 'ABAC' starts with counts [2, 1, 1].\n2. Remove the first A, leaving [1, 1, 1] and three designs.\n3. Remove B, leaving [1, 0, 1] and two designs.\n4. Return 2.",
+      "explanation": "Every shorter trim was explicitly tested and still had all three designs.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of labels; the alphabet has three designs"
+      },
+      "example": "labels = \"ABAC\"\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ABAC"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "AB"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": 0
+    }
+  ]
+}

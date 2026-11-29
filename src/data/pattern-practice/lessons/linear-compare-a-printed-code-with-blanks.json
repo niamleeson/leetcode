@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "actual is a lowercase ASCII word. pattern contains lowercase ASCII letters and question marks. A question mark matches any one letter. Return whether the entire printed code matches the pattern.\n\n**Examples**\n\n```text\nactual = \"cat\"\npattern = \"c?t\"\nOutput = true\n```\n\n```text\nactual = \"cat\"\npattern = \"??\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Compare a printed code with blanks",
+      "intuition": "Lengths must match first. Only a nonblank pattern position can reject a letter.",
+      "approach": "Check the lengths, then compare aligned characters and stop at a conflicting fixed letter.",
+      "hints": [
+        "May one blank match two letters?"
+      ],
+      "code": "function solve(actual, pattern) {\n    if (actual.length !== pattern.length) return false;\n    for (let i = 0; i < actual.length; i++) {\n        if (pattern[i] !== '?' && pattern[i] !== actual[i]) return false;\n    }\n    return true;\n}",
+      "pythonCode": "def solve(actual, pattern):\n    if len(actual) != len(pattern):\n        return False\n    for letter, expected in zip(actual, pattern):\n        if expected != '?' and expected != letter:\n            return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare a printed code with blanks\n    Reject when the word and pattern have different lengths\n    For each aligned letter and pattern symbol:\n        If the symbol is fixed and the letter differs, reject\n    Accept once all positions pass",
+        "python": "FUNCTION compare a printed code with blanks\n    Reject when the word and pattern have different lengths\n    For each aligned letter and pattern symbol:\n        If the symbol is fixed and the letter differs, reject\n    Accept once all positions pass"
+      },
+      "walkthrough": "1. For actual 'cat' and pattern 'c?t', the first c agrees, the blank accepts a, and the final t agrees.\n2. Return true.",
+      "pythonWalkthrough": "1. For actual 'cat' and pattern 'c?t', the first c agrees, the blank accepts a, and the final t agrees.\n2. Return true.",
+      "explanation": "A blank consumes one existing position, so it never fixes a length mismatch.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "length of the code"
+      },
+      "example": "actual = \"cat\"\npattern = \"c?t\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "cat",
+        "c?t"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "cat",
+        "??"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "rat",
+        "c?t"
+      ],
+      "want": false
+    }
+  ]
+}

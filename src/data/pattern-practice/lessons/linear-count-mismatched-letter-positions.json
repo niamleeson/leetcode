@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Two lowercase ASCII words have equal length. Count the positions holding different letters.\n\n**Examples**\n\n```text\na = \"cot\"\nb = \"cat\"\nOutput = 1\n```\n\n```text\na = \"\"\nb = \"\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count mismatched letter positions",
+      "intuition": "Each position contributes exactly one disagreement or none.",
+      "approach": "Compare each pair at the same position and increase the count on mismatches.",
+      "hints": [
+        "Does the same letter at a different position help?"
+      ],
+      "code": "function solve(a, b) {\n    let changed = 0;\n    for (let i = 0; i < a.length; i++) {\n        if (a[i] !== b[i]) changed++;\n    }\n    return changed;\n}",
+      "pythonCode": "def solve(a, b):\n    return sum(left != right for left, right in zip(a, b))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count mismatched letter positions\n    Start with zero disagreements\n    For each pair of letters at the same position:\n        Count a disagreement if the letters differ\n    Return the count",
+        "python": "FUNCTION count mismatched letter positions\n    Start with zero disagreements\n    For each pair of letters at the same position:\n        Count a disagreement if the letters differ\n    Return the count"
+      },
+      "walkthrough": "1. Compare 'cot' with 'cat'.\n2. The c letters match, o differs from a, and the t letters match.\n3. Return 1.",
+      "pythonWalkthrough": "1. Compare 'cot' with 'cat'.\n2. The c letters match, o differs from a, and the t letters match.\n3. Return 1.",
+      "explanation": "Each comparison is local because the words are already aligned.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "length of either word"
+      },
+      "example": "a = \"cot\"\nb = \"cat\"\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "cot",
+        "cat"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "",
+        ""
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "ab",
+        "ba"
+      ],
+      "want": 2
+    }
+  ]
+}

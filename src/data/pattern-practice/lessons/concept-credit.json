@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A balance and a credit are small integers. Return the balance after applying the credit once. A negative credit is a debit.\n\n**Examples**\n\n```text\nbalance = 8\ncredit = -3\nOutput = 5\n```\n\n```text\nbalance = 0\ncredit = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Apply one credit to a balance",
+      "intuition": "Adding a signed change works for both money gained and money spent.",
+      "approach": "Add the signed credit once to the opening balance.",
+      "hints": [
+        "What should a debit do to the starting balance?"
+      ],
+      "code": "function solve(balance, credit) {\n    return balance + credit;\n}",
+      "pythonCode": "def solve(balance, credit):\n    return balance + credit",
+      "englishPseudocode": {
+        "javascript": "FUNCTION apply one credit to a balance\n    Start from the existing balance\n    Apply the signed change once and return the updated balance",
+        "python": "FUNCTION apply one credit to a balance\n    Start from the existing balance\n    Apply the signed change once and return the updated balance"
+      },
+      "walkthrough": "Start at 8 and apply a credit of −3.\nThe debit removes 3 from the balance. Return 5.",
+      "pythonWalkthrough": "Start at 8 and apply a credit of −3.\nThe debit removes 3 from the balance. Return 5.",
+      "explanation": "A credit of zero preserves the balance. A debit lowers it by the debit’s magnitude.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "balance = 8\ncredit = -3\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        -3
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        0,
+        4
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        2,
+        0
+      ],
+      "want": 2
+    }
+  ]
+}

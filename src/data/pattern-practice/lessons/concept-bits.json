@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Return how many of the eight switches in mask are on. The mask is an integer from 0 to 255.\n\n**Examples**\n\n```text\nmask = 10\nOutput = 2\n```\n\n```text\nmask = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count lit switches",
+      "intuition": "Each switch contributes either one or zero to the total.",
+      "approach": "Read each of the eight positions and add its contribution to the count.",
+      "hints": [
+        "Can you reuse the same check at each of the eight positions?"
+      ],
+      "code": "function solve(mask) {\n    let lit = 0;\n    for (let bit = 0; bit < 8; bit++) {\n        lit += (mask >> bit) & 1;\n    }\n    return lit;\n}",
+      "pythonCode": "def solve(mask):\n    lit = 0\n    for bit in range(8):\n        lit += (mask >> bit) & 1\n    return lit",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count lit switches\n    Start with no lit switches counted\n    For each of the eight positions:\n        Read that switch and add one if it is on\n    Return the number counted",
+        "python": "FUNCTION count lit switches\n    Start with no lit switches counted\n    For each of the eight positions:\n        Read that switch and add one if it is on\n    Return the number counted"
+      },
+      "walkthrough": "For mask 10 the switches from right to left are 0, 1, 0, 1, 0, 0, 0, 0.\nThe running totals are 0, 1, 1, 2, 2, 2, 2, 2.\nReturn 2.",
+      "pythonWalkthrough": "For mask 10 the switches from right to left are 0, 1, 0, 1, 0, 0, 0, 0.\nThe running totals are 0, 1, 1, 2, 2, 2, 2, 2.\nReturn 2.",
+      "explanation": "Each lit switch contributes one exactly once.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "mask = 10\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        10
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        255
+      ],
+      "want": 8
+    }
+  ]
+}

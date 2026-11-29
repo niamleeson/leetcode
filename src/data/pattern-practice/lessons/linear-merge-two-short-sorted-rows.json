@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Return one sorted row containing all values from two already-sorted integer lists. Compare only the first unused value in each row.\n\n**Examples**\n\n```text\nleft = [1, 4]\nright = [2, 4]\nOutput = [1, 2, 4, 4]\n```\n\n```text\nleft = []\nright = [2]\nOutput = [2]\n```",
+  "solutions": [
+    {
+      "title": "Merge two short sorted rows",
+      "intuition": "The smaller first unused value is the next value in the merged order.",
+      "approach": "Keep a position in each list. Emit the smaller candidate, then finish with the remainder of the other list.",
+      "hints": [
+        "When one row runs out, what is known about the other row?"
+      ],
+      "code": "function solve(left, right) {\n    let i = 0, j = 0;\n    const out = [];\n    while (i < left.length && j < right.length) {\n        if (left[i] <= right[j]) out.push(left[i++]);\n        else out.push(right[j++]);\n    }\n    while (i < left.length) out.push(left[i++]);\n    while (j < right.length) out.push(right[j++]);\n    return out;\n}",
+      "pythonCode": "def solve(left, right):\n    i = j = 0\n    out = []\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            out.append(left[i])\n            i += 1\n        else:\n            out.append(right[j])\n            j += 1\n    while i < len(left):\n        out.append(left[i])\n        i += 1\n    while j < len(right):\n        out.append(right[j])\n        j += 1\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION merge two short sorted rows\n    Keep a front position in each input and an empty output\n    While both rows still have a front value:\n        Take the smaller front, choosing the left row on a tie\n        Advance the row that supplied the value\n    Append any values remaining in either row\n    Return the merged row",
+        "python": "FUNCTION merge two short sorted rows\n    Keep a front position in each input and an empty output\n    While both rows still have a front value:\n        Take the smaller front, choosing the left row on a tie\n        Advance the row that supplied the value\n    Append any values remaining in either row\n    Return the merged row"
+      },
+      "walkthrough": "1. Merge [1, 4] and [2, 4].\n2. Compare 1 and 2 and take 1.\n3. Compare 4 and 2 and take 2.\n4. Compare 4 and 4 and take the left 4.\n5. Append the remaining right 4.\n6. Return [1, 2, 4, 4].",
+      "pythonWalkthrough": "1. Merge [1, 4] and [2, 4].\n2. Compare 1 and 2 and take 1.\n3. Compare 4 and 2 and take 2.\n4. Compare 4 and 4 and take the left 4.\n5. Append the remaining right 4.\n6. Return [1, 2, 4, 4].",
+      "explanation": "Only the row that supplied the last value can offer a new candidate.",
+      "timeComplexity": "O(N + M)",
+      "spaceComplexity": "O(N + M)",
+      "variables": {
+        "N": "length of the left row",
+        "M": "length of the right row"
+      },
+      "example": "left = [1, 4]\nright = [2, 4]\nOutput = [1, 2, 4, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          2
+        ]
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": []
+    }
+  ]
+}

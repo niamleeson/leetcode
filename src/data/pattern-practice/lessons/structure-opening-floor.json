@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "At time now, an elevator stands at floor here. A request at floor dest opens at time opens. Moving one floor costs one unit of time. The elevator can wait. Return its earliest time to complete this request. All times and floors are nonnegative integers.\n\n**Examples**\n\n```text\nnow = 2\nhere = 1\ndest = 4\nopens = 8\nOutput = 8\n```\n\n```text\nnow = 4\nhere = 8\ndest = 2\nopens = 3\nOutput = 10\n```",
+  "solutions": [
+    {
+      "title": "Arrive at a floor after it opens",
+      "intuition": "Finishing the request requires both reaching the floor and waiting for its opening time.",
+      "hints": [
+        "What if the elevator arrives before the request exists?"
+      ],
+      "approach": "Add travel time to the current time, then take the later of arrival and opening.",
+      "explanation": "Remaining idle can absorb an early arrival but cannot improve a late one.",
+      "code": "function solve(now, here, dest, opens) {\n    const arrival = now + Math.abs(dest - here);\n    return Math.max(arrival, opens);\n}",
+      "pythonCode": "def solve(now, here, dest, opens):\n    arrival = now + abs(dest - here)\n    return max(arrival, opens)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION arrive at a floor after it opens\n    Compute when travel between the floors would end.\n    Return the later of arrival and the time the request opens.",
+        "python": "FUNCTION arrive at a floor after it opens\n    Compute when travel between the floors would end.\n    Return the later of arrival and the time the request opens."
+      },
+      "walkthrough": "At time 2 travel from floor 1 to 4. The three-floor trip ends at time 5.\nThe request opens at 8, so wait through time 8. Return 8.",
+      "pythonWalkthrough": "At time 2 travel from floor 1 to 4. The three-floor trip ends at time 5.\nThe request opens at 8, so wait through time 8. Return 8.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "now = 2\nhere = 1\ndest = 4\nopens = 8\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        1,
+        4,
+        8
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        4,
+        8,
+        2,
+        3
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        0,
+        2,
+        2,
+        5
+      ],
+      "want": 5
+    }
+  ]
+}

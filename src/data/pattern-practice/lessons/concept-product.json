@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Each lunch contains one drink and one snack. Given how many different drinks and snacks are available, return the number of different lunches. Counts are nonnegative and at most 1,000.\n\n**Examples**\n\n```text\ndrinks = 2\nsnacks = 3\nOutput = 6\n```\n\n```text\ndrinks = 0\nsnacks = 4\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count lunch combinations",
+      "intuition": "Each drink can be paired with every snack. Choices from different drinks never give the same lunch.",
+      "approach": "For each drink allow the same number of snack choices. Multiply the two choice counts.",
+      "hints": [
+        "How many lunches contain only the first kind of drink?"
+      ],
+      "code": "function solve(drinks, snacks) {\n    return drinks * snacks;\n}",
+      "pythonCode": "def solve(drinks, snacks):\n    return drinks * snacks",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count lunch combinations\n    Count the snack choices for one drink\n    Repeat that many choices for each drink and return the total",
+        "python": "FUNCTION count lunch combinations\n    Count the snack choices for one drink\n    Repeat that many choices for each drink and return the total"
+      },
+      "walkthrough": "With two drinks and three snacks, the first drink makes three lunches.\nThe other drink makes three more.\nReturn 6.",
+      "pythonWalkthrough": "With two drinks and three snacks, the first drink makes three lunches.\nThe other drink makes three more.\nReturn 6.",
+      "explanation": "If either category is empty, no complete lunch exists.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "drinks = 2\nsnacks = 3\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        0,
+        4
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "want": 1
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "A note consists only of parentheses and square brackets. Decide whether every opener is closed by the matching kind in the correct nesting order. An empty note is valid.\n\n**Examples**\n\n```text\nnote = \"([])\"\nOutput = true\n```\n\n```text\nnote = \"([)]\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Check a nested bracket note",
+      "intuition": "A closer belongs to the most recent opener that is still waiting.",
+      "approach": "Push openers. For a closer inspect and remove the top opener, rejecting mismatches. At the end the stack must be empty.",
+      "hints": [
+        "Can an early opening parenthesis be closed before a square bracket opened inside it?"
+      ],
+      "code": "function solve(note) {\n    const waiting = [];\n    for (const ch of note) {\n        if (ch === '(' || ch === '[') {\n            waiting.push(ch);\n        } else {\n            const need = ch === ')' ? '(' : '[';\n            if (waiting.pop() !== need) return false;\n        }\n    }\n    return waiting.length === 0;\n}",
+      "pythonCode": "def solve(note):\n    waiting = []\n    for ch in note:\n        if ch in '([':\n            waiting.append(ch)\n        else:\n            need = '(' if ch == ')' else '['\n            if not waiting or waiting.pop() != need:\n                return False\n    return not waiting",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a nested bracket note\n    Begin with no waiting openers\n    For each symbol:\n        If it opens a pair, put it on top of the waiting openers\n        Otherwise:\n            Require the latest waiting opener to be the matching kind\n            If it is absent or wrong, reject the note\n            Remove the matched opener\n    Accept exactly when no opener is left",
+        "python": "FUNCTION check a nested bracket note\n    Begin with no waiting openers\n    For each symbol:\n        If it opens a pair, put it on top of the waiting openers\n        Otherwise:\n            Require the latest waiting opener to be the matching kind\n            If it is absent or wrong, reject the note\n            Remove the matched opener\n    Accept exactly when no opener is left"
+      },
+      "walkthrough": "1. Read '([])'.\n2. Put ( on the stack, then [.\n3. The ] matches and removes [.\n4. The ) matches and removes (.\n5. The stack is empty, so return true.",
+      "pythonWalkthrough": "1. Read '([])'.\n2. Put ( on the stack, then [.\n3. The ] matches and removes [.\n4. The ) matches and removes (.\n5. The stack is empty, so return true.",
+      "explanation": "Opening order determines the reverse closing order. Extra openers also invalidate the note.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "length of the note"
+      },
+      "example": "note = \"([])\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "([])"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "([)]"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        ")"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "("
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": true
+    }
+  ]
+}

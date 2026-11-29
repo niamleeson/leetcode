@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A candidate lists acceptable job IDs in preference order. Each entry in taken says whether the corresponding job already has an owner. Return the first acceptable unclaimed job, or -1 if all are claimed.\n\n**Examples**\n\n```text\nchoices = [2, 0, 1]\ntaken = [false, true, true]\nOutput = 0\n```\n\n```text\nchoices = [1]\ntaken = [false, true]\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Find an available partner",
+      "intuition": "Claiming an unused job grows a matching without disturbing any earlier assignments.",
+      "hints": [
+        "Whose list determines which jobs you can try?"
+      ],
+      "approach": "Scan acceptable jobs in order and stop at the first vacancy.",
+      "explanation": "Both sides of a matching may participate in at most one pair.",
+      "code": "function solve(choices, taken) {\n    for (const job of choices) {\n        if (!taken[job]) return job;\n    }\n    return -1;\n}",
+      "pythonCode": "def solve(choices, taken):\n    for job in choices:\n        if not taken[job]:\n            return job\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find an available partner\n    For each acceptable job in preference order:\n        If nobody has claimed it:\n            Return this job.\n    Report that no job is free.",
+        "python": "FUNCTION find an available partner\n    For each acceptable job in preference order:\n        If nobody has claimed it:\n            Return this job.\n    Report that no job is free."
+      },
+      "walkthrough": "Job 2 is already taken.\nJob 0 is free, so return 0 immediately.",
+      "pythonWalkthrough": "Job 2 is already taken.\nJob 0 is free, so return 0 immediately.",
+      "timeComplexity": "O(C)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "C": "Number of acceptable jobs."
+      },
+      "example": "choices = [2, 0, 1]\ntaken = [false, true, true]\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          false,
+          true,
+          true
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": -1
+    }
+  ]
+}

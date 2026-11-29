@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Given lowercase ASCII text, a nonempty label and a start between zero and the text length inclusive, decide whether the entire label appears starting there.\n\n**Examples**\n\n```text\ntext = \"cabin\"\nlabel = \"ab\"\nstart = 1\nOutput = true\n```\n\n```text\ntext = \"cat\"\nlabel = \"at\"\nstart = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Match a label at one position",
+      "intuition": "Every label letter has one required partner in the text.",
+      "approach": "Check room for the whole label, then compare letters in order.",
+      "hints": [
+        "Which text position corresponds to the second label letter?"
+      ],
+      "code": "function solve(text, label, start) {\n    if (start + label.length > text.length) return false;\n    for (let j = 0; j < label.length; j++) {\n        if (text[start + j] !== label[j]) return false;\n    }\n    return true;\n}",
+      "pythonCode": "def solve(text, label, start):\n    if start + len(label) > len(text):\n        return False\n    for j in range(len(label)):\n        if text[start + j] != label[j]:\n            return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION match a label at one position\n    If the label would extend past the text, report a mismatch\n    For every letter in the label:\n        Compare it with the corresponding text letter starting at the chosen position\n        If the two differ, report a mismatch\n    Report a complete match",
+        "python": "FUNCTION match a label at one position\n    If the label would extend past the text, report a mismatch\n    For every letter in the label:\n        Compare it with the corresponding text letter starting at the chosen position\n        If the two differ, report a mismatch\n    Report a complete match"
+      },
+      "walkthrough": "1. In 'cabin', test 'ab' at position 1.\n2. Two letters fit.\n3. Compare 'a' with 'a', then 'b' with 'b'.\n4. Both match, so return true.",
+      "pythonWalkthrough": "1. In 'cabin', test 'ab' at position 1.\n2. Two letters fit.\n3. Compare 'a' with 'a', then 'b' with 'b'.\n4. Both match, so return true.",
+      "explanation": "The comparison stops as soon as any required position differs.",
+      "timeComplexity": "O(M)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "M": "length of the label"
+      },
+      "example": "text = \"cabin\"\nlabel = \"ab\"\nstart = 1\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "cabin",
+        "ab",
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "cat",
+        "at",
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "book",
+        "box",
+        0
+      ],
+      "want": false
+    }
+  ]
+}

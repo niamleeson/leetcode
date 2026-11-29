@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Two stations on a straight line have integer coordinates a and b. Return their distance in blocks. Coordinates are between −100 and 100.\n\n**Examples**\n\n```text\na = -2\nb = 3\nOutput = 5\n```\n\n```text\na = 4\nb = 4\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Measure the gap on one axis",
+      "intuition": "Distance is the size of the gap, regardless of which station is farther to the right.",
+      "approach": "Subtract the two positions and take the size of the result.",
+      "hints": [
+        "Would swapping the stations change the distance?"
+      ],
+      "code": "function solve(a, b) {\n    return Math.abs(a - b);\n}",
+      "pythonCode": "def solve(a, b):\n    return abs(a - b)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure the gap on one axis\n    Find the difference between the two station positions\n    Return its size as a nonnegative distance",
+        "python": "FUNCTION measure the gap on one axis\n    Find the difference between the two station positions\n    Return its size as a nonnegative distance"
+      },
+      "walkthrough": "The coordinates are −2 and 3.\nFrom −2 to 0 takes 2 blocks. From 0 to 3 takes 3 more.\nReturn 5.",
+      "pythonWalkthrough": "The coordinates are −2 and 3.\nFrom −2 to 0 takes 2 blocks. From 0 to 3 takes 3 more.\nReturn 5.",
+      "explanation": "Reversing the route changes the sign of the difference, so both directions have the same distance.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = -2\nb = 3\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        -2,
+        3
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        2,
+        -4
+      ],
+      "want": 6
+    }
+  ]
+}

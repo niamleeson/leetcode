@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given one line without a line ending, decide if it consists of exactly three ASCII digits. Leading zeros are allowed.\n\n**Examples**\n\n```text\nline = \"009\"\nOutput = true\n```\n\n```text\nline = \"009x\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Does this whole line contain a three-digit code?",
+      "intuition": "A valid code must meet both the length requirement and the digit requirement.",
+      "approach": "If the line has the wrong length, reject it. For each character: If it is outside the ASCII digits, reject the line. Otherwise accept the line.",
+      "hints": [
+        "A three-digit substring inside a longer line does not qualify."
+      ],
+      "code": "function solve(line) {\n    if (line.length !== 3) return false;\n    for (const char of line) {\n        if (char < \"0\" || char > \"9\") return false;\n    }\n    return true;\n}",
+      "pythonCode": "def solve(line):\n    if len(line) != 3:\n        return False\n    for char in line:\n        if char < \"0\" or char > \"9\":\n            return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Does this whole line contain a three-digit code? with line\n    If the line has the wrong length, reject it.\n    For each character:\n        If it is outside the ASCII digits, reject the line.\n    Otherwise accept the line.",
+        "python": "FUNCTION Does this whole line contain a three-digit code? with line\n    If the line has the wrong length, reject it.\n    For each character:\n        If it is outside the ASCII digits, reject the line.\n    Otherwise accept the line."
+      },
+      "walkthrough": "1. \"009\" has exactly three characters.\n2. The first 0 and second 0 are digits.\n3. The final 9 is also a digit. Return true.",
+      "pythonWalkthrough": "1. \"009\" has exactly three characters.\n2. The first 0 and second 0 are digits.\n3. The final 9 is also a digit. Return true.",
+      "explanation": "The full-line check can become a filter when repeated across a file.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "line = \"009\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "009"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "009x"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "0x9"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": false
+    }
+  ]
+}

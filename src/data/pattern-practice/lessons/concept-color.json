@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Square [0, 0] is light on a checkerboard. Each horizontal or vertical move changes color. Return whether [row, col] is light. Coordinates are nonnegative integers.\n\n**Examples**\n\n```text\nrow = 2\ncol = 1\nOutput = false\n```\n\n```text\nrow = 0\ncol = 0\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Check the color of a grid square",
+      "intuition": "A route of row vertical steps and col horizontal steps flips color that many times. An even number of flips restores the starting color.",
+      "approach": "Count horizontal and vertical moves together, then check whether that count is even.",
+      "hints": [
+        "Would doing one horizontal and one vertical move change the color overall?"
+      ],
+      "code": "function solve(row, col) {\n    return (row + col) % 2 === 0;\n}",
+      "pythonCode": "def solve(row, col):\n    return (row + col) % 2 == 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check the color of a grid square\n    Count the vertical and horizontal steps from the light origin\n    Return whether their combined count contains only complete pairs",
+        "python": "FUNCTION check the color of a grid square\n    Count the vertical and horizontal steps from the light origin\n    Return whether their combined count contains only complete pairs"
+      },
+      "walkthrough": "For [2, 1] there are three moves from the origin.\nThe colors go dark, light, dark. Return false.",
+      "pythonWalkthrough": "For [2, 1] there are three moves from the origin.\nThe colors go dark, light, dark. Return false.",
+      "explanation": "Changing either coordinate by one flips the result, as a checkerboard requires.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = 2\ncol = 1\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        1
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "want": true
+    }
+  ]
+}

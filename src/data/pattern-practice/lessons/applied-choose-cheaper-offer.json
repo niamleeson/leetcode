@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Two single-use tickets each admit one person. Given their positive prices, return the lower price. Buying exactly one ticket should leave the most money for later.\n\n**Examples**\n\n```text\na = 6\nb = 2\nOutput = 2\n```\n\n```text\na = 4\nb = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Choose the cheaper of two tickets",
+      "intuition": "Two tickets give the same benefit, so the cheaper one leaves at least as much budget.",
+      "approach": "Return the smaller of the two prices.",
+      "hints": [
+        "Compare benefit before comparing price."
+      ],
+      "code": "function solve(a, b) {\n    return Math.min(a, b);\n}",
+      "pythonCode": "def solve(a, b):\n    return min(a, b)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Choose the cheaper of two tickets with a, b\n    Return the smaller of the two prices.",
+        "python": "FUNCTION Choose the cheaper of two tickets with a, b\n    Return the smaller of the two prices."
+      },
+      "walkthrough": "1. Both tickets admit one person.\n2. Paying 2 instead of 6 saves 4 for later. Return 2.",
+      "pythonWalkthrough": "1. Both tickets admit one person.\n2. Paying 2 instead of 6 saves 4 for later. Return 2.",
+      "explanation": "Exchanging a more expensive ticket for a cheaper one preserves the number admitted.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 6\nb = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 4
+    }
+  ]
+}

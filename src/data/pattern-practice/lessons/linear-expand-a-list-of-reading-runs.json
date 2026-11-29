@@ -1,0 +1,75 @@
+{
+  "descriptionMarkdown": "Each pair [value, positive count] describes a recorded run of equal readings. Expand all pairs in order and return the original list. The run list may be empty.\n\n**Examples**\n\n```text\nruns = [[7, 1], [0, 2], [9, 1]]\nOutput = [7, 0, 0, 9]\n```\n\n```text\nruns = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Expand a list of reading runs",
+      "intuition": "A compact run keeps exactly the value to repeat and the number of readings it represents.",
+      "approach": "Visit the pairs from left to right and write each value once per recorded copy.",
+      "hints": [
+        "When the second run starts, where should its first value go?"
+      ],
+      "code": "function solve(runs) {\n    const readings = [];\n    for (const [value, count] of runs) {\n        for (let i = 0; i < count; i++) readings.push(value);\n    }\n    return readings;\n}",
+      "pythonCode": "def solve(runs):\n    readings = []\n    for value, count in runs:\n        for _ in range(count):\n            readings.append(value)\n    return readings",
+      "englishPseudocode": {
+        "javascript": "FUNCTION expand a list of reading runs\n    Prepare an empty list of readings\n    For each stored run, in order:\n        Append the value once for every copy in that run\n    Return the expanded list",
+        "python": "FUNCTION expand a list of reading runs\n    Prepare an empty list of readings\n    For each stored run, in order:\n        Append the value once for every copy in that run\n    Return the expanded list"
+      },
+      "walkthrough": "1. For [[7, 1], [0, 2], [9, 1]], the first run contributes 7.\n2. The second adds 0 then 0.\n3. The last adds 9.\n4. Return [7, 0, 0, 9].",
+      "pythonWalkthrough": "1. For [[7, 1], [0, 2], [9, 1]], the first run contributes 7.\n2. The second adds 0 then 0.\n3. The last adds 9.\n4. Return [7, 0, 0, 9].",
+      "explanation": "The order of runs and the count inside each run together recover the input sequence.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of output readings; each stored run is nonempty"
+      },
+      "example": "runs = [[7, 1], [0, 2], [9, 1]]\nOutput = [7, 0, 0, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      ],
+      "want": [
+        7,
+        0,
+        0,
+        9
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          [
+            -1,
+            3
+          ]
+        ]
+      ],
+      "want": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  ]
+}

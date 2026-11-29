@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "Two workers called A and B must alternate. Given the current permit holder and a sequence of single attempts, return the workers whose attempts succeeded. A successful worker immediately gives the permit to the other. A failed attempt is dropped in this sequential trace.\n\n**Examples**\n\n```text\nholder = \"A\"\nattempts = [\"B\", \"A\", \"A\", \"B\"]\nOutput = [\"A\", \"B\"]\n```\n\n```text\nholder = \"B\"\nattempts = [\"B\", \"A\"]\nOutput = [\"B\", \"A\"]\n```",
+  "solutions": [
+    {
+      "title": "Pass the permit to the other worker",
+      "intuition": "The permit tells you whose turn it is. A rejected attempt never changes the turn.",
+      "approach": "Start with no completed attempts. For each worker that tries: If it holds the permit: Record that worker as having completed. Give the permit to the other worker. Return the completed attempts.",
+      "hints": [
+        "Only pass the permit after a successful action."
+      ],
+      "code": "function solve(holder, attempts) {\n    const completed = [];\n    for (const worker of attempts) {\n        if (worker === holder) {\n            completed.push(worker);\n            holder = worker === \"A\" ? \"B\" : \"A\";\n        }\n    }\n    return completed;\n}",
+      "pythonCode": "def solve(holder, attempts):\n    completed = []\n    for worker in attempts:\n        if worker == holder:\n            completed.append(worker)\n            holder = \"B\" if worker == \"A\" else \"A\"\n    return completed",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Pass the permit to the other worker with holder, attempts\n    Start with no completed attempts.\n    For each worker that tries:\n        If it holds the permit:\n            Record that worker as having completed.\n            Give the permit to the other worker.\n    Return the completed attempts.",
+        "python": "FUNCTION Pass the permit to the other worker with holder, attempts\n    Start with no completed attempts.\n    For each worker that tries:\n        If it holds the permit:\n            Record that worker as having completed.\n            Give the permit to the other worker.\n    Return the completed attempts."
+      },
+      "walkthrough": "1. B tries first while A holds the permit. Nothing happens.\n2. A succeeds. Record A and pass the permit to B.\n3. A tries again and is skipped.\n4. B succeeds and passes the permit to A. Return [\"A\", \"B\"].",
+      "pythonWalkthrough": "1. B tries first while A holds the permit. Nothing happens.\n2. A succeeds. Record A and pass the permit to B.\n3. A tries again and is skipped.\n4. B succeeds and passes the permit to A. Return [\"A\", \"B\"].",
+      "explanation": "Ownership changes exactly once per successful attempt, which enforces alternating completions. In a threaded implementation the semaphore handles waiting and waking.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(K) including the output",
+      "variables": {
+        "N": "number of attempts",
+        "K": "number of successful attempts"
+      },
+      "example": "holder = \"A\"\nattempts = [\"B\", \"A\", \"A\", \"B\"]\nOutput = [\"A\", \"B\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "A",
+        [
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      ],
+      "want": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "args": [
+        "B",
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "want": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "args": [
+        "A",
+        []
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A queue uses slots zero through capacity minus one. The capacity is positive and slot is valid. Return the next physical slot, wrapping the last slot to zero.\n\n**Examples**\n\n```text\nslot = 2\ncapacity = 3\nOutput = 0\n```\n\n```text\nslot = 0\ncapacity = 3\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Advance one slot on a ring",
+      "intuition": "A ring has a successor even at its last physical slot.",
+      "approach": "Take one step. If it passes the final slot, use slot zero.",
+      "hints": [
+        "What is the successor of the only slot in a one-slot ring?"
+      ],
+      "code": "function solve(slot, capacity) {\n    if (slot + 1 === capacity) return 0;\n    return slot + 1;\n}",
+      "pythonCode": "def solve(slot, capacity):\n    if slot + 1 == capacity:\n        return 0\n    return slot + 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION advance one slot on a ring\n    Move to the next numbered slot\n    If that step passes the final slot, return to slot zero\n    Return the new slot",
+        "python": "FUNCTION advance one slot on a ring\n    Move to the next numbered slot\n    If that step passes the final slot, return to slot zero\n    Return the new slot"
+      },
+      "walkthrough": "1. A ring of capacity 3 has slots 0, 1, 2.\n2. From slot 2, the next step goes past the final slot, so return 0.",
+      "pythonWalkthrough": "1. A ring of capacity 3 has slots 0, 1, 2.\n2. From slot 2, the next step goes past the final slot, so return 0.",
+      "explanation": "The physical location wraps while the queue can continue processing later arrivals.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "slot = 2\ncapacity = 3\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        0,
+        3
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "want": 0
+    }
+  ]
+}

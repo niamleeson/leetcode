@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Two consecutive integer readings are given in time order. Return \"up\", \"down\", or \"same\" for the change.\n\n**Examples**\n\n```text\nbefore = 7\nafter = 4\nOutput = \"down\"\n```\n\n```text\nbefore = 2\nafter = 2\nOutput = \"same\"\n```",
+  "solutions": [
+    {
+      "title": "Compare two neighboring readings",
+      "intuition": "Only the order of the two values matters.",
+      "approach": "Compare the later reading with the earlier one and name its direction.",
+      "hints": [
+        "What should happen when the two readings tie?"
+      ],
+      "code": "function solve(before, after) {\n    if (after > before) return \"up\";\n    if (after < before) return \"down\";\n    return \"same\";\n}",
+      "pythonCode": "def solve(before, after):\n    if after > before:\n        return \"up\"\n    if after < before:\n        return \"down\"\n    return \"same\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare two neighboring readings\n    If the second reading is larger, report a rise\n    If it is smaller, report a fall\n    Otherwise report no change",
+        "python": "FUNCTION compare two neighboring readings\n    If the second reading is larger, report a rise\n    If it is smaller, report a fall\n    Otherwise report no change"
+      },
+      "walkthrough": "1. The readings are 7 then 4.\n2. Four is below seven.\n3. Return 'down'.",
+      "pythonWalkthrough": "1. The readings are 7 then 4.\n2. Four is below seven.\n3. Return 'down'.",
+      "explanation": "An adjacent pair describes one local change, independently of earlier readings.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "before = 7\nafter = 4\nOutput = \"down\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        4
+      ],
+      "want": "down"
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": "same"
+    },
+    {
+      "args": [
+        -3,
+        0
+      ],
+      "want": "up"
+    }
+  ]
+}

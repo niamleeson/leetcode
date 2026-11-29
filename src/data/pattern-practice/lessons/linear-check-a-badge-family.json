@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A base Badge has a child type Gold. Construct the requested kind, either badge or gold, then check whether it belongs to the wanted family, also badge or gold.\n\n**Examples**\n\n```text\nkind = \"gold\"\nwanted = \"badge\"\nOutput = true\n```\n\n```text\nkind = \"badge\"\nwanted = \"gold\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Check a badge family",
+      "intuition": "A child instance belongs both to its immediate class and to the classes it inherits from.",
+      "approach": "Construct the requested instance and ask whether its inheritance chain contains the wanted type.",
+      "hints": [
+        "What result should a gold badge give when asked about the base badge family?"
+      ],
+      "code": "function solve(kind, wanted) {\n    class Badge {}\n    class Gold extends Badge {}\n    const badge = kind === 'gold' ? new Gold() : new Badge();\n    const family = wanted === 'gold' ? Gold : Badge;\n    return badge instanceof family;\n}",
+      "pythonCode": "def solve(kind, wanted):\n    class Badge:\n        pass\n    class Gold(Badge):\n        pass\n    badge = Gold() if kind == 'gold' else Badge()\n    family = Gold if wanted == 'gold' else Badge\n    return isinstance(badge, family)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a badge family\n    Define a badge and a gold subtype\n    Create the requested kind of badge\n    Select the requested family\n    Report whether the instance belongs to that family through inheritance",
+        "python": "FUNCTION check a badge family\n    Define a badge and a gold subtype\n    Create the requested kind of badge\n    Select the requested family\n    Report whether the instance belongs to that family through inheritance"
+      },
+      "walkthrough": "1. A gold badge is created.\n2. Checking for the badge family first encounters Gold, then its parent Badge.\n3. The parent matches, so return true.",
+      "pythonWalkthrough": "1. A gold badge is created.\n2. Checking for the badge family first encounters Gold, then its parent Badge.\n3. The parent matches, so return true.",
+      "explanation": "JavaScript checks the instance’s prototype chain. Python checks the corresponding class hierarchy.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "kind = \"gold\"\nwanted = \"badge\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "gold",
+        "badge"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "badge",
+        "gold"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "gold",
+        "gold"
+      ],
+      "want": true
+    }
+  ]
+}

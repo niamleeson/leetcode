@@ -1,0 +1,86 @@
+{
+  "descriptionMarkdown": "Two closed intervals arrive in nondecreasing start order. Return both intervals if a gap separates them. Otherwise return a list containing their union. Endpoints that touch belong to both intervals.\n\n**Examples**\n\n```text\nfirst = [2, 5]\nsecond = [4, 8]\nOutput = [[2, 8]]\n```\n\n```text\nfirst = [1, 2]\nsecond = [4, 7]\nOutput = [[1, 2], [4, 7]]\n```",
+  "solutions": [
+    {
+      "title": "Merge or keep two intervals separate",
+      "intuition": "A gap forces two separate pieces. Overlap allows one continuous piece through the larger end.",
+      "approach": "If the second interval starts beyond the first end, return both pieces. Otherwise keep the first start and the farther end as one merged piece.",
+      "hints": [
+        "Compare the second start to the first end before choosing whether to merge."
+      ],
+      "code": "function solve(first, second) {\n    if (second[0] > first[1]) return [first, second];\n    return [[first[0], Math.max(first[1], second[1])]];\n}",
+      "pythonCode": "def solve(first, second):\n    if second[0] > first[1]:\n        return [first, second]\n    return [[first[0], max(first[1], second[1])]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Merge or keep two intervals separate with first, second\n    If the second interval starts beyond the first end, return both pieces.\n    Otherwise keep the first start and the farther end as one merged piece.",
+        "python": "FUNCTION Merge or keep two intervals separate with first, second\n    If the second interval starts beyond the first end, return both pieces.\n    Otherwise keep the first start and the farther end as one merged piece."
+      },
+      "walkthrough": "1. The second start is 4, within the first interval [2, 5].\n2. The farther end is 8.\n3. Return one merged piece, [[2, 8]].",
+      "pythonWalkthrough": "1. The second start is 4, within the first interval [2, 5].\n2. The farther end is 8.\n3. Return one merged piece, [[2, 8]].",
+      "explanation": "The intervals are sorted by start, so only the second start can create a gap.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = [2, 5]\nsecond = [4, 8]\nOutput = [[2, 8]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "want": [
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "want": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "want": [
+        [
+          1,
+          4
+        ]
+      ]
+    }
+  ]
+}

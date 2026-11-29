@@ -11,6 +11,7 @@ export async function loadLesson(step: LessonStep): Promise<PracticeDocument> {
   const legacy = originalStep(step.legacy);
   if (legacy) return loadPracticeStep(legacy);
   const load = lessonFiles['./lessons/' + step.source + '.json'];
-  if (!load) throw new Error('Unknown lesson');
-  return (await load()).default;
+  if (load) return (await load()).default;
+  const { loadPatternLesson } = await import('../pattern-practice/lesson');
+  return loadPatternLesson(step.source);
 }

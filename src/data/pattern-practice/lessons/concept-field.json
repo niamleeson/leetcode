@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "A table is a list of records. Each record contains the requested column. Return that column’s values in row order, including repeated or null values.\n\n**Examples**\n\n```text\nrows = [{\"name\": \"Ada\"}, {\"name\": \"Bo\"}, {\"name\": \"Ada\"}]\ncolumn = \"name\"\nOutput = [\"Ada\", \"Bo\", \"Ada\"]\n```\n\n```text\nrows = []\ncolumn = \"name\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Read one table column",
+      "intuition": "A column can be read by asking each row for the same field.",
+      "approach": "Read the requested field once for every row and collect the values in order.",
+      "hints": [
+        "Should two rows with the same field value produce two outputs?"
+      ],
+      "code": "function solve(rows, column) {\n    return rows.map(row => row[column]);\n}",
+      "pythonCode": "def solve(rows, column):\n    return [row[column] for row in rows]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read one table column\n    Visit the table rows in order\n    Collect the requested field from each row\n    Return the column values",
+        "python": "FUNCTION read one table column\n    Visit the table rows in order\n    Collect the requested field from each row\n    Return the column values"
+      },
+      "walkthrough": "The rows have names Ada, Bo and Ada.\nChoose the name field from the first, second and third row in that order.\nReturn [\"Ada\", \"Bo\", \"Ada\"].",
+      "pythonWalkthrough": "The rows have names Ada, Bo and Ada.\nChoose the name field from the first, second and third row in that order.\nReturn [\"Ada\", \"Bo\", \"Ada\"].",
+      "explanation": "Records with equal field values still occupy separate rows of the returned column.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of rows, including one result element per row"
+      },
+      "example": "rows = [{\"name\": \"Ada\"}, {\"name\": \"Bo\"}, {\"name\": \"Ada\"}]\ncolumn = \"name\"\nOutput = [\"Ada\", \"Bo\", \"Ada\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          {
+            "name": "Ada"
+          },
+          {
+            "name": "Bo"
+          },
+          {
+            "name": "Ada"
+          }
+        ],
+        "name"
+      ],
+      "want": [
+        "Ada",
+        "Bo",
+        "Ada"
+      ]
+    },
+    {
+      "args": [
+        [],
+        "name"
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          {
+            "v": null
+          }
+        ],
+        "v"
+      ],
+      "want": [
+        null
+      ]
+    }
+  ]
+}

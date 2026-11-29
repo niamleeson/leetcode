@@ -1,0 +1,1956 @@
+[
+  {
+    "slug": "graphs",
+    "title": "Graphs",
+    "tags": [
+      "graph",
+      "topological-sort",
+      "union-find",
+      "shortest-path",
+      "directed-acyclic-graph",
+      "bidirectional-search",
+      "bipartite-graph",
+      "flow-network",
+      "matching-graph",
+      "graph-coloring",
+      "minimum-spanning-tree",
+      "eulerian-circuit",
+      "eulerian-path",
+      "0-1-bfs",
+      "strongly-connected-component",
+      "bridge-graph",
+      "biconnected-component"
+    ],
+    "patterns": [
+      {
+        "slug": "depth-first",
+        "title": "Explore a connected component depth first",
+        "lessons": [
+          {
+            "source": "graphs--list-the-outgoing-neighbors",
+            "title": "List the outgoing neighbors"
+          },
+          {
+            "source": "graphs--discover-neighbors-from-one-popped-vertex",
+            "title": "Discover neighbors from one popped vertex"
+          },
+          {
+            "source": "graphs--visit-one-connected-component",
+            "title": "Visit one connected component"
+          }
+        ],
+        "tags": [
+          "depth-first-search"
+        ],
+        "terms": [
+          "\\bDFS\\b|depth.first search"
+        ],
+        "codeTerms": {
+          "python": "def\\s+dfs\\("
+        }
+      },
+      {
+        "slug": "layers",
+        "title": "Explore in distance layers",
+        "lessons": [
+          {
+            "source": "graphs--list-the-outgoing-neighbors",
+            "title": "List the outgoing neighbors"
+          },
+          {
+            "source": "graphs--discover-neighbors-from-one-popped-vertex",
+            "title": "Discover neighbors from one popped vertex"
+          },
+          {
+            "source": "graphs--expand-one-bfs-layer",
+            "title": "Expand one BFS layer"
+          }
+        ],
+        "tags": [
+          "breadth-first-search"
+        ],
+        "terms": [
+          "\\bBFS\\b|breadth.first search"
+        ],
+        "codeTerms": {
+          "python": "def\\s+bfs\\("
+        }
+      },
+      {
+        "slug": "union-find",
+        "title": "Find and unite connected groups",
+        "lessons": [
+          {
+            "source": "graphs--follow-a-parent-chain",
+            "title": "Follow a parent chain"
+          },
+          {
+            "source": "graphs--join-two-different-representatives",
+            "title": "Join two different representatives"
+          },
+          {
+            "source": "graphs--shorten-one-link-on-the-way-to-a-root",
+            "title": "Shorten one link on the way to a root"
+          },
+          {
+            "source": "graphs--join-roots-without-growing-the-taller-tree",
+            "title": "Join roots without growing the taller tree"
+          }
+        ],
+        "tags": [
+          "union-find"
+        ],
+        "terms": [
+          "union.find|disjoint.set"
+        ],
+        "codeTerms": {
+          "python": "class\\s+(?:UnionFind|DisjointSet)\\b"
+        }
+      },
+      {
+        "slug": "topological",
+        "title": "Order vertices by their prerequisites",
+        "lessons": [
+          {
+            "source": "graphs--count-links-entering-and-leaving",
+            "title": "Count links entering and leaving"
+          },
+          {
+            "source": "graphs--find-the-ready-courses",
+            "title": "Find the ready courses"
+          },
+          {
+            "source": "graphs--unlock-courses-after-one-completion",
+            "title": "Unlock courses after one completion"
+          },
+          {
+            "source": "structure-after-course",
+            "title": "Repeat the ready-course decision"
+          }
+        ],
+        "tags": [
+          "topological-sort"
+        ],
+        "terms": [
+          "topological (?:sort|order)|indegree of (?:the |a )?node"
+        ]
+      },
+      {
+        "slug": "dag-counts",
+        "title": "Follow dependencies in a directed acyclic graph",
+        "lessons": [
+          {
+            "source": "dp-180",
+            "title": "Follow one arrow"
+          },
+          {
+            "source": "dp-181",
+            "title": "Choose between two outgoing roads"
+          },
+          {
+            "source": "dp-182",
+            "title": "Find the shared stop"
+          },
+          {
+            "source": "dp-184",
+            "title": "Use a supplied order"
+          }
+        ],
+        "tags": [
+          "directed-acyclic-graph"
+        ],
+        "terms": [
+          "\\bDAG\\b|directed acyclic graph"
+        ]
+      },
+      {
+        "slug": "weighted-frontier",
+        "title": "Relax weighted edges and finalize cheap routes",
+        "lessons": [
+          {
+            "source": "advanced-graphs--relax-one-weighted-edge",
+            "title": "Relax one weighted edge"
+          },
+          {
+            "source": "advanced-graphs--choose-the-cheapest-pending-vertex",
+            "title": "Choose the cheapest pending vertex"
+          },
+          {
+            "source": "advanced-graphs--accept-a-first-finalized-arrival",
+            "title": "Accept a first finalized arrival"
+          },
+          {
+            "source": "advanced-graphs--discard-an-outdated-path-entry",
+            "title": "Discard an outdated path entry"
+          }
+        ],
+        "tags": [
+          "dijkstra"
+        ],
+        "terms": [
+          "dijkstra"
+        ]
+      },
+      {
+        "slug": "relax-rounds",
+        "title": "Allow another edge on a shortest path",
+        "lessons": [
+          {
+            "source": "advanced-graphs--convert-stops-into-flight-legs",
+            "title": "Convert stops into flight legs"
+          },
+          {
+            "source": "advanced-graphs--relax-one-weighted-edge",
+            "title": "Relax one weighted edge"
+          },
+          {
+            "source": "advanced-graphs--allow-one-more-flight",
+            "title": "Allow one more flight"
+          }
+        ],
+        "tags": [
+          "bellman-ford-algorithm"
+        ],
+        "terms": [
+          "bellman.ford"
+        ]
+      },
+      {
+        "slug": "all-pairs",
+        "title": "Improve trips through one intermediate station",
+        "lessons": [
+          {
+            "source": "structure-direct-hop",
+            "title": "Compare a direct route with one stopover"
+          },
+          {
+            "source": "structure-one-stop-table",
+            "title": "Allow one stopover in every fare"
+          }
+        ],
+        "tags": [
+          "floyd-warshall-algorithm"
+        ],
+        "terms": [
+          "floyd.warshall"
+        ]
+      },
+      {
+        "slug": "two-fronts",
+        "title": "Meet a search from the other end",
+        "lessons": [
+          {
+            "source": "graphs--discover-neighbors-from-one-popped-vertex",
+            "title": "Discover neighbors from one popped vertex"
+          },
+          {
+            "source": "graphs--expand-one-bfs-layer",
+            "title": "Expand one BFS layer"
+          },
+          {
+            "source": "structure-join-searches",
+            "title": "Recognize a meeting of two searches"
+          }
+        ],
+        "tags": [
+          "bidirectional-search"
+        ],
+        "terms": [
+          "bi.?directional (?:bfs|search)"
+        ]
+      },
+      {
+        "slug": "free-or-paid",
+        "title": "Queue free moves before unit-cost moves",
+        "lessons": [
+          {
+            "source": "advanced-graphs--relax-one-weighted-edge",
+            "title": "Relax one weighted edge"
+          },
+          {
+            "source": "structure-edge-cost-slot",
+            "title": "Place a free move ahead of a paid move"
+          }
+        ],
+        "tags": [
+          "0-1-bfs"
+        ],
+        "terms": [
+          "0\\s*[-–]\\s*1\\s*BFS"
+        ]
+      },
+      {
+        "slug": "heuristic",
+        "title": "Prioritize routes using a distance estimate",
+        "lessons": [
+          {
+            "source": "structure-ew-guess",
+            "title": "Score one unfinished route"
+          },
+          {
+            "source": "structure-best-guess",
+            "title": "Choose the next route by its optimistic total"
+          }
+        ],
+        "tags": [
+          "a-search",
+          "heuristic-search"
+        ],
+        "terms": [
+          "A\\* (?:search|algorithm)"
+        ]
+      },
+      {
+        "slug": "tree-edges",
+        "title": "Build a minimum spanning tree",
+        "lessons": [
+          {
+            "source": "graphs--follow-a-parent-chain",
+            "title": "Follow a parent chain"
+          },
+          {
+            "source": "graphs--join-two-different-representatives",
+            "title": "Join two different representatives"
+          },
+          {
+            "source": "advanced-graphs--test-one-globally-cheapest-remaining-edge",
+            "title": "Test one globally cheapest remaining edge"
+          },
+          {
+            "source": "advanced-graphs--build-a-tree-from-sorted-edges",
+            "title": "Build a tree from sorted edges"
+          }
+        ],
+        "tags": [
+          "minimum-spanning-tree",
+          "prims-algorithm",
+          "kruskals-algorithm",
+          "boruvkas-algorithm"
+        ],
+        "terms": [
+          "minimum spanning tree|kruskal"
+        ]
+      },
+      {
+        "slug": "euler",
+        "title": "Use each ticket edge once",
+        "lessons": [
+          {
+            "source": "advanced-graphs--spend-just-one-matching-ticket",
+            "title": "Spend just one matching ticket"
+          },
+          {
+            "source": "advanced-graphs--spend-or-finish-at-one-airport",
+            "title": "Spend or finish at one airport"
+          },
+          {
+            "source": "advanced-graphs--read-a-route-from-finished-airports",
+            "title": "Read a route from finished airports"
+          },
+          {
+            "source": "advanced-graphs--finish-a-route-when-tickets-run-out",
+            "title": "Finish a route when tickets run out"
+          }
+        ],
+        "tags": [
+          "eulerian-circuit",
+          "eulerian-path",
+          "semi-eulerian-graph",
+          "eulerian-graph"
+        ],
+        "terms": [
+          "eulerian (?:circuit|path|tour)|hierholzer"
+        ]
+      },
+      {
+        "slug": "color",
+        "title": "Assign and check graph colors",
+        "lessons": [
+          {
+            "source": "structure-other-team",
+            "title": "Color one neighbor"
+          },
+          {
+            "source": "structure-color-edges",
+            "title": "Check a two-color assignment"
+          }
+        ],
+        "tags": [
+          "graph-coloring",
+          "bipartite-graph"
+        ],
+        "terms": [
+          "\\bbipartite\\b|graph coloring"
+        ]
+      },
+      {
+        "slug": "strong-components",
+        "title": "Recognize strongly connected groups",
+        "lessons": [
+          {
+            "source": "structure-reverse-arrows",
+            "title": "Reverse a list of arrows"
+          },
+          {
+            "source": "graphs--discover-neighbors-from-one-popped-vertex",
+            "title": "Discover neighbors from one popped vertex"
+          },
+          {
+            "source": "graphs--visit-one-connected-component",
+            "title": "Visit one connected component"
+          },
+          {
+            "source": "structure-mutual-reach",
+            "title": "Find the group that can make a round trip"
+          }
+        ],
+        "tags": [
+          "strongly-connected-component",
+          "tarjans-scc-algorithm",
+          "kosarajus-algorithm"
+        ],
+        "terms": [
+          "strongly connected component"
+        ]
+      },
+      {
+        "slug": "critical-edges",
+        "title": "Test whether an edge disconnects a graph",
+        "lessons": [
+          {
+            "source": "graphs--store-a-two-way-connection",
+            "title": "Store a two-way connection"
+          },
+          {
+            "source": "graphs--discover-neighbors-from-one-popped-vertex",
+            "title": "Discover neighbors from one popped vertex"
+          },
+          {
+            "source": "graphs--visit-one-connected-component",
+            "title": "Visit one connected component"
+          },
+          {
+            "source": "graphs--find-a-detour-around-a-closed-edge",
+            "title": "Find a detour around a closed edge"
+          },
+          {
+            "source": "structure-subtree-low",
+            "title": "Remember the earliest escape from a DFS subtree"
+          },
+          {
+            "source": "structure-bridge-clock",
+            "title": "Decide if a DFS tree edge is a bridge"
+          }
+        ],
+        "tags": [
+          "bridge-graph",
+          "biconnected-component"
+        ],
+        "terms": [
+          "\\bbridge(?:s)? (?:in|of) (?:an? |the )?(?:undirected )?graph|critical connection"
+        ]
+      },
+      {
+        "slug": "flow",
+        "title": "Send and redirect flow through residual edges",
+        "lessons": [
+          {
+            "source": "structure-free-pipe",
+            "title": "Find the free space in one pipe"
+          },
+          {
+            "source": "structure-pipe-bottleneck",
+            "title": "Send water along a fixed route"
+          },
+          {
+            "source": "structure-residual-pair",
+            "title": "Update a forward and reverse flow edge"
+          }
+        ],
+        "tags": [
+          "flow-network",
+          "maximum-flow",
+          "minimum-cost-flow",
+          "successive-shortest-path-algorithm",
+          "edmonds-karp-algorithm",
+          "mpm-algorithm",
+          "dinics-algorithm",
+          "push-relabel-algorithm",
+          "minimum-cut"
+        ],
+        "terms": [
+          "\\b(?:maximum|max|min.cost) flow\\b|residual (?:network|capacity)"
+        ]
+      },
+      {
+        "slug": "matching",
+        "title": "Find a partner and reroute a match",
+        "lessons": [
+          {
+            "source": "structure-available-partner",
+            "title": "Find an available partner"
+          },
+          {
+            "source": "structure-switch-partner",
+            "title": "Make room with one reassignment"
+          }
+        ],
+        "tags": [
+          "matching-graph",
+          "hungarian-algorithm",
+          "maximum-matching",
+          "perfect-matching"
+        ],
+        "terms": [
+          "bipartite matching|augmenting path.{0,25}matching"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "trees",
+    "title": "Trees",
+    "tags": [
+      "tree",
+      "binary-tree",
+      "binary-search-tree",
+      "lowest-common-ancestor",
+      "binary-lifting",
+      "dp-on-trees",
+      "cartesian-tree"
+    ],
+    "patterns": [
+      {
+        "slug": "depth-first",
+        "title": "Visit children in depth-first order",
+        "lessons": [
+          {
+            "source": "trees--read-the-children-of-one-node",
+            "title": "Read the children of one node"
+          },
+          {
+            "source": "trees--place-the-parent-in-traversal-order",
+            "title": "Place the parent in traversal order"
+          },
+          {
+            "source": "trees--schedule-children-for-left-first-visits",
+            "title": "Schedule children for left-first visits"
+          }
+        ],
+        "tags": [
+          "depth-first-search"
+        ],
+        "terms": [
+          "(?:preorder|inorder|postorder) traversal"
+        ],
+        "codeTerms": {
+          "python": "def\\s+(?:dfs|inorder|preorder|postorder)\\("
+        }
+      },
+      {
+        "slug": "levels",
+        "title": "Read a tree one level at a time",
+        "lessons": [
+          {
+            "source": "trees--read-the-children-of-one-node",
+            "title": "Read the children of one node"
+          },
+          {
+            "source": "trees--build-the-next-tree-level",
+            "title": "Build the next tree level"
+          },
+          {
+            "source": "trees--keep-the-nodes-for-the-next-row",
+            "title": "Keep the nodes for the next row"
+          },
+          {
+            "source": "trees--choose-the-visible-node-on-each-level",
+            "title": "Choose the visible node on each level"
+          }
+        ],
+        "tags": [
+          "breadth-first-search"
+        ],
+        "terms": [
+          "level.order traversal|breadth.first search"
+        ],
+        "codeTerms": {
+          "python": "def\\s+bfs\\("
+        }
+      },
+      {
+        "slug": "bottom-up",
+        "title": "Combine answers returned by children",
+        "lessons": [
+          {
+            "source": "dp-188",
+            "title": "Add two leaves"
+          },
+          {
+            "source": "dp-189",
+            "title": "Return all subtree totals"
+          },
+          {
+            "source": "trees--build-height-from-two-child-heights",
+            "title": "Build height from two child heights"
+          },
+          {
+            "source": "trees--measure-a-path-through-the-parent",
+            "title": "Measure a path through the parent"
+          }
+        ],
+        "tags": [
+          "dp-on-trees"
+        ],
+        "terms": [
+          "bottom.up|post.order|postorder"
+        ]
+      },
+      {
+        "slug": "ordered",
+        "title": "Follow ordering bounds in a search tree",
+        "lessons": [
+          {
+            "source": "trees--read-the-children-of-one-node",
+            "title": "Read the children of one node"
+          },
+          {
+            "source": "trees--choose-a-bst-branch",
+            "title": "Choose a BST branch"
+          },
+          {
+            "source": "trees--respect-both-inherited-bounds",
+            "title": "Respect both inherited bounds"
+          }
+        ],
+        "tags": [
+          "binary-search-tree"
+        ],
+        "terms": [
+          "\\bBST\\b|binary search tree"
+        ]
+      },
+      {
+        "slug": "rebuild",
+        "title": "Rebuild a tree from its traversals",
+        "lessons": [
+          {
+            "source": "trees--place-the-parent-in-traversal-order",
+            "title": "Place the parent in traversal order"
+          },
+          {
+            "source": "trees--split-an-inorder-traversal-at-its-root",
+            "title": "Split an inorder traversal at its root"
+          },
+          {
+            "source": "trees--find-the-next-root-after-building-the-left-subtree",
+            "title": "Find the next root after building the left subtree"
+          }
+        ],
+        "terms": [
+          "inorder.{0,55}(?:preorder|postorder)|(?:preorder|postorder).{0,55}inorder"
+        ]
+      },
+      {
+        "slug": "ancestor-jumps",
+        "title": "Build power-of-two ancestor jumps",
+        "lessons": [
+          {
+            "source": "structure-one-grandparent",
+            "title": "Follow two parent links"
+          },
+          {
+            "source": "structure-double-jump",
+            "title": "Double a table of ancestor jumps"
+          }
+        ],
+        "tags": [
+          "binary-lifting"
+        ],
+        "terms": [
+          "binary lifting|doubling.{0,25}ancestor"
+        ]
+      },
+      {
+        "slug": "shared-ancestor",
+        "title": "Locate a common ancestor",
+        "lessons": [
+          {
+            "source": "structure-one-grandparent",
+            "title": "Follow two parent links"
+          },
+          {
+            "source": "structure-shared-ancestors",
+            "title": "Find the first shared node on two upward paths"
+          },
+          {
+            "source": "structure-lowest-ancestor",
+            "title": "Walk from two nodes to their lowest common ancestor"
+          }
+        ],
+        "tags": [
+          "lowest-common-ancestor"
+        ],
+        "terms": [
+          "lowest common ancestor|\\bLCA\\b"
+        ]
+      },
+      {
+        "slug": "serialize",
+        "title": "Record and recover a tree shape",
+        "lessons": [
+          {
+            "source": "trees--place-the-parent-in-traversal-order",
+            "title": "Place the parent in traversal order"
+          },
+          {
+            "source": "trees--preserve-missing-children-in-preorder",
+            "title": "Preserve missing children in preorder"
+          },
+          {
+            "source": "trees--decode-one-subtree-and-report-the-next-unread-token",
+            "title": "Decode one subtree and report the next unread token"
+          }
+        ],
+        "terms": [
+          "(?:serializ|deserializ).{0,40}(?:tree|node)|(?:tree|node).{0,40}(?:serializ|deserializ)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "heaps",
+    "title": "Heaps & Priority Queues",
+    "tags": [
+      "heap-priority-queue",
+      "heap"
+    ],
+    "patterns": [
+      {
+        "slug": "root",
+        "title": "Maintain a heap’s next extreme",
+        "lessons": [
+          {
+            "source": "heap-priority-queue--read-the-smallest-heap-value",
+            "title": "Read the smallest heap value"
+          },
+          {
+            "source": "heap-priority-queue--find-a-heap-node-s-relatives",
+            "title": "Find a heap node’s relatives"
+          },
+          {
+            "source": "heap-priority-queue--bubble-a-new-minimum-upward",
+            "title": "Bubble a new minimum upward"
+          },
+          {
+            "source": "heap-priority-queue--sink-a-replacement-root",
+            "title": "Sink a replacement root"
+          }
+        ],
+        "terms": [
+          "min.?heap|max.?heap|heapify|heap property"
+        ],
+        "codeTerms": {
+          "python": "\\b(?:heappush|heappop|heapreplace|heapify)\\("
+        }
+      },
+      {
+        "slug": "top-k",
+        "title": "Keep a bounded set of winners",
+        "lessons": [
+          {
+            "source": "heap-priority-queue--read-the-smallest-heap-value",
+            "title": "Read the smallest heap value"
+          },
+          {
+            "source": "heap-priority-queue--keep-only-values-that-can-enter-the-top-k",
+            "title": "Keep only values that can enter the top k"
+          },
+          {
+            "source": "structure-keep-two",
+            "title": "Keep the two largest readings so far"
+          }
+        ],
+        "terms": [
+          "\\btop[- ]?k\\b|k(?:\\$)?[- ]?th (?:largest|smallest)|k\\$? (?:largest|smallest)"
+        ]
+      },
+      {
+        "slug": "merge",
+        "title": "Merge the active heads of sorted sources",
+        "lessons": [
+          {
+            "source": "linked-list--choose-the-next-merge-node",
+            "title": "Choose the next merge node"
+          },
+          {
+            "source": "linked-list--seed-the-candidates-for-a-k-way-merge",
+            "title": "Seed the candidates for a k-way merge"
+          },
+          {
+            "source": "linked-list--choose-among-several-live-heads",
+            "title": "Choose among several live heads"
+          },
+          {
+            "source": "linked-list--refill-a-merge-frontier-after-one-pop",
+            "title": "Refill a merge frontier after one pop"
+          }
+        ],
+        "terms": [
+          "(?:multiple|several|k\\$?) (?:sorted|ordered) (?:lists|arrays|sequences)|k.way merg|minimum of the current heads|head nodes of all linked lists"
+        ]
+      },
+      {
+        "slug": "median",
+        "title": "Keep the middle between two heaps",
+        "lessons": [
+          {
+            "source": "heap-priority-queue--read-a-median-at-two-boundaries",
+            "title": "Read a median at two boundaries"
+          },
+          {
+            "source": "heap-priority-queue--decide-which-median-boundary-to-move",
+            "title": "Decide which median boundary to move"
+          },
+          {
+            "source": "heap-priority-queue--repair-a-crossed-median-boundary",
+            "title": "Repair a crossed median boundary"
+          }
+        ],
+        "terms": [
+          "(?:running|sliding|streaming) median|median of (?:every|each|the current) window|heaps?[^.\\n]{0,95}median|median[^.\\n]{0,95}heaps?|min heap.{0,90}stores the larger half"
+        ]
+      },
+      {
+        "slug": "weighted",
+        "title": "Choose the next cheapest pending path",
+        "lessons": [
+          {
+            "source": "advanced-graphs--relax-one-weighted-edge",
+            "title": "Relax one weighted edge"
+          },
+          {
+            "source": "advanced-graphs--choose-the-cheapest-pending-vertex",
+            "title": "Choose the cheapest pending vertex"
+          },
+          {
+            "source": "advanced-graphs--discard-an-outdated-path-entry",
+            "title": "Discard an outdated path entry"
+          }
+        ],
+        "tags": [
+          "dijkstra"
+        ],
+        "terms": [
+          "\\bdijkstra\\b"
+        ]
+      },
+      {
+        "slug": "scheduling",
+        "title": "Schedule work as candidates become eligible",
+        "lessons": [
+          {
+            "source": "heap-priority-queue--advance-an-idle-clock",
+            "title": "Advance an idle clock"
+          },
+          {
+            "source": "heap-priority-queue--choose-an-eligible-cpu-job",
+            "title": "Choose an eligible CPU job"
+          },
+          {
+            "source": "heap-priority-queue--compute-the-next-legal-repeat-time",
+            "title": "Compute the next legal repeat time"
+          },
+          {
+            "source": "heap-priority-queue--choose-work-while-a-task-cools-down",
+            "title": "Choose work while a task cools down"
+          }
+        ],
+        "terms": [
+          "available (?:tasks|servers|workers|machines|projects)|(?:cpu|single.threaded|task schedul|meeting rooms?|cooldown)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "binary-search",
+    "title": "Binary Search",
+    "tags": [
+      "binary-search"
+    ],
+    "patterns": [
+      {
+        "slug": "first-or-last",
+        "title": "Find the first or last qualifying position",
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          },
+          {
+            "source": "binary-search--find-the-first-passing-test",
+            "title": "Find the first passing test"
+          },
+          {
+            "source": "binary-search--find-the-latest-eligible-timestamp",
+            "title": "Find the latest eligible timestamp"
+          }
+        ],
+        "terms": [
+          "lower.bound|upper.bound|bisect_(?:left|right)|(?:first|last|leftmost|rightmost) (?:index|position|element)"
+        ],
+        "codeTerms": {
+          "python": "\\bbisect_(?:left|right)\\("
+        }
+      },
+      {
+        "slug": "answers",
+        "title": "Search possible answers with a feasibility check",
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          },
+          {
+            "source": "binary-search--find-the-first-passing-test",
+            "title": "Find the first passing test"
+          },
+          {
+            "source": "binary-search--check-one-square-root-candidate",
+            "title": "Check one square-root candidate"
+          },
+          {
+            "source": "binary-search--count-the-hours-for-one-speed",
+            "title": "Count the hours for one speed"
+          },
+          {
+            "source": "binary-search--count-loads-under-one-capacity",
+            "title": "Count loads under one capacity"
+          },
+          {
+            "source": "binary-search--reserve-a-bakery-oven",
+            "title": "Reserve a bakery oven"
+          }
+        ],
+        "terms": [
+          "binary.search.{0,35}(?:answer|feasib|possible (?:values|sizes))|monoton(?:e|ic) (?:predicate|feasibility)|(?:feasibility|feasible) (?:check|predicate)|check.{0,16}(?:is feasible|is possible)|minimi[sz]e the maximum|maximi[sz]e the minimum"
+        ]
+      },
+      {
+        "slug": "rotations",
+        "title": "Find the ordered half of a rotated array",
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          },
+          {
+            "source": "binary-search--identify-the-ordered-half",
+            "title": "Identify the ordered half"
+          },
+          {
+            "source": "binary-search--keep-the-side-with-the-rotation-minimum",
+            "title": "Keep the side with the rotation minimum"
+          },
+          {
+            "source": "binary-search--route-a-target-using-the-sorted-half",
+            "title": "Route a target using the sorted half"
+          },
+          {
+            "source": "binary-search--drop-an-indistinguishable-endpoint",
+            "title": "Drop an indistinguishable endpoint"
+          }
+        ],
+        "terms": [
+          "rotat(?:ed|ion).{0,45}(?:sorted|binary.search|array)|sorted halves after rotation|one part must be sorted|sorted part:"
+        ]
+      },
+      {
+        "slug": "peak",
+        "title": "Decide which slope can contain a peak",
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          },
+          {
+            "source": "binary-search--locate-the-turn-in-a-mountain",
+            "title": "Locate the turn in a mountain"
+          },
+          {
+            "source": "binary-search--search-a-descending-slope",
+            "title": "Search a descending slope"
+          }
+        ],
+        "terms": [
+          "peak (?:element|index|in the (?:left|right) half)|mountain array|peak test is monotone"
+        ]
+      },
+      {
+        "slug": "matrix",
+        "title": "Search ordered matrix entries",
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          },
+          {
+            "source": "binary-search--read-a-flat-slot-from-a-grid",
+            "title": "Read a flat slot from a grid"
+          },
+          {
+            "source": "structure-ordered-grid",
+            "title": "Find a target in row-major sorted cells"
+          }
+        ],
+        "terms": [
+          "row.major|concatenating rows is a sorted array|unfold (?:the )?two.dimensional matrix|flatten.{0,25}(?:matrix|grid)|matrix.{0,20}sorted (?:array|list)|logically.{0,20}(?:flatten|one.dimensional)"
+        ]
+      },
+      {
+        "slug": "two-cuts",
+        "title": "Find the middle rank across two sorted lists",
+        "lessons": [
+          {
+            "source": "binary-search--count-the-left-half-of-two-lists",
+            "title": "Count the left half of two lists"
+          },
+          {
+            "source": "binary-search--check-a-pair-of-interior-cuts",
+            "title": "Check a pair of interior cuts"
+          },
+          {
+            "source": "binary-search--read-a-cut-at-the-edge-of-a-list",
+            "title": "Read a cut at the edge of a list"
+          },
+          {
+            "source": "binary-search--find-cuts-that-fit-both-lists",
+            "title": "Find cuts that fit both lists"
+          },
+          {
+            "source": "binary-search--read-the-median-after-a-valid-cut",
+            "title": "Read the median after a valid cut"
+          }
+        ],
+        "terms": [
+          "median of (?:the )?two sorted|two sorted arrays.{0,55}median|partition.{0,50}(?:shorter|two sorted) array|traverse the two arrays.{0,65}binary search"
+        ]
+      },
+      {
+        "slug": "grid-corner",
+        "title": "Eliminate ordered matrix rows and columns",
+        "lessons": [
+          {
+            "source": "structure-corner-choice",
+            "title": "Eliminate a row or column at one corner"
+          },
+          {
+            "source": "structure-follow-corner",
+            "title": "Follow the corner through an ordered grid"
+          }
+        ],
+        "terms": [
+          "from the (?:bottom.left|top.right) corner|staircase search"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dynamic-programming",
+    "title": "Dynamic Programming",
+    "tags": [
+      "dynamic-programming",
+      "dp-on-trees",
+      "knapsack-problem",
+      "0-1-knapsack",
+      "complete-knapsack",
+      "multiple-knapsack",
+      "mixed-knapsack",
+      "longest-common-subsequence",
+      "longest-increasing-subsequence",
+      "memoization"
+    ],
+    "patterns": [
+      {
+        "slug": "memo",
+        "title": "Remember and reuse a subproblem result",
+        "lessons": [
+          {
+            "source": "structure-cache-hit",
+            "title": "Look up one previously solved question"
+          },
+          {
+            "source": "dp-14",
+            "title": "Read one saved count"
+          },
+          {
+            "source": "dp-15",
+            "title": "Save one missing count"
+          }
+        ],
+        "tags": [
+          "memoization"
+        ],
+        "terms": [
+          "memoi[sz](?:ation|ed)|@cache"
+        ],
+        "codeTerms": {
+          "python": "@(?:functools\\.)?(?:lru_cache|cache)\\b"
+        }
+      },
+      {
+        "slug": "capacity",
+        "title": "Take or skip under a capacity limit",
+        "lessons": [
+          {
+            "source": "dp-43",
+            "title": "Buy or skip one offer"
+          },
+          {
+            "source": "dp-49",
+            "title": "Fill the row for one offer"
+          },
+          {
+            "source": "dp-50",
+            "title": "Fill one cell for a second offer"
+          },
+          {
+            "source": "dp-51",
+            "title": "Fill the whole second row"
+          },
+          {
+            "source": "dp-52",
+            "title": "Find the accidental second purchase"
+          },
+          {
+            "source": "dp-53",
+            "title": "Prevent the second purchase"
+          }
+        ],
+        "tags": [
+          "knapsack-problem",
+          "0-1-knapsack",
+          "mixed-knapsack",
+          "complete-knapsack",
+          "multiple-knapsack"
+        ],
+        "terms": [
+          "knapsack"
+        ]
+      },
+      {
+        "slug": "repeat",
+        "title": "Reuse an item within a knapsack budget",
+        "lessons": [
+          {
+            "source": "dp-43",
+            "title": "Buy or skip one offer"
+          },
+          {
+            "source": "dp-61",
+            "title": "Buy the same item twice"
+          },
+          {
+            "source": "dp-62",
+            "title": "Stay on the offer after buying"
+          },
+          {
+            "source": "dp-63",
+            "title": "Use a newly updated budget"
+          },
+          {
+            "source": "dp-65",
+            "title": "Allow two copies"
+          },
+          {
+            "source": "dp-66",
+            "title": "Run one pass per physical copy"
+          },
+          {
+            "source": "dp-67",
+            "title": "Give two offers different stock rules"
+          }
+        ],
+        "tags": [
+          "complete-knapsack",
+          "mixed-knapsack",
+          "multiple-knapsack"
+        ],
+        "terms": [
+          "(?:bounded|unbounded|complete|multiple|mixed) knapsack"
+        ]
+      },
+      {
+        "slug": "grid",
+        "title": "Study dynamic programming on a matrix",
+        "lessons": [
+          {
+            "source": "dp-87",
+            "title": "Stand at the destination"
+          },
+          {
+            "source": "dp-88",
+            "title": "Walk across one row"
+          },
+          {
+            "source": "dp-89",
+            "title": "Add a second row"
+          },
+          {
+            "source": "dp-90",
+            "title": "Fill one destination"
+          },
+          {
+            "source": "dp-91",
+            "title": "Count routes to every square"
+          }
+        ],
+        "tags": [
+          "matrix"
+        ],
+        "terms": [
+          "grid (?:dp|dynamic programming)"
+        ]
+      },
+      {
+        "slug": "tree",
+        "title": "Combine child states in a tree",
+        "lessons": [
+          {
+            "source": "dp-188",
+            "title": "Add two leaves"
+          },
+          {
+            "source": "dp-189",
+            "title": "Return all subtree totals"
+          },
+          {
+            "source": "dp-190",
+            "title": "Take a parent or its children"
+          },
+          {
+            "source": "dp-191",
+            "title": "Combine a child's two answers"
+          },
+          {
+            "source": "dp-192",
+            "title": "House Robber on a tree"
+          }
+        ],
+        "tags": [
+          "dp-on-trees"
+        ],
+        "terms": [
+          "tree dp|dp on (?:the )?tree"
+        ]
+      },
+      {
+        "slug": "small-sets",
+        "title": "Keep a small set in the state",
+        "lessons": [
+          {
+            "source": "dp-e1",
+            "title": "Remember three keys"
+          },
+          {
+            "source": "dp-e2",
+            "title": "Store the same answers as one number"
+          },
+          {
+            "source": "dp-e3",
+            "title": "Try one unused key"
+          },
+          {
+            "source": "dp-e4",
+            "title": "Assign two tasks"
+          },
+          {
+            "source": "dp-e5",
+            "title": "Cache assignments"
+          }
+        ],
+        "tags": [
+          "bitmask"
+        ],
+        "terms": [
+          "bitmask|state compression"
+        ]
+      },
+      {
+        "slug": "subsequence",
+        "title": "Extend an increasing subsequence",
+        "lessons": [
+          {
+            "source": "dp-108",
+            "title": "Skip one value"
+          },
+          {
+            "source": "dp-109",
+            "title": "Find a length ending here"
+          },
+          {
+            "source": "dp-110",
+            "title": "Longest increasing subsequence"
+          }
+        ],
+        "tags": [
+          "longest-increasing-subsequence"
+        ],
+        "terms": [
+          "longest increasing subsequence|\\bLIS\\b"
+        ]
+      },
+      {
+        "slug": "two-words",
+        "title": "Combine prefixes of two sequences",
+        "lessons": [
+          {
+            "source": "dp-115",
+            "title": "Match two letters"
+          },
+          {
+            "source": "dp-116",
+            "title": "Locate two prefixes"
+          },
+          {
+            "source": "dp-117",
+            "title": "Match one letter against a word"
+          },
+          {
+            "source": "dp-118",
+            "title": "Extend a match"
+          },
+          {
+            "source": "dp-119",
+            "title": "Choose what to skip"
+          },
+          {
+            "source": "dp-120",
+            "title": "Longest common subsequence"
+          }
+        ],
+        "tags": [
+          "longest-common-subsequence"
+        ],
+        "terms": [
+          "longest common subsequence|\\bLCS\\b|edit distance"
+        ]
+      },
+      {
+        "slug": "ranges",
+        "title": "Solve shorter intervals before larger ones",
+        "lessons": [
+          {
+            "source": "dp-149",
+            "title": "Price one stick cut"
+          },
+          {
+            "source": "dp-150",
+            "title": "Compare two first cuts"
+          },
+          {
+            "source": "dp-151",
+            "title": "Score a supplied split"
+          },
+          {
+            "source": "dp-152",
+            "title": "Choose a cut in one interval"
+          },
+          {
+            "source": "dp-153",
+            "title": "Minimum cost to cut a stick"
+          }
+        ],
+        "terms": [
+          "interval dp|interval dynamic programming|range dp|dynamic programming on intervals"
+        ]
+      },
+      {
+        "slug": "minimax",
+        "title": "Choose a move against optimal opposition",
+        "lessons": [
+          {
+            "source": "dp-197",
+            "title": "Take the only prize"
+          },
+          {
+            "source": "dp-198",
+            "title": "Pick one of two ends"
+          },
+          {
+            "source": "dp-199",
+            "title": "Switch perspective once"
+          },
+          {
+            "source": "dp-200",
+            "title": "Play three end prizes"
+          },
+          {
+            "source": "dp-201",
+            "title": "Predict the winner"
+          }
+        ],
+        "tags": [
+          "minimax-algorithm",
+          "game-theory",
+          "zero-sum-game"
+        ],
+        "terms": [
+          "\\bminimax\\b|optimal play"
+        ]
+      },
+      {
+        "slug": "digit",
+        "title": "Count valid numbers one digit at a time",
+        "lessons": [
+          {
+            "source": "dp-e14",
+            "title": "Complete one digit"
+          },
+          {
+            "source": "dp-e15",
+            "title": "Complete two digits"
+          },
+          {
+            "source": "dp-e16",
+            "title": "Cache the remaining digit sum"
+          },
+          {
+            "source": "dp-e17",
+            "title": "Follow an upper bound"
+          },
+          {
+            "source": "dp-e18",
+            "title": "Carry the bound into the count"
+          }
+        ],
+        "terms": [
+          "digit dp|digit dynamic programming"
+        ],
+        "codeTerms": {
+          "python": "def\\s+dfs\\([^)]*\\btight\\b[^)]*\\)"
+        }
+      },
+      {
+        "slug": "daily-state",
+        "title": "Carry a transaction state across days",
+        "lessons": [
+          {
+            "source": "dp-158",
+            "title": "One possible sale"
+          },
+          {
+            "source": "dp-159",
+            "title": "Choose whether to trade"
+          },
+          {
+            "source": "dp-160",
+            "title": "Choose the buying day"
+          },
+          {
+            "source": "dp-161",
+            "title": "One day left"
+          },
+          {
+            "source": "dp-162",
+            "title": "One more trading day"
+          }
+        ],
+        "terms": [
+          "stock|(?:buy|sell).{0,12}transaction|trading (?:day|state)"
+        ]
+      },
+      {
+        "slug": "prefix-accumulation",
+        "title": "Use prefix sums with a DP table",
+        "lessons": [
+          {
+            "source": "structure-first-prefix",
+            "title": "Store the tally at each boundary"
+          },
+          {
+            "source": "arrays-hashing--subtract-two-prefix-totals",
+            "title": "Subtract two prefix totals"
+          },
+          {
+            "source": "dp-e29",
+            "title": "Add a window of counts"
+          },
+          {
+            "source": "dp-e30",
+            "title": "Move the sum one place"
+          },
+          {
+            "source": "dp-e31",
+            "title": "Count choices with one limit"
+          },
+          {
+            "source": "dp-e32",
+            "title": "Fill all candy totals"
+          }
+        ],
+        "tags": [
+          "prefix-sum"
+        ]
+      },
+      {
+        "slug": "end-here",
+        "title": "Extend a running sum or start again",
+        "lessons": [
+          {
+            "source": "dp-103",
+            "title": "End a stretch at the last value"
+          },
+          {
+            "source": "dp-104",
+            "title": "Extend a stretch or start over"
+          },
+          {
+            "source": "dp-105",
+            "title": "Find the best sum anywhere"
+          },
+          {
+            "source": "dp-106",
+            "title": "Require a nonempty answer"
+          }
+        ],
+        "terms": [
+          "kadane|maximum subarray sum|maximum subarray ending"
+        ]
+      },
+      {
+        "slug": "run-counts",
+        "title": "Count contiguous runs ending at each position",
+        "lessons": [
+          {
+            "source": "structure-extend-streak",
+            "title": "Extend one increasing streak"
+          },
+          {
+            "source": "structure-suffixes-in-run",
+            "title": "Count increasing slices ending at one reading"
+          },
+          {
+            "source": "structure-count-streak-slices",
+            "title": "Count every increasing slice"
+          }
+        ],
+        "terms": [
+          "number of (?:strictly )?(?:increasing|arithmetic|alternating) (?:slices|subarrays) ending"
+        ]
+      },
+      {
+        "slug": "endpoint-arrivals",
+        "title": "Keep the best arrival from either interval endpoint",
+        "lessons": [
+          {
+            "source": "structure-opening-floor",
+            "title": "Arrive at a floor after it opens"
+          },
+          {
+            "source": "structure-either-end-arrival",
+            "title": "Merge two endpoint states into one arrival"
+          }
+        ],
+        "terms": []
+      }
+    ]
+  },
+  {
+    "slug": "backtracking",
+    "title": "Backtracking & Recursion",
+    "tags": [
+      "backtracking",
+      "recursion",
+      "algorithm-x",
+      "dancing-links"
+    ],
+    "patterns": [
+      {
+        "slug": "recurse",
+        "title": "Finish one smaller recursive call",
+        "lessons": [
+          {
+            "source": "dp-1",
+            "title": "Print zero and finish"
+          },
+          {
+            "source": "dp-2",
+            "title": "Hand off one smaller number"
+          },
+          {
+            "source": "dp-5",
+            "title": "Use one returned value"
+          },
+          {
+            "source": "dp-7",
+            "title": "Count an empty route"
+          },
+          {
+            "source": "dp-8",
+            "title": "Count a single possible move"
+          },
+          {
+            "source": "dp-9",
+            "title": "Repeat the same move"
+          }
+        ],
+        "tags": [
+          "recursion"
+        ],
+        "terms": [
+          "\\brecurs(?:e|ive|ion)\\b"
+        ]
+      },
+      {
+        "slug": "take-skip",
+        "title": "Choose whether to include each value",
+        "lessons": [
+          {
+            "source": "backtracking--keep-a-finished-selection",
+            "title": "Keep a finished selection"
+          },
+          {
+            "source": "backtracking--skip-or-take-one-new-value",
+            "title": "Skip or take one new value"
+          },
+          {
+            "source": "backtracking--return-to-the-parent-selection",
+            "title": "Return to the parent selection"
+          },
+          {
+            "source": "backtracking--list-selections-of-at-most-two-values",
+            "title": "List selections of at most two values"
+          }
+        ],
+        "terms": [
+          "(?:subsets?|subsequences?)|(?:take|pick|choose) or (?:skip|leave)"
+        ]
+      },
+      {
+        "slug": "permutations",
+        "title": "Fill ordered slots without reusing a choice",
+        "lessons": [
+          {
+            "source": "backtracking--attach-a-letter-from-the-second-key",
+            "title": "Attach a letter from the second key"
+          },
+          {
+            "source": "backtracking--choose-any-unused-position",
+            "title": "Choose any unused position"
+          },
+          {
+            "source": "backtracking--choose-an-unused-copy-once",
+            "title": "Choose an unused copy once"
+          }
+        ],
+        "terms": [
+          "permutation|permute"
+        ]
+      },
+      {
+        "slug": "prune",
+        "title": "Stop a branch when no completion fits",
+        "lessons": [
+          {
+            "source": "backtracking--pick-the-second-number-in-a-pair",
+            "title": "Pick the second number in a pair"
+          },
+          {
+            "source": "backtracking--leave-room-for-the-unfinished-slots",
+            "title": "Leave room for the unfinished slots"
+          },
+          {
+            "source": "backtracking--continue-after-taking-a-candidate",
+            "title": "Continue after taking a candidate"
+          },
+          {
+            "source": "backtracking--stop-a-sorted-menu-at-the-budget",
+            "title": "Stop a sorted menu at the budget"
+          }
+        ],
+        "terms": [
+          "prun(?:e|ed|ing)|backtrack early"
+        ]
+      },
+      {
+        "slug": "split-word",
+        "title": "Build a legal sequence of word pieces",
+        "lessons": [
+          {
+            "source": "dp-133",
+            "title": "Cut a word once"
+          },
+          {
+            "source": "dp-134",
+            "title": "Choose the first piece"
+          },
+          {
+            "source": "backtracking--pick-a-palindromic-first-piece",
+            "title": "Pick a palindromic first piece"
+          },
+          {
+            "source": "backtracking--allow-dictionary-pieces-instead",
+            "title": "Allow dictionary pieces instead"
+          },
+          {
+            "source": "backtracking--attach-a-word-to-finished-endings",
+            "title": "Attach a word to finished endings"
+          }
+        ],
+        "terms": [
+          "palindrome partition|palindromic substring|word break|split.{0,30}(?:word|dictionary)"
+        ]
+      },
+      {
+        "slug": "exact-cover",
+        "title": "Choose rows that cover each requirement once",
+        "lessons": [
+          {
+            "source": "structure-exact-choice",
+            "title": "Choose a row covering a required column"
+          },
+          {
+            "source": "structure-exact-conflict",
+            "title": "Remove conflicting exact-cover choices"
+          }
+        ],
+        "tags": [
+          "algorithm-x",
+          "dancing-links"
+        ],
+        "terms": [
+          "exact cover|algorithm x|dancing links"
+        ]
+      },
+      {
+        "slug": "avoid-equivalent",
+        "title": "Avoid the same choice twice at a branch",
+        "lessons": [
+          {
+            "source": "backtracking--choose-any-unused-position",
+            "title": "Choose any unused position"
+          },
+          {
+            "source": "backtracking--choose-an-unused-copy-once",
+            "title": "Choose an unused copy once"
+          },
+          {
+            "source": "backtracking--skip-duplicate-sibling-choices",
+            "title": "Skip duplicate sibling choices"
+          }
+        ],
+        "terms": [
+          "skip(?:ping)? (?:the )?(?:same value|duplicate)|duplicate numbers are placed together|sort the array.{0,35}deduplication|duplicate branches|sort so equal|(?:duplicate|identical) (?:choice|candidate)"
+        ]
+      },
+      {
+        "slug": "grid-path",
+        "title": "Mark and undo cells on a grid path",
+        "lessons": [
+          {
+            "source": "structure-restore-cell",
+            "title": "Restore one grid choice before trying its sibling"
+          },
+          {
+            "source": "backtracking--take-one-unused-neighboring-letter",
+            "title": "Take one unused neighboring letter"
+          },
+          {
+            "source": "dp-11",
+            "title": "Combine two supplied counts"
+          },
+          {
+            "source": "structure-walk-two-grid",
+            "title": "Count two moves without reusing a cell"
+          }
+        ],
+        "terms": [
+          "enumerate each cell as the starting point.{0,50}depth.first search|backtracking.{0,45}(?:grid|board)|(?:grid|board).{0,45}backtracking"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "range-queries",
+    "title": "Range Queries",
+    "tags": [
+      "segment-tree",
+      "binary-indexed-tree",
+      "sqrt-decomposition",
+      "sparse-table",
+      "range-minimum-maximum-query",
+      "ordered-set"
+    ],
+    "patterns": [
+      {
+        "slug": "segment",
+        "title": "Maintain segment-tree summaries",
+        "lessons": [
+          {
+            "source": "structure-pair-total",
+            "title": "Merge two neighboring shelf totals"
+          },
+          {
+            "source": "structure-repair-segment",
+            "title": "Repair one path in a four-shelf tree"
+          }
+        ],
+        "tags": [
+          "segment-tree"
+        ],
+        "terms": [
+          "segment tree"
+        ],
+        "codeTerms": {
+          "python": "class\\s+(?:SegmentTree|SegTree)\\b"
+        }
+      },
+      {
+        "slug": "fenwick",
+        "title": "Read and combine Fenwick tree blocks",
+        "lessons": [
+          {
+            "source": "structure-widest-power",
+            "title": "Find a tiny slot’s block width"
+          },
+          {
+            "source": "structure-peel-block",
+            "title": "Drop the last power-of-two block"
+          },
+          {
+            "source": "structure-sum-bit-blocks",
+            "title": "Read a Fenwick prefix from disjoint blocks"
+          }
+        ],
+        "tags": [
+          "binary-indexed-tree"
+        ],
+        "terms": [
+          "fenwick|binary indexed tree"
+        ],
+        "codeTerms": {
+          "python": "class\\s+(?:FenwickTree|BinaryIndexedTree|Fenwick)\\b"
+        }
+      },
+      {
+        "slug": "sqrt",
+        "title": "Answer queries with fixed-size blocks",
+        "lessons": [
+          {
+            "source": "structure-block-id",
+            "title": "Locate the block that owns one reading"
+          },
+          {
+            "source": "structure-block-fits",
+            "title": "Decide whether a whole block fits"
+          },
+          {
+            "source": "structure-whole-blocks",
+            "title": "Use a precomputed block when it fits"
+          }
+        ],
+        "tags": [
+          "sqrt-decomposition"
+        ],
+        "terms": [
+          "square.root decomposition|sqrt decomposition"
+        ]
+      },
+      {
+        "slug": "sparse",
+        "title": "Combine overlapping minimum blocks",
+        "lessons": [
+          {
+            "source": "structure-overlap-min",
+            "title": "Take the smaller of overlapping range minima"
+          },
+          {
+            "source": "structure-two-range-min",
+            "title": "Read two saved blocks for a range minimum"
+          }
+        ],
+        "tags": [
+          "sparse-table",
+          "range-minimum-maximum-query"
+        ],
+        "terms": [
+          "sparse table"
+        ],
+        "codeTerms": {
+          "python": "class\\s+SparseTable\\b"
+        }
+      },
+      {
+        "slug": "prefix",
+        "title": "Subtract prefix sums for a range",
+        "lessons": [
+          {
+            "source": "structure-first-prefix",
+            "title": "Store the tally at each boundary"
+          },
+          {
+            "source": "arrays-hashing--subtract-two-prefix-totals",
+            "title": "Subtract two prefix totals"
+          }
+        ],
+        "tags": [
+          "prefix-sum"
+        ],
+        "terms": [
+          "prefix sum"
+        ]
+      },
+      {
+        "slug": "ordered-set",
+        "title": "Find neighboring keys in an ordered set",
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          },
+          {
+            "source": "binary-search--find-the-first-passing-test",
+            "title": "Find the first passing test"
+          },
+          {
+            "source": "structure-ordered-neighbor",
+            "title": "Find the first available key at or above a request"
+          }
+        ],
+        "tags": [
+          "ordered-set",
+          "treap",
+          "splay-tree"
+        ],
+        "terms": [
+          "ordered set|balanced binary search tree"
+        ]
+      }
+    ]
+  }
+]

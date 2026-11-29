@@ -1,0 +1,87 @@
+{
+  "descriptionMarkdown": "Given a list of digits from 0 to 9, return ten counts in digit order.\n\n**Examples**\n\n```text\ndigits = [2, 0, 2]\nOutput = [1, 0, 2, 0, 0, 0, 0, 0, 0, 0]\n```\n\n```text\ndigits = []\nOutput = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Collect the digits by bin",
+      "intuition": "A digit itself tells you which count to increase.",
+      "approach": "Create one empty bin for each digit, then tally every input digit in its bin.",
+      "hints": [
+        "Where should a second copy of 7 go?"
+      ],
+      "code": "function solve(digits) {\n    const counts = Array(10).fill(0);\n    for (const digit of digits) counts[digit]++;\n    return counts;\n}",
+      "pythonCode": "def solve(digits):\n    counts = [0] * 10\n    for digit in digits:\n        counts[digit] += 1\n    return counts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION collect the digits by bin\n    Give each digit from zero through nine an empty bin\n    For each input digit:\n        Add one to its own bin\n    Return the bin counts in order",
+        "python": "FUNCTION collect the digits by bin\n    Give each digit from zero through nine an empty bin\n    For each input digit:\n        Add one to its own bin\n    Return the bin counts in order"
+      },
+      "walkthrough": "1. For [2, 0, 2], increase bin 2 to 1, bin 0 to 1, and bin 2 to 2.\n2. Return [1, 0, 2, 0, 0, 0, 0, 0, 0, 0].",
+      "pythonWalkthrough": "1. For [2, 0, 2], increase bin 2 to 1, bin 0 to 1, and bin 2 to 2.\n2. Return [1, 0, 2, 0, 0, 0, 0, 0, 0, 0].",
+      "explanation": "Different digit values have distinct bins. Duplicate digits increase the same bin.",
+      "timeComplexity": "O(N + 10)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of digits; the ten bins have fixed size"
+      },
+      "example": "digits = [2, 0, 2]\nOutput = [1, 0, 2, 0, 0, 0, 0, 0, 0, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "want": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          9
+        ]
+      ],
+      "want": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

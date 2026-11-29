@@ -1,0 +1,63 @@
+{
+  "descriptionMarkdown": "Bind an adjustment function to a holder with score value. Call the saved function once per bonus and return the answers. The adjustment reads the stored score without changing it.\n\n**Examples**\n\n```text\nvalue = 5\nbonuses = [2, -1]\nOutput = [7, 4]\n```\n\n```text\nvalue = 9\nbonuses = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Save a bound score reader",
+      "intuition": "Binding remembers the receiver for later calls, so the caller only supplies the remaining arguments.",
+      "approach": "Create one holder. Bind the score-adjustment function to it once, then call the bound function for each bonus.",
+      "hints": [
+        "Do later callers need to provide the holder again?"
+      ],
+      "code": "function solve(value, bonuses) {\n    function adjusted(extra) { return this.score + extra; }\n    const holder = { score: value };\n    const read = adjusted.bind(holder);\n    return bonuses.map(bonus => read(bonus));\n}",
+      "pythonCode": "def solve(value, bonuses):\n    class Holder:\n        pass\n    def adjusted(self, extra):\n        return self.score + extra\n    holder = Holder()\n    holder.score = value\n    read = adjusted.__get__(holder, Holder)\n    return [read(bonus) for bonus in bonuses]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION save a bound score reader\n    Define an adjustment that reads a score from its receiver\n    Create a holder and bind the adjustment to it\n    For each bonus, call the saved adjustment with that bonus alone\n    Return the answers in order",
+        "python": "FUNCTION save a bound score reader\n    Define an adjustment that reads a score from its receiver\n    Create a holder and bind the adjustment to it\n    For each bonus, call the saved adjustment with that bonus alone\n    Return the answers in order"
+      },
+      "walkthrough": "1. Bind the reader to score 5.\n2. For bonuses [2, -1], the first call reads 5 and returns 7.\n3. The second still reads 5 and returns 4.\n4. Return [7, 4].",
+      "pythonWalkthrough": "1. Bind the reader to score 5.\n2. For bonuses [2, -1], the first call reads 5 and returns 7.\n3. The second still reads 5 and returns 4.\n4. Return [7, 4].",
+      "explanation": "JavaScript bind and Python’s bound-method lookup both retain a receiver across future invocations.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of bonuses, including the returned answers in space"
+      },
+      "example": "value = 5\nbonuses = [2, -1]\nOutput = [7, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        [
+          2,
+          -1
+        ]
+      ],
+      "want": [
+        7,
+        4
+      ]
+    },
+    {
+      "args": [
+        9,
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        0,
+        [
+          0,
+          1
+        ]
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ]
+}

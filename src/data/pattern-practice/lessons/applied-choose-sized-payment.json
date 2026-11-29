@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "You must pay an exact positive bill using vouchers worth 1, 5, or 10. Return the largest voucher you can use without exceeding the bill.\n\n**Examples**\n\n```text\nbill = 8\nOutput = 5\n```\n\n```text\nbill = 2\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Spend the largest standard voucher that fits",
+      "intuition": "The larger vouchers are exact multiples of the smaller ones. Using the largest legal one cannot increase the number needed.",
+      "approach": "Check the voucher values from largest to smallest. Return the first value that fits the unpaid bill.",
+      "hints": [
+        "Try the voucher values from largest to smallest."
+      ],
+      "code": "function solve(bill) {\n    for (const value of [10, 5, 1]) {\n        if (value <= bill) return value;\n    }\n}",
+      "pythonCode": "def solve(bill):\n    for value in (10, 5, 1):\n        if value <= bill:\n            return value",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Spend the largest standard voucher that fits with bill\n    Check the voucher values from largest to smallest.\n    Return the first value that fits the unpaid bill.",
+        "python": "FUNCTION Spend the largest standard voucher that fits with bill\n    Check the voucher values from largest to smallest.\n    Return the first value that fits the unpaid bill."
+      },
+      "walkthrough": "1. A 10 voucher would exceed 8.\n2. A 5 voucher fits and is the largest usable one. Return 5.",
+      "pythonWalkthrough": "1. A 10 voucher would exceed 8.\n2. A 5 voucher fits and is the largest usable one. Return 5.",
+      "explanation": "Exchanging one 5-value voucher for five singles preserves the value but increases the voucher count.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "bill = 8\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        2
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        20
+      ],
+      "want": 10
+    }
+  ]
+}

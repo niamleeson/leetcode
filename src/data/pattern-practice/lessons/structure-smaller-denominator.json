@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A positive reward will be split among either a smaller or a larger group. Given two positive group sizes a and b, return the group size that gives each person the greater share.\n\n**Examples**\n\n```text\na = 6\nb = 2\nOutput = 2\n```\n\n```text\na = 4\nb = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Choose a denominator for a fixed reward",
+      "intuition": "A fixed positive reward divided among fewer people gives each person at least as much.",
+      "hints": [
+        "Does changing only the divisor change the shared reward?"
+      ],
+      "approach": "Choose the smaller denominator.",
+      "explanation": "With a fixed positive numerator, a smaller positive denominator makes a larger quotient.",
+      "code": "function solve(a, b) {\n    return Math.min(a, b);\n}",
+      "pythonCode": "def solve(a, b):\n    return min(a, b)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose a denominator for a fixed reward\n    Return the smaller group size, which gives the larger individual share.",
+        "python": "FUNCTION choose a denominator for a fixed reward\n    Return the smaller group size, which gives the larger individual share."
+      },
+      "walkthrough": "If the sizes are 6 and 2, a reward of 12 gives shares 2 and 6.\nThe larger share uses group size 2. Return 2.",
+      "pythonWalkthrough": "If the sizes are 6 and 2, a reward of 12 gives shares 2 and 6.\nThe larger share uses group size 2. Return 2.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 6\nb = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 4
+    }
+  ]
+}

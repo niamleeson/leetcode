@@ -1,0 +1,74 @@
+{
+  "descriptionMarkdown": "Every row has the same positive number of entries. Reading the nonempty grid left to right and then top to bottom would give a sorted list with distinct integers. Return whether target occurs, without copying the rows into another list.\n\n**Examples**\n\n```text\ngrid = [[1, 3], [5, 7]]\ntarget = 5\nOutput = true\n```\n\n```text\ngrid = [[1, 3], [5, 7]]\ntarget = 4\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Find a target in row-major sorted cells",
+      "intuition": "The middle position of the imagined list is an actual cell. Reading it lets you discard a whole half.",
+      "hints": [
+        "How many columns must you pass to advance one full row?"
+      ],
+      "approach": "Binary-search the flat positions and translate each middle position into a row and column.",
+      "explanation": "The global row-major ordering makes each half-discard safe.",
+      "code": "function solve(grid, target) {\n    const cols = grid[0].length;\n    let lo = 0;\n    let hi = grid.length * cols - 1;\n    while (lo <= hi) {\n        const mid = Math.floor((lo + hi) / 2);\n        const value = grid[Math.floor(mid / cols)][mid % cols];\n        if (value === target) return true;\n        if (value < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return false;\n}",
+      "pythonCode": "def solve(grid, target):\n    cols = len(grid[0])\n    lo, hi = 0, len(grid) * cols - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        value = grid[mid // cols][mid % cols]\n        if value == target:\n            return True\n        if value < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a target in row-major sorted cells\n    Begin with all flat positions as candidates.\n    While at least one position remains:\n        Read the middle position by locating its row and column.\n        If its value is the target, report success.\n        If its value is smaller, keep only the larger half.\n        Otherwise keep only the smaller half.\n    Report that the target is absent.",
+        "python": "FUNCTION find a target in row-major sorted cells\n    Begin with all flat positions as candidates.\n    While at least one position remains:\n        Read the middle position by locating its row and column.\n        If its value is the target, report success.\n        If its value is smaller, keep only the larger half.\n        Otherwise keep only the smaller half.\n    Report that the target is absent."
+      },
+      "walkthrough": "Flat positions 0–3 are possible.\nPosition 1 means row 0, column 1. Its value 3 is too small. Keep 2–3.\nPosition 2 means row 1, column 0. Its value 5 matches. Return true.",
+      "pythonWalkthrough": "Flat positions 0–3 are possible.\nPosition 1 means row 0, column 1. Its value 3 is too small. Keep 2–3.\nPosition 2 means row 1, column 0. Its value 5 matches. Return true.",
+      "timeComplexity": "O(log (R × C))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "R": "Number of rows.",
+        "C": "Number of columns."
+      },
+      "example": "grid = [[1, 3], [5, 7]]\ntarget = 5\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        5
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        4
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ]
+        ],
+        0
+      ],
+      "want": true
+    }
+  ]
+}

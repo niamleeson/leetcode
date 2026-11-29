@@ -3,6 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { loadTrack, tracks, stepUrl, locateStep, type Track, type TrackSummary } from '../data/algo-practice';
 import { isRetiredDPTrack, replacementDPPath } from '../data/algo-practice/retired-dp';
 const AlgoPracticeLesson = lazy(() => import('./AlgoPracticeLesson'));
+const PatternPractice = lazy(() => import('./PatternPractice'));
 
 const home = '/algo-practice';
 const linkStyle = 'text-sm text-blue-400 hover:underline light:text-blue-700';
@@ -65,6 +66,7 @@ function TrackPage({ track, slug }: { track: TrackSummary; slug?: string }) {
 export default function AlgoPractice() {
   const { topic, slug } = useParams();
   useEffect(() => { window.scrollTo(0, 0); }, [topic, slug]);
+  if (topic === 'patterns') return <PatternPractice key={slug} topic={slug}/>;
   if (isRetiredDPTrack(topic)) return <Navigate replace to={replacementDPPath(slug)} />;
   if (topic) {
     const track = tracks.find(t => t.slug === topic);
@@ -72,6 +74,10 @@ export default function AlgoPractice() {
   }
   return <div className="mx-auto max-w-3xl space-y-5">
     <h1 className="text-2xl font-bold text-white light:text-gray-900">Algo Practice</h1>
+    <Link className={rowStyle + ' flex-col gap-1'} to={home + '/patterns'}>
+      <h2 className="font-semibold text-white light:text-gray-900">Patterns by topic →</h2>
+      <p className="text-sm text-gray-300 light:text-gray-700">See which patterns recur in the LeetCode catalog and practice each one with short problems.</p>
+    </Link>
     <ul aria-label="Algorithm practice tracks" className="grid gap-3 sm:grid-cols-2">{tracks.map(track => <li key={track.slug}>
       <Link className={rowStyle + ' h-full flex-col gap-1'} to={home + '/' + track.slug}>
         <h2 className="font-semibold text-white light:text-gray-900">{track.title}</h2>

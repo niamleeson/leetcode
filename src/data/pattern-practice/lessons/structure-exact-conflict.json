@@ -1,0 +1,84 @@
+{
+  "descriptionMarkdown": "Each candidate row lists its requirements. You have picked one valid row index. Return the indices of remaining rows that share no requirements with the chosen row. A shared requirement would be covered twice.\n\n**Examples**\n\n```text\nrows = [[0, 2], [1], [2, 3], [4]]\npicked = 0\nOutput = [1, 3]\n```\n\n```text\nrows = [[1], [1]]\npicked = 1\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Remove conflicting exact-cover choices",
+      "intuition": "Choosing a row claims each of its columns and makes all overlapping rows unavailable.",
+      "hints": [
+        "What can you remember once to test every other row?"
+      ],
+      "approach": "Remember all columns covered by the chosen row, then keep each other row whose columns are all unused.",
+      "explanation": "This is the cover step in Algorithm X. A recursive solver repeats it and restores choices when backtracking.",
+      "code": "function solve(rows, picked) {\n    const used = new Set(rows[picked]);\n    const remaining = [];\n    for (let i = 0; i < rows.length; i++) {\n        if (i !== picked && rows[i].every(col => !used.has(col))) {\n            remaining.push(i);\n        }\n    }\n    return remaining;\n}",
+      "pythonCode": "def solve(rows, picked):\n    used = set(rows[picked])\n    remaining = []\n    for i, row in enumerate(rows):\n        if i != picked and all(col not in used for col in row):\n            remaining.append(i)\n    return remaining",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remove conflicting exact-cover choices\n    Remember the requirements covered by the selected row.\n    For every other row:\n        If it avoids every claimed requirement:\n            Save it as a possible future choice.\n    Return the surviving choices.",
+        "python": "FUNCTION remove conflicting exact-cover choices\n    Remember the requirements covered by the selected row.\n    For every other row:\n        If it avoids every claimed requirement:\n            Save it as a possible future choice.\n    Return the surviving choices."
+      },
+      "walkthrough": "Choosing row 0 claims 0 and 2. Skip the chosen row.\nRow 1 needs only 1. Keep it.\nRow 2 needs 2 and 3, so discard it.\nRow 3 needs 4 alone. Return [1, 3].",
+      "pythonWalkthrough": "Choosing row 0 claims 0 and 2. Skip the chosen row.\nRow 1 needs only 1. Keep it.\nRow 2 needs 2 and 3, so discard it.\nRow 3 needs 4 alone. Return [1, 3].",
+      "timeComplexity": "O(R + E)",
+      "spaceComplexity": "O(R + E)",
+      "variables": {
+        "R": "Number of rows.",
+        "E": "Total requirement entries across the rows."
+      },
+      "example": "rows = [[0, 2], [1], [2, 3], [4]]\npicked = 0\nOutput = [1, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        0
+      ],
+      "want": [
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        1
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          [],
+          [
+            1
+          ]
+        ],
+        0
+      ],
+      "want": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Given a starting price and the change on each following day, return the price history including the starting price.\n\n**Examples**\n\n```text\nfirst = 4\nchanges = [3, -2]\nOutput = [4, 7, 5]\n```\n\n```text\nfirst = 1\nchanges = []\nOutput = [1]\n```",
+  "solutions": [
+    {
+      "title": "Rebuild prices from daily changes",
+      "intuition": "Each change updates the latest price. Their running sum reconstructs the original totals.",
+      "approach": "Start with the first price, apply each change in order, and save each new price.",
+      "hints": [
+        "Which price does the second change apply to?"
+      ],
+      "code": "function solve(first, changes) {\n    const prices = [first];\n    let current = first;\n    for (const change of changes) {\n        current += change;\n        prices.push(current);\n    }\n    return prices;\n}",
+      "pythonCode": "def solve(first, changes):\n    prices = [first]\n    current = first\n    for change in changes:\n        current += change\n        prices.append(current)\n    return prices",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rebuild prices from daily changes\n    Record the starting price as the current price\n    For each daily change:\n        Increase or decrease the current price by that change\n        Record the updated price\n    Return every recorded price",
+        "python": "FUNCTION rebuild prices from daily changes\n    Record the starting price as the current price\n    For each daily change:\n        Increase or decrease the current price by that change\n        Record the updated price\n    Return every recorded price"
+      },
+      "walkthrough": "1. Start at 4.\n2. Apply +3 and record 7.\n3. Apply -2 to 7 and record 5.\n4. Return [4, 7, 5].",
+      "pythonWalkthrough": "1. Start at 4.\n2. Apply +3 and record 7.\n3. Apply -2 to 7 and record 5.\n4. Return [4, 7, 5].",
+      "explanation": "Adding differences in chronological order cancels the intermediate changes.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "number of daily changes"
+      },
+      "example": "first = 4\nchanges = [3, -2]\nOutput = [4, 7, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          3,
+          -2
+        ]
+      ],
+      "want": [
+        4,
+        7,
+        5
+      ]
+    },
+    {
+      "args": [
+        1,
+        []
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        0,
+        [
+          -2,
+          2
+        ]
+      ],
+      "want": [
+        0,
+        -2,
+        0
+      ]
+    }
+  ]
+}

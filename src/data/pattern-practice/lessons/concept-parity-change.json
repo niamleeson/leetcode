@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Two nonnegative integer positions are in the same group when both are odd or both are even. Return whether they are in the same group.\n\n**Examples**\n\n```text\na = 2\nb = 8\nOutput = true\n```\n\n```text\na = 0\nb = 3\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Do two positions have the same parity?",
+      "intuition": "Only the remainder after pairing matters for each position.",
+      "approach": "Compare the remainders of the two positions after grouping them in pairs.",
+      "hints": [
+        "Do you need to compare the sizes of the positions?"
+      ],
+      "code": "function solve(a, b) {\n    return a % 2 === b % 2;\n}",
+      "pythonCode": "def solve(a, b):\n    return a % 2 == b % 2",
+      "englishPseudocode": {
+        "javascript": "FUNCTION do two positions have the same parity?\n    Determine whether each position is odd or even\n    Return whether those two labels agree",
+        "python": "FUNCTION do two positions have the same parity?\n    Determine whether each position is odd or even\n    Return whether those two labels agree"
+      },
+      "walkthrough": "For 2 and 8, both leave zero after pairing.\nThey are in the same group. Return true.",
+      "pythonWalkthrough": "For 2 and 8, both leave zero after pairing.\nThey are in the same group. Return true.",
+      "explanation": "The two possible remainders give the two groups, regardless of the distance between the positions.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 2\nb = 8\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        8
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        0,
+        3
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        5,
+        1
+      ],
+      "want": true
+    }
+  ]
+}

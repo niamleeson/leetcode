@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "The current digit bit is 0 or 1. Flags zero and one say which next branches of a binary trie exist. At least one exists. Return the branch bit that maximizes the exclusive-or at this position.\n\n**Examples**\n\n```text\nbit = 1\nzero = true\none = true\nOutput = 0\n```\n\n```text\nbit = 1\nzero = false\none = true\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Choose one bit to maximize a mismatch",
+      "intuition": "A mismatched pair gives an exclusive-or digit of one. That is better than zero at the position being decided.",
+      "approach": "Prefer an available branch whose bit differs from the input bit. Fall back to the matching branch if necessary.",
+      "hints": [
+        "Which branch would make this position differ?"
+      ],
+      "code": "function solve(bit, zero, one) {\n    const preferred = 1 - bit;\n    if (preferred === 0 && zero) return 0;\n    if (preferred === 1 && one) return 1;\n    return bit;\n}",
+      "pythonCode": "def solve(bit, zero, one):\n    preferred = 1 - bit\n    if (preferred == 0 and zero) or (preferred == 1 and one):\n        return preferred\n    return bit",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose one bit to maximize a mismatch\n    First try the bit opposite the input digit\n    If that branch exists, choose it\n    Otherwise use the available matching branch",
+        "python": "FUNCTION choose one bit to maximize a mismatch\n    First try the bit opposite the input digit\n    If that branch exists, choose it\n    Otherwise use the available matching branch"
+      },
+      "walkthrough": "The input bit is 1 and both branches are available.\nBranch 0 gives a mismatch and branch 1 gives a match.\nReturn 0.",
+      "pythonWalkthrough": "The input bit is 1 and both branches are available.\nBranch 0 gives a mismatch and branch 1 gives a match.\nReturn 0.",
+      "explanation": "At this position a mismatch contributes one to the exclusive-or digit and a match contributes zero.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "bit = 1\nzero = true\none = true\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        true,
+        true
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        1,
+        false,
+        true
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0,
+        true,
+        false
+      ],
+      "want": 0
+    }
+  ]
+}

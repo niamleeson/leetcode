@@ -1,0 +1,82 @@
+{
+  "descriptionMarkdown": "A trie has root zero and a lowercase-letter branch map at each node. ends marks the nodes where complete words finish. Return whether word was saved. A complete path can be just the beginning of a longer word.\n\n**Examples**\n\n```text\nnodes = [{\"a\": 1}, {\"b\": 2}, {}]\nends = [false, false, true]\nword = \"a\"\nOutput = false\n```\n\n```text\nnodes = [{\"a\": 1}, {\"b\": 2}, {}]\nends = [false, false, true]\nword = \"ab\"\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Does the path end at a saved word?",
+      "intuition": "A complete word needs both a path and an end marker.",
+      "approach": "Walk the query from the root, then inspect the end marker at the node where the walk finishes.",
+      "hints": [
+        "If only cat was saved, what should a search for ca return?"
+      ],
+      "code": "function solve(nodes, ends, word) {\n    let node = 0;\n    for (const letter of word) {\n        node = nodes[node][letter];\n        if (node === undefined) return false;\n    }\n    return ends[node];\n}",
+      "pythonCode": "def solve(nodes, ends, word):\n    node = 0\n    for letter in word:\n        if letter not in nodes[node]:\n            return False\n        node = nodes[node][letter]\n    return ends[node]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION does the path end at a saved word?\n    Start at the root\n    For each letter:\n        If you cannot follow it, return false\n        Move to its child\n    Return whether the final node marks a saved word",
+        "python": "FUNCTION does the path end at a saved word?\n    Start at the root\n    For each letter:\n        If you cannot follow it, return false\n        Move to its child\n    Return whether the final node marks a saved word"
+      },
+      "walkthrough": "With only ab saved, search for a.\nThe root has branch a to node 1. All search letters have been read.\nNode 1 has no end marker because the saved word continues. Return false.",
+      "pythonWalkthrough": "With only ab saved, search for a.\nThe root has branch a to node 1. All search letters have been read.\nNode 1 has no end marker because the saved word continues. Return false.",
+      "explanation": "The end marker distinguishes a stored word from a path that merely reaches its prefix.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "number of letters in the query"
+      },
+      "example": "nodes = [{\"a\": 1}, {\"b\": 2}, {}]\nends = [false, false, true]\nword = \"a\"\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "b": 2
+          },
+          {}
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        "a"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "b": 2
+          },
+          {}
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        "ab"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          {}
+        ],
+        [
+          true
+        ],
+        ""
+      ],
+      "want": true
+    }
+  ]
+}

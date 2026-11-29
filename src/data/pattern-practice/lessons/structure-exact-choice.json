@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "An exact-cover puzzle has numbered requirements. Each row lists the distinct requirements it covers. Given one required column, return all indices of rows that could cover it, in row order.\n\n**Examples**\n\n```text\nrows = [[0, 2], [1], [0, 1]]\ncolumn = 0\nOutput = [0, 2]\n```\n\n```text\nrows = [[0]]\ncolumn = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Choose a row covering a required column",
+      "intuition": "A complete exact cover must choose exactly one row containing the selected requirement.",
+      "hints": [
+        "Can a row that misses the selected requirement satisfy it?"
+      ],
+      "approach": "Scan the rows and collect those that include the column.",
+      "explanation": "Selecting one requirement narrows the branching choices before any recursive search.",
+      "code": "function solve(rows, column) {\n    const choices = [];\n    for (let i = 0; i < rows.length; i++) {\n        if (rows[i].includes(column)) choices.push(i);\n    }\n    return choices;\n}",
+      "pythonCode": "def solve(rows, column):\n    return [i for i, row in enumerate(rows) if column in row]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose a row covering a required column\n    For each candidate row in order:\n        If it supplies the chosen requirement:\n            Save its position as a possible choice.\n    Return the saved positions.",
+        "python": "FUNCTION choose a row covering a required column\n    For each candidate row in order:\n        If it supplies the chosen requirement:\n            Save its position as a possible choice.\n    Return the saved positions."
+      },
+      "walkthrough": "Row 0 contains column 0. Keep it.\nRow 1 contains only 1. Skip it.\nRow 2 contains 0. Return [0, 2].",
+      "pythonWalkthrough": "Row 0 contains column 0. Keep it.\nRow 1 contains only 1. Skip it.\nRow 2 contains 0. Return [0, 2].",
+      "timeComplexity": "O(R + E)",
+      "spaceComplexity": "O(R)",
+      "variables": {
+        "R": "Number of rows.",
+        "E": "Total requirement entries across the rows."
+      },
+      "example": "rows = [[0, 2], [1], [0, 1]]\ncolumn = 0\nOutput = [0, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        0
+      ],
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ]
+        ],
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "want": []
+    }
+  ]
+}

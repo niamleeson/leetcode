@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Decide whether all letters of word occur in text in order. You may skip any text letters. Both inputs contain lowercase ASCII letters.\n\n**Examples**\n\n```text\ntext = \"coat\"\nword = \"cat\"\nOutput = true\n```\n\n```text\ntext = \"coat\"\nword = \"tac\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Read a message in order",
+      "intuition": "Matching the earliest available copy of a wanted letter leaves the most room for the remaining letters.",
+      "approach": "Walk through text once. Advance the pointer into the wanted word only when the next letter matches.",
+      "hints": [
+        "Can one text character match two wanted positions?"
+      ],
+      "code": "function solve(text, word) {\n    let pos = 0;\n    for (const letter of text) {\n        if (pos < word.length && word[pos] === letter) pos++;\n    }\n    return pos === word.length;\n}",
+      "pythonCode": "def solve(text, word):\n    pos = 0\n    for letter in text:\n        if pos < len(word) and word[pos] == letter:\n            pos += 1\n    return pos == len(word)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read a message in order\n    Begin with no wanted letters matched\n    For each available text letter:\n        If it matches the next wanted letter, move to the following wanted letter\n    Report whether every wanted letter has been matched",
+        "python": "FUNCTION read a message in order\n    Begin with no wanted letters matched\n    For each available text letter:\n        If it matches the next wanted letter, move to the following wanted letter\n    Report whether every wanted letter has been matched"
+      },
+      "walkthrough": "1. Reading 'coat' for 'cat', c matches c.\n2. Skip o because a is wanted.\n3. Then a matches a and t matches t.\n4. All three letters matched.\n5. Return true.",
+      "pythonWalkthrough": "1. Reading 'coat' for 'cat', c matches c.\n2. Skip o because a is wanted.\n3. Then a matches a and t matches t.\n4. All three letters matched.\n5. Return true.",
+      "explanation": "The text pointer moves forward on every character. The wanted pointer moves only on a match.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of letters in the available text"
+      },
+      "example": "text = \"coat\"\nword = \"cat\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "coat",
+        "cat"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "coat",
+        "tac"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "x",
+        ""
+      ],
+      "want": true
+    }
+  ]
+}

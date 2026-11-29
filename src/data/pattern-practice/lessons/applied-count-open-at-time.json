@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A meeting occupies a room from start inclusive to end exclusive. Return whether it occupies a room at time t. All times are integers and start is less than end.\n\n**Examples**\n\n```text\nstart = 2\nend = 5\nt = 2\nOutput = true\n```\n\n```text\nstart = 2\nend = 5\nt = 5\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Does this meeting use a room now?",
+      "intuition": "A room becomes available exactly when its meeting ends.",
+      "approach": "Return whether the time has reached the start and is still before the end.",
+      "hints": [
+        "Which endpoint belongs to the meeting?"
+      ],
+      "code": "function solve(start, end, t) {\n    return start <= t && t < end;\n}",
+      "pythonCode": "def solve(start, end, t):\n    return start <= t < end",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Does this meeting use a room now? with start, end, t\n    Return whether the time has reached the start and is still before the end.",
+        "python": "FUNCTION Does this meeting use a room now? with start, end, t\n    Return whether the time has reached the start and is still before the end."
+      },
+      "walkthrough": "1. At t = 2 the meeting has just started.\n2. Its end is 5, still in the future. Return true.",
+      "pythonWalkthrough": "1. At t = 2 the meeting has just started.\n2. Its end is 5, still in the future. Return true.",
+      "explanation": "This is the half-open convention used when a new meeting can reuse a room at the previous meeting’s end.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "start = 2\nend = 5\nt = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        2,
+        5,
+        5
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        2,
+        5,
+        1
+      ],
+      "want": false
+    }
+  ]
+}

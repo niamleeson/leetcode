@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "A lowercase ASCII line may contain commas. Return every field in order, preserving empty fields at either end or between commas. Even an empty line has one empty field.\n\n**Examples**\n\n```text\ntext = \"a,,b,\"\nOutput = [\"a\", \"\", \"b\", \"\"]\n```\n\n```text\ntext = \"\"\nOutput = [\"\"]\n```",
+  "solutions": [
+    {
+      "title": "Read a line of comma-separated fields",
+      "intuition": "Each comma finishes a field. The end of the line finishes one more field.",
+      "approach": "Remember the start of the current field. Save it at a separator or at the end, then move the start past that boundary.",
+      "hints": [
+        "Why does a trailing comma still create one last field?"
+      ],
+      "code": "function solve(text) {\n    const fields = [];\n    let start = 0;\n    for (let i = 0; i <= text.length; i++) {\n        if (i === text.length || text[i] === ',') {\n            fields.push(text.slice(start, i));\n            start = i + 1;\n        }\n    }\n    return fields;\n}",
+      "pythonCode": "def solve(text):\n    fields = []\n    start = 0\n    for i in range(len(text) + 1):\n        if i == len(text) or text[i] == ',':\n            fields.append(text[start:i])\n            start = i + 1\n    return fields",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read a line of comma-separated fields\n    Start the first field at the beginning of the text\n    Visit positions through the end boundary:\n        If this position is a comma or the end:\n            Save all characters since the field began, even if none\n            Start the next field immediately after this boundary\n    Return the fields in order",
+        "python": "FUNCTION read a line of comma-separated fields\n    Start the first field at the beginning of the text\n    Visit positions through the end boundary:\n        If this position is a comma or the end:\n            Save all characters since the field began, even if none\n            Start the next field immediately after this boundary\n    Return the fields in order"
+      },
+      "walkthrough": "1. Read 'a,,b,'.\n2. The first comma closes 'a'.\n3. The next comma closes an empty field.\n4. The third closes 'b'.\n5. At the end, save the empty field after that final comma.\n6. Return ['a', '', 'b', ''].",
+      "pythonWalkthrough": "1. Read 'a,,b,'.\n2. The first comma closes 'a'.\n3. The next comma closes an empty field.\n4. The third closes 'b'.\n5. At the end, save the empty field after that final comma.\n6. Return ['a', '', 'b', ''].",
+      "explanation": "Treating the end like a delimiter means the last field follows the same rule as the others.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "number of input characters; the result contains at least one field"
+      },
+      "example": "text = \"a,,b,\"\nOutput = [\"a\", \"\", \"b\", \"\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a,,b,"
+      ],
+      "want": [
+        "a",
+        "",
+        "b",
+        ""
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": [
+        ""
+      ]
+    },
+    {
+      "args": [
+        ","
+      ],
+      "want": [
+        "",
+        ""
+      ]
+    }
+  ]
+}

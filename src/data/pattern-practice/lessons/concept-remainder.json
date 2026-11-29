@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Cut as many pieces of length shorter as possible from a longer ribbon. Return the length left over. Both lengths are positive integers and longer is at least shorter.\n\n**Examples**\n\n```text\nlonger = 18\nshorter = 12\nOutput = 6\n```\n\n```text\nlonger = 15\nshorter = 5\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find the leftover ribbon",
+      "intuition": "Every whole piece removes the same length. Only the leftover portion can change what divides both lengths.",
+      "approach": "Take the remainder of the longer length divided by the shorter length.",
+      "hints": [
+        "How much remains when the last whole piece has been removed?"
+      ],
+      "code": "function solve(longer, shorter) {\n    return longer % shorter;\n}",
+      "pythonCode": "def solve(longer, shorter):\n    return longer % shorter",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the leftover ribbon\n    Fit as many whole short pieces as possible into the longer ribbon\n    Return the length left over",
+        "python": "FUNCTION find the leftover ribbon\n    Fit as many whole short pieces as possible into the longer ribbon\n    Return the length left over"
+      },
+      "walkthrough": "From 18 units, remove one piece of 12.\nSix units remain, too few for another piece.\nReturn 6.",
+      "pythonWalkthrough": "From 18 units, remove one piece of 12.\nSix units remain, too few for another piece.\nReturn 6.",
+      "explanation": "No further full short piece fits in the remainder.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "longer = 18\nshorter = 12\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        18,
+        12
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        15,
+        5
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "want": 0
+    }
+  ]
+}

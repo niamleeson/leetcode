@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "A boat seats at most two people. Given the two positive weights and the boat’s limit, return whether the two riders fit together.\n\n**Examples**\n\n```text\nlight = 2\nheavy = 4\nlimit = 6\nOutput = true\n```\n\n```text\nlight = 3\nheavy = 5\nlimit = 7\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Can these two riders share a boat?",
+      "intuition": "Seats and weight are separate constraints. With exactly two people the weight limit is the only remaining test.",
+      "approach": "Combine the two weights. Return whether the combined weight fits the boat.",
+      "hints": [
+        "What happens when their total equals the limit?"
+      ],
+      "code": "function solve(light, heavy, limit) {\n    return light + heavy <= limit;\n}",
+      "pythonCode": "def solve(light, heavy, limit):\n    return light + heavy <= limit",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Can these two riders share a boat? with light, heavy, limit\n    Combine the two weights.\n    Return whether the combined weight fits the boat.",
+        "python": "FUNCTION Can these two riders share a boat? with light, heavy, limit\n    Combine the two weights.\n    Return whether the combined weight fits the boat."
+      },
+      "walkthrough": "1. Together the riders weigh 2 + 4 = 6.\n2. The boat permits 6, so return true.",
+      "pythonWalkthrough": "1. Together the riders weigh 2 + 4 = 6.\n2. The boat permits 6, so return true.",
+      "explanation": "Testing the lightest rider with the heaviest tells you whether the heaviest can share a boat at all.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "light = 2\nheavy = 4\nlimit = 6\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        4,
+        6
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        3,
+        5,
+        7
+      ],
+      "want": false
+    }
+  ]
+}

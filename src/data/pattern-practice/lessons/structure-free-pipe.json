@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A pipe can carry capacity units of water and already carries used units. Return how many more units it can accept. Both values are whole numbers and used is between zero and capacity.\n\n**Examples**\n\n```text\ncapacity = 7\nused = 3\nOutput = 4\n```\n\n```text\ncapacity = 4\nused = 4\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find the free space in one pipe",
+      "intuition": "The occupied and available parts together fill the pipe.",
+      "hints": [
+        "Which part of the capacity has already been claimed?"
+      ],
+      "approach": "Remove the occupied amount from the capacity.",
+      "explanation": "That unused amount is called the residual capacity of the forward edge.",
+      "code": "function solve(capacity, used) {\n    return capacity - used;\n}",
+      "pythonCode": "def solve(capacity, used):\n    return capacity - used",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the free space in one pipe\n    Return the unused part of the pipe capacity.",
+        "python": "FUNCTION find the free space in one pipe\n    Return the unused part of the pipe capacity."
+      },
+      "walkthrough": "Capacity is 7.\nThree units already flow through the pipe.\nFour more units fit, so return 4.",
+      "pythonWalkthrough": "Capacity is 7.\nThree units already flow through the pipe.\nFour more units fit, so return 4.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "capacity = 7\nused = 3\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        3
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

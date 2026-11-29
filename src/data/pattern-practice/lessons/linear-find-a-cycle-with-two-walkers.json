@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "links gives each node’s successor or -1 at the end. Starting at a valid node, decide whether the reachable chain contains a cycle.\n\n**Examples**\n\n```text\nlinks = [1, 2, 1]\nstart = 0\nOutput = true\n```\n\n```text\nlinks = [1, -1]\nstart = 0\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Find a cycle with two walkers",
+      "intuition": "On a loop, the faster walker gains one place on the slower walker each turn until they meet.",
+      "approach": "Start both at the same node and compare their positions only after moving. Stop if fast runs out of links.",
+      "hints": [
+        "What would happen if you compared their starting positions?"
+      ],
+      "code": "function solve(links, start) {\n    let slow = start;\n    let fast = start;\n    while (fast !== -1 && links[fast] !== -1) {\n        slow = links[slow];\n        fast = links[links[fast]];\n        if (slow === fast) return true;\n    }\n    return false;\n}",
+      "pythonCode": "def solve(links, start):\n    slow = fast = start\n    while fast != -1 and links[fast] != -1:\n        slow = links[slow]\n        fast = links[links[fast]]\n        if slow == fast:\n            return True\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a cycle with two walkers\n    Start both walkers at the beginning\n    While the fast walker can take two hops:\n        Move the slower walker once and the faster walker twice\n        If they now share a node, report a cycle\n    Report that the chain ends",
+        "python": "FUNCTION find a cycle with two walkers\n    Start both walkers at the beginning\n    While the fast walker can take two hops:\n        Move the slower walker once and the faster walker twice\n        If they now share a node, report a cycle\n    Report that the chain ends"
+      },
+      "walkthrough": "1. From 0 in [1, 2, 1], slow and fast start at 0.\n2. Turn one takes slow to 1 and fast through 1 to 2.\n3. Turn two takes slow to 2 and fast through 1 back to 2.\n4. Return true.",
+      "pythonWalkthrough": "1. From 0 in [1, 2, 1], slow and fast start at 0.\n2. Turn one takes slow to 1 and fast through 1 to 2.\n3. Turn two takes slow to 2 and fast through 1 back to 2.\n4. Return true.",
+      "explanation": "In a chain without a loop the fast walker reaches the end first. In a cycle it eventually catches the slow walker.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of reachable nodes"
+      },
+      "example": "links = [1, 2, 1]\nstart = 0\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          1
+        ],
+        0
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1,
+          -1
+        ],
+        0
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0
+      ],
+      "want": true
+    }
+  ]
+}

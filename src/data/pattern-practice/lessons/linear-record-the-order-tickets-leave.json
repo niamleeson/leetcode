@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A positive number is an arriving ticket. A zero serves the oldest waiting ticket if one exists. Return the tickets actually served, in order.\n\n**Examples**\n\n```text\nevents = [8, 3, 0, 5, 0]\nOutput = [8, 3]\n```\n\n```text\nevents = [0, 7, 0, 0]\nOutput = [7]\n```",
+  "solutions": [
+    {
+      "title": "Record the order tickets leave",
+      "intuition": "New tickets enter behind every ticket still waiting.",
+      "approach": "Append arrivals to a list. A front index points at the next ticket to serve.",
+      "hints": [
+        "After serving a ticket, which ticket becomes the front?"
+      ],
+      "code": "function solve(events) {\n    const line = [];\n    const served = [];\n    let front = 0;\n    for (const ticket of events) {\n        if (ticket > 0) {\n            line.push(ticket);\n        } else if (front < line.length) {\n            served.push(line[front]);\n            front++;\n        }\n    }\n    return served;\n}",
+      "pythonCode": "def solve(events):\n    line = []\n    served = []\n    front = 0\n    for ticket in events:\n        if ticket > 0:\n            line.append(ticket)\n        elif front < len(line):\n            served.append(line[front])\n            front += 1\n    return served",
+      "englishPseudocode": {
+        "javascript": "FUNCTION record the order tickets leave\n    Start with an empty line and an empty record of departures\n    Place the front at the first ticket slot\n    For each event:\n        If someone arrives, add their ticket to the back\n        Otherwise, if the front holds a waiting ticket:\n            Record that ticket and advance the front\n    Return the departures",
+        "python": "FUNCTION record the order tickets leave\n    Start with an empty line and an empty record of departures\n    Place the front at the first ticket slot\n    For each event:\n        If someone arrives, add their ticket to the back\n        Otherwise, if the front holds a waiting ticket:\n            Record that ticket and advance the front\n    Return the departures"
+      },
+      "walkthrough": "1. Events [8, 3, 0, 5, 0].\n2. Ticket 8 joins, then 3 joins behind 8.\n3. The first service records 8 and leaves 3 in front.\n4. Ticket 5 joins behind 3.\n5. The second service records 3.\n6. Return [8, 3].",
+      "pythonWalkthrough": "1. Events [8, 3, 0, 5, 0].\n2. Ticket 8 joins, then 3 joins behind 8.\n3. The first service records 8 and leaves 3 in front.\n4. Ticket 5 joins behind 3.\n5. The second service records 3.\n6. Return [8, 3].",
+      "explanation": "Each service advances one position, so arrivals keep their relative order.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of events"
+      },
+      "example": "events = [8, 3, 0, 5, 0]\nOutput = [8, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          3,
+          0,
+          5,
+          0
+        ]
+      ],
+      "want": [
+        8,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          7,
+          0,
+          0
+        ]
+      ],
+      "want": [
+        7
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

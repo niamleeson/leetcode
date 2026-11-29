@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Return the base digits of n, most significant first, as numbers. Use base 2 through 10 and nonnegative n below 10,000. Represent zero with [0].\n\n**Examples**\n\n```text\nn = 14\nbase = 3\nOutput = [1, 1, 2]\n```\n\n```text\nn = 0\nbase = 2\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Write the digits in another base",
+      "intuition": "Each remainder gives the next digit from the right. Removing that digit exposes the rest of the number.",
+      "approach": "Write down each remainder while dividing out whole groups. Reverse the digits at the end.",
+      "hints": [
+        "In which order do the digits come out?"
+      ],
+      "code": "function solve(n, base) {\n    if (n === 0) return [0];\n    const digits = [];\n    while (n > 0) {\n        digits.push(n % base);\n        n = Math.floor(n / base);\n    }\n    return digits.reverse();\n}",
+      "pythonCode": "def solve(n, base):\n    if n == 0:\n        return [0]\n    digits = []\n    while n > 0:\n        digits.append(n % base)\n        n //= base\n    digits.reverse()\n    return digits",
+      "englishPseudocode": {
+        "javascript": "FUNCTION write the digits in another base\n    For zero, return a single zero digit\n    While any units remain:\n        Record the last digit in this base\n        Keep only the complete groups for the next place\n    Reverse the recorded digits so the largest place comes first",
+        "python": "FUNCTION write the digits in another base\n    For zero, return a single zero digit\n    While any units remain:\n        Record the last digit in this base\n        Keep only the complete groups for the next place\n    Reverse the recorded digits so the largest place comes first"
+      },
+      "walkthrough": "For 14 in base 3, record 2 and keep 4 groups.\nFrom 4 record 1 and keep 1 group. From 1 record 1 and keep 0.\nThe digits arrived as [2, 1, 1]. Return [1, 1, 2].",
+      "pythonWalkthrough": "For 14 in base 3, record 2 and keep 4 groups.\nFrom 4 record 1 and keep 1 group. From 1 record 1 and keep 0.\nThe digits arrived as [2, 1, 1]. Return [1, 1, 2].",
+      "explanation": "The first remainder belongs in the units place. Inserting it at the right end of the final number restores the original value.",
+      "timeComplexity": "O(D)",
+      "spaceComplexity": "O(D)",
+      "variables": {
+        "D": "number of digits in the requested base, including output"
+      },
+      "example": "n = 14\nbase = 3\nOutput = [1, 1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        14,
+        3
+      ],
+      "want": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": [
+        0
+      ]
+    },
+    {
+      "args": [
+        8,
+        2
+      ],
+      "want": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

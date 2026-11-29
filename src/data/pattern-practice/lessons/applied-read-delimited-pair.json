@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A text record contains exactly two signed decimal integers separated by a comma, with no spaces. Return the integers in their original order. Each field fits in a signed 32-bit integer.\n\n**Examples**\n\n```text\nrecord = \"4,-3\"\nOutput = [4, -3]\n```\n\n```text\nrecord = \"-2,0\"\nOutput = [-2, 0]\n```",
+  "solutions": [
+    {
+      "title": "Read two numbers from a packed record",
+      "intuition": "The comma tells you where one numeric field ends and the next begins.",
+      "approach": "Split the record at its separator. Read each field as a signed integer. Return the two numbers in their original order.",
+      "hints": [
+        "Convert the text fields before doing arithmetic."
+      ],
+      "code": "function solve(record) {\n    const [a, b] = record.split(\",\");\n    return [Number(a), Number(b)];\n}",
+      "pythonCode": "def solve(record):\n    a, b = record.split(\",\")\n    return [int(a), int(b)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Read two numbers from a packed record with record\n    Split the record at its separator.\n    Read each field as a signed integer.\n    Return the two numbers in their original order.",
+        "python": "FUNCTION Read two numbers from a packed record with record\n    Split the record at its separator.\n    Read each field as a signed integer.\n    Return the two numbers in their original order."
+      },
+      "walkthrough": "1. Split \"4,-3\" into \"4\" and \"-3\".\n2. Convert them to numeric 4 and −3. Return [4, −3].",
+      "pythonWalkthrough": "1. Split \"4,-3\" into \"4\" and \"-3\".\n2. Convert them to numeric 4 and −3. Return [4, −3].",
+      "explanation": "A fixed-format parser can rely on the delimiter instead of scanning for an optional sign.",
+      "timeComplexity": "O(C)",
+      "spaceComplexity": "O(C)",
+      "variables": {
+        "C": "number of characters in the record"
+      },
+      "example": "record = \"4,-3\"\nOutput = [4, -3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "4,-3"
+      ],
+      "want": [
+        4,
+        -3
+      ]
+    },
+    {
+      "args": [
+        "-2,0"
+      ],
+      "want": [
+        -2,
+        0
+      ]
+    }
+  ]
+}

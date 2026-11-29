@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A hidden integer lies in the inclusive range [lo, hi]. You guessed a value g in this range. A truthful oracle replied higher, lower, or equal. Return the smallest and largest answers still possible. The reply is consistent with at least one answer.\n\n**Examples**\n\n```text\nlo = 1\nhi = 9\ng = 5\nreply = \"higher\"\nOutput = [6, 9]\n```\n\n```text\nlo = 1\nhi = 9\ng = 5\nreply = \"lower\"\nOutput = [1, 4]\n```",
+  "solutions": [
+    {
+      "title": "Keep the guesses allowed by one reply",
+      "intuition": "The oracle’s reply rules out the guess itself unless it is exactly right.",
+      "approach": "If the reply says higher, keep only candidates above the guess. If the reply says lower, keep only candidates below the guess. Otherwise the guess is the only candidate.",
+      "hints": [
+        "If the answer is higher, is the guess still possible?"
+      ],
+      "code": "function solve(lo, hi, g, reply) {\n    if (reply === \"higher\") return [g + 1, hi];\n    if (reply === \"lower\") return [lo, g - 1];\n    return [g, g];\n}",
+      "pythonCode": "def solve(lo, hi, g, reply):\n    if reply == \"higher\":\n        return [g + 1, hi]\n    if reply == \"lower\":\n        return [lo, g - 1]\n    return [g, g]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Keep the guesses allowed by one reply with lo, hi, g, reply\n    If the reply says higher, keep only candidates above the guess.\n    If the reply says lower, keep only candidates below the guess.\n    Otherwise the guess is the only candidate.",
+        "python": "FUNCTION Keep the guesses allowed by one reply with lo, hi, g, reply\n    If the reply says higher, keep only candidates above the guess.\n    If the reply says lower, keep only candidates below the guess.\n    Otherwise the guess is the only candidate."
+      },
+      "walkthrough": "1. The candidates begin at 1 and end at 9.\n2. Higher than 5 eliminates 1 through 5.\n3. Return [6, 9].",
+      "pythonWalkthrough": "1. The candidates begin at 1 and end at 9.\n2. Higher than 5 eliminates 1 through 5.\n3. Return [6, 9].",
+      "explanation": "The returned bounds preserve every value consistent with the supplied reply.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "lo = 1\nhi = 9\ng = 5\nreply = \"higher\"\nOutput = [6, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        9,
+        5,
+        "higher"
+      ],
+      "want": [
+        6,
+        9
+      ]
+    },
+    {
+      "args": [
+        1,
+        9,
+        5,
+        "lower"
+      ],
+      "want": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        3,
+        3,
+        3,
+        "equal"
+      ],
+      "want": [
+        3,
+        3
+      ]
+    }
+  ]
+}

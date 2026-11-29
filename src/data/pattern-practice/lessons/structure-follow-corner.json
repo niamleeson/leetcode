@@ -1,0 +1,78 @@
+{
+  "descriptionMarkdown": "Rows are sorted left to right and columns are sorted top to bottom, each in nondecreasing order. The rectangular grid has at least one cell. Return whether the target occurs by following the top-right corner of the remaining search rectangle.\n\n**Examples**\n\n```text\ngrid = [[1, 4, 7], [2, 5, 8]]\ntarget = 5\nOutput = true\n```\n\n```text\ngrid = [[1, 4, 7], [2, 5, 8]]\ntarget = 6\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Follow the corner through an ordered grid",
+      "intuition": "Each comparison removes one complete row or column, leaving another ordered rectangle and a new corner.",
+      "hints": [
+        "What tells you the rectangle has become empty?"
+      ],
+      "approach": "Start at the top right and repeat the single-corner decision until finding the target or leaving the grid.",
+      "explanation": "The cursor can move left only once per column and down only once per row.",
+      "code": "function solve(grid, target) {\n    let r = 0;\n    let c = grid[0].length - 1;\n    while (r < grid.length && c >= 0) {\n        const value = grid[r][c];\n        if (value === target) return true;\n        if (value > target) c--;\n        else r++;\n    }\n    return false;\n}",
+      "pythonCode": "def solve(grid, target):\n    r, c = 0, len(grid[0]) - 1\n    while r < len(grid) and c >= 0:\n        value = grid[r][c]\n        if value == target:\n            return True\n        if value > target:\n            c -= 1\n        else:\n            r += 1\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION follow the corner through an ordered grid\n    Start in the top-right cell.\n    While the corner remains inside the grid:\n        If this value matches, report success.\n        If it is too large, move left to exclude the column.\n        Otherwise move down to exclude the row.\n    Report that the target is missing.",
+        "python": "FUNCTION follow the corner through an ordered grid\n    Start in the top-right cell.\n    While the corner remains inside the grid:\n        If this value matches, report success.\n        If it is too large, move left to exclude the column.\n        Otherwise move down to exclude the row.\n    Report that the target is missing."
+      },
+      "walkthrough": "Start at 7 in row 0, column 2. It is too large, so move left.\nThe next corner is 4. It is too small, so move down.\nThe new corner is 5. Return true.",
+      "pythonWalkthrough": "Start at 7 in row 0, column 2. It is too large, so move left.\nThe next corner is 4. It is too small, so move down.\nThe new corner is 5. Return true.",
+      "timeComplexity": "O(R + C)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "R": "Number of rows.",
+        "C": "Number of columns."
+      },
+      "example": "grid = [[1, 4, 7], [2, 5, 8]]\ntarget = 5\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5,
+            8
+          ]
+        ],
+        5
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5,
+            8
+          ]
+        ],
+        6
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          [
+            3
+          ]
+        ],
+        3
+      ],
+      "want": true
+    }
+  ]
+}

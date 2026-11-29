@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Three sorted stone positions have left and right gap sizes supplied as counts of empty positions. Each move takes an endpoint stone to an unoccupied interior position. Return whether the stones can be made consecutive using at most one move.\n\n**Examples**\n\n```text\nleft = 1\nright = 4\nOutput = true\n```\n\n```text\nleft = 2\nright = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Decide if one stone move suffices",
+      "intuition": "A neighboring pair lets the remote stone complete a triple. A pair separated by just one hole lets the remote stone fill its middle.",
+      "hints": [
+        "If both gaps contain at least two holes, can the two stones you leave in place fit in a consecutive triple?"
+      ],
+      "approach": "Check whether either stationary neighboring pair is separated by at most one empty position.",
+      "explanation": "If both gaps are larger, every stationary pair is too far apart to belong to any consecutive triple.",
+      "code": "function solve(left, right) {\n    return Math.min(left, right) <= 1;\n}",
+      "pythonCode": "def solve(left, right):\n    return min(left, right) <= 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide if one stone move suffices\n    Look at the tighter gap between neighboring stones.\n    Report that one move suffices when this gap has at most one hole.",
+        "python": "FUNCTION decide if one stone move suffices\n    Look at the tighter gap between neighboring stones.\n    Report that one move suffices when this gap has at most one hole."
+      },
+      "walkthrough": "Gaps 1 and 4 could come from positions 2, 4 and 9.\nLeave 2 and 4 fixed and move 9 into the single hole at 3.\nThe result is consecutive. Return true.",
+      "pythonWalkthrough": "Gaps 1 and 4 could come from positions 2, 4 and 9.\nLeave 2 and 4 fixed and move 9 into the single hole at 3.\nThe result is consecutive. Return true.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 1\nright = 4\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        4
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        0,
+        5
+      ],
+      "want": true
+    }
+  ]
+}

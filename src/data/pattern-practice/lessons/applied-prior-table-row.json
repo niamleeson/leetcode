@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "An account’s purchases are already in chronological order. Given one valid zero-based row index, return the amount in the preceding row, or null for the first row. This models SQL LAG over an ordered group.\n\n**Examples**\n\n```text\namounts = [7, 2, 9]\ni = 1\nOutput = 7\n```\n\n```text\namounts = [7]\ni = 0\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Read the previous row in time order",
+      "intuition": "A previous-row reference uses position in the chosen order. The first row has no predecessor.",
+      "approach": "If this is the first row, return a missing value. Otherwise return the amount from the preceding row.",
+      "hints": [
+        "Check the first-row case before looking back."
+      ],
+      "code": "function solve(amounts, i) {\n    if (i === 0) return null;\n    return amounts[i - 1];\n}",
+      "pythonCode": "def solve(amounts, i):\n    if i == 0:\n        return None\n    return amounts[i - 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Read the previous row in time order with amounts, i\n    If this is the first row, return a missing value.\n    Otherwise return the amount from the preceding row.",
+        "python": "FUNCTION Read the previous row in time order with amounts, i\n    If this is the first row, return a missing value.\n    Otherwise return the amount from the preceding row."
+      },
+      "walkthrough": "1. Row 1 contains 2.\n2. Its preceding row is row 0 with amount 7. Return 7.",
+      "pythonWalkthrough": "1. Row 1 contains 2.\n2. Its preceding row is row 0 with amount 7. Return 7.",
+      "explanation": "In SQL, LAG reads a neighboring row without collapsing the two rows into one.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "amounts = [7, 2, 9]\ni = 1\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          7,
+          2,
+          9
+        ],
+        1
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          7
+        ],
+        0
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [
+          3,
+          8,
+          2
+        ],
+        2
+      ],
+      "want": 8
+    }
+  ]
+}

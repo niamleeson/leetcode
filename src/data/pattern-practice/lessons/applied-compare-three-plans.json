@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Three complete delivery plans already have known nonnegative costs. Each unavailable plan is marked null. Return the smallest available cost, or null if none can run.\n\n**Examples**\n\n```text\ncosts = [null, 8, 3]\nOutput = 3\n```\n\n```text\ncosts = [null, null, null]\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Choose the cheapest available plan",
+      "intuition": "With only three candidates, checking them directly is enough. An unavailable plan must never win the comparison.",
+      "approach": "Begin without a winning plan. For each of the three candidates: If it is available and cheaper than every available plan so far, make it the winner. Return its cost, or a missing result when no plan is available.",
+      "hints": [
+        "Cost zero is a valid plan."
+      ],
+      "code": "function solve(costs) {\n    let best = null;\n    for (const cost of costs) {\n        if (cost !== null && (best === null || cost < best)) best = cost;\n    }\n    return best;\n}",
+      "pythonCode": "def solve(costs):\n    best = None\n    for cost in costs:\n        if cost is not None and (best is None or cost < best):\n            best = cost\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Choose the cheapest available plan with costs\n    Begin without a winning plan.\n    For each of the three candidates:\n        If it is available and cheaper than every available plan so far, make it the winner.\n    Return its cost, or a missing result when no plan is available.",
+        "python": "FUNCTION Choose the cheapest available plan with costs\n    Begin without a winning plan.\n    For each of the three candidates:\n        If it is available and cheaper than every available plan so far, make it the winner.\n    Return its cost, or a missing result when no plan is available."
+      },
+      "walkthrough": "1. The first plan is unavailable.\n2. The second plan costs 8, so it temporarily wins.\n3. The third costs 3 and replaces it. Return 3.",
+      "pythonWalkthrough": "1. The first plan is unavailable.\n2. The second plan costs 8, so it temporarily wins.\n3. The third costs 3 and replaces it. Return 3.",
+      "explanation": "The candidate count is fixed at three, regardless of the magnitudes of the costs.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "costs = [null, 8, 3]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          null,
+          8,
+          3
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [
+          0,
+          9,
+          null
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

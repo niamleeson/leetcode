@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "A one-based Fenwick tree stores a sum for the block ending at each index. Slot zero is a dummy. Given block sums and an endpoint within the tree (below one billion), return the prefix sum through that endpoint. A query of zero returns zero. Use the fact that i & -i gives the width from the preceding exercise.\n\n**Examples**\n\n```text\nblocks = [0, 2, 5, 4, 10, 6, 7, 8]\nend = 7\nOutput = 25\n```\n\n```text\nblocks = [0, 2, 5, 4, 10]\nend = 3\nOutput = 9\n```",
+  "solutions": [
+    {
+      "title": "Read a Fenwick prefix from disjoint blocks",
+      "intuition": "The last block contributes a whole suffix of the prefix. Jump before it and repeat on the smaller prefix.",
+      "hints": [
+        "Why should the next block end before the one you just used?"
+      ],
+      "approach": "Read each block sum and use its width to land on the last uncovered position.",
+      "explanation": "Each jump clears the lowest set bit of the endpoint and covers a disjoint block.",
+      "code": "function solve(blocks, end) {\n    let total = 0;\n    while (end > 0) {\n        total += blocks[end];\n        const width = end & -end;\n        end -= width;\n    }\n    return total;\n}",
+      "pythonCode": "def solve(blocks, end):\n    total = 0\n    while end > 0:\n        total += blocks[end]\n        width = end & -end\n        end -= width\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read a fenwick prefix from disjoint blocks\n    Start the prefix total at zero.\n    While any positions remain uncovered:\n        Add the block ending at the current position.\n        Jump left over that entire block.\n    Return the total.",
+        "python": "FUNCTION read a fenwick prefix from disjoint blocks\n    Start the prefix total at zero.\n    While any positions remain uncovered:\n        Add the block ending at the current position.\n        Jump left over that entire block.\n    Return the total."
+      },
+      "walkthrough": "At 7 add 8, then jump over its one position to 6.\nAt 6 add 7 for positions 5–6, bringing the total to 15. Jump to 4.\nAt 4 add 10 for positions 1–4, bringing the total to 25.\nJump to 0. Return 25.",
+      "pythonWalkthrough": "At 7 add 8, then jump over its one position to 6.\nAt 6 add 7 for positions 5–6, bringing the total to 15. Jump to 4.\nAt 4 add 10 for positions 1–4, bringing the total to 25.\nJump to 0. Return 25.",
+      "timeComplexity": "O(log N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of tree slots, excluding the dummy slot."
+      },
+      "example": "blocks = [0, 2, 5, 4, 10, 6, 7, 8]\nend = 7\nOutput = 25"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          2,
+          5,
+          4,
+          10,
+          6,
+          7,
+          8
+        ],
+        7
+      ],
+      "want": 25
+    },
+    {
+      "args": [
+        [
+          0,
+          2,
+          5,
+          4,
+          10
+        ],
+        3
+      ],
+      "want": 9
+    },
+    {
+      "args": [
+        [
+          0,
+          2
+        ],
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

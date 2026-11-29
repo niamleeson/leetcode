@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Given positive integer a and integers b and c greater than one, choose between (a/b)/c and a/(b/c). Return the winning expression as a string with the numbers substituted.\n\n**Examples**\n\n```text\na = 12\nb = 6\nc = 2\nOutput = \"12/(6/2)\"\n```\n\n```text\na = 8\nb = 4\nc = 2\nOutput = \"8/(4/2)\"\n```",
+  "solutions": [
+    {
+      "title": "Group three divisors to maximize the result",
+      "intuition": "Moving the last division into the denominator makes the denominator smaller.",
+      "hints": [
+        "What happens to the share when you divide b by c before dividing a?"
+      ],
+      "approach": "Put b divided by c together as the denominator.",
+      "explanation": "The left grouping divides by the product of b and c. The right grouping divides by their quotient.",
+      "code": "function solve(a, b, c) {\n    return a + \"/(\" + b + \"/\" + c + \")\";\n}",
+      "pythonCode": "def solve(a, b, c):\n    return f\"{a}/({b}/{c})\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION group three divisors to maximize the result\n    Keep the first number as the numerator.\n    Use the quotient of the remaining two numbers as its denominator.\n    Return that grouping as an expression.",
+        "python": "FUNCTION group three divisors to maximize the result\n    Keep the first number as the numerator.\n    Use the quotient of the remaining two numbers as its denominator.\n    Return that grouping as an expression."
+      },
+      "walkthrough": "Left grouping gives (12/6)/2 = 1.\nRight grouping makes the denominator 6/2 = 3, giving 12/3 = 4.\nReturn \"12/(6/2)\".",
+      "pythonWalkthrough": "Left grouping gives (12/6)/2 = 1.\nRight grouping makes the denominator 6/2 = 3, giving 12/3 = 4.\nReturn \"12/(6/2)\".",
+      "timeComplexity": "O(D)",
+      "spaceComplexity": "O(D)",
+      "variables": {
+        "D": "Total number of digits needed to write the expression."
+      },
+      "example": "a = 12\nb = 6\nc = 2\nOutput = \"12/(6/2)\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        12,
+        6,
+        2
+      ],
+      "want": "12/(6/2)"
+    },
+    {
+      "args": [
+        8,
+        4,
+        2
+      ],
+      "want": "8/(4/2)"
+    }
+  ]
+}

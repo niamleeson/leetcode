@@ -1,0 +1,81 @@
+{
+  "descriptionMarkdown": "An array has been grouped into fixed-width blocks. Sums gives each block total. Given a valid inclusive query from left to right and a positive width, return the query sum. Use a stored sum when a full-width block fits. Otherwise read one value.\n\n**Examples**\n\n```text\nvalues = [1, 2, 3, 4, 5, 6]\nsums = [3, 7, 11]\nwidth = 2\nleft = 1\nright = 4\nOutput = 14\n```\n\n```text\nvalues = [2, 3]\nsums = [5]\nwidth = 2\nleft = 0\nright = 1\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Use a precomputed block when it fits",
+      "intuition": "An aligned full block can replace several reads. At an edge, only the individual values that belong to the query are safe.",
+      "hints": [
+        "What two conditions let you add a whole block at once?"
+      ],
+      "approach": "Walk from the left edge, jumping by a block when aligned and contained, otherwise by one position.",
+      "explanation": "The chosen pieces are disjoint and together cover exactly the requested positions. Width near the square root of the input balances block reads and edge reads.",
+      "code": "function solve(values, sums, width, left, right) {\n    let total = 0;\n    while (left <= right) {\n        if (left % width === 0 && left + width - 1 <= right) {\n            total += sums[Math.floor(left / width)];\n            left += width;\n        } else {\n            total += values[left];\n            left++;\n        }\n    }\n    return total;\n}",
+      "pythonCode": "def solve(values, sums, width, left, right):\n    total = 0\n    while left <= right:\n        if left % width == 0 and left + width - 1 <= right:\n            total += sums[left // width]\n            left += width\n        else:\n            total += values[left]\n            left += 1\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION use a precomputed block when it fits\n    Start with zero at the first requested position.\n    While the requested range has entries left:\n        If a whole block starts here and fits:\n            Add its stored sum and skip the block.\n        Otherwise:\n            Add just this entry and advance once.\n    Return the total.",
+        "python": "FUNCTION use a precomputed block when it fits\n    Start with zero at the first requested position.\n    While the requested range has entries left:\n        If a whole block starts here and fits:\n            Add its stored sum and skip the block.\n        Otherwise:\n            Add just this entry and advance once.\n    Return the total."
+      },
+      "walkthrough": "Left is 1, inside a block, so add 2 and move to 2.\nThe block covering 2–3 fits. Add 7 and move to 4. The total is 9.\nThe block covering 4–5 would pass the right edge. Add only 5.\nMove to 5 and stop. Return 14.",
+      "pythonWalkthrough": "Left is 1, inside a block, so add 2 and move to 2.\nThe block covering 2–3 fits. Add 7 and move to 4. The total is 9.\nThe block covering 4–5 would pass the right edge. Add only 5.\nMove to 5 and stop. Return 14.",
+      "timeComplexity": "O(B + N / B)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "B": "Fixed block width.",
+        "N": "Number of values."
+      },
+      "example": "values = [1, 2, 3, 4, 5, 6]\nsums = [3, 7, 11]\nwidth = 2\nleft = 1\nright = 4\nOutput = 14"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          3,
+          7,
+          11
+        ],
+        2,
+        1,
+        4
+      ],
+      "want": 14
+    },
+    {
+      "args": [
+        [
+          2,
+          3
+        ],
+        [
+          5
+        ],
+        2,
+        0,
+        1
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        [
+          4
+        ],
+        3,
+        0,
+        0
+      ],
+      "want": 4
+    }
+  ]
+}

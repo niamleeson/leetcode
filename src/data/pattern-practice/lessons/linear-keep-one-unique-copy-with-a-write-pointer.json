@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "Given sorted integers, compact a copy of the row in place so its prefix holds one copy of each distinct value. Return that prefix.\n\n**Examples**\n\n```text\nnums = [1, 1, 4]\nOutput = [1, 4]\n```\n\n```text\nnums = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep one unique copy with a write pointer",
+      "intuition": "The last kept value tells whether the next read value begins a new run.",
+      "approach": "Reserve the next free slot with a write pointer, writing only when a new distinct value arrives.",
+      "hints": [
+        "When a duplicate is read, which pointer should stay still?"
+      ],
+      "code": "function solve(nums) {\n    const row = nums.slice();\n    let used = 0;\n    for (let read = 0; read < row.length; read++) {\n        if (used === 0 || row[read] !== row[used - 1]) {\n            row[used] = row[read];\n            used++;\n        }\n    }\n    return row.slice(0, used);\n}",
+      "pythonCode": "def solve(nums):\n    row = nums.copy()\n    used = 0\n    for read in range(len(row)):\n        if used == 0 or row[read] != row[used - 1]:\n            row[used] = row[read]\n            used += 1\n    return row[:used]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep one unique copy with a write pointer\n    Copy the row and leave its kept prefix empty\n    For each value in reading order:\n        If it differs from the last kept value or is the first:\n            Write it in the first unused position in the prefix\n            Grow the kept prefix by one\n    Return only the kept prefix",
+        "python": "FUNCTION keep one unique copy with a write pointer\n    Copy the row and leave its kept prefix empty\n    For each value in reading order:\n        If it differs from the last kept value or is the first:\n            Write it in the first unused position in the prefix\n            Grow the kept prefix by one\n    Return only the kept prefix"
+      },
+      "walkthrough": "1. For [1, 1, 4], keep the first 1 in slot 0.\n2. Skip the second 1.\n3. Put 4 into slot 1.\n4. The kept prefix now has length 2.\n5. Return [1, 4].",
+      "pythonWalkthrough": "1. For [1, 1, 4], keep the first 1 in slot 0.\n2. Skip the second 1.\n3. Put 4 into slot 1.\n4. The kept prefix now has length 2.\n5. Return [1, 4].",
+      "explanation": "The write position never passes the read position. Unread values are safe from being overwritten.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "length of the row; space includes input and output copies"
+      },
+      "example": "nums = [1, 1, 4]\nOutput = [1, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          4
+        ]
+      ],
+      "want": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          -1,
+          -1,
+          0,
+          5,
+          5
+        ]
+      ],
+      "want": [
+        -1,
+        0,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "num is between 0 and 99. place is 1 for the ones or 10 for the tens. Return the digit at that place.\n\n**Examples**\n\n```text\nnum = 43\nplace = 10\nOutput = 4\n```\n\n```text\nnum = 3\nplace = 10\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Read a selected decimal place",
+      "intuition": "Discard digits to the right of the requested place, then keep the last digit that remains.",
+      "approach": "Divide by the place value, discard any fractional part, then take the ones digit.",
+      "hints": [
+        "After dropping the ones from 43, what remains?"
+      ],
+      "code": "function solve(num, place) {\n    return Math.floor(num / place) % 10;\n}",
+      "pythonCode": "def solve(num, place):\n    return (num // place) % 10",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read a selected decimal place\n    Drop the places to the right of the requested digit\n    Return the last digit that remains",
+        "python": "FUNCTION read a selected decimal place\n    Drop the places to the right of the requested digit\n    Return the last digit that remains"
+      },
+      "walkthrough": "1. For 43 at place 10, dropping ones leaves 4.\n2. Its final digit is 4.\n3. Return 4.",
+      "pythonWalkthrough": "1. For 43 at place 10, dropping ones leaves 4.\n2. Its final digit is 4.\n3. Return 4.",
+      "explanation": "Numbers less than ten have zero tens, so the same rule handles them.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "num = 43\nplace = 10\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        43,
+        10
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        3,
+        10
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        43,
+        1
+      ],
+      "want": 3
+    }
+  ]
+}

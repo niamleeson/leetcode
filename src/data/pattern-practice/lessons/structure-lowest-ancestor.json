@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Parent lists the parent index of each node in one rooted tree, with -1 at the root. Given valid starting nodes a and b, return their deepest shared ancestor, counting each node as its own ancestor.\n\n**Examples**\n\n```text\nparent = [-1, 0, 0, 1, 1]\na = 3\nb = 4\nOutput = 1\n```\n\n```text\nparent = [-1, 0, 0]\na = 1\nb = 2\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Walk from two nodes to their lowest common ancestor",
+      "intuition": "The parent array supplies the same two upward paths one node at a time.",
+      "hints": [
+        "Which path can you save before climbing the other?"
+      ],
+      "approach": "Mark a and its ancestors. Walk upward from b until reaching a marked node.",
+      "explanation": "Ancestors higher than the first meeting are shared too, but are farther from the starting nodes.",
+      "code": "function solve(parent, a, b) {\n    const seen = new Set();\n    while (a !== -1) {\n        seen.add(a);\n        a = parent[a];\n    }\n    while (!seen.has(b)) {\n        b = parent[b];\n    }\n    return b;\n}",
+      "pythonCode": "def solve(parent, a, b):\n    seen = set()\n    while a != -1:\n        seen.add(a)\n        a = parent[a]\n    while b not in seen:\n        b = parent[b]\n    return b",
+      "englishPseudocode": {
+        "javascript": "FUNCTION walk from two nodes to their lowest common ancestor\n    Mark the first node and each ancestor along its path to the root.\n    Climb from the second node while its current node is unmarked.\n    Return the first marked node reached.",
+        "python": "FUNCTION walk from two nodes to their lowest common ancestor\n    Mark the first node and each ancestor along its path to the root.\n    Climb from the second node while its current node is unmarked.\n    Return the first marked node reached."
+      },
+      "walkthrough": "Begin at 3. Mark 3, then parent 1, then root 0.\nFrom 4, no mark is present. Climb to 1.\nNode 1 is marked. Return 1.",
+      "pythonWalkthrough": "Begin at 3. Mark 3, then parent 1, then root 0.\nFrom 4, no mark is present. Climb to 1.\nNode 1 is marked. Return 1.",
+      "timeComplexity": "O(H)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "H": "Maximum number of nodes on a path to the root."
+      },
+      "example": "parent = [-1, 0, 0, 1, 1]\na = 3\nb = 4\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          -1,
+          0,
+          0,
+          1,
+          1
+        ],
+        3,
+        4
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          -1,
+          0,
+          0
+        ],
+        1,
+        2
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          -1,
+          0
+        ],
+        1,
+        1
+      ],
+      "want": 1
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Call a variadic helper with first followed by the entries in extras. Return exactly the argument list the helper receives, in order. The values may be any JSON values.\n\n**Examples**\n\n```text\nfirst = \"a\"\nextras = [null, [\"b\"]]\nOutput = [\"a\", null, [\"b\"]]\n```\n\n```text\nfirst = 1\nextras = []\nOutput = [1]\n```",
+  "solutions": [
+    {
+      "title": "Forward one fixed argument and the rest",
+      "intuition": "A call can place ordinary arguments before a group of forwarded arguments.",
+      "approach": "Forward extras after the fixed first value. Have the receiving function collect and return all arguments.",
+      "hints": [
+        "What should the receiving function see if extras is empty?"
+      ],
+      "code": "function solve(first, extras) {\n    function collect(...args) { return args; }\n    return collect(first, ...extras);\n}",
+      "pythonCode": "def solve(first, extras):\n    def collect(*args):\n        return list(args)\n    return collect(first, *extras)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION forward one fixed argument and the rest\n    Define a helper that records all incoming arguments in order\n    Call it with the fixed first argument\n        Follow that argument with each of the supplied extras\n    Return the recorded argument list",
+        "python": "FUNCTION forward one fixed argument and the rest\n    Define a helper that records all incoming arguments in order\n    Call it with the fixed first argument\n        Follow that argument with each of the supplied extras\n    Return the recorded argument list"
+      },
+      "walkthrough": "1. With first 'a' and extras [null, ['b']], the helper receives 'a', then null, then the nested list as one argument.\n2. Return ['a', null, ['b']].",
+      "pythonWalkthrough": "1. With first 'a' and extras [null, ['b']], the helper receives 'a', then null, then the nested list as one argument.\n2. Return ['a', null, ['b']].",
+      "explanation": "Forwarding supplies exactly one argument per outer-list entry, even when the entry is itself a container.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "number of forwarded extras"
+      },
+      "example": "first = \"a\"\nextras = [null, [\"b\"]]\nOutput = [\"a\", null, [\"b\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a",
+        [
+          null,
+          [
+            "b"
+          ]
+        ]
+      ],
+      "want": [
+        "a",
+        null,
+        [
+          "b"
+        ]
+      ]
+    },
+    {
+      "args": [
+        1,
+        []
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        null,
+        [
+          false
+        ]
+      ],
+      "want": [
+        null,
+        false
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "descriptionMarkdown": "Courses have IDs zero through N minus one and direct dependencies form an acyclic graph. Given outgoing dependent lists and correct initial incoming counts, return a valid course order. Start with zero-count courses in ascending order. Append newly ready courses in the order their edges are supplied.\n\n**Examples**\n\n```text\nout = [[1, 2], [3], [3], []]\ncounts = [0, 1, 1, 2]\nOutput = [0, 1, 2, 3]\n```\n\n```text\nout = [[1], [], []]\ncounts = [0, 1, 0]\nOutput = [0, 2, 1]\n```",
+  "solutions": [
+    {
+      "title": "Repeat the ready-course decision",
+      "intuition": "Completing one course removes exactly one outstanding prerequisite from each dependent. A queue preserves the order in which they become ready.",
+      "hints": [
+        "When does a dependent join the ready list?"
+      ],
+      "approach": "Seed the list with ready courses, then process it from the front and append each newly unlocked course.",
+      "explanation": "Every appended course is already eligible. The acyclic input guarantees all courses eventually appear.",
+      "code": "function solve(out, counts) {\n    const left = counts.slice();\n    const order = [];\n    for (let i = 0; i < left.length; i++) {\n        if (left[i] === 0) order.push(i);\n    }\n    for (let head = 0; head < order.length; head++) {\n        const course = order[head];\n        for (const next of out[course]) {\n            left[next]--;\n            if (left[next] === 0) order.push(next);\n        }\n    }\n    return order;\n}",
+      "pythonCode": "def solve(out, counts):\n    left = counts.copy()\n    order = [i for i, total in enumerate(left) if total == 0]\n    head = 0\n    while head < len(order):\n        course = order[head]\n        head += 1\n        for nxt in out[course]:\n            left[nxt] -= 1\n            if left[nxt] == 0:\n                order.append(nxt)\n    return order",
+      "englishPseudocode": {
+        "javascript": "FUNCTION repeat the ready-course decision\n    Copy the unmet counts and list all courses already ready.\n    While a ready course has not yet been processed:\n        Complete the next queued course.\n        For every dependent:\n            Remove this completed prerequisite.\n            If no prerequisites remain, append that course.\n    Return the completion order.",
+        "python": "FUNCTION repeat the ready-course decision\n    Copy the unmet counts and list all courses already ready.\n    While a ready course has not yet been processed:\n        Complete the next queued course.\n        For every dependent:\n            Remove this completed prerequisite.\n            If no prerequisites remain, append that course.\n    Return the completion order."
+      },
+      "walkthrough": "Start with course 0. Counts are [0, 1, 1, 2].\nComplete 0. Course 1 and then course 2 fall to zero. Queue [1, 2].\nComplete 1. Course 3 still needs one prerequisite.\nComplete 2. Course 3 reaches zero and joins the queue.\nComplete 3. Return [0, 1, 2, 3].",
+      "pythonWalkthrough": "Start with course 0. Counts are [0, 1, 1, 2].\nComplete 0. Course 1 and then course 2 fall to zero. Queue [1, 2].\nComplete 1. Course 3 still needs one prerequisite.\nComplete 2. Course 3 reaches zero and joins the queue.\nComplete 3. Return [0, 1, 2, 3].",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "Number of courses.",
+        "E": "Number of direct prerequisite edges."
+      },
+      "example": "out = [[1, 2], [3], [3], []]\ncounts = [0, 1, 1, 2]\nOutput = [0, 1, 2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          []
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "want": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": []
+    }
+  ]
+}

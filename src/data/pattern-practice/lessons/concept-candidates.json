@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Try the whole-number lengths from 1 through n and return those that form full rows from n tiles. Use 1 through 100 tiles.\n\n**Examples**\n\n```text\nn = 6\nOutput = [1, 2, 3, 6]\n```\n\n```text\nn = 1\nOutput = [1]\n```",
+  "solutions": [
+    {
+      "title": "List the usable row lengths",
+      "intuition": "A complete search is safe when each possible length occurs once in the candidate list.",
+      "approach": "Try each row length once, saving only candidates that use every tile.",
+      "hints": [
+        "Where should the search start and end to include a single long row?"
+      ],
+      "code": "function solve(n) {\n    const lengths = [];\n    for (let d = 1; d <= n; d++) {\n        if (n % d === 0) lengths.push(d);\n    }\n    return lengths;\n}",
+      "pythonCode": "def solve(n):\n    return [d for d in range(1, n + 1) if n % d == 0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the usable row lengths\n    Visit every candidate length from one through the tile count\n        Save a candidate exactly when it leaves no tile over\n    Return the saved lengths in order",
+        "python": "FUNCTION list the usable row lengths\n    Visit every candidate length from one through the tile count\n        Save a candidate exactly when it leaves no tile over\n    Return the saved lengths in order"
+      },
+      "walkthrough": "For 6 tiles try 1, 2, 3, 4, 5 and 6.\nLengths 1, 2, 3 and 6 leave nothing over. Lengths 4 and 5 leave 2 and 1.\nReturn [1, 2, 3, 6].",
+      "pythonWalkthrough": "For 6 tiles try 1, 2, 3, 4, 5 and 6.\nLengths 1, 2, 3 and 6 leave nothing over. Lengths 4 and 5 leave 2 and 1.\nReturn [1, 2, 3, 6].",
+      "explanation": "Trying every integer from one through the tile count includes all possible exact row lengths.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "N": "number of tiles and candidates tested",
+        "K": "number of lengths returned"
+      },
+      "example": "n = 6\nOutput = [1, 2, 3, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6
+      ],
+      "want": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        7
+      ],
+      "want": [
+        1,
+        7
+      ]
+    }
+  ]
+}

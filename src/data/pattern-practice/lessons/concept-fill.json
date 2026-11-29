@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "Given a numeric column whose missing entries are null, return a copy with each missing entry set to replacement. A reading of zero is present.\n\n**Examples**\n\n```text\nvalues = [0, null, 3]\nreplacement = 7\nOutput = [0, 7, 3]\n```\n\n```text\nvalues = []\nreplacement = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Replace missing readings",
+      "intuition": "Only the explicit missing marker calls for a replacement.",
+      "approach": "Build a new column, substituting the replacement only where a reading is null.",
+      "hints": [
+        "How will you keep a measured zero?"
+      ],
+      "code": "function solve(values, replacement) {\n    return values.map(value => value === null ? replacement : value);\n}",
+      "pythonCode": "def solve(values, replacement):\n    return [replacement if value is None else value for value in values]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION replace missing readings\n    For each reading:\n        Use the replacement if the reading is missing\n        Otherwise keep the reading as given\n    Return the resulting column",
+        "python": "FUNCTION replace missing readings\n    For each reading:\n        Use the replacement if the reading is missing\n        Otherwise keep the reading as given\n    Return the resulting column"
+      },
+      "walkthrough": "For [0, null, 3] and replacement 7, keep 0.\nReplace null with 7 and keep 3.\nReturn [0, 7, 3].",
+      "pythonWalkthrough": "For [0, null, 3] and replacement 7, keep 0.\nReplace null with 7 and keep 3.\nReturn [0, 7, 3].",
+      "explanation": "Checking for the missing marker explicitly preserves valid readings such as zero.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of readings including the copied output"
+      },
+      "example": "values = [0, null, 3]\nreplacement = 7\nOutput = [0, 7, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          null,
+          3
+        ],
+        7
+      ],
+      "want": [
+        0,
+        7,
+        3
+      ]
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          null,
+          null
+        ],
+        0
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Given valid inclusive indices left and right and a positive block width, return whether left is the start of a block and reading a whole block there would stay inside the query. The zero-based blocks start at multiples of width.\n\n**Examples**\n\n```text\nleft = 2\nright = 4\nwidth = 2\nOutput = true\n```\n\n```text\nleft = 1\nright = 5\nwidth = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Decide whether a whole block fits",
+      "intuition": "The block must start at the cursor and its last position must be within the right boundary.",
+      "hints": [
+        "A block of two starting at 2 includes which final position?"
+      ],
+      "approach": "Test alignment and compare the last position of the candidate block with the query end.",
+      "explanation": "Checking only length can include entries from the wrong block. Checking only alignment can pass the requested endpoint.",
+      "code": "function solve(left, right, width) {\n    const aligned = left % width === 0;\n    const last = left + width - 1;\n    return aligned && last <= right;\n}",
+      "pythonCode": "def solve(left, right, width):\n    aligned = left % width == 0\n    last = left + width - 1\n    return aligned and last <= right",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide whether a whole block fits\n    Check whether the cursor begins a block.\n    Locate the last entry that a whole block would include.\n    Report success only when the start aligns and the last entry fits.",
+        "python": "FUNCTION decide whether a whole block fits\n    Check whether the cursor begins a block.\n    Locate the last entry that a whole block would include.\n    Report success only when the start aligns and the last entry fits."
+      },
+      "walkthrough": "Position 2 starts a width-two block.\nIts final position is 3.\nSince the query ends at 4, the block fits. Return true.",
+      "pythonWalkthrough": "Position 2 starts a width-two block.\nIts final position is 3.\nSince the query ends at 4, the block fits. Return true.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 2\nright = 4\nwidth = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        4,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        1,
+        5,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        2,
+        2,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "want": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "You have x red tiles and y blue tiles. Both counts are nonnegative. Place as many tiles as possible in a row with neighboring colors different. Return the maximum number of tiles.\n\n**Examples**\n\n```text\nx = 5\ny = 2\nOutput = 5\n```\n\n```text\nx = 2\ny = 2\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Count tiles that can alternate",
+      "intuition": "Each tile of the scarcer color can be paired with the other color. At most one surplus tile can occupy an end.",
+      "hints": [
+        "With two blue tiles, how many separate places can red tiles occupy?"
+      ],
+      "approach": "Count complete red-blue pairs and add one if a surplus tile exists.",
+      "explanation": "Grouping AA and BB acts like alternating the two colors. Neutral blocks can be handled after this limit is understood.",
+      "code": "function solve(x, y) {\n    const pairs = Math.min(x, y);\n    if (x === y) return 2 * pairs;\n    return 2 * pairs + 1;\n}",
+      "pythonCode": "def solve(x, y):\n    pairs = min(x, y)\n    if x == y:\n        return 2 * pairs\n    return 2 * pairs + 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count tiles that can alternate\n    Match the colors in pairs until the smaller supply runs out.\n    If both supplies run out together, return the size of those pairs.\n    Otherwise include one extra tile at an end.",
+        "python": "FUNCTION count tiles that can alternate\n    Match the colors in pairs until the smaller supply runs out.\n    If both supplies run out together, return the size of those pairs.\n    Otherwise include one extra tile at an end."
+      },
+      "walkthrough": "Five reds and two blues form two pairs.\nPlace one extra red at the start to get red-blue-red-blue-red.\nAn additional red would touch red. Return 5.",
+      "pythonWalkthrough": "Five reds and two blues form two pairs.\nPlace one extra red at the start to get red-blue-red-blue-red.\nAn additional red would touch red. Return 5.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "x = 5\ny = 2\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        0,
+        4
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Each hour adds the same amount rate to the balance. Return the balance after hours whole hours. All values are small integers and hours is nonnegative.\n\n**Examples**\n\n```text\nbalance = 8\nrate = 3\nhours = 4\nOutput = 20\n```\n\n```text\nbalance = 7\nrate = 2\nhours = 0\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Add the earnings for several hours",
+      "intuition": "A constant change repeated for several periods can be combined into one change.",
+      "approach": "Multiply the hourly rate by the number of paid hours and add the earnings to the opening balance.",
+      "hints": [
+        "Before adding the earnings, which part of the balance was already there?"
+      ],
+      "code": "function solve(balance, rate, hours) {\n    return balance + rate * hours;\n}",
+      "pythonCode": "def solve(balance, rate, hours):\n    return balance + rate * hours",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add the earnings for several hours\n    Find the total change from the fixed hourly rate\n    Apply that change to the opening balance\n    Return the final balance",
+        "python": "FUNCTION add the earnings for several hours\n    Find the total change from the fixed hourly rate\n    Apply that change to the opening balance\n    Return the final balance"
+      },
+      "walkthrough": "Start with 8, earn 3 per hour, and work 4 hours.\nThe four credits are worth 12. Add them to the opening 8 and return 20.",
+      "pythonWalkthrough": "Start with 8, earn 3 per hour, and work 4 hours.\nThe four credits are worth 12. Add them to the opening 8 and return 20.",
+      "explanation": "The opening amount is included once, regardless of how many hourly credits occur.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "balance = 8\nrate = 3\nhours = 4\nOutput = 20"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        3,
+        4
+      ],
+      "want": 20
+    },
+    {
+      "args": [
+        7,
+        2,
+        0
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        4,
+        -1,
+        2
+      ],
+      "want": 2
+    }
+  ]
+}

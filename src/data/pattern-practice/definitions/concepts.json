@@ -1,0 +1,1206 @@
+[
+  {
+    "slug": "math",
+    "title": "Arithmetic & Number Theory",
+    "tags": [
+      "math",
+      "number-theory",
+      "greatest-common-divisor",
+      "least-common-multiple",
+      "prime-factorization",
+      "combinatorics",
+      "sieve-theory",
+      "primality-test"
+    ],
+    "patterns": [
+      {
+        "slug": "decimal-digits",
+        "title": "Read and remove decimal digits",
+        "lessons": [
+          {
+            "source": "concept-digit",
+            "title": "Read the last digit"
+          },
+          {
+            "source": "concept-digits",
+            "title": "Add the digits on a locker"
+          }
+        ],
+        "terms": [
+          "(?:last|least significant|rightmost) (?:decimal )?digit|digit sum|sum of (?:the |its |all )?digits|divid\\w* (?:the number )?by (?:10|ten)\\b"
+        ]
+      },
+      {
+        "slug": "divisibility",
+        "title": "Use remainders to find common divisors",
+        "lessons": [
+          {
+            "source": "concept-remainder",
+            "title": "Find the leftover ribbon"
+          },
+          {
+            "source": "concept-gcd",
+            "title": "Cut two ribbons into equal pieces"
+          }
+        ],
+        "tags": [
+          "greatest-common-divisor",
+          "least-common-multiple",
+          "euclidean-algorithm",
+          "extended-euclidean-algorithm",
+          "bezouts-lemma"
+        ],
+        "terms": [
+          "\\bgcd\\b|greatest common divisor"
+        ]
+      },
+      {
+        "slug": "primes",
+        "title": "Test divisors and factor integers",
+        "lessons": [
+          {
+            "source": "concept-remainder",
+            "title": "Find the leftover ribbon"
+          },
+          {
+            "source": "concept-divisor",
+            "title": "Can a candidate divide the whole row?"
+          },
+          {
+            "source": "concept-candidates",
+            "title": "List the usable row lengths"
+          },
+          {
+            "source": "advanced-graphs--remove-every-copy-of-one-prime",
+            "title": "Remove every copy of one prime"
+          },
+          {
+            "source": "advanced-graphs--decide-whether-a-factor-pair-still-fits",
+            "title": "Decide whether a factor pair still fits"
+          },
+          {
+            "source": "advanced-graphs--list-distinct-prime-factors",
+            "title": "List distinct prime factors"
+          }
+        ],
+        "tags": [
+          "prime-factorization",
+          "sieve-theory",
+          "prime-number-sieve",
+          "primality-test"
+        ],
+        "terms": [
+          "\\bprime factors?\\b|\\bprimality\\b|\\bsieve of eratosthenes\\b"
+        ]
+      },
+      {
+        "slug": "modular",
+        "title": "Keep arithmetic within a modulus",
+        "lessons": [
+          {
+            "source": "concept-remainder",
+            "title": "Find the leftover ribbon"
+          },
+          {
+            "source": "concept-wrap",
+            "title": "Move forward on a numbered dial"
+          },
+          {
+            "source": "concept-double",
+            "title": "Double a number and keep its remainder"
+          }
+        ],
+        "tags": [
+          "fermats-little-theorem",
+          "eulers-theorem",
+          "eulers-totient-function"
+        ],
+        "terms": [
+          "\\bmodulo\\b|modular (?:inverse|arithmetic|multiplication|exponentiation)"
+        ]
+      },
+      {
+        "slug": "count-choices",
+        "title": "Count choices without listing every outcome",
+        "lessons": [
+          {
+            "source": "concept-product",
+            "title": "Count lunch combinations"
+          },
+          {
+            "source": "concept-colcount",
+            "title": "Count the costs of several choices"
+          },
+          {
+            "source": "concept-pairs",
+            "title": "Count handshakes in one group"
+          }
+        ],
+        "tags": [
+          "combinatorics",
+          "inclusion-exclusion-principle"
+        ],
+        "terms": [
+          "\\bbinomial coefficient|\\bcombina(?:torics|torial)\\b"
+        ]
+      },
+      {
+        "slug": "base-digits",
+        "title": "Read and rebuild positional digits",
+        "lessons": [
+          {
+            "source": "concept-digit",
+            "title": "Read the last digit"
+          },
+          {
+            "source": "concept-base-digit",
+            "title": "Read the last digit in another base"
+          },
+          {
+            "source": "concept-base",
+            "title": "Write the digits in another base"
+          }
+        ],
+        "terms": [
+          "\\bbase (?:k|two|three|[2-9])\\b|convert.{0,40}\\bbase\\b"
+        ]
+      },
+      {
+        "slug": "parity",
+        "title": "Distinguish odd and even cases",
+        "lessons": [
+          {
+            "source": "concept-odd",
+            "title": "Is one mitten left over?"
+          },
+          {
+            "source": "concept-parity-change",
+            "title": "Do two positions have the same parity?"
+          }
+        ],
+        "terms": [
+          "\\bparity\\b|odd or even|odd and even"
+        ]
+      },
+      {
+        "slug": "series",
+        "title": "Sum a growing sequence with a formula",
+        "lessons": [
+          {
+            "source": "concept-stairs",
+            "title": "Count tiles in growing rows"
+          },
+          {
+            "source": "concept-series",
+            "title": "Count the same staircase in one calculation"
+          }
+        ],
+        "terms": [
+          "arithmetic (?:progression|sequence|series)|triangular numbers?"
+        ]
+      },
+      {
+        "slug": "enumerate",
+        "title": "Enumerate candidates and test a condition",
+        "lessons": [
+          {
+            "source": "concept-divisor",
+            "title": "Can a candidate divide the whole row?"
+          },
+          {
+            "source": "concept-candidates",
+            "title": "List the usable row lengths"
+          }
+        ],
+        "tags": [
+          "enumeration"
+        ],
+        "terms": [
+          "\\benumerat(?:e|ion|ing)\\b"
+        ]
+      },
+      {
+        "slug": "fixed-change",
+        "title": "Apply an offset or a constant rate",
+        "lessons": [
+          {
+            "source": "concept-credit",
+            "title": "Apply one credit to a balance"
+          },
+          {
+            "source": "concept-rate",
+            "title": "Add the earnings for several hours"
+          }
+        ],
+        "terms": [
+          "linear (?:function|relationship)"
+        ]
+      },
+      {
+        "slug": "threshold-count",
+        "title": "Count the values that reach a threshold",
+        "lessons": [
+          {
+            "source": "concept-positions",
+            "title": "List the occupied shelf numbers"
+          },
+          {
+            "source": "concept-offset",
+            "title": "List the seats from start to stop"
+          },
+          {
+            "source": "concept-tail-count",
+            "title": "Count labels at or above a threshold"
+          },
+          {
+            "source": "concept-thresholds",
+            "title": "Count all the threshold stickers"
+          }
+        ],
+        "terms": [
+          "count.{0,15}numbers (?:greater than|at least)"
+        ]
+      },
+      {
+        "slug": "calendar",
+        "title": "Use Gregorian calendar rules and date-library conventions",
+        "terms": [
+          "leap year|Gregorian calendar|weekday name"
+        ],
+        "lessons": [
+          {
+            "source": "applied-gregorian-leap",
+            "title": "Decide whether February gets an extra day"
+          },
+          {
+            "source": "applied-number-of-month-days",
+            "title": "Look up a month in an ordinary or leap year"
+          },
+          {
+            "source": "applied-weekday-code",
+            "title": "Read the weekday from a date object"
+          },
+          {
+            "source": "applied-next-calendar-date",
+            "title": "Advance one calendar day"
+          }
+        ]
+      },
+      {
+        "slug": "circular-distance",
+        "title": "Take the shorter arc between positions on a ring",
+        "terms": [
+          "shorter arc|smaller angle between|clockwise and (?:anti|counter)[- ]?clockwise"
+        ],
+        "lessons": [
+          {
+            "source": "applied-one-adjacent-cost",
+            "title": "Measure one move between adjacent readings"
+          },
+          {
+            "source": "applied-shorter-dial-arc",
+            "title": "Choose the shorter way around a dial"
+          },
+          {
+            "source": "applied-dial-a-code",
+            "title": "Count turns to enter a dial code"
+          }
+        ]
+      },
+      {
+        "slug": "factor-pairs",
+        "title": "Pair divisors and account for perfect squares",
+        "lessons": [
+          {
+            "source": "structure-factor-partner",
+            "title": "Pair a factor with its partner"
+          },
+          {
+            "source": "structure-unpaired-squares",
+            "title": "Count switches with an unpaired divisor"
+          }
+        ],
+        "terms": [
+          "factors? (?:come|occur) in pairs|odd number of factors"
+        ]
+      },
+      {
+        "slug": "division-grouping",
+        "title": "Maximize a quotient by shrinking its denominator",
+        "lessons": [
+          {
+            "source": "structure-smaller-denominator",
+            "title": "Choose a denominator for a fixed reward"
+          },
+          {
+            "source": "structure-group-division",
+            "title": "Group three divisors to maximize the result"
+          }
+        ],
+        "terms": []
+      },
+      {
+        "slug": "two-limits",
+        "title": "Combine independent capacity limits",
+        "lessons": [
+          {
+            "source": "structure-weight-limit",
+            "title": "Fit equal boxes below a weight limit"
+          },
+          {
+            "source": "structure-two-limits",
+            "title": "Respect both the slot and weight limits"
+          }
+        ],
+        "terms": []
+      },
+      {
+        "slug": "alternating-supply",
+        "title": "Bound an alternating construction by the scarcer supply",
+        "lessons": [
+          {
+            "source": "structure-pair-supplies",
+            "title": "Make pairs from two tile supplies"
+          },
+          {
+            "source": "structure-alternate-count",
+            "title": "Count tiles that can alternate"
+          }
+        ],
+        "terms": []
+      },
+      {
+        "slug": "fixed-total-split",
+        "title": "Minimize a split cost with a fixed total",
+        "lessons": [
+          {
+            "source": "structure-cut-cost",
+            "title": "Price a single split"
+          },
+          {
+            "source": "structure-extreme-cut",
+            "title": "Find the cheapest feasible split"
+          }
+        ],
+        "terms": []
+      },
+      {
+        "slug": "coin-remainders",
+        "title": "Find the last missing amount from coin remainder classes",
+        "lessons": [
+          {
+            "source": "structure-coin-remainder",
+            "title": "Find the first reachable amount with a remainder"
+          },
+          {
+            "source": "structure-last-miss-by-class",
+            "title": "Step back from each first reachable coin total"
+          },
+          {
+            "source": "structure-last-coin-gap",
+            "title": "Find the last unreachable coin total"
+          }
+        ],
+        "terms": [
+          "chicken mcnugget theorem|frobenius coin"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "bits",
+    "title": "Bit Manipulation",
+    "tags": [
+      "bit-manipulation",
+      "bitmask"
+    ],
+    "patterns": [
+      {
+        "slug": "read",
+        "title": "Inspect and count set bits",
+        "lessons": [
+          {
+            "source": "concept-bit",
+            "title": "Read one switch"
+          },
+          {
+            "source": "concept-bits",
+            "title": "Count lit switches"
+          }
+        ],
+        "terms": [
+          "(?:set|one) bits?\\b|population count|hamming weight|bit count|bit_count|popcount"
+        ]
+      },
+      {
+        "slug": "xor",
+        "title": "Toggle bits and cancel pairs with XOR",
+        "lessons": [
+          {
+            "source": "concept-bit",
+            "title": "Read one switch"
+          },
+          {
+            "source": "concept-xor",
+            "title": "Toggle one switch"
+          },
+          {
+            "source": "concept-parity",
+            "title": "Find the badge with no partner"
+          }
+        ],
+        "terms": [
+          "\\bxor\\b|exclusive.or"
+        ]
+      },
+      {
+        "slug": "state",
+        "title": "Represent small sets with a bitmask",
+        "lessons": [
+          {
+            "source": "dp-e1",
+            "title": "Remember three keys"
+          },
+          {
+            "source": "concept-bit",
+            "title": "Read one switch"
+          },
+          {
+            "source": "dp-e2",
+            "title": "Store the same answers as one number"
+          },
+          {
+            "source": "dp-e3",
+            "title": "Try one unused key"
+          }
+        ],
+        "tags": [
+          "bitmask"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "geometry",
+    "title": "Geometry",
+    "tags": [
+      "geometry",
+      "polygons",
+      "nearest-pair-of-points",
+      "convex-hull",
+      "planar-graph",
+      "triangulation",
+      "minimum-enclosing-circle",
+      "k-d-tree"
+    ],
+    "patterns": [
+      {
+        "slug": "distance",
+        "title": "Measure coordinate distances",
+        "lessons": [
+          {
+            "source": "concept-axis",
+            "title": "Measure the gap on one axis"
+          },
+          {
+            "source": "concept-taxi",
+            "title": "Count blocks on a grid"
+          },
+          {
+            "source": "concept-square",
+            "title": "Measure a squared horizontal gap"
+          },
+          {
+            "source": "heap-priority-queue--rank-a-point-without-a-square-root",
+            "title": "Rank a point without a square root"
+          }
+        ],
+        "tags": [
+          "nearest-pair-of-points",
+          "minimum-enclosing-circle",
+          "k-d-tree"
+        ],
+        "terms": [
+          "\\bdistance\\b"
+        ]
+      },
+      {
+        "slug": "rectangles",
+        "title": "Find intersections of axis-aligned shapes",
+        "lessons": [
+          {
+            "source": "intervals--is-the-point-inside",
+            "title": "Is the point inside?"
+          },
+          {
+            "source": "concept-box",
+            "title": "Is a point inside the garden?"
+          },
+          {
+            "source": "concept-overlap",
+            "title": "How wide is the shared strip?"
+          },
+          {
+            "source": "concept-area",
+            "title": "Find the shared garden area"
+          }
+        ],
+        "terms": [
+          "\\brectangles?\\b|overlap(?:ping)? (?:area|squares?)"
+        ]
+      },
+      {
+        "slug": "grid-invariants",
+        "title": "Track board color from coordinate parity",
+        "lessons": [
+          {
+            "source": "concept-odd",
+            "title": "Is one mitten left over?"
+          },
+          {
+            "source": "concept-parity-change",
+            "title": "Do two positions have the same parity?"
+          },
+          {
+            "source": "concept-color",
+            "title": "Check the color of a grid square"
+          }
+        ],
+        "terms": [
+          "\\b(?:checkerboard|chessboard|same color|opposite colors)\\b"
+        ]
+      },
+      {
+        "slug": "directions",
+        "title": "Compare directions by their cross product",
+        "terms": [
+          "\\bcross products?\\b|\\bslope comparison\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-read-the-change-between-two-points",
+            "title": "Read the change between two points"
+          },
+          {
+            "source": "linear-check-whether-two-directions-are-parallel",
+            "title": "Check whether two directions are parallel"
+          },
+          {
+            "source": "linear-decide-whether-three-pins-form-a-turn",
+            "title": "Decide whether three pins form a turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "probability",
+    "title": "Probability & Sampling",
+    "tags": [
+      "randomized",
+      "probability-and-statistics",
+      "reservoir-sampling",
+      "rejection-sampling"
+    ],
+    "patterns": [
+      {
+        "slug": "outcomes",
+        "title": "Combine independent outcome probabilities",
+        "lessons": [
+          {
+            "source": "dp-e21",
+            "title": "Fill the one-coin row"
+          },
+          {
+            "source": "dp-e22",
+            "title": "Add one more coin"
+          },
+          {
+            "source": "dp-e23",
+            "title": "Count heads after several flips"
+          }
+        ],
+        "tags": [
+          "probability-and-statistics"
+        ],
+        "terms": [
+          "\\bexpected (?:value|number)\\b"
+        ]
+      },
+      {
+        "slug": "sample",
+        "title": "Select a uniform sample",
+        "lessons": [
+          {
+            "source": "concept-ticket",
+            "title": "Choose a ticket from an even draw"
+          },
+          {
+            "source": "concept-draw",
+            "title": "Should the new sample replace the old one?"
+          },
+          {
+            "source": "concept-sample",
+            "title": "Keep one sample as tickets arrive"
+          }
+        ],
+        "tags": [
+          "reservoir-sampling"
+        ],
+        "terms": [
+          "uniform(?:ly)? (?:random|select|sample)|\\bequal probability\\b"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "games",
+    "title": "Game Strategy",
+    "tags": [
+      "game-theory",
+      "minimax-algorithm",
+      "zero-sum-game",
+      "impartial-game",
+      "nim-game",
+      "sprague-grundy-theorem",
+      "brainteaser"
+    ],
+    "patterns": [
+      {
+        "slug": "endgame",
+        "title": "Evaluate a move against an optimal reply",
+        "lessons": [
+          {
+            "source": "dp-197",
+            "title": "Take the only prize"
+          },
+          {
+            "source": "dp-198",
+            "title": "Pick one of two ends"
+          },
+          {
+            "source": "dp-199",
+            "title": "Switch perspective once"
+          },
+          {
+            "source": "dp-200",
+            "title": "Play three end prizes"
+          }
+        ],
+        "tags": [
+          "minimax-algorithm",
+          "zero-sum-game"
+        ],
+        "terms": [
+          "optimal (?:move|play|strategy)|\\bminimax\\b"
+        ]
+      },
+      {
+        "slug": "losing",
+        "title": "Move the opponent to a losing position",
+        "lessons": [
+          {
+            "source": "dp-203",
+            "title": "Leave the opponent an empty pile"
+          },
+          {
+            "source": "dp-204",
+            "title": "Find the first losing positive pile"
+          },
+          {
+            "source": "dp-205",
+            "title": "Winning and losing piles"
+          }
+        ],
+        "tags": [
+          "impartial-game",
+          "nim-game",
+          "sprague-grundy-theorem"
+        ],
+        "terms": [
+          "losing (?:state|position)|winning (?:state|position)"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "prefix-trees",
+    "title": "Tries",
+    "tags": [
+      "trie",
+      "aho-corasick-algorithm"
+    ],
+    "patterns": [
+      {
+        "slug": "paths",
+        "title": "Follow shared word prefixes",
+        "lessons": [
+          {
+            "source": "concept-edge",
+            "title": "Follow one labeled branch"
+          },
+          {
+            "source": "concept-path",
+            "title": "Follow a short prefix"
+          },
+          {
+            "source": "concept-word",
+            "title": "Does the path end at a saved word?"
+          }
+        ],
+        "terms": [
+          "\\bprefix(?:es)?\\b|\\btrie\\b"
+        ]
+      },
+      {
+        "slug": "bit-trie",
+        "title": "Choose branches in a binary trie",
+        "lessons": [
+          {
+            "source": "concept-bit",
+            "title": "Read one switch"
+          },
+          {
+            "source": "concept-xor",
+            "title": "Toggle one switch"
+          },
+          {
+            "source": "concept-edge",
+            "title": "Follow one labeled branch"
+          },
+          {
+            "source": "concept-opposite",
+            "title": "Choose one bit to maximize a mismatch"
+          }
+        ],
+        "terms": [
+          "binary trie|\\bxor\\b|bitwise trie"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "javascript",
+    "title": "JavaScript Fundamentals",
+    "tags": [],
+    "patterns": [
+      {
+        "slug": "callbacks",
+        "title": "Transform and filter collections",
+        "lessons": [
+          {
+            "source": "concept-filter",
+            "title": "Keep the passing scores"
+          },
+          {
+            "source": "concept-map",
+            "title": "Award one point to each passing score"
+          }
+        ],
+        "terms": [
+          "\\b(?:filter|map|reduce|callback|array elements)\\b"
+        ]
+      },
+      {
+        "slug": "closure",
+        "title": "Keep state across function calls",
+        "lessons": [
+          {
+            "source": "concept-counter",
+            "title": "Call the same counter twice"
+          },
+          {
+            "source": "concept-independent",
+            "title": "Keep two counters independent"
+          }
+        ],
+        "terms": [
+          "\\bclosures?\\b|\\bstateful\\b|inner function"
+        ]
+      },
+      {
+        "slug": "time",
+        "title": "Model timer and promise completion",
+        "lessons": [
+          {
+            "source": "concept-finish",
+            "title": "When does a timer finish?"
+          },
+          {
+            "source": "concept-parallel",
+            "title": "Wait for both timers"
+          }
+        ],
+        "terms": [
+          "\\bpromise(?:s)?\\b|\\bsettimeout\\b|\\btimers?\\b"
+        ]
+      },
+      {
+        "slug": "nested",
+        "title": "Traverse nested data by shape",
+        "lessons": [
+          {
+            "source": "concept-leaf",
+            "title": "Read a number or open its wrapper"
+          },
+          {
+            "source": "concept-total",
+            "title": "Total the prices in order"
+          },
+          {
+            "source": "concept-layer",
+            "title": "Add the numbers in one layer"
+          },
+          {
+            "source": "concept-nested",
+            "title": "Add the leaves of a nested list"
+          }
+        ],
+        "terms": [
+          "\\b(?:nested|recursive(?:ly)?)\\b.{0,55}\\b(?:array|object)|\\b(?:array|object)\\b.{0,55}\\brecurs"
+        ]
+      },
+      {
+        "slug": "shared-methods",
+        "title": "Read shared methods and inherited properties",
+        "terms": [
+          "\\bprototype(?: chain)?\\b|\\binstanceof\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-call-a-method-on-a-score-card",
+            "title": "Call a method on a score card"
+          },
+          {
+            "source": "linear-read-an-inherited-label",
+            "title": "Read an inherited label"
+          },
+          {
+            "source": "linear-check-a-badge-family",
+            "title": "Check a badge family"
+          }
+        ]
+      },
+      {
+        "slug": "receiver",
+        "title": "Call a function with a chosen receiver",
+        "terms": [
+          "\\bbind(?:ing)? (?:a function |the function )?to (?:the |a )?(?:context|object)\\b|\\bcustom context\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-call-a-method-on-a-score-card",
+            "title": "Call a method on a score card"
+          },
+          {
+            "source": "linear-call-a-score-reader-with-a-chosen-receiver",
+            "title": "Call a score reader with a chosen receiver"
+          },
+          {
+            "source": "linear-save-a-bound-score-reader",
+            "title": "Save a bound score reader"
+          }
+        ]
+      },
+      {
+        "slug": "arguments",
+        "title": "Collect and forward arguments",
+        "terms": [
+          "\\b(?:rest parameter|variadic|arguments passed|spread (?:operator|syntax))\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-count-the-supplied-call-arguments",
+            "title": "Count the supplied call arguments"
+          },
+          {
+            "source": "linear-forward-one-fixed-argument-and-the-rest",
+            "title": "Forward one fixed argument and the rest"
+          }
+        ]
+      },
+      {
+        "slug": "immutable-update",
+        "title": "Copy the changed path of an immutable record",
+        "terms": [
+          "\\b(?:immutability|immutable object|copy.on.write|structural sharing)\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-keep-the-original-score-record",
+            "title": "Keep the original score record"
+          },
+          {
+            "source": "linear-copy-just-the-changed-score-path",
+            "title": "Copy just the changed score path"
+          }
+        ]
+      },
+      {
+        "slug": "container-keys",
+        "title": "Inspect the entries of a JSON container",
+        "terms": [
+          "\\b(?:empty object|own enumerable (?:keys|properties))\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-read-the-names-on-a-json-record",
+            "title": "Read the names on a JSON record"
+          },
+          {
+            "source": "linear-decide-whether-a-json-container-is-empty",
+            "title": "Decide whether a JSON container is empty"
+          }
+        ]
+      }
+    ],
+    "catalogTopics": [
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "tables",
+    "title": "DataFrames",
+    "tags": [],
+    "patterns": [
+      {
+        "slug": "rows",
+        "title": "Choose rows and read columns",
+        "lessons": [
+          {
+            "source": "concept-field",
+            "title": "Read one table column"
+          },
+          {
+            "source": "concept-filter",
+            "title": "Keep the passing scores"
+          },
+          {
+            "source": "concept-where",
+            "title": "Select names from passing rows"
+          }
+        ],
+        "terms": [
+          "\\b(?:dataframe|table|column)\\b.{0,90}\\b(?:filter|select)\\b|\\b(?:filter(?:ing)?|select(?:ing)?)\\b.{0,90}\\b(?:rows?|dataframe|columns?)\\b"
+        ]
+      },
+      {
+        "slug": "missing",
+        "title": "Handle missing values",
+        "lessons": [
+          {
+            "source": "concept-field",
+            "title": "Read one table column"
+          },
+          {
+            "source": "concept-fill",
+            "title": "Replace missing readings"
+          },
+          {
+            "source": "concept-carry",
+            "title": "Fill gaps from the last reading"
+          }
+        ],
+        "terms": [
+          "\\bmissing (?:values?|data)|\\b(?:fillna|dropna|isnull|isna)\\b"
+        ]
+      },
+      {
+        "slug": "reshape",
+        "title": "Reshape rows and columns",
+        "lessons": [
+          {
+            "source": "concept-field",
+            "title": "Read one table column"
+          },
+          {
+            "source": "concept-flatten",
+            "title": "Read the cells of one row"
+          },
+          {
+            "source": "concept-reshape",
+            "title": "Turn a small table into cell records"
+          }
+        ],
+        "terms": [
+          "\\b(?:pivot|melt|unpivot|reshape)\\b"
+        ]
+      },
+      {
+        "slug": "schema",
+        "title": "Construct and transform labeled rows",
+        "lessons": [
+          {
+            "source": "concept-schema",
+            "title": "Turn one pair into a labeled row"
+          },
+          {
+            "source": "concept-schema-rows",
+            "title": "Label every row in a small table"
+          },
+          {
+            "source": "concept-field",
+            "title": "Read one table column"
+          }
+        ],
+        "terms": [
+          "\\b(?:rename|data type|create a (?:new )?column|create a dataframe)\\b"
+        ]
+      },
+      {
+        "slug": "dimensions",
+        "title": "Count table rows and columns",
+        "terms": [
+          "\\b(?:dataframe size|number of rows and columns|dimensions of (?:a |the )?dataframe)\\b"
+        ],
+        "lessons": [
+          {
+            "source": "concept-field",
+            "title": "Read one table column"
+          },
+          {
+            "source": "linear-read-table-dimensions-from-a-schema",
+            "title": "Read table dimensions from a schema"
+          }
+        ]
+      },
+      {
+        "slug": "append",
+        "title": "Append rows from compatible tables",
+        "terms": [
+          "\\b(?:concatenat(?:e|ion)|stack) (?:the |two )?(?:tables|dataframes)\\b"
+        ],
+        "lessons": [
+          {
+            "source": "linear-append-a-row-to-a-table",
+            "title": "Append a row to a table"
+          },
+          {
+            "source": "linear-stack-two-compatible-tables",
+            "title": "Stack two compatible tables"
+          }
+        ]
+      },
+      {
+        "slug": "deduplicate",
+        "title": "Keep the first row for each key",
+        "terms": [
+          "\\bdrop (?:all )?duplicate|\\bdrop_duplicates\\b"
+        ],
+        "lessons": [
+          {
+            "source": "arrays-hashing--mark-one-integer-as-present",
+            "title": "Mark one integer as present"
+          },
+          {
+            "source": "arrays-hashing--find-the-first-repeated-integer",
+            "title": "Find the first repeated integer"
+          },
+          {
+            "source": "linear-keep-the-first-row-for-each-email",
+            "title": "Keep the first row for each email"
+          }
+        ]
+      }
+    ],
+    "catalogTopics": [
+      "Pandas"
+    ]
+  },
+  {
+    "slug": "iteration",
+    "title": "Traversal & Indexing",
+    "signals": [
+      "iterate-items",
+      "index-and-value",
+      "visit-index-range",
+      "repeat-while"
+    ],
+    "patterns": [
+      {
+        "slug": "values",
+        "title": "Visit collection items in order",
+        "lessons": [
+          {
+            "source": "concept-first",
+            "title": "Read the first price"
+          },
+          {
+            "source": "concept-total",
+            "title": "Total the prices in order"
+          },
+          {
+            "source": "concept-filter",
+            "title": "Keep the passing scores"
+          }
+        ],
+        "signals": [
+          "iterate-items"
+        ]
+      },
+      {
+        "slug": "indices",
+        "title": "Visit a range of positions",
+        "lessons": [
+          {
+            "source": "concept-positions",
+            "title": "List the occupied shelf numbers"
+          },
+          {
+            "source": "concept-offset",
+            "title": "List the seats from start to stop"
+          },
+          {
+            "source": "concept-flatten",
+            "title": "Read the cells of one row"
+          }
+        ],
+        "signals": [
+          "visit-index-range"
+        ]
+      },
+      {
+        "slug": "positions-and-values",
+        "title": "Carry the position alongside each value",
+        "lessons": [
+          {
+            "source": "concept-positions",
+            "title": "List the occupied shelf numbers"
+          },
+          {
+            "source": "concept-flatten",
+            "title": "Read the cells of one row"
+          },
+          {
+            "source": "concept-locate",
+            "title": "Find the first label above the limit"
+          }
+        ],
+        "signals": [
+          "index-and-value"
+        ]
+      },
+      {
+        "slug": "condition",
+        "title": "Repeat while a condition holds",
+        "lessons": [
+          {
+            "source": "concept-countdown",
+            "title": "Drain a small counter"
+          },
+          {
+            "source": "concept-consume",
+            "title": "Stop when the remaining tokens cannot pay"
+          },
+          {
+            "source": "concept-digits",
+            "title": "Add the digits on a locker"
+          }
+        ],
+        "signals": [
+          "repeat-while"
+        ]
+      }
+    ]
+  }
+]

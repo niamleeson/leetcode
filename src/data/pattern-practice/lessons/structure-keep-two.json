@@ -1,0 +1,72 @@
+{
+  "descriptionMarkdown": "A sensor has kept its two largest readings, supplied as small and large in ascending order. A new reading arrives. Return the two largest readings in ascending order. Equal readings count separately.\n\n**Examples**\n\n```text\nsmall = 3\nlarge = 8\nreading = 6\nOutput = [6, 8]\n```\n\n```text\nsmall = 3\nlarge = 8\nreading = 10\nOutput = [8, 10]\n```",
+  "solutions": [
+    {
+      "title": "Keep the two largest readings so far",
+      "intuition": "The smaller winner is the threshold for admission. Only an admitted reading has to be placed in order.",
+      "hints": [
+        "If the new reading is bigger than both winners, which old winner remains?"
+      ],
+      "approach": "Compare the newcomer with the smaller winner first, then the larger one if it qualifies.",
+      "explanation": "A bounded min-heap generalizes this gate-and-repair decision to k winners.",
+      "code": "function solve(small, large, reading) {\n    if (reading <= small) return [small, large];\n    if (reading <= large) return [reading, large];\n    return [large, reading];\n}",
+      "pythonCode": "def solve(small, large, reading):\n    if reading <= small:\n        return [small, large]\n    if reading <= large:\n        return [reading, large]\n    return [large, reading]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the two largest readings so far\n    Keep both winners if the newcomer cannot improve the smaller one.\n    If the newcomer fits below the larger winner:\n        Replace only the smaller winner.\n    Otherwise keep the old larger winner followed by the newcomer.",
+        "python": "FUNCTION keep the two largest readings so far\n    Keep both winners if the newcomer cannot improve the smaller one.\n    If the newcomer fits below the larger winner:\n        Replace only the smaller winner.\n    Otherwise keep the old larger winner followed by the newcomer."
+      },
+      "walkthrough": "The winners are 3 and 8.\nReading 6 beats 3, so it enters the list.\nIt fits below 8. Return [6, 8].",
+      "pythonWalkthrough": "The winners are 3 and 8.\nReading 6 beats 3, so it enters the list.\nIt fits below 8. Return [6, 8].",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "small = 3\nlarge = 8\nreading = 6\nOutput = [6, 8]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        8,
+        6
+      ],
+      "want": [
+        6,
+        8
+      ]
+    },
+    {
+      "args": [
+        3,
+        8,
+        10
+      ],
+      "want": [
+        8,
+        10
+      ]
+    },
+    {
+      "args": [
+        3,
+        8,
+        1
+      ],
+      "want": [
+        3,
+        8
+      ]
+    },
+    {
+      "args": [
+        3,
+        8,
+        8
+      ],
+      "want": [
+        8,
+        8
+      ]
+    }
+  ]
+}

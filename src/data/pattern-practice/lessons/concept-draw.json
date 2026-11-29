@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A stream keeps a single sample. A new entry receives one designated replacement outcome, zero, in a supplied fair draw. Return the sample after this one arrival.\n\n**Examples**\n\n```text\nold = \"A\"\nnewId = \"B\"\ndraw = 0\nOutput = \"B\"\n```\n\n```text\nold = \"A\"\nnewId = \"B\"\ndraw = 1\nOutput = \"A\"\n```",
+  "solutions": [
+    {
+      "title": "Should the new sample replace the old one?",
+      "intuition": "The existing sample only changes on the new entry’s winning outcome.",
+      "approach": "Replace the saved entry if the supplied draw is zero. Otherwise keep the old entry.",
+      "hints": [
+        "On a miss, which entry was already being kept?"
+      ],
+      "code": "function solve(old, newId, draw) {\n    if (draw === 0) return newId;\n    return old;\n}",
+      "pythonCode": "def solve(old, newId, draw):\n    if draw == 0:\n        return newId\n    return old",
+      "englishPseudocode": {
+        "javascript": "FUNCTION should the new sample replace the old one?\n    Check whether this arrival won its replacement draw\n    If it won, return the incoming entry\n    Otherwise return the saved entry",
+        "python": "FUNCTION should the new sample replace the old one?\n    Check whether this arrival won its replacement draw\n    If it won, return the incoming entry\n    Otherwise return the saved entry"
+      },
+      "walkthrough": "The saved sample is A and B arrives with draw 0.\nThat outcome selects the newcomer. Return B.",
+      "pythonWalkthrough": "The saved sample is A and B arrives with draw 0.\nThat outcome selects the newcomer. Return B.",
+      "explanation": "Only one outcome transfers ownership of the sample to the newcomer.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "old = \"A\"\nnewId = \"B\"\ndraw = 0\nOutput = \"B\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "A",
+        "B",
+        0
+      ],
+      "want": "B"
+    },
+    {
+      "args": [
+        "A",
+        "B",
+        1
+      ],
+      "want": "A"
+    },
+    {
+      "args": [
+        1,
+        2,
+        3
+      ],
+      "want": 1
+    }
+  ]
+}

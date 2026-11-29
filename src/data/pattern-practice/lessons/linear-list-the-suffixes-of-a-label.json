@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "List every nonempty suffix of a lowercase ASCII word in start-position order.\n\n**Examples**\n\n```text\nword = \"cab\"\nOutput = [\"cab\", \"ab\", \"b\"]\n```\n\n```text\nword = \"\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "List the suffixes of a label",
+      "intuition": "Fixing a start and keeping everything through the end creates exactly one suffix.",
+      "approach": "Slice from each valid starting position through the last character.",
+      "hints": [
+        "Does a suffix ever stop before the word ends?"
+      ],
+      "code": "function solve(word) {\n    const tails = [];\n    for (let i = 0; i < word.length; i++) tails.push(word.slice(i));\n    return tails;\n}",
+      "pythonCode": "def solve(word):\n    return [word[i:] for i in range(len(word))]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the suffixes of a label\n    Start with an empty suffix list\n    For each character position:\n        Save the part of the word from that position through its end\n    Return the list",
+        "python": "FUNCTION list the suffixes of a label\n    Start with an empty suffix list\n    For each character position:\n        Save the part of the word from that position through its end\n    Return the list"
+      },
+      "walkthrough": "1. In 'cab', start 0 gives 'cab', start 1 gives 'ab', and start 2 gives 'b'.\n2. Return ['cab', 'ab', 'b'].",
+      "pythonWalkthrough": "1. In 'cab', start 0 gives 'cab', start 1 gives 'ab', and start 2 gives 'b'.\n2. Return ['cab', 'ab', 'b'].",
+      "explanation": "A word of length N has one nonempty suffix for each of its N positions.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N²)",
+      "variables": {
+        "N": "number of letters, counting all copied suffix characters in the cost"
+      },
+      "example": "word = \"cab\"\nOutput = [\"cab\", \"ab\", \"b\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "cab"
+      ],
+      "want": [
+        "cab",
+        "ab",
+        "b"
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        "aa"
+      ],
+      "want": [
+        "aa",
+        "a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Start at the first element of an integer list. A peek request returns the next value without consuming it. A next request returns and consumes it. Either returns null at the end. Return the values produced in request order.\n\n**Examples**\n\n```text\nrecords = [4, 9]\nrequests = [\"peek\", \"next\", \"next\", \"peek\"]\nOutput = [4, 4, 9, null]\n```\n\n```text\nrecords = []\nrequests = [\"next\"]\nOutput = [null]\n```",
+  "solutions": [
+    {
+      "title": "Replay peek and next requests",
+      "intuition": "Peek shares the same read operation as next. Only next moves the cursor.",
+      "approach": "Begin at the first record with no reported values. For each request: If the cursor is at the end, report a missing value. Otherwise report the current record and advance only for a next request. Return the reported values.",
+      "hints": [
+        "The value to report depends on the cursor before it moves."
+      ],
+      "code": "function solve(records, requests) {\n    let cursor = 0;\n    const values = [];\n    for (const request of requests) {\n        if (cursor === records.length) {\n            values.push(null);\n        } else {\n            values.push(records[cursor]);\n            if (request === \"next\") cursor++;\n        }\n    }\n    return values;\n}",
+      "pythonCode": "def solve(records, requests):\n    cursor = 0\n    values = []\n    for request in requests:\n        if cursor == len(records):\n            values.append(None)\n        else:\n            values.append(records[cursor])\n            if request == \"next\":\n                cursor += 1\n    return values",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Replay peek and next requests with records, requests\n    Begin at the first record with no reported values.\n    For each request:\n        If the cursor is at the end, report a missing value.\n        Otherwise report the current record and advance only for a next request.\n    Return the reported values.",
+        "python": "FUNCTION Replay peek and next requests with records, requests\n    Begin at the first record with no reported values.\n    For each request:\n        If the cursor is at the end, report a missing value.\n        Otherwise report the current record and advance only for a next request.\n    Return the reported values."
+      },
+      "walkthrough": "1. Peek reads 4 and stays at the first record.\n2. Next reads 4 and advances.\n3. Next reads 9 and reaches the end.\n4. Peek at the end gives null. Return [4, 4, 9, null].",
+      "pythonWalkthrough": "1. Peek reads 4 and stays at the first record.\n2. Next reads 4 and advances.\n3. Next reads 9 and reaches the end.\n4. Peek at the end gives null. Return [4, 4, 9, null].",
+      "explanation": "Every request makes exactly one output entry. Repeated peeks see the same record until next consumes it.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N) including the output",
+      "variables": {
+        "N": "number of requests"
+      },
+      "example": "records = [4, 9]\nrequests = [\"peek\", \"next\", \"next\", \"peek\"]\nOutput = [4, 4, 9, null]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          9
+        ],
+        [
+          "peek",
+          "next",
+          "next",
+          "peek"
+        ]
+      ],
+      "want": [
+        4,
+        4,
+        9,
+        null
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          "next"
+        ]
+      ],
+      "want": [
+        null
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        []
+      ],
+      "want": []
+    }
+  ]
+}

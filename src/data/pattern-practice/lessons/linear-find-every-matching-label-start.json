@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Return all starting indices where a nonempty label appears in lowercase ASCII text. Overlapping occurrences count.\n\n**Examples**\n\n```text\ntext = \"aaaa\"\nlabel = \"aa\"\nOutput = [0, 1, 2]\n```\n\n```text\ntext = \"ab\"\nlabel = \"abc\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Find every matching label start",
+      "intuition": "Each possible starting position is its own candidate, including one immediately after a match.",
+      "approach": "Try each start where the entire label fits and compare letters until a mismatch or a full match.",
+      "hints": [
+        "After matching at one location, could the next location also match?"
+      ],
+      "code": "function solve(text, label) {\n    const starts = [];\n    for (let i = 0; i + label.length <= text.length; i++) {\n        let j = 0;\n        while (j < label.length && text[i + j] === label[j]) j++;\n        if (j === label.length) starts.push(i);\n    }\n    return starts;\n}",
+      "pythonCode": "def solve(text, label):\n    starts = []\n    for i in range(len(text) - len(label) + 1):\n        j = 0\n        while j < len(label) and text[i + j] == label[j]:\n            j += 1\n        if j == len(label):\n            starts.append(i)\n    return starts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find every matching label start\n    Create an empty list of matches\n    For each start with room for the full label:\n        Count matching letters until the label ends or a letter differs\n        If every letter matched, record this start\n    Return the matching starts",
+        "python": "FUNCTION find every matching label start\n    Create an empty list of matches\n    For each start with room for the full label:\n        Count matching letters until the label ends or a letter differs\n        If every letter matched, record this start\n    Return the matching starts"
+      },
+      "walkthrough": "1. For 'aaaa' and 'aa', start 0 matches both letters.\n2. Start 1 matches both again.\n3. Start 2 also matches both.\n4. Start 3 has too little room.\n5. Return [0, 1, 2].",
+      "pythonWalkthrough": "1. For 'aaaa' and 'aa', start 0 matches both letters.\n2. Start 1 matches both again.\n3. Start 2 also matches both.\n4. Start 3 has too little room.\n5. Return [0, 1, 2].",
+      "explanation": "Moving one position after each attempt includes overlapping matches.",
+      "timeComplexity": "O(N × M)",
+      "spaceComplexity": "O(R)",
+      "variables": {
+        "N": "text length",
+        "M": "label length",
+        "R": "number of reported matches"
+      },
+      "example": "text = \"aaaa\"\nlabel = \"aa\"\nOutput = [0, 1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aaaa",
+        "aa"
+      ],
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        "ab",
+        "abc"
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        "aba",
+        "b"
+      ],
+      "want": [
+        1
+      ]
+    }
+  ]
+}

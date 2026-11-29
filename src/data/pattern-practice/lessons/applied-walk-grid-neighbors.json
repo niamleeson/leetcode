@@ -1,0 +1,77 @@
+{
+  "descriptionMarkdown": "Given positive row and column counts and one valid cell, return its in-bounds neighbors in up, right, down, left order. Moves use one edge.\n\n**Examples**\n\n```text\nrows = 2\ncols = 3\nrow = 0\ncol = 1\nOutput = [[0, 2], [1, 1], [0, 0]]\n```\n\n```text\nrows = 1\ncols = 1\nrow = 0\ncol = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "List the neighbors inside the board",
+      "intuition": "A neighbor changes exactly one coordinate by one. The board edges determine which moves exist.",
+      "approach": "Start with no neighbors. For up, right, down and left in order: Move a trial position one step in that direction. If both coordinates are on the board, keep the trial position. Return the kept neighbors.",
+      "hints": [
+        "Check row and column bounds separately."
+      ],
+      "code": "function solve(rows, cols, row, col) {\n    const neighbors = [];\n    for (const [dr, dc] of [[-1, 0], [0, 1], [1, 0], [0, -1]]) {\n        const r = row + dr;\n        const c = col + dc;\n        if (0 <= r && r < rows && 0 <= c && c < cols) neighbors.push([r, c]);\n    }\n    return neighbors;\n}",
+      "pythonCode": "def solve(rows, cols, row, col):\n    neighbors = []\n    for dr, dc in [(-1, 0), (0, 1), (1, 0), (0, -1)]:\n        r, c = row + dr, col + dc\n        if 0 <= r < rows and 0 <= c < cols:\n            neighbors.append([r, c])\n    return neighbors",
+      "englishPseudocode": {
+        "javascript": "FUNCTION List the neighbors inside the board with rows, cols, row, col\n    Start with no neighbors.\n    For up, right, down and left in order:\n        Move a trial position one step in that direction.\n        If both coordinates are on the board, keep the trial position.\n    Return the kept neighbors.",
+        "python": "FUNCTION List the neighbors inside the board with rows, cols, row, col\n    Start with no neighbors.\n    For up, right, down and left in order:\n        Move a trial position one step in that direction.\n        If both coordinates are on the board, keep the trial position.\n    Return the kept neighbors."
+      },
+      "walkthrough": "1. From [0, 1], up gives [-1, 1] outside the board.\n2. Right gives [0, 2], which fits.\n3. Down gives [1, 1], which fits.\n4. Left gives [0, 0], which fits. Return those three cells.",
+      "pythonWalkthrough": "1. From [0, 1], up gives [-1, 1] outside the board.\n2. Right gives [0, 2], which fits.\n3. Down gives [1, 1], which fits.\n4. Left gives [0, 0], which fits. Return those three cells.",
+      "explanation": "There are always four trial moves and at most four answers.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "rows = 2\ncols = 3\nrow = 0\ncol = 1\nOutput = [[0, 2], [1, 1], [0, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "want": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "want": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

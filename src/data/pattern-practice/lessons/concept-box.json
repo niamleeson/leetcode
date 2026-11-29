@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "A rectangular garden extends from [0, 0] to [width, height], including its edges. Return whether [x, y] is in the garden. All inputs are integers, and sizes are nonnegative.\n\n**Examples**\n\n```text\nx = 3\ny = 1\nwidth = 3\nheight = 2\nOutput = true\n```\n\n```text\nx = 3\ny = 3\nwidth = 3\nheight = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Is a point inside the garden?",
+      "intuition": "A point is inside exactly when both coordinates are within their own bounds.",
+      "approach": "Check the horizontal and vertical bounds independently, including the edges.",
+      "hints": [
+        "Can the correct horizontal coordinate compensate for a vertical coordinate outside?"
+      ],
+      "code": "function solve(x, y, width, height) {\n    return 0 <= x && x <= width && 0 <= y && y <= height;\n}",
+      "pythonCode": "def solve(x, y, width, height):\n    return 0 <= x <= width and 0 <= y <= height",
+      "englishPseudocode": {
+        "javascript": "FUNCTION is a point inside the garden?\n    Check whether the point lies between the horizontal boundaries\n    Check whether it lies between the vertical boundaries\n    Return whether it passes both checks",
+        "python": "FUNCTION is a point inside the garden?\n    Check whether the point lies between the horizontal boundaries\n    Check whether it lies between the vertical boundaries\n    Return whether it passes both checks"
+      },
+      "walkthrough": "The garden ends at [3, 2]. Test [3, 1].\nThe horizontal coordinate 3 is on the included right edge.\nThe vertical coordinate 1 lies between 0 and 2. Return true.",
+      "pythonWalkthrough": "The garden ends at [3, 2]. Test [3, 1].\nThe horizontal coordinate 3 is on the included right edge.\nThe vertical coordinate 1 lies between 0 and 2. Return true.",
+      "explanation": "Inside a rectangle means belonging to both intervals simultaneously.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "x = 3\ny = 1\nwidth = 3\nheight = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        -1,
+        1,
+        3,
+        2
+      ],
+      "want": false
+    }
+  ]
+}

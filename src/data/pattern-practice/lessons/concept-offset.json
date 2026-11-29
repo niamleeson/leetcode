@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Seats are numbered with integers. Return the seat numbers starting at start and stopping just before stop. The inputs satisfy zero ≤ start ≤ stop ≤ 100.\n\n**Examples**\n\n```text\nstart = 2\nstop = 5\nOutput = [2, 3, 4]\n```\n\n```text\nstart = 2\nstop = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "List the seats from start to stop",
+      "intuition": "A half-open boundary can also describe a range that starts after zero.",
+      "approach": "Visit seat numbers from the included start, stopping just before the excluded boundary.",
+      "hints": [
+        "Which seat number belongs to the next group?"
+      ],
+      "code": "function solve(start, stop) {\n    const seats = [];\n    for (let i = start; i < stop; i++) {\n        seats.push(i);\n    }\n    return seats;\n}",
+      "pythonCode": "def solve(start, stop):\n    return list(range(start, stop))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the seats from start to stop\n    Start at the first included seat\n    Visit consecutive seats until reaching the excluded boundary\n    Return the seats you visited",
+        "python": "FUNCTION list the seats from start to stop\n    Start at the first included seat\n    Visit consecutive seats until reaching the excluded boundary\n    Return the seats you visited"
+      },
+      "walkthrough": "For start 2 and stop 5, record 2, 3 and 4.\nSeat 5 belongs to the next group. Return [2, 3, 4].",
+      "pythonWalkthrough": "For start 2 and stop 5, record 2, 3 and 4.\nSeat 5 belongs to the next group. Return [2, 3, 4].",
+      "explanation": "When the boundaries coincide there are no seats between them to record.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "number of seats in the returned range"
+      },
+      "example": "start = 2\nstop = 5\nOutput = [2, 3, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5
+      ],
+      "want": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

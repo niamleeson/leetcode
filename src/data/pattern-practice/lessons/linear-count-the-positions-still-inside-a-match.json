@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A known matching stretch ends at inclusive index end. pos is any nonnegative index. Return how many positions starting at pos are still covered, or zero if pos is past the end. Assume pos is at or after the stretch start.\n\n**Examples**\n\n```text\nend = 5\npos = 4\nOutput = 2\n```\n\n```text\nend = 5\npos = 6\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count the positions still inside a match",
+      "intuition": "The endpoint itself is part of the match.",
+      "approach": "If the start has passed the end, return zero. Otherwise count both endpoints.",
+      "hints": [
+        "How many positions remain when pos is exactly end?"
+      ],
+      "code": "function solve(end, pos) {\n    if (pos > end) return 0;\n    return end - pos + 1;\n}",
+      "pythonCode": "def solve(end, pos):\n    if pos > end:\n        return 0\n    return end - pos + 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count the positions still inside a match\n    If the chosen position is after the match, return zero\n    Count positions from there through the final matching position, including both\n    Return that count",
+        "python": "FUNCTION count the positions still inside a match\n    If the chosen position is after the match, return zero\n    Count positions from there through the final matching position, including both\n    Return that count"
+      },
+      "walkthrough": "1. With end 5 and pos 4, positions 4 and 5 remain.\n2. Return 2.",
+      "pythonWalkthrough": "1. With end 5 and pos 4, positions 4 and 5 remain.\n2. Return 2.",
+      "explanation": "This is the cap on how many letters can be reused inside an already verified match.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "end = 5\npos = 4\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        4
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        5,
+        6
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 1
+    }
+  ]
+}

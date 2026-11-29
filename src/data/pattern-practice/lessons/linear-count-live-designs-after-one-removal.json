@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "The three entries of counts hold the current numbers of designs A, B, C. Remove one occurrence of the supplied design, which is present. Return how many different designs remain.\n\n**Examples**\n\n```text\ncounts = [2, 1, 1]\ndesign = \"A\"\nOutput = 3\n```\n\n```text\ncounts = [1, 1, 0]\ndesign = \"B\"\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count live designs after one removal",
+      "intuition": "A design disappears only when its last remaining copy leaves.",
+      "approach": "Subtract the outgoing copy from its design count. Count the bins that remain positive.",
+      "hints": [
+        "Can removing A eliminate design A when there are two copies?"
+      ],
+      "code": "function solve(counts, design) {\n    const remaining = counts.slice();\n    remaining['ABC'.indexOf(design)]--;\n    return remaining.filter(count => count > 0).length;\n}",
+      "pythonCode": "def solve(counts, design):\n    remaining = counts.copy()\n    remaining['ABC'.index(design)] -= 1\n    return sum(count > 0 for count in remaining)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count live designs after one removal\n    Copy the counts and remove one copy of the outgoing design\n    Count the designs that still have at least one copy\n    Return that count",
+        "python": "FUNCTION count live designs after one removal\n    Copy the counts and remove one copy of the outgoing design\n    Count the designs that still have at least one copy\n    Return that count"
+      },
+      "walkthrough": "1. From [2, 1, 1], remove one A to get [1, 1, 1].\n2. All three designs remain.\n3. Return 3.",
+      "pythonWalkthrough": "1. From [2, 1, 1], remove one A to get [1, 1, 1].\n2. All three designs remain.\n3. Return 3.",
+      "explanation": "The window can shrink beyond a removed design while it still has another copy inside.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "counts = [2, 1, 1]\ndesign = \"A\"\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1,
+          1
+        ],
+        "A"
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          0
+        ],
+        "B"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          1
+        ],
+        "C"
+      ],
+      "want": 0
+    }
+  ]
+}

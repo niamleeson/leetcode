@@ -1,0 +1,87 @@
+{
+  "descriptionMarkdown": "Two tables use the same columns, in the same order. Each input is a list of row lists. Return all rows of first followed by all rows of second, including duplicates.\n\n**Examples**\n\n```text\nfirst = [[1], [2]]\nsecond = [[2], [3]]\nOutput = [[1], [2], [2], [3]]\n```\n\n```text\nfirst = []\nsecond = [[1]]\nOutput = [[1]]\n```",
+  "solutions": [
+    {
+      "title": "Stack two compatible tables",
+      "intuition": "Compatible schemas let every incoming row keep its original cells and order.",
+      "approach": "Copy the first table’s outer rows and append each whole row from the second.",
+      "hints": [
+        "Should two equal rows become one during concatenation?"
+      ],
+      "code": "function solve(first, second) {\n    return [...first, ...second];\n}",
+      "pythonCode": "def solve(first, second):\n    return [*first, *second]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION stack two compatible tables\n    Take the rows from the first table in their original order\n    Append the rows of the second in their original order, keeping duplicates\n    Return the combined table",
+        "python": "FUNCTION stack two compatible tables\n    Take the rows from the first table in their original order\n    Append the rows of the second in their original order, keeping duplicates\n    Return the combined table"
+      },
+      "walkthrough": "1. For first [[1], [2]] and second [[2], [3]], copy 1 then 2 from the first.\n2. Append the second table’s 2 and 3.\n3. Return [[1], [2], [2], [3]].",
+      "pythonWalkthrough": "1. For first [[1], [2]] and second [[2], [3]], copy 1 then 2 from the first.\n2. Append the second table’s 2 and 3.\n3. Return [[1], [2], [2], [3]].",
+      "explanation": "The new list implicitly numbers rows from zero in their combined order, as when concatenating DataFrames with a fresh index.",
+      "timeComplexity": "O(A + B)",
+      "spaceComplexity": "O(A + B)",
+      "variables": {
+        "A": "number of rows in the first table",
+        "B": "number of rows in the second table"
+      },
+      "example": "first = [[1], [2]]\nsecond = [[2], [3]]\nOutput = [[1], [2], [2], [3]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": []
+    }
+  ]
+}

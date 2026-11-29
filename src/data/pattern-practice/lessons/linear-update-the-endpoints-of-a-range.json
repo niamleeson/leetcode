@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "lo and hi are the smallest and largest readings seen so far, with lo at most hi. Add one new reading and return the new smallest and largest values.\n\n**Examples**\n\n```text\nlo = 2\nhi = 6\nvalue = 9\nOutput = [2, 9]\n```\n\n```text\nlo = 2\nhi = 6\nvalue = -1\nOutput = [-1, 6]\n```",
+  "solutions": [
+    {
+      "title": "Update the endpoints of a range",
+      "intuition": "One additional reading can extend the range at either end or leave both ends alone.",
+      "approach": "Compare the new value with the stored minimum and maximum separately.",
+      "hints": [
+        "What changes if the new reading lies inside the old range?"
+      ],
+      "code": "function solve(lo, hi, value) {\n    return [Math.min(lo, value), Math.max(hi, value)];\n}",
+      "pythonCode": "def solve(lo, hi, value):\n    return [min(lo, value), max(hi, value)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION update the endpoints of a range\n    Keep the smaller of the old minimum and the new reading\n    Keep the larger of the old maximum and the new reading\n    Return both endpoints",
+        "python": "FUNCTION update the endpoints of a range\n    Keep the smaller of the old minimum and the new reading\n    Keep the larger of the old maximum and the new reading\n    Return both endpoints"
+      },
+      "walkthrough": "1. Add 9 to the known range [2, 6].\n2. The minimum stays 2, while 9 becomes the maximum.\n3. Return [2, 9].",
+      "pythonWalkthrough": "1. Add 9 to the known range [2, 6].\n2. The minimum stays 2, while 9 becomes the maximum.\n3. Return [2, 9].",
+      "explanation": "The previously examined values already lie between the old endpoints.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "lo = 2\nhi = 6\nvalue = 9\nOutput = [2, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        6,
+        9
+      ],
+      "want": [
+        2,
+        9
+      ]
+    },
+    {
+      "args": [
+        2,
+        6,
+        -1
+      ],
+      "want": [
+        -1,
+        6
+      ]
+    },
+    {
+      "args": [
+        2,
+        6,
+        3
+      ],
+      "want": [
+        2,
+        6
+      ]
+    }
+  ]
+}

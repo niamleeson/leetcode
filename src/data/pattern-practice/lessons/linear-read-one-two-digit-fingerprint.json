@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "digits contains decimal digits as numbers. Read the two digits at valid positions start and start + 1 as one base-ten number.\n\n**Examples**\n\n```text\ndigits = [9, 0, 7]\nstart = 1\nOutput = 7\n```\n\n```text\ndigits = [3, 2]\nstart = 0\nOutput = 32\n```",
+  "solutions": [
+    {
+      "title": "Read one two-digit fingerprint",
+      "intuition": "Each position has a weight. The left digit counts tens and the right digit counts ones.",
+      "approach": "Give the first digit its tens weight, then add the second digit.",
+      "hints": [
+        "What does a leading zero contribute?"
+      ],
+      "code": "function solve(digits, start) {\n    return digits[start] * 10 + digits[start + 1];\n}",
+      "pythonCode": "def solve(digits, start):\n    return digits[start] * 10 + digits[start + 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read one two-digit fingerprint\n    Read the first chosen digit as tens\n    Add the following digit as ones\n    Return the combined number",
+        "python": "FUNCTION read one two-digit fingerprint\n    Read the first chosen digit as tens\n    Add the following digit as ones\n    Return the combined number"
+      },
+      "walkthrough": "1. Take positions 1 and 2 of [9, 0, 7].\n2. The digits are 0 and 7.\n3. Zero tens plus seven ones is 7.\n4. Return 7.",
+      "pythonWalkthrough": "1. Take positions 1 and 2 of [9, 0, 7].\n2. The digits are 0 and 7.\n3. Zero tens plus seven ones is 7.\n4. Return 7.",
+      "explanation": "Fixed-width positional values let neighboring windows share most of their work.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "digits = [9, 0, 7]\nstart = 1\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          9,
+          0,
+          7
+        ],
+        1
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          3,
+          2
+        ],
+        0
+      ],
+      "want": 32
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

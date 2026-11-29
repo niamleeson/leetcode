@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Return how many readings are strictly smaller than the immediately preceding reading.\n\n**Examples**\n\n```text\nreadings = [5, 3, 3, 1]\nOutput = 2\n```\n\n```text\nreadings = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count the drops between readings",
+      "intuition": "Every adjacent pair contributes independently to the answer.",
+      "approach": "Start at the second reading and check it against its left neighbor.",
+      "hints": [
+        "How many adjacent pairs are available in a one-element row?"
+      ],
+      "code": "function solve(readings) {\n    let drops = 0;\n    for (let i = 1; i < readings.length; i++) {\n        if (readings[i] < readings[i - 1]) drops++;\n    }\n    return drops;\n}",
+      "pythonCode": "def solve(readings):\n    drops = 0\n    for i in range(1, len(readings)):\n        if readings[i] < readings[i - 1]:\n            drops += 1\n    return drops",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count the drops between readings\n    Begin with zero drops\n    For each reading after the first:\n        If it is smaller than the previous reading, count one drop\n    Return the count",
+        "python": "FUNCTION count the drops between readings\n    Begin with zero drops\n    For each reading after the first:\n        If it is smaller than the previous reading, count one drop\n    Return the count"
+      },
+      "walkthrough": "1. For [5, 3, 3, 1], the move 5 to 3 is a drop.\n2. The two threes tie.\n3. The move 3 to 1 is another drop.\n4. Return 2.",
+      "pythonWalkthrough": "1. For [5, 3, 3, 1], the move 5 to 3 is a drop.\n2. The two threes tie.\n3. The move 3 to 1 is another drop.\n4. Return 2.",
+      "explanation": "The scan starts at the second reading, so every comparison has a valid left neighbor.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of readings"
+      },
+      "example": "readings = [5, 3, 3, 1]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          3,
+          3,
+          1
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          2
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

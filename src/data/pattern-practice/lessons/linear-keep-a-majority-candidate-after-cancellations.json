@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "A nonempty list of integers contains a value that appears strictly more than half the time. Find it by maintaining one candidate and a vote balance.\n\n**Examples**\n\n```text\nvotes = [1, 2, 2]\nOutput = 2\n```\n\n```text\nvotes = [7]\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Keep a majority candidate after cancellations",
+      "intuition": "Canceling two different votes cannot remove the majority’s advantage over all other votes together.",
+      "approach": "A zero balance lets the next vote become candidate. Matching votes increase the balance and differing votes decrease it.",
+      "hints": [
+        "What should happen when the previous candidate has no votes left?"
+      ],
+      "code": "function solve(votes) {\n    let candidate;\n    let balance = 0;\n    for (const vote of votes) {\n        if (balance === 0) candidate = vote;\n        if (vote === candidate) balance++;\n        else balance--;\n    }\n    return candidate;\n}",
+      "pythonCode": "def solve(votes):\n    candidate = None\n    balance = 0\n    for vote in votes:\n        if balance == 0:\n            candidate = vote\n        if vote == candidate:\n            balance += 1\n        else:\n            balance -= 1\n    return candidate",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep a majority candidate after cancellations\n    Start with no surviving votes\n    For each vote:\n        If no votes survive, make this vote the new candidate\n        Add one for a match or cancel one for a disagreement\n    Return the surviving candidate",
+        "python": "FUNCTION keep a majority candidate after cancellations\n    Start with no surviving votes\n    For each vote:\n        If no votes survive, make this vote the new candidate\n        Add one for a match or cancel one for a disagreement\n    Return the surviving candidate"
+      },
+      "walkthrough": "1. For [1, 2, 2], choose 1 and set its balance to 1.\n2. Vote 2 cancels it, leaving zero.\n3. The final 2 becomes candidate and raises the balance to 1.\n4. Return 2.",
+      "pythonWalkthrough": "1. For [1, 2, 2], choose 1 and set its balance to 1.\n2. Vote 2 cancels it, leaving zero.\n3. The final 2 becomes candidate and raises the balance to 1.\n4. Return 2.",
+      "explanation": "A strict majority is guaranteed in this exercise, so the surviving candidate is the answer.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of votes"
+      },
+      "example": "votes = [1, 2, 2]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          3,
+          2,
+          3,
+          2,
+          3
+        ]
+      ],
+      "want": 3
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "descriptionMarkdown": "Given ten nonnegative counts for digits 0 through 9, return the sorted list that these counts describe.\n\n**Examples**\n\n```text\ncounts = [1, 0, 2, 0, 0, 0, 0, 0, 0, 0]\nOutput = [0, 2, 2]\n```\n\n```text\ncounts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Rebuild sorted digits from bins",
+      "intuition": "The bin number gives the value and the bin count gives its multiplicity.",
+      "approach": "Visit bins in numerical order, writing each digit as many times as requested.",
+      "hints": [
+        "What should an empty bin add to the answer?"
+      ],
+      "code": "function solve(counts) {\n    const result = [];\n    for (let digit = 0; digit < counts.length; digit++) {\n        for (let copy = 0; copy < counts[digit]; copy++) result.push(digit);\n    }\n    return result;\n}",
+      "pythonCode": "def solve(counts):\n    result = []\n    for digit, count in enumerate(counts):\n        for _ in range(count):\n            result.append(digit)\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rebuild sorted digits from bins\n    Start with an empty sorted result\n    Visit the digits in increasing order:\n        Write the current digit once for each copy in its bin\n    Return the result",
+        "python": "FUNCTION rebuild sorted digits from bins\n    Start with an empty sorted result\n    Visit the digits in increasing order:\n        Write the current digit once for each copy in its bin\n    Return the result"
+      },
+      "walkthrough": "1. For [1, 0, 2, 0, 0, 0, 0, 0, 0, 0], bin 0 contributes one zero, bin 1 contributes nothing, and bin 2 contributes two twos.\n2. All later bins are empty.\n3. Return [0, 2, 2].",
+      "pythonWalkthrough": "1. For [1, 0, 2, 0, 0, 0, 0, 0, 0, 0], bin 0 contributes one zero, bin 1 contributes nothing, and bin 2 contributes two twos.\n2. All later bins are empty.\n3. Return [0, 2, 2].",
+      "explanation": "Reading smaller bins before larger bins guarantees the returned order.",
+      "timeComplexity": "O(R + 10)",
+      "spaceComplexity": "O(R)",
+      "variables": {
+        "R": "number of digits written to the output"
+      },
+      "example": "counts = [1, 0, 2, 0, 0, 0, 0, 0, 0, 0]\nOutput = [0, 2, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "want": [
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "want": [
+        9,
+        9
+      ]
+    }
+  ]
+}

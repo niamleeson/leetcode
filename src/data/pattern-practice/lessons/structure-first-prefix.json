@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "Given a list of integers, return the running total at every boundary, including zero before the first entry.\n\n**Examples**\n\n```text\nvalues = [3, -1, 4]\nOutput = [0, 3, 2, 6]\n```\n\n```text\nvalues = []\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Store the tally at each boundary",
+      "intuition": "The next boundary includes exactly one more item than the preceding boundary.",
+      "hints": [
+        "What total belongs before any values have been read?"
+      ],
+      "approach": "Start with the empty total and append a new total after each value.",
+      "explanation": "Subtracting any two saved boundaries later isolates the entries between them.",
+      "code": "function solve(values) {\n    const sums = [0];\n    for (const x of values) {\n        sums.push(sums[sums.length - 1] + x);\n    }\n    return sums;\n}",
+      "pythonCode": "def solve(values):\n    sums = [0]\n    for x in values:\n        sums.append(sums[-1] + x)\n    return sums",
+      "englishPseudocode": {
+        "javascript": "FUNCTION store the tally at each boundary\n    Record zero for the boundary before the first entry.\n    For each entry:\n        Add it to the most recent tally and record the new total.\n    Return the boundary totals.",
+        "python": "FUNCTION store the tally at each boundary\n    Record zero for the boundary before the first entry.\n    For each entry:\n        Add it to the most recent tally and record the new total.\n    Return the boundary totals."
+      },
+      "walkthrough": "Start with [0].\nAdd 3 to get 3. Add -1 to get 2. Add 4 to get 6.\nReturn [0, 3, 2, 6].",
+      "pythonWalkthrough": "Start with [0].\nAdd 3 to get 3. Add -1 to get 2. Add 4 to get 6.\nReturn [0, 3, 2, 6].",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of supplied entries."
+      },
+      "example": "values = [3, -1, 4]\nOutput = [0, 3, 2, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          -1,
+          4
+        ]
+      ],
+      "want": [
+        0,
+        3,
+        2,
+        6
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

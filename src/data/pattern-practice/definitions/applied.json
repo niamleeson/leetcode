@@ -1,0 +1,1267 @@
+[
+  {
+    "slug": "greedy",
+    "title": "Greedy",
+    "tags": [
+      "greedy"
+    ],
+    "patterns": [
+      {
+        "slug": "sort-and-choose",
+        "title": "Sort before making greedy choices",
+        "tags": [
+          "sorting"
+        ],
+        "lessons": [
+          {
+            "source": "applied-choose-cheaper-offer",
+            "title": "Choose the cheaper of two tickets"
+          },
+          {
+            "source": "applied-can-buy-next",
+            "title": "Buy one more ticket if it fits"
+          },
+          {
+            "source": "applied-buy-cheap-tickets",
+            "title": "Admit as many people as the budget allows"
+          }
+        ]
+      },
+      {
+        "slug": "priority-choice",
+        "title": "Choose the best eligible option with a priority queue",
+        "tags": [
+          "heap-priority-queue"
+        ],
+        "lessons": [
+          {
+            "source": "applied-take-affordable-project",
+            "title": "Choose a project from two offers"
+          },
+          {
+            "source": "heap-priority-queue--choose-the-best-project-you-can-afford",
+            "title": "Choose the best project you can afford"
+          },
+          {
+            "source": "applied-choose-ready-heap",
+            "title": "Take the best project already in the heap"
+          }
+        ]
+      },
+      {
+        "slug": "two-ends",
+        "title": "Make a greedy choice at two pointers",
+        "tags": [
+          "two-pointers"
+        ],
+        "lessons": [
+          {
+            "source": "applied-fit-two-riders",
+            "title": "Can these two riders share a boat?"
+          },
+          {
+            "source": "two-pointers--assign-the-heaviest-person-one-boat",
+            "title": "Assign the heaviest person one boat"
+          }
+        ]
+      },
+      {
+        "slug": "reach",
+        "title": "Extend the farthest reachable boundary",
+        "terms": [
+          "farthest (?:position|index|point|reach)|farthest.*?reachable|maximum reachable (?:position|index)"
+        ],
+        "lessons": [
+          {
+            "source": "greedy--extend-the-farthest-reachable-landing",
+            "title": "Extend the farthest reachable landing"
+          },
+          {
+            "source": "greedy--find-the-edge-after-one-more-jump",
+            "title": "Find the edge after one more jump"
+          }
+        ]
+      },
+      {
+        "slug": "earliest-finish",
+        "title": "Keep the earliest finish when intervals compete",
+        "terms": [
+          "(?:earliest finish|earliest end) (?:leaves|time first)|sort(?:ed|ing)? by (?:the )?right (?:end|endpoint)|sort(?:ed|ing)? (?:the )?(?:intervals|meetings|events|balloons) by (?:the(?:ir)? )?(?:end|finish)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-count-open-at-time",
+            "title": "Does this meeting use a room now?"
+          },
+          {
+            "source": "dp-171",
+            "title": "Do two jobs fit?"
+          },
+          {
+            "source": "intervals--keep-the-earlier-finish",
+            "title": "Keep the earlier finish"
+          }
+        ]
+      },
+      {
+        "slug": "one-pass-gains",
+        "title": "Choose whether to start or extend a running gain",
+        "terms": [
+          "kadane|maximum subarray sum|maximum sum subarray"
+        ],
+        "lessons": [
+          {
+            "source": "dp-103",
+            "title": "End a stretch at the last value"
+          },
+          {
+            "source": "dp-104",
+            "title": "Extend a stretch or start over"
+          },
+          {
+            "source": "dp-105",
+            "title": "Find the best sum anywhere"
+          }
+        ],
+        "codeTerms": {
+          "python": "\\b_kadane\\s*\\("
+        }
+      },
+      {
+        "slug": "undo",
+        "title": "Work backward from the target",
+        "terms": [
+          "work(?:ing)? (?:backward|backwards) from the target|reverse calculation"
+        ],
+        "lessons": [
+          {
+            "source": "applied-undo-score-move",
+            "title": "Work one score move backward"
+          },
+          {
+            "source": "applied-undo-score-route",
+            "title": "Count the moves back to the starting score"
+          }
+        ]
+      },
+      {
+        "slug": "lexicographic",
+        "title": "Prioritize the earliest position that can improve the result",
+        "terms": [
+          "(?:first|earliest|leftmost) (?:possible )?(?:digit|character|position).{0,55}lexicograph|lexicograph.{0,55}(?:first differing|most significant)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-first-different-character",
+            "title": "Choose between two badge labels"
+          },
+          {
+            "source": "applied-improve-first-badge-letter",
+            "title": "Spend one edit on the earliest improvable letter"
+          }
+        ]
+      },
+      {
+        "slug": "limited-gain",
+        "title": "Bound progress per move and count the moves required",
+        "terms": [
+          "ceiling division|ceil(?:ing)? of the (?:quotient|division)|each operation can (?:reduce|increase|decrease) .{0,30} (?:by |at most)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-minimum-loads",
+            "title": "Count the minimum trips for one delivery"
+          },
+          {
+            "source": "applied-minimum-trips-by-depot",
+            "title": "Count trips when depots cannot share a load"
+          }
+        ]
+      },
+      {
+        "slug": "compare-plans",
+        "title": "Price a small set of feasible plans and choose the best",
+        "terms": [
+          "compare (?:the )?(?:two|three) (?:possible )?(?:costs|strategies|plans)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-compare-three-plans",
+            "title": "Choose the cheapest available plan"
+          },
+          {
+            "source": "applied-cost-two-deliveries",
+            "title": "Compare separate deliveries with a joint delivery"
+          }
+        ]
+      },
+      {
+        "slug": "separate-repeats",
+        "title": "Separate repeated uses with different choices",
+        "terms": [
+          "avoid (?:three )?consecutive (?:equal|identical)|no two adjacent (?:letters|characters|tasks)"
+        ],
+        "lessons": [
+          {
+            "source": "heap-priority-queue--pick-the-most-frequent-allowed-label",
+            "title": "Pick the most frequent allowed label"
+          },
+          {
+            "source": "heap-priority-queue--prevent-a-run-of-three",
+            "title": "Prevent a run of three"
+          }
+        ]
+      },
+      {
+        "slug": "maintain-balance",
+        "title": "Track the running balance and restore feasibility",
+        "terms": [
+          "gas station|remaining (?:tank|fuel)|circular route"
+        ],
+        "lessons": [
+          {
+            "source": "applied-can-buy-next",
+            "title": "Buy one more ticket if it fits"
+          },
+          {
+            "source": "applied-running-account-totals",
+            "title": "Record the balance beside every row"
+          },
+          {
+            "source": "greedy--restart-after-an-empty-tank",
+            "title": "Restart after an empty tank"
+          }
+        ]
+      },
+      {
+        "slug": "largest-unit",
+        "title": "Take the largest useful unit and handle the remainder",
+        "terms": [
+          "largest (?:denomination|fibonacci|coin).{0,45}(?:fit|remaining|target)|largest denomination"
+        ],
+        "lessons": [
+          {
+            "source": "applied-choose-sized-payment",
+            "title": "Spend the largest standard voucher that fits"
+          },
+          {
+            "source": "applied-count-standard-vouchers",
+            "title": "Pay the bill with the fewest vouchers"
+          }
+        ]
+      },
+      {
+        "slug": "first-mismatch",
+        "title": "Repair the first mismatch and carry its neighbor state",
+        "lessons": [
+          {
+            "source": "structure-pair-flip",
+            "title": "Prepare the neighbor for a required pair flip"
+          },
+          {
+            "source": "structure-first-bit",
+            "title": "Repair the first bit of a two-bit window"
+          }
+        ],
+        "terms": []
+      }
+    ]
+  },
+  {
+    "slug": "intervals",
+    "title": "Intervals & Sweep Line",
+    "tags": [
+      "sweep-line"
+    ],
+    "terms": [
+      "(?:overlapping|overlapped|closed|half-open|disjoint|sorted) intervals?\\b|interval merg|merg(?:e|ing) (?:the |overlapping )?intervals|interval scheduling|sweep[- ]line|line sweep|meeting rooms?|(?:interval|meeting) (?:starts?|ends?|overlaps?) (?:at|before|after)",
+      "(?:intervals?.{0,45}(?:cover|contain).{0,35}quer|active intervals?)",
+      "intervals? (?:under merge|for merging|in ascending order by the left endpoint)|sort(?:ed|ing)? by (?:the )?(?:left|right) endpoint",
+      "(?:jobs|meetings) (?:must not overlap|are already sorted and disjoint)|overlapping (?:ranges|meetings)|most room for later|fewest (?:intervals|arrows)|sort all start times and all end times"
+    ],
+    "patterns": [
+      {
+        "slug": "merge",
+        "title": "Merge overlapping ranges",
+        "terms": [
+          "merg(?:e|es|ed|ing) (?:all |the |two |these |any |overlapping |sorted )*(?:intervals|ranges)|interval merg",
+          "intervals? (?:under merge|for merging)|overlaps, merging|overlapping ranges must share a group|intervals in ascending order by the left endpoint.{0,85}merg"
+        ],
+        "lessons": [
+          {
+            "source": "intervals--is-the-point-inside",
+            "title": "Is the point inside?"
+          },
+          {
+            "source": "intervals--do-two-closed-intervals-overlap",
+            "title": "Do two closed intervals overlap?"
+          },
+          {
+            "source": "intervals--merge-a-contained-interval",
+            "title": "Merge a contained interval"
+          },
+          {
+            "source": "applied-extend-overlap",
+            "title": "Merge or keep two intervals separate"
+          }
+        ]
+      },
+      {
+        "slug": "sweep",
+        "title": "Process endpoint events in order",
+        "tags": [
+          "sweep-line"
+        ],
+        "terms": [
+          "sweep[- ]line|line sweep|difference array.{0,45}(?:end|start)|events? (?:at|for) (?:each|the) (?:start|end)",
+          "sort.{0,45}(?:start.{0,18}end|end.{0,18}start).{0,18}(?:times|events)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-count-open-at-time",
+            "title": "Does this meeting use a room now?"
+          },
+          {
+            "source": "intervals--count-meetings-at-one-instant",
+            "title": "Count meetings at one instant"
+          },
+          {
+            "source": "intervals--release-rooms-before-new-starts",
+            "title": "Release rooms before new starts"
+          }
+        ]
+      },
+      {
+        "slug": "schedule",
+        "title": "Select compatible intervals",
+        "terms": [
+          "(?:largest|maximum|maximum number of) (?:set of )?non[- ]overlapping (?:intervals|jobs|meetings|events)|jobs must not overlap|overlapping meetings|interval scheduling|(?:meetings?|jobs?) (?:ends?|starts?) no (?:later|earlier)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-count-open-at-time",
+            "title": "Does this meeting use a room now?"
+          },
+          {
+            "source": "dp-171",
+            "title": "Do two jobs fit?"
+          },
+          {
+            "source": "intervals--keep-the-earlier-finish",
+            "title": "Keep the earlier finish"
+          }
+        ]
+      },
+      {
+        "slug": "active-cover",
+        "title": "Answer queries from intervals active at a point",
+        "terms": [
+          "(?:intervals?.{0,45}(?:cover|contain).{0,35}quer|quer.{0,45}(?:covered|contained|intervals?)|active intervals?)"
+        ],
+        "lessons": [
+          {
+            "source": "intervals--is-the-point-inside",
+            "title": "Is the point inside?"
+          },
+          {
+            "source": "intervals--choose-the-shortest-covering-interval",
+            "title": "Choose the shortest covering interval"
+          },
+          {
+            "source": "intervals--discard-an-expired-candidate",
+            "title": "Discard an expired candidate"
+          },
+          {
+            "source": "intervals--admit-intervals-as-a-query-advances",
+            "title": "Admit intervals as a query advances"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "matrix",
+    "title": "Matrices",
+    "tags": [
+      "matrix"
+    ],
+    "patterns": [
+      {
+        "slug": "grid-traversal",
+        "title": "Model a grid as connected cells",
+        "tags": [
+          "depth-first-search",
+          "breadth-first-search",
+          "union-find"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-a-cell",
+            "title": "Read one matrix cell"
+          },
+          {
+            "source": "applied-walk-grid-neighbors",
+            "title": "List the neighbors inside the board"
+          },
+          {
+            "source": "applied-grow-a-land-frontier",
+            "title": "Grow an island by one shared edge"
+          }
+        ]
+      },
+      {
+        "slug": "grid-dp",
+        "title": "Use dynamic programming on matrix inputs",
+        "tags": [
+          "dynamic-programming"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-a-cell",
+            "title": "Read one matrix cell"
+          },
+          {
+            "source": "dp-88",
+            "title": "Walk across one row"
+          },
+          {
+            "source": "dp-90",
+            "title": "Fill one destination"
+          },
+          {
+            "source": "dp-91",
+            "title": "Count routes to every square"
+          }
+        ]
+      },
+      {
+        "slug": "rect-prefix",
+        "title": "Combine two-dimensional prefix regions",
+        "terms": [
+          "2[dD] prefix|two[- ]dimensional prefix|(?:matrix|rectangle|submatrix).{0,35}prefix sum|prefix[- ]sum (?:matrix|table).{0,75}(?:rectangle|submatrix)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-column-strip",
+            "title": "Subtract two prefix totals in one column"
+          },
+          {
+            "source": "applied-subtract-one-overlap",
+            "title": "Count a square shared by two regions once"
+          },
+          {
+            "source": "arrays-hashing--fill-one-padded-rectangle-prefix-cell",
+            "title": "Fill one padded rectangle prefix cell"
+          },
+          {
+            "source": "arrays-hashing--locate-the-four-padded-query-corners",
+            "title": "Locate the four padded query corners"
+          },
+          {
+            "source": "arrays-hashing--remove-overlap-from-a-rectangle-total",
+            "title": "Remove overlap from a rectangle total"
+          }
+        ]
+      },
+      {
+        "slug": "flat",
+        "title": "Map between a flat position and a matrix cell",
+        "terms": [
+          "flatten|row-major|one[- ]dimensional (?:index|array).{0,40}(?:matrix|grid)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-a-cell",
+            "title": "Read one matrix cell"
+          },
+          {
+            "source": "applied-next-flat-slot",
+            "title": "Move one square in reading order"
+          },
+          {
+            "source": "applied-row-of-flat-slot",
+            "title": "Find the row of a flat position"
+          },
+          {
+            "source": "binary-search--read-a-flat-slot-from-a-grid",
+            "title": "Read a flat slot from a grid"
+          }
+        ]
+      },
+      {
+        "slug": "grid-simulation",
+        "title": "Apply movement commands to grid coordinates",
+        "terms": [
+          "(?:move|step|turn|walk) (?:clockwise|counterclockwise|(?:one |to the )?(?:up|right|left|down)(?:ward)?\\b)|four directions|four cardinal"
+        ],
+        "lessons": [
+          {
+            "source": "applied-one-direction-command",
+            "title": "Follow one direction command"
+          },
+          {
+            "source": "applied-replay-direction-commands",
+            "title": "Trace a delivery route"
+          },
+          {
+            "source": "applied-walk-grid-neighbors",
+            "title": "List the neighbors inside the board"
+          }
+        ]
+      },
+      {
+        "slug": "axis",
+        "title": "Read and summarize one row or column at a time",
+        "terms": [
+          "(?:row|column) (?:maxim|minim|sums?\\b)|transpose|summ?ing each row"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-a-cell",
+            "title": "Read one matrix cell"
+          },
+          {
+            "source": "applied-peak-one-row",
+            "title": "Find the tallest stack in one row"
+          },
+          {
+            "source": "applied-peak-each-column",
+            "title": "Find the tallest stack in each column"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "database",
+    "title": "Database",
+    "tags": [
+      "database"
+    ],
+    "patterns": [
+      {
+        "slug": "filter",
+        "title": "Filter rows by a condition",
+        "terms": [
+          "\\bwhere\\b.{0,20}(?:clause|condition)|\\bWHERE\\s+[A-Za-z_][\\w.]*\\s*(?:[<>=]|in\\b|is\\b|like\\b|between\\b)|conditional filtering|\\bfilter(?:ing)? (?:the |all )?(?:rows|records|orders|products)",
+          "\\b(?:retain|keep|filter(?: out)?) (?:only )?(?:those |the )?(?:rows|records|customers|employees|products)\\b",
+          "using (?:a |the )?\\$?(?:\\\\text(?:it|tt)\\{)?where\\b",
+          "\\b(?:users?|customers?|students?|products?|patients?) (?:with|whose|who (?:have|did|never))|\\b(?:invalid|valid) (?:address|tweet)|\\bfilter them\\b|\\bsubquery\\b.{0,35}(?:filter|exclude|select)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-qualify-one-order",
+            "title": "Does this order meet the minimum?"
+          },
+          {
+            "source": "applied-filter-order-ids",
+            "title": "Keep the IDs of qualifying orders"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\bWHERE\\b"
+        }
+      },
+      {
+        "slug": "group",
+        "title": "Group rows and aggregate each group",
+        "terms": [
+          "group[ -]by|\\bgrouping\\b|group (?:rows |records )?by|aggregat(?:e|ion|ing) (?:by|per|each|function)",
+          "group(?:ed|ing)? (?:rows |records )?by|(?:count(?:ing)?|summing|summ?ed|average|mean|minimum|maximum).{0,35}\\bper (?:project|seller|user|customer|shop|employee|day|month|department|product|activit)",
+          "\\baggregat(?:ions?|ing|ed|e|es)\\b"
+        ],
+        "lessons": [
+          {
+            "source": "applied-total-one-group",
+            "title": "Total the sales at one shop"
+          },
+          {
+            "source": "applied-total-each-group",
+            "title": "Build one sales total per shop"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\bGROUP\\s+BY\\b"
+        }
+      },
+      {
+        "slug": "join",
+        "title": "Match rows from related tables",
+        "terms": [
+          "\\b(?:(?:left|right|outer|inner|cross|self)[ -])?join(?:s|ed|ing)?\\b"
+        ],
+        "lessons": [
+          {
+            "source": "applied-look-up-one-owner",
+            "title": "Find the owner for one order"
+          },
+          {
+            "source": "applied-left-join-order-owners",
+            "title": "Keep orders with missing owners"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\bJOIN\\b"
+        }
+      },
+      {
+        "slug": "rank",
+        "title": "Assign ranks in an ordered window",
+        "terms": [
+          "dense[ _-]?rank|\\brank\\s*\\(|ranking (?:function|window)|window (?:function|rank).{0,60}rank"
+        ],
+        "lessons": [
+          {
+            "source": "applied-next-dense-rank",
+            "title": "Decide the next dense rank"
+          },
+          {
+            "source": "applied-rank-sorted-scores",
+            "title": "Assign dense ranks to a leaderboard"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\b(?:DENSE_RANK|RANK|PERCENT_RANK)\\s*\\("
+        }
+      },
+      {
+        "slug": "ordered-window",
+        "title": "Compute across ordered rows",
+        "terms": [
+          "window (?:function|frame)|partition by|\\b(?:over|lag|lead)\\s*\\(|running (?:sum|total|score|balance)|rolling average|cumulative (?:sum|salary)|previous (?:row|month)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-prior-table-row",
+            "title": "Read the previous row in time order"
+          },
+          {
+            "source": "applied-running-account-totals",
+            "title": "Record the balance beside every row"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\bOVER\\s*\\([^)]*\\bORDER\\s+BY\\b"
+        }
+      },
+      {
+        "slug": "calculated-field",
+        "title": "Compute a field for each row",
+        "terms": [
+          "case when|conditional statement|if\\(?\\)? function|capitaliz|upper.{0,30}lower|single update statement|triangle inequalit|regular expression|pattern matching"
+        ],
+        "lessons": [
+          {
+            "source": "applied-label-one-row",
+            "title": "Label one order by its size"
+          },
+          {
+            "source": "applied-attach-order-labels",
+            "title": "Attach a computed column to every order"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\b(?:CASE\\s+WHEN\\b|IF\\s*\\(|(?:UPPER|LOWER|REGEXP_LIKE|REPLACE|SUBSTRING|CONCAT)\\s*\\()"
+        }
+      },
+      {
+        "slug": "distinct-order",
+        "title": "Choose from distinct or ranked values",
+        "terms": [
+          "distinct (?:salaries|values|salary).{0,50}(?:descend|order|rank)|highest (?:distinct )?salary|distinct rank|scores? descending.{0,24}ties share"
+        ],
+        "lessons": [
+          {
+            "source": "applied-next-dense-rank",
+            "title": "Decide the next dense rank"
+          },
+          {
+            "source": "applied-rank-distinct-prices",
+            "title": "Pick the requested distinct price"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\bSELECT\\s+DISTINCT\\s+(?:\\w+\\.)?salary\\b.{0,160}\\bORDER\\s+BY\\s+(?:\\w+\\.)?salary\\s+DESC\\b.{0,80}\\bLIMIT\\b"
+        }
+      },
+      {
+        "slug": "aggregate",
+        "title": "Summarize rows with an aggregate",
+        "terms": [
+          "aggregate function|summation"
+        ],
+        "lessons": [
+          {
+            "source": "applied-total-order-column",
+            "title": "Add the amounts in one order column"
+          },
+          {
+            "source": "applied-total-one-group",
+            "title": "Total the sales at one shop"
+          }
+        ],
+        "codeTerms": {
+          "sql": "\\b(?:SUM|AVG|MIN|MAX|COUNT|BIT_AND|BIT_OR)\\s*\\("
+        }
+      }
+    ],
+    "catalogTopics": [
+      "Database"
+    ]
+  },
+  {
+    "slug": "shell",
+    "title": "Shell & Text Processing",
+    "tags": [
+      "shell"
+    ],
+    "patterns": [
+      {
+        "slug": "select-lines",
+        "title": "Select complete lines",
+        "terms": [
+          "whole line|tenth line|line \\$?10\\$?"
+        ],
+        "lessons": [
+          {
+            "source": "applied-select-numbered-line",
+            "title": "Read a numbered line"
+          },
+          {
+            "source": "applied-test-one-code-line",
+            "title": "Does this whole line contain a three-digit code?"
+          },
+          {
+            "source": "applied-filter-full-line",
+            "title": "Print lines that are exactly three digits"
+          }
+        ]
+      },
+      {
+        "slug": "extract-fields",
+        "title": "Split lines into fields and rearrange columns",
+        "terms": [
+          "transpose|whitespace-separated text"
+        ],
+        "lessons": [
+          {
+            "source": "applied-split-fields",
+            "title": "Read the fields of a line"
+          },
+          {
+            "source": "applied-transpose-fields",
+            "title": "Collect text fields by column"
+          }
+        ]
+      },
+      {
+        "slug": "word-frequency",
+        "title": "Count repeated words",
+        "terms": [
+          "word frequenc"
+        ],
+        "lessons": [
+          {
+            "source": "applied-split-fields",
+            "title": "Read the fields of a line"
+          },
+          {
+            "source": "applied-count-text-fields",
+            "title": "Count occurrences of each word"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "concurrency",
+    "title": "Concurrency",
+    "tags": [
+      "concurrency"
+    ],
+    "patterns": [
+      {
+        "slug": "permits",
+        "title": "Coordinate turns with permits",
+        "terms": [
+          "semaphore|\\bpermit\\b"
+        ],
+        "lessons": [
+          {
+            "source": "applied-can-take-permit",
+            "title": "Can one worker take a permit?"
+          },
+          {
+            "source": "applied-handoff-one-turn",
+            "title": "Pass the permit to the other worker"
+          }
+        ]
+      },
+      {
+        "slug": "exclusion",
+        "title": "Allow only one owner of shared state",
+        "terms": [
+          "\\bmutex(?:es)?\\b|\\bcritical section\\b|\\bthread.safe\\b|\\bexclusive (?:access|lock)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-lock-one-resource",
+            "title": "Can a worker enter a shared room?"
+          },
+          {
+            "source": "applied-replay-exclusive-lock",
+            "title": "Replay entries and exits at one locked room"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "design",
+    "title": "Data Structure Design",
+    "tags": [
+      "design",
+      "iterator",
+      "data-stream"
+    ],
+    "patterns": [
+      {
+        "slug": "keyed",
+        "title": "Store and retrieve state by key",
+        "tags": [
+          "hash-table"
+        ],
+        "lessons": [
+          {
+            "source": "arrays-hashing--mark-one-integer-as-present",
+            "title": "Mark one integer as present"
+          },
+          {
+            "source": "arrays-hashing--send-a-key-to-one-bucket",
+            "title": "Send a key to one bucket"
+          },
+          {
+            "source": "arrays-hashing--add-a-key-to-an-occupied-bucket",
+            "title": "Add a key to an occupied bucket"
+          },
+          {
+            "source": "arrays-hashing--search-one-collision-bucket",
+            "title": "Search one collision bucket"
+          }
+        ]
+      },
+      {
+        "slug": "queue-storage",
+        "title": "Maintain a queue across operations",
+        "tags": [
+          "queue"
+        ],
+        "lessons": [
+          {
+            "source": "applied-front-of-line",
+            "title": "Take the next person from one queue"
+          },
+          {
+            "source": "linked-list--wrap-the-queue-s-insertion-slot",
+            "title": "Wrap the queue’s insertion slot"
+          },
+          {
+            "source": "linked-list--remove-a-rider-from-a-circular-queue",
+            "title": "Remove a rider from a circular queue"
+          },
+          {
+            "source": "linked-list--read-the-ends-after-reusing-a-queue-slot",
+            "title": "Read the ends after reusing a queue slot"
+          }
+        ]
+      },
+      {
+        "slug": "recent-cache",
+        "title": "Update or evict a cached entry by recency",
+        "terms": [
+          "\\bLRU\\b|least recently used|most recently used"
+        ],
+        "lessons": [
+          {
+            "source": "applied-oldest-cache-key",
+            "title": "Name the least recently used key"
+          },
+          {
+            "source": "applied-refresh-cache-key",
+            "title": "Refresh a key’s recency"
+          },
+          {
+            "source": "linked-list--evict-one-key-from-both-cache-views",
+            "title": "Evict one key from both cache views"
+          }
+        ]
+      },
+      {
+        "slug": "iterator",
+        "title": "Keep the next unread position",
+        "tags": [
+          "iterator"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-next-record",
+            "title": "Read the next record and advance"
+          },
+          {
+            "source": "applied-peek-or-read",
+            "title": "Replay peek and next requests"
+          }
+        ]
+      },
+      {
+        "slug": "topk-stream",
+        "title": "Retain the largest entries in a stream",
+        "terms": [
+          "kthlargest|k[- ]?th largest.{0,45}stream|stream.{0,45}k[- ]?th largest"
+        ],
+        "lessons": [
+          {
+            "source": "heap-priority-queue--read-the-smallest-heap-value",
+            "title": "Read the smallest heap value"
+          },
+          {
+            "source": "heap-priority-queue--keep-only-values-that-can-enter-the-top-k",
+            "title": "Keep only values that can enter the top k"
+          }
+        ],
+        "codeTerms": {
+          "python": "\\bclass KthLargest\\b"
+        }
+      },
+      {
+        "slug": "stack-annotations",
+        "title": "Keep extra state at each stack depth",
+        "terms": [
+          "min(?:imum)?[- ]stack|auxiliary stack|second stack.{0,40}minim"
+        ],
+        "lessons": [
+          {
+            "source": "stack--undo-the-newest-score",
+            "title": "Undo the newest score"
+          },
+          {
+            "source": "stack--keep-a-minimum-at-every-depth",
+            "title": "Keep a minimum at every depth"
+          },
+          {
+            "source": "stack--lowest-reading-after-each-revision",
+            "title": "Lowest reading after each revision"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "simulation",
+    "title": "Simulation",
+    "tags": [
+      "simulation"
+    ],
+    "patterns": [
+      {
+        "slug": "moves",
+        "title": "Apply movement instructions in order",
+        "terms": [
+          "\\b(?:robot|walking|clockwise|counterclockwise|cardinal directions|movement command)\\b"
+        ],
+        "lessons": [
+          {
+            "source": "applied-one-direction-command",
+            "title": "Follow one direction command"
+          },
+          {
+            "source": "applied-replay-direction-commands",
+            "title": "Trace a delivery route"
+          }
+        ]
+      },
+      {
+        "slug": "history",
+        "title": "Undo or combine the latest events with a stack",
+        "tags": [
+          "stack"
+        ],
+        "lessons": [
+          {
+            "source": "stack--undo-the-newest-score",
+            "title": "Undo the newest score"
+          },
+          {
+            "source": "stack--build-a-score-from-the-top-two",
+            "title": "Build a score from the top two"
+          }
+        ]
+      },
+      {
+        "slug": "choose-next",
+        "title": "Select the next simulation event by priority",
+        "tags": [
+          "heap-priority-queue"
+        ],
+        "lessons": [
+          {
+            "source": "applied-select-next-job",
+            "title": "Choose the next of two ready jobs"
+          },
+          {
+            "source": "applied-eligible-cpu-jobs",
+            "title": "Find the jobs that have arrived"
+          },
+          {
+            "source": "heap-priority-queue--choose-an-eligible-cpu-job",
+            "title": "Choose an eligible CPU job"
+          }
+        ]
+      },
+      {
+        "slug": "queued-events",
+        "title": "Process events in arrival order",
+        "tags": [
+          "queue"
+        ],
+        "lessons": [
+          {
+            "source": "applied-front-of-line",
+            "title": "Take the next person from one queue"
+          },
+          {
+            "source": "stack--turn-arrivals-into-departures",
+            "title": "Turn arrivals into departures"
+          },
+          {
+            "source": "stack--choose-when-a-queue-may-transfer-arrivals",
+            "title": "Choose when a queue may transfer arrivals"
+          }
+        ]
+      },
+      {
+        "slug": "resources",
+        "title": "Apply a resource update until the next move no longer fits",
+        "terms": [
+          "bottle exchang|exchange.{0,24}empty bottles"
+        ],
+        "lessons": [
+          {
+            "source": "applied-trade-empty-bottles",
+            "title": "Make one bottle exchange"
+          },
+          {
+            "source": "applied-repeat-bottle-trades",
+            "title": "Repeat bottle exchanges until none fits"
+          }
+        ]
+      },
+      {
+        "slug": "mapped-pos",
+        "title": "Copy values using a positional mapping",
+        "terms": [
+          "index mapping|permutation mapping"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-next-record",
+            "title": "Read the next record and advance"
+          },
+          {
+            "source": "applied-reorder-by-slots",
+            "title": "Build a row from a list of source positions"
+          }
+        ]
+      },
+      {
+        "slug": "digit-carry",
+        "title": "Simulate addition by carrying between digit columns",
+        "terms": [
+          "carry (?:from|to) the (?:previous|next) (?:digit|column)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-one-digit-with-carry",
+            "title": "Add one pair of decimal digits"
+          },
+          {
+            "source": "linked-list--add-one-digit-column",
+            "title": "Add one digit column"
+          }
+        ]
+      },
+      {
+        "slug": "adjacent-cost",
+        "title": "Sum a contribution from each neighboring pair",
+        "terms": [
+          "(?:distance|cost) between (?:two )?consecutive (?:stops|positions)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-one-adjacent-cost",
+            "title": "Measure one move between adjacent readings"
+          },
+          {
+            "source": "applied-sum-adjacent-costs",
+            "title": "Total the travel along a route"
+          }
+        ]
+      },
+      {
+        "slug": "summarize-steps",
+        "title": "Count regular changes without replaying every step",
+        "terms": [
+          "arithmetic (?:progression|sequence|series)|arithmetic sequence sum"
+        ],
+        "lessons": [
+          {
+            "source": "applied-count-fixed-decrease",
+            "title": "Count steps that remove one token each"
+          },
+          {
+            "source": "applied-sum-increasing-payouts",
+            "title": "Sum consecutive daily payouts"
+          }
+        ]
+      },
+      {
+        "slug": "parse-record",
+        "title": "Decode text fields before applying their rule",
+        "terms": [
+          "pars(?:e|ing) (?:the )?(?:input|expression|string)|split.{0,15}delimiter"
+        ],
+        "lessons": [
+          {
+            "source": "applied-read-delimited-pair",
+            "title": "Read two numbers from a packed record"
+          },
+          {
+            "source": "applied-evaluate-packed-pair",
+            "title": "Price a packed line item"
+          }
+        ]
+      },
+      {
+        "slug": "classify-state",
+        "title": "Select a state or response from thresholds",
+        "terms": [
+          "piecewise|threshold.{0,35}(?:classif|state)"
+        ],
+        "lessons": [
+          {
+            "source": "applied-qualify-one-order",
+            "title": "Does this order meet the minimum?"
+          },
+          {
+            "source": "applied-bucket-one-reading",
+            "title": "Classify a reading with exclusive thresholds"
+          }
+        ]
+      },
+      {
+        "slug": "alternating-moves",
+        "title": "Use a movement invariant across alternating turns",
+        "lessons": [
+          {
+            "source": "structure-axis-sum",
+            "title": "Track one change in grid distance"
+          },
+          {
+            "source": "structure-alternating-radius",
+            "title": "Which cells can alternating unit moves reach?"
+          }
+        ],
+        "terms": []
+      },
+      {
+        "slug": "inverse-moves",
+        "title": "Undo a forced move from its endpoint",
+        "lessons": [
+          {
+            "source": "structure-reverse-double",
+            "title": "Undo one doubling step"
+          },
+          {
+            "source": "structure-reverse-axis",
+            "title": "Recover a forced move on the larger axis"
+          }
+        ],
+        "terms": []
+      }
+    ]
+  },
+  {
+    "slug": "interactive",
+    "title": "Interactive Problems",
+    "tags": [
+      "interactive"
+    ],
+    "patterns": [
+      {
+        "slug": "oracle",
+        "title": "Narrow candidates with an ordered oracle",
+        "tags": [
+          "binary-search"
+        ],
+        "lessons": [
+          {
+            "source": "binary-search--point-to-the-middle-slot",
+            "title": "Point to the middle slot"
+          },
+          {
+            "source": "applied-one-oracle-reply",
+            "title": "Keep the guesses allowed by one reply"
+          },
+          {
+            "source": "binary-search--keep-the-half-that-could-match",
+            "title": "Keep the half that could match"
+          }
+        ]
+      },
+      {
+        "slug": "hidden-grid",
+        "title": "Probe and backtrack on an unknown map",
+        "terms": [
+          "\\bcanMove\\b|room map is hidden|grid is hidden"
+        ],
+        "lessons": [
+          {
+            "source": "applied-one-direction-command",
+            "title": "Follow one direction command"
+          },
+          {
+            "source": "applied-reverse-one-probe",
+            "title": "Undo one move of a probing robot"
+          },
+          {
+            "source": "applied-undo-probe-route",
+            "title": "Retrace a hidden-grid probe"
+          }
+        ],
+        "codeTerms": {
+          "python": "\\bmaster\\.canMove\\s*\\(|\\brobot\\.move\\s*\\("
+        }
+      },
+      {
+        "slug": "buffer",
+        "title": "Retain unused input across reads",
+        "terms": [
+          "\\bread4\\b"
+        ],
+        "lessons": [
+          {
+            "source": "applied-reserve-unread-bytes",
+            "title": "Keep the unread end of a block"
+          },
+          {
+            "source": "applied-deliver-buffered-read",
+            "title": "Serve two reads from one saved buffer"
+          }
+        ],
+        "codeTerms": {
+          "python": "\\bread4\\s*\\("
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "descriptionMarkdown": "Two searches advance from opposite ends of an undirected graph. The tiny lists left and right contain distinct vertex IDs reached on each side. Return the first ID in left also reached from the right, or -1 if there is none.\n\n**Examples**\n\n```text\nleft = [0, 2, 3]\nright = [4, 3]\nOutput = 3\n```\n\n```text\nleft = [1]\nright = [2]\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Recognize a meeting of two searches",
+      "intuition": "A common vertex joins the known route from one end to a known route from the other.",
+      "hints": [
+        "Which collection will you look each left-side vertex up in?"
+      ],
+      "approach": "Store the right-side discoveries in a set, then scan the left side in order.",
+      "explanation": "This checks the stopping condition after a two-ended search expands a layer.",
+      "code": "function solve(left, right) {\n    const seen = new Set(right);\n    for (const v of left) {\n        if (seen.has(v)) return v;\n    }\n    return -1;\n}",
+      "pythonCode": "def solve(left, right):\n    seen = set(right)\n    for v in left:\n        if v in seen:\n            return v\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recognize a meeting of two searches\n    Remember the vertices reached from the right.\n    For each vertex reached from the left:\n        If the right search has seen it, return the meeting vertex.\n    Report that the searches have not met.",
+        "python": "FUNCTION recognize a meeting of two searches\n    Remember the vertices reached from the right.\n    For each vertex reached from the left:\n        If the right search has seen it, return the meeting vertex.\n    Report that the searches have not met."
+      },
+      "walkthrough": "The right side has reached 4 and 3.\nLeft vertex 0 is missing from that set. So is 2.\nVertex 3 appears on both sides. Return 3.",
+      "pythonWalkthrough": "The right side has reached 4 and 3.\nLeft vertex 0 is missing from that set. So is 2.\nVertex 3 appears on both sides. Return 3.",
+      "timeComplexity": "O(L + R)",
+      "spaceComplexity": "O(R)",
+      "variables": {
+        "L": "Number of vertices on the left.",
+        "R": "Number of vertices on the right."
+      },
+      "example": "left = [0, 2, 3]\nright = [4, 3]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": -1
+    }
+  ]
+}

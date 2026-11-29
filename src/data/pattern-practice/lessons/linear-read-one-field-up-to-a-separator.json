@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "A lowercase ASCII string can also contain commas. Starting at a valid boundary from zero through the text length, return the characters before the next comma or the end. The answer can be empty.\n\n**Examples**\n\n```text\ntext = \"a,cd,e\"\nstart = 2\nOutput = \"cd\"\n```\n\n```text\ntext = \",a\"\nstart = 0\nOutput = \"\"\n```",
+  "solutions": [
+    {
+      "title": "Read one field up to a separator",
+      "intuition": "A delimiter marks where the current token stops.",
+      "approach": "Advance a cursor over field characters, leaving the delimiter unconsumed.",
+      "hints": [
+        "What should the field be if start points at a comma?"
+      ],
+      "code": "function solve(text, start) {\n    let end = start;\n    while (end < text.length && text[end] !== ',') end++;\n    return text.slice(start, end);\n}",
+      "pythonCode": "def solve(text, start):\n    end = start\n    while end < len(text) and text[end] != ',':\n        end += 1\n    return text[start:end]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read one field up to a separator\n    Record the beginning of the requested field\n    Advance until the cursor reaches a comma or the end of the string\n    Return the letters traversed before that boundary",
+        "python": "FUNCTION read one field up to a separator\n    Record the beginning of the requested field\n    Advance until the cursor reaches a comma or the end of the string\n    Return the letters traversed before that boundary"
+      },
+      "walkthrough": "1. In 'a,cd,e' start at position 2.\n2. The cursor passes c and d, then stops at the comma.\n3. Return 'cd'.",
+      "pythonWalkthrough": "1. In 'a,cd,e' start at position 2.\n2. The cursor passes c and d, then stops at the comma.\n3. Return 'cd'.",
+      "explanation": "The substring ends just before the first delimiter, including when a delimiter appears immediately.",
+      "timeComplexity": "O(K + 1)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "number of characters in the returned field"
+      },
+      "example": "text = \"a,cd,e\"\nstart = 2\nOutput = \"cd\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a,cd,e",
+        2
+      ],
+      "want": "cd"
+    },
+    {
+      "args": [
+        ",a",
+        0
+      ],
+      "want": ""
+    },
+    {
+      "args": [
+        "ab",
+        2
+      ],
+      "want": ""
+    }
+  ]
+}

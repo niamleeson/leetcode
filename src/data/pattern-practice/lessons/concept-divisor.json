@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Given a positive number of tiles n and a positive candidate row length d, return whether the tiles can be arranged in full rows of that length.\n\n**Examples**\n\n```text\nn = 12\nd = 3\nOutput = true\n```\n\n```text\nn = 12\nd = 5\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Can a candidate divide the whole row?",
+      "intuition": "A leftover tile rules out the candidate row length.",
+      "approach": "Find the remainder when the tiles are divided into rows of the proposed length.",
+      "hints": [
+        "Which remainder means all the rows are full?"
+      ],
+      "code": "function solve(n, d) {\n    return n % d === 0;\n}",
+      "pythonCode": "def solve(n, d):\n    return n % d == 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION can a candidate divide the whole row?\n    Fit complete rows of the candidate length\n    Return whether there are no leftover tiles",
+        "python": "FUNCTION can a candidate divide the whole row?\n    Fit complete rows of the candidate length\n    Return whether there are no leftover tiles"
+      },
+      "walkthrough": "For 12 tiles and row length 3, four rows use all 12 tiles.\nNothing remains. Return true.",
+      "pythonWalkthrough": "For 12 tiles and row length 3, four rows use all 12 tiles.\nNothing remains. Return true.",
+      "explanation": "A remainder of zero means the final row is just as long as all the others.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 12\nd = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        12,
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        12,
+        5
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "want": false
+    }
+  ]
+}

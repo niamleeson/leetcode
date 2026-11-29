@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "In an undirected DFS tree give the child’s discovery time, a list of discovery times reached by its non-parent back edges, and the earliest times already returned by its children. Return the earliest of all these times. This tiny graph has no parallel edges.\n\n**Examples**\n\n```text\ntime = 6\nback = [4]\nchildren = [5, 8]\nOutput = 4\n```\n\n```text\ntime = 3\nback = []\nchildren = []\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Remember the earliest escape from a DFS subtree",
+      "intuition": "A subtree can escape from the current vertex directly or along an escape already found by a child.",
+      "hints": [
+        "Which timestamp is a valid answer even for a leaf with no back edge?"
+      ],
+      "approach": "Start with the discovery time, then lower it with each direct or child escape time.",
+      "explanation": "This summary is the low-link value used when testing a DFS tree edge for a bridge.",
+      "code": "function solve(time, back, children) {\n    let low = time;\n    for (const t of back) low = Math.min(low, t);\n    for (const t of children) low = Math.min(low, t);\n    return low;\n}",
+      "pythonCode": "def solve(time, back, children):\n    low = time\n    for t in back:\n        low = min(low, t)\n    for t in children:\n        low = min(low, t)\n    return low",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remember the earliest escape from a dfs subtree\n    Begin with the discovery time of this vertex.\n    For each back edge, keep its destination time if it is earlier.\n    For each child, keep its reported time if it is earlier.\n    Return the earliest time found.",
+        "python": "FUNCTION remember the earliest escape from a dfs subtree\n    Begin with the discovery time of this vertex.\n    For each back edge, keep its destination time if it is earlier.\n    For each child, keep its reported time if it is earlier.\n    Return the earliest time found."
+      },
+      "walkthrough": "Start at time 6.\nA direct back edge reaches time 4. Keep 4.\nChildren report 5 and 8. Neither is earlier. Return 4.",
+      "pythonWalkthrough": "Start at time 6.\nA direct back edge reaches time 4. Keep 4.\nChildren report 5 and 8. Neither is earlier. Return 4.",
+      "timeComplexity": "O(B + C)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "B": "Number of direct back edges.",
+        "C": "Number of DFS children."
+      },
+      "example": "time = 6\nback = [4]\nchildren = [5, 8]\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        [
+          4
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        3,
+        [],
+        []
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        7,
+        [],
+        [
+          2
+        ]
+      ],
+      "want": 2
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Names in a line appear from earliest arrival to latest. Return the name to serve first, or null if the line is empty. Names are nonempty strings.\n\n**Examples**\n\n```text\nline = [\"Ava\", \"Bo\"]\nOutput = \"Ava\"\n```\n\n```text\nline = []\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Take the next person from one queue",
+      "intuition": "A queue gives priority to the person who arrived earliest.",
+      "approach": "If the line is empty, report that nobody can be served. Otherwise return the name at the front.",
+      "hints": [
+        "Which end represents earliest arrival?"
+      ],
+      "code": "function solve(line) {\n    if (line.length === 0) return null;\n    return line[0];\n}",
+      "pythonCode": "def solve(line):\n    if not line:\n        return None\n    return line[0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Take the next person from one queue with line\n    If the line is empty, report that nobody can be served.\n    Otherwise return the name at the front.",
+        "python": "FUNCTION Take the next person from one queue with line\n    If the line is empty, report that nobody can be served.\n    Otherwise return the name at the front."
+      },
+      "walkthrough": "1. Ava arrived before Bo.\n2. The line contains both names. Read its first name and return \"Ava\".",
+      "pythonWalkthrough": "1. Ava arrived before Bo.\n2. The line contains both names. Read its first name and return \"Ava\".",
+      "explanation": "The next person is available at the front without scanning or changing the queue.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "line = [\"Ava\", \"Bo\"]\nOutput = \"Ava\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "Ava",
+          "Bo"
+        ]
+      ],
+      "want": "Ava"
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [
+          "Bo"
+        ]
+      ],
+      "want": "Bo"
+    }
+  ]
+}

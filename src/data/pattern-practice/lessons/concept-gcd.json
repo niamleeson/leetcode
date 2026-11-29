@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Given two positive integer lengths, return the longest whole-number piece length that divides both without waste.\n\n**Examples**\n\n```text\na = 18\nb = 12\nOutput = 6\n```\n\n```text\na = 7\nb = 11\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Cut two ribbons into equal pieces",
+      "intuition": "A shared piece size divides the longer ribbon and the shorter ribbon exactly when it divides the shorter one and the leftover length.",
+      "approach": "Replace the two lengths with the shorter length and the remainder until the second length is zero.",
+      "hints": [
+        "If the remainder is zero, which ribbon is already a perfect piece size?"
+      ],
+      "code": "function solve(a, b) {\n    while (b !== 0) {\n        const left = a % b;\n        a = b;\n        b = left;\n    }\n    return a;\n}",
+      "pythonCode": "def solve(a, b):\n    while b:\n        a, b = b, a % b\n    return a",
+      "englishPseudocode": {
+        "javascript": "FUNCTION cut two ribbons into equal pieces\n    While the second length is positive:\n        Remove its whole copies from the first length\n        Use the second length and the leftover as the new pair\n    Return the last positive length",
+        "python": "FUNCTION cut two ribbons into equal pieces\n    While the second length is positive:\n        Remove its whole copies from the first length\n        Use the second length and the leftover as the new pair\n    Return the last positive length"
+      },
+      "walkthrough": "For lengths 18 and 12, the leftover is 6. Continue with 12 and 6.\nTwelve splits into two pieces of 6 with nothing left.\nReturn 6.",
+      "pythonWalkthrough": "For lengths 18 and 12, the leftover is 6. Continue with 12 and 6.\nTwelve splits into two pieces of 6 with nothing left.\nReturn 6.",
+      "explanation": "The common divisors survive every replacement. The last positive length divides itself and zero, so it is the greatest common divisor.",
+      "timeComplexity": "O(log M)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "M": "larger input length"
+      },
+      "example": "a = 18\nb = 12\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        18,
+        12
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        7,
+        11
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        8,
+        8
+      ],
+      "want": 8
+    }
+  ]
+}

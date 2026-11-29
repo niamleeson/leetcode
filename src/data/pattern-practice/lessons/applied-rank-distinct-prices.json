@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Prices are sorted from highest to lowest and may repeat. Given a positive one-based rank, return that distinct price, or null if there are too few distinct prices. This models DISTINCT followed by ordered selection.\n\n**Examples**\n\n```text\nprices = [9, 9, 7, 4]\nrank = 2\nOutput = 7\n```\n\n```text\nprices = [5, 5]\nrank = 2\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Pick the requested distinct price",
+      "intuition": "Each run of equal prices occupies one distinct rank. The first price at the requested rank is sufficient.",
+      "approach": "Begin with no distinct prices seen. Visit prices from highest to lowest: When a new price begins, count it once. If that count reaches the requested rank, return its price. Return a missing value if the scan ends first.",
+      "hints": [
+        "Which rows are the first rows of their price groups?"
+      ],
+      "code": "function solve(prices, rank) {\n    let seen = 0;\n    for (let i = 0; i < prices.length; i++) {\n        if (i === 0 || prices[i] !== prices[i - 1]) {\n            seen++;\n            if (seen === rank) return prices[i];\n        }\n    }\n    return null;\n}",
+      "pythonCode": "def solve(prices, rank):\n    seen = 0\n    for i, price in enumerate(prices):\n        if i == 0 or price != prices[i - 1]:\n            seen += 1\n            if seen == rank:\n                return price\n    return None",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Pick the requested distinct price with prices, rank\n    Begin with no distinct prices seen.\n    Visit prices from highest to lowest:\n        When a new price begins, count it once.\n        If that count reaches the requested rank, return its price.\n    Return a missing value if the scan ends first.",
+        "python": "FUNCTION Pick the requested distinct price with prices, rank\n    Begin with no distinct prices seen.\n    Visit prices from highest to lowest:\n        When a new price begins, count it once.\n        If that count reaches the requested rank, return its price.\n    Return a missing value if the scan ends first."
+      },
+      "walkthrough": "1. The first 9 is distinct rank 1.\n2. The next 9 belongs to the same group.\n3. The first 7 begins rank 2, the requested rank. Return 7.",
+      "pythonWalkthrough": "1. The first 9 is distinct rank 1.\n2. The next 9 belongs to the same group.\n3. The first 7 begins rank 2, the requested rank. Return 7.",
+      "explanation": "The values are presorted, so encountering a different price suffices to detect the next rank.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of price rows"
+      },
+      "example": "prices = [9, 9, 7, 4]\nrank = 2\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          9,
+          9,
+          7,
+          4
+        ],
+        2
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          5,
+          5
+        ],
+        2
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "want": null
+    }
+  ]
+}

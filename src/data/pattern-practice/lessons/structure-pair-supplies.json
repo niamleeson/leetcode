@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Each complete pair needs one red tile and one blue tile. Given nonnegative counts x and y, return the maximum number of complete pairs.\n\n**Examples**\n\n```text\nx = 5\ny = 2\nOutput = 2\n```\n\n```text\nx = 0\ny = 7\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Make pairs from two tile supplies",
+      "intuition": "Every pair uses one from each supply. The smaller pile runs out first.",
+      "hints": [
+        "Can a leftover red tile form another pair by itself?"
+      ],
+      "approach": "Use the smaller supply as the pair count.",
+      "explanation": "Alternating constructions start with pairs and then ask whether one unused tile may occupy an endpoint.",
+      "code": "function solve(x, y) {\n    return Math.min(x, y);\n}",
+      "pythonCode": "def solve(x, y):\n    return min(x, y)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION make pairs from two tile supplies\n    Return the number of tiles in the smaller pile as the complete pair count.",
+        "python": "FUNCTION make pairs from two tile supplies\n    Return the number of tiles in the smaller pile as the complete pair count."
+      },
+      "walkthrough": "With five red and two blue tiles, make two pairs.\nThree red tiles remain but no blue tile can join them. Return 2.",
+      "pythonWalkthrough": "With five red and two blue tiles, make two pairs.\nThree red tiles remain but no blue tile can join them. Return 2.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "x = 5\ny = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        0,
+        7
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": 3
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Return the starting positions of all nonempty suffixes of a lowercase ASCII word in alphabetical order. A shorter suffix precedes a longer one beginning with the same letters.\n\n**Examples**\n\n```text\nword = \"aba\"\nOutput = [2, 0, 1]\n```\n\n```text\nword = \"aaa\"\nOutput = [2, 1, 0]\n```",
+  "solutions": [
+    {
+      "title": "Order suffix starting positions",
+      "intuition": "Sort the text of the suffix while carrying its original position.",
+      "approach": "Pair every position with its suffix, sort the pairs by suffix, then read their positions.",
+      "hints": [
+        "How can you remember a suffix’s start after sorting?"
+      ],
+      "code": "function solve(word) {\n    const entries = [];\n    for (let i = 0; i < word.length; i++) {\n        entries.push([word.slice(i), i]);\n    }\n    entries.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);\n    return entries.map(entry => entry[1]);\n}",
+      "pythonCode": "def solve(word):\n    entries = [(word[i:], i) for i in range(len(word))]\n    entries.sort()\n    return [i for _, i in entries]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION order suffix starting positions\n    For each start, save its suffix together with its position\n    Sort these entries alphabetically by suffix\n    Read and return the saved positions in that order",
+        "python": "FUNCTION order suffix starting positions\n    For each start, save its suffix together with its position\n    Sort these entries alphabetically by suffix\n    Read and return the saved positions in that order"
+      },
+      "walkthrough": "1. For 'aba', start 0 gives 'aba', start 1 gives 'ba', and start 2 gives 'a'.\n2. In order these are 'a', 'aba', 'ba'.\n3. Return [2, 0, 1].",
+      "pythonWalkthrough": "1. For 'aba', start 0 gives 'aba', start 1 gives 'ba', and start 2 gives 'a'.\n2. In order these are 'a', 'aba', 'ba'.\n3. Return [2, 0, 1].",
+      "explanation": "The output is a suffix array. Writing out every suffix keeps this small example easy to inspect.",
+      "timeComplexity": "O(N² log N)",
+      "spaceComplexity": "O(N²)",
+      "variables": {
+        "N": "word length; comparing two suffixes may inspect up to N letters"
+      },
+      "example": "word = \"aba\"\nOutput = [2, 0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aba"
+      ],
+      "want": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        "aaa"
+      ],
+      "want": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "You stand at a nonnegative row and column. A valid move either increases one coordinate by one or decreases one coordinate by one. Given its direction as \"up\", \"down\", \"left\", or \"right\", return the sum of the coordinates after that move. The supplied move stays on the grid.\n\n**Examples**\n\n```text\nrow = 2\ncol = 4\nmove = \"down\"\nOutput = 7\n```\n\n```text\nrow = 2\ncol = 4\nmove = \"left\"\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Track one change in grid distance",
+      "intuition": "A single axis changes per move, so the coordinate sum gains or loses exactly one.",
+      "hints": [
+        "Which directions increase a row or column index?"
+      ],
+      "approach": "Start with row plus column. Add one for down or right and subtract one for up or left.",
+      "explanation": "This scalar quantity captures a movement restriction that both coordinates share.",
+      "code": "function solve(row, col, move) {\n    const distance = row + col;\n    if (move === \"down\" || move === \"right\") return distance + 1;\n    return distance - 1;\n}",
+      "pythonCode": "def solve(row, col, move):\n    distance = row + col\n    if move in (\"down\", \"right\"):\n        return distance + 1\n    return distance - 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION track one change in grid distance\n    Start with the sum of the current coordinates.\n    For a step outward, return the sum increased by one.\n    For a step inward, return the sum decreased by one.",
+        "python": "FUNCTION track one change in grid distance\n    Start with the sum of the current coordinates.\n    For a step outward, return the sum increased by one.\n    For a step inward, return the sum decreased by one."
+      },
+      "walkthrough": "At row 2 and column 4, the coordinate sum is 6.\nMoving down changes the row to 3. Return 7.",
+      "pythonWalkthrough": "At row 2 and column 4, the coordinate sum is 6.\nMoving down changes the row to 3. Return 7.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = 2\ncol = 4\nmove = \"down\"\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        4,
+        "down"
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        2,
+        4,
+        "left"
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        0,
+        0,
+        "right"
+      ],
+      "want": 1
+    }
+  ]
+}

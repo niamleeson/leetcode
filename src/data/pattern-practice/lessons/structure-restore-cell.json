@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "A row contains zeroes and ones. Ones are cells already used by the current path. Index next is valid and unused. Show both snapshots: the row just after picking that cell, and the row after undoing the choice. Return the snapshots in that order.\n\n**Examples**\n\n```text\nrow = [1, 0, 0]\nnext = 2\nOutput = [[1, 0, 1], [1, 0, 0]]\n```\n\n```text\nrow = [0]\nnext = 0\nOutput = [[1], [0]]\n```",
+  "solutions": [
+    {
+      "title": "Restore one grid choice before trying its sibling",
+      "intuition": "A mark belongs only to the branch that picked the cell. A sibling needs the original board.",
+      "hints": [
+        "When must you copy the marked state if you also need a restored state?"
+      ],
+      "approach": "Copy the row, mark the chosen cell and save a snapshot, then clear that mark for the second snapshot.",
+      "explanation": "Preserving older marks prevents a path from revisiting itself. Restoring the new mark lets another path use that location.",
+      "code": "function solve(row, next) {\n    const used = row.slice();\n    used[next] = 1;\n    const inside = used.slice();\n    used[next] = 0;\n    return [inside, used];\n}",
+      "pythonCode": "def solve(row, nxt):\n    used = row.copy()\n    used[nxt] = 1\n    inside = used.copy()\n    used[nxt] = 0\n    return [inside, used]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION restore one grid choice before trying its sibling\n    Copy the path marks and mark the chosen cell as used.\n    Save how the row looks inside the branch.\n    Undo only that choice.\n    Return the saved row and the restored row.",
+        "python": "FUNCTION restore one grid choice before trying its sibling\n    Copy the path marks and mark the chosen cell as used.\n    Save how the row looks inside the branch.\n    Undo only that choice.\n    Return the saved row and the restored row."
+      },
+      "walkthrough": "The current marks are [1, 0, 0].\nChoose cell 2 and save [1, 0, 1].\nClear its mark. The row is [1, 0, 0] again. Return both snapshots.",
+      "pythonWalkthrough": "The current marks are [1, 0, 0].\nChoose cell 2 and save [1, 0, 1].\nClear its mark. The row is [1, 0, 0] again. Return both snapshots.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of cells in the row."
+      },
+      "example": "row = [1, 0, 0]\nnext = 2\nOutput = [[1, 0, 1], [1, 0, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          0,
+          0
+        ],
+        2
+      ],
+      "want": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0
+      ],
+      "want": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    }
+  ]
+}

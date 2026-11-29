@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Tokens are a nonnegative integer and each purchase costs a positive integer price. With both values at most 100, return the balance after repeatedly buying while you can afford the price.\n\n**Examples**\n\n```text\ntokens = 7\nprice = 3\nOutput = 1\n```\n\n```text\ntokens = 3\nprice = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Stop when the remaining tokens cannot pay",
+      "intuition": "After paying a fixed positive price, the next decision uses the smaller balance.",
+      "approach": "Keep paying the price until the next purchase would exceed the balance.",
+      "hints": [
+        "Is a balance exactly equal to the price enough for one last purchase?"
+      ],
+      "code": "function solve(tokens, price) {\n    while (tokens >= price) {\n        tokens -= price;\n    }\n    return tokens;\n}",
+      "pythonCode": "def solve(tokens, price):\n    while tokens >= price:\n        tokens -= price\n    return tokens",
+      "englishPseudocode": {
+        "javascript": "FUNCTION stop when the remaining tokens cannot pay\n    While the balance can pay for another purchase:\n        Pay its full price\n    Return the balance once a purchase is no longer affordable",
+        "python": "FUNCTION stop when the remaining tokens cannot pay\n    While the balance can pay for another purchase:\n        Pay its full price\n    Return the balance once a purchase is no longer affordable"
+      },
+      "walkthrough": "Start with 7 tokens and price 3.\nPay once to reach 4. Pay again to reach 1.\nOne token cannot pay for another purchase. Return 1.",
+      "pythonWalkthrough": "Start with 7 tokens and price 3.\nPay once to reach 4. Pay again to reach 1.\nOne token cannot pay for another purchase. Return 1.",
+      "explanation": "The final balance is nonnegative and smaller than the price, so it cannot fund another purchase.",
+      "timeComplexity": "O(P + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "P": "number of purchases made"
+      },
+      "example": "tokens = 7\nprice = 3\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        3
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": 2
+    }
+  ]
+}

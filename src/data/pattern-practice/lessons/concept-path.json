@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "Node zero is the root of a trie. Each entry in nodes maps lowercase letters to child node numbers. Return the node reached by spelling prefix, or −1 if the path breaks. An empty prefix ends at the root.\n\n**Examples**\n\n```text\nnodes = [{\"a\": 1}, {\"b\": 2}, {}]\nprefix = \"ab\"\nOutput = 2\n```\n\n```text\nnodes = [{\"a\": 1}, {}]\nprefix = \"ac\"\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Follow a short prefix",
+      "intuition": "Each successful step consumes one letter. A missing branch rules out every word continuing with that prefix.",
+      "approach": "Follow one labeled branch per letter from node zero, stopping immediately if a branch is absent.",
+      "hints": [
+        "Where are you before reading the first letter?"
+      ],
+      "code": "function solve(nodes, prefix) {\n    let node = 0;\n    for (const letter of prefix) {\n        node = nodes[node][letter];\n        if (node === undefined) return -1;\n    }\n    return node;\n}",
+      "pythonCode": "def solve(nodes, prefix):\n    node = 0\n    for letter in prefix:\n        if letter not in nodes[node]:\n            return -1\n        node = nodes[node][letter]\n    return node",
+      "englishPseudocode": {
+        "javascript": "FUNCTION follow a short prefix\n    Start at the root\n    For each letter in the prefix:\n        If its branch is missing, report that the path breaks\n        Follow the branch to its child\n    Return the last node reached",
+        "python": "FUNCTION follow a short prefix\n    Start at the root\n    For each letter in the prefix:\n        If its branch is missing, report that the path breaks\n        Follow the branch to its child\n    Return the last node reached"
+      },
+      "walkthrough": "For the prefix ab, start at node 0.\nAt node 0, a leads to 1. At node 1, b leads to 2.\nThe prefix is finished. Return 2.",
+      "pythonWalkthrough": "For the prefix ab, start at node 0.\nAt node 0, a leads to 1. At node 1, b leads to 2.\nThe prefix is finished. Return 2.",
+      "explanation": "After each step the node represents every saved word beginning with the prefix read so far.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "number of letters in the prefix"
+      },
+      "example": "nodes = [{\"a\": 1}, {\"b\": 2}, {}]\nprefix = \"ab\"\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "b": 2
+          },
+          {}
+        ],
+        "ab"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {}
+        ],
+        "ac"
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        [
+          {}
+        ],
+        ""
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Given a nonnegative bill, return the fewest vouchers needed to pay exactly. Unlimited vouchers are available in values 10, 5 and 1.\n\n**Examples**\n\n```text\nbill = 18\nOutput = 5\n```\n\n```text\nbill = 10\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Pay the bill with the fewest vouchers",
+      "intuition": "After deciding to use the largest voucher, all its copies can be counted at once. Each smaller voucher pays the remaining amount.",
+      "approach": "Begin with zero vouchers. For each voucher size, largest first: Use every copy that fits and add its count. Carry the unpaid remainder to the smaller size. Return the total vouchers.",
+      "hints": [
+        "Divide to count the affordable copies. Keep the remainder for the next size."
+      ],
+      "code": "function solve(bill) {\n    let count = 0;\n    for (const value of [10, 5, 1]) {\n        count += Math.floor(bill / value);\n        bill %= value;\n    }\n    return count;\n}",
+      "pythonCode": "def solve(bill):\n    count = 0\n    for value in (10, 5, 1):\n        used, bill = divmod(bill, value)\n        count += used\n    return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Pay the bill with the fewest vouchers with bill\n    Begin with zero vouchers.\n    For each voucher size, largest first:\n        Use every copy that fits and add its count.\n        Carry the unpaid remainder to the smaller size.\n    Return the total vouchers.",
+        "python": "FUNCTION Pay the bill with the fewest vouchers with bill\n    Begin with zero vouchers.\n    For each voucher size, largest first:\n        Use every copy that fits and add its count.\n        Carry the unpaid remainder to the smaller size.\n    Return the total vouchers."
+      },
+      "walkthrough": "1. Pay 10 of 18 with one voucher, leaving 8.\n2. Pay 5 with another, leaving 3.\n3. Pay 3 with three singles. Return 1 + 1 + 3 = 5.",
+      "pythonWalkthrough": "1. Pay 10 of 18 with one voucher, leaving 8.\n2. Pay 5 with another, leaving 3.\n3. Pay 3 with three singles. Return 1 + 1 + 3 = 5.",
+      "explanation": "Two fives can be exchanged for one ten, and five singles for one five, so the greedy counts are optimal for these denominations.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "bill = 18\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        18
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        10
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

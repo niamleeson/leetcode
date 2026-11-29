@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "The input list contains JSON values. Forward them as separate arguments to a variadic helper and return its argument count. A nested list counts as one argument.\n\n**Examples**\n\n```text\nitems = [null, [1, 2], false]\nOutput = 3\n```\n\n```text\nitems = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count the supplied call arguments",
+      "intuition": "A variadic parameter collects the actual arguments passed at the call boundary.",
+      "approach": "Expand the outer list when calling a helper that collects its arguments, then read the number collected.",
+      "hints": [
+        "If one argument itself is a list, should its contents become extra arguments?"
+      ],
+      "code": "function solve(items) {\n    function count(...args) { return args.length; }\n    return count(...items);\n}",
+      "pythonCode": "def solve(items):\n    def count(*args):\n        return len(args)\n    return count(*items)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count the supplied call arguments\n    Define a helper that collects however many arguments it receives\n        Return the number of collected arguments\n    Pass the outer list's entries as separate arguments to the helper\n    Return its count",
+        "python": "FUNCTION count the supplied call arguments\n    Define a helper that collects however many arguments it receives\n        Return the number of collected arguments\n    Pass the outer list's entries as separate arguments to the helper\n    Return its count"
+      },
+      "walkthrough": "1. Expand [null, [1, 2], false] into three arguments.\n2. The middle list is a single value.\n3. The receiving helper counts 3 and returns 3.",
+      "pythonWalkthrough": "1. Expand [null, [1, 2], false] into three arguments.\n2. The middle list is a single value.\n3. The receiving helper counts 3 and returns 3.",
+      "explanation": "Only the outer list is expanded. The helper counts arguments regardless of their types.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of arguments copied into the helper call"
+      },
+      "example": "items = [null, [1, 2], false]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          null,
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            3
+          ]
+        ]
+      ],
+      "want": 1
+    }
+  ]
+}

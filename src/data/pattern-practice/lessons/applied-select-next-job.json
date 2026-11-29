@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A processor runs the shortest ready job next. Two ready jobs have different positive durations. Return index 0 or 1 for the one that should run first.\n\n**Examples**\n\n```text\nfirst = 8\nsecond = 3\nOutput = 1\n```\n\n```text\nfirst = 2\nsecond = 9\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Choose the next of two ready jobs",
+      "intuition": "When both jobs are ready, their priority depends only on how long they will occupy the processor.",
+      "approach": "If the first job is shorter, return its position. Otherwise return the second job’s position.",
+      "hints": [
+        "Compare their durations before their positions."
+      ],
+      "code": "function solve(first, second) {\n    if (first < second) return 0;\n    return 1;\n}",
+      "pythonCode": "def solve(first, second):\n    if first < second:\n        return 0\n    return 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Choose the next of two ready jobs with first, second\n    If the first job is shorter, return its position.\n    Otherwise return the second job’s position.",
+        "python": "FUNCTION Choose the next of two ready jobs with first, second\n    If the first job is shorter, return its position.\n    Otherwise return the second job’s position."
+      },
+      "walkthrough": "1. Both jobs can start now.\n2. The second job takes 3 units versus 8 for the first. Return 1.",
+      "pythonWalkthrough": "1. Both jobs can start now.\n2. The second job takes 3 units versus 8 for the first. Return 1.",
+      "explanation": "Taking the shortest ready job models one event selection used in CPU scheduling.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = 8\nsecond = 3\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        3
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        2,
+        9
+      ],
+      "want": 0
+    }
+  ]
+}

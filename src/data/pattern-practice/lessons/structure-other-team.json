@@ -1,0 +1,40 @@
+{
+  "descriptionMarkdown": "Adjacent vertices must have different colors, numbered 0 and 1. Given the color of one vertex, return the color its uncolored neighbor needs.\n\n**Examples**\n\n```text\ncolor = 0\nOutput = 1\n```\n\n```text\ncolor = 1\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Color one neighbor",
+      "intuition": "Once one endpoint has a color, only the other color is legal for its neighbor.",
+      "hints": [
+        "Which color would create an edge with equal colors?"
+      ],
+      "approach": "Return the other of the two color labels.",
+      "explanation": "This is the local decision used when coloring a bipartite component.",
+      "code": "function solve(color) {\n    if (color === 0) return 1;\n    return 0;\n}",
+      "pythonCode": "def solve(color):\n    if color == 0:\n        return 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION color one neighbor\n    If this vertex uses the first color:\n        Give its neighbor the second.\n    Otherwise give its neighbor the first color.",
+        "python": "FUNCTION color one neighbor\n    If this vertex uses the first color:\n        Give its neighbor the second.\n    Otherwise give its neighbor the first color."
+      },
+      "walkthrough": "The current vertex uses 0.\nIts neighbor must differ, so return 1.",
+      "pythonWalkthrough": "The current vertex uses 0.\nIts neighbor must differ, so return 1.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "color = 0\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": 0
+    }
+  ]
+}

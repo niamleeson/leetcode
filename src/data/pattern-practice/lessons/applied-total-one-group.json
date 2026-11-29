@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Each sale is [shop, amount]. Return the total for the named shop, using zero if it has no sales. This is a JavaScript/Python model of a grouped sum.\n\n**Examples**\n\n```text\nsales = [[\"A\", 2], [\"B\", 4], [\"A\", 5]]\nshop = \"A\"\nOutput = 7\n```\n\n```text\nsales = [[\"B\", 4]]\nshop = \"A\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Total the sales at one shop",
+      "intuition": "One group needs one running total.",
+      "approach": "Start the shop total at zero. For each sale: If it belongs to this shop, add its amount to the total. Return the total.",
+      "hints": [
+        "Ignore a sale when its shop differs from the requested one."
+      ],
+      "code": "function solve(sales, shop) {\n    let total = 0;\n    for (const [name, amount] of sales) {\n        if (name === shop) total += amount;\n    }\n    return total;\n}",
+      "pythonCode": "def solve(sales, shop):\n    total = 0\n    for name, amount in sales:\n        if name == shop:\n            total += amount\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Total the sales at one shop with sales, shop\n    Start the shop total at zero.\n    For each sale:\n        If it belongs to this shop, add its amount to the total.\n    Return the total.",
+        "python": "FUNCTION Total the sales at one shop with sales, shop\n    Start the shop total at zero.\n    For each sale:\n        If it belongs to this shop, add its amount to the total.\n    Return the total."
+      },
+      "walkthrough": "1. Shop A receives 2. Its total becomes 2.\n2. The sale of 4 belongs to B, so the total stays 2.\n3. Add the next A sale of 5. Return 7.",
+      "pythonWalkthrough": "1. Shop A receives 2. Its total becomes 2.\n2. The sale of 4 belongs to B, so the total stays 2.\n3. Add the next A sale of 5. Return 7.",
+      "explanation": "Matching the key assigns each contribution to its group. The empty group contributes zero by the rule of this exercise.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of sales"
+      },
+      "example": "sales = [[\"A\", 2], [\"B\", 4], [\"A\", 5]]\nshop = \"A\"\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            4
+          ],
+          [
+            "A",
+            5
+          ]
+        ],
+        "A"
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          [
+            "B",
+            4
+          ]
+        ],
+        "A"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [],
+        "C"
+      ],
+      "want": 0
+    }
+  ]
+}

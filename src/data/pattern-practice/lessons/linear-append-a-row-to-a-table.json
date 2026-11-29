@@ -1,0 +1,79 @@
+{
+  "descriptionMarkdown": "rows is a table represented by ordered value lists. row follows the same column order. Return a new list of rows with this record appended. Preserve the input order.\n\n**Examples**\n\n```text\nrows = [[1, \"A\"]]\nrow = [2, \"B\"]\nOutput = [[1, \"A\"], [2, \"B\"]]\n```\n\n```text\nrows = []\nrow = [3]\nOutput = [[3]]\n```",
+  "solutions": [
+    {
+      "title": "Append a row to a table",
+      "intuition": "Adding a record extends the row collection and keeps the column positions fixed.",
+      "approach": "Copy the outer rows, append the supplied row, and return the result.",
+      "hints": [
+        "Should a new row become extra entries in the previous row?"
+      ],
+      "code": "function solve(rows, row) {\n    return [...rows, row];\n}",
+      "pythonCode": "def solve(rows, row):\n    return [*rows, row]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION append a row to a table\n    Copy the existing list of row references\n    Add the incoming complete row after the old last row\n    Return the new list",
+        "python": "FUNCTION append a row to a table\n    Copy the existing list of row references\n    Add the incoming complete row after the old last row\n    Return the new list"
+      },
+      "walkthrough": "1. Start with [[1, 'A']].\n2. The incoming row is [2, 'B'].\n3. Keep [1, 'A'] first and place [2, 'B'] second.\n4. Return [[1, 'A'], [2, 'B']].",
+      "pythonWalkthrough": "1. Start with [[1, 'A']].\n2. The incoming row is [2, 'B'].\n3. Keep [1, 'A'] first and place [2, 'B'] second.\n4. Return [[1, 'A'], [2, 'B']].",
+      "explanation": "Rows remain whole records. A shallow outer copy is sufficient because no row is modified.",
+      "timeComplexity": "O(R + 1)",
+      "spaceComplexity": "O(R + 1)",
+      "variables": {
+        "R": "number of rows before appending"
+      },
+      "example": "rows = [[1, \"A\"]]\nrow = [2, \"B\"]\nOutput = [[1, \"A\"], [2, \"B\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            "A"
+          ]
+        ],
+        [
+          2,
+          "B"
+        ]
+      ],
+      "want": [
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          3
+        ]
+      ],
+      "want": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          []
+        ],
+        []
+      ],
+      "want": [
+        [],
+        []
+      ]
+    }
+  ]
+}

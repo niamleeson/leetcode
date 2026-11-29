@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "A courier starts at [0, 0] on an unbounded grid. Commands form a string of U, R, D and L moves. Rows increase downward. Return the courier’s final [row, column].\n\n**Examples**\n\n```text\ncommands = \"RUUL\"\nOutput = [-2, 0]\n```\n\n```text\ncommands = \"\"\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Trace a delivery route",
+      "intuition": "The next command starts from the position reached by the previous one.",
+      "approach": "Begin at row zero and column zero. For every direction in order: Move one square along the corresponding axis. Return the final row and column.",
+      "hints": [
+        "Only the current row and column are needed."
+      ],
+      "code": "function solve(commands) {\n    let row = 0;\n    let col = 0;\n    for (const direction of commands) {\n        if (direction === \"U\") row--;\n        else if (direction === \"D\") row++;\n        else if (direction === \"L\") col--;\n        else col++;\n    }\n    return [row, col];\n}",
+      "pythonCode": "def solve(commands):\n    row = col = 0\n    for direction in commands:\n        if direction == \"U\":\n            row -= 1\n        elif direction == \"D\":\n            row += 1\n        elif direction == \"L\":\n            col -= 1\n        else:\n            col += 1\n    return [row, col]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Trace a delivery route with commands\n    Begin at row zero and column zero.\n    For every direction in order:\n        Move one square along the corresponding axis.\n    Return the final row and column.",
+        "python": "FUNCTION Trace a delivery route with commands\n    Begin at row zero and column zero.\n    For every direction in order:\n        Move one square along the corresponding axis.\n    Return the final row and column."
+      },
+      "walkthrough": "1. Start at [0, 0]. R takes the courier to [0, 1].\n2. The first U reaches [-1, 1].\n3. The second U reaches [-2, 1].\n4. L reaches [-2, 0]. Return that position.",
+      "pythonWalkthrough": "1. Start at [0, 0]. R takes the courier to [0, 1].\n2. The first U reaches [-1, 1].\n3. The second U reaches [-2, 1].\n4. L reaches [-2, 0]. Return that position.",
+      "explanation": "The accumulated position is sufficient state for every future command.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of movement commands"
+      },
+      "example": "commands = \"RUUL\"\nOutput = [-2, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "RUUL"
+      ],
+      "want": [
+        -2,
+        0
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        "DL"
+      ],
+      "want": [
+        1,
+        -1
+      ]
+    }
+  ]
+}

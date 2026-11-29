@@ -1,0 +1,82 @@
+{
+  "descriptionMarkdown": "state is a JSON object with a player record containing score and an object called settings. Change the nested player score to value without mutating the original. Return [old score, new score, settings shared]. The last entry checks whether both states still refer to the same settings object.\n\n**Examples**\n\n```text\nstate = {\"player\": {\"score\": 2}, \"settings\": {}}\nvalue = 5\nOutput = [2, 5, true]\n```\n\n```text\nstate = {\"player\": {\"score\": 0, \"id\": 2}, \"settings\": {}}\nvalue = -1\nOutput = [0, -1, true]\n```",
+  "solutions": [
+    {
+      "title": "Copy just the changed score path",
+      "intuition": "A nested update needs new containers along the changed path. An untouched sibling can remain shared.",
+      "approach": "Copy the player and change its score. Copy the outer state with that replacement player. Compare both scores and test whether the settings reference stayed identical.",
+      "hints": [
+        "Why could writing through a shallow copy of the outer state still change the original player?"
+      ],
+      "code": "function solve(state, value) {\n    const player = { ...state.player, score: value };\n    const updated = { ...state, player };\n    return [state.player.score, updated.player.score, state.settings === updated.settings];\n}",
+      "pythonCode": "def solve(state, value):\n    player = {**state['player'], 'score': value}\n    updated = {**state, 'player': player}\n    return [state['player']['score'], updated['player']['score'], state['settings'] is updated['settings']]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION copy just the changed score path\n    Make a replacement player with the new score\n    Make a replacement state which points to that player\n    Read the original score and the replacement score\n    Report both, together with whether the unchanged settings are still shared",
+        "python": "FUNCTION copy just the changed score path\n    Make a replacement player with the new score\n    Make a replacement state which points to that player\n    Read the original score and the replacement score\n    Report both, together with whether the unchanged settings are still shared"
+      },
+      "walkthrough": "1. Given player score 2 and settings {}, copy the player and set score 5.\n2. Copy the state and install that player.\n3. The old player still reads 2, the new one reads 5, and both settings references point to the original object.\n4. Return [2, 5, true].",
+      "pythonWalkthrough": "1. Given player score 2 and settings {}, copy the player and set score 5.\n2. Copy the state and install that player.\n3. The old player still reads 2, the new one reads 5, and both settings references point to the original object.\n4. Return [2, 5, true].",
+      "explanation": "Only the containers that lead to the changed value need copying. Sharing the settings object keeps this small update from copying unrelated state.",
+      "timeComplexity": "O(F + P)",
+      "spaceComplexity": "O(F + P)",
+      "variables": {
+        "F": "number of fields on the state",
+        "P": "number of fields on the player"
+      },
+      "example": "state = {\"player\": {\"score\": 2}, \"settings\": {}}\nvalue = 5\nOutput = [2, 5, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        {
+          "player": {
+            "score": 2
+          },
+          "settings": {}
+        },
+        5
+      ],
+      "want": [
+        2,
+        5,
+        true
+      ]
+    },
+    {
+      "args": [
+        {
+          "player": {
+            "score": 0,
+            "id": 2
+          },
+          "settings": {}
+        },
+        -1
+      ],
+      "want": [
+        0,
+        -1,
+        true
+      ]
+    },
+    {
+      "args": [
+        {
+          "player": {
+            "score": 3
+          },
+          "settings": {
+            "flag": false
+          }
+        },
+        3
+      ],
+      "want": [
+        3,
+        3,
+        true
+      ]
+    }
+  ]
+}

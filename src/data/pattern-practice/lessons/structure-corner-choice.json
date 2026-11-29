@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Rows and columns of a matrix increase from left to right and top to bottom. You are looking at the top-right corner of the remaining rectangle. Given its value and the target, return \"found\", \"left\", or \"down\" for the next action.\n\n**Examples**\n\n```text\nvalue = 7\ntarget = 4\nOutput = \"left\"\n```\n\n```text\nvalue = 7\ntarget = 9\nOutput = \"down\"\n```",
+  "solutions": [
+    {
+      "title": "Eliminate a row or column at one corner",
+      "intuition": "At the top-right corner the rest of this row is no larger and the rest of this column is no smaller.",
+      "hints": [
+        "If the corner is too large, can any cell below it in the same column match?"
+      ],
+      "approach": "On equality stop. Otherwise discard the column when the corner is too large or the row when it is too small.",
+      "explanation": "The two orderings provide different safe exclusions at the same corner.",
+      "code": "function solve(value, target) {\n    if (value === target) return \"found\";\n    if (value > target) return \"left\";\n    return \"down\";\n}",
+      "pythonCode": "def solve(value, target):\n    if value == target:\n        return \"found\"\n    if value > target:\n        return \"left\"\n    return \"down\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION eliminate a row or column at one corner\n    If the corner matches, report success.\n    If it exceeds the target, discard this column and move left.\n    Otherwise discard this row and move down.",
+        "python": "FUNCTION eliminate a row or column at one corner\n    If the corner matches, report success.\n    If it exceeds the target, discard this column and move left.\n    Otherwise discard this row and move down."
+      },
+      "walkthrough": "The corner holds 7 and the target is 4.\nEvery entry below 7 in this column is at least 7. Discard the column. Return \"left\".",
+      "pythonWalkthrough": "The corner holds 7 and the target is 4.\nEvery entry below 7 in this column is at least 7. Discard the column. Return \"left\".",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 7\ntarget = 4\nOutput = \"left\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        4
+      ],
+      "want": "left"
+    },
+    {
+      "args": [
+        7,
+        9
+      ],
+      "want": "down"
+    },
+    {
+      "args": [
+        7,
+        7
+      ],
+      "want": "found"
+    }
+  ]
+}

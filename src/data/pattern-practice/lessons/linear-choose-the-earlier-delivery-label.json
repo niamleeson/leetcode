@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "Each delivery is [arrival minute, positive ID]. Return the delivery with the smaller arrival minute, breaking ties by the smaller ID.\n\n**Examples**\n\n```text\na = [6, 12]\nb = [6, 7]\nOutput = [6, 7]\n```\n\n```text\na = [2, 100]\nb = [3, 1]\nOutput = [2, 100]\n```",
+  "solutions": [
+    {
+      "title": "Choose the earlier delivery label",
+      "intuition": "A second sorting key matters only when the first keys are equal.",
+      "approach": "Compare arrival times. If they tie, compare IDs.",
+      "hints": [
+        "When can you ignore both IDs?"
+      ],
+      "code": "function solve(a, b) {\n    if (a[0] < b[0]) return a;\n    if (b[0] < a[0]) return b;\n    return a[1] <= b[1] ? a : b;\n}",
+      "pythonCode": "def solve(a, b):\n    if a[0] < b[0]:\n        return a\n    if b[0] < a[0]:\n        return b\n    return a if a[1] <= b[1] else b",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the earlier delivery label\n    If one delivery arrives earlier, return it\n    When both arrive together, return the one with the smaller ID",
+        "python": "FUNCTION choose the earlier delivery label\n    If one delivery arrives earlier, return it\n    When both arrive together, return the one with the smaller ID"
+      },
+      "walkthrough": "1. Compare [6, 12] with [6, 7].\n2. Both arrive in minute 6, so compare IDs.\n3. ID 7 is smaller.\n4. Return [6, 7].",
+      "pythonWalkthrough": "1. Compare [6, 12] with [6, 7].\n2. Both arrive in minute 6, so compare IDs.\n3. ID 7 is smaller.\n4. Return [6, 7].",
+      "explanation": "This pairwise rule defines the first two keys of a delivery ordering.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = [6, 12]\nb = [6, 7]\nOutput = [6, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "want": [
+        6,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "want": [
+        2,
+        100
+      ]
+    },
+    {
+      "args": [
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "want": [
+        9,
+        4
+      ]
+    }
+  ]
+}

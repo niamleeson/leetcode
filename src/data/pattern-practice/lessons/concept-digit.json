@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "A locker number is a nonnegative integer below one million. Return its rightmost decimal digit.\n\n**Examples**\n\n```text\nn = 307\nOutput = 7\n```\n\n```text\nn = 40\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Read the last digit",
+      "intuition": "Whole groups of ten do not affect the units digit.",
+      "approach": "Divide the locker number into whole tens and return the remainder.",
+      "hints": [
+        "Which part of a number is left after removing all complete tens?"
+      ],
+      "code": "function solve(n) {\n    return n % 10;\n}",
+      "pythonCode": "def solve(n):\n    return n % 10",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read the last digit\n    Discard the complete groups of ten\n    Return the leftover units",
+        "python": "FUNCTION read the last digit\n    Discard the complete groups of ten\n    Return the leftover units"
+      },
+      "walkthrough": "For locker 307, thirty groups of ten use 300 units.\nSeven units remain.\nReturn 7.",
+      "pythonWalkthrough": "For locker 307, thirty groups of ten use 300 units.\nSeven units remain.\nReturn 7.",
+      "explanation": "Any digit to the left of the units position contributes a multiple of ten and vanishes from the remainder.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 307\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        307
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        40
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

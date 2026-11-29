@@ -1,0 +1,94 @@
+{
+  "descriptionMarkdown": "Given a rectangular grid with 1 for land and 0 for sea, and a valid starting land cell, return its directly connected land neighbors in up, right, down, left order. Crossing a diagonal is forbidden.\n\n**Examples**\n\n```text\ngrid = [[1, 1, 0], [0, 1, 1]]\nrow = 0\ncol = 1\nOutput = [[1, 1], [0, 0]]\n```\n\n```text\ngrid = [[1]]\nrow = 0\ncol = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Grow an island by one shared edge",
+      "intuition": "An island can reach nearby land only along valid board edges.",
+      "approach": "Start with no connected neighbors. For each of the four edge directions: Find the neighboring cell. If it is on the board and contains land, record it. Return the connected neighbors.",
+      "hints": [
+        "Apply two tests to each neighbor: is it inside, and is it land?"
+      ],
+      "code": "function solve(grid, row, col) {\n    const land = [];\n    for (const [dr, dc] of [[-1, 0], [0, 1], [1, 0], [0, -1]]) {\n        const r = row + dr;\n        const c = col + dc;\n        if (0 <= r && r < grid.length && 0 <= c && c < grid[0].length && grid[r][c] === 1) {\n            land.push([r, c]);\n        }\n    }\n    return land;\n}",
+      "pythonCode": "def solve(grid, row, col):\n    land = []\n    for dr, dc in [(-1, 0), (0, 1), (1, 0), (0, -1)]:\n        r, c = row + dr, col + dc\n        if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == 1:\n            land.append([r, c])\n    return land",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Grow an island by one shared edge with grid, row, col\n    Start with no connected neighbors.\n    For each of the four edge directions:\n        Find the neighboring cell.\n        If it is on the board and contains land, record it.\n    Return the connected neighbors.",
+        "python": "FUNCTION Grow an island by one shared edge with grid, row, col\n    Start with no connected neighbors.\n    For each of the four edge directions:\n        Find the neighboring cell.\n        If it is on the board and contains land, record it.\n    Return the connected neighbors."
+      },
+      "walkthrough": "1. From [0, 1], up is outside.\n2. Right reaches [0, 2], which is sea.\n3. Down reaches [1, 1], which is land. Keep it.\n4. Left reaches [0, 0], also land. Return [[1, 1], [0, 0]].",
+      "pythonWalkthrough": "1. From [0, 1], up is outside.\n2. Right reaches [0, 2], which is sea.\n3. Down reaches [1, 1], which is land. Keep it.\n4. Left reaches [0, 0], also land. Return [[1, 1], [0, 0]].",
+      "explanation": "This local expansion is the neighbor operation that a flood fill repeats. Each cell has at most four edge neighbors.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "grid = [[1, 1, 0], [0, 1, 1]]\nrow = 0\ncol = 1\nOutput = [[1, 1], [0, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        0,
+        1
+      ],
+      "want": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ]
+        ],
+        0,
+        0
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "want": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

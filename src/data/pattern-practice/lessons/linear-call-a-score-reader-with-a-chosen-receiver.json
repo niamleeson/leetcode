@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Define an ordinary function that reads its receiver’s score and adds bonus. Use a caller-chosen receiver carrying value as its score. Return the function result.\n\n**Examples**\n\n```text\nvalue = 4\nbonus = 3\nOutput = 7\n```\n\n```text\nvalue = 0\nbonus = -1\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Call a score reader with a chosen receiver",
+      "intuition": "The same function can act on different objects when the caller supplies the receiver.",
+      "approach": "Define the operation separately from the score holder and invoke the function with that holder.",
+      "hints": [
+        "Where does the score come from when the function has only a bonus argument?"
+      ],
+      "code": "function solve(value, bonus) {\n    function adjusted(extra) { return this.score + extra; }\n    const holder = { score: value };\n    return adjusted.call(holder, bonus);\n}",
+      "pythonCode": "def solve(value, bonus):\n    class Holder:\n        pass\n    def adjusted(self, extra):\n        return self.score + extra\n    holder = Holder()\n    holder.score = value\n    return adjusted(holder, bonus)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION call a score reader with a chosen receiver\n    Define an adjustment that adds its argument to its receiver's score\n    Create a holder for the supplied score\n    Invoke the adjustment with that holder and the bonus\n    Return the resulting score",
+        "python": "FUNCTION call a score reader with a chosen receiver\n    Define an adjustment that adds its argument to its receiver's score\n    Create a holder for the supplied score\n    Invoke the adjustment with that holder and the bonus\n    Return the resulting score"
+      },
+      "walkthrough": "1. A holder stores 4.\n2. Invoke the adjustment with this holder and bonus 3.\n3. It reads 4 from the holder and adds 3.\n4. Return 7.",
+      "pythonWalkthrough": "1. A holder stores 4.\n2. Invoke the adjustment with this holder and bonus 3.\n3. It reads 4 from the holder and adds 3.\n4. Return 7.",
+      "explanation": "JavaScript call supplies the receiver for this invocation. In Python the equivalent unbound function receives the instance as its first argument.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 4\nbonus = 3\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        3
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        0,
+        -1
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        -2,
+        2
+      ],
+      "want": 0
+    }
+  ]
+}

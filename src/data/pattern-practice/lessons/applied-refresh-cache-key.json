@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "A nonempty list of distinct cache keys runs from oldest to newest access. An existing key is read. Return the new order, keeping all other keys in their previous relative order.\n\n**Examples**\n\n```text\nkeys = [\"red\", \"blue\", \"gold\"]\nread = \"blue\"\nOutput = [\"red\", \"gold\", \"blue\"]\n```\n\n```text\nkeys = [\"x\"]\nread = \"x\"\nOutput = [\"x\"]\n```",
+  "solutions": [
+    {
+      "title": "Refresh a key’s recency",
+      "intuition": "Reading an entry makes it the newest. Other entries have not moved relative to one another.",
+      "approach": "Make a new list with every key except the one just read, keeping their order. Place the key just read at the newest end. Return the updated order.",
+      "hints": [
+        "Move the key once, so its old position must disappear."
+      ],
+      "code": "function solve(keys, read) {\n    const order = keys.filter(key => key !== read);\n    order.push(read);\n    return order;\n}",
+      "pythonCode": "def solve(keys, read):\n    order = [key for key in keys if key != read]\n    order.append(read)\n    return order",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Refresh a key’s recency with keys, read\n    Make a new list with every key except the one just read, keeping their order.\n    Place the key just read at the newest end.\n    Return the updated order.",
+        "python": "FUNCTION Refresh a key’s recency with keys, read\n    Make a new list with every key except the one just read, keeping their order.\n    Place the key just read at the newest end.\n    Return the updated order."
+      },
+      "walkthrough": "1. The original order is red, blue, gold.\n2. Reading blue removes it from its old middle position, leaving red, gold.\n3. Append blue as newest. Return [\"red\", \"gold\", \"blue\"].",
+      "pythonWalkthrough": "1. The original order is red, blue, gold.\n2. Reading blue removes it from its old middle position, leaving red, gold.\n3. Append blue as newest. Return [\"red\", \"gold\", \"blue\"].",
+      "explanation": "Exactly one key becomes newer than all its peers. Keeping an array makes this small implementation easy to trace.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N) including the output",
+      "variables": {
+        "N": "number of keys"
+      },
+      "example": "keys = [\"red\", \"blue\", \"gold\"]\nread = \"blue\"\nOutput = [\"red\", \"gold\", \"blue\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "red",
+          "blue",
+          "gold"
+        ],
+        "blue"
+      ],
+      "want": [
+        "red",
+        "gold",
+        "blue"
+      ]
+    },
+    {
+      "args": [
+        [
+          "x"
+        ],
+        "x"
+      ],
+      "want": [
+        "x"
+      ]
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ],
+        "b"
+      ],
+      "want": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Given a nonnegative number of mittens, return whether exactly one is left after pairing them all.\n\n**Examples**\n\n```text\nn = 7\nOutput = true\n```\n\n```text\nn = 6\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Is one mitten left over?",
+      "intuition": "Groups of two leave either zero or one item.",
+      "approach": "Look for a remainder after grouping the mittens in twos.",
+      "hints": [
+        "How many mittens remain after removing any complete pair?"
+      ],
+      "code": "function solve(n) {\n    return n % 2 === 1;\n}",
+      "pythonCode": "def solve(n):\n    return n % 2 == 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION is one mitten left over?\n    Form as many pairs as possible\n    Return whether a single mitten remains",
+        "python": "FUNCTION is one mitten left over?\n    Form as many pairs as possible\n    Return whether a single mitten remains"
+      },
+      "walkthrough": "Seven mittens make three pairs.\nOne mitten remains, so return true.",
+      "pythonWalkthrough": "Seven mittens make three pairs.\nOne mitten remains, so return true.",
+      "explanation": "An even number can be fully paired. An odd number leaves exactly one mitten.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 7\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        6
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": false
+    }
+  ]
+}
