@@ -1,0 +1,238 @@
+{
+  "chapters": [
+    {
+      "title": "Make and undo one choice",
+      "bridge": "Begin with a selection already in your hand. Learn what to copy and what to undo before exploring an entire decision tree.",
+      "steps": [
+        {
+          "slug": "keep-a-finished-selection",
+          "title": "Keep a finished selection",
+          "number": "1",
+          "source": "backtracking--keep-a-finished-selection"
+        },
+        {
+          "slug": "skip-or-take-one-new-value",
+          "title": "Skip or take one new value",
+          "number": "2",
+          "source": "backtracking--skip-or-take-one-new-value"
+        },
+        {
+          "slug": "leetcode-78",
+          "title": "Subsets",
+          "number": "#78",
+          "problemId": 78
+        },
+        {
+          "slug": "update-one-subset-score",
+          "title": "Update one subset score",
+          "number": "3",
+          "source": "backtracking--update-one-subset-score"
+        },
+        {
+          "slug": "leetcode-1863",
+          "title": "Sum of All Subsets XOR Total",
+          "number": "#1863",
+          "problemId": 1863
+        },
+        {
+          "slug": "pick-the-second-number-in-a-pair",
+          "title": "Pick the second number in a pair",
+          "number": "4",
+          "source": "backtracking--pick-the-second-number-in-a-pair"
+        },
+        {
+          "slug": "leetcode-77",
+          "title": "Combinations",
+          "number": "#77",
+          "problemId": 77
+        }
+      ]
+    },
+    {
+      "title": "Choose candidates for a target",
+      "bridge": "The next index prevented repeated orderings. Now the reuse rule determines whether that index may stay on the same candidate.",
+      "steps": [
+        {
+          "slug": "continue-after-taking-a-candidate",
+          "title": "Continue after taking a candidate",
+          "number": "5",
+          "source": "backtracking--continue-after-taking-a-candidate"
+        },
+        {
+          "slug": "leetcode-39",
+          "title": "Combination Sum",
+          "number": "#39",
+          "problemId": 39
+        },
+        {
+          "slug": "skip-duplicate-sibling-choices",
+          "title": "Skip duplicate sibling choices",
+          "number": "6",
+          "source": "backtracking--skip-duplicate-sibling-choices"
+        },
+        {
+          "slug": "leetcode-90",
+          "title": "Subsets II",
+          "number": "#90",
+          "problemId": 90
+        },
+        {
+          "slug": "leetcode-40",
+          "title": "Combination Sum II",
+          "number": "#40",
+          "problemId": 40
+        }
+      ]
+    },
+    {
+      "title": "Fill ordered positions",
+      "bridge": "Combinations advance a starting boundary. Ordered positions may have their own choices or draw from any unused position.",
+      "steps": [
+        {
+          "slug": "attach-a-letter-from-the-second-key",
+          "title": "Attach a letter from the second key",
+          "number": "7",
+          "source": "backtracking--attach-a-letter-from-the-second-key"
+        },
+        {
+          "slug": "leetcode-17",
+          "title": "Letter Combinations of a Phone Number",
+          "number": "#17",
+          "problemId": 17
+        },
+        {
+          "slug": "choose-any-unused-position",
+          "title": "Choose any unused position",
+          "number": "8",
+          "source": "backtracking--choose-any-unused-position"
+        },
+        {
+          "slug": "leetcode-46",
+          "title": "Permutations",
+          "number": "#46",
+          "problemId": 46
+        },
+        {
+          "slug": "choose-an-unused-copy-once",
+          "title": "Choose an unused copy once",
+          "number": "9",
+          "source": "backtracking--choose-an-unused-copy-once"
+        },
+        {
+          "slug": "leetcode-47",
+          "title": "Permutations II",
+          "number": "#47",
+          "problemId": 47
+        }
+      ]
+    },
+    {
+      "title": "Keep a prefix legal",
+      "bridge": "Before recurring from a partial answer, check whether its next choice can still lead to a valid completion.",
+      "steps": [
+        {
+          "slug": "choose-the-next-parenthesis",
+          "title": "Choose the next parenthesis",
+          "number": "10",
+          "source": "backtracking--choose-the-next-parenthesis"
+        },
+        {
+          "slug": "leetcode-22",
+          "title": "Generate Parentheses",
+          "number": "#22",
+          "problemId": 22
+        },
+        {
+          "slug": "take-one-unused-neighboring-letter",
+          "title": "Take one unused neighboring letter",
+          "number": "11",
+          "source": "backtracking--take-one-unused-neighboring-letter"
+        },
+        {
+          "slug": "leetcode-79",
+          "title": "Word Search",
+          "number": "#79",
+          "problemId": 79
+        },
+        {
+          "slug": "pick-a-palindromic-first-piece",
+          "title": "Pick a palindromic first piece",
+          "number": "12",
+          "source": "backtracking--pick-a-palindromic-first-piece"
+        },
+        {
+          "slug": "leetcode-131",
+          "title": "Palindrome Partitioning",
+          "number": "#131",
+          "problemId": 131
+        },
+        {
+          "slug": "allow-dictionary-pieces-instead",
+          "title": "Allow dictionary pieces instead",
+          "number": "13",
+          "source": "backtracking--allow-dictionary-pieces-instead"
+        },
+        {
+          "slug": "leetcode-140",
+          "title": "Word Break II",
+          "number": "#140",
+          "problemId": 140
+        }
+      ]
+    },
+    {
+      "title": "Place items into groups or rows",
+      "bridge": "Reuse legal-next-choice searches with a new constraint. First test one placement before exploring all placements.",
+      "steps": [
+        {
+          "slug": "fit-a-stick-into-one-side",
+          "title": "Fit a stick into one side",
+          "number": "14",
+          "source": "backtracking--fit-a-stick-into-one-side"
+        },
+        {
+          "slug": "leetcode-473",
+          "title": "Matchsticks to Square",
+          "number": "#473",
+          "problemId": 473
+        },
+        {
+          "slug": "try-one-representative-bucket",
+          "title": "Try one representative bucket",
+          "number": "15",
+          "source": "backtracking--try-one-representative-bucket"
+        },
+        {
+          "slug": "leetcode-698",
+          "title": "Partition to K Equal Sum Subsets",
+          "number": "#698",
+          "problemId": 698
+        },
+        {
+          "slug": "check-one-queen-placement",
+          "title": "Check one queen placement",
+          "number": "16",
+          "source": "backtracking--check-one-queen-placement"
+        },
+        {
+          "slug": "leetcode-51",
+          "title": "N Queens",
+          "number": "#51",
+          "problemId": 51
+        },
+        {
+          "slug": "count-completed-branches",
+          "title": "Count completed branches",
+          "number": "17",
+          "source": "backtracking--count-completed-branches"
+        },
+        {
+          "slug": "leetcode-52",
+          "title": "N Queens II",
+          "number": "#52",
+          "problemId": 52
+        }
+      ]
+    }
+  ]
+}

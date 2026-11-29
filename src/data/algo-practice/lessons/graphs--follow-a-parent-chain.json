@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "A parent array describes a forest, with each root pointing to itself. Return the representative of vertex v.\n\n**Examples**\n\n```text\nparent = [0, 0, 1, 3]\nv = 2\nOutput = 0\n```\n\n```text\nparent = [0, 0, 1, 3]\nv = 3\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Follow a parent chain",
+      "intuition": "All vertices in one group eventually lead to the same self-parented root.",
+      "approach": "Repeatedly replace the current vertex with its parent until it is already the root.",
+      "hints": [
+        "What makes a root different from every other vertex in its tree?"
+      ],
+      "code": "function solve(parent, v) {\n    while (parent[v] !== v) v = parent[v];\n    return v;\n}",
+      "pythonCode": "def solve(parent, v):\n    while parent[v] != v:\n        v = parent[v]\n    return v",
+      "englishPseudocode": {
+        "javascript": "FUNCTION follow a parent chain\n    Start at the requested vertex\n    While it points to another vertex:\n        Move to its parent\n    Return the vertex that points to itself",
+        "python": "FUNCTION follow a parent chain\n    Start at the requested vertex\n    While it points to another vertex:\n        Move to its parent\n    Return the vertex that points to itself"
+      },
+      "walkthrough": "Parent [0,0,1,3], start 2.\nFollow 2 to 1, then 1 to 0.\nVertex 0 points to itself, so return 0.",
+      "pythonWalkthrough": "Parent [0,0,1,3], start 2.\nFollow 2 to 1, then 1 to 0.\nVertex 0 points to itself, so return 0.",
+      "explanation": "In union-find, connecting vertices with different representatives joins two components. Matching representatives expose a redundant connection.",
+      "timeComplexity": "O(H)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "H": "height of the parent tree plus one"
+      },
+      "example": "parent = [0, 0, 1, 3]\nv = 2\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          0,
+          1,
+          3
+        ],
+        2
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          1,
+          3
+        ],
+        3
+      ],
+      "want": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Given an undirected adjacency list for vertices numbered from zero and a valid start, return how many vertices can be reached from start, including itself.\n\n**Examples**\n\n```text\nadj = [[1], [0, 2], [1], []]\nstart = 0\nOutput = 3\n```\n\n```text\nadj = [[], []]\nstart = 1\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Visit one connected component",
+      "intuition": "Expanding every newly discovered vertex reaches precisely the component containing the start.",
+      "approach": "Use a stack of work. Mark a vertex when adding it so a cycle cannot schedule it twice.",
+      "hints": [
+        "When should a newly discovered neighbor become seen?"
+      ],
+      "code": "function solve(adj, start) {\n    const seen = new Set([start]);\n    const stack = [start];\n    while (stack.length) {\n        const u = stack.pop();\n        for (const v of adj[u]) {\n            if (seen.has(v)) continue;\n            seen.add(v);\n            stack.push(v);\n        }\n    }\n    return seen.size;\n}",
+      "pythonCode": "def solve(adj, start):\n    seen = {start}\n    stack = [start]\n    while stack:\n        u = stack.pop()\n        for v in adj[u]:\n            if v not in seen:\n                seen.add(v)\n                stack.append(v)\n    return len(seen)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION visit one connected component\n    Mark the starting vertex and put it on a stack\n    While work remains:\n        Remove a vertex and inspect each neighbor\n        Mark and schedule every neighbor that is still unseen\n    Return the number marked",
+        "python": "FUNCTION visit one connected component\n    Mark the starting vertex and put it on a stack\n    While work remains:\n        Remove a vertex and inspect each neighbor\n        Mark and schedule every neighbor that is still unseen\n    Return the number marked"
+      },
+      "walkthrough": "Adjacency [[1],[0,2],[1],[]], start 0.\nVisit 0 and add 1.\nFrom 1 skip 0 and add 2.\nFrom 2 skip 1.\nThree vertices were reached.",
+      "pythonWalkthrough": "Adjacency [[1],[0,2],[1],[]], start 0.\nVisit 0 and add 1.\nFrom 1 skip 0 and add 2.\nFrom 2 skip 1.\nThree vertices were reached.",
+      "explanation": "A land cell has up to four neighboring land cells. Replacing the neighbor list with those cells gives a flood fill.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of reached vertices",
+        "E": "number of edges in the reached component"
+      },
+      "example": "adj = [[1], [0, 2], [1], []]\nstart = 0\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ],
+          []
+        ],
+        0
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          [],
+          []
+        ],
+        1
+      ],
+      "want": 1
+    }
+  ]
+}

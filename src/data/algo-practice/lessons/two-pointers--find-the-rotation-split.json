@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Given a positive array length n and a nonnegative right rotation k, return how many original entries form the suffix moved to the front after ignoring whole turns.\n\n**Examples**\n\n```text\nn = 5\nk = 7\nOutput = 2\n```\n\n```text\nn = 4\nk = 8\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find the rotation split",
+      "intuition": "Every complete turn puts every value back in its original position.",
+      "approach": "Remove every complete turn from the rotation count.",
+      "hints": [
+        "After rotating by exactly the length, where is the first entry?"
+      ],
+      "code": "function solve(n, k) {\n    return k % n;\n}",
+      "pythonCode": "def solve(n, k):\n    return k % n",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the rotation split\n    Remove every complete turn from the rotation count\n    Return how many entries still have to move to the front",
+        "python": "FUNCTION find the rotation split\n    Remove every complete turn from the rotation count\n    Return how many entries still have to move to the front"
+      },
+      "walkthrough": "With length 5, rotating 7 places includes one full turn of 5.\nTwo positions remain, so the last two entries move to the front.\nReturn 2.",
+      "pythonWalkthrough": "With length 5, rotating 7 places includes one full turn of 5.\nTwo positions remain, so the last two entries move to the front.\nReturn 2.",
+      "explanation": "The rotation split sizes the two segments. Reversing the whole array puts those segments in the right order, and reversing each segment restores its internal order.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 5\nk = 7\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        7
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        8
+      ],
+      "want": 0
+    }
+  ]
+}

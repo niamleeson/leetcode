@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A task was just executed at integer time t and must have at least gap full time slots between identical tasks. Return the earliest time it may run again.\n\n**Examples**\n\n```text\nt = 2\ngap = 2\nOutput = 5\n```\n\n```text\nt = 7\ngap = 0\nOutput = 8\n```",
+  "solutions": [
+    {
+      "title": "Compute the next legal repeat time",
+      "intuition": "The cooldown counts positions strictly between two executions.",
+      "approach": "Move past the entire cooldown interval and choose its next slot.",
+      "hints": [
+        "List the forbidden positions after the first execution."
+      ],
+      "code": "function solve(t, gap) {\n    return (t + gap) + 1;\n}",
+      "pythonCode": "def solve(t, gap):\n    return t + gap + 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the next legal execution\n    Skip all required intervening slots\n    Move one more slot to the next permissible execution\n    Return that time",
+        "python": "FUNCTION find the next legal execution\n    Skip all required intervening slots\n    Move one more slot to the next permissible execution\n    Return that time"
+      },
+      "walkthrough": "1. Task A runs at time 2 with gap 2.\n2. Slots 3 and 4 must contain something else or remain idle.\n3. The next A may run at time 5.",
+      "pythonWalkthrough": "1. Task A runs at time 2 with gap 2.\n2. Slots 3 and 4 must contain something else or remain idle.\n3. The next A may run at time 5.",
+      "explanation": "A scheduling heap contains eligible tasks, while a release-time queue can hold tasks whose cooldowns are still running.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "t = 2\ngap = 2\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        7,
+        0
+      ],
+      "want": 8
+    }
+  ]
+}

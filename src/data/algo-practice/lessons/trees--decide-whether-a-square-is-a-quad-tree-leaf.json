@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Given four cells in a 2-by-2 binary grid, return their shared value if uniform or -1 when a subdivision is needed.\n\n**Examples**\n\n```text\ngrid = [[1, 1], [1, 0]]\nOutput = -1\n```\n\n```text\ngrid = [[0, 0], [0, 0]]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Decide whether a square is a quad-tree leaf",
+      "intuition": "A single quad-tree leaf can represent a square precisely when every cell agrees.",
+      "approach": "Compare all four values with one representative value.",
+      "hints": [
+        "A disagreement is enough to require four children."
+      ],
+      "code": "function solve(grid) {\n    let value = grid[0][0];\n    for (const row of grid) {\n        for (const cell of row) {\n            if (cell !== value) {\n                return -1;\n            }\n        }\n    }\n    return value;\n}",
+      "pythonCode": "def solve(grid):\n    value = grid[0][0]\n    for row in grid:\n        for cell in row:\n            if cell != value:\n                return -1\n    return value",
+      "englishPseudocode": {
+        "javascript": "FUNCTION classify a two-by-two region\n    Remember the first cell’s value\n    Check every cell against it\n    If any cell differs, request a subdivision\n    Otherwise return the common value",
+        "python": "FUNCTION classify a two-by-two region\n    Remember the first cell’s value\n    Check every cell against it\n    If any cell differs, request a subdivision\n    Otherwise return the common value"
+      },
+      "walkthrough": "1. In [[1,1],[1,0]], the first three cells equal 1.\n2. The last cell is 0, so one leaf cannot describe the square.\n3. Return -1.",
+      "pythonWalkthrough": "1. In [[1,1],[1,0]], the first three cells equal 1.\n2. The last cell is 0, so one leaf cannot describe the square.\n3. Return -1.",
+      "explanation": "For larger squares, repeat the classification independently on the four equally sized quadrants.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "grid = [[1, 1], [1, 0]]\nOutput = -1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Given an array, a valid start, and a positive width that fits, return the consecutive entries covered by that window.\n\n**Examples**\n\n```text\nnums = [8, 4, 6, 2]\nstart = 1\nwidth = 2\nOutput = [4, 6]\n```\n\n```text\nnums = [3]\nstart = 0\nwidth = 1\nOutput = [3]\n```",
+  "solutions": [
+    {
+      "title": "Mark the entries in one window",
+      "intuition": "A window chooses consecutive positions. Its endpoint for slicing is the first position just outside the window.",
+      "approach": "Start copying at the given position. Return that consecutive group.",
+      "hints": [
+        "How far from the start is the first excluded position?"
+      ],
+      "code": "function solve(nums, start, width) {\n    return nums.slice(start, start + width);\n}",
+      "pythonCode": "def solve(nums, start, width):\n    return nums[start:start + width]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION mark the entries in one window\n    Start copying at the given position\n    Stop after copying the requested number of entries\n    Return that consecutive group",
+        "python": "FUNCTION mark the entries in one window\n    Start copying at the given position\n    Stop after copying the requested number of entries\n    Return that consecutive group"
+      },
+      "walkthrough": "In [8, 4, 6, 2], start at position 1.\nA width of 2 covers positions 1 and 2. Stop before position 3.\nReturn [4, 6].",
+      "pythonWalkthrough": "In [8, 4, 6, 2], start at position 1.\nA width of 2 covers positions 1 and 2. Stop before position 3.\nReturn [4, 6].",
+      "explanation": "The first excluded position is also the first new entry when this window expands on the right.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "Window width. Space includes the returned window."
+      },
+      "example": "nums = [8, 4, 6, 2]\nstart = 1\nwidth = 2\nOutput = [4, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          4,
+          6,
+          2
+        ],
+        1,
+        2
+      ],
+      "want": [
+        4,
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        0,
+        1
+      ],
+      "want": [
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given a nonempty sorted hand and a positive group size, return whether it contains a consecutive run of that size starting with its smallest card. Repeated cards are allowed.\n\n**Examples**\n\n```text\ncards = [2, 2, 3, 4]\nsize = 3\nOutput = true\n```\n\n```text\ncards = [2, 4]\nsize = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Build the group containing the smallest card",
+      "intuition": "The smallest remaining card cannot be the middle of a group.",
+      "approach": "Start by looking for the smallest card. Return failure if the hand ends early.",
+      "hints": [
+        "Consecutive means each next rank is exactly one higher."
+      ],
+      "code": "function solve(cards, size) {\n    let need = cards[0];\n    let taken = 0;\n    for (const card of cards) {\n        if (card !== need) continue;\n        taken++;\n        need++;\n        if (taken === size) return true;\n    }\n    return false;\n}",
+      "pythonCode": "def solve(cards, size):\n    need = cards[0]\n    taken = 0\n    for card in cards:\n        if card != need:\n            continue\n        taken += 1\n        need += 1\n        if taken == size:\n            return True\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Build the group containing the smallest card\n    Start by looking for the smallest card.\n    For each card in order:\n        If it fills the next missing rank, take it and look for the next rank.\n        As soon as the group is full, return success.\n    Return failure if the hand ends early.",
+        "python": "FUNCTION Build the group containing the smallest card\n    Start by looking for the smallest card.\n    For each card in order:\n        If it fills the next missing rank, take it and look for the next rank.\n        As soon as the group is full, return success.\n    Return failure if the hand ends early."
+      },
+      "walkthrough": "Hand [2, 2, 3, 4], size 3.\nTake the first 2. Skip the duplicate. Take 3, then 4. The group is complete.",
+      "pythonWalkthrough": "Hand [2, 2, 3, 4], size 3.\nTake the first 2. Skip the duplicate. Take 3, then 4. The group is complete.",
+      "explanation": "Sorting ensures that if a needed rank is absent, no later choice could complete the smallest card’s group.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of cards."
+      },
+      "example": "cards = [2, 2, 3, 4]\nsize = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          2,
+          3,
+          4
+        ],
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          2,
+          4
+        ],
+        2
+      ],
+      "want": false
+    }
+  ]
+}

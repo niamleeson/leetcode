@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "In an ASCII string, return the index of the first letter or digit at or after start. Return the string length if there is none. Start may equal the length.\n\n**Examples**\n\n```text\ntext = \"a, !B\"\nstart = 1\nOutput = 4\n```\n\n```text\ntext = \"..\"\nstart = 0\nOutput = 2\n```\n\n```text\ntext = \"3\"\nstart = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Skip punctuation from one end",
+      "intuition": "Ignoring punctuation means moving a pointer until it reaches a character that participates in a comparison.",
+      "approach": "While a character remains and it is punctuation or whitespace. Return the first usable position or the end.",
+      "hints": [
+        "Check the end of the string before inspecting its character."
+      ],
+      "code": "function solve(text, start) {\n    while (start < text.length && !/[A-Za-z0-9]/.test(text[start])) {\n        start++;\n    }\n    return start;\n}",
+      "pythonCode": "def solve(text, start):\n    while start < len(text) and not text[start].isalnum():\n        start += 1\n    return start",
+      "englishPseudocode": {
+        "javascript": "FUNCTION skip punctuation from one end\n    While a character remains and it is punctuation or whitespace:\n        Move ahead one position\n    Return the first usable position or the end",
+        "python": "FUNCTION skip punctuation from one end\n    While a character remains and it is punctuation or whitespace:\n        Move ahead one position\n    Return the first usable position or the end"
+      },
+      "walkthrough": "Starting at 1 in a, !B, skip the comma at 1, space at 2, and exclamation at 3.\nB at 4 is a letter. Stop.\nReturn 4.",
+      "pythonWalkthrough": "Starting at 1 in a, !B, skip the comma at 1, space at 2, and exclamation at 3.\nB at 4 is a letter. Stop.\nReturn 4.",
+      "explanation": "A comparison can run the same skip on the right from the opposite direction, then compare the two usable characters.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of ASCII characters."
+      },
+      "example": "text = \"a, !B\"\nstart = 1\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a, !B",
+        1
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        "..",
+        0
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "3",
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

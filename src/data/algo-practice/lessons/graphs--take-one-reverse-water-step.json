@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "From the current height, return which neighboring heights could send water into this cell. Water flows from high to low or across equal heights. Preserve the supplied order.\n\n**Examples**\n\n```text\nheight = 3\nneighbors = [2, 3, 5, 1]\nOutput = [3, 5]\n```\n\n```text\nheight = 9\nneighbors = [1, 4]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Take one reverse water step",
+      "intuition": "Working backward from the ocean follows edges in the opposite direction of downhill flow.",
+      "approach": "Keep a neighbor only when water there could flow into the current cell.",
+      "hints": [
+        "Whose water is moving toward whom in a reverse step?"
+      ],
+      "code": "function solve(height, neighbors) {\n    return neighbors.filter(other => other >= height);\n}",
+      "pythonCode": "def solve(height, neighbors):\n    return [other for other in neighbors if other >= height]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION take one reverse water step\n    For each neighboring height:\n        Keep it when it is at least as high as the current height\n    Return all possible upstream neighbors",
+        "python": "FUNCTION take one reverse water step\n    For each neighboring height:\n        Keep it when it is at least as high as the current height\n    Return all possible upstream neighbors"
+      },
+      "walkthrough": "Current height 3; neighboring heights [2,3,5,1].\nHeight 2 cannot flow uphill.\nHeights 3 and 5 can flow in.\nHeight 1 cannot.\nReturn [3,5].",
+      "pythonWalkthrough": "Current height 3; neighboring heights [2,3,5,1].\nHeight 2 cannot flow uphill.\nHeights 3 and 5 can flow in.\nHeight 1 cannot.\nReturn [3,5].",
+      "explanation": "Run this reverse search from each ocean boundary. A cell present in both visited sets can drain to both oceans.",
+      "timeComplexity": "O(D)",
+      "spaceComplexity": "O(D)",
+      "variables": {
+        "D": "number of neighboring heights"
+      },
+      "example": "height = 3\nneighbors = [2, 3, 5, 1]\nOutput = [3, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        [
+          2,
+          3,
+          5,
+          1
+        ]
+      ],
+      "want": [
+        3,
+        5
+      ]
+    },
+    {
+      "args": [
+        9,
+        [
+          1,
+          4
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

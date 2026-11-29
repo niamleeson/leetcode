@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Given two nonempty ASCII strings and a valid index in each, return a two-character string containing the next character of the first source followed by the next character of the second.\n\n**Examples**\n\n```text\nfirst = \"ab\"\ni = 1\nsecond = \"XYZ\"\nj = 0\nOutput = \"bX\"\n```\n\n```text\nfirst = \"m\"\ni = 0\nsecond = \"n\"\nj = 0\nOutput = \"mn\"\n```",
+  "solutions": [
+    {
+      "title": "Take one alternating turn",
+      "intuition": "Each source keeps its own reading position, so one turn can consume one character from each.",
+      "approach": "Read the character under the first cursor. Return the pair in turn order.",
+      "hints": [
+        "Which input contributes first on this turn?"
+      ],
+      "code": "function solve(first, i, second, j) {\n    return first[i] + second[j];\n}",
+      "pythonCode": "def solve(first, i, second, j):\n    return first[i] + second[j]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION take one alternating turn\n    Read the character under the first cursor\n    Follow it with the character under the second cursor\n    Return the pair in turn order",
+        "python": "FUNCTION take one alternating turn\n    Read the character under the first cursor\n    Follow it with the character under the second cursor\n    Return the pair in turn order"
+      },
+      "walkthrough": "The first cursor points at b in ab.\nThe second points at X in XYZ.\nRead b then X and return bX.",
+      "pythonWalkthrough": "The first cursor points at b in ab.\nThe second points at X in XYZ.\nRead b then X and return bX.",
+      "explanation": "A longer merge repeats turns while both sources have characters, then copies whatever remains in the longer source.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = \"ab\"\ni = 1\nsecond = \"XYZ\"\nj = 0\nOutput = \"bX\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ab",
+        1,
+        "XYZ",
+        0
+      ],
+      "want": "bX"
+    },
+    {
+      "args": [
+        "m",
+        0,
+        "n",
+        0
+      ],
+      "want": "mn"
+    }
+  ]
+}

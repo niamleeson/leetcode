@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "A nonempty window contains only the letters a, b and c. Given their three counts, return the fewest letters to change so every position holds the same letter.\n\n**Examples**\n\n```text\na = 2\nb = 3\nc = 1\nOutput = 3\n```\n\n```text\na = 0\nb = 4\nc = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Price the replacement budget",
+      "intuition": "The most frequent existing letter saves the greatest number of replacements. Every position containing another letter must change.",
+      "approach": "Count how many positions the window contains. Return the number that must change.",
+      "hints": [
+        "For a proposed final letter, which positions already match it?"
+      ],
+      "code": "function solve(a, b, c) {\n    const width = a + b + c;\n    const keep = Math.max(a, b, c);\n    return width - keep;\n}",
+      "pythonCode": "def solve(a, b, c):\n    width = a + b + c\n    keep = max(a, b, c)\n    return width - keep",
+      "englishPseudocode": {
+        "javascript": "FUNCTION price the replacement budget\n    Count how many positions the window contains\n    Find how many can stay by choosing the most frequent letter\n    Return the number that must change",
+        "python": "FUNCTION price the replacement budget\n    Count how many positions the window contains\n    Find how many can stay by choosing the most frequent letter\n    Return the number that must change"
+      },
+      "walkthrough": "Counts [2, 3, 1] cover six positions.\nKeep the three b positions.\nChange the two a positions and one c position. Return 3.",
+      "pythonWalkthrough": "Counts [2, 3, 1] cover six positions.\nKeep the three b positions.\nChange the two a positions and one c position. Return 3.",
+      "explanation": "A window can be made uniform within a budget exactly when this minimum replacement cost fits the budget.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 2\nb = 3\nc = 1\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        0,
+        4,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

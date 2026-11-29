@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Return whether equal-length words a and b differ in exactly one position.\n\n**Examples**\n\n```text\na = \"hit\"\nb = \"hot\"\nOutput = true\n```\n\n```text\na = \"hit\"\nb = \"dog\"\nOutput = false\n```\n\n```text\na = \"hit\"\nb = \"hit\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Test a one-letter move",
+      "intuition": "One replacement changes one position while leaving all other positions fixed.",
+      "approach": "Compare corresponding letters and count how many differ.",
+      "hints": [
+        "Should two identical words count as a move?"
+      ],
+      "code": "function solve(a, b) {\n    let differences = 0;\n    for (let i = 0; i < a.length; i++) {\n        if (a[i] !== b[i]) differences++;\n    }\n    return differences === 1;\n}",
+      "pythonCode": "def solve(a, b):\n    return sum(left != right for left, right in zip(a, b)) == 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test a one-letter move\n    Begin with zero differences\n    Inspect the letters at every corresponding position\n        Count each mismatch\n    Return whether exactly one position differs",
+        "python": "FUNCTION test a one-letter move\n    Begin with zero differences\n    Inspect the letters at every corresponding position\n        Count each mismatch\n    Return whether exactly one position differs"
+      },
+      "walkthrough": "hit and hot. h matches h, i differs from o and t matches t.\nThe count is one, so return true.",
+      "pythonWalkthrough": "hit and hot. h matches h, i differs from o and t matches t.\nThe count is one, so return true.",
+      "explanation": "A word ladder is a shortest path through allowed words linked by this one-move relation.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "word length"
+      },
+      "example": "a = \"hit\"\nb = \"hot\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "hit",
+        "hot"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "hit",
+        "dog"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "hit",
+        "hit"
+      ],
+      "want": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "A rotated nondecreasing list has equal values at its middle and right boundary. Given those indices, return true if the middle already matches the target, else return false to indicate that the right endpoint can safely be dropped.\n\n**Examples**\n\n```text\nnums = [2, 2, 3, 2]\nmid = 1\nhi = 3\ntarget = 3\nOutput = false\n```\n\n```text\nnums = [2, 2, 3, 2]\nmid = 1\nhi = 3\ntarget = 2\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Drop an indistinguishable endpoint",
+      "intuition": "Equal endpoints can hide the rotation, but an endpoint known to miss is safe to discard.",
+      "approach": "Check for a match before discarding one copy of the repeated value.",
+      "hints": [
+        "The endpoint has the same value you already inspected."
+      ],
+      "code": "function solve(nums, mid, hi, target) {\n    return nums[mid] === target;\n}",
+      "pythonCode": "def solve(nums, mid, hi, target):\n    return nums[mid] == target",
+      "englishPseudocode": {
+        "javascript": "FUNCTION resolve equal endpoints\n    Compare the repeated value at the middle with the target\n    Return true for a hit; otherwise the equal right endpoint can be discarded",
+        "python": "FUNCTION resolve equal endpoints\n    Compare the repeated value at the middle with the target\n    Return true for a hit; otherwise the equal right endpoint can be discarded"
+      },
+      "walkthrough": "1. In [2,2,3,2], middle slot 1 and final slot 3 both hold 2.\n2. Target 3 differs from the repeated value.\n3. Return false. Removing the final 2 preserves the 3.",
+      "pythonWalkthrough": "1. In [2,2,3,2], middle slot 1 and final slot 3 both hold 2.\n2. Target 3 differs from the repeated value.\n3. Return false. Removing the final 2 preserves the 3.",
+      "explanation": "Losing one endpoint can be the only certain progress, so duplicate-heavy searches may take linear time.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [2, 2, 3, 2]\nmid = 1\nhi = 3\ntarget = 3\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          2,
+          3,
+          2
+        ],
+        1,
+        3,
+        3
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          2,
+          2,
+          3,
+          2
+        ],
+        1,
+        3,
+        2
+      ],
+      "want": true
+    }
+  ]
+}

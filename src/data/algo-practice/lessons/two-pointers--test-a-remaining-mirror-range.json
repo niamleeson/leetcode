@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Given lowercase ASCII text and a valid inclusive interval, return whether that interval reads the same in both directions.\n\n**Examples**\n\n```text\ntext = \"xabaz\"\nleft = 1\nright = 3\nOutput = true\n```\n\n```text\ntext = \"abcd\"\nleft = 1\nright = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Test a remaining mirror range",
+      "intuition": "A mirror test can begin anywhere inside the string. This makes it possible to test the remainder after one hypothetical deletion.",
+      "approach": "While two distinct positions remain. Return true when no unmatched pair remains.",
+      "hints": [
+        "A skipped character changes an interval endpoint. Does it require copying the substring?"
+      ],
+      "code": "function solve(text, left, right) {\n    while (left < right) {\n        if (text[left] !== text[right]) {\n            return false;\n        }\n        left += 1;\n        right -= 1;\n    }\n    return true;\n}",
+      "pythonCode": "def solve(text, left, right):\n    while left < right:\n        if text[left] != text[right]:\n            return False\n        left += 1\n        right -= 1\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test a remaining mirror range\n    While two distinct positions remain:\n        If their characters differ, return false\n        Move both ends inward\n    Return true when no unmatched pair remains",
+        "python": "FUNCTION test a remaining mirror range\n    While two distinct positions remain:\n        If their characters differ, return false\n        Move both ends inward\n    Return true when no unmatched pair remains"
+      },
+      "walkthrough": "In xabaz the interval 1 through 3 spells aba.\nThe a at 1 matches the a at 3. Move both ends to 2.\nOnly b remains. Return true.",
+      "pythonWalkthrough": "In xabaz the interval 1 through 3 spells aba.\nThe a at 1 matches the a at 3. Move both ends to 2.\nOnly b remains. Return true.",
+      "explanation": "Once the ends agree, they can be removed from consideration without changing whether the remainder is a palindrome.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "Number of characters in the interval."
+      },
+      "example": "text = \"xabaz\"\nleft = 1\nright = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "xabaz",
+        1,
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "abcd",
+        1,
+        2
+      ],
+      "want": false
+    }
+  ]
+}

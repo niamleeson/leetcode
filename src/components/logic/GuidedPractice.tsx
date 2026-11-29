@@ -11,7 +11,7 @@ import './guidedPractice.css';
 
 const GuidedCodeRunner = lazy(() => import('./GuidedCodeRunner'));
 type Language = 'python' | 'javascript';
-interface Props { problem: LogicProblem; language: Language; onLanguageChange: (language: Language) => void }
+interface Props { backUrl?: string; draftUrl?: string; problem: LogicProblem; language: Language; onLanguageChange: (language: Language) => void }
 interface Progress { revision: string; answered: string[]; skipped: string[]; attempts: number; }
 interface Recovery { progress: Progress; questionIndex: number; resumeAt: number; reviewingOpening: boolean; }
 interface Feedback { correct: boolean; text: string; question: string; stage: GuidedQuestion['stage']; witness?: GuidedChoice['witness'] }
@@ -81,12 +81,12 @@ export default function GuidedPractice(props: Props) {
     return () => { current = false; };
   }, [problem.id, language, retry]);
   return <div className="logic-editor guided-practice">
-    <header className="logic-heading"><div><Link to="/practice">← Practice problems</Link><h1 ref={problemHeading} tabIndex={-1}>{problem.title}</h1><div className="logic-heading-meta">#{problem.id} · {problem.difficulty}</div></div><LanguageToggle language={language} onChange={props.onLanguageChange}/></header>
+    <header className="logic-heading"><div><Link to={props.backUrl ?? '/practice'}>← {props.backUrl ? 'Problem and solution' : 'Practice problems'}</Link><h1 ref={problemHeading} tabIndex={-1}>{problem.title}</h1><div className="logic-heading-meta">#{problem.id} · {problem.difficulty}</div></div><LanguageToggle language={language} onChange={props.onLanguageChange}/></header>
     <section className="guided-problem" aria-labelledby="guided-problem-title">
       <h2 id="guided-problem-title">Full problem & examples</h2>
       <p className="guided-problem-description">{problem.description}</p>
       {problem.examples.slice(0, 2).map((example, i) => <CopyableBlock text={`${example.name}\nInput: ${display(example.input)}${example.operations ? `\nCalls: ${display(example.operations)}` : ''}\nExpected: ${display(example.expected)}`} key={i}><pre className="guided-problem-example">{example.name}{'\n'}Input: {display(example.input)}{example.operations && `\nCalls: ${display(example.operations)}`}{'\n'}Expected: {display(example.expected)}</pre></CopyableBlock>)}
-      {hasSavedDraft(problem.id) && <Link className="guided-saved-draft" to={`/practice/${problem.id}?draft=1`}>Open your saved Python draft</Link>}
+      {hasSavedDraft(problem.id) && <Link className="guided-saved-draft" to={props.draftUrl ?? `/practice/${problem.id}?draft=1`}>Open your saved Python draft</Link>}
     </section>
     {!currentLesson ? <section className="guided-question-card"><p role={error ? 'alert' : 'status'}>{error || 'Loading guided questions…'}</p>{error && <button type="button" className="logic-small-button" onClick={() => setRetry(value => value + 1)}>Retry questions</button>}</section> : <GuidedSession key={`${problem.id}:${language}:${currentLesson.revision}`} problem={problem} language={language} lesson={currentLesson}/>}
   </div>;

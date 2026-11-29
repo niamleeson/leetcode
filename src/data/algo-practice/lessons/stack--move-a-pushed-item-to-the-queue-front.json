@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "A queue is given from front to back and a new item should become its front. Begin with an empty helper queue, enqueue the new item, then transfer the original items in order. Return the helper queue from front to back.\n\n**Examples**\n\n```text\nqueue = [\"b\", \"a\"]\nvalue = \"c\"\nOutput = [\"c\", \"b\", \"a\"]\n```\n\n```text\nqueue = []\nvalue = 4\nOutput = [4]\n```",
+  "solutions": [
+    {
+      "title": "Move a pushed item to the queue front",
+      "intuition": "Placing the new item alone in a helper queue before transferring the old queue makes the newest item the first to leave.",
+      "approach": "Enqueue the new item into an empty helper queue. Return the helper in dequeue order.",
+      "hints": [
+        "When must you enqueue the new value so it leaves before all existing values?"
+      ],
+      "code": "function solve(queue, value) {\n    const helper = [value];\n    for (const item of queue) {\n        helper.push(item);\n    }\n    return helper;\n}",
+      "pythonCode": "def solve(queue, value):\n    helper = [value]\n    for item in queue:\n        helper.append(item)\n    return helper",
+      "englishPseudocode": {
+        "javascript": "FUNCTION move a pushed item to the queue front\n    Enqueue the new item into an empty helper queue\n    Transfer the old queue from front to back into the helper\n    Return the helper in dequeue order",
+        "python": "FUNCTION move a pushed item to the queue front\n    Enqueue the new item into an empty helper queue\n    Transfer the old queue from front to back into the helper\n    Return the helper in dequeue order"
+      },
+      "walkthrough": "The active queue has front-to-back order [b, a].\nEnqueue c in the helper, then transfer b and a.\nThe helper order is [c, b, a]. Return it.",
+      "pythonWalkthrough": "The active queue has front-to-back order [b, a].\nEnqueue c in the helper, then transfer b and a.\nThe helper order is [c, b, a]. Return it.",
+      "explanation": "Making the helper the new active queue gives a stack-style pop using an ordinary queue dequeue.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of entries in the old queue."
+      },
+      "example": "queue = [\"b\", \"a\"]\nvalue = \"c\"\nOutput = [\"c\", \"b\", \"a\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "b",
+          "a"
+        ],
+        "c"
+      ],
+      "want": [
+        "c",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "args": [
+        [],
+        4
+      ],
+      "want": [
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A circular list has a given total. You must take every element except a given nonempty middle stretch, and at least one element remains. Return the sum you take.\n\n**Examples**\n\n```text\ntotal = 7\nmiddleSum = -3\nOutput = 10\n```\n\n```text\ntotal = 10\nmiddleSum = 4\nOutput = 6\n```",
+  "solutions": [
+    {
+      "title": "Wrap around a skipped middle",
+      "intuition": "The two ends together contain exactly the values outside the skipped stretch.",
+      "approach": "Remove the skipped contribution from the total. Return the sum of the two remaining ends.",
+      "hints": [
+        "The skipped stretch and the selected ends partition the list."
+      ],
+      "code": "function solve(total, middleSum) {\n    return total - middleSum;\n}",
+      "pythonCode": "def solve(total, middleSum):\n    return total - middleSum",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Wrap around a skipped middle\n    Remove the skipped contribution from the total.\n    Return the sum of the two remaining ends.",
+        "python": "FUNCTION Wrap around a skipped middle\n    Remove the skipped contribution from the total.\n    Return the sum of the two remaining ends."
+      },
+      "walkthrough": "For [5, −3, 5], the total is 7.\nSkip the middle sum −3. The ends add to 10.",
+      "pythonWalkthrough": "For [5, −3, 5], the total is 7.\nSkip the middle sum −3. The ends add to 10.",
+      "explanation": "A very negative middle gives a large wraparound sum. Skipping the entire list would leave an invalid empty choice.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "total = 7\nmiddleSum = -3\nOutput = 10"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        -3
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        10,
+        4
+      ],
+      "want": 6
+    }
+  ]
+}

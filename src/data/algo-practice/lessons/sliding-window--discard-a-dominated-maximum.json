@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "An older candidate and a newly arriving value both belong to the current window. Return whether the older candidate can be discarded forever, using the newer candidate to break ties.\n\n**Examples**\n\n```text\nolder = 5\nincoming = 5\nOutput = true\n```\n\n```text\nolder = 7\nincoming = 4\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Discard a dominated maximum",
+      "intuition": "The newer value stays in the window at least as long as the older value. If it is equally large or larger, the older one is unnecessary.",
+      "approach": "Compare the two candidates.",
+      "hints": [
+        "When equal values expire on different days, which one lasts longer?"
+      ],
+      "code": "function solve(older, incoming) {\n    return older <= incoming;\n}",
+      "pythonCode": "def solve(older, incoming):\n    return older <= incoming",
+      "englishPseudocode": {
+        "javascript": "FUNCTION discard a dominated maximum\n    Compare the two candidates\n    Return true when the newer value is at least as large",
+        "python": "FUNCTION discard a dominated maximum\n    Compare the two candidates\n    Return true when the newer value is at least as large"
+      },
+      "walkthrough": "An older candidate has value 5. The arriving value is also 5.\nBoth give the same maximum today. The newer 5 expires later.\nReturn true.",
+      "pythonWalkthrough": "An older candidate has value 5. The arriving value is also 5.\nBoth give the same maximum today. The newer 5 expires later.\nReturn true.",
+      "explanation": "Repeating this comparison at the back leaves candidates in decreasing value order. The front then gives the window maximum.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "older = 5\nincoming = 5\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        5
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        7,
+        4
+      ],
+      "want": false
+    }
+  ]
+}

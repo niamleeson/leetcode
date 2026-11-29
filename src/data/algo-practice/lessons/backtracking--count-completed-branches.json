@@ -1,0 +1,47 @@
+{
+  "descriptionMarkdown": "You already know the number of finished boards under each legal first queen placement. Return the total number of finished boards.\n\n**Examples**\n\n```text\nbranchCounts = [0, 1, 1, 0]\nOutput = 2\n```\n\n```text\nbranchCounts = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count completed branches",
+      "intuition": "Boards choosing different first columns belong to different branches, so their counts can be added.",
+      "approach": "Accumulate the counts from every legal branch, including branches that finish no boards.",
+      "hints": [
+        "Does collecting a count require copying each board?"
+      ],
+      "code": "function solve(branchCounts) {\n    return branchCounts.reduce((total, count) => total + count, 0);\n}",
+      "pythonCode": "def solve(branchCounts):\n    return sum(branchCounts)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count completed branches\n    Begin with zero completed boards\n    For every first placement, add the number of completions below it\n    Return the total",
+        "python": "FUNCTION count completed branches\n    Begin with zero completed boards\n    For every first placement, add the number of completions below it\n    Return the total"
+      },
+      "walkthrough": "Four first columns have completion counts [0,1,1,0].\nThe running totals are 0,1,2,2.\nReturn 2.",
+      "pythonWalkthrough": "Four first columns have completion counts [0,1,1,0].\nThe running totals are 0,1,2,2.\nReturn 2.",
+      "explanation": "In the full search a valid finished board contributes one and a dead end contributes zero.",
+      "timeComplexity": "O(B)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "B": "number of supplied branch counts"
+      },
+      "example": "branchCounts = [0, 1, 1, 0]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

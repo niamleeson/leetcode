@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given a nonempty list of lowercase ASCII words and a nonnegative position, decide whether every word has the same letter there. A missing letter makes the answer false.\n\n**Examples**\n\n```text\nwords = [\"flow\", \"fly\", \"far\"]\ncol = 1\nOutput = false\n```\n\n```text\nwords = [\"bat\", \"bag\"]\ncol = 1\nOutput = true\n```\n\n```text\nwords = [\"a\", \"\"]\ncol = 0\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Compare one prefix column",
+      "intuition": "A shared prefix grows one column at a time. Every word must agree in the current column.",
+      "approach": "If the first word ends before this column, return false. Return true once every word agrees.",
+      "hints": [
+        "Check that a word reaches the column before reading its letter."
+      ],
+      "code": "function solve(words, col) {\n    if (col >= words[0].length) {\n        return false;\n    }\n    const letter = words[0][col];\n    for (const word of words) {\n        if (col >= word.length || word[col] !== letter) {\n            return false;\n        }\n    }\n    return true;\n}",
+      "pythonCode": "def solve(words, col):\n    if col >= len(words[0]):\n        return False\n    letter = words[0][col]\n    for word in words:\n        if col >= len(word) or word[col] != letter:\n            return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare one prefix column\n    If the first word ends before this column, return false\n    Remember its letter\n    For each word:\n        If this column is missing or its letter differs, return false\n    Return true once every word agrees",
+        "python": "FUNCTION compare one prefix column\n    If the first word ends before this column, return false\n    Remember its letter\n    For each word:\n        If this column is missing or its letter differs, return false\n    Return true once every word agrees"
+      },
+      "walkthrough": "At column 1 the first word, flow, supplies l.\nflow has l, and fly has l.\nfar has a. Return false at this mismatch.",
+      "pythonWalkthrough": "At column 1 the first word, flow, supplies l.\nflow has l, and fly has l.\nfar has a. Return false at this mismatch.",
+      "explanation": "One disagreement is enough to stop extending the shared prefix. Agreement in one column is useful once earlier columns have already matched.",
+      "timeComplexity": "O(W)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "W": "Number of words."
+      },
+      "example": "words = [\"flow\", \"fly\", \"far\"]\ncol = 1\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "flow",
+          "fly",
+          "far"
+        ],
+        1
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          "bat",
+          "bag"
+        ],
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          "a",
+          ""
+        ],
+        0
+      ],
+      "want": false
+    }
+  ]
+}

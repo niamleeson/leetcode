@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Given the current path components and one new component of a Unix-style absolute path, update and return the components. An empty component or . stays put. A .. moves up one level when possible. Any other component is a directory name.\n\n**Examples**\n\n```text\nparts = [\"a\", \"b\"]\ncomponent = \"..\"\nOutput = [\"a\"]\n```\n\n```text\nparts = []\ncomponent = \"..\"\nOutput = []\n```\n\n```text\nparts = []\ncomponent = \"...\"\nOutput = [\"...\"]\n```",
+  "solutions": [
+    {
+      "title": "Process one directory component",
+      "intuition": "The current path is the stack of directories entered but not yet left. Its last name identifies the current directory.",
+      "approach": "If the component means stay in place, return the current path. Return the resulting components.",
+      "hints": [
+        "At the root there is no directory name to remove."
+      ],
+      "code": "function solve(parts, component) {\n    if (component === \"\" || component === \".\") {\n        return parts;\n    }\n    if (component === \"..\") {\n        if (parts.length > 0) {\n            parts.pop();\n        }\n    } else {\n        parts.push(component);\n    }\n    return parts;\n}",
+      "pythonCode": "def solve(parts, component):\n    if component == \"\" or component == \".\":\n        return parts\n    if component == \"..\":\n        if len(parts) > 0:\n            parts.pop()\n    else:\n        parts.append(component)\n    return parts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION process one directory component\n    If the component means stay in place, return the current path\n    If it means go up:\n        Remove the newest directory when one exists\n    Otherwise enter the named directory by pushing it\n    Return the resulting components",
+        "python": "FUNCTION process one directory component\n    If the component means stay in place, return the current path\n    If it means go up:\n        Remove the newest directory when one exists\n    Otherwise enter the named directory by pushing it\n    Return the resulting components"
+      },
+      "walkthrough": "Start inside /a/b with stack [a, b].\nThe new component is .., so remove b.\nReturn [a].",
+      "pythonWalkthrough": "Start inside /a/b with stack [a, b].\nThe new component is .., so remove b.\nReturn [a].",
+      "explanation": "Only the entire components dot and double-dot have special navigation meaning. Longer strings of dots are ordinary names.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "Length of the component. Appending to the input list takes amortized constant time."
+      },
+      "example": "parts = [\"a\", \"b\"]\ncomponent = \"..\"\nOutput = [\"a\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ],
+        ".."
+      ],
+      "want": [
+        "a"
+      ]
+    },
+    {
+      "args": [
+        [],
+        ".."
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [],
+        "..."
+      ],
+      "want": [
+        "..."
+      ]
+    },
+    {
+      "args": [
+        [
+          "a"
+        ],
+        "."
+      ],
+      "want": [
+        "a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "You encounter original vertex labels in the supplied order. Give each previously unseen label the next copy ID starting at zero. Return the copy ID for every encounter.\n\n**Examples**\n\n```text\nvisits = [7, 4, 7, 4]\nOutput = [0, 1, 0, 1]\n```\n\n```text\nvisits = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Reuse one copy per original",
+      "intuition": "A repeated encounter must lead to the same copy. An original-to-copy map preserves that identity.",
+      "approach": "Allocate a new ID only on first contact and look it up on every contact.",
+      "hints": [
+        "Which lookup prevents a back edge from creating a second copy?"
+      ],
+      "code": "function solve(visits) {\n    const copies = new Map();\n    const result = [];\n    for (const label of visits) {\n        if (!copies.has(label)) copies.set(label, copies.size);\n        result.push(copies.get(label));\n    }\n    return result;\n}",
+      "pythonCode": "def solve(visits):\n    copies = {}\n    result = []\n    for label in visits:\n        if label not in copies:\n            copies[label] = len(copies)\n        result.append(copies[label])\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION reuse one copy per original\n    Begin with an empty copy map and output list\n    For every encountered original:\n        On its first visit assign the next available ID\n        Record its existing or newly assigned ID\n    Return the IDs in visit order",
+        "python": "FUNCTION reuse one copy per original\n    Begin with an empty copy map and output list\n    For every encountered original:\n        On its first visit assign the next available ID\n        Record its existing or newly assigned ID\n    Return the IDs in visit order"
+      },
+      "walkthrough": "Visits [7,4,7,4].\nAssign 7 to copy 0 and 4 to copy 1.\nReuse both on the return visits.\nReturn [0,1,0,1].",
+      "pythonWalkthrough": "Visits [7,4,7,4].\nAssign 7 to copy 0 and 4 to copy 1.\nReuse both on the return visits.\nReturn [0,1,0,1].",
+      "explanation": "In Clone Graph, store the actual new node in this map before exploring its neighbors. A cycle can then refer back to an existing copy.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of encounters"
+      },
+      "example": "visits = [7, 4, 7, 4]\nOutput = [0, 1, 0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          7,
+          4,
+          7,
+          4
+        ]
+      ],
+      "want": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "chapters": [
+    {
+      "title": "Make change with small bills",
+      "bridge": "Start with one customer. Then choose change that leaves useful bills for the next customer.",
+      "steps": [
+        {
+          "slug": "give-one-customer-change",
+          "title": "Give one customer change",
+          "number": "1",
+          "source": "greedy--give-one-customer-change"
+        },
+        {
+          "slug": "choose-change-for-a-twenty",
+          "title": "Choose change for a twenty",
+          "number": "2",
+          "source": "greedy--choose-change-for-a-twenty"
+        },
+        {
+          "slug": "leetcode-860",
+          "title": "Lemonade Change",
+          "number": "#860",
+          "problemId": 860
+        }
+      ]
+    },
+    {
+      "title": "Keep or restart a running sum",
+      "bridge": "Decide what a single stretch contributes before comparing all stretches and wraparound choices.",
+      "steps": [
+        {
+          "slug": "end-a-stretch-at-the-last-value",
+          "title": "End a stretch at the last value",
+          "number": "3",
+          "source": "dp-103"
+        },
+        {
+          "slug": "extend-a-stretch-or-start-over",
+          "title": "Extend a stretch or start over",
+          "number": "4",
+          "source": "dp-104"
+        },
+        {
+          "slug": "find-the-best-sum-anywhere",
+          "title": "Find the best sum anywhere",
+          "number": "5",
+          "source": "dp-105"
+        },
+        {
+          "slug": "leetcode-53",
+          "title": "Maximum Subarray",
+          "number": "#53",
+          "problemId": 53
+        },
+        {
+          "slug": "wrap-around-a-skipped-middle",
+          "title": "Wrap around a skipped middle",
+          "number": "6",
+          "source": "greedy--wrap-around-a-skipped-middle"
+        },
+        {
+          "slug": "keep-a-nonempty-circular-stretch",
+          "title": "Keep a nonempty circular stretch",
+          "number": "7",
+          "source": "greedy--keep-a-nonempty-circular-stretch"
+        },
+        {
+          "slug": "leetcode-918",
+          "title": "Maximum Sum Circular Subarray",
+          "number": "#918",
+          "problemId": 918
+        },
+        {
+          "slug": "extend-an-alternating-run",
+          "title": "Extend an alternating run",
+          "number": "8",
+          "source": "greedy--extend-an-alternating-run"
+        },
+        {
+          "slug": "leetcode-978",
+          "title": "Longest Turbulent Subarray",
+          "number": "#978",
+          "problemId": 978
+        }
+      ]
+    },
+    {
+      "title": "Maintain the reachable edge",
+      "bridge": "First keep a single farthest landing. Then distinguish one jump layer from the next and handle gaps in allowed landings.",
+      "steps": [
+        {
+          "slug": "extend-the-farthest-reachable-landing",
+          "title": "Extend the farthest reachable landing",
+          "number": "9",
+          "source": "greedy--extend-the-farthest-reachable-landing"
+        },
+        {
+          "slug": "leetcode-55",
+          "title": "Jump Game",
+          "number": "#55",
+          "problemId": 55
+        },
+        {
+          "slug": "find-the-edge-after-one-more-jump",
+          "title": "Find the edge after one more jump",
+          "number": "10",
+          "source": "greedy--find-the-edge-after-one-more-jump"
+        },
+        {
+          "slug": "leetcode-45",
+          "title": "Jump Game II",
+          "number": "#45",
+          "problemId": 45
+        },
+        {
+          "slug": "add-a-window-of-counts",
+          "title": "Add a window of counts",
+          "number": "11",
+          "source": "dp-e29"
+        },
+        {
+          "slug": "move-the-sum-one-place",
+          "title": "Move the sum one place",
+          "number": "12",
+          "source": "dp-e30"
+        },
+        {
+          "slug": "is-there-a-legal-launch",
+          "title": "Is there a legal launch?",
+          "number": "13",
+          "source": "greedy--is-there-a-legal-launch"
+        },
+        {
+          "slug": "leetcode-1871",
+          "title": "Jump Game VII",
+          "number": "#1871",
+          "problemId": 1871
+        }
+      ]
+    },
+    {
+      "title": "Discard a failed starting point",
+      "bridge": "Track a trip balance before using a deficit to eliminate a group of candidate starts.",
+      "steps": [
+        {
+          "slug": "restart-after-an-empty-tank",
+          "title": "Restart after an empty tank",
+          "number": "14",
+          "source": "greedy--restart-after-an-empty-tank"
+        },
+        {
+          "slug": "leetcode-134",
+          "title": "Gas Station",
+          "number": "#134",
+          "problemId": 134
+        }
+      ]
+    },
+    {
+      "title": "Act on the earliest obligation",
+      "bridge": "Use order to decide what must happen next in a hand of cards, a recurring queue, and a string partition.",
+      "steps": [
+        {
+          "slug": "build-the-group-containing-the-smallest-card",
+          "title": "Build the group containing the smallest card",
+          "number": "15",
+          "source": "greedy--build-the-group-containing-the-smallest-card"
+        },
+        {
+          "slug": "leetcode-846",
+          "title": "Hand of Straights",
+          "number": "#846",
+          "problemId": 846
+        },
+        {
+          "slug": "schedule-the-survivor-of-one-vote",
+          "title": "Schedule the survivor of one vote",
+          "number": "16",
+          "source": "greedy--schedule-the-survivor-of-one-vote"
+        },
+        {
+          "slug": "leetcode-649",
+          "title": "Dota2 Senate",
+          "number": "#649",
+          "problemId": 649
+        },
+        {
+          "slug": "close-a-letter-group",
+          "title": "Close a letter group",
+          "number": "17",
+          "source": "greedy--close-a-letter-group"
+        },
+        {
+          "slug": "leetcode-763",
+          "title": "Partition Labels",
+          "number": "#763",
+          "problemId": 763
+        }
+      ]
+    },
+    {
+      "title": "Track all feasible choices",
+      "bridge": "Keep a small summary of permitted choices, then combine directional constraints.",
+      "steps": [
+        {
+          "slug": "can-this-triple-help-the-target",
+          "title": "Can this triple help the target?",
+          "number": "18",
+          "source": "greedy--can-this-triple-help-the-target"
+        },
+        {
+          "slug": "leetcode-1899",
+          "title": "Merge Triplets to Form Target Triplet",
+          "number": "#1899",
+          "problemId": 1899
+        },
+        {
+          "slug": "update-a-wildcard-balance-range",
+          "title": "Update a wildcard balance range",
+          "number": "19",
+          "source": "greedy--update-a-wildcard-balance-range"
+        },
+        {
+          "slug": "leetcode-678",
+          "title": "Valid Parenthesis String",
+          "number": "#678",
+          "problemId": 678
+        },
+        {
+          "slug": "give-candy-on-an-uphill-step",
+          "title": "Give candy on an uphill step",
+          "number": "20",
+          "source": "greedy--give-candy-on-an-uphill-step"
+        },
+        {
+          "slug": "meet-both-candy-requirements",
+          "title": "Meet both candy requirements",
+          "number": "21",
+          "source": "greedy--meet-both-candy-requirements"
+        },
+        {
+          "slug": "leetcode-135",
+          "title": "Candy",
+          "number": "#135",
+          "problemId": 135
+        }
+      ]
+    }
+  ]
+}

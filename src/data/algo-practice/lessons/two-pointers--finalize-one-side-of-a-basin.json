@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Known left and right maximum heights bound an unprocessed interval. If the left maximum is at most the right maximum, process the next left ground height; otherwise process the next right one. Return [side, trapped water at that position].\n\n**Examples**\n\n```text\nleft_high = 4\nright_high = 6\nnext_left = 1\nnext_right = 2\nOutput = [\"left\", 3]\n```\n\n```text\nleft_high = 7\nright_high = 3\nnext_left = 2\nnext_right = 5\nOutput = [\"right\", 0]\n```",
+  "solutions": [
+    {
+      "title": "Finalize one side of a basin",
+      "intuition": "The smaller known wall has a sufficient opposite wall already. If the next ground exceeds this smaller wall, it sets a new boundary and holds zero here.",
+      "approach": "If the known left wall is lower or tied. Return the right side and depth.",
+      "hints": [
+        "The lower known boundary has an opposite wall at least as high."
+      ],
+      "code": "function solve(leftHigh, rightHigh, nextLeft, nextRight) {\n    if (leftHigh <= rightHigh) {\n        return [\"left\", Math.max(0, leftHigh - nextLeft)];\n    }\n    return [\"right\", Math.max(0, rightHigh - nextRight)];\n}",
+      "pythonCode": "def solve(left_high, right_high, next_left, next_right):\n    if left_high <= right_high:\n        return [\"left\", max(0, left_high - next_left)]\n    return [\"right\", max(0, right_high - next_right)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION finalize one side of a basin\n    If the known left wall is lower or tied:\n        Measure the next left ground against that wall, with zero as the minimum\n        Return the left side and depth\n    Otherwise measure the next right ground against its known wall\n    Return the right side and depth",
+        "python": "FUNCTION finalize one side of a basin\n    If the known left wall is lower or tied:\n        Measure the next left ground against that wall, with zero as the minimum\n        Return the left side and depth\n    Otherwise measure the next right ground against its known wall\n    Return the right side and depth"
+      },
+      "walkthrough": "Known walls are 4 on the left and 6 on the right, so finalize the left.\nIts next ground is 1. Level 4 leaves 3 units above it.\nReturn [left, 3].",
+      "pythonWalkthrough": "Known walls are 4 on the left and 6 on the right, so finalize the left.\nIts next ground is 1. Level 4 leaves 3 units above it.\nReturn [left, 3].",
+      "explanation": "Finalizing this side without scanning the entire opposite side is valid because any taller unseen wall there would leave the depth unchanged.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left_high = 4\nright_high = 6\nnext_left = 1\nnext_right = 2\nOutput = [\"left\", 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        6,
+        1,
+        2
+      ],
+      "want": [
+        "left",
+        3
+      ]
+    },
+    {
+      "args": [
+        7,
+        3,
+        2,
+        5
+      ],
+      "want": [
+        "right",
+        0
+      ]
+    }
+  ]
+}

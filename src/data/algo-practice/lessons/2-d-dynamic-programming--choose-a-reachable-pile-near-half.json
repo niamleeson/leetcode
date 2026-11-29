@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Given total stone weight and a list of all reachable subset weights, return the largest reachable weight at most half the total. Zero is always reachable.\n\n**Examples**\n\n```text\ntotal = 11\nreachable = [0, 2, 4, 5, 6, 7, 9, 11]\nOutput = 5\n```\n\n```text\ntotal = 8\nreachable = [0, 4, 8]\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Choose a reachable pile near half",
+      "intuition": "The smaller pile can never exceed half of the combined weight. Among legal smaller piles, a heavier one makes the two piles closer.",
+      "approach": "Begin with the empty pile. Return that weight.",
+      "hints": [
+        "You can swap the labels of the piles, so only search for the lighter one."
+      ],
+      "code": "function solve(total, reachable) {\n    let best = 0;\n    for (const weight of reachable) {\n        if (2 * weight <= total) best = Math.max(best, weight);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(total, reachable):\n    best = 0\n    for weight in reachable:\n        if 2 * weight <= total:\n            best = max(best, weight)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Choose a reachable pile near half\n    Begin with the empty pile.\n    For every attainable weight that could be the smaller pile, keep the heaviest seen.\n    Return that weight.",
+        "python": "FUNCTION Choose a reachable pile near half\n    Begin with the empty pile.\n    For every attainable weight that could be the smaller pile, keep the heaviest seen.\n    Return that weight."
+      },
+      "walkthrough": "With total 11 and reachable weights [0, 2, 4, 5, 6, 7, 9, 11], the smaller pile cannot exceed 5.\nThe best eligible weight climbs from 0 to 2, then 4, then 5.\nThe other pile weighs 6, leaving a difference of 1.",
+      "pythonWalkthrough": "With total 11 and reachable weights [0, 2, 4, 5, 6, 7, 9, 11], the smaller pile cannot exceed 5.\nThe best eligible weight climbs from 0 to 2, then 4, then 5.\nThe other pile weighs 6, leaving a difference of 1.",
+      "explanation": "As the smaller pile gains one unit, the other loses one. The best reachable weight up to half minimizes their difference.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Number of reachable subset weights."
+      },
+      "example": "total = 11\nreachable = [0, 2, 4, 5, 6, 7, 9, 11]\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        11,
+        [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          11
+        ]
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        8,
+        [
+          0,
+          4,
+          8
+        ]
+      ],
+      "want": 4
+    }
+  ]
+}

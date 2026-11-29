@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "The list contains minimum arrival times from a broadcaster, with null for an unreachable vertex. Return the time by which everyone has received the message, or minus one if anyone is unreachable. The list is nonempty.\n\n**Examples**\n\n```text\narrivals = [0, 4, 2]\nOutput = 4\n```\n\n```text\narrivals = [0, null]\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Read the last arrival time",
+      "intuition": "The broadcast is complete when the last reachable recipient receives it, provided everyone is reachable.",
+      "approach": "Inspect the arrival times for missing values and otherwise keep the largest time.",
+      "hints": [
+        "Would adding the arrival times describe a simultaneous broadcast?"
+      ],
+      "code": "function solve(arrivals) {\n    let last = 0;\n    for (const time of arrivals) {\n        if (time === null) return -1;\n        last = Math.max(last, time);\n    }\n    return last;\n}",
+      "pythonCode": "def solve(arrivals):\n    last = 0\n    for time in arrivals:\n        if time is None:\n            return -1\n        last = max(last, time)\n    return last",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read the last arrival time\n    Start with zero elapsed time\n    For every vertex:\n        Return failure if its arrival time is missing\n        Keep the latest arrival seen so far\n    Return that latest arrival",
+        "python": "FUNCTION read the last arrival time\n    Start with zero elapsed time\n    For every vertex:\n        Return failure if its arrival time is missing\n        Keep the latest arrival seen so far\n    Return that latest arrival"
+      },
+      "walkthrough": "Arrivals [0,4,2].\nAfter each recipient the latest arrival is 0, 4, then 4.\nAll times are present, so return 4.",
+      "pythonWalkthrough": "Arrivals [0,4,2].\nAfter each recipient the latest arrival is 0, 4, then 4.\nAll times are present, so return 4.",
+      "explanation": "Single-source shortest paths provide the arrival times used in this final check for Network Delay Time.",
+      "timeComplexity": "O(V)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "V": "number of vertices"
+      },
+      "example": "arrivals = [0, 4, 2]\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          4,
+          2
+        ]
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        [
+          0,
+          null
+        ]
+      ],
+      "want": -1
+    }
+  ]
+}

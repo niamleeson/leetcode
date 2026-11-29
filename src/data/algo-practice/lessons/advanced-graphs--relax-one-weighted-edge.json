@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "A vertex can already be reached with cost best. Another route has reached its predecessor with cost prefix and the final edge costs weight. Return its cheapest known cost after considering that edge. Costs are nonnegative.\n\n**Examples**\n\n```text\nbest = 8\nprefix = 3\nweight = 2\nOutput = 5\n```\n\n```text\nbest = 4\nprefix = 3\nweight = 2\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Relax one weighted edge",
+      "intuition": "The cheapest known route is either the old one or the newly completed candidate.",
+      "approach": "Add the edge cost to its predecessor’s distance and compare the result with the recorded distance.",
+      "hints": [
+        "How much has been spent before the final edge?"
+      ],
+      "code": "function solve(best, prefix, weight) {\n    return Math.min(best, prefix + weight);\n}",
+      "pythonCode": "def solve(best, prefix, weight):\n    return min(best, prefix + weight)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION relax one weighted edge\n    Extend the predecessor route by the edge cost\n    Return the cheaper of that candidate and the saved route",
+        "python": "FUNCTION relax one weighted edge\n    Extend the predecessor route by the edge cost\n    Return the cheaper of that candidate and the saved route"
+      },
+      "walkthrough": "Saved cost 8, prefix 3, edge 2.\nThe proposed route costs 5, which improves 8.\nReturn 5.",
+      "pythonWalkthrough": "Saved cost 8, prefix 3, edge 2.\nThe proposed route costs 5, which improves 8.\nReturn 5.",
+      "explanation": "This single update is called relaxation. A successful update can reveal a cheaper route to the next vertex as well.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "best = 8\nprefix = 3\nweight = 2\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        3,
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        4,
+        3,
+        2
+      ],
+      "want": 4
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Given a list of keys in the range zero through limit, build a boolean membership table for that range and return it.\n\n**Examples**\n\n```text\nkeys = [2, 0, 2]\nlimit = 3\nOutput = [true, false, true, false]\n```\n\n```text\nkeys = []\nlimit = 0\nOutput = [false]\n```",
+  "solutions": [
+    {
+      "title": "Mark one integer as present",
+      "intuition": "For a small integer universe, each possible key can have its own labeled slot.",
+      "approach": "Give every possible key an empty marker. Return all the markers.",
+      "hints": [
+        "Include a slot for the upper limit itself."
+      ],
+      "code": "function solve(keys, limit) {\n    const present = Array(limit + 1).fill(false);\n    for (const key of keys) {\n        present[key] = true;\n    }\n    return present;\n}",
+      "pythonCode": "def solve(keys, limit):\n    present = [False] * (limit + 1)\n    for key in keys:\n        present[key] = True\n    return present",
+      "englishPseudocode": {
+        "javascript": "FUNCTION mark one integer as present\n    Give every possible key an empty marker\n    For each listed key:\n        Mark its slot present\n    Return all the markers",
+        "python": "FUNCTION mark one integer as present\n    Give every possible key an empty marker\n    For each listed key:\n        Mark its slot present\n    Return all the markers"
+      },
+      "walkthrough": "For limit 3 begin [false, false, false, false].\nKey 2 sets slot 2; key 0 sets slot 0.\nThe second 2 leaves slot 2 true. Return [true, false, true, false].",
+      "pythonWalkthrough": "For limit 3 begin [false, false, false, false].\nKey 2 sets slot 2; key 0 sets slot 0.\nThe second 2 leaves slot 2 true. Return [true, false, true, false].",
+      "explanation": "Repeated insertions set the same marker. One lookup by key reveals whether any insertion occurred.",
+      "timeComplexity": "O(N + U)",
+      "spaceComplexity": "O(U)",
+      "variables": {
+        "N": "Number of input keys.",
+        "U": "Number of possible keys, including zero."
+      },
+      "example": "keys = [2, 0, 2]\nlimit = 3\nOutput = [true, false, true, false]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          2
+        ],
+        3
+      ],
+      "want": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": [
+        false
+      ]
+    }
+  ]
+}

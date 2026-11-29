@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given sorted integers, return a new list containing the first value from each run of equal values.\n\n**Examples**\n\n```text\nnums = [1, 1, 3, 3, 5]\nOutput = [1, 3, 5]\n```\n\n```text\nnums = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep one copy of each sorted run",
+      "intuition": "In sorted order, the first position of each run represents one distinct value.",
+      "approach": "Begin with an empty result. Return the representatives.",
+      "hints": [
+        "How does a sorted run announce its first position?"
+      ],
+      "code": "function solve(nums) {\n    const kept = [];\n    for (let i = 0; i < nums.length; i++) {\n        if (i === 0 || nums[i] !== nums[i - 1]) {\n            kept.push(nums[i]);\n        }\n    }\n    return kept;\n}",
+      "pythonCode": "def solve(nums):\n    kept = []\n    for i in range(len(nums)):\n        if i == 0 or nums[i] != nums[i - 1]:\n            kept.append(nums[i])\n    return kept",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep one copy of each sorted run\n    Begin with an empty result\n    For each position:\n        If it is the first or differs from its predecessor, keep its value\n    Return the representatives",
+        "python": "FUNCTION keep one copy of each sorted run\n    Begin with an empty result\n    For each position:\n        If it is the first or differs from its predecessor, keep its value\n    Return the representatives"
+      },
+      "walkthrough": "In [1, 1, 3, 3, 5], keep the first 1 and skip its twin.\nKeep the 3 that follows a 1 and skip the next 3.\nKeep 5 after 3. Return [1, 3, 5].",
+      "pythonWalkthrough": "In [1, 1, 3, 3, 5], keep the first 1 and skip its twin.\nKeep the 3 that follows a 1 and skip the next 3.\nKeep 5 after 3. Return [1, 3, 5].",
+      "explanation": "Writing those same representatives back to an earlier position in the input gives an in-place compaction.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of input values. Space includes the returned representatives."
+      },
+      "example": "nums = [1, 1, 3, 3, 5]\nOutput = [1, 3, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          3,
+          3,
+          5
+        ]
+      ],
+      "want": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

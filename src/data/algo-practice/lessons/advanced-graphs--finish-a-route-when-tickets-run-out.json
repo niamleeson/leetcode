@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Outgoing destinations for each airport are already sorted in reverse alphabetical order. Starting at start, use every ticket exactly once and return the alphabetically earliest itinerary. The input guarantees a complete itinerary from start.\n\n**Examples**\n\n```text\noutgoing = {\"A\": [\"C\", \"B\"], \"C\": [\"A\"]}\nstart = \"A\"\nOutput = [\"A\", \"C\", \"A\", \"B\"]\n```\n\n```text\noutgoing = {}\nstart = \"JFK\"\nOutput = [\"JFK\"]\n```",
+  "solutions": [
+    {
+      "title": "Finish a route when tickets run out",
+      "intuition": "A vertex with no unused departure must end the current unfinished trail. Recording finished airports backward lets earlier detours splice into the route.",
+      "approach": "Follow the smallest remaining ticket. When stuck, save the top airport and back up until more tickets can be spent.",
+      "hints": [
+        "At a dead end, which end of the final itinerary have you just discovered?"
+      ],
+      "code": "function solve(outgoing, start) {\n    const stack = [start];\n    const finished = [];\n    while (stack.length) {\n        const airport = stack[stack.length - 1];\n        const choices = outgoing[airport];\n        if (choices && choices.length) {\n            stack.push(choices.pop());\n        } else {\n            finished.push(stack.pop());\n        }\n    }\n    return finished.reverse();\n}",
+      "pythonCode": "def solve(outgoing, start):\n    stack = [start]\n    finished = []\n    while stack:\n        airport = stack[-1]\n        choices = outgoing.get(airport)\n        if choices:\n            stack.append(choices.pop())\n        else:\n            finished.append(stack.pop())\n    return finished[::-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION finish a route when tickets run out\n    Put the start airport on the working route\n    While that route contains airports:\n        If the last airport has a ticket, spend the alphabetically first one and extend the route\n        Otherwise move the last airport to the finished list\n    Reverse the finished airports to recover travel order",
+        "python": "FUNCTION finish a route when tickets run out\n    Put the start airport on the working route\n    While that route contains airports:\n        If the last airport has a ticket, spend the alphabetically first one and extend the route\n        Otherwise move the last airport to the finished list\n    Reverse the finished airports to recover travel order"
+      },
+      "walkthrough": "A has reverse-sorted departures [C,B]; C has [A].\nFollow A to B.\nB is stuck, so finish B.\nBack at A follow C, then A.\nFinish A, C, A in that order.\nReverse [B,A,C,A] to get [A,C,A,B].",
+      "pythonWalkthrough": "A has reverse-sorted departures [C,B]; C has [A].\nFollow A to B.\nB is stuck, so finish B.\nBack at A follow C, then A.\nFinish A, C, A in that order.\nReverse [B,A,C,A] to get [A,C,A,B].",
+      "explanation": "The final B must come after the cycle through C because B has no departure. The full itinerary problem builds and sorts the outgoing lists from individual tickets.",
+      "timeComplexity": "O(E + 1)",
+      "spaceComplexity": "O(E + 1)",
+      "variables": {
+        "E": "number of tickets"
+      },
+      "example": "outgoing = {\"A\": [\"C\", \"B\"], \"C\": [\"A\"]}\nstart = \"A\"\nOutput = [\"A\", \"C\", \"A\", \"B\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        {
+          "A": [
+            "C",
+            "B"
+          ],
+          "C": [
+            "A"
+          ]
+        },
+        "A"
+      ],
+      "want": [
+        "A",
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "args": [
+        {},
+        "JFK"
+      ],
+      "want": [
+        "JFK"
+      ]
+    }
+  ]
+}

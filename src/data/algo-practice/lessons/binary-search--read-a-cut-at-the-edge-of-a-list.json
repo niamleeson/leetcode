@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A cut splits a sorted list before slot cut, with zero through the list length allowed. Return [last value on the left,first value on the right], using null for a missing neighbor.\n\n**Examples**\n\n```text\nnums = [4, 7]\ncut = 0\nOutput = [null, 4]\n```\n\n```text\nnums = [4, 7]\ncut = 2\nOutput = [7, null]\n```\n\n```text\nnums = []\ncut = 0\nOutput = [null, null]\n```",
+  "solutions": [
+    {
+      "title": "Read a cut at the edge of a list",
+      "intuition": "There is a valid cut even when an entire list contributes no values to one half.",
+      "approach": "Read boundary values only when that side contains an element.",
+      "hints": [
+        "A cut names the first right slot, which may be just past the array."
+      ],
+      "code": "function solve(nums, cut) {\n    let left = null;\n    let right = null;\n    if (cut > 0) {\n        left = nums[cut - 1];\n    }\n    if (cut < nums.length) {\n        right = nums[cut];\n    }\n    return [left, right];\n}",
+      "pythonCode": "def solve(nums, cut):\n    left = None\n    right = None\n    if cut > 0:\n        left = nums[cut-1]\n    if cut < len(nums):\n        right = nums[cut]\n    return [left,right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read neighbors at a cut\n    Begin with both sides marked missing\n    If the cut has a left neighbor, read the final left value\n    If it has a right neighbor, read the first right value\n    Return the pair of boundary values",
+        "python": "FUNCTION read neighbors at a cut\n    Begin with both sides marked missing\n    If the cut has a left neighbor, read the final left value\n    If it has a right neighbor, read the first right value\n    Return the pair of boundary values"
+      },
+      "walkthrough": "1. For [4,7] cut at 0, the whole list stays on the right.\n2. No value exists to the left, and 4 is the first on the right.\n3. Return [null,4].",
+      "pythonWalkthrough": "1. For [4,7] cut at 0, the whole list stays on the right.\n2. No value exists to the left, and 4 is the first on the right.\n3. Return [null,4].",
+      "explanation": "In median search a missing left neighbor imposes no lower bound, and a missing right neighbor imposes no upper bound.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [4, 7]\ncut = 0\nOutput = [null, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          7
+        ],
+        0
+      ],
+      "want": [
+        null,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          4,
+          7
+        ],
+        2
+      ],
+      "want": [
+        7,
+        null
+      ]
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": [
+        null,
+        null
+      ]
+    }
+  ]
+}

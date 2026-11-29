@@ -1,15 +1,11 @@
 import { lazy, useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { loadTrack, tracks, type Track, type LessonStep, type TrackSummary } from '../data/algo-practice';
+import { loadTrack, tracks, stepUrl, locateStep, type Track, type TrackSummary } from '../data/algo-practice';
 const AlgoPracticeLesson = lazy(() => import('./AlgoPracticeLesson'));
 
 const home = '/algo-practice';
 const linkStyle = 'text-sm text-blue-400 hover:underline light:text-blue-700';
 const rowStyle = 'flex min-h-12 items-baseline gap-3 rounded-lg border border-gray-800 bg-gray-900 px-4 py-3 hover:border-blue-500 light:border-gray-200 light:bg-white light:hover:border-blue-500';
-
-export function stepUrl(track: string, step: LessonStep) {
-  return step.problemId ? '/problem/' + step.problemId + '?algo=' + track : home + '/' + track + '/' + step.slug;
-}
 
 export function LegacyDPPractice() {
   const { slug } = useParams();
@@ -32,16 +28,10 @@ function TrackPage({ track, slug }: { track: TrackSummary; slug?: string }) {
   if (!data) return <p role="status">Loading lesson list…</p>;
   const trackUrl = home + '/' + track.slug;
   if (slug) {
-    const chapterIndex = data.chapters.findIndex(ch => ch.steps.some(s => s.slug === slug));
-    if (chapterIndex < 0) return <div><h1>Practice lesson unavailable</h1><Link className={linkStyle} to={trackUrl}>See the lesson list</Link></div>;
-    const chapter = data.chapters[chapterIndex];
-    const all = data.chapters.flatMap(ch => ch.steps);
-    const index = all.findIndex(s => s.slug === slug);
-    if (all[index].problemId) return <Navigate replace to={stepUrl(track.slug, all[index])} />;
-    return <AlgoPracticeLesson key={slug} step={all[index]} chapter={chapter.title} backLabel={track.title}
-      backUrl={trackUrl + '?chapter=' + (chapterIndex + 1)}
-      previous={all[index - 1] && { title: all[index - 1].title, url: stepUrl(track.slug, all[index - 1]) }}
-      next={all[index + 1] && { title: all[index + 1].title, url: stepUrl(track.slug, all[index + 1]) }} />;
+    const position = locateStep(data, track.slug, slug);
+    if (!position) return <div><h1>Practice lesson unavailable</h1><Link className={linkStyle} to={trackUrl}>See the lesson list</Link></div>;
+    if (position.step.problemId) return <Navigate replace to={stepUrl(track.slug, position.step)} />;
+    return <AlgoPracticeLesson key={slug} {...position} backLabel={track.title}/>;
   }
   const requested = Number(params.get('chapter') || 1);
   const index = Number.isInteger(requested) && requested >= 1 && requested <= data.chapters.length ? requested - 1 : 0;

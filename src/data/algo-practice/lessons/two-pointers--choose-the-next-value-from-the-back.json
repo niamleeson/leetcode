@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Two nonempty sorted arrays each have an unmerged tail. Return the larger of their last values, which belongs in the last open position of their merge.\n\n**Examples**\n\n```text\nfirst = [1, 8]\nsecond = [2, 4]\nOutput = 8\n```\n\n```text\nfirst = [3]\nsecond = [6]\nOutput = 6\n```",
+  "solutions": [
+    {
+      "title": "Choose the next value from the back",
+      "intuition": "Each sorted input keeps its largest remaining value at the back. One of these two values must finish the merge.",
+      "approach": "Read the last remaining value from each source. Return that value.",
+      "hints": [
+        "Could a value earlier in either sorted input exceed its own last value?"
+      ],
+      "code": "function solve(first, second) {\n    return Math.max(first.at(-1), second.at(-1));\n}",
+      "pythonCode": "def solve(first, second):\n    return max(first[-1], second[-1])",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the next value from the back\n    Read the last remaining value from each source\n    Choose the larger one for the final open position\n    Return that value",
+        "python": "FUNCTION choose the next value from the back\n    Read the last remaining value from each source\n    Choose the larger one for the final open position\n    Return that value"
+      },
+      "walkthrough": "The last values in [1, 8] and [2, 4] are 8 and 4.\nSelect 8 for the final open position.\nReturn 8.",
+      "pythonWalkthrough": "The last values in [1, 8] and [2, 4] are 8 and 4.\nSelect 8 for the final open position.\nReturn 8.",
+      "explanation": "When the first array has spare space at the end, filling that space first protects its unread entries.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = [1, 8]\nsecond = [2, 4]\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "want": 6
+    }
+  ]
+}

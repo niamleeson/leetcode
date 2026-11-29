@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Given four current side lengths, a target, and the next stick length, return the indices of the sides that can receive the stick without exceeding the target.\n\n**Examples**\n\n```text\nsides = [3, 2, 1, 0]\ntarget = 3\nstick = 2\nOutput = [2, 3]\n```\n\n```text\nsides = [1, 1, 1, 1]\ntarget = 2\nstick = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Fit a stick into one side",
+      "intuition": "A side that already exceeds the target after a placement cannot become valid by adding more positive sticks.",
+      "approach": "Check the proposed length separately on the four sides.",
+      "hints": [
+        "Exactly reaching the target is legal."
+      ],
+      "code": "function solve(sides, target, stick) {\n    const choices = [];\n    for (let i = 0; i < sides.length; i++) {\n        if (sides[i] + stick <= target) choices.push(i);\n    }\n    return choices;\n}",
+      "pythonCode": "def solve(sides, target, stick):\n    return [i for i, length in enumerate(sides) if length + stick <= target]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fit a stick into one side\n    For each side:\n        Add the next stick in imagination\n        Keep this side if the new length fits\n    Return the eligible side indices",
+        "python": "FUNCTION fit a stick into one side\n    For each side:\n        Add the next stick in imagination\n        Keep this side if the new length fits\n    Return the eligible side indices"
+      },
+      "walkthrough": "Sides [3,2,1,0], target 3, stick 2.\nProposed lengths are 5,4,3,2.\nOnly sides 2 and 3 fit.\nReturn [2,3].",
+      "pythonWalkthrough": "Sides [3,2,1,0], target 3, stick 2.\nProposed lengths are 5,4,3,2.\nOnly sides 2 and 3 fit.\nReturn [2,3].",
+      "explanation": "A recursive solver applies this check, places one stick, explores, then removes it before another placement.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "sides = [3, 2, 1, 0]\ntarget = 3\nstick = 2\nOutput = [2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          2,
+          1,
+          0
+        ],
+        3,
+        2
+      ],
+      "want": [
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        2,
+        2
+      ],
+      "want": []
+    }
+  ]
+}

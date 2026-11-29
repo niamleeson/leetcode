@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given a BST root and two existing target keys, return \"left\" or \"right\" if both searches continue into that one branch. Otherwise return \"here\".\n\n**Examples**\n\n```text\nroot = 6\na = 2\nb = 8\nOutput = \"here\"\n```\n\n```text\nroot = 6\na = 2\nb = 4\nOutput = \"left\"\n```\n\n```text\nroot = 6\na = 6\nb = 8\nOutput = \"here\"\n```",
+  "solutions": [
+    {
+      "title": "Find where two search paths separate",
+      "intuition": "As long as both keys choose the same child, a deeper common ancestor exists.",
+      "approach": "Compare the full target interval with the root value.",
+      "hints": [
+        "A target equal to the root also ends the shared descent."
+      ],
+      "code": "function solve(root, a, b) {\n    if (Math.max(a, b) < root) {\n        return \"left\";\n    }\n    if (Math.min(a, b) > root) {\n        return \"right\";\n    }\n    return \"here\";\n}",
+      "pythonCode": "def solve(root, a, b):\n    if max(a,b) < root:\n        return \"left\"\n    if min(a,b) > root:\n        return \"right\"\n    return \"here\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare two routes\n    If even the larger target is smaller than the root, descend left\n    If even the smaller target is larger than the root, descend right\n    Otherwise return the root as the split point",
+        "python": "FUNCTION compare two routes\n    If even the larger target is smaller than the root, descend left\n    If even the smaller target is larger than the root, descend right\n    Otherwise return the root as the split point"
+      },
+      "walkthrough": "1. At root 6, targets 2 and 8 lie on opposite sides.\n2. Neither branch can contain both.\n3. Return here.",
+      "pythonWalkthrough": "1. At root 6, targets 2 and 8 lie on opposite sides.\n2. Neither branch can contain both.\n3. Return here.",
+      "explanation": "The first split, or a root that equals one target, is the lowest common ancestor in a BST.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "root = 6\na = 2\nb = 8\nOutput = \"here\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        2,
+        8
+      ],
+      "want": "here"
+    },
+    {
+      "args": [
+        6,
+        2,
+        4
+      ],
+      "want": "left"
+    },
+    {
+      "args": [
+        6,
+        6,
+        8
+      ],
+      "want": "here"
+    }
+  ]
+}

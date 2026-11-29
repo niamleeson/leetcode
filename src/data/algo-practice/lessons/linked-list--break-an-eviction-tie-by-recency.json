@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "keys is ordered oldest to newest, with positive frequency counts in a parallel list. Return the least frequently used key, breaking ties in favor of the oldest. The input is nonempty.\n\n**Examples**\n\n```text\nkeys = [\"A\", \"B\", \"C\"]\ncounts = [3, 1, 1]\nOutput = \"B\"\n```\n\n```text\nkeys = [\"Q\"]\ncounts = [5]\nOutput = \"Q\"\n```",
+  "solutions": [
+    {
+      "title": "Break an eviction tie by recency",
+      "intuition": "Reading keys oldest first already resolves ties among equally frequent keys.",
+      "approach": "Scan for the strict minimum frequency while preserving recency order on ties.",
+      "hints": [
+        "Should a tie ever replace an older candidate?"
+      ],
+      "code": "function solve(keys, counts) {\n    let best = 0;\n    for (let i = 1; i < keys.length; i++) {\n        if (counts[i] < counts[best]) {\n            best = i;\n        }\n    }\n    return keys[best];\n}",
+      "pythonCode": "def solve(keys, counts):\n    best = 0\n    for i in range(1,len(keys)):\n        if counts[i] < counts[best]:\n            best = i\n    return keys[best]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose a frequency-based eviction\n    Start with the oldest key as candidate\n    Scan keys from older to newer\n    Replace the candidate only when a lower frequency appears\n    Return its key",
+        "python": "FUNCTION choose a frequency-based eviction\n    Start with the oldest key as candidate\n    Scan keys from older to newer\n    Replace the candidate only when a lower frequency appears\n    Return its key"
+      },
+      "walkthrough": "1. For keys [A,B,C] and frequencies [3,1,1], A begins as candidate.\n2. B wins with frequency 1. C ties but is younger.\n3. Evict B.",
+      "pythonWalkthrough": "1. For keys [A,B,C] and frequencies [3,1,1], A begins as candidate.\n2. B wins with frequency 1. C ties but is younger.\n3. Evict B.",
+      "explanation": "A full LFU cache organizes keys by frequency and keeps recency order inside each frequency group.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of input elements."
+      },
+      "example": "keys = [\"A\", \"B\", \"C\"]\ncounts = [3, 1, 1]\nOutput = \"B\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ],
+      "want": "B"
+    },
+    {
+      "args": [
+        [
+          "Q"
+        ],
+        [
+          5
+        ]
+      ],
+      "want": "Q"
+    }
+  ]
+}

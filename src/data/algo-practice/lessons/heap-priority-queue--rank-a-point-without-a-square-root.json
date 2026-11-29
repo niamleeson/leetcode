@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A point has integer coordinates x and y. Return its squared Euclidean distance from the origin.\n\n**Examples**\n\n```text\nx = -3\ny = 4\nOutput = 25\n```\n\n```text\nx = 0\ny = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Rank a point without a square root",
+      "intuition": "Distances are nonnegative, and squaring preserves their order.",
+      "approach": "Use the sum of squared coordinates as the heap priority.",
+      "hints": [
+        "The actual distance is unnecessary when comparing which point is closer."
+      ],
+      "code": "function solve(x, y) {\n    return (x * x) + (y * y);\n}",
+      "pythonCode": "def solve(x, y):\n    return x*x + y*y",
+      "englishPseudocode": {
+        "javascript": "FUNCTION score one point by distance\n    Square its horizontal displacement\n    Square its vertical displacement\n    Add both contributions and return the score",
+        "python": "FUNCTION score one point by distance\n    Square its horizontal displacement\n    Square its vertical displacement\n    Add both contributions and return the score"
+      },
+      "walkthrough": "1. For (−3,4), the horizontal square is 9 and the vertical square is 16.\n2. Together the squared distance is 25.\n3. Return 25.",
+      "pythonWalkthrough": "1. For (−3,4), the horizontal square is 9 and the vertical square is 16.\n2. Together the squared distance is 25.\n3. Return 25.",
+      "explanation": "To keep k nearest points, expose the farthest retained point so a closer arrival can replace it.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "x = -3\ny = 4\nOutput = 25"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        -3,
+        4
+      ],
+      "want": 25
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

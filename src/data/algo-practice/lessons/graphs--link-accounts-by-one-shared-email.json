@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Given two lists of email addresses, return whether the accounts share at least one email.\n\n**Examples**\n\n```text\nfirst = [\"a\", \"b\"]\nsecond = [\"c\", \"b\"]\nOutput = true\n```\n\n```text\nfirst = [\"a\"]\nsecond = [\"b\"]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Link accounts by one shared email",
+      "intuition": "One shared email is enough to connect two accounts in an account graph.",
+      "approach": "Index the first account’s addresses and test the second account against that set.",
+      "hints": [
+        "What information links two accounts even if many people have the same name?"
+      ],
+      "code": "function solve(first, second) {\n    const emails = new Set(first);\n    return second.some(email => emails.has(email));\n}",
+      "pythonCode": "def solve(first, second):\n    emails = set(first)\n    return any(email in emails for email in second)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION link accounts by one shared email\n    Record the addresses used by the first account\n    Inspect each address from the second account:\n        Return true as soon as an address appears in both\n    Return false when no address matches",
+        "python": "FUNCTION link accounts by one shared email\n    Record the addresses used by the first account\n    Inspect each address from the second account:\n        Return true as soon as an address appears in both\n    Return false when no address matches"
+      },
+      "walkthrough": "First [\"a\",\"b\"], second [\"c\",\"b\"].\nThe lookup misses c, then finds b.\nReturn true.",
+      "pythonWalkthrough": "First [\"a\",\"b\"], second [\"c\",\"b\"].\nThe lookup misses c, then finds b.\nReturn true.",
+      "explanation": "In the full problem a chain of shared addresses can merge accounts that share no address directly.",
+      "timeComplexity": "O(A + B)",
+      "spaceComplexity": "O(A)",
+      "variables": {
+        "A": "number of addresses in the first list",
+        "B": "number of addresses in the second list"
+      },
+      "example": "first = [\"a\", \"b\"]\nsecond = [\"c\", \"b\"]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "b"
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "want": false
+    }
+  ]
+}

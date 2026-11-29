@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Given BST values already in inorder sequence and a valid one-based rank k, return the value seen at the kth visit. Stop the scan as soon as the requested visit is reached.\n\n**Examples**\n\n```text\ninorder = [2, 5, 8]\nk = 2\nOutput = 5\n```\n\n```text\ninorder = [3]\nk = 1\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Count visits in sorted tree order",
+      "intuition": "Inorder visits a BST from smallest to largest.",
+      "approach": "Count visits while consuming the sorted traversal and stop at the requested rank.",
+      "hints": [
+        "Rank one corresponds to the very first visit."
+      ],
+      "code": "function solve(inorder, k) {\n    let remaining = k;\n    for (const value of inorder) {\n        remaining -= 1;\n        if (remaining === 0) {\n            return value;\n        }\n    }\n}",
+      "pythonCode": "def solve(inorder, k):\n    remaining = k\n    for value in inorder:\n        remaining -= 1\n        if remaining == 0:\n            return value",
+      "englishPseudocode": {
+        "javascript": "FUNCTION select a visit by rank\n    Start with the required number of visits\n    For each value in inorder:\n        Count this visit\n        When none remain, return the current value",
+        "python": "FUNCTION select a visit by rank\n    Start with the required number of visits\n    For each value in inorder:\n        Count this visit\n        When none remain, return the current value"
+      },
+      "walkthrough": "1. For [2,5,8] with rank 2, visiting 2 leaves one visit.\n2. Visiting 5 leaves zero.\n3. Return 5.",
+      "pythonWalkthrough": "1. For [2,5,8] with rank 2, visiting 2 leaves one visit.\n2. Visiting 5 leaves zero.\n3. Return 5.",
+      "explanation": "A stack or recursive generator can produce the same visit sequence without building an inorder array first.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Requested one-based rank."
+      },
+      "example": "inorder = [2, 5, 8]\nk = 2\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          8
+        ],
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        1
+      ],
+      "want": 3
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "descriptionMarkdown": "Return [incoming, outgoing] for person p in a list of distinct directed trust links.\n\n**Examples**\n\n```text\nlinks = [[1, 3], [2, 3], [3, 1]]\np = 3\nOutput = [2, 1]\n```\n\n```text\nlinks = []\np = 1\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Count links entering and leaving",
+      "intuition": "Entering and leaving answer different questions about the same person.",
+      "approach": "Keep one count for each endpoint role.",
+      "hints": [
+        "Can being trusted tell you whether that person trusts someone else?"
+      ],
+      "code": "function solve(links, p) {\n    let incoming = 0;\n    let outgoing = 0;\n    for (const [a, b] of links) {\n        if (b === p) incoming++;\n        if (a === p) outgoing++;\n    }\n    return [incoming, outgoing];\n}",
+      "pythonCode": "def solve(links, p):\n    incoming = 0\n    outgoing = 0\n    for a, b in links:\n        if b == p:\n            incoming += 1\n        if a == p:\n            outgoing += 1\n    return [incoming, outgoing]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count links entering and leaving\n    Begin both counts at zero\n    For each link:\n        Count a destination match as incoming\n        Count a source match as outgoing\n    Return both counts",
+        "python": "FUNCTION count links entering and leaving\n    Begin both counts at zero\n    For each link:\n        Count a destination match as incoming\n        Count a source match as outgoing\n    Return both counts"
+      },
+      "walkthrough": "Links [[1,3],[2,3],[3,1]], person 3.\nThe counts change to [1,0], [2,0], then [2,1].",
+      "pythonWalkthrough": "Links [[1,3],[2,3],[3,1]], person 3.\nThe counts change to [1,0], [2,0], then [2,1].",
+      "explanation": "A judge among N people has N minus one incoming links and zero outgoing links.",
+      "timeComplexity": "O(E)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "E": "number of links"
+      },
+      "example": "links = [[1, 3], [2, 3], [3, 1]]\np = 3\nOutput = [2, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        3
+      ],
+      "want": [
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Given a nonempty rectangular matrix and a valid row-major slot, return its value without flattening the matrix.\n\n**Examples**\n\n```text\ngrid = [[2, 4, 7], [8, 9, 11]]\nslot = 4\nOutput = 9\n```\n\n```text\ngrid = [[5]]\nslot = 0\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Read a flat slot from a grid",
+      "intuition": "Equal row widths make row-major slots a continuous search space.",
+      "approach": "Divide by the width for the row, then take the remainder for the column.",
+      "hints": [
+        "How many flat positions does a whole row consume?"
+      ],
+      "code": "function solve(grid, slot) {\n    let cols = grid[0].length;\n    let row = Math.floor((slot) / (cols));\n    let col = slot % cols;\n    return grid[row][col];\n}",
+      "pythonCode": "def solve(grid, slot):\n    cols = len(grid[0])\n    row = slot // cols\n    col = slot % cols\n    return grid[row][col]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read one row-major slot\n    Count how many complete rows come before it\n    Use the remaining slots as its column\n    Read that row and column",
+        "python": "FUNCTION read one row-major slot\n    Count how many complete rows come before it\n    Use the remaining slots as its column\n    Read that row and column"
+      },
+      "walkthrough": "1. For [[2,4,7],[8,9,11]] each row has three slots.\n2. Flat slot 4 comes after one complete row and one more slot.\n3. Return row 1, column 1, which holds 9.",
+      "pythonWalkthrough": "1. For [[2,4,7],[8,9,11]] each row has three slots.\n2. Flat slot 4 comes after one complete row and one more slot.\n3. Return row 1, column 1, which holds 9.",
+      "explanation": "When row boundaries preserve sorted order, the ordinary midpoint search can read values through this mapping.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "grid = [[2, 4, 7], [8, 9, 11]]\nslot = 4\nOutput = 9"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            4,
+            7
+          ],
+          [
+            8,
+            9,
+            11
+          ]
+        ],
+        4
+      ],
+      "want": 9
+    },
+    {
+      "args": [
+        [
+          [
+            5
+          ]
+        ],
+        0
+      ],
+      "want": 5
+    }
+  ]
+}

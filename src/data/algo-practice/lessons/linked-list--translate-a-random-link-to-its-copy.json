@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Each original node i has a distinct copy whose node number is copies[i]. Given a list of original random-link targets, return their corresponding copy targets. A target of -1 stays absent.\n\n**Examples**\n\n```text\ntargets = [1, -1, 0]\ncopies = [10, 11]\nOutput = [11, -1, 10]\n```\n\n```text\ntargets = [-1]\ncopies = [8]\nOutput = [-1]\n```",
+  "solutions": [
+    {
+      "title": "Translate a random link to its copy",
+      "intuition": "Random links refer to node identity even when two nodes hold the same value.",
+      "approach": "Use an original-to-copy lookup for each nonempty arrow.",
+      "hints": [
+        "Build a copy for every possible target before wiring these links."
+      ],
+      "code": "function solve(targets, copies) {\n    let result = [];\n    for (const target of targets) {\n        if (target === -1) {\n            result.push(-1);\n        } else {\n            result.push(copies[target]);\n        }\n    }\n    return result;\n}",
+      "pythonCode": "def solve(targets, copies):\n    result = []\n    for target in targets:\n        if target == -1:\n            result.append(-1)\n        else:\n            result.append(copies[target])\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rebuild the random links\n    For each original target:\n        Preserve an absent link\n        Otherwise follow the original-to-copy lookup\n    Return the copy targets in order",
+        "python": "FUNCTION rebuild the random links\n    For each original target:\n        Preserve an absent link\n        Otherwise follow the original-to-copy lookup\n    Return the copy targets in order"
+      },
+      "walkthrough": "1. Original nodes 0 and 1 have copies 10 and 11.\n2. Target 1 translates to 11, absent stays -1, and target 0 translates to 10.\n3. Return [11,-1,10].",
+      "pythonWalkthrough": "1. Original nodes 0 and 1 have copies 10 and 11.\n2. Target 1 translates to 11, absent stays -1, and target 0 translates to 10.\n3. Return [11,-1,10].",
+      "explanation": "Separating node creation from wiring handles forward links and cycles without recursive copying.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of input elements."
+      },
+      "example": "targets = [1, -1, 0]\ncopies = [10, 11]\nOutput = [11, -1, 10]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "want": [
+        11,
+        -1,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          -1
+        ],
+        [
+          8
+        ]
+      ],
+      "want": [
+        -1
+      ]
+    }
+  ]
+}

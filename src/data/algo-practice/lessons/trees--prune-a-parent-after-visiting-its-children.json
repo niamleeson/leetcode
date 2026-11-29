@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given a root value, the number of surviving children (0, 1, or 2), and a target, return true when the root must now be deleted.\n\n**Examples**\n\n```text\nvalue = 2\nsurviving = 0\ntarget = 2\nOutput = true\n```\n\n```text\nvalue = 2\nsurviving = 1\ntarget = 2\nOutput = false\n```\n\n```text\nvalue = 3\nsurviving = 0\ntarget = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Prune a parent after visiting its children",
+      "intuition": "A parent can become a leaf only after its children have been processed.",
+      "approach": "Apply the leaf and value checks after processing both branches.",
+      "hints": [
+        "Use the number of surviving children, not the original number."
+      ],
+      "code": "function solve(value, surviving, target) {\n    return surviving === 0 && value === target;\n}",
+      "pythonCode": "def solve(value, surviving, target):\n    return surviving == 0 and value == target",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide whether a visited parent survives\n    Check whether pruning left the parent with no children\n    Also require that its value equals the deletion target\n    Return the decision",
+        "python": "FUNCTION decide whether a visited parent survives\n    Check whether pruning left the parent with no children\n    Also require that its value equals the deletion target\n    Return the decision"
+      },
+      "walkthrough": "1. A parent with value 2 began with one child that has just been removed.\n2. Its surviving count is now zero and the target is 2.\n3. Return true.",
+      "pythonWalkthrough": "1. A parent with value 2 began with one child that has just been removed.\n2. Its surviving count is now zero and the target is 2.\n3. Return true.",
+      "explanation": "Returning a missing child to the previous stack frame naturally allows a cascade of deletions.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 2\nsurviving = 0\ntarget = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        0,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        2,
+        1,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        3,
+        0,
+        2
+      ],
+      "want": false
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "An empty tree has height zero. Given the two child heights of an existing root, return the height in nodes of the full tree.\n\n**Examples**\n\n```text\nleft = 2\nright = 4\nOutput = 5\n```\n\n```text\nleft = 0\nright = 0\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Build height from two child heights",
+      "intuition": "Any downward path from the root enters at most one child branch.",
+      "approach": "Add the current root to the larger child height.",
+      "hints": [
+        "A leaf has two height-zero children but height one."
+      ],
+      "code": "function solve(left, right) {\n    return 1 + Math.max(left, right);\n}",
+      "pythonCode": "def solve(left, right):\n    return 1 + max(left, right)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compute a parent height\n    Choose the taller child path\n    Count the parent above that path\n    Return the combined height",
+        "python": "FUNCTION compute a parent height\n    Choose the taller child path\n    Count the parent above that path\n    Return the combined height"
+      },
+      "walkthrough": "1. Left height 2 and right height 4 give a longest child path of 4.\n2. The parent contributes one node.\n3. Return 5.",
+      "pythonWalkthrough": "1. Left height 2 and right height 4 give a longest child path of 4.\n2. The parent contributes one node.\n3. Return 5.",
+      "explanation": "The general recursion returns zero for an empty node and applies this calculation everywhere else.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 2\nright = 4\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        4
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 1
+    }
+  ]
+}

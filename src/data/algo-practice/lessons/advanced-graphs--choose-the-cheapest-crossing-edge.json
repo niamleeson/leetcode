@@ -1,0 +1,81 @@
+{
+  "descriptionMarkdown": "Given a list of vertices already inside a growing tree and edges [a,b,cost] in input order, return the cheapest edge touching exactly one inside vertex. Break ties by input order. Return an empty list if none crosses.\n\n**Examples**\n\n```text\ninside = [0, 1]\nedges = [[0, 1, 1], [0, 2, 6], [1, 2, 3], [2, 3, 1]]\nOutput = [1, 2, 3]\n```\n\n```text\ninside = [0]\nedges = [[1, 2, 1]]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Choose the cheapest crossing edge",
+      "intuition": "Exactly one endpoint inside means the edge grows the current tree by one vertex without making a cycle.",
+      "approach": "Discard internal and external edges, then minimize the cost among the crossing edges.",
+      "hints": [
+        "Could an edge with both endpoints outside attach anything to the growing tree?"
+      ],
+      "code": "function solve(inside, edges) {\n    const tree = new Set(inside);\n    let best = [];\n    for (const edge of edges) {\n        const [a, b, cost] = edge;\n        if (tree.has(a) === tree.has(b)) continue;\n        if (!best.length || cost < best[2]) best = edge;\n    }\n    return best;\n}",
+      "pythonCode": "def solve(inside, edges):\n    tree = set(inside)\n    best = []\n    for edge in edges:\n        a, b, cost = edge\n        if (a in tree) == (b in tree):\n            continue\n        if not best or cost < best[2]:\n            best = edge\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the cheapest crossing edge\n    Record the vertices in the tree\n    For each edge:\n        Skip it when both ends are on the same side\n        Keep it when it is the cheapest crossing edge seen so far\n    Return the chosen edge or an empty list",
+        "python": "FUNCTION choose the cheapest crossing edge\n    Record the vertices in the tree\n    For each edge:\n        Skip it when both ends are on the same side\n        Keep it when it is the cheapest crossing edge seen so far\n    Return the chosen edge or an empty list"
+      },
+      "walkthrough": "Inside [0,1], edges [[0,1,1],[0,2,6],[1,2,3],[2,3,1]].\nSkip the internal edge, tentatively choose cost 6, replace it with cost 3, then skip the external edge.\nReturn [1,2,3].",
+      "pythonWalkthrough": "Inside [0,1], edges [[0,1,1],[0,2,6],[1,2,3],[2,3,1]].\nSkip the internal edge, tentatively choose cost 6, replace it with cost 3, then skip the external edge.\nReturn [1,2,3].",
+      "explanation": "Repeating this choice is Prim’s algorithm. The cut property guarantees that a cheapest crossing edge can be included in a minimum tree.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of tree vertices",
+        "E": "number of candidate edges"
+      },
+      "example": "inside = [0, 1]\nedges = [[0, 1, 1], [0, 2, 6], [1, 2, 3], [2, 3, 1]]\nOutput = [1, 2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          1
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        [
+          [
+            1,
+            2,
+            1
+          ]
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

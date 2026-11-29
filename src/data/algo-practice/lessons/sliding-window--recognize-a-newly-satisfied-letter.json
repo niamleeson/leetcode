@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A target requires need copies of one letter, where need is positive. Before adding a new copy the window holds have copies. Return whether this addition newly satisfies that requirement.\n\n**Examples**\n\n```text\nhave = 1\nneed = 2\nOutput = true\n```\n\n```text\nhave = 2\nneed = 2\nOutput = false\n```\n\n```text\nhave = 0\nneed = 2\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Recognize a newly satisfied letter",
+      "intuition": "A letter becomes satisfied exactly when its count reaches the threshold for the first time from below.",
+      "approach": "Include the new occurrence.",
+      "hints": [
+        "A letter that was already satisfied should not add another satisfied requirement."
+      ],
+      "code": "function solve(have, need) {\n    return have + 1 === need;\n}",
+      "pythonCode": "def solve(have, need):\n    return have + 1 == need",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recognize a newly satisfied letter\n    Include the new occurrence\n    Return true exactly when the resulting count equals the requirement",
+        "python": "FUNCTION recognize a newly satisfied letter\n    Include the new occurrence\n    Return true exactly when the resulting count equals the requirement"
+      },
+      "walkthrough": "Need 2 copies of A and have 1.\nAdding A raises the count to 2, newly meeting the threshold.\nReturn true.",
+      "pythonWalkthrough": "Need 2 copies of A and have 1.\nAdding A raises the count to 2, newly meeting the threshold.\nReturn true.",
+      "explanation": "Tracking how many distinct requirements are currently met avoids comparing every character count for each window.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "have = 1\nneed = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": false
+    }
+  ]
+}

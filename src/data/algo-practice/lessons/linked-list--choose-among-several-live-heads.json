@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Each list exposes its smallest remaining value or null when empty. Return the index of the smallest live head, preferring the earlier list on ties. Return -1 if all lists are empty.\n\n**Examples**\n\n```text\nheads = [null, 4, 2, 2]\nOutput = 2\n```\n\n```text\nheads = [null]\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Choose among several live heads",
+      "intuition": "The global minimum unused value must be exposed at one of the heads.",
+      "approach": "Scan the current heads and keep the smallest live candidate.",
+      "hints": [
+        "Only the chosen list will need its head refreshed."
+      ],
+      "code": "function solve(heads) {\n    let best = -1;\n    for (let i = 0; i < heads.length; i++) {\n        if (heads[i] === null) {\n            continue;\n        }\n        if (best === -1 || heads[i] < heads[best]) {\n            best = i;\n        }\n    }\n    return best;\n}",
+      "pythonCode": "def solve(heads):\n    best = -1\n    for i in range(len(heads)):\n        if heads[i] is None:\n            continue\n        if best == -1 or heads[i] < heads[best]:\n            best = i\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the next list to merge\n    Start with no chosen head\n    For each live head:\n        If this is the first or smallest so far, remember its list\n    Return the remembered list index",
+        "python": "FUNCTION choose the next list to merge\n    Start with no chosen head\n    For each live head:\n        If this is the first or smallest so far, remember its list\n    Return the remembered list index"
+      },
+      "walkthrough": "1. The heads [null,4,2,2] start with an exhausted list.\n2. Choose list 1 for value 4, then list 2 for the smaller 2.\n3. List 3 ties, so keep list 2. Return 2.",
+      "pythonWalkthrough": "1. The heads [null,4,2,2] start with an exhausted list.\n2. Choose list 1 for value 4, then list 2 for the smaller 2.\n3. List 3 ties, so keep list 2. Return 2.",
+      "explanation": "A heap can replace this scan when many sorted lists repeatedly compete to supply the next node.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Number of sorted lists."
+      },
+      "example": "heads = [null, 4, 2, 2]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          null,
+          4,
+          2,
+          2
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          null
+        ]
+      ],
+      "want": -1
+    }
+  ]
+}

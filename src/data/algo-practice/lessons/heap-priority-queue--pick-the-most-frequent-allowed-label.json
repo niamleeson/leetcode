@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "labels are distinct and counts positive. Choose a label different from previous with greatest remaining count, breaking ties by input order. Return null if no label is allowed.\n\n**Examples**\n\n```text\nlabels = [\"A\", \"B\", \"C\"]\ncounts = [5, 2, 1]\nprevious = \"A\"\nOutput = \"B\"\n```\n\n```text\nlabels = [\"A\"]\ncounts = [2]\nprevious = \"A\"\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Pick the most frequent allowed label",
+      "intuition": "A large remaining count creates future pressure, but the immediate adjacency rule still applies.",
+      "approach": "Choose the most frequent eligible label, breaking ties consistently.",
+      "hints": [
+        "Exclude the blocked label before comparing counts."
+      ],
+      "code": "function solve(labels, counts, previous) {\n    let best = -1;\n    for (let i = 0; i < labels.length; i++) {\n        if (labels[i] === previous) {\n            continue;\n        }\n        if (best === -1 || counts[i] > counts[best]) {\n            best = i;\n        }\n    }\n    if (best === -1) {\n        return null;\n    }\n    return labels[best];\n}",
+      "pythonCode": "def solve(labels, counts, previous):\n    best = -1\n    for i in range(len(labels)):\n        if labels[i] == previous:\n            continue\n        if best == -1 or counts[i] > counts[best]:\n            best = i\n    if best == -1:\n        return None\n    return labels[best]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION pick a legal frequent label\n    Inspect labels in their given order\n    Skip the label used in the previous slot\n    Among the others keep the first largest remaining count\n    Return that label, or an empty choice if none fit",
+        "python": "FUNCTION pick a legal frequent label\n    Inspect labels in their given order\n    Skip the label used in the previous slot\n    Among the others keep the first largest remaining count\n    Return that label, or an empty choice if none fit"
+      },
+      "walkthrough": "1. Labels A, B, C have counts 5, 2, 1 and previous is A.\n2. Ignore A even though it has the largest count.\n3. B has more remaining copies than C. Return B.",
+      "pythonWalkthrough": "1. Labels A, B, C have counts 5, 2, 1 and previous is A.\n2. Ignore A even though it has the largest count.\n3. B has more remaining copies than C. Return B.",
+      "explanation": "A heap version temporarily holds out the previous label and reinserts it after choosing a different one.",
+      "timeComplexity": "O(D)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "D": "Number of different labels."
+      },
+      "example": "labels = [\"A\", \"B\", \"C\"]\ncounts = [5, 2, 1]\nprevious = \"A\"\nOutput = \"B\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          5,
+          2,
+          1
+        ],
+        "A"
+      ],
+      "want": "B"
+    },
+    {
+      "args": [
+        [
+          "A"
+        ],
+        [
+          2
+        ],
+        "A"
+      ],
+      "want": null
+    }
+  ]
+}

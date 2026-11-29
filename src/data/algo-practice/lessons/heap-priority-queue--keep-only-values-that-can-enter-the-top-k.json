@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Suppose a min-heap already holds the k largest values seen. Given its root and an incoming value, return whether the incoming value strictly improves the retained values.\n\n**Examples**\n\n```text\nroot = 5\nincoming = 7\nOutput = true\n```\n\n```text\nroot = 5\nincoming = 4\nOutput = false\n```\n\n```text\nroot = 5\nincoming = 5\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Keep only values that can enter the top k",
+      "intuition": "The weakest winner is the cheapest one to remove when a stronger candidate arrives.",
+      "approach": "Compare the incoming value to the root of the bounded min-heap.",
+      "hints": [
+        "Which retained value determines the threshold to enter?"
+      ],
+      "code": "function solve(root, incoming) {\n    return incoming > root;\n}",
+      "pythonCode": "def solve(root, incoming):\n    return incoming > root",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test an incoming top-k candidate\n    Compare the arriving value with the smallest retained winner\n    Return true only if it can replace that winner with a larger value",
+        "python": "FUNCTION test an incoming top-k candidate\n    Compare the arriving value with the smallest retained winner\n    Return true only if it can replace that winner with a larger value"
+      },
+      "walkthrough": "1. The retained values have minimum 5.\n2. An incoming 7 outranks 5 and can take its place.\n3. Return true.",
+      "pythonWalkthrough": "1. The retained values have minimum 5.\n2. An incoming 7 outranks 5 and can take its place.\n3. Return true.",
+      "explanation": "Once the heap reaches size k, its root is the kth largest value among everything processed.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "root = 5\nincoming = 7\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        7
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        5,
+        4
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        5,
+        5
+      ],
+      "want": false
+    }
+  ]
+}

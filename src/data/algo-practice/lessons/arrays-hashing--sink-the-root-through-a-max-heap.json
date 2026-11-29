@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Both child subtrees of a nonempty integer array already obey the max-heap rule. Only the root may be too small. Restore the rule and return the array, choosing the left child on ties.\n\n**Examples**\n\n```text\nnums = [1, 8, 4, 7]\nOutput = [8, 7, 4, 1]\n```\n\n```text\nnums = [5]\nOutput = [5]\n```\n\n```text\nnums = [9, 8, 4]\nOutput = [9, 8, 4]\n```",
+  "solutions": [
+    {
+      "title": "Sink the root through a max heap",
+      "intuition": "Repair one parent-child relationship at a time. After a swap, the displaced smaller value can cause trouble only lower on that same path.",
+      "approach": "Begin at the root. Return the repaired heap.",
+      "hints": [
+        "After placing the larger child at the parent, which one position might still violate the rule?"
+      ],
+      "code": "function solve(nums) {\n    let parent = 0;\n    while (2 * parent + 1 < nums.length) {\n        let child = 2 * parent + 1;\n        const right = child + 1;\n        if (right < nums.length && nums[right] > nums[child]) {\n            child = right;\n        }\n        if (nums[parent] >= nums[child]) {\n            break;\n        }\n        [nums[parent], nums[child]] = [nums[child], nums[parent]];\n        parent = child;\n    }\n    return nums;\n}",
+      "pythonCode": "def solve(nums):\n    parent = 0\n    while 2 * parent + 1 < len(nums):\n        child = 2 * parent + 1\n        right = child + 1\n        if right < len(nums) and nums[right] > nums[child]:\n            child = right\n        if nums[parent] >= nums[child]:\n            break\n        nums[parent], nums[child] = nums[child], nums[parent]\n        parent = child\n    return nums",
+      "englishPseudocode": {
+        "javascript": "FUNCTION sink the root through a max heap\n    Begin at the root\n    While the current parent has children:\n        Choose its larger child\n        If the parent is already at least this large, finish\n        Swap the parent with the child and follow the displaced value downward\n    Return the repaired heap",
+        "python": "FUNCTION sink the root through a max heap\n    Begin at the root\n    While the current parent has children:\n        Choose its larger child\n        If the parent is already at least this large, finish\n        Swap the parent with the child and follow the displaced value downward\n    Return the repaired heap"
+      },
+      "walkthrough": "In [1, 8, 4, 7], compare root 1 with the larger child 8. Swap to [8, 1, 4, 7].\nThe displaced 1 has child 7. Swap to [8, 7, 4, 1].\nIts new position is a leaf. Return [8, 7, 4, 1].",
+      "pythonWalkthrough": "In [1, 8, 4, 7], compare root 1 with the larger child 8. Swap to [8, 1, 4, 7].\nThe displaced 1 has child 7. Swap to [8, 7, 4, 1].\nIts new position is a leaf. Return [8, 7, 4, 1].",
+      "explanation": "Each swap moves one level down a complete binary tree. Heapsort uses this repair after moving a root into its final sorted position.",
+      "timeComplexity": "O(log(N + 1))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of values in the heap."
+      },
+      "example": "nums = [1, 8, 4, 7]\nOutput = [8, 7, 4, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          8,
+          4,
+          7
+        ]
+      ],
+      "want": [
+        8,
+        7,
+        4,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "want": [
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          9,
+          8,
+          4
+        ]
+      ],
+      "want": [
+        9,
+        8,
+        4
+      ]
+    }
+  ]
+}

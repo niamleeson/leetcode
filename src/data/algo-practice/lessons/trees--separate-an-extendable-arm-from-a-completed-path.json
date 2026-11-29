@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Given a node value and the best downward gains from its left and right children (possibly negative), return [gain extendable to a parent,best path crossing this node].\n\n**Examples**\n\n```text\nvalue = 2\nleft = 4\nright = 3\nOutput = [6, 9]\n```\n\n```text\nvalue = -5\nleft = -2\nright = -1\nOutput = [-5, -5]\n```",
+  "solutions": [
+    {
+      "title": "Separate an extendable arm from a completed path",
+      "intuition": "A path can cross the node between two children or continue toward a parent, but a simple path cannot use three directions.",
+      "approach": "Compute one single-branch contribution and one two-branch complete candidate.",
+      "hints": [
+        "Which result would illegally fork if its parent extended it?"
+      ],
+      "code": "function solve(value, left, right) {\n    left = Math.max(0, left);\n    right = Math.max(0, right);\n    let arm = value + Math.max(left, right);\n    let crossing = (value + left) + right;\n    return [arm, crossing];\n}",
+      "pythonCode": "def solve(value, left, right):\n    left = max(0,left)\n    right = max(0,right)\n    arm = value + max(left,right)\n    crossing = value + left + right\n    return [arm,crossing]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION combine two path gains\n    Drop each negative child gain\n    For the upward arm, use the node and its better child\n    For a path completed here, join the node and both gains\n    Return the two distinct totals",
+        "python": "FUNCTION combine two path gains\n    Drop each negative child gain\n    For the upward arm, use the node and its better child\n    For a path completed here, join the node and both gains\n    Return the two distinct totals"
+      },
+      "walkthrough": "1. Node 2 has child gains 4 and 3. Both help.\n2. An arm continued upward can take only one branch, giving 2 + 4 = 6.\n3. A path completed here uses both, giving 4 + 2 + 3 = 9. Return [6,9].",
+      "pythonWalkthrough": "1. Node 2 has child gains 4 and 3. Both help.\n2. An arm continued upward can take only one branch, giving 2 + 4 = 6.\n3. A path completed here uses both, giving 4 + 2 + 3 = 9. Return [6,9].",
+      "explanation": "Compare completed candidates globally, while passing only extendable arms up the recursion.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 2\nleft = 4\nright = 3\nOutput = [6, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        4,
+        3
+      ],
+      "want": [
+        6,
+        9
+      ]
+    },
+    {
+      "args": [
+        -5,
+        -2,
+        -1
+      ],
+      "want": [
+        -5,
+        -5
+      ]
+    }
+  ]
+}

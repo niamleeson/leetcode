@@ -1,5 +1,5 @@
 import CopyableBlock from './CopyableBlock';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams, Navigate } from 'react-router-dom';
 import { uniqueProblems } from '../data/problems';
 import { findDailyQuestion } from '../data/daily-questions';
@@ -13,6 +13,9 @@ import ProblemSolutionTemplate from './ProblemSolutionTemplate';
 import GlossaryHighlighter from './GlossaryHighlighter';
 import FollowUpSolution from './FollowUpSolution';
 import SolutionComplexity from './SolutionComplexity';
+import PracticeNavigation from './PracticeNavigation';
+import ExecutionWalkthrough, { hasExecutionWalkthrough } from './walkthroughs/ExecutionWalkthrough';
+import { loadTrack, locateStep, tracks, type Track } from '../data/algo-practice';
 
 const CatalogProblemContent = lazy(() => import('./CatalogProblemContent'));
 const DailyProblemContent = lazy(() => import('./DailyProblemContent'));
@@ -36,26 +39,43 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
   const [language, setLanguage] = useProgrammingLanguage();
 
   const problemId = Number(id);
+  const topic = searchParams.get('algo');
+  const track = tracks.find(t => t.slug === topic);
+  const [context, setContext] = useState<{ slug: string; course: Track }>();
+  useEffect(() => {
+    if (!track) return;
+    let active = true;
+    loadTrack(track.slug).then(course => { if (active) setContext({ slug: track.slug, course }); })
+      .catch(() => { if (active) setContext(undefined); });
+    return () => { active = false; };
+  }, [track]);
+  useEffect(() => { if (topic) window.scrollTo(0, 0); }, [topic, problemId]);
+  const position = context && context.slug === topic ? locateStep(context.course, topic, problemId) : undefined;
   const dailyQuestion = findDailyQuestion(problemId, searchParams.get('daily'));
   const { solution, error, retry } = useProblemSolution(dailyQuestion ? undefined : problemId);
   const problem = uniqueProblems.find(p => p.id === problemId);
   if (!problem) return <Navigate to="/problems" replace />;
 
   const progress = getProgress(problem.id);
-  const prose = solutionProse(solution, language === 'javascript' && solution?.jsCode ? 'javascript' : 'python');
+  const codeLanguage = language === 'javascript' && solution?.jsCode ? 'javascript' : 'python';
+  const code = codeLanguage === 'javascript' ? solution?.jsCode : solution?.code;
+  const showTrace = !!track && hasExecutionWalkthrough(problem.id, undefined, codeLanguage);
+  const prose = solutionProse(solution, codeLanguage);
 
   return (
     <div className={`space-y-6 ${dailyQuestion?.compareSolutions ? '' : 'max-w-3xl'}`}>
+      {track && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={position?.backUrl ?? '/algo-practice/' + track.slug}>← {track.title}</Link>}
       {/* Back + Header */}
       <div className="flex items-start gap-3">
-        <button
+        {!track && <button
+          aria-label="Go back"
           onClick={() => window.history.back()}
           className="text-gray-400 light:text-gray-600 hover:text-white light:hover:text-gray-900 transition-colors mt-1"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
-        </button>
+        </button>}
         <div className="flex-1">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-gray-500 light:text-gray-500 text-sm font-mono">#{problem.id}</span>
@@ -72,7 +92,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
         </div>
       </div>
 
-      {hasLogicProblem(problem.id) && <Link to={`/practice/${problem.id}`}
+      {hasLogicProblem(problem.id) && <Link to={`/practice/${problem.id}${track ? "?algo=" + track.slug : ""}`}
         className="inline-flex items-center min-h-11 px-4 py-2 rounded-lg bg-cyan-600 text-white font-medium text-sm">Practice the approach and implementation</Link>}
 
       {dailyQuestion ? (
@@ -96,15 +116,16 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
             approach={<GlossaryHighlighter text={prose.approach} className="text-sm text-gray-400 light:text-gray-600 leading-relaxed" />}
             hints={solution.hints}
             code={language === 'javascript' && solution.jsCode ? solution.jsCode : solution.code}
-            language={language === 'javascript' && solution.jsCode ? 'javascript' : 'python'}
+            language={codeLanguage}
             preferredLanguage={language}
             setLanguage={setLanguage}
             solutionTitle={solution.solutionTitle}
             codeNotice={language === 'javascript' && !solution.jsCode && <p className="text-xs text-gray-500 light:text-gray-500 mt-1">JavaScript solution not available, showing Python.</p>}
-            walkthroughText={language === 'javascript' ? solution.jsWalkthrough : undefined}
+            codeWalkthrough={showTrace && code ? <ExecutionWalkthrough id={problem.id} code={code} language={codeLanguage} /> : undefined}
+            walkthroughText={!showTrace && codeLanguage === 'javascript' ? solution.jsWalkthrough : undefined}
             pseudocode={solution.englishPseudocode?.[language === 'javascript' && solution.jsCode ? 'javascript' : 'python']}
             explanation={<GlossaryHighlighter text={prose.explanation} className="text-sm text-gray-400 light:text-gray-600 leading-relaxed whitespace-pre-line" />}
-            complexity={<SolutionComplexity solution={solution} language={language === 'javascript' && solution.jsCode ? 'javascript' : 'python'} />}
+            complexity={<SolutionComplexity solution={solution} language={codeLanguage} />}
           />
           {solution.followUp && <FollowUpSolution solution={solution.followUp} language={language} problemId={solution.id} />}
         </>
@@ -138,6 +159,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
           </button>
         )}
       </div>
+      {position && <PracticeNavigation {...position} />}
     </div>
   );
 }

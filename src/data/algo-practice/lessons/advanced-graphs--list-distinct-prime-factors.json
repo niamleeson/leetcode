@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Given a positive integer n, return its distinct prime factors in ascending order. Return an empty list for one.\n\n**Examples**\n\n```text\nn = 60\nOutput = [2, 3, 5]\n```\n\n```text\nn = 1\nOutput = []\n```\n\n```text\nn = 13\nOutput = [13]\n```",
+  "solutions": [
+    {
+      "title": "List distinct prime factors",
+      "intuition": "After removing every copy of smaller factors, a new divisor must be prime. A remaining number without a divisor up to its square root is prime too.",
+      "approach": "Try divisors in increasing order and strip out every copy whenever one divides the remaining number.",
+      "hints": [
+        "Does sharing two copies of the same prime create a different connection?"
+      ],
+      "code": "function solve(n) {\n    const factors = [];\n    for (let d = 2; d * d <= n; d++) {\n        if (n % d !== 0) continue;\n        factors.push(d);\n        while (n % d === 0) n /= d;\n    }\n    if (n > 1) factors.push(n);\n    return factors;\n}",
+      "pythonCode": "def solve(n):\n    factors = []\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            factors.append(d)\n            while n % d == 0:\n                n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return factors",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list distinct prime factors\n    Try each divisor starting at two while its square does not exceed the remainder\n        When it divides the remainder, record it once and divide out all copies\n    If a remainder greater than one survives, record it as the last prime\n    Return the distinct factors",
+        "python": "FUNCTION list distinct prime factors\n    Try each divisor starting at two while its square does not exceed the remainder\n        When it divides the remainder, record it once and divide out all copies\n    If a remainder greater than one survives, record it as the last prime\n    Return the distinct factors"
+      },
+      "walkthrough": "Start with 60.\nRecord 2 and divide twice to reach 15.\nRecord 3 and divide once to reach 5.\nNo smaller divisor can remain, so append 5.\nReturn [2,3,5].",
+      "pythonWalkthrough": "Start with 60.\nRecord 2 and divide twice to reach 15.\nRecord 3 and divide once to reach 5.\nNo smaller divisor can remain, so append 5.\nReturn [2,3,5].",
+      "explanation": "Two numbers share a divisor greater than one exactly when their distinct prime-factor lists intersect.",
+      "timeComplexity": "O(√N)",
+      "spaceComplexity": "O(F)",
+      "variables": {
+        "N": "original number",
+        "F": "number of distinct prime factors returned"
+      },
+      "example": "n = 60\nOutput = [2, 3, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        60
+      ],
+      "want": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        13
+      ],
+      "want": [
+        13
+      ]
+    }
+  ]
+}

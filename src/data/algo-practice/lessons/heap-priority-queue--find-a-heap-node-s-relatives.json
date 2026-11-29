@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "For a valid zero-based slot i in an array heap of length n, return [parent,left child,right child]. Use -1 for every missing relative.\n\n**Examples**\n\n```text\nn = 6\ni = 2\nOutput = [0, 5, -1]\n```\n\n```text\nn = 1\ni = 0\nOutput = [-1, -1, -1]\n```",
+  "solutions": [
+    {
+      "title": "Find a heap node’s relatives",
+      "intuition": "Level-order packing gives each parent two consecutive child slots.",
+      "approach": "Apply the usual zero-based parent and child formulas, then check the array length.",
+      "hints": [
+        "Children of the root are slots 1 and 2."
+      ],
+      "code": "function solve(n, i) {\n    let parent = Math.floor((i - 1) / (2));\n    let left = (2 * i) + 1;\n    let right = left + 1;\n    if (left >= n) {\n        left = -1;\n    }\n    if (right >= n) {\n        right = -1;\n    }\n    return [parent, left, right];\n}",
+      "pythonCode": "def solve(n, i):\n    parent = (i-1) // 2\n    left = 2*i+1\n    right = left+1\n    if left >= n:\n        left = -1\n    if right >= n:\n        right = -1\n    return [parent,left,right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION locate neighboring heap slots\n    Find the parent by undoing the child numbering\n    Locate the two child slots for this parent\n    Replace out-of-range children with missing markers\n    Return parent and children",
+        "python": "FUNCTION locate neighboring heap slots\n    Find the parent by undoing the child numbering\n    Locate the two child slots for this parent\n    Replace out-of-range children with missing markers\n    Return parent and children"
+      },
+      "walkthrough": "1. With n = 6 and i = 2, the parent is slot 0.\n2. The child slots would be 5 and 6.\n3. Slot 6 is outside the heap, so return [0,5,-1].",
+      "pythonWalkthrough": "1. With n = 6 and i = 2, the parent is slot 0.\n2. The child slots would be 5 and 6.\n3. Slot 6 is outside the heap, so return [0,5,-1].",
+      "explanation": "The root has no parent. The child formulas also reveal when an interior node has only its left child.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 6\ni = 2\nOutput = [0, 5, -1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        2
+      ],
+      "want": [
+        0,
+        5,
+        -1
+      ]
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "want": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "Values are sorted and some positions are used. List the distinct values a permutation can use in its next slot, in ascending order.\n\n**Examples**\n\n```text\nvalues = [1, 1, 2]\nused = [false, false, false]\nOutput = [1, 2]\n```\n\n```text\nvalues = [1, 1, 2]\nused = [true, false, true]\nOutput = [1]\n```",
+  "solutions": [
+    {
+      "title": "Choose an unused copy once",
+      "intuition": "Unused equal copies all create the same next value. One representative is enough at the current position.",
+      "approach": "Inspect only unused indices and suppress a value if this scan already emitted it.",
+      "hints": [
+        "Removing a duplicate next choice is different from removing that value from all later slots."
+      ],
+      "code": "function solve(values, used) {\n    const choices = [];\n    for (let i = 0; i < values.length; i++) {\n        if (used[i]) continue;\n        if (choices.length && choices[choices.length - 1] === values[i]) continue;\n        choices.push(values[i]);\n    }\n    return choices;\n}",
+      "pythonCode": "def solve(values, used):\n    choices = []\n    for i, value in enumerate(values):\n        if used[i]:\n            continue\n        if choices and choices[-1] == value:\n            continue\n        choices.append(value)\n    return choices",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose an unused copy once\n    Visit the sorted positions\n        Skip a used position\n        Skip a value already offered in this slot\n        Otherwise add it to the next choices\n    Return the distinct choices",
+        "python": "FUNCTION choose an unused copy once\n    Visit the sorted positions\n        Skip a used position\n        Skip a value already offered in this slot\n        Otherwise add it to the next choices\n    Return the distinct choices"
+      },
+      "walkthrough": "Values [1,1,2], no used positions.\nOffer 1 from the first position, skip the equal sibling, and offer 2.\nReturn [1,2].",
+      "pythonWalkthrough": "Values [1,1,2], no used positions.\nOffer 1 from the first position, skip the equal sibling, and offer 2.\nReturn [1,2].",
+      "explanation": "A second copy is still eligible in the next slot when the first has already been used in the prefix.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of values"
+      },
+      "example": "values = [1, 1, 2]\nused = [false, false, false]\nOutput = [1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "want": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          true,
+          false,
+          true
+        ]
+      ],
+      "want": [
+        1
+      ]
+    }
+  ]
+}

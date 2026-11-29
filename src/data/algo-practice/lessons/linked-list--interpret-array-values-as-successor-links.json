@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Every value is a valid index. From a given slot return the first three visited indices, counting the starting slot.\n\n**Examples**\n\n```text\nnums = [1, 3, 1, 2]\nstart = 0\nOutput = [0, 1, 3]\n```\n\n```text\nnums = [0]\nstart = 0\nOutput = [0, 0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Interpret array values as successor links",
+      "intuition": "The array itself can describe a graph of successor links.",
+      "approach": "Perform two indexed lookups and record the sequence of addresses.",
+      "hints": [
+        "Treat a stored number as an address for the next read."
+      ],
+      "code": "function solve(nums, start) {\n    let second = nums[start];\n    let third = nums[second];\n    return [start, second, third];\n}",
+      "pythonCode": "def solve(nums, start):\n    second = nums[start]\n    third = nums[second]\n    return [start, second, third]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION trace an array as links\n    Record the starting slot\n    Use its value as the next slot\n    Use that slot’s value as the third slot\n    Return the three slot numbers",
+        "python": "FUNCTION trace an array as links\n    Record the starting slot\n    Use its value as the next slot\n    Use that slot’s value as the third slot\n    Return the three slot numbers"
+      },
+      "walkthrough": "1. For [1,3,1,2], start at slot 0.\n2. Its value 1 directs you to slot 1.\n3. Slot 1 holds 3. Return [0,1,3].",
+      "pythonWalkthrough": "1. For [1,3,1,2], start at slot 0.\n2. Its value 1 directs you to slot 1.\n3. Slot 1 holds 3. Return [0,1,3].",
+      "explanation": "In the duplicate-number problem, multiple incoming links can lead to the same slot and create the cycle entrance on the walk from zero.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [1, 3, 1, 2]\nstart = 0\nOutput = [0, 1, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          1,
+          2
+        ],
+        0
+      ],
+      "want": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0
+      ],
+      "want": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

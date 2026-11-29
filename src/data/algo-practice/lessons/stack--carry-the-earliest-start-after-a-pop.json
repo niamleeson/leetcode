@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A histogram stack stores [earliest start, height] entries in strictly increasing height order. A shorter incoming bar at index i pops taller entries. Return the earliest start the incoming bar inherits. For this exercise its height differs from every stacked height.\n\n**Examples**\n\n```text\nstack = [[0, 1], [1, 3], [2, 5]]\ni = 4\nheight = 2\nOutput = 1\n```\n\n```text\nstack = [[0, 1]]\ni = 1\nheight = 4\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Carry the earliest start after a pop",
+      "intuition": "Every popped taller bar covers a region the new shorter height can also cover. The oldest popped start is the new rectangle’s left edge.",
+      "approach": "Begin the new span at its own position. Return the earliest start reached.",
+      "hints": [
+        "When a taller height ends, its former positions still fit the new shorter height."
+      ],
+      "code": "function solve(stack, i, height) {\n    let start = i;\n    while (stack.length > 0 && stack.at(-1)[1] > height) {\n        start = stack.pop()[0];\n    }\n    return start;\n}",
+      "pythonCode": "def solve(stack, i, height):\n    start = i\n    while len(stack) > 0 and stack[-1][1] > height:\n        start = stack.pop()[0]\n    return start",
+      "englishPseudocode": {
+        "javascript": "FUNCTION carry the earliest start after a pop\n    Begin the new span at its own position\n    While the latest saved bar is taller:\n        Remove that bar and inherit its earliest start\n    Return the earliest start reached",
+        "python": "FUNCTION carry the earliest start after a pop\n    Begin the new span at its own position\n    While the latest saved bar is taller:\n        Remove that bar and inherit its earliest start\n    Return the earliest start reached"
+      },
+      "walkthrough": "The stack holds [[0, 1], [1, 3], [2, 5]]. Height 2 arrives at index 4.\nPop height 5 and inherit 2. Pop height 3 and inherit 1.\nHeight 1 stops the expansion. Return start 1.",
+      "pythonWalkthrough": "The stack holds [[0, 1], [1, 3], [2, 5]]. Height 2 arrives at index 4.\nPop height 5 and inherit 2. Pop height 3 and inherit 1.\nHeight 1 stops the expansion. Return start 1.",
+      "explanation": "Every popped entry is finished on the right by the incoming bar. The incoming bar can extend left through all those finished rectangles.",
+      "timeComplexity": "O(P + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "P": "Number of popped entries."
+      },
+      "example": "stack = [[0, 1], [1, 3], [2, 5]]\ni = 4\nheight = 2\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        4,
+        2
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        1,
+        4
+      ],
+      "want": 1
+    }
+  ]
+}

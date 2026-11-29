@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "A window over a and b has counts [number of a, number of b]. One existing letter leaves and one new letter arrives. Return the updated counts. Both letters are either a or b.\n\n**Examples**\n\n```text\ncounts = [2, 1]\noutgoing = \"a\"\nincoming = \"b\"\nOutput = [1, 2]\n```\n\n```text\ncounts = [0, 2]\noutgoing = \"b\"\nincoming = \"b\"\nOutput = [0, 2]\n```",
+  "solutions": [
+    {
+      "title": "Shift a two-letter frequency window",
+      "intuition": "A frequency window applies the sliding-sum update independently to the letter that leaves and the letter that enters.",
+      "approach": "Remove one occurrence from the outgoing letter’s count. Return both updated counts.",
+      "hints": [
+        "The outgoing and incoming letters can occupy the same counter."
+      ],
+      "code": "function solve(counts, outgoing, incoming) {\n    const letters = \"ab\";\n    counts[letters.indexOf(outgoing)] -= 1;\n    counts[letters.indexOf(incoming)] += 1;\n    return counts;\n}",
+      "pythonCode": "def solve(counts, outgoing, incoming):\n    letters = \"ab\"\n    counts[letters.index(outgoing)] -= 1\n    counts[letters.index(incoming)] += 1\n    return counts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION shift a two-letter frequency window\n    Remove one occurrence from the outgoing letter’s count\n    Add one occurrence to the incoming letter’s count\n    Return both updated counts",
+        "python": "FUNCTION shift a two-letter frequency window\n    Remove one occurrence from the outgoing letter’s count\n    Add one occurrence to the incoming letter’s count\n    Return both updated counts"
+      },
+      "walkthrough": "The window aba has counts [2, 1].\nRemoving a gives [1, 1]. Adding b gives [1, 2].\nReturn [1, 2] for the window bab.",
+      "pythonWalkthrough": "The window aba has counts [2, 1].\nRemoving a gives [1, 1]. Adding b gives [1, 2].\nReturn [1, 2] for the window bab.",
+      "explanation": "The total count remains the window width. Equal frequency tables at that width identify permutations.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "counts = [2, 1]\noutgoing = \"a\"\nincoming = \"b\"\nOutput = [1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        "a",
+        "b"
+      ],
+      "want": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          2
+        ],
+        "b",
+        "b"
+      ],
+      "want": [
+        0,
+        2
+      ]
+    }
+  ]
+}

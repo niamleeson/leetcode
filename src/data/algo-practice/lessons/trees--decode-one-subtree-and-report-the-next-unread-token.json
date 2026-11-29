@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Tokens contain a valid preorder encoding of a tree with null markers. Starting at a valid index, return [decoded subtree,index after its final token]. A node is [value,left,right].\n\n**Examples**\n\n```text\ntokens = [4, null, 6, null, null]\nindex = 0\nOutput = [[4, null, [6, null, null]], 5]\n```\n\n```text\ntokens = [4, null, 6, null, null]\nindex = 1\nOutput = [null, 2]\n```",
+  "solutions": [
+    {
+      "title": "Decode one subtree and report the next unread token",
+      "intuition": "The left subtree consumes a variable number of tokens. Its returned cursor reveals exactly where the right subtree begins.",
+      "approach": "Return the next unread index along with each reconstructed node.",
+      "hints": [
+        "A token stream does not need subtree lengths when every empty position is explicit."
+      ],
+      "code": "function solve(tokens, index) {\n    let value = tokens[index];\n    if (value === null) {\n        return [null, index + 1];\n    }\n    let left = solve(tokens, index + 1);\n    let right = solve(tokens, left[1]);\n    return [[value, left[0], right[0]], right[1]];\n}",
+      "pythonCode": "def solve(tokens, index):\n    value = tokens[index]\n    if value is None:\n        return [None,index+1]\n    left = solve(tokens,index+1)\n    right = solve(tokens,left[1])\n    return [[value,left[0],right[0]],right[1]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decode a subtree from the current position\n    If the token is empty, finish an empty branch and advance one slot\n    Otherwise decode the left subtree starting after the value\n    Decode the right subtree starting exactly where the left one finished\n    Return the assembled node and first unread position",
+        "python": "FUNCTION decode a subtree from the current position\n    If the token is empty, finish an empty branch and advance one slot\n    Otherwise decode the left subtree starting after the value\n    Decode the right subtree starting exactly where the left one finished\n    Return the assembled node and first unread position"
+      },
+      "walkthrough": "1. At index 0 of [4,null,6,null,null], read root 4.\n2. Left consumes the null at slot 1, so right starts at slot 2.\n3. Read leaf 6 and its two nulls. Return [[4,null,[6,null,null]],5].",
+      "pythonWalkthrough": "1. At index 0 of [4,null,6,null,null], read root 4.\n2. Left consumes the null at slot 1, so right starts at slot 2.\n3. Read leaf 6 and its two nulls. Return [[4,null,[6,null,null]],5].",
+      "explanation": "A complete serialization and deserialization pair must preserve shape as well as values, including the empty tree.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of tokens consumed by this subtree, including its null markers."
+      },
+      "example": "tokens = [4, null, 6, null, null]\nindex = 0\nOutput = [[4, null, [6, null, null]], 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          null,
+          6,
+          null,
+          null
+        ],
+        0
+      ],
+      "want": [
+        [
+          4,
+          null,
+          [
+            6,
+            null,
+            null
+          ]
+        ],
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          4,
+          null,
+          6,
+          null,
+          null
+        ],
+        1
+      ],
+      "want": [
+        null,
+        2
+      ]
+    }
+  ]
+}

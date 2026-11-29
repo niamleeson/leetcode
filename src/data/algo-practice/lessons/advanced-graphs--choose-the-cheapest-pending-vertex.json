@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Pending candidates are [cost, vertex] pairs in arrival order. Return the vertex of the cheapest candidate, breaking ties by earliest arrival. The list is nonempty.\n\n**Examples**\n\n```text\npending = [[8, 2], [3, 1], [3, 4]]\nOutput = 1\n```\n\n```text\npending = [[0, 7]]\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Choose the cheapest pending vertex",
+      "intuition": "With nonnegative edge weights, a longer unfinished path cannot come back with a lower cost by adding edges.",
+      "approach": "Scan for the lowest recorded cost, keeping the first entry on ties.",
+      "hints": [
+        "Which pending cost can safely be expanded first?"
+      ],
+      "code": "function solve(pending) {\n    let best = pending[0];\n    for (const entry of pending) {\n        if (entry[0] < best[0]) best = entry;\n    }\n    return best[1];\n}",
+      "pythonCode": "def solve(pending):\n    return min(pending, key=lambda pair: pair[0])[1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the cheapest pending vertex\n    Begin with the first candidate\n    Inspect each pending candidate:\n        Replace the choice only for a strictly lower cost\n    Return the chosen vertex",
+        "python": "FUNCTION choose the cheapest pending vertex\n    Begin with the first candidate\n    Inspect each pending candidate:\n        Replace the choice only for a strictly lower cost\n    Return the chosen vertex"
+      },
+      "walkthrough": "Candidates [[8,2],[3,1],[3,4]].\nCost 3 beats 8 at vertex 1.\nThe tie at vertex 4 leaves the earlier choice unchanged.\nReturn 1.",
+      "pythonWalkthrough": "Candidates [[8,2],[3,1],[3,4]].\nCost 3 beats 8 at vertex 1.\nThe tie at vertex 4 leaves the earlier choice unchanged.\nReturn 1.",
+      "explanation": "Dijkstra’s algorithm can use a min-heap to make this choice repeatedly without scanning all pending candidates.",
+      "timeComplexity": "O(P)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "P": "number of pending candidates"
+      },
+      "example": "pending = [[8, 2], [3, 1], [3, 4]]\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            8,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            7
+          ]
+        ]
+      ],
+      "want": 7
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A BST node inherits an exclusive lower and upper bound from its ancestors. Given finite lower, value and upper, decide whether the value fits.\n\n**Examples**\n\n```text\nlower = 5\nvalue = 12\nupper = 10\nOutput = false\n```\n\n```text\nlower = 5\nvalue = 7\nupper = 10\nOutput = true\n```\n\n```text\nlower = 5\nvalue = 5\nupper = 10\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Respect both inherited bounds",
+      "intuition": "Every ancestor on the search path can constrain a descendant.",
+      "approach": "Require the value to lie strictly inside the inherited interval.",
+      "hints": [
+        "A valid parent-child comparison can still violate a grandparent’s bound."
+      ],
+      "code": "function solve(lower, value, upper) {\n    return lower < value && value < upper;\n}",
+      "pythonCode": "def solve(lower, value, upper):\n    return lower < value and value < upper",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test an inherited BST range\n    Verify that the value is strictly above the lower bound\n    Also require it to be strictly below the upper bound\n    Return whether both constraints hold",
+        "python": "FUNCTION test an inherited BST range\n    Verify that the value is strictly above the lower bound\n    Also require it to be strictly below the upper bound\n    Return whether both constraints hold"
+      },
+      "walkthrough": "1. Suppose 10 is an ancestor and we are in its left subtree beneath 5.\n2. Value 12 exceeds 5 but also exceeds inherited upper bound 10.\n3. For bounds (5,10), return false.",
+      "pythonWalkthrough": "1. Suppose 10 is an ancestor and we are in its left subtree beneath 5.\n2. Value 12 exceeds 5 but also exceeds inherited upper bound 10.\n3. For bounds (5,10), return false.",
+      "explanation": "Passing left tightens the upper bound to the current node; passing right tightens the lower bound.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "lower = 5\nvalue = 12\nupper = 10\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        12,
+        10
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        5,
+        7,
+        10
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        5,
+        5,
+        10
+      ],
+      "want": false
+    }
+  ]
+}

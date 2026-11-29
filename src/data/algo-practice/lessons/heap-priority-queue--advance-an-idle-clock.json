@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "When no job is ready and another job arrives at nextArrival, start that job at the later of now and nextArrival. Return the finish time for its duration.\n\n**Examples**\n\n```text\nnow = 4\nnextArrival = 9\nduration = 3\nOutput = 12\n```\n\n```text\nnow = 8\nnextArrival = 8\nduration = 2\nOutput = 10\n```",
+  "solutions": [
+    {
+      "title": "Advance an idle clock",
+      "intuition": "The schedule cannot change during an idle interval with no arrivals.",
+      "approach": "Start at the larger time and add the duration.",
+      "hints": [
+        "The clock need not visit every intermediate tick."
+      ],
+      "code": "function solve(now, nextArrival, duration) {\n    return Math.max(now, nextArrival) + duration;\n}",
+      "pythonCode": "def solve(now, nextArrival, duration):\n    return max(now,nextArrival) + duration",
+      "englishPseudocode": {
+        "javascript": "FUNCTION advance the scheduler clock\n    If the next job has not arrived, jump to its arrival time\n    Run the job for its duration\n    Return the time when the CPU is free",
+        "python": "FUNCTION advance the scheduler clock\n    If the next job has not arrived, jump to its arrival time\n    Run the job for its duration\n    Return the time when the CPU is free"
+      },
+      "walkthrough": "1. At time 4 the next job arrives at 9.\n2. Jump directly to 9 and run for 3.\n3. Return finish time 12.",
+      "pythonWalkthrough": "1. At time 4 the next job arrives at 9.\n2. Jump directly to 9 and run for 3.\n3. Return finish time 12.",
+      "explanation": "Jumping through empty periods keeps runtime dependent on the number of jobs rather than the largest timestamp.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "now = 4\nnextArrival = 9\nduration = 3\nOutput = 12"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        9,
+        3
+      ],
+      "want": 12
+    },
+    {
+      "args": [
+        8,
+        8,
+        2
+      ],
+      "want": 10
+    }
+  ]
+}

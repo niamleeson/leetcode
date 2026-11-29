@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "An array already has a kept prefix of length used. Place value immediately after that prefix and return the updated array. There is at least one free slot.\n\n**Examples**\n\n```text\nnums = [8, 0, 0]\nused = 1\nvalue = 5\nOutput = [8, 5, 0]\n```\n\n```text\nnums = [0]\nused = 0\nvalue = 4\nOutput = [4]\n```",
+  "solutions": [
+    {
+      "title": "Write the next keeper",
+      "intuition": "A count of kept entries doubles as the position of the next available slot.",
+      "approach": "Find the first position after the kept prefix. Return the array.",
+      "hints": [
+        "Which index follows a prefix containing one value?"
+      ],
+      "code": "function solve(nums, used, value) {\n    nums[used] = value;\n    return nums;\n}",
+      "pythonCode": "def solve(nums, used, value):\n    nums[used] = value\n    return nums",
+      "englishPseudocode": {
+        "javascript": "FUNCTION write the next keeper\n    Find the first position after the kept prefix\n    Write the new value there\n    Return the array",
+        "python": "FUNCTION write the next keeper\n    Find the first position after the kept prefix\n    Write the new value there\n    Return the array"
+      },
+      "walkthrough": "The kept prefix of [8, 0, 0] has one value, 8.\nWrite 5 at position 1 and leave position 2 alone.\nReturn [8, 5, 0].",
+      "pythonWalkthrough": "The kept prefix of [8, 0, 0] has one value, 8.\nWrite 5 at position 1 and leave position 2 alone.\nReturn [8, 5, 0].",
+      "explanation": "The prefix uses positions zero through one less than its length. Writing at its length appends one logical entry.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [8, 0, 0]\nused = 1\nvalue = 5\nOutput = [8, 5, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          0,
+          0
+        ],
+        1,
+        5
+      ],
+      "want": [
+        8,
+        5,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0,
+        4
+      ],
+      "want": [
+        4
+      ]
+    }
+  ]
+}

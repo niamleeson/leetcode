@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Given the cheapest price on a strictly earlier day and the price today, return [profit if selling today or skipping, cheapest price to remember for tomorrow]. Prices are nonnegative.\n\n**Examples**\n\n```text\nearlier_low = 7\ntoday = 3\nOutput = [0, 3]\n```\n\n```text\nearlier_low = 2\ntoday = 8\nOutput = [6, 2]\n```",
+  "solutions": [
+    {
+      "title": "Remember the cheapest earlier price",
+      "intuition": "A sale today only needs the cheapest legal earlier purchase. The current price may in turn become the cheapest one for a future sale.",
+      "approach": "Find the gain from selling today after the cheapest earlier buy. Return both results.",
+      "hints": [
+        "Which price can be used only by a future sale?"
+      ],
+      "code": "function solve(earlierLow, today) {\n    const profit = Math.max(0, today - earlierLow);\n    const nextLow = Math.min(earlierLow, today);\n    return [profit, nextLow];\n}",
+      "pythonCode": "def solve(earlier_low, today):\n    profit = max(0, today - earlier_low)\n    next_low = min(earlier_low, today)\n    return [profit, next_low]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remember the cheapest earlier price\n    Find the gain from selling today after the cheapest earlier buy\n    Allow zero gain from skipping\n    Remember the lower of the old and current prices for tomorrow\n    Return both results",
+        "python": "FUNCTION remember the cheapest earlier price\n    Find the gain from selling today after the cheapest earlier buy\n    Allow zero gain from skipping\n    Remember the lower of the old and current prices for tomorrow\n    Return both results"
+      },
+      "walkthrough": "The earlier minimum is 7 and today costs 3.\nSelling after that buy would lose 4, so choose profit 0.\nToday becomes the new minimum. Return [0, 3].",
+      "pythonWalkthrough": "The earlier minimum is 7 and today costs 3.\nSelling after that buy would lose 4, so choose profit 0.\nToday becomes the new minimum. Return [0, 3].",
+      "explanation": "Taking the best daily sale gain over the scan handles all legal buy-before-sell pairs without enumerating them.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "earlier_low = 7\ntoday = 3\nOutput = [0, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        3
+      ],
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "args": [
+        2,
+        8
+      ],
+      "want": [
+        6,
+        2
+      ]
+    }
+  ]
+}

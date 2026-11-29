@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "For one position, you know its ground height and the greatest wall height on each side including that position. Return its trapped water depth.\n\n**Examples**\n\n```text\nground = 1\nleft_high = 4\nright_high = 3\nOutput = 2\n```\n\n```text\nground = 3\nleft_high = 3\nright_high = 5\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Measure water at one position",
+      "intuition": "A water column needs support on both sides. Its surface is as high as the lower of the two bounding maxima.",
+      "approach": "Find the lower of the best left and right walls. Return the water depth.",
+      "hints": [
+        "Which boundary would water flow over first?"
+      ],
+      "code": "function solve(ground, leftHigh, rightHigh) {\n    const level = Math.min(leftHigh, rightHigh);\n    return level - ground;\n}",
+      "pythonCode": "def solve(ground, left_high, right_high):\n    level = min(left_high, right_high)\n    return level - ground",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure water at one position\n    Find the lower of the best left and right walls\n    Remove the solid height occupied by the ground\n    Return the water depth",
+        "python": "FUNCTION measure water at one position\n    Find the lower of the best left and right walls\n    Remove the solid height occupied by the ground\n    Return the water depth"
+      },
+      "walkthrough": "The greatest left wall is 4 and the greatest right wall is 3.\nWater can reach level 3. The ground occupies 1 unit.\nReturn depth 2.",
+      "pythonWalkthrough": "The greatest left wall is 4 and the greatest right wall is 3.\nWater can reach level 3. The ground occupies 1 unit.\nReturn depth 2.",
+      "explanation": "A full elevation map can be measured by adding this depth at each position.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "ground = 1\nleft_high = 4\nright_high = 3\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        4,
+        3
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        3,
+        3,
+        5
+      ],
+      "want": 0
+    }
+  ]
+}

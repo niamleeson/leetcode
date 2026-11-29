@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "For a word containing only a, b, and c, return their occurrence counts in that order.\n\n**Examples**\n\n```text\nword = \"bab\"\nOutput = [1, 2, 0]\n```\n\n```text\nword = \"\"\nOutput = [0, 0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Count three letter frequencies",
+      "intuition": "Counts preserve multiplicity while ignoring the order in which letters appeared.",
+      "approach": "Start the three letter counts at zero. Return the three counts.",
+      "hints": [
+        "Choose the same slot every time you see a particular letter."
+      ],
+      "code": "function solve(word) {\n    const counts = [0, 0, 0];\n    const letters = \"abc\";\n    for (const letter of word) {\n        const slot = letters.indexOf(letter);\n        counts[slot] += 1;\n    }\n    return counts;\n}",
+      "pythonCode": "def solve(word):\n    counts = [0, 0, 0]\n    letters = \"abc\"\n    for letter in word:\n        slot = letters.index(letter)\n        counts[slot] += 1\n    return counts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count three letter frequencies\n    Start the three letter counts at zero\n    For each letter:\n        Find its dedicated slot and record one more occurrence\n    Return the three counts",
+        "python": "FUNCTION count three letter frequencies\n    Start the three letter counts at zero\n    For each letter:\n        Find its dedicated slot and record one more occurrence\n    Return the three counts"
+      },
+      "walkthrough": "Start [0, 0, 0].\nReading b gives [0, 1, 0]. Reading a gives [1, 1, 0].\nReading b again gives [1, 2, 0]. Return these counts.",
+      "pythonWalkthrough": "Start [0, 0, 0].\nReading b gives [0, 1, 0]. Reading a gives [1, 1, 0].\nReading b again gives [1, 2, 0]. Return these counts.",
+      "explanation": "Two words over this alphabet are rearrangements exactly when their three counts agree. An alphabet of fixed size needs a fixed number of counters.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of letters in the word."
+      },
+      "example": "word = \"bab\"\nOutput = [1, 2, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "bab"
+      ],
+      "want": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

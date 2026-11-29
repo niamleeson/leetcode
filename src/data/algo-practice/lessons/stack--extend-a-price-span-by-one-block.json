@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A new stock price has span one so far. The immediately preceding block has a highest price and a span. Return the new span if the current price can cover that whole block; otherwise return one.\n\n**Examples**\n\n```text\nprice = 70\nblock_high = 65\nblock_span = 3\nOutput = 4\n```\n\n```text\nprice = 60\nblock_high = 65\nblock_span = 3\nOutput = 1\n```\n\n```text\nprice = 65\nblock_high = 65\nblock_span = 3\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Extend a price span by one block",
+      "intuition": "A block summarized by its highest price can be included all at once when today is at least that high.",
+      "approach": "Compare today with the highest price in the preceding block. Otherwise count today alone.",
+      "hints": [
+        "Does an equal price belong inside a stock span?"
+      ],
+      "code": "function solve(price, blockHigh, blockSpan) {\n    if (price >= blockHigh) {\n        return 1 + blockSpan;\n    }\n    return 1;\n}",
+      "pythonCode": "def solve(price, block_high, block_span):\n    if price >= block_high:\n        return 1 + block_span\n    return 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION extend a price span by one block\n    Compare today with the highest price in the preceding block\n    If the block fits, count every day in it alongside today\n    Otherwise count today alone",
+        "python": "FUNCTION extend a price span by one block\n    Compare today with the highest price in the preceding block\n    If the block fits, count every day in it alongside today\n    Otherwise count today alone"
+      },
+      "walkthrough": "Today costs 70. The previous block spans 3 days and peaks at 65.\nAll three days fit, so count those days plus today.\nReturn 4.",
+      "pythonWalkthrough": "Today costs 70. The previous block spans 3 days and peaks at 65.\nAll three days fit, so count those days plus today.\nReturn 4.",
+      "explanation": "A full scan repeatedly absorbs adjacent qualifying blocks. Each block’s stored span accounts for all the days hidden inside it.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "price = 70\nblock_high = 65\nblock_span = 3\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        70,
+        65,
+        3
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        60,
+        65,
+        3
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        65,
+        65,
+        3
+      ],
+      "want": 4
+    }
+  ]
+}

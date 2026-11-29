@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "The row and column orders are permutations of labels 1 through k. Return a k by k matrix with each label at its row and column positions, and zero elsewhere.\n\n**Examples**\n\n```text\nrows = [3, 1, 2]\ncols = [2, 3, 1]\nOutput = [[0, 3, 0], [0, 0, 1], [2, 0, 0]]\n```\n\n```text\nrows = [1]\ncols = [1]\nOutput = [[1]]\n```",
+  "solutions": [
+    {
+      "title": "Place labels using two valid orders",
+      "intuition": "The position in the row order and the position in the column order independently fix the two coordinates of a label.",
+      "approach": "Index the column order and place every label while walking the row order.",
+      "hints": [
+        "Which order decides the horizontal position of label 3?"
+      ],
+      "code": "function solve(rows, cols) {\n    const k = rows.length;\n    const col = new Map(cols.map((label, i) => [label, i]));\n    const matrix = Array.from({length: k}, () => Array(k).fill(0));\n    for (let r = 0; r < k; r++) {\n        const label = rows[r];\n        matrix[r][col.get(label)] = label;\n    }\n    return matrix;\n}",
+      "pythonCode": "def solve(rows, cols):\n    k = len(rows)\n    col = {label: i for i, label in enumerate(cols)}\n    matrix = [[0] * k for _ in range(k)]\n    for r, label in enumerate(rows):\n        matrix[r][col[label]] = label\n    return matrix",
+      "englishPseudocode": {
+        "javascript": "FUNCTION place labels using two valid orders\n    Record the column position of every label\n    Prepare a square matrix filled with zeros\n    For each label in row order:\n        Place it where its current row meets its recorded column\n    Return the completed matrix",
+        "python": "FUNCTION place labels using two valid orders\n    Record the column position of every label\n    Prepare a square matrix filled with zeros\n    For each label in row order:\n        Place it where its current row meets its recorded column\n    Return the completed matrix"
+      },
+      "walkthrough": "Rows [3,1,2], columns [2,3,1].\nPlace 3 at [0,1], 1 at [1,2], and 2 at [2,0].\nReturn [[0,3,0],[0,0,1],[2,0,0]].",
+      "pythonWalkthrough": "Rows [3,1,2], columns [2,3,1].\nPlace 3 at [0,1], 1 at [1,2], and 2 at [2,0].\nReturn [[0,3,0],[0,0,1],[2,0,0]].",
+      "explanation": "Topologically sort the row constraints and column constraints separately to produce these orders. A cycle in either invalidates the placement.",
+      "timeComplexity": "O(K²)",
+      "spaceComplexity": "O(K²)",
+      "variables": {
+        "K": "number of labels and side length of the matrix"
+      },
+      "example": "rows = [3, 1, 2]\ncols = [2, 3, 1]\nOutput = [[0, 3, 0], [0, 0, 1], [2, 0, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      "want": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "want": [
+        [
+          1
+        ]
+      ]
+    }
+  ]
+}

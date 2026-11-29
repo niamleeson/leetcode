@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "A positive asteroid moving right meets a negative asteroid moving left. Return the survivors of just this pair in order. Equal sizes destroy both.\n\n**Examples**\n\n```text\nright_mover = 4\nleft_mover = -7\nOutput = [-7]\n```\n\n```text\nright_mover = 5\nleft_mover = -5\nOutput = []\n```\n\n```text\nright_mover = 6\nleft_mover = -2\nOutput = [6]\n```",
+  "solutions": [
+    {
+      "title": "Resolve one head-on collision",
+      "intuition": "The signs tell the directions, while magnitudes determine which body survives a head-on collision.",
+      "approach": "Compare the sizes of the two approaching asteroids. If tied, return no survivors.",
+      "hints": [
+        "Compare absolute sizes only after confirming the pair approaches."
+      ],
+      "code": "function solve(rightMover, leftMover) {\n    if (rightMover > -leftMover) {\n        return [rightMover];\n    }\n    if (rightMover < -leftMover) {\n        return [leftMover];\n    }\n    return [];\n}",
+      "pythonCode": "def solve(right_mover, left_mover):\n    if right_mover > -left_mover:\n        return [right_mover]\n    if right_mover < -left_mover:\n        return [left_mover]\n    return []",
+      "englishPseudocode": {
+        "javascript": "FUNCTION resolve one head-on collision\n    Compare the sizes of the two approaching asteroids\n    If the right mover is larger, keep it alone\n    If the left mover is larger, keep it alone\n    If tied, return no survivors",
+        "python": "FUNCTION resolve one head-on collision\n    Compare the sizes of the two approaching asteroids\n    If the right mover is larger, keep it alone\n    If the left mover is larger, keep it alone\n    If tied, return no survivors"
+      },
+      "walkthrough": "A right-moving 4 meets a left-moving −7.\nSizes are 4 and 7, so the left-moving asteroid survives.\nReturn [−7].",
+      "pythonWalkthrough": "A right-moving 4 meets a left-moving −7.\nSizes are 4 and 7, so the left-moving asteroid survives.\nReturn [−7].",
+      "explanation": "In a longer line, a surviving left mover may collide again with a previous right mover. A survivor stack exposes that next neighbor.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "right_mover = 4\nleft_mover = -7\nOutput = [-7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        -7
+      ],
+      "want": [
+        -7
+      ]
+    },
+    {
+      "args": [
+        5,
+        -5
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        6,
+        -2
+      ],
+      "want": [
+        6
+      ]
+    }
+  ]
+}

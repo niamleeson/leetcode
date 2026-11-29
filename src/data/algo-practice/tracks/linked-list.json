@@ -1,0 +1,232 @@
+{
+  "chapters": [
+    {
+      "title": "Follow and change links",
+      "bridge": "Use node numbers as references. Two nodes may contain the same value while their numbers still identify different places.",
+      "steps": [
+        {
+          "slug": "follow-one-link",
+          "title": "Follow one link",
+          "number": "1",
+          "source": "linked-list--follow-one-link"
+        },
+        {
+          "slug": "read-a-chain-until-it-ends",
+          "title": "Read a chain until it ends",
+          "number": "2",
+          "source": "linked-list--read-a-chain-until-it-ends"
+        },
+        {
+          "slug": "reverse-one-arrow-without-losing-the-rest",
+          "title": "Reverse one arrow without losing the rest",
+          "number": "3",
+          "source": "linked-list--reverse-one-arrow-without-losing-the-rest"
+        },
+        {
+          "slug": "leetcode-206",
+          "title": "Reverse Linked List",
+          "number": "#206",
+          "problemId": 206
+        },
+        {
+          "slug": "choose-the-next-merge-node",
+          "title": "Choose the next merge node",
+          "number": "4",
+          "source": "linked-list--choose-the-next-merge-node"
+        },
+        {
+          "slug": "leetcode-21",
+          "title": "Merge Two Sorted Lists",
+          "number": "#21",
+          "problemId": 21
+        }
+      ]
+    },
+    {
+      "title": "Two walkers and bounded reversals",
+      "bridge": "Change how far each walker moves before asking it to find a gap, a cycle, or a reversal boundary.",
+      "steps": [
+        {
+          "slug": "move-one-walker-twice",
+          "title": "Move one walker twice",
+          "number": "5",
+          "source": "linked-list--move-one-walker-twice"
+        },
+        {
+          "slug": "leetcode-141",
+          "title": "Linked List Cycle",
+          "number": "#141",
+          "problemId": 141
+        },
+        {
+          "slug": "interpret-array-values-as-successor-links",
+          "title": "Interpret array values as successor links",
+          "number": "6",
+          "source": "linked-list--interpret-array-values-as-successor-links"
+        },
+        {
+          "slug": "find-the-entrance-after-two-walkers-meet",
+          "title": "Find the entrance after two walkers meet",
+          "number": "7",
+          "source": "linked-list--find-the-entrance-after-two-walkers-meet"
+        },
+        {
+          "slug": "leetcode-287",
+          "title": "Find The Duplicate Number",
+          "number": "#287",
+          "problemId": 287
+        },
+        {
+          "slug": "preserve-a-fixed-gap",
+          "title": "Preserve a fixed gap",
+          "number": "8",
+          "source": "linked-list--preserve-a-fixed-gap"
+        },
+        {
+          "slug": "bypass-the-node-after-a-predecessor",
+          "title": "Bypass the node after a predecessor",
+          "number": "9",
+          "source": "linked-list--bypass-the-node-after-a-predecessor"
+        },
+        {
+          "slug": "leetcode-19",
+          "title": "Remove Nth Node From End of List",
+          "number": "#19",
+          "problemId": 19
+        },
+        {
+          "slug": "reconnect-a-reversed-segment",
+          "title": "Reconnect a reversed segment",
+          "number": "10",
+          "source": "linked-list--reconnect-a-reversed-segment"
+        },
+        {
+          "slug": "leetcode-92",
+          "title": "Reverse Linked List II",
+          "number": "#92",
+          "problemId": 92
+        },
+        {
+          "slug": "check-whether-a-full-group-remains",
+          "title": "Check whether a full group remains",
+          "number": "11",
+          "source": "linked-list--check-whether-a-full-group-remains"
+        },
+        {
+          "slug": "leetcode-25",
+          "title": "Reverse Nodes In K Group",
+          "number": "#25",
+          "problemId": 25
+        },
+        {
+          "slug": "weave-two-short-chains",
+          "title": "Weave two short chains",
+          "number": "12",
+          "source": "linked-list--weave-two-short-chains"
+        },
+        {
+          "slug": "leetcode-143",
+          "title": "Reorder List",
+          "number": "#143",
+          "problemId": 143
+        }
+      ]
+    },
+    {
+      "title": "Carry, copy, and merge more lists",
+      "bridge": "Isolate the extra state that ordinary traversal is missing: a digit carry, another node identity, or another list head.",
+      "steps": [
+        {
+          "slug": "add-one-digit-column",
+          "title": "Add one digit column",
+          "number": "13",
+          "source": "linked-list--add-one-digit-column"
+        },
+        {
+          "slug": "leetcode-2",
+          "title": "Add Two Numbers",
+          "number": "#2",
+          "problemId": 2
+        },
+        {
+          "slug": "translate-a-random-link-to-its-copy",
+          "title": "Translate a random link to its copy",
+          "number": "14",
+          "source": "linked-list--translate-a-random-link-to-its-copy"
+        },
+        {
+          "slug": "leetcode-138",
+          "title": "Copy List With Random Pointer",
+          "number": "#138",
+          "problemId": 138
+        },
+        {
+          "slug": "choose-among-several-live-heads",
+          "title": "Choose among several live heads",
+          "number": "15",
+          "source": "linked-list--choose-among-several-live-heads"
+        },
+        {
+          "slug": "leetcode-23",
+          "title": "Merge K Sorted Lists",
+          "number": "#23",
+          "problemId": 23
+        }
+      ]
+    },
+    {
+      "title": "Queue and cache operations",
+      "bridge": "Build the local queue and eviction operations before combining them into a full data structure.",
+      "steps": [
+        {
+          "slug": "wrap-the-queue-s-insertion-slot",
+          "title": "Wrap the queue’s insertion slot",
+          "number": "16",
+          "source": "linked-list--wrap-the-queue-s-insertion-slot"
+        },
+        {
+          "slug": "leetcode-622",
+          "title": "Design Circular Queue",
+          "number": "#622",
+          "problemId": 622
+        },
+        {
+          "slug": "detach-a-node-between-two-sentinels",
+          "title": "Detach a node between two sentinels",
+          "number": "17",
+          "source": "linked-list--detach-a-node-between-two-sentinels"
+        },
+        {
+          "slug": "make-a-cache-key-most-recent",
+          "title": "Make a cache key most recent",
+          "number": "18",
+          "source": "linked-list--make-a-cache-key-most-recent"
+        },
+        {
+          "slug": "leetcode-146",
+          "title": "LRU Cache",
+          "number": "#146",
+          "problemId": 146
+        },
+        {
+          "slug": "break-an-eviction-tie-by-recency",
+          "title": "Break an eviction tie by recency",
+          "number": "19",
+          "source": "linked-list--break-an-eviction-tie-by-recency"
+        },
+        {
+          "slug": "move-a-key-into-its-next-frequency-group",
+          "title": "Move a key into its next frequency group",
+          "number": "20",
+          "source": "linked-list--move-a-key-into-its-next-frequency-group"
+        },
+        {
+          "slug": "leetcode-460",
+          "title": "LFU Cache",
+          "number": "#460",
+          "problemId": 460
+        }
+      ]
+    }
+  ]
+}

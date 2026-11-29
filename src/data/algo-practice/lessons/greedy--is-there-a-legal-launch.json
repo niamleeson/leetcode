@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A landing is open or blocked. The number of reachable launch points in its allowed distance window is already known. Decide if this landing is reachable.\n\n**Examples**\n\n```text\nopen = true\nlaunches = 2\nOutput = true\n```\n\n```text\nopen = false\nlaunches = 2\nOutput = false\n```\n\n```text\nopen = true\nlaunches = 0\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Is there a legal launch?",
+      "intuition": "A legal jump needs both a usable source and an open destination.",
+      "approach": "Check that the destination is open. Return whether it also has at least one reachable launch point.",
+      "hints": [
+        "Each launch in the count already satisfies the distance rules."
+      ],
+      "code": "function solve(open, launches) {\n    return open && launches > 0;\n}",
+      "pythonCode": "def solve(open, launches):\n    return open and launches > 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Is there a legal launch?\n    Check that the destination is open.\n    Return whether it also has at least one reachable launch point.",
+        "python": "FUNCTION Is there a legal launch?\n    Check that the destination is open.\n    Return whether it also has at least one reachable launch point."
+      },
+      "walkthrough": "An open landing with two eligible launches is reachable.\nBlocking that landing rules out both jumps.",
+      "pythonWalkthrough": "An open landing with two eligible launches is reachable.\nBlocking that landing rules out both jumps.",
+      "explanation": "A sliding count of reachable sources handles holes in the array that a single farthest index would hide.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "open = true\nlaunches = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        true,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        false,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        true,
+        0
+      ],
+      "want": false
+    }
+  ]
+}

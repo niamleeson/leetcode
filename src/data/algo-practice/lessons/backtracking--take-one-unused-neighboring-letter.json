@@ -1,0 +1,74 @@
+{
+  "descriptionMarkdown": "From a current cell, return every neighboring cell with the requested letter that is absent from the path. Check up, down, left, and right in that order.\n\n**Examples**\n\n```text\nboard = [\"AB\", \"BA\"]\nrow = 0\ncol = 0\ntarget = \"B\"\npath = [[0, 0], [1, 0]]\nOutput = [[0, 1]]\n```\n\n```text\nboard = [\"A\"]\nrow = 0\ncol = 0\ntarget = \"A\"\npath = [[0, 0]]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Take one unused neighboring letter",
+      "intuition": "A next letter has three conditions: stay on the board, match the next character, and avoid every cell on this path.",
+      "approach": "Mark the supplied path and try each one-cell move, collecting matching unused coordinates.",
+      "hints": [
+        "Are two copies of the same letter necessarily the same cell?"
+      ],
+      "code": "function solve(board, row, col, target, path) {\n    const used = new Set(path.map(cell => cell.join(\",\")));\n    const choices = [];\n    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {\n        const r = row + dr, c = col + dc;\n        if (r < 0 || c < 0 || r >= board.length || c >= board[0].length) continue;\n        if (board[r][c] === target && !used.has([r,c].join(\",\"))) choices.push([r,c]);\n    }\n    return choices;\n}",
+      "pythonCode": "def solve(board, row, col, target, path):\n    used = {tuple(cell) for cell in path}\n    choices = []\n    for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:\n        r, c = row + dr, col + dc\n        if not (0 <= r < len(board) and 0 <= c < len(board[0])):\n            continue\n        if board[r][c] == target and (r,c) not in used:\n            choices.append([r,c])\n    return choices",
+      "englishPseudocode": {
+        "javascript": "FUNCTION take one unused neighboring letter\n    Mark the cells already in this path\n    Try each of the four neighbors:\n        Skip positions outside the board\n        Keep matching letters on unused cells\n    Return the legal coordinates",
+        "python": "FUNCTION take one unused neighboring letter\n    Mark the cells already in this path\n    Try each of the four neighbors:\n        Skip positions outside the board\n        Keep matching letters on unused cells\n    Return the legal coordinates"
+      },
+      "walkthrough": "Board [\"AB\",\"BA\"], start [0,0], target B, path [[0,0],[1,0]].\nUp and left leave the board.\nDown is B but already used.\nRight is an unused B at [0,1].\nReturn [[0,1]].",
+      "pythonWalkthrough": "Board [\"AB\",\"BA\"], start [0,0], target B, path [[0,0],[1,0]].\nUp and left leave the board.\nDown is B but already used.\nRight is an unused B at [0,1].\nReturn [[0,1]].",
+      "explanation": "Different paths can reuse the same letter cell in separate attempts. Only the path currently being extended excludes it.",
+      "timeComplexity": "O(P + 1)",
+      "spaceComplexity": "O(P + 1)",
+      "variables": {
+        "P": "number of cells in the given path"
+      },
+      "example": "board = [\"AB\", \"BA\"]\nrow = 0\ncol = 0\ntarget = \"B\"\npath = [[0, 0], [1, 0]]\nOutput = [[0, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "AB",
+          "BA"
+        ],
+        0,
+        0,
+        "B",
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "want": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "A"
+        ],
+        0,
+        0,
+        "A",
+        [
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "A hash table bucket contains distinct [integer key, integer value] pairs. Return the value for target or −1 if the key is absent. Stored values are nonnegative.\n\n**Examples**\n\n```text\npairs = [[2, 40], [7, 90]]\ntarget = 7\nOutput = 90\n```\n\n```text\npairs = [[7, 0]]\ntarget = 2\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Search one collision bucket",
+      "intuition": "Different keys may land in the same bucket. Compare the original keys to choose the right pair.",
+      "approach": "Visit each key and value in the shared bucket. Return minus one after exhausting the bucket.",
+      "hints": [
+        "A bucket address narrows the search. Which field identifies the entry?"
+      ],
+      "code": "function solve(pairs, target) {\n    for (const [key, value] of pairs) {\n        if (key === target) {\n            return value;\n        }\n    }\n    return -1;\n}",
+      "pythonCode": "def solve(pairs, target):\n    for key, value in pairs:\n        if key == target:\n            return value\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION search one collision bucket\n    Visit each key and value in the shared bucket\n        If its key matches the target, return its value\n    Return minus one after exhausting the bucket",
+        "python": "FUNCTION search one collision bucket\n    Visit each key and value in the shared bucket\n        If its key matches the target, return its value\n    Return minus one after exhausting the bucket"
+      },
+      "walkthrough": "The bucket starts with [2, 40]. Its key 2 differs from target 7.\nThe next pair is [7, 90]. Its key matches.\nReturn 90.",
+      "pythonWalkthrough": "The bucket starts with [2, 40]. Its key 2 differs from target 7.\nThe next pair is [7, 90]. Its key matches.\nReturn 90.",
+      "explanation": "A lookup remains correct even when the hash function gives two different keys the same bucket address.",
+      "timeComplexity": "O(B)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "B": "Number of stored pairs in this bucket."
+      },
+      "example": "pairs = [[2, 40], [7, 90]]\ntarget = 7\nOutput = 90"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            40
+          ],
+          [
+            7,
+            90
+          ]
+        ],
+        7
+      ],
+      "want": 90
+    },
+    {
+      "args": [
+        [
+          [
+            7,
+            0
+          ]
+        ],
+        2
+      ],
+      "want": -1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Given nonnegative integers x and guess, decide whether the square of guess fits within x.\n\n**Examples**\n\n```text\nx = 15\nguess = 3\nOutput = true\n```\n\n```text\nx = 15\nguess = 4\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Check one square-root candidate",
+      "intuition": "As the nonnegative side grows, square area never decreases.",
+      "approach": "Compare the square of the proposed side with the allowed area.",
+      "hints": [
+        "Picture a square with the guessed side length."
+      ],
+      "code": "function solve(x, guess) {\n    return guess * guess <= x;\n}",
+      "pythonCode": "def solve(x, guess):\n    return guess * guess <= x",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test a possible integer square root\n    Find the area of a square whose side is the guess\n    Return whether its area fits within the limit",
+        "python": "FUNCTION test a possible integer square root\n    Find the area of a square whose side is the guess\n    Return whether its area fits within the limit"
+      },
+      "walkthrough": "1. With x = 15 and guess = 3, the square covers 9.\n2. Nine fits inside 15. Return true.",
+      "pythonWalkthrough": "1. With x = 15 and guess = 3, the square covers 9.\n2. Nine fits inside 15. Return true.",
+      "explanation": "A passing guess may still be smaller than the greatest possible whole-number side.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "x = 15\nguess = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        15,
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        15,
+        4
+      ],
+      "want": false
+    }
+  ]
+}

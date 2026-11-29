@@ -24,7 +24,7 @@ function initialProgram(problem: LogicProblem): BuilderProgram {
   return empty;
 }
 
-export default function LogicEditor({ problem }: { problem: LogicProblem }) {
+export default function LogicEditor({ problem, backUrl }: { problem: LogicProblem; backUrl?: string }) {
   const [program, setProgram] = useState(() => initialProgram(problem));
   const [history, setHistory] = useState<BuilderProgram[]>([]);
   const [future, setFuture] = useState<BuilderProgram[]>([]);
@@ -133,7 +133,7 @@ export default function LogicEditor({ problem }: { problem: LogicProblem }) {
   const sourceLineFor = (index: number) => assembly.lines.findIndex(location => location?.unitId === unit.id && location.lineId === unit.lines[index].id) + 1;
 
   return <div className="logic-editor">
-    <header className="logic-heading"><div><Link to="/practice">← Practice problems</Link><h1>{problem.title}</h1><div className="logic-heading-meta">#{problem.id} · {problem.difficulty} · Python</div></div><span className="logic-save" role="status">{saved ? 'Draft saved on this device' : 'Draft could not save'}</span></header>
+    <header className="logic-heading"><div><Link to={backUrl ?? '/practice'}>← {backUrl ? 'Problem and solution' : 'Practice problems'}</Link><h1>{problem.title}</h1><div className="logic-heading-meta">#{problem.id} · {problem.difficulty} · Python</div></div><span className="logic-save" role="status">{saved ? 'Draft saved on this device' : 'Draft could not save'}</span></header>
     <details className="logic-question" open><summary>Problem & examples</summary><div className="logic-question-content"><p>{problem.description}</p>{problem.examples.slice(0, 2).map((example, i) => <CopyableBlock text={`${example.name}\nInput: ${display(example.input)}${example.operations ? `\nOperations: ${display(example.operations)}` : ''}\nExpected: ${display(example.expected)}`} key={i}><pre>{example.name}{'\n'}Input: {display(example.input)}{example.operations && `\nOperations: ${display(example.operations)}`}{'\n'}Expected: {display(example.expected)}</pre></CopyableBlock>)}</div></details>
     <div className="logic-workspace">
       <section className="logic-code-panel" aria-label="Your Python code">

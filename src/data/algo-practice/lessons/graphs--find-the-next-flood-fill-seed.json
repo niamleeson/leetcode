@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "The grid uses 1 for fresh land, 2 for already visited land and 0 for water. Return the first fresh cell in row-major order or an empty list.\n\n**Examples**\n\n```text\ngrid = [[2, 2, 0], [0, 0, 1]]\nOutput = [1, 2]\n```\n\n```text\ngrid = [[2, 0]]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Find the next flood-fill seed",
+      "intuition": "After a complete flood fill, any remaining fresh land belongs to a different island.",
+      "approach": "Scan rows from top to bottom and columns from left to right for fresh land.",
+      "hints": [
+        "Which cell value can begin a new island?"
+      ],
+      "code": "function solve(grid) {\n    for (let r = 0; r < grid.length; r++) {\n        for (let c = 0; c < grid[r].length; c++) {\n            if (grid[r][c] === 1) return [r, c];\n        }\n    }\n    return [];\n}",
+      "pythonCode": "def solve(grid):\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row):\n            if cell == 1:\n                return [r, c]\n    return []",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the next flood-fill seed\n    Inspect each row from the top\n        Inspect its cells from the left\n            Return the coordinates of the first fresh land cell\n    Return an empty list after checking the whole grid",
+        "python": "FUNCTION find the next flood-fill seed\n    Inspect each row from the top\n        Inspect its cells from the left\n            Return the coordinates of the first fresh land cell\n    Return an empty list after checking the whole grid"
+      },
+      "walkthrough": "Grid [[2,2,0],[0,0,1]].\nSkip the filled island and the water.\nThe first remaining land is [1,2].",
+      "pythonWalkthrough": "Grid [[2,2,0],[0,0,1]].\nSkip the filled island and the water.\nThe first remaining land is [1,2].",
+      "explanation": "In the full island counter, continue scanning once after each flood and increment the count once per new seed.",
+      "timeComplexity": "O(R × C)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "R": "number of rows",
+        "C": "number of columns"
+      },
+      "example": "grid = [[2, 2, 0], [0, 0, 1]]\nOutput = [1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "want": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

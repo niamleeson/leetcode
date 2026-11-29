@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Given earlier distinct integers, a new value, and a target sum, return the index of the earlier value that pairs with the new value, or −1.\n\n**Examples**\n\n```text\nearlier = [6, 4]\nvalue = 5\ntarget = 9\nOutput = 1\n```\n\n```text\nearlier = [4]\nvalue = 3\ntarget = 9\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Find the earlier partner",
+      "intuition": "Once one addend is fixed, there is only one value to look for.",
+      "approach": "Find the partner that completes the target. Return minus one if no partner occurred.",
+      "hints": [
+        "What must be added to the current value to reach the target?"
+      ],
+      "code": "function solve(earlier, value, target) {\n    const needed = target - value;\n    for (let i = 0; i < earlier.length; i++) {\n        if (earlier[i] === needed) {\n            return i;\n        }\n    }\n    return -1;\n}",
+      "pythonCode": "def solve(earlier, value, target):\n    needed = target - value\n    for i in range(len(earlier)):\n        if earlier[i] == needed:\n            return i\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the earlier partner\n    Find the partner that completes the target\n    For each earlier position:\n        If it holds that partner, return the position\n    Return minus one if no partner occurred",
+        "python": "FUNCTION find the earlier partner\n    Find the partner that completes the target\n    For each earlier position:\n        If it holds that partner, return the position\n    Return minus one if no partner occurred"
+      },
+      "walkthrough": "The new value is 5 and the target is 9, so look for 4.\nIndex 0 contains 6. Index 1 contains 4.\nReturn 1.",
+      "pythonWalkthrough": "The new value is 5 and the target is 9, so look for 4.\nIndex 0 contains 6. Index 1 contains 4.\nReturn 1.",
+      "explanation": "The current position cannot pair with itself because the search covers only earlier entries. Saving earlier indices by value makes repeated searches cheaper.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of earlier values."
+      },
+      "example": "earlier = [6, 4]\nvalue = 5\ntarget = 9\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          6,
+          4
+        ],
+        5,
+        9
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        3,
+        9
+      ],
+      "want": -1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A child must get at least left candies to satisfy the neighbor on the left and at least right candies to satisfy the neighbor on the right. Return the minimum that meets both requirements.\n\n**Examples**\n\n```text\nleft = 3\nright = 2\nOutput = 3\n```\n\n```text\nleft = 1\nright = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Meet both candy requirements",
+      "intuition": "Both directions place a lower bound on the same count.",
+      "approach": "Compare the two required amounts. Return the larger minimum.",
+      "hints": [
+        "Two lower bounds combine by taking the stricter one."
+      ],
+      "code": "function solve(left, right) {\n    return Math.max(left, right);\n}",
+      "pythonCode": "def solve(left, right):\n    return max(left, right)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Meet both candy requirements\n    Compare the two required amounts.\n    Return the larger minimum.",
+        "python": "FUNCTION Meet both candy requirements\n    Compare the two required amounts.\n    Return the larger minimum."
+      },
+      "walkthrough": "The left neighbor requires three candies here.\nThe right requires two. Three satisfies both.",
+      "pythonWalkthrough": "The left neighbor requires three candies here.\nThe right requires two. Three satisfies both.",
+      "explanation": "Assigning the maximum at each child meets both neighbor comparisons with the least possible total.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 3\nright = 2\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        1,
+        4
+      ],
+      "want": 4
+    }
+  ]
+}

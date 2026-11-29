@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Each child gives [best when skipped,best when taken]. Given a parent value and both child summaries, return the same summary for the parent. Adjacent nodes cannot both be taken.\n\n**Examples**\n\n```text\nvalue = 4\nleft = [0, 3]\nright = [0, 2]\nOutput = [5, 4]\n```\n\n```text\nvalue = 3\nleft = [0, 0]\nright = [0, 0]\nOutput = [0, 3]\n```",
+  "solutions": [
+    {
+      "title": "Compare taking or skipping a tree node",
+      "intuition": "The parent decision restricts only its immediate children.",
+      "approach": "Calculate one total for each possible decision at the parent.",
+      "hints": [
+        "Keep both outcomes because the grandparent may forbid taking this node."
+      ],
+      "code": "function solve(value, left, right) {\n    let skip = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);\n    let take = (value + left[0]) + right[0];\n    return [skip, take];\n}",
+      "pythonCode": "def solve(value, left, right):\n    skip = max(left[0],left[1]) + max(right[0],right[1])\n    take = value + left[0] + right[0]\n    return [skip,take]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION combine two robbery summaries\n    If skipping the parent, choose each child’s better outcome independently\n    If taking the parent, require both children to be skipped\n    Return both totals for the next ancestor",
+        "python": "FUNCTION combine two robbery summaries\n    If skipping the parent, choose each child’s better outcome independently\n    If taking the parent, require both children to be skipped\n    Return both totals for the next ancestor"
+      },
+      "walkthrough": "1. For value 4, left [0,3], right [0,2], skipping gives 3 + 2 = 5.\n2. Taking gives 4 + 0 + 0 = 4.\n3. Return [5,4].",
+      "pythonWalkthrough": "1. For value 4, left [0,3], right [0,2], skipping gives 3 + 2 = 5.\n2. Taking gives 4 + 0 + 0 = 4.\n3. Return [5,4].",
+      "explanation": "At the tree root either decision is allowed, so select the better final total.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 4\nleft = [0, 3]\nright = [0, 2]\nOutput = [5, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "want": [
+        5,
+        4
+      ]
+    },
+    {
+      "args": [
+        3,
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "want": [
+        0,
+        3
+      ]
+    }
+  ]
+}

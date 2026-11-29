@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A covering window holds have copies of its outgoing letter. The target needs need copies, possibly zero. Assume have is positive and already at least need. Return whether removing that copy breaks coverage.\n\n**Examples**\n\n```text\nhave = 2\nneed = 2\nOutput = true\n```\n\n```text\nhave = 3\nneed = 2\nOutput = false\n```\n\n```text\nhave = 1\nneed = 0\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Know when a left removal loses coverage",
+      "intuition": "A redundant copy may leave a covering window safely. Its final required copy cannot.",
+      "approach": "Remove one occurrence in thought.",
+      "hints": [
+        "Can an unrequested letter ever prevent shrinking?"
+      ],
+      "code": "function solve(have, need) {\n    return have - 1 < need;\n}",
+      "pythonCode": "def solve(have, need):\n    return have - 1 < need",
+      "englishPseudocode": {
+        "javascript": "FUNCTION know when a left removal loses coverage\n    Remove one occurrence in thought\n    Return whether the remaining count falls below what the target requires",
+        "python": "FUNCTION know when a left removal loses coverage\n    Remove one occurrence in thought\n    Return whether the remaining count falls below what the target requires"
+      },
+      "walkthrough": "The window has 2 copies of B and needs both.\nDropping the left B leaves 1, below the requirement of 2.\nReturn true.",
+      "pythonWalkthrough": "The window has 2 copies of B and needs both.\nDropping the left B leaves 1, below the requirement of 2.\nReturn true.",
+      "explanation": "Expanding finds coverage and shrinking removes surplus. The final covering window before a threshold breaks is the shortest for that right edge.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "have = 2\nneed = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "want": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Two grid points each contain [x,y]. Return the length of a shortest route using horizontal and vertical moves only.\n\n**Examples**\n\n```text\na = [1, 5]\nb = [4, 1]\nOutput = 7\n```\n\n```text\na = [2, 2]\nb = [2, 2]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Price a Manhattan connection",
+      "intuition": "Horizontal and vertical distances must both be covered and can be traveled independently.",
+      "approach": "Add the absolute change in each coordinate.",
+      "hints": [
+        "Which movements can change the x coordinate?"
+      ],
+      "code": "function solve(a, b) {\n    return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);\n}",
+      "pythonCode": "def solve(a, b):\n    return abs(a[0] - b[0]) + abs(a[1] - b[1])",
+      "englishPseudocode": {
+        "javascript": "FUNCTION price a Manhattan connection\n    Count the required horizontal steps\n    Count the required vertical steps\n    Return the sum of both distances",
+        "python": "FUNCTION price a Manhattan connection\n    Count the required horizontal steps\n    Count the required vertical steps\n    Return the sum of both distances"
+      },
+      "walkthrough": "Points [1,5] and [4,1] need 3 horizontal steps and 4 vertical steps.\nReturn 7.",
+      "pythonWalkthrough": "Points [1,5] and [4,1] need 3 horizontal steps and 4 vertical steps.\nReturn 7.",
+      "explanation": "A point-connection problem uses this distance as the edge weight between two points.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = [1, 5]\nb = [4, 1]\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

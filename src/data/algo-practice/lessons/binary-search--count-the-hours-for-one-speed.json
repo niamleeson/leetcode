@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Piles are eaten separately. At most speed bananas from one pile can be eaten in an hour. Given positive pile sizes and a positive speed, return the total hours.\n\n**Examples**\n\n```text\npiles = [4, 6]\nspeed = 3\nOutput = 4\n```\n\n```text\npiles = [1, 1]\nspeed = 9\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Count the hours for one speed",
+      "intuition": "Every unfinished pile needs its own final hour.",
+      "approach": "Round the hours for each pile upward, then add them.",
+      "hints": [
+        "Can unused time from a small pile carry into another pile?"
+      ],
+      "code": "function solve(piles, speed) {\n    let hours = 0;\n    for (const pile of piles) {\n        hours += Math.floor(((pile + speed) - 1) / (speed));\n    }\n    return hours;\n}",
+      "pythonCode": "def solve(piles, speed):\n    hours = 0\n    for pile in piles:\n        hours += (pile + speed - 1) // speed\n    return hours",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure one eating speed\n    Start with no hours used\n    For each pile:\n        Count full hours and one extra hour for any leftovers\n    Return the total across all piles",
+        "python": "FUNCTION measure one eating speed\n    Start with no hours used\n    For each pile:\n        Count full hours and one extra hour for any leftovers\n    Return the total across all piles"
+      },
+      "walkthrough": "1. At speed 3, a pile of 4 needs two hours.\n2. A separate pile of 6 needs two more.\n3. Return 4 hours.",
+      "pythonWalkthrough": "1. At speed 3, a pile of 4 needs two hours.\n2. A separate pile of 6 needs two more.\n3. Return 4 hours.",
+      "explanation": "Increasing the speed never makes a pile take longer. That makes this count a feasibility test for a search over speeds.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of input elements."
+      },
+      "example": "piles = [4, 6]\nspeed = 3\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          6
+        ],
+        3
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        [
+          1,
+          1
+        ],
+        9
+      ],
+      "want": 2
+    }
+  ]
+}

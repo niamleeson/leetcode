@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Given child heights measured in nodes, return the number of edges in the longest path through their parent, including a parent-to-descendant path if one side is empty.\n\n**Examples**\n\n```text\nleft = 2\nright = 3\nOutput = 5\n```\n\n```text\nleft = 0\nright = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Measure a path through the parent",
+      "intuition": "Each node on a child chain contributes one edge when the chain is measured from its parent.",
+      "approach": "Add the lengths of the left and right arms.",
+      "hints": [
+        "Compare a one-leaf child with a height of one."
+      ],
+      "code": "function solve(left, right) {\n    return left + right;\n}",
+      "pythonCode": "def solve(left, right):\n    return left + right",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure a path through the parent\n    Count edges from the parent down the deepest left branch\n    Count edges from the parent down the deepest right branch\n    Join the two counts",
+        "python": "FUNCTION measure a path through the parent\n    Count edges from the parent down the deepest left branch\n    Count edges from the parent down the deepest right branch\n    Join the two counts"
+      },
+      "walkthrough": "1. Left height 2 gives two edges down from the root.\n2. Right height 3 gives three more.\n3. A path crossing the root has 5 edges.",
+      "pythonWalkthrough": "1. Left height 2 gives two edges down from the root.\n2. Right height 3 gives three more.\n3. A path crossing the root has 5 edges.",
+      "explanation": "The tree diameter may cross a lower ancestor, so compare this candidate at every node.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 2\nright = 3\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

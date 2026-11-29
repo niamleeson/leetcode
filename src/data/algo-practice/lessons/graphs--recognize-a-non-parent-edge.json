@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "During DFS of a simple undirected graph, the current vertex has these neighbors, its parent, and a list of previously visited vertices. Return whether any visited neighbor is different from the parent.\n\n**Examples**\n\n```text\nneighbors = [1, 3, 0]\nparent = 1\nvisited = [0, 1, 2]\nOutput = true\n```\n\n```text\nneighbors = [1, 3]\nparent = 1\nvisited = [0, 1, 2]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Recognize a non-parent edge",
+      "intuition": "An undirected edge points back toward the parent as well. A visited neighbor reached by a different edge closes a cycle in DFS.",
+      "approach": "Ignore the edge to the parent when looking for an already visited neighbor.",
+      "hints": [
+        "Why does seeing the parent again happen in an ordinary tree?"
+      ],
+      "code": "function solve(neighbors, parent, visited) {\n    const seen = new Set(visited);\n    return neighbors.some(v => v !== parent && seen.has(v));\n}",
+      "pythonCode": "def solve(neighbors, parent, visited):\n    seen = set(visited)\n    return any(v != parent and v in seen for v in neighbors)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recognize a non-parent edge\n    Remember the previously visited vertices\n    For each neighbor:\n        Return true if it was visited and differs from the parent\n    Return false if no neighbor meets both conditions",
+        "python": "FUNCTION recognize a non-parent edge\n    Remember the previously visited vertices\n    For each neighbor:\n        Return true if it was visited and differs from the parent\n    Return false if no neighbor meets both conditions"
+      },
+      "walkthrough": "Neighbors [1,3,0], parent 1, visited [0,1,2].\nIgnore 1, skip unseen 3, then recognize the edge back to 0.\nReturn true.",
+      "pythonWalkthrough": "Neighbors [1,3,0], parent 1, visited [0,1,2].\nIgnore 1, skip unseen 3, then recognize the edge back to 0.\nReturn true.",
+      "explanation": "A tree must also be connected. Starting one search and checking how many vertices it reaches tests that separate requirement.",
+      "timeComplexity": "O(D + V)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "D": "number of neighbors",
+        "V": "number of visited vertices"
+      },
+      "example": "neighbors = [1, 3, 0]\nparent = 1\nvisited = [0, 1, 2]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          0
+        ],
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "want": false
+    }
+  ]
+}

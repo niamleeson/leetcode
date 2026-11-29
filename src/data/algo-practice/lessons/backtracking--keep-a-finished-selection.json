@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Save a copy of a supplied selection, remove its last choice from the working selection, and return [saved, working]. Assume the selection contains at least one item.\n\n**Examples**\n\n```text\npath = [2, 4]\nOutput = [[2, 4], [2]]\n```\n\n```text\npath = [7]\nOutput = [[7], []]\n```",
+  "solutions": [
+    {
+      "title": "Keep a finished selection",
+      "intuition": "A finished answer must survive later edits to the working path.",
+      "approach": "Copy the working list before undoing the last choice. Return both lists so the effect is visible.",
+      "hints": [
+        "Which of the two lists will be changed?"
+      ],
+      "code": "function solve(path) {\n    const working = [...path];\n    const saved = [...working];\n    working.pop();\n    return [saved, working];\n}",
+      "pythonCode": "def solve(path):\n    working = path.copy()\n    saved = working.copy()\n    working.pop()\n    return [saved, working]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep a finished selection\n    Copy the selection into a working path\n    Save a separate copy as one finished answer\n    Undo the latest working choice and return both lists",
+        "python": "FUNCTION keep a finished selection\n    Copy the selection into a working path\n    Save a separate copy as one finished answer\n    Undo the latest working choice and return both lists"
+      },
+      "walkthrough": "Working [2,4] becomes the saved [2,4].\nRemoving the 4 from working leaves [2].\nReturn [[2,4],[2]].",
+      "pythonWalkthrough": "Working [2,4] becomes the saved [2,4].\nRemoving the 4 from working leaves [2].\nReturn [[2,4],[2]].",
+      "explanation": "A saved reference alone would show the removal in both lists.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of selected items"
+      },
+      "example": "path = [2, 4]\nOutput = [[2, 4], [2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4
+        ]
+      ],
+      "want": [
+        [
+          2,
+          4
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "want": [
+        [
+          7
+        ],
+        []
+      ]
+    }
+  ]
+}

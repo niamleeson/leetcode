@@ -1,0 +1,77 @@
+{
+  "descriptionMarkdown": "Given strictly increasing integers, valid distinct endpoints left and right, and a target, make one pair-search decision. Return the endpoints unchanged on an exact match. Otherwise move only the endpoint that the sum rules out.\n\n**Examples**\n\n```text\nnums = [1, 3, 8, 12]\nleft = 0\nright = 3\ntarget = 15\nOutput = [1, 3]\n```\n\n```text\nnums = [1, 3, 8, 12]\nleft = 0\nright = 3\ntarget = 8\nOutput = [0, 2]\n```\n\n```text\nnums = [1, 3]\nleft = 0\nright = 1\ntarget = 4\nOutput = [0, 1]\n```",
+  "solutions": [
+    {
+      "title": "Move one sorted pair pointer",
+      "intuition": "A low sum already uses the largest partner available for the left endpoint. A high sum already uses the smallest partner available for the right endpoint.",
+      "approach": "Add the two endpoint values. Keep both on a match and return the resulting endpoints.",
+      "hints": [
+        "If the sum is too small, would a smaller right partner help?"
+      ],
+      "code": "function solve(nums, left, right, target) {\n    const total = nums[left] + nums[right];\n    if (total < target) {\n        left += 1;\n    } else {\n        if (total > target) {\n            right -= 1;\n        }\n    }\n    return [left, right];\n}",
+      "pythonCode": "def solve(nums, left, right, target):\n    total = nums[left] + nums[right]\n    if total < target:\n        left += 1\n    elif total > target:\n        right -= 1\n    return [left, right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION move one sorted pair pointer\n    Add the two endpoint values\n    If the pair falls short, discard the left endpoint\n    If the pair overshoots, discard the right endpoint\n    Keep both on a match and return the resulting endpoints",
+        "python": "FUNCTION move one sorted pair pointer\n    Add the two endpoint values\n    If the pair falls short, discard the left endpoint\n    If the pair overshoots, discard the right endpoint\n    Keep both on a match and return the resulting endpoints"
+      },
+      "walkthrough": "For [1, 3, 8, 12] with endpoints 0 and 3, the sum is 13.\nThe target is 15. Even the largest partner could not make 1 large enough.\nMove left to 1 and return [1, 3].",
+      "pythonWalkthrough": "For [1, 3, 8, 12] with endpoints 0 and 3, the sum is 13.\nThe target is 15. Even the largest partner could not make 1 large enough.\nMove left to 1 and return [1, 3].",
+      "explanation": "Discarding one endpoint eliminates every pair that uses it within the current range, while preserving any possible solution.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [1, 3, 8, 12]\nleft = 0\nright = 3\ntarget = 15\nOutput = [1, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          8,
+          12
+        ],
+        0,
+        3,
+        15
+      ],
+      "want": [
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          8,
+          12
+        ],
+        0,
+        3,
+        8
+      ],
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        0,
+        1,
+        4
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ]
+}

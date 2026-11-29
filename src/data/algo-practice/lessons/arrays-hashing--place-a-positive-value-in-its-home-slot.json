@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Given an integer array and a valid index, move the value there to its home index, one below its value, in one swap. Leave the array as is if the value has no home or its home already holds that value. Return the array.\n\n**Examples**\n\n```text\nnums = [3, 1, 2]\ni = 0\nOutput = [2, 1, 3]\n```\n\n```text\nnums = [2, 2]\ni = 0\nOutput = [2, 2]\n```\n\n```text\nnums = [-1]\ni = 0\nOutput = [-1]\n```",
+  "solutions": [
+    {
+      "title": "Place a positive value in its home slot",
+      "intuition": "Values one through the array length each have exactly one possible home. Correctly placed values act as presence markers.",
+      "approach": "Read the value at the chosen position. Return the arrangement.",
+      "hints": [
+        "What must you check if the same value occurs twice?"
+      ],
+      "code": "function solve(nums, i) {\n    const value = nums[i];\n    if (value < 1 || value > nums.length) {\n        return nums;\n    }\n    const home = value - 1;\n    if (nums[home] !== value) {\n        [nums[i], nums[home]] = [nums[home], nums[i]];\n    }\n    return nums;\n}",
+      "pythonCode": "def solve(nums, i):\n    value = nums[i]\n    if value < 1 or value > len(nums):\n        return nums\n    home = value - 1\n    if nums[home] != value:\n        nums[i], nums[home] = nums[home], nums[i]\n    return nums",
+      "englishPseudocode": {
+        "javascript": "FUNCTION place a positive value in its home slot\n    Read the value at the chosen position\n    If it has no slot in this array, return the current arrangement\n    Locate its home\n    If its home lacks the value, swap the two entries\n    Return the arrangement",
+        "python": "FUNCTION place a positive value in its home slot\n    Read the value at the chosen position\n    If it has no slot in this array, return the current arrangement\n    Locate its home\n    If its home lacks the value, swap the two entries\n    Return the arrangement"
+      },
+      "walkthrough": "At index 0 in [3, 1, 2], the value is 3.\nIts home is index 2, which holds 2.\nSwap them and return [2, 1, 3].",
+      "pythonWalkthrough": "At index 0 in [3, 1, 2], the value is 3.\nIts home is index 2, which holds 2.\nSwap them and return [2, 1, 3].",
+      "explanation": "A productive swap fills a previously unfilled home. Skipping duplicate copies prevents swapping forever.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [3, 1, 2]\ni = 0\nOutput = [2, 1, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ],
+        0
+      ],
+      "want": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        0
+      ],
+      "want": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          -1
+        ],
+        0
+      ],
+      "want": [
+        -1
+      ]
+    }
+  ]
+}

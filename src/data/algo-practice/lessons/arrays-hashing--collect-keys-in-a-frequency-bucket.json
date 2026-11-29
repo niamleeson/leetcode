@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "Given distinct [key, frequency] pairs, return the keys whose frequency equals target, preserving their input order.\n\n**Examples**\n\n```text\npairs = [[7, 2], [5, 1], [3, 2]]\ntarget = 2\nOutput = [7, 3]\n```\n\n```text\npairs = [[8, 3]]\ntarget = 1\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Collect keys in a frequency bucket",
+      "intuition": "Grouping by frequency reverses the usual lookup. The count chooses a bucket and that bucket holds the keys.",
+      "approach": "Start an empty bucket for the requested frequency. Return the collected keys.",
+      "hints": [
+        "Check the second field and collect the first."
+      ],
+      "code": "function solve(pairs, target) {\n    const bucket = [];\n    for (const [key, frequency] of pairs) {\n        if (frequency === target) {\n            bucket.push(key);\n        }\n    }\n    return bucket;\n}",
+      "pythonCode": "def solve(pairs, target):\n    bucket = []\n    for key, frequency in pairs:\n        if frequency == target:\n            bucket.append(key)\n    return bucket",
+      "englishPseudocode": {
+        "javascript": "FUNCTION collect keys in a frequency bucket\n    Start an empty bucket for the requested frequency\n    For each key and frequency:\n        When its frequency matches, put the key in the bucket\n    Return the collected keys",
+        "python": "FUNCTION collect keys in a frequency bucket\n    Start an empty bucket for the requested frequency\n    For each key and frequency:\n        When its frequency matches, put the key in the bucket\n    Return the collected keys"
+      },
+      "walkthrough": "For frequency 2, pair [7, 2] puts 7 in the bucket.\nPair [5, 1] contributes nothing. Pair [3, 2] appends 3.\nReturn [7, 3].",
+      "pythonWalkthrough": "For frequency 2, pair [7, 2] puts 7 in the bucket.\nPair [5, 1] contributes nothing. Pair [3, 2] appends 3.\nReturn [7, 3].",
+      "explanation": "Reading frequency buckets from largest to smallest makes the most common keys available first.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "Number of distinct keys. Space includes the returned keys."
+      },
+      "example": "pairs = [[7, 2], [5, 1], [3, 2]]\ntarget = 2\nOutput = [7, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            7,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        2
+      ],
+      "want": [
+        7,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            8,
+            3
+          ]
+        ],
+        1
+      ],
+      "want": []
+    }
+  ]
+}

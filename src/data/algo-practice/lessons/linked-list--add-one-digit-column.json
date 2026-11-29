@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Two reverse-order digit lists provide one decimal digit apiece. Given those digits and the incoming carry (0 or 1), return [result digit, next carry].\n\n**Examples**\n\n```text\na = 8\nb = 7\ncarry = 1\nOutput = [6, 1]\n```\n\n```text\na = 2\nb = 3\ncarry = 0\nOutput = [5, 0]\n```",
+  "solutions": [
+    {
+      "title": "Add one digit column",
+      "intuition": "Decimal place value lets each result node hold just one digit.",
+      "approach": "Divide the total by ten to carry and retain its remainder to write.",
+      "hints": [
+        "Separate a column total into tens and units."
+      ],
+      "code": "function solve(a, b, carry) {\n    let total = (a + b) + carry;\n    return [total % 10, Math.floor((total) / (10))];\n}",
+      "pythonCode": "def solve(a, b, carry):\n    total = a + b + carry\n    return [total % 10, total // 10]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add one digit column\n    Combine the two digits and the incoming carry\n    Keep the units digit for this node\n    Carry the tens digit to the next node\n    Return both parts",
+        "python": "FUNCTION add one digit column\n    Combine the two digits and the incoming carry\n    Keep the units digit for this node\n    Carry the tens digit to the next node\n    Return both parts"
+      },
+      "walkthrough": "1. Digits 8 and 7 plus incoming carry 1 total 16.\n2. Write the units digit 6 and carry 1.\n3. Return [6,1].",
+      "pythonWalkthrough": "1. Digits 8 and 7 plus incoming carry 1 total 16.\n2. Write the units digit 6 and carry 1.\n3. Return [6,1].",
+      "explanation": "A final nonzero carry requires its own node even after both input chains end.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 8\nb = 7\ncarry = 1\nOutput = [6, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        7,
+        1
+      ],
+      "want": [
+        6,
+        1
+      ]
+    },
+    {
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "want": [
+        5,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "pred is a valid node whose successor exists. Remove that successor from the reachable chain by changing one link. Return the modified links.\n\n**Examples**\n\n```text\nlinks = [1, 2, -1]\npred = 0\nOutput = [2, 2, -1]\n```\n\n```text\nlinks = [1, -1]\npred = 0\nOutput = [-1, -1]\n```",
+  "solutions": [
+    {
+      "title": "Bypass the node after a predecessor",
+      "intuition": "The traversal sees a node only when some preceding link reaches it.",
+      "approach": "Change the predecessor’s link to the removed node’s successor.",
+      "hints": [
+        "Which outgoing arrow enters the node you want to remove?"
+      ],
+      "code": "function solve(links, pred) {\n    let removed = links[pred];\n    links[pred] = links[removed];\n    return links;\n}",
+      "pythonCode": "def solve(links, pred):\n    removed = links[pred]\n    links[pred] = links[removed]\n    return links",
+      "englishPseudocode": {
+        "javascript": "FUNCTION unlink a successor\n    Read the node after the predecessor\n    Find the node after the one being removed\n    Point the predecessor directly there\n    Return the link table",
+        "python": "FUNCTION unlink a successor\n    Read the node after the predecessor\n    Find the node after the one being removed\n    Point the predecessor directly there\n    Return the link table"
+      },
+      "walkthrough": "1. Links [1,2,-1] describe 0 → 1 → 2.\n2. From predecessor 0, skip node 1 and aim at node 2.\n3. Return [2,2,-1]. Node 1 is no longer reachable from 0.",
+      "pythonWalkthrough": "1. Links [1,2,-1] describe 0 → 1 → 2.\n2. From predecessor 0, skip node 1 and aim at node 2.\n3. Return [2,2,-1]. Node 1 is no longer reachable from 0.",
+      "explanation": "A dummy predecessor gives the head the same deletion case as every other node.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "links = [1, 2, -1]\npred = 0\nOutput = [2, 2, -1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ],
+        0
+      ],
+      "want": [
+        2,
+        2,
+        -1
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          -1
+        ],
+        0
+      ],
+      "want": [
+        -1,
+        -1
+      ]
+    }
+  ]
+}

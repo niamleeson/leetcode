@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "You are given one boolean per possible start in order. False means move right; true means stay. All false values precede all true values and at least the last value is true. Return the first true index using binary search.\n\n**Examples**\n\n```text\ncan_stay = [false, false, true, true]\nOutput = 2\n```\n\n```text\ncan_stay = [true]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find the first window that can stay",
+      "intuition": "The first acceptable start lies in a monotone list of decisions. A single decision can eliminate half the starts.",
+      "approach": "Keep the full range of possible starts. Return the remaining start.",
+      "hints": [
+        "A true middle position might itself be the first true."
+      ],
+      "code": "function solve(canStay) {\n    let lo = 0;\n    let hi = canStay.length - 1;\n    while (lo < hi) {\n        const mid = Math.floor((lo + hi) / 2);\n        if (canStay[mid]) {\n            hi = mid;\n        } else {\n            lo = mid + 1;\n        }\n    }\n    return lo;\n}",
+      "pythonCode": "def solve(can_stay):\n    lo = 0\n    hi = len(can_stay) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if can_stay[mid]:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the first window that can stay\n    Keep the full range of possible starts\n    While multiple starts remain:\n        Inspect the middle start\n        If it can stay, keep it and all earlier candidates\n        Otherwise discard it and every earlier candidate\n    Return the remaining start",
+        "python": "FUNCTION find the first window that can stay\n    Keep the full range of possible starts\n    While multiple starts remain:\n        Inspect the middle start\n        If it can stay, keep it and all earlier candidates\n        Otherwise discard it and every earlier candidate\n    Return the remaining start"
+      },
+      "walkthrough": "For [false, false, true, true], search 0 through 3.\nMiddle 1 says move, so keep 2 through 3.\nMiddle 2 says stay, so keep only 2. Return 2.",
+      "pythonWalkthrough": "For [false, false, true, true], search 0 through 3.\nMiddle 1 says move, so keep 2 through 3.\nMiddle 2 says stay, so keep only 2. Return 2.",
+      "explanation": "The true/false list represents comparisons that the full closest-elements algorithm computes on demand.",
+      "timeComplexity": "O(log(N + 1))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of candidate starts."
+      },
+      "example": "can_stay = [false, false, true, true]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          true
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

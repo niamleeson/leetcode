@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "Each nonempty timeline lists timestamps from newest to oldest. Given a cursor for each timeline, return [timeline ID,new cursors] after reading the newest available timestamp. Timelines may be exhausted; return ID -1 if all are exhausted. Break ties by smaller timeline ID.\n\n**Examples**\n\n```text\nfeeds = [[9, 6], [10, 4]]\ncursors = [0, 0]\nOutput = [1, [0, 1]]\n```\n\n```text\nfeeds = [[4], []]\ncursors = [1, 0]\nOutput = [-1, [1, 0]]\n```",
+  "solutions": [
+    {
+      "title": "Advance the winning feed only",
+      "intuition": "Every later post in a timeline is at least as old as its exposed post.",
+      "approach": "Scan the exposed posts, then move the cursor of the newest one.",
+      "hints": [
+        "Only the timeline that supplied a post needs a replacement candidate."
+      ],
+      "code": "function solve(feeds, cursors) {\n    let best = -1;\n    for (let i = 0; i < feeds.length; i++) {\n        if (cursors[i] === feeds[i].length) {\n            continue;\n        }\n        if (best === -1 || feeds[i][cursors[i]] > feeds[best][cursors[best]]) {\n            best = i;\n        }\n    }\n    if (best !== -1) {\n        cursors[best] += 1;\n    }\n    return [best, cursors];\n}",
+      "pythonCode": "def solve(feeds, cursors):\n    best = -1\n    for i in range(len(feeds)):\n        if cursors[i] == len(feeds[i]):\n            continue\n        if best == -1 or feeds[i][cursors[i]] > feeds[best][cursors[best]]:\n            best = i\n    if best != -1:\n        cursors[best] += 1\n    return [best,cursors]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION merge one feed entry\n    Inspect the current unread post of every active timeline\n    Keep the newest exposed timestamp\n    If a winner exists, advance just its cursor\n    Return the winning timeline and all cursors",
+        "python": "FUNCTION merge one feed entry\n    Inspect the current unread post of every active timeline\n    Keep the newest exposed timestamp\n    If a winner exists, advance just its cursor\n    Return the winning timeline and all cursors"
+      },
+      "walkthrough": "1. Feeds [9,6] and [10,4] both start at cursor 0.\n2. Timestamp 10 wins over 9, so advance only timeline 1.\n3. Return [1,[0,1]].",
+      "pythonWalkthrough": "1. Feeds [9,6] and [10,4] both start at cursor 0.\n2. Timestamp 10 wins over 9, so advance only timeline 1.\n3. Return [1,[0,1]].",
+      "explanation": "A production k-way merge keeps just those exposed posts in a heap and stops once the requested number of feed entries is collected.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Number of timelines."
+      },
+      "example": "feeds = [[9, 6], [10, 4]]\ncursors = [0, 0]\nOutput = [1, [0, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            9,
+            6
+          ],
+          [
+            10,
+            4
+          ]
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "want": [
+        1,
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            4
+          ],
+          []
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "want": [
+        -1,
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

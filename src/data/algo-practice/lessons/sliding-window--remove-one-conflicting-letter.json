@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "A window string contains distinct lowercase ASCII letters and the next letter is about to enter. Return the shortest prefix length to remove so the window can accept it without a repeat.\n\n**Examples**\n\n```text\nwindow = \"cab\"\nincoming = \"a\"\nOutput = 2\n```\n\n```text\nwindow = \"cab\"\nincoming = \"z\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Remove one conflicting letter",
+      "intuition": "The old occurrence must leave. Everything after that old occurrence can stay.",
+      "approach": "Scan the existing window from the left. Return zero when there is no conflict.",
+      "hints": [
+        "Would removing only the letters before the old occurrence fix the conflict?"
+      ],
+      "code": "function solve(window, incoming) {\n    for (let i = 0; i < window.length; i++) {\n        if (window[i] === incoming) {\n            return i + 1;\n        }\n    }\n    return 0;\n}",
+      "pythonCode": "def solve(window, incoming):\n    for i in range(len(window)):\n        if window[i] == incoming:\n            return i + 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remove one conflicting letter\n    Scan the existing window from the left\n        If this position holds the incoming letter:\n            Return the prefix length through this position\n    Return zero when there is no conflict",
+        "python": "FUNCTION remove one conflicting letter\n    Scan the existing window from the left\n        If this position holds the incoming letter:\n            Return the prefix length through this position\n    Return zero when there is no conflict"
+      },
+      "walkthrough": "The old window cab is distinct. The next letter is a.\nAt position 0 see c; at position 1 find a.\nRemove c and a, leaving b. Return prefix length 2.",
+      "pythonWalkthrough": "The old window cab is distinct. The next letter is a.\nAt position 0 see c; at position 1 find a.\nRemove c and a, leaving b. Return prefix length 2.",
+      "explanation": "Shrinking through the old occurrence keeps the longest legal suffix ending immediately before the new letter.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Number of letters already in the window."
+      },
+      "example": "window = \"cab\"\nincoming = \"a\"\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "cab",
+        "a"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "cab",
+        "z"
+      ],
+      "want": 0
+    }
+  ]
+}

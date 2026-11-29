@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Two words are presented in dictionary order. Return [earlier letter, later letter] from the first mismatch, an empty list when neither word implies a constraint, or [\"invalid\"] if the first is a longer word followed by its prefix.\n\n**Examples**\n\n```text\nfirst = \"wrt\"\nsecond = \"wrf\"\nOutput = [\"t\", \"f\"]\n```\n\n```text\nfirst = \"ab\"\nsecond = \"a\"\nOutput = [\"invalid\"]\n```\n\n```text\nfirst = \"a\"\nsecond = \"ab\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Infer one alphabet constraint",
+      "intuition": "Only the first mismatch determines relative word order. With no mismatch, prefix length must already be consistent.",
+      "approach": "Scan the shared portion for one mismatch, then check the prefix case if the scan reaches the end.",
+      "hints": [
+        "Can anything after the first mismatch decide the order of these two words?"
+      ],
+      "code": "function solve(first, second) {\n    for (let i = 0; i < Math.min(first.length, second.length); i++) {\n        if (first[i] !== second[i]) return [first[i], second[i]];\n    }\n    if (first.length > second.length) return [\"invalid\"];\n    return [];\n}",
+      "pythonCode": "def solve(first, second):\n    for a, b in zip(first, second):\n        if a != b:\n            return [a, b]\n    if len(first) > len(second):\n        return [\"invalid\"]\n    return []",
+      "englishPseudocode": {
+        "javascript": "FUNCTION infer one alphabet constraint\n    Compare letters in matching positions:\n        At the first mismatch, return the letter pair in observed order\n    If the first word extends the full second word, report invalid input\n    Otherwise return no constraint",
+        "python": "FUNCTION infer one alphabet constraint\n    Compare letters in matching positions:\n        At the first mismatch, return the letter pair in observed order\n    If the first word extends the full second word, report invalid input\n    Otherwise return no constraint"
+      },
+      "walkthrough": "Words \"wrt\" and \"wrf\".\nThe w and r pairs match.\nThe first mismatch is t versus f, implying t before f.\nReturn [\"t\",\"f\"].",
+      "pythonWalkthrough": "Words \"wrt\" and \"wrf\".\nThe w and r pairs match.\nThe first mismatch is t versus f, implying t before f.\nReturn [\"t\",\"f\"].",
+      "explanation": "Combining these edges across neighboring words gives the graph for a topological sort. Include every observed letter, even isolated ones.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "length of the shorter word"
+      },
+      "example": "first = \"wrt\"\nsecond = \"wrf\"\nOutput = [\"t\", \"f\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "wrt",
+        "wrf"
+      ],
+      "want": [
+        "t",
+        "f"
+      ]
+    },
+    {
+      "args": [
+        "ab",
+        "a"
+      ],
+      "want": [
+        "invalid"
+      ]
+    },
+    {
+      "args": [
+        "a",
+        "ab"
+      ],
+      "want": []
+    }
+  ]
+}

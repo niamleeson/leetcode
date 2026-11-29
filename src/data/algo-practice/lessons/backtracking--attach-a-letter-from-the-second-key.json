@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given two nonempty strings of possible letters, build every two-letter message by choosing one letter from each key. Preserve key order and letter order.\n\n**Examples**\n\n```text\nfirst = \"ab\"\nsecond = \"xy\"\nOutput = [\"ax\", \"ay\", \"bx\", \"by\"]\n```\n\n```text\nfirst = \"p\"\nsecond = \"q\"\nOutput = [\"pq\"]\n```",
+  "solutions": [
+    {
+      "title": "Attach a letter from the second key",
+      "intuition": "Every first letter has the entire second set of possible continuations.",
+      "approach": "Hold one first letter fixed while generating each possible second letter.",
+      "hints": [
+        "Fix the first character while varying the second."
+      ],
+      "code": "function solve(first, second) {\n    const messages = [];\n    for (const a of first) {\n        for (const b of second) messages.push(a + b);\n    }\n    return messages;\n}",
+      "pythonCode": "def solve(first, second):\n    messages = []\n    for a in first:\n        for b in second:\n            messages.append(a + b)\n    return messages",
+      "englishPseudocode": {
+        "javascript": "FUNCTION attach a letter from the second key\n    For each letter on the first key:\n        Pair it with every letter on the second key\n        Save each finished message\n    Return the messages",
+        "python": "FUNCTION attach a letter from the second key\n    For each letter on the first key:\n        Pair it with every letter on the second key\n        Save each finished message\n    Return the messages"
+      },
+      "walkthrough": "Keys \"ab\" and \"xy\".\nStarting with a gives ax, ay.\nStarting with b gives bx, by.\nReturn [\"ax\",\"ay\",\"bx\",\"by\"].",
+      "pythonWalkthrough": "Keys \"ab\" and \"xy\".\nStarting with a gives ax, ay.\nStarting with b gives bx, by.\nReturn [\"ax\",\"ay\",\"bx\",\"by\"].",
+      "explanation": "Adding a third digit extends each two-letter prefix by the new key’s possibilities.",
+      "timeComplexity": "O(A × B)",
+      "spaceComplexity": "O(A × B)",
+      "variables": {
+        "A": "first key size",
+        "B": "second key size"
+      },
+      "example": "first = \"ab\"\nsecond = \"xy\"\nOutput = [\"ax\", \"ay\", \"bx\", \"by\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ab",
+        "xy"
+      ],
+      "want": [
+        "ax",
+        "ay",
+        "bx",
+        "by"
+      ]
+    },
+    {
+      "args": [
+        "p",
+        "q"
+      ],
+      "want": [
+        "pq"
+      ]
+    }
+  ]
+}

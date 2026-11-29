@@ -1,0 +1,86 @@
+{
+  "descriptionMarkdown": "left and right store predecessor and successor node numbers in a doubly linked list. node is an interior node between real or sentinel neighbors. Reconnect its neighbors and return [left,right]. You may leave the detached node’s own entries alone.\n\n**Examples**\n\n```text\nleft = [-1, 0, 1]\nright = [1, 2, -1]\nnode = 1\nOutput = [[-1, 0, 0], [2, 2, -1]]\n```\n\n```text\nleft = [-1, 0, 1, 2]\nright = [1, 2, 3, -1]\nnode = 2\nOutput = [[-1, 0, 1, 1], [1, 3, 3, -1]]\n```",
+  "solutions": [
+    {
+      "title": "Detach a node between two sentinels",
+      "intuition": "Two opposite neighbor links keep both directions of the surviving list connected.",
+      "approach": "Read both neighbors once and bridge across the removed node.",
+      "hints": [
+        "The arrows you must change belong to the neighbors."
+      ],
+      "code": "function solve(left, right, node) {\n    let before = left[node];\n    let after = right[node];\n    right[before] = after;\n    left[after] = before;\n    return [left, right];\n}",
+      "pythonCode": "def solve(left, right, node):\n    before = left[node]\n    after = right[node]\n    right[before] = after\n    left[after] = before\n    return [left, right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION detach an interior node\n    Save the previous and next neighbors\n    Point the previous neighbor forward to the next\n    Point the next neighbor backward to the previous\n    Return both link tables",
+        "python": "FUNCTION detach an interior node\n    Save the previous and next neighbors\n    Point the previous neighbor forward to the next\n    Point the next neighbor backward to the previous\n    Return both link tables"
+      },
+      "walkthrough": "1. For the chain 0 ↔ 1 ↔ 2, remove node 1.\n2. Node 0 now points forward to 2 and node 2 points back to 0.\n3. Return [[-1,0,0],[2,2,-1]].",
+      "pythonWalkthrough": "1. For the chain 0 ↔ 1 ↔ 2, remove node 1.\n2. Node 0 now points forward to 2 and node 2 points back to 0.\n3. Return [[-1,0,0],[2,2,-1]].",
+      "explanation": "Sentinels provide actual neighboring nodes even at the ends of the user-visible cache.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = [-1, 0, 1]\nright = [1, 2, -1]\nnode = 1\nOutput = [[-1, 0, 0], [2, 2, -1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          -1
+        ],
+        1
+      ],
+      "want": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          -1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          -1
+        ],
+        2
+      ],
+      "want": [
+        [
+          -1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          -1
+        ]
+      ]
+    }
+  ]
+}

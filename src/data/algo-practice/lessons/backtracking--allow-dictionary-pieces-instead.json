@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Given a word and a list of permitted nonempty words, return the permitted prefixes in dictionary order. Each prefix can become the first word of a sentence.\n\n**Examples**\n\n```text\nword = \"catsand\"\ndictionary = [\"cat\", \"cats\", \"sand\"]\nOutput = [\"cat\", \"cats\"]\n```\n\n```text\nword = \"dog\"\ndictionary = [\"go\", \"dogs\"]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Allow dictionary pieces instead",
+      "intuition": "A valid sentence begins with a dictionary word matching the current starting position.",
+      "approach": "Check each dictionary entry against the start of the remaining text.",
+      "hints": [
+        "A word occurring in the middle cannot be the first piece."
+      ],
+      "code": "function solve(word, dictionary) {\n    return dictionary.filter(piece => word.startsWith(piece));\n}",
+      "pythonCode": "def solve(word, dictionary):\n    return [piece for piece in dictionary if word.startswith(piece)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION allow dictionary pieces instead\n    For each permitted word:\n        Keep it if the remaining text begins with that whole word\n    Return the candidates in the given order",
+        "python": "FUNCTION allow dictionary pieces instead\n    For each permitted word:\n        Keep it if the remaining text begins with that whole word\n    Return the candidates in the given order"
+      },
+      "walkthrough": "Text \"catsand\", dictionary [\"cat\",\"cats\",\"sand\"].\nBoth cat and cats match the beginning.\nSand does not.\nReturn [\"cat\",\"cats\"].",
+      "pythonWalkthrough": "Text \"catsand\", dictionary [\"cat\",\"cats\",\"sand\"].\nBoth cat and cats match the beginning.\nSand does not.\nReturn [\"cat\",\"cats\"].",
+      "explanation": "Choosing different first pieces leaves different suffixes; later each completed sequence of pieces becomes one sentence.",
+      "timeComplexity": "O(S)",
+      "spaceComplexity": "O(D)",
+      "variables": {
+        "S": "total number of characters in the dictionary",
+        "D": "number of dictionary entries"
+      },
+      "example": "word = \"catsand\"\ndictionary = [\"cat\", \"cats\", \"sand\"]\nOutput = [\"cat\", \"cats\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "catsand",
+        [
+          "cat",
+          "cats",
+          "sand"
+        ]
+      ],
+      "want": [
+        "cat",
+        "cats"
+      ]
+    },
+    {
+      "args": [
+        "dog",
+        [
+          "go",
+          "dogs"
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

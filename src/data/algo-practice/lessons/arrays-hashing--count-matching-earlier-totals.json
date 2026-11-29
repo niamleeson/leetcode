@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "Given a list of earlier prefix sums, the current prefix sum, and a target, return how many earlier boundaries start a range of exactly that sum ending here.\n\n**Examples**\n\n```text\nearlier = [0, 2, 2]\ncurrent = 5\ntarget = 3\nOutput = 2\n```\n\n```text\nearlier = [0, 1]\ncurrent = 5\ntarget = 2\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count matching earlier totals",
+      "intuition": "Every earlier occurrence of the required total identifies a different starting boundary.",
+      "approach": "Find the earlier total that would leave the target difference. Return the number of matching boundaries.",
+      "hints": [
+        "Repeated totals belong to different boundaries."
+      ],
+      "code": "function solve(earlier, current, target) {\n    const needed = current - target;\n    let count = 0;\n    for (const total of earlier) {\n        if (total === needed) {\n            count += 1;\n        }\n    }\n    return count;\n}",
+      "pythonCode": "def solve(earlier, current, target):\n    needed = current - target\n    count = 0\n    for total in earlier:\n        if total == needed:\n            count += 1\n    return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count matching earlier totals\n    Find the earlier total that would leave the target difference\n    For each earlier boundary:\n        Count it if its total equals the required total\n    Return the number of matching boundaries",
+        "python": "FUNCTION count matching earlier totals\n    Find the earlier total that would leave the target difference\n    For each earlier boundary:\n        Count it if its total equals the required total\n    Return the number of matching boundaries"
+      },
+      "walkthrough": "At current total 5 a target of 3 needs earlier total 2.\nIn [0, 2, 2], the first total misses and the next two both match.\nReturn 2 starting boundaries.",
+      "pythonWalkthrough": "At current total 5 a target of 3 needs earlier total 2.\nIn [0, 2, 2], the first total misses and the next two both match.\nReturn 2 starting boundaries.",
+      "explanation": "The range after each matching boundary has sum current minus earlier. A frequency map can answer the same count along a full scan.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of earlier prefix totals."
+      },
+      "example": "earlier = [0, 2, 2]\ncurrent = 5\ntarget = 3\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          2,
+          2
+        ],
+        5,
+        3
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          0,
+          1
+        ],
+        5,
+        2
+      ],
+      "want": 0
+    }
+  ]
+}

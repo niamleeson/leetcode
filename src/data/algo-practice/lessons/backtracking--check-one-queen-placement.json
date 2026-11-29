@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Queens already occupy different columns in successive rows starting at zero. Decide whether the proposed column in the next row shares a column or diagonal with any earlier queen.\n\n**Examples**\n\n```text\ncolumns = [1, 3]\ncolumn = 0\nOutput = true\n```\n\n```text\ncolumns = [1]\ncolumn = 2\nOutput = false\n```\n\n```text\ncolumns = [1]\ncolumn = 1\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Check one queen placement",
+      "intuition": "Two queens share a diagonal precisely when their horizontal and vertical separations are equal.",
+      "approach": "Compare the proposed queen with each earlier row and reject the first shared column or diagonal.",
+      "hints": [
+        "What are the two distances between squares on a diagonal?"
+      ],
+      "code": "function solve(columns, column) {\n    const row = columns.length;\n    for (let r = 0; r < row; r++) {\n        if (columns[r] === column) return false;\n        if (Math.abs(columns[r] - column) === row - r) return false;\n    }\n    return true;\n}",
+      "pythonCode": "def solve(columns, column):\n    row = len(columns)\n    for r, earlier in enumerate(columns):\n        if earlier == column or abs(earlier - column) == row - r:\n            return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check one queen placement\n    For each earlier queen:\n        Reject a matching column\n        Reject equal vertical and horizontal distances\n    Accept the placement if every queen passes both checks",
+        "python": "FUNCTION check one queen placement\n    For each earlier queen:\n        Reject a matching column\n        Reject equal vertical and horizontal distances\n    Accept the placement if every queen passes both checks"
+      },
+      "walkthrough": "Existing columns [1,3], proposed column 0 in row 2.\nRelative to row 0: gaps are 2 and 1.\nRelative to row 1: gaps are 1 and 3.\nColumns differ in both comparisons, so return true.",
+      "pythonWalkthrough": "Existing columns [1,3], proposed column 0 in row 2.\nRelative to row 0: gaps are 2 and 1.\nRelative to row 1: gaps are 1 and 3.\nColumns differ in both comparisons, so return true.",
+      "explanation": "Trying at most one queen per new row already enforces the row constraint.",
+      "timeComplexity": "O(Q)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "Q": "number of queens already placed"
+      },
+      "example": "columns = [1, 3]\ncolumn = 0\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        0
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        1
+      ],
+      "want": false
+    }
+  ]
+}

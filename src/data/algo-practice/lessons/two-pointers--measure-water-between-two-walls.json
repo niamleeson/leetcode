@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given nonnegative wall heights and valid left and right indices with left less than right, return how much water this pair of vertical lines can contain.\n\n**Examples**\n\n```text\nheights = [2, 9, 1, 5]\nleft = 0\nright = 3\nOutput = 6\n```\n\n```text\nheights = [0, 5]\nleft = 0\nright = 1\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Measure water between two walls",
+      "intuition": "The shorter wall limits the water level. The horizontal distance limits how wide the container is.",
+      "approach": "Choose the shorter wall as the water level. Return the area at this level across that gap.",
+      "hints": [
+        "Does water rise past the shorter side?"
+      ],
+      "code": "function solve(heights, left, right) {\n    const height = Math.min(heights[left], heights[right]);\n    const width = right - left;\n    return height * width;\n}",
+      "pythonCode": "def solve(heights, left, right):\n    height = min(heights[left], heights[right])\n    width = right - left\n    return height * width",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure water between two walls\n    Choose the shorter wall as the water level\n    Measure the horizontal gap between the walls\n    Return the area at this level across that gap",
+        "python": "FUNCTION measure water between two walls\n    Choose the shorter wall as the water level\n    Measure the horizontal gap between the walls\n    Return the area at this level across that gap"
+      },
+      "walkthrough": "At indices 0 and 3 of [2, 9, 1, 5], heights are 2 and 5.\nWater reaches height 2 across a width of 3.\nReturn area 6.",
+      "pythonWalkthrough": "At indices 0 and 3 of [2, 9, 1, 5], heights are 2 and 5.\nWater reaches height 2 across a width of 3.\nReturn area 6.",
+      "explanation": "Keeping the shorter wall while moving the taller wall inward cannot improve the area: the height limit stays the same or drops, and width always shrinks.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "heights = [2, 9, 1, 5]\nleft = 0\nright = 3\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          9,
+          1,
+          5
+        ],
+        0,
+        3
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        [
+          0,
+          5
+        ],
+        0,
+        1
+      ],
+      "want": 0
+    }
+  ]
+}

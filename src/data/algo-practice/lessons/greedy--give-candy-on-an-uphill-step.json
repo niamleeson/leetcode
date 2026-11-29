@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "You scan children from left to right. Given the previous rating and candy count and the new rating, return the minimum candy count needed for the new child to satisfy the left-neighbor rule alone.\n\n**Examples**\n\n```text\noldRating = 3\noldCandy = 2\nrating = 5\nOutput = 3\n```\n\n```text\noldRating = 5\noldCandy = 3\nrating = 5\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Give candy on an uphill step",
+      "intuition": "Only a higher rating than the previous child imposes a larger minimum from the left.",
+      "approach": "If the new rating is higher, give one more candy than the previous child. Otherwise start the new child at one candy.",
+      "hints": [
+        "Equal ratings do not impose an ordering."
+      ],
+      "code": "function solve(oldRating, oldCandy, rating) {\n    if (rating > oldRating) return oldCandy + 1;\n    return 1;\n}",
+      "pythonCode": "def solve(oldRating, oldCandy, rating):\n    if rating > oldRating:\n        return oldCandy + 1\n    return 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Give candy on an uphill step\n    If the new rating is higher, give one more candy than the previous child.\n    Otherwise start the new child at one candy.",
+        "python": "FUNCTION Give candy on an uphill step\n    If the new rating is higher, give one more candy than the previous child.\n    Otherwise start the new child at one candy."
+      },
+      "walkthrough": "A child with rating 3 and two candies is followed by rating 5.\nThe higher rating needs at least three candies.",
+      "pythonWalkthrough": "A child with rating 3 and two candies is followed by rating 5.\nThe higher rating needs at least three candies.",
+      "explanation": "A second scan in the opposite direction provides the requirement from the other neighbor.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "oldRating = 3\noldCandy = 2\nrating = 5\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2,
+        5
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        5,
+        3,
+        5
+      ],
+      "want": 1
+    }
+  ]
+}

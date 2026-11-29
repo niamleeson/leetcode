@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A prefix allows every count of unmatched opens from low to high. Read a single star that can be empty, open, or close. Return the new smallest and largest legal counts.\n\n**Examples**\n\n```text\nlow = 0\nhigh = 2\nOutput = [0, 3]\n```\n\n```text\nlow = 2\nhigh = 4\nOutput = [1, 5]\n```",
+  "solutions": [
+    {
+      "title": "Update a wildcard balance range",
+      "intuition": "The star extends the feasible range in both directions, but a prefix cannot owe an opening bracket.",
+      "approach": "For the smallest count, use a close if one can be matched. Return the two limits.",
+      "hints": [
+        "The empty interpretation keeps all old counts possible."
+      ],
+      "code": "function solve(low, high) {\n    return [Math.max(0, low - 1), high + 1];\n}",
+      "pythonCode": "def solve(low, high):\n    return [max(0, low - 1), high + 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Update a wildcard balance range\n    For the smallest count, use a close if one can be matched.\n    For the largest count, use an open.\n    Return the two limits.",
+        "python": "FUNCTION Update a wildcard balance range\n    For the smallest count, use a close if one can be matched.\n    For the largest count, use an open.\n    Return the two limits."
+      },
+      "walkthrough": "From [0, 2], interpreting the star as a close cannot lower the minimum below zero.\nAs an open it increases the maximum to 3. The new range is [0, 3].",
+      "pythonWalkthrough": "From [0, 2], interpreting the star as a close cannot lower the minimum below zero.\nAs an open it increases the maximum to 3. The new range is [0, 3].",
+      "explanation": "With the empty interpretation, the updated reachable counts have no gaps, so two endpoints suffice.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "low = 0\nhigh = 2\nOutput = [0, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "args": [
+        2,
+        4
+      ],
+      "want": [
+        1,
+        5
+      ]
+    }
+  ]
+}

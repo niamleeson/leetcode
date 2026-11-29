@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "For a nonempty array, total, smallest and largest are respectively its total sum, minimum nonempty subarray sum, and maximum nonempty subarray sum. Return the best circular nonempty sum.\n\n**Examples**\n\n```text\ntotal = -4\nsmallest = -4\nlargest = -1\nOutput = -1\n```\n\n```text\ntotal = 7\nsmallest = -3\nlargest = 7\nOutput = 10\n```\n\n```text\ntotal = 0\nsmallest = 0\nlargest = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Keep a nonempty circular stretch",
+      "intuition": "If every value is negative, deleting the entire array would appear to give zero and leave no selection.",
+      "approach": "When the highest ordinary stretch is negative, keep it. Return the better legal sum.",
+      "hints": [
+        "What happens if every value is negative?"
+      ],
+      "code": "function solve(total, smallest, largest) {\n    if (largest < 0) return largest;\n    return Math.max(largest, total - smallest);\n}",
+      "pythonCode": "def solve(total, smallest, largest):\n    if largest < 0:\n        return largest\n    return max(largest, total - smallest)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Keep a nonempty circular stretch\n    When the highest ordinary stretch is negative, keep it.\n    Otherwise compare the highest ordinary stretch with the two ends left after dropping the lowest stretch.\n    Return the better legal sum.",
+        "python": "FUNCTION Keep a nonempty circular stretch\n    When the highest ordinary stretch is negative, keep it.\n    Otherwise compare the highest ordinary stretch with the two ends left after dropping the lowest stretch.\n    Return the better legal sum."
+      },
+      "walkthrough": "For [−3, −1], total and smallest are both −4.\nSkipping everything gives an illegal empty sum of 0.\nThe best real selection is [−1], so return −1.",
+      "pythonWalkthrough": "For [−3, −1], total and smallest are both −4.\nSkipping everything gives an illegal empty sum of 0.\nThe best real selection is [−1], so return −1.",
+      "explanation": "When a nonnegative value exists, the ordinary candidate is at least zero and already legal. The empty candidate can never improve it.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "total = -4\nsmallest = -4\nlargest = -1\nOutput = -1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        -4,
+        -4,
+        -1
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        7,
+        -3,
+        7
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

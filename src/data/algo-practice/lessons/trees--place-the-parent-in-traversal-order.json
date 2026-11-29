@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "A parent and two leaf children have values root, left, and right. Given \"pre\", \"in\", or \"post\", return the three values in the requested depth-first order.\n\n**Examples**\n\n```text\nroot = 5\nleft = 2\nright = 8\norder = \"in\"\nOutput = [2, 5, 8]\n```\n\n```text\nroot = 5\nleft = 2\nright = 8\norder = \"post\"\nOutput = [2, 8, 5]\n```\n\n```text\nroot = 5\nleft = 2\nright = 8\norder = \"pre\"\nOutput = [5, 2, 8]\n```",
+  "solutions": [
+    {
+      "title": "Place the parent in traversal order",
+      "intuition": "The traversal names describe when the parent is processed relative to its two subtrees.",
+      "approach": "Keep left before right and place the parent at the requested point.",
+      "hints": [
+        "The left subtree is visited before the right in all three versions."
+      ],
+      "code": "function solve(root, left, right, order) {\n    if (order === \"pre\") {\n        return [root, left, right];\n    }\n    if (order === \"in\") {\n        return [left, root, right];\n    }\n    return [left, right, root];\n}",
+      "pythonCode": "def solve(root, left, right, order):\n    if order == \"pre\":\n        return [root, left, right]\n    if order == \"in\":\n        return [left, root, right]\n    return [left, right, root]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION order a parent and its children\n    In preorder, visit the parent before both children\n    In inorder, visit it between the children\n    In postorder, visit it after both children",
+        "python": "FUNCTION order a parent and its children\n    In preorder, visit the parent before both children\n    In inorder, visit it between the children\n    In postorder, visit it after both children"
+      },
+      "walkthrough": "1. For root 5 and children 2 and 8, choose inorder.\n2. Visit 2, then root 5, then 8.\n3. Return [2,5,8].",
+      "pythonWalkthrough": "1. For root 5 and children 2 and 8, choose inorder.\n2. Visit 2, then root 5, then 8.\n3. Return [2,5,8].",
+      "explanation": "A whole-tree traversal applies this same local ordering recursively at every node.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "root = 5\nleft = 2\nright = 8\norder = \"in\"\nOutput = [2, 5, 8]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        2,
+        8,
+        "in"
+      ],
+      "want": [
+        2,
+        5,
+        8
+      ]
+    },
+    {
+      "args": [
+        5,
+        2,
+        8,
+        "post"
+      ],
+      "want": [
+        2,
+        8,
+        5
+      ]
+    },
+    {
+      "args": [
+        5,
+        2,
+        8,
+        "pre"
+      ],
+      "want": [
+        5,
+        2,
+        8
+      ]
+    }
+  ]
+}

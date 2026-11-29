@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Given a list of distinct values and an equally long list of used flags, return the values still eligible for the next slot of a permutation.\n\n**Examples**\n\n```text\nvalues = [2, 4, 6]\nused = [false, true, false]\nOutput = [2, 6]\n```\n\n```text\nvalues = [7]\nused = [true]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Choose any unused position",
+      "intuition": "Earlier positions remain eligible unless their value has already been placed somewhere in this permutation.",
+      "approach": "Scan the flags in the original order and collect unused values.",
+      "hints": [
+        "Does an index smaller than the last pick have to be excluded?"
+      ],
+      "code": "function solve(values, used) {\n    const available = [];\n    for (let i = 0; i < values.length; i++) {\n        if (!used[i]) available.push(values[i]);\n    }\n    return available;\n}",
+      "pythonCode": "def solve(values, used):\n    available = []\n    for i, value in enumerate(values):\n        if not used[i]:\n            available.append(value)\n    return available",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose any unused position\n    For each input position:\n        If it has not been placed, add its value to the choices\n    Return the available values",
+        "python": "FUNCTION choose any unused position\n    For each input position:\n        If it has not been placed, add its value to the choices\n    Return the available values"
+      },
+      "walkthrough": "Values [2,4,6], flags [false,true,false].\nSlots 0 and 2 remain free.\nReturn [2,6].",
+      "pythonWalkthrough": "Values [2,4,6], flags [false,true,false].\nSlots 0 and 2 remain free.\nReturn [2,6].",
+      "explanation": "Mark an index only for the duration of the branch that takes it. Undo the mark before trying its sibling.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of values"
+      },
+      "example": "values = [2, 4, 6]\nused = [false, true, false]\nOutput = [2, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          false,
+          true,
+          false
+        ]
+      ],
+      "want": [
+        2,
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ],
+        [
+          true
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

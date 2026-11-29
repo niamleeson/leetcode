@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "In a sorted list of distinct positive candidates, choose the current value once. Return the remaining target and the next allowed index. A reusable candidate stays available; a one-copy candidate does not. Assume this choice fits.\n\n**Examples**\n\n```text\nvalues = [2, 3]\ni = 0\ntarget = 6\nreusable = true\nOutput = [4, 0]\n```\n\n```text\nvalues = [2, 3]\ni = 0\ntarget = 6\nreusable = false\nOutput = [4, 1]\n```",
+  "solutions": [
+    {
+      "title": "Continue after taking a candidate",
+      "intuition": "Taking a value always reduces the target. Reuse affects only the boundary of the next search.",
+      "approach": "Return the balance after this purchase together with the first candidate allowed on the next purchase.",
+      "hints": [
+        "Which part of the answer changes when stock changes?"
+      ],
+      "code": "function solve(values, i, target, reusable) {\n    const left = target - values[i];\n    if (reusable) return [left, i];\n    return [left, i + 1];\n}",
+      "pythonCode": "def solve(values, i, target, reusable):\n    left = target - values[i]\n    if reusable:\n        return [left, i]\n    return [left, i + 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION continue after taking a candidate\n    Deduct the chosen value from the remaining target\n    If another copy may be used, keep this candidate as the next starting position\n    Otherwise begin after it\n    Return the balance and starting position",
+        "python": "FUNCTION continue after taking a candidate\n    Deduct the chosen value from the remaining target\n    If another copy may be used, keep this candidate as the next starting position\n    Otherwise begin after it\n    Return the balance and starting position"
+      },
+      "walkthrough": "Candidates [2,3], choose index 0 toward 6.\nThe balance drops to 4.\nReuse allows index 0 again.\nReturn [4,0].",
+      "pythonWalkthrough": "Candidates [2,3], choose index 0 toward 6.\nThe balance drops to 4.\nReuse allows index 0 again.\nReturn [4,0].",
+      "explanation": "On the one-copy branch a different candidate can still be taken after the chosen position.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "values = [2, 3]\ni = 0\ntarget = 6\nreusable = true\nOutput = [4, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          3
+        ],
+        0,
+        6,
+        true
+      ],
+      "want": [
+        4,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          3
+        ],
+        0,
+        6,
+        false
+      ],
+      "want": [
+        4,
+        1
+      ]
+    }
+  ]
+}

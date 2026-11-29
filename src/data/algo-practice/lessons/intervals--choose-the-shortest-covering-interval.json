@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "For a point q and a list of inclusive integer intervals, return the fewest integer points in an interval covering q, or −1 if none cover it.\n\n**Examples**\n\n```text\nintervals = [[1, 5], [4, 4], [6, 8]]\nq = 4\nOutput = 1\n```\n\n```text\nintervals = [[4, 5]]\nq = 3\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Choose the shortest covering interval",
+      "intuition": "Rank only intervals whose endpoints enclose the query.",
+      "approach": "Begin with no candidate. Return the best length, or report that none covered the point.",
+      "hints": [
+        "A single-point interval has length one."
+      ],
+      "code": "function solve(intervals, q) {\n    let best = Infinity;\n    for (const [start, end] of intervals) {\n        if (start <= q && q <= end) best = Math.min(best, end - start + 1);\n    }\n    return best === Infinity ? -1 : best;\n}",
+      "pythonCode": "def solve(intervals, q):\n    best = float(\"inf\")\n    for start, end in intervals:\n        if start <= q <= end:\n            best = min(best, end - start + 1)\n    return -1 if best == float(\"inf\") else best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Choose the shortest covering interval\n    Begin with no candidate.\n    For each interval containing the point, keep the smallest inclusive length.\n    Return the best length, or report that none covered the point.",
+        "python": "FUNCTION Choose the shortest covering interval\n    Begin with no candidate.\n    For each interval containing the point, keep the smallest inclusive length.\n    Return the best length, or report that none covered the point."
+      },
+      "walkthrough": "At 4, [1, 5] covers five integers.\n[4, 4] covers only one.\n[6, 8] misses. The answer is one.",
+      "pythonWalkthrough": "At 4, [1, 5] covers five integers.\n[4, 4] covers only one.\n[6, 8] misses. The answer is one.",
+      "explanation": "For many queries, a priority queue can return the shortest surviving candidate without rescanning every interval.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of intervals."
+      },
+      "example": "intervals = [[1, 5], [4, 4], [6, 8]]\nq = 4\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        4
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          [
+            4,
+            5
+          ]
+        ],
+        3
+      ],
+      "want": -1
+    }
+  ]
+}

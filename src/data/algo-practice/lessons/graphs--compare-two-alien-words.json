@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Return whether word a can appear before or equal to word b using the supplied alphabet order. All characters occur in order.\n\n**Examples**\n\n```text\na = \"ba\"\nb = \"bc\"\norder = \"cba\"\nOutput = false\n```\n\n```text\na = \"b\"\nb = \"ba\"\norder = \"cba\"\nOutput = true\n```\n\n```text\na = \"ba\"\nb = \"b\"\norder = \"cba\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Compare two alien words",
+      "intuition": "The earliest differing letters decide alphabetical order. If no pair differs, the shorter prefix comes first.",
+      "approach": "Give each letter a position, then compare the words left to right until a decision is possible.",
+      "hints": [
+        "What happens if one word runs out before any mismatch?"
+      ],
+      "code": "function solve(a, b, order) {\n    const rank = new Map([...order].map((letter, i) => [letter, i]));\n    for (let i = 0; i < Math.min(a.length, b.length); i++) {\n        if (a[i] !== b[i]) return rank.get(a[i]) < rank.get(b[i]);\n    }\n    return a.length <= b.length;\n}",
+      "pythonCode": "def solve(a, b, order):\n    rank = {letter: i for i, letter in enumerate(order)}\n    for first, second in zip(a, b):\n        if first != second:\n            return rank[first] < rank[second]\n    return len(a) <= len(b)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare two alien words\n    Record the rank of each alphabet letter\n    Compare corresponding letters from the start:\n        At the first mismatch, return whether the first letter ranks earlier\n    If the shared prefix matches, return whether the first word ends first or together",
+        "python": "FUNCTION compare two alien words\n    Record the rank of each alphabet letter\n    Compare corresponding letters from the start:\n        At the first mismatch, return whether the first letter ranks earlier\n    If the shared prefix matches, return whether the first word ends first or together"
+      },
+      "walkthrough": "a = ba, b = bc, order = cba.\nThe first b matches.\nThe next letters a and c have ranks 2 and 0, so return false.",
+      "pythonWalkthrough": "a = ba, b = bc, order = cba.\nThe first b matches.\nThe next letters a and c have ranks 2 and 0, so return false.",
+      "explanation": "A list is sorted exactly when every adjacent pair passes this test.",
+      "timeComplexity": "O(A + L)",
+      "spaceComplexity": "O(A)",
+      "variables": {
+        "A": "alphabet size",
+        "L": "length of the shorter word"
+      },
+      "example": "a = \"ba\"\nb = \"bc\"\norder = \"cba\"\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ba",
+        "bc",
+        "cba"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "b",
+        "ba",
+        "cba"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "ba",
+        "b",
+        "cba"
+      ],
+      "want": false
+    }
+  ]
+}

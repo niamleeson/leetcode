@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "At least two scores are on a stack, newest last. Add the sum of the latest two scores as a new score, keeping the originals. Return the stack.\n\n**Examples**\n\n```text\nscores = [2, 8, 3]\nOutput = [2, 8, 3, 11]\n```\n\n```text\nscores = [-3, 1]\nOutput = [-3, 1, -2]\n```",
+  "solutions": [
+    {
+      "title": "Build a score from the top two",
+      "intuition": "Some operations inspect the newest entries without consuming them. The newly computed score goes on top.",
+      "approach": "Read the two newest scores. Push their sum and return the extended history.",
+      "hints": [
+        "Does creating the new score cancel either of its inputs?"
+      ],
+      "code": "function solve(scores) {\n    const combined = scores.at(-1) + scores.at(-2);\n    scores.push(combined);\n    return scores;\n}",
+      "pythonCode": "def solve(scores):\n    combined = scores[-1] + scores[-2]\n    scores.append(combined)\n    return scores",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build a score from the top two\n    Read the two newest scores\n    Add them together\n    Push their sum and return the extended history",
+        "python": "FUNCTION build a score from the top two\n    Read the two newest scores\n    Add them together\n    Push their sum and return the extended history"
+      },
+      "walkthrough": "The scores are [2, 8, 3]. The newest two are 3 and 8.\nTheir sum is 11. Append it without removing either score.\nReturn [2, 8, 3, 11].",
+      "pythonWalkthrough": "The scores are [2, 8, 3]. The newest two are 3 and 8.\nTheir sum is 11. Append it without removing either score.\nReturn [2, 8, 3, 11].",
+      "explanation": "Reading the top entries preserves them for later operations. Appending changes what the next operation considers newest.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "scores = [2, 8, 3]\nOutput = [2, 8, 3, 11]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          8,
+          3
+        ]
+      ],
+      "want": [
+        2,
+        8,
+        3,
+        11
+      ]
+    },
+    {
+      "args": [
+        [
+          -3,
+          1
+        ]
+      ],
+      "want": [
+        -3,
+        1,
+        -2
+      ]
+    }
+  ]
+}

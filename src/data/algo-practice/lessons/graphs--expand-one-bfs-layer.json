@@ -1,0 +1,79 @@
+{
+  "descriptionMarkdown": "Given a graph adjacency list, current frontier and all visited vertices including that frontier, return the next layer in discovery order.\n\n**Examples**\n\n```text\nadj = [[1, 2], [0, 3], [0, 3, 4], [], []]\nfrontier = [1, 2]\nvisited = [0, 1, 2]\nOutput = [3, 4]\n```\n\n```text\nadj = [[]]\nfrontier = [0]\nvisited = [0]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Expand one BFS layer",
+      "intuition": "All new neighbors are exactly one edge farther away when every current vertex is at the same distance.",
+      "approach": "Expand just the supplied frontier and mark shared neighbors when first discovered.",
+      "hints": [
+        "Where should you record a vertex reached from both frontier entries?"
+      ],
+      "code": "function solve(adj, frontier, visited) {\n    const seen = new Set(visited);\n    const next = [];\n    for (const u of frontier) {\n        for (const v of adj[u]) {\n            if (seen.has(v)) continue;\n            seen.add(v);\n            next.push(v);\n        }\n    }\n    return next;\n}",
+      "pythonCode": "def solve(adj, frontier, visited):\n    seen = set(visited)\n    following = []\n    for u in frontier:\n        for v in adj[u]:\n            if v not in seen:\n                seen.add(v)\n                following.append(v)\n    return following",
+      "englishPseudocode": {
+        "javascript": "FUNCTION expand one BFS layer\n    Remember the visited vertices\n    For each current vertex:\n        Examine its neighbors in order\n            Mark each unseen neighbor and append it to the next layer\n    Return the new layer",
+        "python": "FUNCTION expand one BFS layer\n    Remember the visited vertices\n    For each current vertex:\n        Examine its neighbors in order\n            Mark each unseen neighbor and append it to the next layer\n    Return the new layer"
+      },
+      "walkthrough": "Adjacency [[1,2],[0,3],[0,3,4],[],[]], frontier [1,2], visited [0,1,2].\nVertex 1 discovers 3.\nVertex 2 skips 0 and 3, then discovers 4.\nReturn [3,4].",
+      "pythonWalkthrough": "Adjacency [[1,2],[0,3],[0,3,4],[],[]], frontier [1,2], visited [0,1,2].\nVertex 1 discovers 3.\nVertex 2 skips 0 and 3, then discovers 4.\nReturn [3,4].",
+      "explanation": "Reading only the old frontier keeps newly discovered vertices from advancing twice in one round.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of vertices",
+        "E": "number of edges"
+      },
+      "example": "adj = [[1, 2], [0, 3], [0, 3, 4], [], []]\nfrontier = [1, 2]\nvisited = [0, 1, 2]\nOutput = [3, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [],
+          []
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "want": [
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          []
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

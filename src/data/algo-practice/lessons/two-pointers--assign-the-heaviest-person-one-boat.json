@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "In a sorted list of positive weights, two distinct endpoints mark the unassigned people. Every person fits alone and a boat holds at most two. Return the next [left, right] after giving the heaviest person a boat, taking the lightest along if possible.\n\n**Examples**\n\n```text\nweights = [1, 2, 4]\nleft = 0\nright = 2\nlimit = 5\nOutput = [1, 1]\n```\n\n```text\nweights = [2, 3, 4]\nleft = 0\nright = 2\nlimit = 5\nOutput = [0, 1]\n```",
+  "solutions": [
+    {
+      "title": "Assign the heaviest person one boat",
+      "intuition": "The heaviest must get a boat. The lightest is the easiest possible partner to fit alongside.",
+      "approach": "If the lightest fits with the heaviest, assign both to the boat and advance the light end. Return the remaining endpoints.",
+      "hints": [
+        "If the lightest cannot fit, which other person could?"
+      ],
+      "code": "function solve(weights, left, right, limit) {\n    if (weights[left] + weights[right] <= limit) {\n        left += 1;\n    }\n    right -= 1;\n    return [left, right];\n}",
+      "pythonCode": "def solve(weights, left, right, limit):\n    if weights[left] + weights[right] <= limit:\n        left += 1\n    right -= 1\n    return [left, right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION assign the heaviest person one boat\n    If the lightest fits with the heaviest, assign both to the boat and advance the light end\n    Move past the heaviest person in every case\n    Return the remaining endpoints",
+        "python": "FUNCTION assign the heaviest person one boat\n    If the lightest fits with the heaviest, assign both to the boat and advance the light end\n    Move past the heaviest person in every case\n    Return the remaining endpoints"
+      },
+      "walkthrough": "In [1, 2, 4] the endpoints weigh 1 and 4.\nTogether they weigh 5, within limit 5, so assign both.\nOnly index 1 remains. Return [1, 1].",
+      "pythonWalkthrough": "In [1, 2, 4] the endpoints weigh 1 and 4.\nTogether they weigh 5, within limit 5, so assign both.\nOnly index 1 remains. Return [1, 1].",
+      "explanation": "When the pair fits, using the lightest alongside the heaviest is safe: any former partner of the lightest is no heavier than this boat’s heaviest person.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "weights = [1, 2, 4]\nleft = 0\nright = 2\nlimit = 5\nOutput = [1, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          4
+        ],
+        0,
+        2,
+        5
+      ],
+      "want": [
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          3,
+          4
+        ],
+        0,
+        2,
+        5
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ]
+}

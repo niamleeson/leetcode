@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Given parallel values and nextNode arrays, follow a finite chain from head and return its values in visit order. Node number -1 means the end.\n\n**Examples**\n\n```text\nvalues = [4, 5, 7]\nnextNode = [1, -1, 0]\nhead = 2\nOutput = [7, 4, 5]\n```\n\n```text\nvalues = []\nnextNode = []\nhead = -1\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Read a chain until it ends",
+      "intuition": "The end marker can never be a valid node number here.",
+      "approach": "Record the current value, then advance by its stored link.",
+      "hints": [
+        "Stop before reading a node numbered -1."
+      ],
+      "code": "function solve(values, nextNode, head) {\n    let order = [];\n    let node = head;\n    while (node !== -1) {\n        order.push(values[node]);\n        node = nextNode[node];\n    }\n    return order;\n}",
+      "pythonCode": "def solve(values, nextNode, head):\n    order = []\n    node = head\n    while node != -1:\n        order.append(values[node])\n        node = nextNode[node]\n    return order",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read the chain\n    Start at the head\n    While standing at a node:\n        Record its value\n        Follow its outgoing link\n    Return the recorded values",
+        "python": "FUNCTION read the chain\n    Start at the head\n    While standing at a node:\n        Record its value\n        Follow its outgoing link\n    Return the recorded values"
+      },
+      "walkthrough": "1. Head 2 stores 7 and points to 0.\n2. Node 0 stores 4 and points to 1.\n3. Node 1 stores 5 and ends the chain. Return [7,4,5].",
+      "pythonWalkthrough": "1. Head 2 stores 7 and points to 0.\n2. Node 0 stores 4 and points to 1.\n3. Node 1 stores 5 and ends the chain. Return [7,4,5].",
+      "explanation": "The walk follows the pointers and leaves their order unchanged.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of reachable nodes."
+      },
+      "example": "values = [4, 5, 7]\nnextNode = [1, -1, 0]\nhead = 2\nOutput = [7, 4, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          5,
+          7
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        2
+      ],
+      "want": [
+        7,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        [],
+        [],
+        -1
+      ],
+      "want": []
+    }
+  ]
+}

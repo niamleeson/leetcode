@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "In a sorted list, return the indices allowed as the next choice starting at start. Equal values may be used at deeper levels, but at this level consider the first occurrence only.\n\n**Examples**\n\n```text\nvalues = [1, 1, 2]\nstart = 0\nOutput = [0, 2]\n```\n\n```text\nvalues = [1, 1, 2]\nstart = 1\nOutput = [1, 2]\n```",
+  "solutions": [
+    {
+      "title": "Skip duplicate sibling choices",
+      "intuition": "Two equal next values after the same prefix start duplicate branches. At a deeper level the first remaining copy is a legitimate new choice.",
+      "approach": "Compare consecutive values only inside the current candidate range and keep the first index of each run.",
+      "hints": [
+        "At which position does this particular loop begin?"
+      ],
+      "code": "function solve(values, start) {\n    const choices = [];\n    for (let i = start; i < values.length; i++) {\n        if (i === start || values[i] !== values[i - 1]) choices.push(i);\n    }\n    return choices;\n}",
+      "pythonCode": "def solve(values, start):\n    choices = []\n    for i in range(start, len(values)):\n        if i == start or values[i] != values[i - 1]:\n            choices.append(i)\n    return choices",
+      "englishPseudocode": {
+        "javascript": "FUNCTION skip duplicate sibling choices\n    Visit the available positions in order\n        Include the first available position\n        Later include a position only when its value differs from its predecessor\n    Return the permitted sibling choices",
+        "python": "FUNCTION skip duplicate sibling choices\n    Visit the available positions in order\n        Include the first available position\n        Later include a position only when its value differs from its predecessor\n    Return the permitted sibling choices"
+      },
+      "walkthrough": "Values [1,1,2], start 0.\nInclude index 0 for 1, skip index 1 with the same 1, include index 2 for 2.\nReturn [0,2].\nStarting deeper at 1 would allow the second 1.",
+      "pythonWalkthrough": "Values [1,1,2], start 0.\nInclude index 0 for 1, skip index 1 with the same 1, include index 2 for 2.\nReturn [0,2].\nStarting deeper at 1 would allow the second 1.",
+      "explanation": "Comparing i to start keeps duplicate removal local to one recursive level.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of candidates"
+      },
+      "example": "values = [1, 1, 2]\nstart = 0\nOutput = [0, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          2
+        ],
+        0
+      ],
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2
+        ],
+        1
+      ],
+      "want": [
+        1,
+        2
+      ]
+    }
+  ]
+}

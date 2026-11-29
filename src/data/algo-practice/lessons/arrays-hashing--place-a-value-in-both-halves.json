@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Return the two zero-based positions where index i of an array of length n appears after the array is repeated twice. Assume i is a valid original index.\n\n**Examples**\n\n```text\nn = 3\ni = 1\nOutput = [1, 4]\n```\n\n```text\nn = 1\ni = 0\nOutput = [0, 1]\n```",
+  "solutions": [
+    {
+      "title": "Place a value in both halves",
+      "intuition": "Both copies preserve the original order. The second copy starts immediately after the first.",
+      "approach": "Keep the position in the first copy. Return the two positions.",
+      "hints": [
+        "Where does the second copy begin?"
+      ],
+      "code": "function solve(n, i) {\n    return [i, n + i];\n}",
+      "pythonCode": "def solve(n, i):\n    return [i, n + i]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION place a value in both halves\n    Keep the position in the first copy\n    Move ahead by one entire copy for the second position\n    Return the two positions",
+        "python": "FUNCTION place a value in both halves\n    Keep the position in the first copy\n    Move ahead by one entire copy for the second position\n    Return the two positions"
+      },
+      "walkthrough": "The first copy has length 3, with positions 0 through 2.\nIts index 1 stays at 1. The next copy begins at 3, so its matching position is 4.\nReturn [1, 4].",
+      "pythonWalkthrough": "The first copy has length 3, with positions 0 through 2.\nIts index 1 stays at 1. The next copy begins at 3, so its matching position is 4.\nReturn [1, 4].",
+      "explanation": "Moving every index by the same length preserves its distance from the beginning of its copy.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 3\ni = 1\nOutput = [1, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        1
+      ],
+      "want": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ]
+}

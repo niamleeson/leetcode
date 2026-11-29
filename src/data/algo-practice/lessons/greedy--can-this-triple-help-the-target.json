@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "A merge takes the maximum in each of three positions. Return whether using the supplied triple would keep all positions within the target.\n\n**Examples**\n\n```text\ntriple = [2, 4, 1]\ntarget = [2, 5, 3]\nOutput = true\n```\n\n```text\ntriple = [3, 1, 1]\ntarget = [2, 5, 3]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Can this triple help the target?",
+      "intuition": "A coordinate that overshoots can never decrease in a future merge.",
+      "approach": "Compare each of the three coordinates with its target. Accept the triple when all three fit.",
+      "hints": [
+        "Coordinatewise maxima never shrink."
+      ],
+      "code": "function solve(triple, target) {\n    for (let i = 0; i < 3; i++) {\n        if (triple[i] > target[i]) return false;\n    }\n    return true;\n}",
+      "pythonCode": "def solve(triple, target):\n    for i in range(3):\n        if triple[i] > target[i]:\n            return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Can this triple help the target?\n    Compare each of the three coordinates with its target.\n        If any exceeds its target, reject the triple.\n    Accept the triple when all three fit.",
+        "python": "FUNCTION Can this triple help the target?\n    Compare each of the three coordinates with its target.\n        If any exceeds its target, reject the triple.\n    Accept the triple when all three fit."
+      },
+      "walkthrough": "Against [2, 5, 3], [2, 4, 1] fits at all three positions.\nIts first position can supply the target 2.",
+      "pythonWalkthrough": "Against [2, 5, 3], [2, 4, 1] fits at all three positions.\nIts first position can supply the target 2.",
+      "explanation": "Every fitting triple can be merged safely, so you can check which target coordinates they collectively supply.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "triple = [2, 4, 1]\ntarget = [2, 5, 3]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          3
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          2,
+          5,
+          3
+        ]
+      ],
+      "want": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Two overlapping closed intervals arrive in increasing start order. Return their union as one interval.\n\n**Examples**\n\n```text\nfirst = [1, 8]\nsecond = [2, 4]\nOutput = [1, 8]\n```\n\n```text\nfirst = [1, 3]\nsecond = [2, 5]\nOutput = [1, 5]\n```",
+  "solutions": [
+    {
+      "title": "Merge a contained interval",
+      "intuition": "The earlier start sets the left edge. Either interval can set the right edge.",
+      "approach": "Keep the earliest starting point. Return it together with the farther ending point.",
+      "hints": [
+        "The second interval can be shorter than the first."
+      ],
+      "code": "function solve(first, second) {\n    return [first[0], Math.max(first[1], second[1])];\n}",
+      "pythonCode": "def solve(first, second):\n    return [first[0], max(first[1], second[1])]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Merge a contained interval\n    Keep the earliest starting point.\n    Return it together with the farther ending point.",
+        "python": "FUNCTION Merge a contained interval\n    Keep the earliest starting point.\n    Return it together with the farther ending point."
+      },
+      "walkthrough": "[1, 8] already covers [2, 4].\nTaking the farther end keeps 8. The answer is [1, 8].",
+      "pythonWalkthrough": "[1, 8] already covers [2, 4].\nTaking the farther end keeps 8. The answer is [1, 8].",
+      "explanation": "Taking the maximum handles containment as well as a partial overlap.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = [1, 8]\nsecond = [2, 4]\nOutput = [1, 8]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "want": [
+        1,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "want": [
+        1,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Return the sorted letters of a lowercase ASCII word as one string. All rearrangements of the word must receive the same group name.\n\n**Examples**\n\n```text\nword = \"tea\"\nOutput = \"aet\"\n```\n\n```text\nword = \"eat\"\nOutput = \"aet\"\n```\n\n```text\nword = \"aba\"\nOutput = \"aab\"\n```",
+  "solutions": [
+    {
+      "title": "Name a rearrangement group",
+      "intuition": "A sorted copy supplies a name determined solely by which letters are present and how often.",
+      "approach": "Put the letters in alphabetical order.",
+      "hints": [
+        "Find an order independent of the input order."
+      ],
+      "code": "function solve(word) {\n    return [...word].sort().join(\"\");\n}",
+      "pythonCode": "def solve(word):\n    return \"\".join(sorted(word))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION name a rearrangement group\n    Put the letters in alphabetical order\n    Join them and return the group name",
+        "python": "FUNCTION name a rearrangement group\n    Put the letters in alphabetical order\n    Join them and return the group name"
+      },
+      "walkthrough": "Read t, e, a.\nAlphabetical order gives a, e, t.\nJoin the letters and return aet.",
+      "pythonWalkthrough": "Read t, e, a.\nAlphabetical order gives a, e, t.\nJoin the letters and return aet.",
+      "explanation": "Sorting keeps each repeated letter. Distinct multisets produce different names, so the name can be used as a hash map key.",
+      "timeComplexity": "O(L log L)",
+      "spaceComplexity": "O(L)",
+      "variables": {
+        "L": "Number of letters in the word."
+      },
+      "example": "word = \"tea\"\nOutput = \"aet\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "tea"
+      ],
+      "want": "aet"
+    },
+    {
+      "args": [
+        "eat"
+      ],
+      "want": "aet"
+    },
+    {
+      "args": [
+        "aba"
+      ],
+      "want": "aab"
+    }
+  ]
+}

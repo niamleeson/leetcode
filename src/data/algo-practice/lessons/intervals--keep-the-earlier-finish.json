@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Two overlapping appointments conflict, and each is worth one booking. Return the end time that leaves the most room for later appointments.\n\n**Examples**\n\n```text\nendA = 7\nendB = 4\nOutput = 4\n```\n\n```text\nendA = 3\nendB = 3\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Keep the earlier finish",
+      "intuition": "Choosing the earlier finish keeps every future option available under the later finish.",
+      "approach": "Compare the two ending times. Return the earlier one.",
+      "hints": [
+        "Only the room available after this choice matters."
+      ],
+      "code": "function solve(endA, endB) {\n    return Math.min(endA, endB);\n}",
+      "pythonCode": "def solve(endA, endB):\n    return min(endA, endB)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Keep the earlier finish\n    Compare the two ending times.\n    Return the earlier one.",
+        "python": "FUNCTION Keep the earlier finish\n    Compare the two ending times.\n    Return the earlier one."
+      },
+      "walkthrough": "One appointment ends at 7 and the other at 4.\nA job starting at 5 still fits if you keep 4.",
+      "pythonWalkthrough": "One appointment ends at 7 and the other at 4.\nA job starting at 5 still fits if you keep 4.",
+      "explanation": "Replacing the later-finishing appointment with the earlier one cannot reduce the eventual count.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "endA = 7\nendB = 4\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        4
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": 3
+    }
+  ]
+}

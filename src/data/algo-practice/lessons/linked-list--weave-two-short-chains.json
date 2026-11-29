@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given the values of two chains in their current order, return their alternating order starting with the first. The first chain is the same length as the second or one node longer.\n\n**Examples**\n\n```text\nleft = [1, 2, 3]\nright = [5, 4]\nOutput = [1, 5, 2, 4, 3]\n```\n\n```text\nleft = [1]\nright = []\nOutput = [1]\n```",
+  "solutions": [
+    {
+      "title": "Weave two short chains",
+      "intuition": "Reversing the second half exposes the original tail in the order needed for weaving.",
+      "approach": "Alternate one value from each half and handle the possible middle node at the end.",
+      "hints": [
+        "Pair the two current heads before advancing."
+      ],
+      "code": "function solve(left, right) {\n    let order = [];\n    for (let i = 0; i < right.length; i++) {\n        order.push(left[i]);\n        order.push(right[i]);\n    }\n    if (left.length > right.length) {\n        order.push(left.at(-1));\n    }\n    return order;\n}",
+      "pythonCode": "def solve(left, right):\n    order = []\n    for i in range(len(right)):\n        order.append(left[i])\n        order.append(right[i])\n    if len(left) > len(right):\n        order.append(left[-1])\n    return order",
+      "englishPseudocode": {
+        "javascript": "FUNCTION weave two chain orders\n    For every available pair:\n        Take one node from the first half\n        Take one node from the second half\n    Attach any final unpaired node from the first half\n    Return the visit order",
+        "python": "FUNCTION weave two chain orders\n    For every available pair:\n        Take one node from the first half\n        Take one node from the second half\n    Attach any final unpaired node from the first half\n    Return the visit order"
+      },
+      "walkthrough": "1. Given left [1,2,3] and reversed right [5,4], take 1 then 5.\n2. Take 2 then 4.\n3. Only 3 remains. Return [1,5,2,4,3].",
+      "pythonWalkthrough": "1. Given left [1,2,3] and reversed right [5,4], take 1 then 5.\n2. Take 2 then 4.\n3. Only 3 remains. Return [1,5,2,4,3].",
+      "explanation": "The in-place list version stores each successor before splicing the two current nodes together.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of input elements."
+      },
+      "example": "left = [1, 2, 3]\nright = [5, 4]\nOutput = [1, 5, 2, 4, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "want": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        []
+      ],
+      "want": [
+        1
+      ]
+    }
+  ]
+}

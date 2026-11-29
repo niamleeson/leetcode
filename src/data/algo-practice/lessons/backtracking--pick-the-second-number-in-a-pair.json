@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Choose two distinct values in increasing order from 1 through n. Given the first choice, list every valid second choice.\n\n**Examples**\n\n```text\nn = 5\nfirst = 2\nOutput = [3, 4, 5]\n```\n\n```text\nn = 3\nfirst = 3\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Pick the second number in a pair",
+      "intuition": "Increasing order gives every unordered combination a single spelling.",
+      "approach": "Begin after the first value and list the remaining larger candidates.",
+      "hints": [
+        "Could 2 followed by 1 duplicate a pair found elsewhere?"
+      ],
+      "code": "function solve(n, first) {\n    const choices = [];\n    for (let x = first + 1; x <= n; x++) choices.push(x);\n    return choices;\n}",
+      "pythonCode": "def solve(n, first):\n    return list(range(first + 1, n + 1))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION pick the second number in a pair\n    Start immediately after the first chosen number\n    Collect each larger number through the upper bound\n    Return the candidate second choices",
+        "python": "FUNCTION pick the second number in a pair\n    Start immediately after the first chosen number\n    Collect each larger number through the upper bound\n    Return the candidate second choices"
+      },
+      "walkthrough": "First 2, upper bound 5.\nValues 1 and 2 are unavailable.\nValues 3,4,5 are eligible.\nReturn [3,4,5].",
+      "pythonWalkthrough": "First 2, upper bound 5.\nValues 1 and 2 are unavailable.\nValues 3,4,5 are eligible.\nReturn [3,4,5].",
+      "explanation": "The same starting boundary can be passed to each deeper choice until the desired size is reached.",
+      "timeComplexity": "O(K + 1)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "number of eligible second choices"
+      },
+      "example": "n = 5\nfirst = 2\nOutput = [3, 4, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        2
+      ],
+      "want": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": []
+    }
+  ]
+}

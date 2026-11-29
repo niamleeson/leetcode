@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "A frequency stack stores one stack per frequency. You are given the nonempty stack at its current highest frequency, with the most recent qualifying push on top. Return [value to pop, remaining entries in this bucket].\n\n**Examples**\n\n```text\nbucket = [5, 7]\nOutput = [7, [5]]\n```\n\n```text\nbucket = [3]\nOutput = [3, []]\n```",
+  "solutions": [
+    {
+      "title": "Pick the most frequent top",
+      "intuition": "Frequency selects the bucket. Recency within that bucket settles the tie.",
+      "approach": "Use the provided bucket for the highest frequency. Return that value and the bucket after removal.",
+      "hints": [
+        "Which ordering is already represented within one frequency bucket?"
+      ],
+      "code": "function solve(bucket) {\n    const value = bucket.pop();\n    return [value, bucket];\n}",
+      "pythonCode": "def solve(bucket):\n    value = bucket.pop()\n    return [value, bucket]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION pick the most frequent top\n    Use the provided bucket for the highest frequency\n    Remove its most recently added entry\n    Return that value and the bucket after removal",
+        "python": "FUNCTION pick the most frequent top\n    Use the provided bucket for the highest frequency\n    Remove its most recently added entry\n    Return that value and the bucket after removal"
+      },
+      "walkthrough": "At the highest frequency, [5, 7] records 5 qualifying and then 7 qualifying.\nThe newer 7 wins the tie. Pop it.\nReturn [7, [5]].",
+      "pythonWalkthrough": "At the highest frequency, [5, 7] records 5 qualifying and then 7 qualifying.\nThe newer 7 wins the tie. Pop it.\nReturn [7, [5]].",
+      "explanation": "On each push, a value enters the bucket for its new frequency. Its older entry remains in the lower bucket for when its frequency falls again.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "bucket = [5, 7]\nOutput = [7, [5]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          7
+        ]
+      ],
+      "want": [
+        7,
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          3
+        ]
+      ],
+      "want": [
+        3,
+        []
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "Just before time t, busy rooms are occupied. At t, ending meetings leave and starting meetings arrive. Return the number of occupied rooms after the change.\n\n**Examples**\n\n```text\nbusy = 2\nending = 1\nstarting = 2\nOutput = 3\n```\n\n```text\nbusy = 3\nending = 3\nstarting = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Release rooms before new starts",
+      "intuition": "A room can be used again at the very moment its meeting ends.",
+      "approach": "Release rooms for all endings. Count the rooms used by all new starts and return the total.",
+      "hints": [
+        "Meeting intervals exclude their end time."
+      ],
+      "code": "function solve(busy, ending, starting) {\n    return busy - ending + starting;\n}",
+      "pythonCode": "def solve(busy, ending, starting):\n    return busy - ending + starting",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Release rooms before new starts\n    Release rooms for all endings.\n    Count the rooms used by all new starts and return the total.",
+        "python": "FUNCTION Release rooms before new starts\n    Release rooms for all endings.\n    Count the rooms used by all new starts and return the total."
+      },
+      "walkthrough": "There are two busy rooms.\nOne meeting ends, freeing a room.\nTwo start, so three rooms are now busy.",
+      "pythonWalkthrough": "There are two busy rooms.\nOne meeting ends, freeing a room.\nTwo start, so three rooms are now busy.",
+      "explanation": "Processing departures first prevents a false peak when one meeting hands its room to another.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "busy = 2\nending = 1\nstarting = 2\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        1,
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        3,
+        3,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

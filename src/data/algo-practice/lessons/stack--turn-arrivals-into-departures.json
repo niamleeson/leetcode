@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "A stack contains arrivals in order from oldest to newest, with its top at the end. Transfer every item onto a new empty stack and return that stack with its top still at the end.\n\n**Examples**\n\n```text\narrivals = [\"a\", \"b\", \"c\"]\nOutput = [\"c\", \"b\", \"a\"]\n```\n\n```text\narrivals = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Turn arrivals into departures",
+      "intuition": "Moving an entire stack onto another stack reverses access order once. The oldest arrival becomes the next departure.",
+      "approach": "Create an empty departure stack. Return the departure stack.",
+      "hints": [
+        "Follow where the first arrival ends up after every transfer."
+      ],
+      "code": "function solve(arrivals) {\n    const departures = [];\n    while (arrivals.length > 0) {\n        departures.push(arrivals.pop());\n    }\n    return departures;\n}",
+      "pythonCode": "def solve(arrivals):\n    departures = []\n    while len(arrivals) > 0:\n        departures.append(arrivals.pop())\n    return departures",
+      "englishPseudocode": {
+        "javascript": "FUNCTION turn arrivals into departures\n    Create an empty departure stack\n    While an arrival remains:\n        Pop the newest remaining arrival and push it onto departures\n    Return the departure stack",
+        "python": "FUNCTION turn arrivals into departures\n    Create an empty departure stack\n    While an arrival remains:\n        Pop the newest remaining arrival and push it onto departures\n    Return the departure stack"
+      },
+      "walkthrough": "Arrivals [a, b, c] have c on top.\nMove c, then b, then a, producing [c, b, a].\nThe top is now the oldest arrival a. Return [c, b, a].",
+      "pythonWalkthrough": "Arrivals [a, b, c] have c on top.\nMove c, then b, then a, producing [c, b, a].\nThe top is now the oldest arrival a. Return [c, b, a].",
+      "explanation": "A queue implemented with two stacks can postpone this transfer until the departure stack is empty.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of arrival entries."
+      },
+      "example": "arrivals = [\"a\", \"b\", \"c\"]\nOutput = [\"c\", \"b\", \"a\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "want": [
+        "c",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "The list is ordered from least to most recent and contains distinct keys. After accessing a key already present, return the updated ordering.\n\n**Examples**\n\n```text\nkeys = [\"A\", \"B\", \"C\"]\nkey = \"B\"\nOutput = [\"A\", \"C\", \"B\"]\n```\n\n```text\nkeys = [\"A\"]\nkey = \"A\"\nOutput = [\"A\"]\n```",
+  "solutions": [
+    {
+      "title": "Make a cache key most recent",
+      "intuition": "The accessed key gets a new recency, while the relative age of every other key stays the same.",
+      "approach": "Remove the key from its old position and append it after all older keys.",
+      "hints": [
+        "Which key should be evicted next after this hit?"
+      ],
+      "code": "function solve(keys, key) {\n    let order = [];\n    for (const other of keys) {\n        if (other !== key) {\n            order.push(other);\n        }\n    }\n    order.push(key);\n    return order;\n}",
+      "pythonCode": "def solve(keys, key):\n    order = []\n    for other in keys:\n        if other != key:\n            order.append(other)\n    order.append(key)\n    return order",
+      "englishPseudocode": {
+        "javascript": "FUNCTION record one cache hit\n    Copy the unaffected keys in their original order\n    Place the accessed key at the most recent end\n    Return the new order",
+        "python": "FUNCTION record one cache hit\n    Copy the unaffected keys in their original order\n    Place the accessed key at the most recent end\n    Return the new order"
+      },
+      "walkthrough": "1. Access B in [A,B,C]. A and C keep their order.\n2. Move B to the newest position.\n3. Return [A,C,B].",
+      "pythonWalkthrough": "1. Access B in [A,B,C]. A and C keep their order.\n2. Move B to the newest position.\n3. Return [A,C,B].",
+      "explanation": "This array simulation makes the policy visible. A key-to-node map with a doubly linked list performs the same update in constant time.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of input elements."
+      },
+      "example": "keys = [\"A\", \"B\", \"C\"]\nkey = \"B\"\nOutput = [\"A\", \"C\", \"B\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        "B"
+      ],
+      "want": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "args": [
+        [
+          "A"
+        ],
+        "A"
+      ],
+      "want": [
+        "A"
+      ]
+    }
+  ]
+}

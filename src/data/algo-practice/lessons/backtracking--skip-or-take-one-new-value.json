@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Given a selected prefix and a new value, return the two finished selections with the skip branch first.\n\n**Examples**\n\n```text\nprefix = [2]\nvalue = 4\nOutput = [[2], [2, 4]]\n```\n\n```text\nprefix = []\nvalue = 3\nOutput = [[], [3]]\n```",
+  "solutions": [
+    {
+      "title": "Skip or take one new value",
+      "intuition": "Skipping preserves the prefix. Taking extends it in exactly one place.",
+      "approach": "Build one independent answer for each choice about the new value.",
+      "hints": [
+        "What stays when the new value is skipped?"
+      ],
+      "code": "function solve(prefix, value) {\n    return [[...prefix], [...prefix, value]];\n}",
+      "pythonCode": "def solve(prefix, value):\n    return [prefix.copy(), prefix + [value]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION skip or take one new value\n    Save the prefix as the skip answer\n    Extend another copy with the new value as the take answer\n    Return both answers in skip-then-take order",
+        "python": "FUNCTION skip or take one new value\n    Save the prefix as the skip answer\n    Extend another copy with the new value as the take answer\n    Return both answers in skip-then-take order"
+      },
+      "walkthrough": "Prefix [2], new value 4.\nSkip gives [2].\nTake gives [2,4].\nReturn [[2],[2,4]].",
+      "pythonWalkthrough": "Prefix [2], new value 4.\nSkip gives [2].\nTake gives [2,4].\nReturn [[2],[2,4]].",
+      "explanation": "Applying the same two-way decision at the next position produces the next level of a subset search.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "length of the prefix"
+      },
+      "example": "prefix = [2]\nvalue = 4\nOutput = [[2], [2, 4]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2
+        ],
+        4
+      ],
+      "want": [
+        [
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": [
+        [],
+        [
+          3
+        ]
+      ]
+    }
+  ]
+}

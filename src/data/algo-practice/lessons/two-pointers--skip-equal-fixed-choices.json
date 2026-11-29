@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given sorted integers and a valid index, return the first later index whose value differs, or the array length if the run reaches the end.\n\n**Examples**\n\n```text\nnums = [-2, -2, -2, 3]\ni = 0\nOutput = 3\n```\n\n```text\nnums = [4, 4]\ni = 1\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Skip equal fixed choices",
+      "intuition": "Repeated fixed values create the same value combinations when the earlier copy has already been processed.",
+      "approach": "Remember the fixed value. Return the next different position or the end.",
+      "hints": [
+        "Keep the original value available while the cursor moves."
+      ],
+      "code": "function solve(nums, i) {\n    const value = nums[i];\n    i += 1;\n    while (i < nums.length && nums[i] === value) {\n        i += 1;\n    }\n    return i;\n}",
+      "pythonCode": "def solve(nums, i):\n    value = nums[i]\n    i += 1\n    while i < len(nums) and nums[i] == value:\n        i += 1\n    return i",
+      "englishPseudocode": {
+        "javascript": "FUNCTION skip equal fixed choices\n    Remember the fixed value\n    Move past the current position\n    While another equal choice remains, advance again\n    Return the next different position or the end",
+        "python": "FUNCTION skip equal fixed choices\n    Remember the fixed value\n    Move past the current position\n    While another equal choice remains, advance again\n    Return the next different position or the end"
+      },
+      "walkthrough": "Start at index 0 of [−2, −2, −2, 3].\nIndices 1 and 2 also hold −2, so pass both.\nIndex 3 holds 3. Return 3.",
+      "pythonWalkthrough": "Start at index 0 of [−2, −2, −2, 3].\nIndices 1 and 2 also hold −2, so pass both.\nIndex 3 holds 3. Return 3.",
+      "explanation": "Skipping a repeated outer choice removes duplicate answers. Distinct positions with equal values can still both participate inside a single combination.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of array entries."
+      },
+      "example": "nums = [-2, -2, -2, 3]\ni = 0\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          -2,
+          -2,
+          -2,
+          3
+        ],
+        0
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          4,
+          4
+        ],
+        1
+      ],
+      "want": 2
+    }
+  ]
+}

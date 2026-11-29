@@ -18,6 +18,8 @@ const navItems = [
 
 export default function Sidebar() {
   const location = useLocation();
+  const inCourse = new URLSearchParams(location.search).has('algo') &&
+    (location.pathname.startsWith('/problem/') || location.pathname.startsWith('/practice/'));
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
@@ -91,9 +93,10 @@ export default function Sidebar() {
             const isActive = location.pathname === item.path || (
               item.path === '/daily' && location.pathname.startsWith('/problem/') && new URLSearchParams(location.search).has('daily')
             ) || (
-              item.path === '/algo-practice' && (location.pathname.startsWith('/algo-practice/') || location.pathname.startsWith('/dp-practice'))
+              item.path === '/algo-practice' && (location.pathname.startsWith('/algo-practice/') || location.pathname.startsWith('/dp-practice') ||
+                inCourse)
             ) || (
-              item.path === '/practice' && location.pathname.startsWith('/practice/')
+              item.path === '/practice' && !inCourse && location.pathname.startsWith('/practice/')
             ) || (
               item.path === '/hackerrank-react' && location.pathname.startsWith('/hackerrank-react/')
             ) || (

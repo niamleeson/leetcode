@@ -90,7 +90,7 @@ async function run() {
       const hub = page.getByRole('list', { name: 'Algorithm practice tracks' });
       assert.deepEqual(await hub.getByRole('link').evaluateAll(links => links.map(el => el.getAttribute('href'))),
         tracks.map(track => '#/algo-practice/' + track.slug));
-      await hub.getByRole('link', { name: /Dynamic Programming/i }).click();
+      await hub.locator('a[href="' + trackPath + '"]').click();
       const select = page.getByRole('combobox', { name: 'Chapter' });
       await select.waitFor();
       assert.equal(await select.locator('option').count(), chapters.length);

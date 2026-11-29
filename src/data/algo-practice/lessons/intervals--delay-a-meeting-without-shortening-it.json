@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "A meeting requested [start, end) and the chosen room becomes free at freeAt. Return the actual end time.\n\n**Examples**\n\n```text\nstart = 3\nend = 6\nfreeAt = 8\nOutput = 11\n```\n\n```text\nstart = 3\nend = 6\nfreeAt = 0\nOutput = 6\n```",
+  "solutions": [
+    {
+      "title": "Delay a meeting without shortening it",
+      "intuition": "Waiting shifts both endpoints equally.",
+      "approach": "Find how long the meeting lasts. Return the end after the full duration.",
+      "hints": [
+        "A delay changes the start, not the duration."
+      ],
+      "code": "function solve(start, end, freeAt) {\n    const duration = end - start;\n    return Math.max(start, freeAt) + duration;\n}",
+      "pythonCode": "def solve(start, end, freeAt):\n    duration = end - start\n    return max(start, freeAt) + duration",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Delay a meeting without shortening it\n    Find how long the meeting lasts.\n    Start when both the booking and its room are ready.\n    Return the end after the full duration.",
+        "python": "FUNCTION Delay a meeting without shortening it\n    Find how long the meeting lasts.\n    Start when both the booking and its room are ready.\n    Return the end after the full duration."
+      },
+      "walkthrough": "A [3, 6) booking needs three units.\nA room free at 8 can host it from 8 through time 11.",
+      "pythonWalkthrough": "A [3, 6) booking needs three units.\nA room free at 8 can host it from 8 through time 11.",
+      "explanation": "When every room is busy, the earliest release sets the start. Equal release times are broken by room number.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "start = 3\nend = 6\nfreeAt = 8\nOutput = 11"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        6,
+        8
+      ],
+      "want": 11
+    },
+    {
+      "args": [
+        3,
+        6,
+        0
+      ],
+      "want": 6
+    }
+  ]
+}

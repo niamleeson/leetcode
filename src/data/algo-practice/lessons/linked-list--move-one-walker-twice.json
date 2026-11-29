@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "nextNode records successor numbers. Advance from start for at most two links, stopping at the -1 end marker. Return the final node or -1.\n\n**Examples**\n\n```text\nnextNode = [1, 2, -1]\nstart = 0\nOutput = 2\n```\n\n```text\nnextNode = [-1]\nstart = 0\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Move one walker twice",
+      "intuition": "A fast walker needs two live outgoing links to complete a two-node jump.",
+      "approach": "Move one link at a time and preserve the end marker when the chain runs out.",
+      "hints": [
+        "Check the current reference before every read."
+      ],
+      "code": "function solve(nextNode, start) {\n    let node = start;\n    for (let hop = 0; hop < 2; hop++) {\n        if (node === -1) {\n            return -1;\n        }\n        node = nextNode[node];\n    }\n    return node;\n}",
+      "pythonCode": "def solve(nextNode, start):\n    node = start\n    for hop in range(2):\n        if node == -1:\n            return -1\n        node = nextNode[node]\n    return node",
+      "englishPseudocode": {
+        "javascript": "FUNCTION advance a fast walker\n    Repeat for two hops:\n        If already at the end, return the end marker\n        Otherwise move to the successor\n    Return the resulting node",
+        "python": "FUNCTION advance a fast walker\n    Repeat for two hops:\n        If already at the end, return the end marker\n        Otherwise move to the successor\n    Return the resulting node"
+      },
+      "walkthrough": "1. For [1,2,-1], start at node 0.\n2. The first hop reaches 1 and the second reaches 2.\n3. Return 2.",
+      "pythonWalkthrough": "1. For [1,2,-1], start at node 0.\n2. The first hop reaches 1 and the second reaches 2.\n3. Return 2.",
+      "explanation": "On a cycle, a walker taking two hops gains one node per round on a walker taking one.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nextNode = [1, 2, -1]\nstart = 0\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ],
+        0
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          -1
+        ],
+        0
+      ],
+      "want": -1
+    }
+  ]
+}

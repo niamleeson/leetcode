@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "A voting scan has a candidate and a nonnegative balance. Process one new integer vote and return [candidate, balance]. When the balance is zero, begin with the new vote.\n\n**Examples**\n\n```text\ncandidate = 5\nbalance = 2\nvote = 7\nOutput = [5, 1]\n```\n\n```text\ncandidate = 5\nbalance = 0\nvote = 7\nOutput = [7, 1]\n```\n\n```text\ncandidate = 7\nbalance = 1\nvote = 7\nOutput = [7, 2]\n```",
+  "solutions": [
+    {
+      "title": "Cast one cancellation vote",
+      "intuition": "A mismatched vote can cancel one saved occurrence of the current candidate.",
+      "approach": "If no votes remain, adopt the new vote with balance one. Return the updated candidate and balance.",
+      "hints": [
+        "Deal with a zero balance before comparing candidates."
+      ],
+      "code": "function solve(candidate, balance, vote) {\n    if (balance === 0) {\n        return [vote, 1];\n    }\n    if (vote === candidate) {\n        return [candidate, balance + 1];\n    }\n    return [candidate, balance - 1];\n}",
+      "pythonCode": "def solve(candidate, balance, vote):\n    if balance == 0:\n        return [vote, 1]\n    if vote == candidate:\n        return [candidate, balance + 1]\n    return [candidate, balance - 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION cast one cancellation vote\n    If no votes remain, adopt the new vote with balance one\n    If the vote agrees, keep one extra vote\n    Otherwise cancel one saved vote\n    Return the updated candidate and balance",
+        "python": "FUNCTION cast one cancellation vote\n    If no votes remain, adopt the new vote with balance one\n    If the vote agrees, keep one extra vote\n    Otherwise cancel one saved vote\n    Return the updated candidate and balance"
+      },
+      "walkthrough": "Candidate 5 has balance 2.\nVote 7 disagrees and cancels one saved 5.\nReturn [5, 1].",
+      "pythonWalkthrough": "Candidate 5 has balance 2.\nVote 7 disagrees and cancels one saved 5.\nReturn [5, 1].",
+      "explanation": "Removing pairs of different values preserves the existence of a strict majority when one is guaranteed.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "candidate = 5\nbalance = 2\nvote = 7\nOutput = [5, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        2,
+        7
+      ],
+      "want": [
+        5,
+        1
+      ]
+    },
+    {
+      "args": [
+        5,
+        0,
+        7
+      ],
+      "want": [
+        7,
+        1
+      ]
+    },
+    {
+      "args": [
+        7,
+        1,
+        7
+      ],
+      "want": [
+        7,
+        2
+      ]
+    }
+  ]
+}

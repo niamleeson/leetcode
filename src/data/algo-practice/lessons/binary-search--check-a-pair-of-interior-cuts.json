@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Each sorted list is split with at least one item on both sides. Given the values just left and right of each cut, say whether the first cut should move left, right, or stay.\n\n**Examples**\n\n```text\naLeft = 5\naRight = 9\nbLeft = 2\nbRight = 4\nOutput = \"left\"\n```\n\n```text\naLeft = 1\naRight = 2\nbLeft = 3\nbRight = 6\nOutput = \"right\"\n```\n\n```text\naLeft = 1\naRight = 4\nbLeft = 2\nbRight = 5\nOutput = \"stay\"\n```",
+  "solutions": [
+    {
+      "title": "Check a pair of interior cuts",
+      "intuition": "Each list is already sorted internally. Only the two cross-list comparisons can invalidate the cut.",
+      "approach": "Compare each left edge against the right edge of the other list.",
+      "hints": [
+        "Which left edge is too large to precede the opposite right edge?"
+      ],
+      "code": "function solve(aLeft, aRight, bLeft, bRight) {\n    if (aLeft > bRight) {\n        return \"left\";\n    }\n    if (bLeft > aRight) {\n        return \"right\";\n    }\n    return \"stay\";\n}",
+      "pythonCode": "def solve(aLeft, aRight, bLeft, bRight):\n    if aLeft > bRight:\n        return \"left\"\n    if bLeft > aRight:\n        return \"right\"\n    return \"stay\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check the split across lists\n    If the first left edge exceeds the second right edge, move the first cut left\n    If the second left edge exceeds the first right edge, move the first cut right\n    Otherwise keep both cuts",
+        "python": "FUNCTION check the split across lists\n    If the first left edge exceeds the second right edge, move the first cut left\n    If the second left edge exceeds the first right edge, move the first cut right\n    Otherwise keep both cuts"
+      },
+      "walkthrough": "1. At the first cut, the edges are 5 and 9; at the second they are 2 and 4.\n2. The proposed left half contains 5 while the right half contains 4.\n3. Move the first cut left. Return left.",
+      "pythonWalkthrough": "1. At the first cut, the edges are 5 and 9; at the second they are 2 and 4.\n2. The proposed left half contains 5 while the right half contains 4.\n3. Move the first cut left. Return left.",
+      "explanation": "A valid cut puts every left value before every right value, so the largest left and smallest right values determine the median.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "aLeft = 5\naRight = 9\nbLeft = 2\nbRight = 4\nOutput = \"left\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        9,
+        2,
+        4
+      ],
+      "want": "left"
+    },
+    {
+      "args": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "want": "right"
+    },
+    {
+      "args": [
+        1,
+        4,
+        2,
+        5
+      ],
+      "want": "stay"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "Two sorted lists have lengths a and b. The left half of their combined order should contain the middle element when the total is odd. If x entries come from the first list, how many must come from the second? Assume the proposed split is feasible.\n\n**Examples**\n\n```text\na = 2\nb = 3\nx = 1\nOutput = 2\n```\n\n```text\na = 2\nb = 2\nx = 2\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count the left half of two lists",
+      "intuition": "The combined left half has a fixed size regardless of which list supplies each element.",
+      "approach": "Compute the target left size and subtract the first cut.",
+      "hints": [
+        "Try distributing three seats between two lists."
+      ],
+      "code": "function solve(a, b, x) {\n    return (Math.floor(((a + b) + 1) / (2))) - x;\n}",
+      "pythonCode": "def solve(a, b, x):\n    return (a + b + 1) // 2 - x",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the companion cut\n    Give the combined left half the extra slot for an odd total\n    Subtract the entries supplied by the first list\n    Return how many the second list must supply",
+        "python": "FUNCTION find the companion cut\n    Give the combined left half the extra slot for an odd total\n    Subtract the entries supplied by the first list\n    Return how many the second list must supply"
+      },
+      "walkthrough": "1. Lists of lengths 2 and 3 contain five numbers.\n2. The left group needs three numbers. The first list supplies one.\n3. Return 2 for the second list.",
+      "pythonWalkthrough": "1. Lists of lengths 2 and 3 contain five numbers.\n2. The left group needs three numbers. The first list supplies one.\n3. Return 2 for the second list.",
+      "explanation": "Changing the first cut by one moves the second cut one slot in the opposite direction.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 2\nb = 3\nx = 1\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        2,
+        2,
+        2
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Return all positive perfect squares at most n in ascending order. Here n is a nonnegative integer.\n\n**Examples**\n\n```text\nn = 10\nOutput = [1, 4, 9]\n```\n\n```text\nn = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "List the square-valued coins",
+      "intuition": "Each square is one allowed move toward the target sum.",
+      "approach": "Starting at one, examine successive positive integers. Return the allowed moves.",
+      "hints": [
+        "Stop as soon as the next square is too large."
+      ],
+      "code": "function solve(n) {\n    const squares = [];\n    for (let x = 1; x * x <= n; x++) squares.push(x * x);\n    return squares;\n}",
+      "pythonCode": "def solve(n):\n    squares = []\n    x = 1\n    while x * x <= n:\n        squares.append(x * x)\n        x += 1\n    return squares",
+      "englishPseudocode": {
+        "javascript": "FUNCTION List the square-valued coins\n    Starting at one, examine successive positive integers.\n        Keep the square while it fits in the target.\n    Return the allowed moves.",
+        "python": "FUNCTION List the square-valued coins\n    Starting at one, examine successive positive integers.\n        Keep the square while it fits in the target.\n    Return the allowed moves."
+      },
+      "walkthrough": "At 10, the squares of 1, 2 and 3 fit: 1, 4, 9.\nThe square of 4 is 16, so stop.",
+      "pythonWalkthrough": "At 10, the squares of 1, 2 and 3 fit: 1, 4, 9.\nThe square of 4 is 16, so stop.",
+      "explanation": "Once the allowed square values are listed, minimizing their count is the same recurrence as coin change.",
+      "timeComplexity": "O(√N)",
+      "spaceComplexity": "O(√N) including the returned list",
+      "variables": {
+        "N": "Target integer."
+      },
+      "example": "n = 10\nOutput = [1, 4, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        10
+      ],
+      "want": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Given [value,left,right], return the child values in left-to-right order, omitting missing children. Each child uses the same nested representation.\n\n**Examples**\n\n```text\nnode = [5, [2, null, null], null]\nOutput = [2]\n```\n\n```text\nnode = [7, null, null]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Read the children of one node",
+      "intuition": "A leaf still has a value even though both child references are empty.",
+      "approach": "Visit the two branch references in order and read the value of each existing child.",
+      "hints": [
+        "Look at the root of each child only."
+      ],
+      "code": "function solve(node) {\n    let children = [];\n    for (const branch of [node[1], node[2]]) {\n        if (branch !== null) {\n            children.push(branch[0]);\n        }\n    }\n    return children;\n}",
+      "pythonCode": "def solve(node):\n    children = []\n    for branch in [node[1], node[2]]:\n        if branch is not None:\n            children.append(branch[0])\n    return children",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read immediate children\n    Inspect the left branch and then the right branch\n    For each existing child, record its root value\n    Return the child values",
+        "python": "FUNCTION read immediate children\n    Inspect the left branch and then the right branch\n    For each existing child, record its root value\n    Return the child values"
+      },
+      "walkthrough": "1. Root 5 has a left child 2 and no right child.\n2. Record 2 and skip the missing branch.\n3. Return [2].",
+      "pythonWalkthrough": "1. Root 5 has a left child 2 and no right child.\n2. Record 2 and skip the missing branch.\n3. Return [2].",
+      "explanation": "Descending again would visit grandchildren, which are outside this single-node task.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "node = [5, [2, null, null], null]\nOutput = [2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          [
+            2,
+            null,
+            null
+          ],
+          null
+        ]
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          7,
+          null,
+          null
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

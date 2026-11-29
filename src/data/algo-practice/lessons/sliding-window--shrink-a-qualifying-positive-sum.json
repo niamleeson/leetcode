@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "A positive-integer window starts at a valid left index and its given sum already meets a positive target. Remove its leftmost value once. Return [new sum, still meets target].\n\n**Examples**\n\n```text\nnums = [2, 3, 4]\nleft = 0\ntotal = 9\ntarget = 7\nOutput = [7, true]\n```\n\n```text\nnums = [2, 3]\nleft = 1\ntotal = 3\ntarget = 1\nOutput = [0, false]\n```",
+  "solutions": [
+    {
+      "title": "Shrink a qualifying positive sum",
+      "intuition": "Once a sum reaches the target, a shorter window may still qualify. Removing one left value tests that next candidate.",
+      "approach": "Remove the leftmost value from the current total. Return its sum and the result of that check.",
+      "hints": [
+        "Can a shorter window ending at the same right edge still reach the target?"
+      ],
+      "code": "function solve(nums, left, total, target) {\n    const newTotal = total - nums[left];\n    return [newTotal, newTotal >= target];\n}",
+      "pythonCode": "def solve(nums, left, total, target):\n    new_total = total - nums[left]\n    return [new_total, new_total >= target]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION shrink a qualifying positive sum\n    Remove the leftmost value from the current total\n    Check whether the shortened window still reaches the target\n    Return its sum and the result of that check",
+        "python": "FUNCTION shrink a qualifying positive sum\n    Remove the leftmost value from the current total\n    Check whether the shortened window still reaches the target\n    Return its sum and the result of that check"
+      },
+      "walkthrough": "The window [2, 3, 4] from 0 through 2 totals 9, with target 7.\nRemoving the leftmost 2 leaves [3, 4] with sum 7.\nIt still qualifies. Return [7, true].",
+      "pythonWalkthrough": "The window [2, 3, 4] from 0 through 2 totals 9, with target 7.\nRemoving the leftmost 2 leaves [3, 4] with sum 7.\nIt still qualifies. Return [7, true].",
+      "explanation": "With positive values, each left removal lowers the sum. After the first failure, further shrinking cannot restore validity.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [2, 3, 4]\nleft = 0\ntotal = 9\ntarget = 7\nOutput = [7, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          3,
+          4
+        ],
+        0,
+        9,
+        7
+      ],
+      "want": [
+        7,
+        true
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          3
+        ],
+        1,
+        3,
+        1
+      ],
+      "want": [
+        0,
+        false
+      ]
+    }
+  ]
+}

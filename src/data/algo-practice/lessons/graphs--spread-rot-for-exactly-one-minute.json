@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "In a line of cells, 0 is empty, 1 is fresh and 2 is rotten. Return the line after exactly one simultaneous minute of spread to adjacent fresh cells.\n\n**Examples**\n\n```text\ncells = [2, 1, 1, 0]\nOutput = [2, 2, 1, 0]\n```\n\n```text\ncells = [1, 0, 2]\nOutput = [1, 0, 2]\n```",
+  "solutions": [
+    {
+      "title": "Spread rot for exactly one minute",
+      "intuition": "Only cells rotten at the beginning of a minute can spread during that minute.",
+      "approach": "Read neighbors from the old line and write changes into a new line.",
+      "hints": [
+        "Which line should supply the neighbor checks?"
+      ],
+      "code": "function solve(cells) {\n    const next = [...cells];\n    for (let i = 0; i < cells.length; i++) {\n        if (cells[i] === 1 && (cells[i - 1] === 2 || cells[i + 1] === 2)) next[i] = 2;\n    }\n    return next;\n}",
+      "pythonCode": "def solve(cells):\n    following = cells.copy()\n    for i, cell in enumerate(cells):\n        left = i > 0 and cells[i - 1] == 2\n        right = i + 1 < len(cells) and cells[i + 1] == 2\n        if cell == 1 and (left or right):\n            following[i] = 2\n    return following",
+      "englishPseudocode": {
+        "javascript": "FUNCTION spread rot for exactly one minute\n    Copy the starting line\n    Inspect each fresh cell in the original line:\n        Mark its copy rotten if either old neighbor was rotten\n    Return the updated line",
+        "python": "FUNCTION spread rot for exactly one minute\n    Copy the starting line\n    Inspect each fresh cell in the original line:\n        Mark its copy rotten if either old neighbor was rotten\n    Return the updated line"
+      },
+      "walkthrough": "[2,1,1,0].\nThe fresh cell at position 1 touches the original rotten cell.\nPosition 2 only touches an originally fresh cell, so it stays fresh.\nReturn [2,2,1,0].",
+      "pythonWalkthrough": "[2,1,1,0].\nThe fresh cell at position 1 touches the original rotten cell.\nPosition 2 only touches an originally fresh cell, so it stays fresh.\nReturn [2,2,1,0].",
+      "explanation": "A BFS frontier provides the same separation between minutes while visiting each newly rotten orange once.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of cells"
+      },
+      "example": "cells = [2, 1, 1, 0]\nOutput = [2, 2, 1, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "want": [
+        2,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "want": [
+        1,
+        0,
+        2
+      ]
+    }
+  ]
+}

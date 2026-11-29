@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Two closed intervals are given in order of starting time. Return whether they share any point.\n\n**Examples**\n\n```text\nfirst = [1, 3]\nsecond = [3, 7]\nOutput = true\n```\n\n```text\nfirst = [1, 3]\nsecond = [4, 5]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Do two closed intervals overlap?",
+      "intuition": "Only a gap after the first interval can separate the pair.",
+      "approach": "Read the end of the earlier interval. Return whether the later interval begins before or at that end.",
+      "hints": [
+        "Starting times are already sorted."
+      ],
+      "code": "function solve(first, second) {\n    return second[0] <= first[1];\n}",
+      "pythonCode": "def solve(first, second):\n    return second[0] <= first[1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Do two closed intervals overlap?\n    Read the end of the earlier interval.\n    Return whether the later interval begins before or at that end.",
+        "python": "FUNCTION Do two closed intervals overlap?\n    Read the end of the earlier interval.\n    Return whether the later interval begins before or at that end."
+      },
+      "walkthrough": "[1, 3] followed by [3, 7] shares the point 3.\nThe later start reaches the earlier end, so return true.",
+      "pythonWalkthrough": "[1, 3] followed by [3, 7] shares the point 3.\nThe later start reaches the earlier end, so return true.",
+      "explanation": "The later interval cannot end before the earlier start. One comparison decides whether there is a gap.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = [1, 3]\nsecond = [3, 7]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "want": false
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "descriptionMarkdown": "Known costs use at most the old flight limit and null for unreachable cities. For flights [from,to,price], return cheapest costs allowing at most one additional flight.\n\n**Examples**\n\n```text\nold = [0, null, null]\nflights = [[0, 1, 3], [1, 2, 2], [0, 2, 9]]\nOutput = [0, 3, 9]\n```\n\n```text\nold = [0, 3, 9]\nflights = [[1, 2, 2]]\nOutput = [0, 3, 5]\n```",
+  "solutions": [
+    {
+      "title": "Allow one more flight",
+      "intuition": "Every route newly allowed in this round consists of an old route followed by one flight.",
+      "approach": "Copy the old costs and use only old departure costs while updating the copy.",
+      "hints": [
+        "Which array contains the costs before this round began?"
+      ],
+      "code": "function solve(old, flights) {\n    const next = [...old];\n    for (const [a, b, price] of flights) {\n        if (old[a] === null) continue;\n        const candidate = old[a] + price;\n        if (next[b] === null || candidate < next[b]) next[b] = candidate;\n    }\n    return next;\n}",
+      "pythonCode": "def solve(old, flights):\n    following = old.copy()\n    for a, b, price in flights:\n        if old[a] is None:\n            continue\n        candidate = old[a] + price\n        if following[b] is None or candidate < following[b]:\n            following[b] = candidate\n    return following",
+      "englishPseudocode": {
+        "javascript": "FUNCTION allow one more flight\n    Keep every route already permitted\n    For each flight:\n        Skip departure cities unreachable in the old round\n        Extend the old departure cost by this flight’s price\n        Improve the destination’s new cost when possible\n    Return all new costs",
+        "python": "FUNCTION allow one more flight\n    Keep every route already permitted\n    For each flight:\n        Skip departure cities unreachable in the old round\n        Extend the old departure cost by this flight’s price\n        Improve the destination’s new cost when possible\n    Return all new costs"
+      },
+      "walkthrough": "Old [0,null,null], flights [[0,1,3],[1,2,2],[0,2,9]].\nThe first flight gives city 1 cost 3.\nThe second cannot leave city 1 this round because its old cost is missing.\nThe last gives city 2 cost 9.\nReturn [0,3,9].",
+      "pythonWalkthrough": "Old [0,null,null], flights [[0,1,3],[1,2,2],[0,2,9]].\nThe first flight gives city 1 cost 3.\nThe second cannot leave city 1 this round because its old cost is missing.\nThe last gives city 2 cost 9.\nReturn [0,3,9].",
+      "explanation": "Reading a cost updated earlier in this same round would accidentally permit two additional flights.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of cities",
+        "E": "number of flights"
+      },
+      "example": "old = [0, null, null]\nflights = [[0, 1, 3], [1, 2, 2], [0, 2, 9]]\nOutput = [0, 3, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          null,
+          null
+        ],
+        [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            9
+          ]
+        ]
+      ],
+      "want": [
+        0,
+        3,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          3,
+          9
+        ],
+        [
+          [
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "want": [
+        0,
+        3,
+        5
+      ]
+    }
+  ]
+}

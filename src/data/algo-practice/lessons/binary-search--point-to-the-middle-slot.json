@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Given inclusive zero-based endpoints lo and hi, return the lower of the two middle slots. Assume lo is at most hi.\n\n**Examples**\n\n```text\nlo = 3\nhi = 8\nOutput = 5\n```\n\n```text\nlo = 7\nhi = 7\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Point to the middle slot",
+      "intuition": "Measuring from the first candidate keeps the midpoint inside the interval.",
+      "approach": "Start at the lower endpoint and travel half the distance toward the upper endpoint.",
+      "hints": [
+        "Count gaps between the endpoints."
+      ],
+      "code": "function solve(lo, hi) {\n    return lo + (Math.floor((hi - lo) / (2)));\n}",
+      "pythonCode": "def solve(lo, hi):\n    return lo + (hi - lo) // 2",
+      "englishPseudocode": {
+        "javascript": "FUNCTION locate the middle slot\n    Find the distance between the ends\n    Move halfway across from the left, rounding down",
+        "python": "FUNCTION locate the middle slot\n    Find the distance between the ends\n    Move halfway across from the left, rounding down"
+      },
+      "walkthrough": "1. Slots 3 through 8 span five gaps.\n2. Half of five gaps rounded down is two.\n3. Walk two slots from 3 and return 5.",
+      "pythonWalkthrough": "1. Slots 3 through 8 span five gaps.\n2. Half of five gaps rounded down is two.\n3. Walk two slots from 3 and return 5.",
+      "explanation": "Odd gap counts put two slots around the center. Rounding downward consistently chooses the earlier one.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "lo = 3\nhi = 8\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        8
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        7,
+        7
+      ],
+      "want": 7
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "descriptionMarkdown": "Tickets are [from,to] pairs. Remove the first ticket from airport a to airport b and return the others in input order. Leave the list intact if no ticket matches.\n\n**Examples**\n\n```text\ntickets = [[\"A\", \"B\"], [\"A\", \"B\"], [\"B\", \"A\"]]\na = \"A\"\nb = \"B\"\nOutput = [[\"A\", \"B\"], [\"B\", \"A\"]]\n```\n\n```text\ntickets = [[\"B\", \"A\"]]\na = \"A\"\nb = \"B\"\nOutput = [[\"B\", \"A\"]]\n```",
+  "solutions": [
+    {
+      "title": "Spend just one matching ticket",
+      "intuition": "Identical airport pairs can represent separate tickets. A single traversal spends just one occurrence.",
+      "approach": "Remember whether the requested occurrence has already been removed.",
+      "hints": [
+        "Does spending one copy of a ticket spend an identical second copy?"
+      ],
+      "code": "function solve(tickets, a, b) {\n    const kept = [];\n    let spent = false;\n    for (const ticket of tickets) {\n        if (!spent && ticket[0] === a && ticket[1] === b) {\n            spent = true;\n        } else {\n            kept.push(ticket);\n        }\n    }\n    return kept;\n}",
+      "pythonCode": "def solve(tickets, a, b):\n    kept = []\n    spent = False\n    for ticket in tickets:\n        if not spent and ticket == [a, b]:\n            spent = True\n        else:\n            kept.append(ticket)\n    return kept",
+      "englishPseudocode": {
+        "javascript": "FUNCTION spend just one matching ticket\n    Begin with all tickets unspent\n    For each ticket in input order:\n        Spend it if it is the first matching ticket\n        Otherwise keep it\n    Return the kept tickets",
+        "python": "FUNCTION spend just one matching ticket\n    Begin with all tickets unspent\n    For each ticket in input order:\n        Spend it if it is the first matching ticket\n        Otherwise keep it\n    Return the kept tickets"
+      },
+      "walkthrough": "Tickets [[A,B],[A,B],[B,A]], spend A to B.\nRemove the first pair.\nKeep the duplicate and the return ticket.\nReturn [[A,B],[B,A]].",
+      "pythonWalkthrough": "Tickets [[A,B],[A,B],[B,A]], spend A to B.\nRemove the first pair.\nKeep the duplicate and the return ticket.\nReturn [[A,B],[B,A]].",
+      "explanation": "Keeping a set of airport pairs would discard duplicate tickets. A list of outgoing destinations retains every occurrence.",
+      "timeComplexity": "O(E)",
+      "spaceComplexity": "O(E)",
+      "variables": {
+        "E": "number of tickets"
+      },
+      "example": "tickets = [[\"A\", \"B\"], [\"A\", \"B\"], [\"B\", \"A\"]]\na = \"A\"\nb = \"B\"\nOutput = [[\"A\", \"B\"], [\"B\", \"A\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "A"
+          ]
+        ],
+        "A",
+        "B"
+      ],
+      "want": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "B",
+            "A"
+          ]
+        ],
+        "A",
+        "B"
+      ],
+      "want": [
+        [
+          "B",
+          "A"
+        ]
+      ]
+    }
+  ]
+}

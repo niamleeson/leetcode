@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Given ASCII prefix text, a nonnegative repeat count, and already decoded inner text, return the text after resolving this one bracketed group.\n\n**Examples**\n\n```text\nprefix = \"x\"\ncount = 3\ninner = \"ab\"\nOutput = \"xababab\"\n```\n\n```text\nprefix = \"\"\ncount = 2\ninner = \"z\"\nOutput = \"zz\"\n```\n\n```text\nprefix = \"q\"\ncount = 0\ninner = \"m\"\nOutput = \"q\"\n```",
+  "solutions": [
+    {
+      "title": "Close one repetition frame",
+      "intuition": "A suspended outer frame needs exactly its prefix and repetition count to accept a completed inner group.",
+      "approach": "Repeat the completed inner text the requested number of times. Return the reconstructed text.",
+      "hints": [
+        "When a closing bracket appears, what two pieces of outer context are needed?"
+      ],
+      "code": "function solve(prefix, count, inner) {\n    return prefix + inner.repeat(count);\n}",
+      "pythonCode": "def solve(prefix, count, inner):\n    return prefix + inner * count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION close one repetition frame\n    Repeat the completed inner text the requested number of times\n    Place those copies after the saved outer prefix\n    Return the reconstructed text",
+        "python": "FUNCTION close one repetition frame\n    Repeat the completed inner text the requested number of times\n    Place those copies after the saved outer prefix\n    Return the reconstructed text"
+      },
+      "walkthrough": "The saved prefix is x, the count is 3, and the inner group has become ab.\nRepeat ab three times to get ababab.\nAttach it after x and return xababab.",
+      "pythonWalkthrough": "The saved prefix is x, the count is 3, and the inner group has become ab.\nRepeat ab three times to get ababab.\nAttach it after x and return xababab.",
+      "explanation": "Closing the innermost frame first allows its result to become part of the next outer frame.",
+      "timeComplexity": "O(P + 1)",
+      "spaceComplexity": "O(P + 1)",
+      "variables": {
+        "P": "Length of the resulting text. Space includes the returned text."
+      },
+      "example": "prefix = \"x\"\ncount = 3\ninner = \"ab\"\nOutput = \"xababab\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "x",
+        3,
+        "ab"
+      ],
+      "want": "xababab"
+    },
+    {
+      "args": [
+        "",
+        2,
+        "z"
+      ],
+      "want": "zz"
+    },
+    {
+      "args": [
+        "q",
+        0,
+        "m"
+      ],
+      "want": "q"
+    }
+  ]
+}

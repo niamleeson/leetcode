@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given consecutive Tribonacci values a, b, c, return the three values needed for the next update. Each new term is the sum of the previous three.\n\n**Examples**\n\n```text\na = 0\nb = 1\nc = 1\nOutput = [1, 1, 2]\n```\n\n```text\na = 1\nb = 1\nc = 2\nOutput = [1, 2, 4]\n```",
+  "solutions": [
+    {
+      "title": "Remember three preceding terms",
+      "intuition": "The window drops the oldest term only after using it.",
+      "approach": "Combine all three known terms to form the next term. Return the two surviving terms followed by the new one.",
+      "hints": [
+        "Save the new value before overwriting an old one."
+      ],
+      "code": "function solve(a, b, c) {\n    const next = a + b + c;\n    return [b, c, next];\n}",
+      "pythonCode": "def solve(a, b, c):\n    nextTerm = a + b + c\n    return [b, c, nextTerm]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Remember three preceding terms\n    Combine all three known terms to form the next term.\n    Return the two surviving terms followed by the new one.",
+        "python": "FUNCTION Remember three preceding terms\n    Combine all three known terms to form the next term.\n    Return the two surviving terms followed by the new one."
+      },
+      "walkthrough": "Starting at [0, 1, 1], the next term is 2.\nDrop 0 and append 2 to get [1, 1, 2].",
+      "pythonWalkthrough": "Starting at [0, 1, 1], the next term is 2.\nDrop 0 and append 2 to get [1, 1, 2].",
+      "explanation": "A constant-size window contains every dependency for the next position.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 0\nb = 1\nc = 1\nOutput = [1, 1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0,
+        1,
+        1
+      ],
+      "want": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        1,
+        1,
+        2
+      ],
+      "want": [
+        1,
+        2,
+        4
+      ]
+    }
+  ]
+}

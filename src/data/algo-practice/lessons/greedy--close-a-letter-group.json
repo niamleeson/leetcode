@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "You scanned through index i. The letters seen in this group occur as late as end. The new letter occurs last at last. Decide whether the group can end at i. Assume end and last are valid last occurrences for this scan.\n\n**Examples**\n\n```text\ni = 2\nend = 2\nlast = 4\nOutput = false\n```\n\n```text\ni = 4\nend = 4\nlast = 4\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Close a letter group",
+      "intuition": "Each encountered letter keeps the group open until its final occurrence.",
+      "approach": "Extend the required boundary to include the new letter. Return whether the scan has reached that boundary.",
+      "hints": [
+        "Every letter already inside must finish inside."
+      ],
+      "code": "function solve(i, end, last) {\n    return i === Math.max(end, last);\n}",
+      "pythonCode": "def solve(i, end, last):\n    return i == max(end, last)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Close a letter group\n    Extend the required boundary to include the new letter.\n    Return whether the scan has reached that boundary.",
+        "python": "FUNCTION Close a letter group\n    Extend the required boundary to include the new letter.\n    Return whether the scan has reached that boundary."
+      },
+      "walkthrough": "At index 2, a previous letter requires index 2.\nThe new letter last appears at 4, so the group must stay open.",
+      "pythonWalkthrough": "At index 2, a previous letter requires index 2.\nThe new letter last appears at 4, so the group must stay open.",
+      "explanation": "The first index satisfying every last occurrence is the earliest safe cut and leaves the largest possible remaining suffix.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "i = 2\nend = 2\nlast = 4\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2,
+        4
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        4,
+        4,
+        4
+      ],
+      "want": true
+    }
+  ]
+}

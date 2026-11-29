@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "The oldest candidate is at index candidate. A fixed-width window ends at right and has positive width k. Return whether the candidate lies before the window. Assume candidate is at most right and the window is fully formed.\n\n**Examples**\n\n```text\ncandidate = 2\nright = 5\nk = 3\nOutput = true\n```\n\n```text\ncandidate = 3\nright = 5\nk = 3\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Expire a maximum candidate",
+      "intuition": "A stored value must still belong to the current window. Its original index tells you when it expires.",
+      "approach": "Locate the first index still covered by the window.",
+      "hints": [
+        "An index equal to the left edge still belongs to the window."
+      ],
+      "code": "function solve(candidate, right, k) {\n    const left = right - k + 1;\n    return candidate < left;\n}",
+      "pythonCode": "def solve(candidate, right, k):\n    left = right - k + 1\n    return candidate < left",
+      "englishPseudocode": {
+        "javascript": "FUNCTION expire a maximum candidate\n    Locate the first index still covered by the window\n    Return whether the candidate lies strictly before that index",
+        "python": "FUNCTION expire a maximum candidate\n    Locate the first index still covered by the window\n    Return whether the candidate lies strictly before that index"
+      },
+      "walkthrough": "A width-three window ending at index 5 covers indices 3, 4, 5.\nCandidate 2 falls before 3.\nReturn true.",
+      "pythonWalkthrough": "A width-three window ending at index 5 covers indices 3, 4, 5.\nCandidate 2 falls before 3.\nReturn true.",
+      "explanation": "A queue of candidates ordered by arrival can expire its oldest entry from the front.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "candidate = 2\nright = 5\nk = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5,
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        3,
+        5,
+        3
+      ],
+      "want": false
+    }
+  ]
+}

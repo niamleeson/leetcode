@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A pending entry carries cost queued. The best distance currently stored for that vertex is best, which is no larger than queued. Return whether this entry still needs to be expanded.\n\n**Examples**\n\n```text\nqueued = 9\nbest = 4\nOutput = false\n```\n\n```text\nqueued = 4\nbest = 4\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Discard an outdated path entry",
+      "intuition": "A later improvement can leave an older, more expensive entry in the heap.",
+      "approach": "Compare the entry’s stored cost with the latest recorded cost for the same vertex.",
+      "hints": [
+        "What changed after the expensive entry was first inserted?"
+      ],
+      "code": "function solve(queued, best) {\n    return queued === best;\n}",
+      "pythonCode": "def solve(queued, best):\n    return queued == best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION discard an outdated path entry\n    Return whether the queued cost still equals the best known cost",
+        "python": "FUNCTION discard an outdated path entry\n    Return whether the queued cost still equals the best known cost"
+      },
+      "walkthrough": "The heap offers cost 9 for a vertex now reachable for 4.\nSince 9 exceeds 4, return false and skip the outdated entry.",
+      "pythonWalkthrough": "The heap offers cost 9 for a vertex now reachable for 4.\nSince 9 exceeds 4, return false and skip the outdated entry.",
+      "explanation": "A queue with lazy insertion can hold both entries. The cheaper entry supplies all useful outgoing relaxations.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "queued = 9\nbest = 4\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        9,
+        4
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": true
+    }
+  ]
+}

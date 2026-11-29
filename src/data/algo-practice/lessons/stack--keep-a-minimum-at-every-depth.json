@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Given integers pushed onto a stack in order, return a list recording the minimum after each push. Return an empty list if there are no pushes.\n\n**Examples**\n\n```text\nvalues = [5, 2, 4]\nOutput = [5, 2, 2]\n```\n\n```text\nvalues = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep a minimum at every depth",
+      "intuition": "The minimum after a push is the smaller of the old minimum and the pushed value. Recording it at that depth makes undoing possible.",
+      "approach": "Begin with no recorded minima. Return the minimum history.",
+      "hints": [
+        "What would pop need to know after removing the current minimum?"
+      ],
+      "code": "function solve(values) {\n    const minima = [];\n    for (const value of values) {\n        if (minima.length === 0) {\n            minima.push(value);\n        } else {\n            minima.push(Math.min(minima.at(-1), value));\n        }\n    }\n    return minima;\n}",
+      "pythonCode": "def solve(values):\n    minima = []\n    for value in values:\n        if len(minima) == 0:\n            minima.append(value)\n        else:\n            minima.append(min(minima[-1], value))\n    return minima",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep a minimum at every depth\n    Begin with no recorded minima\n    For each push:\n        For the first value, record that value as the minimum\n        Otherwise record the lower of the old minimum and the new value\n    Return the minimum history",
+        "python": "FUNCTION keep a minimum at every depth\n    Begin with no recorded minima\n    For each push:\n        For the first value, record that value as the minimum\n        Otherwise record the lower of the old minimum and the new value\n    Return the minimum history"
+      },
+      "walkthrough": "Push 5 to record [5]. Push 2 to record [5, 2].\nPush 4: the minimum stays 2, so record another 2.\nReturn [5, 2, 2].",
+      "pythonWalkthrough": "Push 5 to record [5]. Push 2 to record [5, 2].\nPush 4: the minimum stays 2, so record another 2.\nReturn [5, 2, 2].",
+      "explanation": "Removing the newest entry from both stacks reveals the minimum of exactly the remaining values, including duplicate minima.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of values pushed."
+      },
+      "example": "values = [5, 2, 4]\nOutput = [5, 2, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          4
+        ]
+      ],
+      "want": [
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Given the previous output string and a proposed single-letter next label, return whether appending that label would avoid three equal consecutive letters at the end. The existing output is valid.\n\n**Examples**\n\n```text\noutput = \"aab\"\nlabel = \"b\"\nOutput = true\n```\n\n```text\noutput = \"aa\"\nlabel = \"a\"\nOutput = false\n```\n\n```text\noutput = \"\"\nlabel = \"a\"\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Prevent a run of three",
+      "intuition": "The new letter can create a new violation only at the end.",
+      "approach": "Check the last two letters before committing the selected candidate.",
+      "hints": [
+        "Only a suffix of two identical letters can block a proposal."
+      ],
+      "code": "function solve(output, label) {\n    let n = output.length;\n    if (n < 2) {\n        return true;\n    }\n    return output[n - 1] !== label || output[n - 2] !== label;\n}",
+      "pythonCode": "def solve(output, label):\n    n = len(output)\n    if n < 2:\n        return True\n    return output[n-1] != label or output[n-2] != label",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test a proposed next letter\n    If fewer than two letters were written, allow the proposal\n    Otherwise compare the proposal with each of the last two letters\n    Reject it only when it repeats both letters",
+        "python": "FUNCTION test a proposed next letter\n    If fewer than two letters were written, allow the proposal\n    Otherwise compare the proposal with each of the last two letters\n    Reject it only when it repeats both letters"
+      },
+      "walkthrough": "1. In output aab, the last two letters are a and b.\n2. A proposed b would make abb at the end.\n3. That run is only two, so return true.",
+      "pythonWalkthrough": "1. In output aab, the last two letters are a and b.\n2. A proposed b would make abb at the end.\n3. That run is only two, so return true.",
+      "explanation": "For the longest happy string, take the most frequent legal candidate and temporarily set aside one candidate if it would make a forbidden triple.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "output = \"aab\"\nlabel = \"b\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aab",
+        "b"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "aa",
+        "a"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "want": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Given an acyclic chain, a head node and a positive k, return true if at least k nodes remain. Use -1 for the end.\n\n**Examples**\n\n```text\nlinks = [1, 2, -1]\nhead = 1\nk = 2\nOutput = true\n```\n\n```text\nlinks = [1, 2, -1]\nhead = 1\nk = 3\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Check whether a full group remains",
+      "intuition": "A partial last group must remain in its original order.",
+      "approach": "Walk up to k nodes and stop as soon as the chain ends.",
+      "hints": [
+        "Verify membership before writing a single link."
+      ],
+      "code": "function solve(links, head, k) {\n    let node = head;\n    for (let seen = 0; seen < k; seen++) {\n        if (node === -1) {\n            return false;\n        }\n        node = links[node];\n    }\n    return true;\n}",
+      "pythonCode": "def solve(links, head, k):\n    node = head\n    for seen in range(k):\n        if node == -1:\n            return False\n        node = links[node]\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test a group before reversing\n    Start at its first node\n    For each required group member:\n        If the chain already ended, return false\n        Otherwise move past this member\n    Return true once the group is complete",
+        "python": "FUNCTION test a group before reversing\n    Start at its first node\n    For each required group member:\n        If the chain already ended, return false\n        Otherwise move past this member\n    Return true once the group is complete"
+      },
+      "walkthrough": "1. From head 1 in [1,2,-1], node 1 is the first member.\n2. Node 2 is the second member. Two members satisfy k = 2.\n3. Return true even though the next link is the end.",
+      "pythonWalkthrough": "1. From head 1 in [1,2,-1], node 1 is the first member.\n2. Node 2 is the second member. Two members satisfy k = 2.\n3. Return true even though the next link is the end.",
+      "explanation": "Testing first makes it unnecessary to undo any reversal when the final block is short.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Required number of nodes in one group."
+      },
+      "example": "links = [1, 2, -1]\nhead = 1\nk = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ],
+        1,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ],
+        1,
+        3
+      ],
+      "want": false
+    }
+  ]
+}

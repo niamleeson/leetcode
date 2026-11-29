@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "A zero-based array represents a binary tree. Given the index of a valid parent or leaf, return the index of its larger child, choosing the left on ties. Return −1 for a leaf.\n\n**Examples**\n\n```text\nnums = [1, 3, 8]\nparent = 0\nOutput = 2\n```\n\n```text\nnums = [9, 5]\nparent = 0\nOutput = 1\n```\n\n```text\nnums = [9]\nparent = 0\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Choose the larger heap child",
+      "intuition": "Children occupy consecutive slots. A parent that is too small must trade places with the larger child to protect the larger-at-the-top rule.",
+      "approach": "Find the two possible child positions. Otherwise return the left child position.",
+      "hints": [
+        "Check whether a child exists before comparing its value."
+      ],
+      "code": "function solve(nums, parent) {\n    const left = 2 * parent + 1;\n    const right = left + 1;\n    if (left >= nums.length) {\n        return -1;\n    }\n    if (right < nums.length && nums[right] > nums[left]) {\n        return right;\n    }\n    return left;\n}",
+      "pythonCode": "def solve(nums, parent):\n    left = 2 * parent + 1\n    right = left + 1\n    if left >= len(nums):\n        return -1\n    if right < len(nums) and nums[right] > nums[left]:\n        return right\n    return left",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the larger heap child\n    Find the two possible child positions\n    If even the left child is absent, report no child\n    If the right child exists and is larger, return its position\n    Otherwise return the left child position",
+        "python": "FUNCTION choose the larger heap child\n    Find the two possible child positions\n    If even the left child is absent, report no child\n    If the right child exists and is larger, return its position\n    Otherwise return the left child position"
+      },
+      "walkthrough": "For parent 0 in [1, 3, 8], the child positions are 1 and 2.\nTheir values are 3 and 8. Select the right child.\nReturn position 2.",
+      "pythonWalkthrough": "For parent 0 in [1, 3, 8], the child positions are 1 and 2.\nTheir values are 3 and 8. Select the right child.\nReturn position 2.",
+      "explanation": "Every parent with a right child also has a left child. Resolving ties to the left makes the answer deterministic.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [1, 3, 8]\nparent = 0\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          8
+        ],
+        0
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          9,
+          5
+        ],
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          9
+        ],
+        0
+      ],
+      "want": -1
+    }
+  ]
+}

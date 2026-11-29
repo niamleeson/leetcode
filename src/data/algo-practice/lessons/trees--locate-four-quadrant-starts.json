@@ -1,0 +1,78 @@
+{
+  "descriptionMarkdown": "Given the top-left row and column of a square with even side length at least two, return the top-left coordinates of its four equal quadrants in top-left, top-right, bottom-left, bottom-right order.\n\n**Examples**\n\n```text\nrow = 2\ncol = 4\nsize = 4\nOutput = [[2, 4], [2, 6], [4, 4], [4, 6]]\n```\n\n```text\nrow = 0\ncol = 0\nsize = 2\nOutput = [[0, 0], [0, 1], [1, 0], [1, 1]]\n```",
+  "solutions": [
+    {
+      "title": "Locate four quadrant starts",
+      "intuition": "The middle row and middle column split an even square into four nonoverlapping regions.",
+      "approach": "Add half the side length independently to the row and column.",
+      "hints": [
+        "Only the bottom starts change row, and only the right starts change column."
+      ],
+      "code": "function solve(row, col, size) {\n    let half = Math.floor((size) / (2));\n    return [[row, col], [row, col + half], [row + half, col], [row + half, col + half]];\n}",
+      "pythonCode": "def solve(row, col, size):\n    half = size // 2\n    return [[row,col],[row,col+half],[row+half,col],[row+half,col+half]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION subdivide a square into quarters\n    Halve its side length\n    Use the original corner and move right by half for the top pair\n    Move both top starts down by half for the bottom pair\n    Return the corners in reading order",
+        "python": "FUNCTION subdivide a square into quarters\n    Halve its side length\n    Use the original corner and move right by half for the top pair\n    Move both top starts down by half for the bottom pair\n    Return the corners in reading order"
+      },
+      "walkthrough": "1. The square starts at (2,4) with side 4. Each quarter has side 2.\n2. The top starts are (2,4) and (2,6).\n3. The bottom starts are (4,4) and (4,6). Return all four.",
+      "pythonWalkthrough": "1. The square starts at (2,4) with side 4. Each quarter has side 2.\n2. The top starts are (2,4) and (2,6).\n3. The bottom starts are (4,4) and (4,6). Return all four.",
+      "explanation": "Passing a start and side length lets recursive calls inspect each region without copying that region into a new grid.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = 2\ncol = 4\nsize = 4\nOutput = [[2, 4], [2, 6], [4, 4], [4, 6]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        4,
+        4
+      ],
+      "want": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "args": [
+        0,
+        0,
+        2
+      ],
+      "want": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

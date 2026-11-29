@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Given positive travel times to the same target for an ahead car and a behind car, return whether the behind car joins the ahead car by the target. Cars cannot pass and equal arrival times count as joining.\n\n**Examples**\n\n```text\nahead_time = 4\nbehind_time = 3\nOutput = true\n```\n\n```text\nahead_time = 4\nbehind_time = 6\nOutput = false\n```\n\n```text\nahead_time = 3\nbehind_time = 3\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Decide whether two cars become one fleet",
+      "intuition": "A car starting behind can catch the car ahead only if its unimpeded arrival would be earlier or equal.",
+      "approach": "Compare the free-travel arrival times.",
+      "hints": [
+        "The relative arrival times already account for the cars’ different starting positions."
+      ],
+      "code": "function solve(aheadTime, behindTime) {\n    return behindTime <= aheadTime;\n}",
+      "pythonCode": "def solve(ahead_time, behind_time):\n    return behind_time <= ahead_time",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide whether two cars become one fleet\n    Compare the free-travel arrival times\n    Return true when the behind car can catch the ahead car by the target",
+        "python": "FUNCTION decide whether two cars become one fleet\n    Compare the free-travel arrival times\n    Return true when the behind car can catch the ahead car by the target"
+      },
+      "walkthrough": "The car ahead would arrive in 4 hours.\nThe car behind would arrive in 3 hours if it could pass. It must catch up along the way.\nReturn true.",
+      "pythonWalkthrough": "The car ahead would arrive in 4 hours.\nThe car behind would arrive in 3 hours if it could pass. It must catch up along the way.\nReturn true.",
+      "explanation": "Cars are processed from closest to the target outward. A joining car adopts the fleet’s slower arrival time.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "ahead_time = 4\nbehind_time = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        4,
+        6
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": true
+    }
+  ]
+}

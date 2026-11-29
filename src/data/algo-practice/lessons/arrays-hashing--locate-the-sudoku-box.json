@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Given a zero-based row and column on a nine-by-nine Sudoku board, return the containing three-by-three box number, numbered zero through eight in reading order.\n\n**Examples**\n\n```text\nrow = 5\ncol = 7\nOutput = 5\n```\n\n```text\nrow = 0\ncol = 0\nOutput = 0\n```\n\n```text\nrow = 8\ncol = 8\nOutput = 8\n```",
+  "solutions": [
+    {
+      "title": "Locate the Sudoku box",
+      "intuition": "Three consecutive rows share a band and three consecutive columns share a group. Together they identify a box.",
+      "approach": "Find the group of three rows containing the cell. Return the box number.",
+      "hints": [
+        "How many boxes does each completed row band contain?"
+      ],
+      "code": "function solve(row, col) {\n    const band = Math.floor(row / 3);\n    const columnGroup = Math.floor(col / 3);\n    return band * 3 + columnGroup;\n}",
+      "pythonCode": "def solve(row, col):\n    band = row // 3\n    column_group = col // 3\n    return band * 3 + column_group",
+      "englishPseudocode": {
+        "javascript": "FUNCTION locate the sudoku box\n    Find the group of three rows containing the cell\n    Find its group of three columns\n    Count all boxes in earlier row groups, then move across to the column group\n    Return the box number",
+        "python": "FUNCTION locate the sudoku box\n    Find the group of three rows containing the cell\n    Find its group of three columns\n    Count all boxes in earlier row groups, then move across to the column group\n    Return the box number"
+      },
+      "walkthrough": "Row 5 belongs to the middle band, numbered 1.\nColumn 7 belongs to column group 2.\nSkip 3 boxes in the top band and move across 2. Return 5.",
+      "pythonWalkthrough": "Row 5 belongs to the middle band, numbered 1.\nColumn 7 belongs to column group 2.\nSkip 3 boxes in the top band and move across 2. Return 5.",
+      "explanation": "Combining the band and column group gives each box a distinct number suitable for indexing a set of seen digits.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = 5\ncol = 7\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        7
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        8,
+        8
+      ],
+      "want": 8
+    }
+  ]
+}

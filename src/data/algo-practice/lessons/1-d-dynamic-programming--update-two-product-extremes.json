@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "low and high are the smallest and largest products of a nonempty stretch ending immediately before x. Return both extremes for stretches ending at x.\n\n**Examples**\n\n```text\nlow = -6\nhigh = 3\nx = -2\nOutput = [-6, 12]\n```\n\n```text\nlow = -4\nhigh = 2\nx = 0\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Update two product extremes",
+      "intuition": "A negative factor can turn the smallest old product into the largest new one.",
+      "approach": "Start a candidate at the current value alone. Return the smallest and largest of the three candidates.",
+      "hints": [
+        "Multiplying by a negative reverses order."
+      ],
+      "code": "function solve(low, high, x) {\n    const extendLow = low * x;\n    const extendHigh = high * x;\n    return [Math.min(x, extendLow, extendHigh), Math.max(x, extendLow, extendHigh)];\n}",
+      "pythonCode": "def solve(low, high, x):\n    extendLow = low * x\n    extendHigh = high * x\n    return [min(x, extendLow, extendHigh), max(x, extendLow, extendHigh)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Update two product extremes\n    Start a candidate at the current value alone.\n    Extend each previous extreme by this value.\n    Return the smallest and largest of the three candidates.",
+        "python": "FUNCTION Update two product extremes\n    Start a candidate at the current value alone.\n    Extend each previous extreme by this value.\n    Return the smallest and largest of the three candidates."
+      },
+      "walkthrough": "Old range [−6, 3], new value −2.\nStarting gives −2. Extending gives 12 and −6.\nThe new extremes are −6 and 12.",
+      "pythonWalkthrough": "Old range [−6, 3], new value −2.\nStarting gives −2. Extending gives 12 and −6.\nThe new extremes are −6 and 12.",
+      "explanation": "Every stretch ending here either starts here or extends one old stretch. Extremes suffice for either sign.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "low = -6\nhigh = 3\nx = -2\nOutput = [-6, 12]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        -6,
+        3,
+        -2
+      ],
+      "want": [
+        -6,
+        12
+      ]
+    },
+    {
+      "args": [
+        -4,
+        2,
+        0
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

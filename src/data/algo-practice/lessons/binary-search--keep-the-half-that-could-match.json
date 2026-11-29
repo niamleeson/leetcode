@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "For a sorted array and inclusive endpoints, examine one midpoint. Return its index twice on a match, or the new endpoints after ruling out that midpoint. The candidate interval starts nonempty.\n\n**Examples**\n\n```text\nnums = [2, 5, 8, 11]\nlo = 0\nhi = 3\ntarget = 8\nOutput = [2, 3]\n```\n\n```text\nnums = [4]\nlo = 0\nhi = 0\ntarget = 2\nOutput = [0, -1]\n```\n\n```text\nnums = [4]\nlo = 0\nhi = 0\ntarget = 4\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Keep the half that could match",
+      "intuition": "Sorted order lets a single comparison eliminate a whole side.",
+      "approach": "Compare the middle value and move the appropriate endpoint past it.",
+      "hints": [
+        "Can any earlier value exceed the midpoint value?"
+      ],
+      "code": "function solve(nums, lo, hi, target) {\n    let mid = lo + (Math.floor((hi - lo) / (2)));\n    if (nums[mid] < target) {\n        return [mid + 1, hi];\n    }\n    if (nums[mid] > target) {\n        return [lo, mid - 1];\n    }\n    return [mid, mid];\n}",
+      "pythonCode": "def solve(nums, lo, hi, target):\n    mid = lo + (hi - lo) // 2\n    if nums[mid] < target:\n        return [mid + 1, hi]\n    if nums[mid] > target:\n        return [lo, mid - 1]\n    return [mid, mid]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION narrow one search\n    Inspect the middle candidate\n    If it is too small, keep everything after it\n    If it is too large, keep everything before it\n    Otherwise return the matching slot twice",
+        "python": "FUNCTION narrow one search\n    Inspect the middle candidate\n    If it is too small, keep everything after it\n    If it is too large, keep everything before it\n    Otherwise return the matching slot twice"
+      },
+      "walkthrough": "1. In [2,5,8,11], slots 0 through 3 have midpoint 1.\n2. The middle value 5 is below target 8.\n3. Discard slots 0 and 1. Return [2,3].",
+      "pythonWalkthrough": "1. In [2,5,8,11], slots 0 through 3 have midpoint 1.\n2. The middle value 5 is below target 8.\n3. Discard slots 0 and 1. Return [2,3].",
+      "explanation": "An empty interval can end with the lower endpoint greater than the upper one. This signals that the target is absent.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [2, 5, 8, 11]\nlo = 0\nhi = 3\ntarget = 8\nOutput = [2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          8,
+          11
+        ],
+        0,
+        3,
+        8
+      ],
+      "want": [
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        0,
+        0,
+        2
+      ],
+      "want": [
+        0,
+        -1
+      ]
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        0,
+        0,
+        4
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

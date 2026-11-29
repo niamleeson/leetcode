@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "All values are distinct and root appears in inorder. Return [left subtree values,right subtree values] preserving order.\n\n**Examples**\n\n```text\ninorder = [2, 4, 5, 7]\nroot = 5\nOutput = [[2, 4], [7]]\n```\n\n```text\ninorder = [1]\nroot = 1\nOutput = [[], []]\n```",
+  "solutions": [
+    {
+      "title": "Split an inorder traversal at its root",
+      "intuition": "Inorder visits every left descendant before the root and every right descendant after it.",
+      "approach": "Locate the root and split immediately before and after it.",
+      "hints": [
+        "The first preorder element identifies which value to find."
+      ],
+      "code": "function solve(inorder, root) {\n    let cut = 0;\n    while (inorder[cut] !== root) {\n        cut += 1;\n    }\n    return [inorder.slice(0, cut), inorder.slice(cut + 1)];\n}",
+      "pythonCode": "def solve(inorder, root):\n    cut = 0\n    while inorder[cut] != root:\n        cut += 1\n    return [inorder[:cut],inorder[cut+1:]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION split the inorder values\n    Move to the root’s position in the inorder sequence\n    Collect earlier values as the left subtree\n    Collect later values as the right subtree\n    Return both groups",
+        "python": "FUNCTION split the inorder values\n    Move to the root’s position in the inorder sequence\n    Collect earlier values as the left subtree\n    Collect later values as the right subtree\n    Return both groups"
+      },
+      "walkthrough": "1. In [2,4,5,7], root 5 appears at slot 2.\n2. Everything before it is [2,4]; everything after is [7].\n3. Return [[2,4],[7]].",
+      "pythonWalkthrough": "1. In [2,4,5,7], root 5 appears at slot 2.\n2. Everything before it is [2,4]; everything after is [7].\n3. Return [[2,4],[7]].",
+      "explanation": "The size of the left group also tells you how many preorder entries belong to that subtree.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of input elements."
+      },
+      "example": "inorder = [2, 4, 5, 7]\nroot = 5\nOutput = [[2, 4], [7]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          5,
+          7
+        ],
+        5
+      ],
+      "want": [
+        [
+          2,
+          4
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        1
+      ],
+      "want": [
+        [],
+        []
+      ]
+    }
+  ]
+}

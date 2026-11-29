@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "Given the existing nodes in one level, ordered left to right, return just the values of their existing children in the next level. Nodes are [value,left,right].\n\n**Examples**\n\n```text\nlevel = [[2, null, [4, null, null]], [5, [6, null, null], null]]\nOutput = [4, 6]\n```\n\n```text\nlevel = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Build the next tree level",
+      "intuition": "Children of an earlier parent remain to the left of children of a later parent at the same depth.",
+      "approach": "Append existing children in parent order and child order.",
+      "hints": [
+        "Keep the current level separate from the next one."
+      ],
+      "code": "function solve(level) {\n    let values = [];\n    for (const node of level) {\n        for (const child of [node[1], node[2]]) {\n            if (child !== null) {\n                values.push(child[0]);\n            }\n        }\n    }\n    return values;\n}",
+      "pythonCode": "def solve(level):\n    values = []\n    for node in level:\n        for child in [node[1],node[2]]:\n            if child is not None:\n                values.append(child[0])\n    return values",
+      "englishPseudocode": {
+        "javascript": "FUNCTION collect the next level\n    Visit current parents from left to right\n    For each parent inspect left and then right\n    Append the value of every existing child\n    Return the collected values",
+        "python": "FUNCTION collect the next level\n    Visit current parents from left to right\n    For each parent inspect left and then right\n    Append the value of every existing child\n    Return the collected values"
+      },
+      "walkthrough": "1. Parents 2 and 5 appear left to right.\n2. Node 2 contributes right child 4; node 5 contributes left child 6.\n3. Return [4,6].",
+      "pythonWalkthrough": "1. Parents 2 and 5 appear left to right.\n2. Node 2 contributes right child 4; node 5 contributes left child 6.\n3. Return [4,6].",
+      "explanation": "Repeating the collection from the root gives the levels required by breadth-first traversal.",
+      "timeComplexity": "O(W)",
+      "spaceComplexity": "O(W)",
+      "variables": {
+        "W": "Number of nodes in the current level."
+      },
+      "example": "level = [[2, null, [4, null, null]], [5, [6, null, null], null]]\nOutput = [4, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            null,
+            [
+              4,
+              null,
+              null
+            ]
+          ],
+          [
+            5,
+            [
+              6,
+              null,
+              null
+            ],
+            null
+          ]
+        ]
+      ],
+      "want": [
+        4,
+        6
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

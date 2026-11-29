@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A connected graph has optimal spanning tree cost base. You are given the cheapest cost when excluding an edge and when forcing it first, using null for an impossible trial. Return critical, pseudo-critical or neither.\n\n**Examples**\n\n```text\nbase = 5\nexcluded = 5\nforced = 5\nOutput = \"pseudo-critical\"\n```\n\n```text\nbase = 5\nexcluded = null\nforced = 5\nOutput = \"critical\"\n```\n\n```text\nbase = 5\nexcluded = 5\nforced = 7\nOutput = \"neither\"\n```",
+  "solutions": [
+    {
+      "title": "Classify one edge by two trials",
+      "intuition": "A critical edge is required in every minimum tree. A pseudo-critical edge can appear in one minimum tree while another minimum tree omits it.",
+      "approach": "Test exclusion first to detect required edges. Among the optional edges, test forcing the edge to establish membership in an optimal tree.",
+      "hints": [
+        "Which trial asks whether every optimal tree needs this edge?"
+      ],
+      "code": "function solve(base, excluded, forced) {\n    if (excluded === null || excluded > base) return \"critical\";\n    if (forced === base) return \"pseudo-critical\";\n    return \"neither\";\n}",
+      "pythonCode": "def solve(base, excluded, forced):\n    if excluded is None or excluded > base:\n        return \"critical\"\n    if forced == base:\n        return \"pseudo-critical\"\n    return \"neither\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION classify one edge by two trials\n    If exclusion disconnects the graph or raises the best cost:\n        Return critical\n    If forcing the edge still permits the original optimum:\n        Return pseudo-critical\n    Otherwise return neither",
+        "python": "FUNCTION classify one edge by two trials\n    If exclusion disconnects the graph or raises the best cost:\n        Return critical\n    If forcing the edge still permits the original optimum:\n        Return pseudo-critical\n    Otherwise return neither"
+      },
+      "walkthrough": "Base 5, exclusion cost 5, forced cost 5.\nExclusion preserves an optimum, so the edge is optional.\nForcing also preserves an optimum, so return pseudo-critical.",
+      "pythonWalkthrough": "Base 5, exclusion cost 5, forced cost 5.\nExclusion preserves an optimum, so the edge is optional.\nForcing also preserves an optimum, so return pseudo-critical.",
+      "explanation": "To force an edge during Kruskal’s algorithm, merge its endpoints and count its weight before scanning the remaining sorted edges. To exclude it, skip it throughout the scan.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "base = 5\nexcluded = 5\nforced = 5\nOutput = \"pseudo-critical\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        5,
+        5
+      ],
+      "want": "pseudo-critical"
+    },
+    {
+      "args": [
+        5,
+        null,
+        5
+      ],
+      "want": "critical"
+    },
+    {
+      "args": [
+        5,
+        5,
+        7
+      ],
+      "want": "neither"
+    }
+  ]
+}

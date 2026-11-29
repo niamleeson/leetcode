@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Given two consecutive daily prices, return the profit available from buying on the first day and selling on the second. You may skip the trade.\n\n**Examples**\n\n```text\nbefore = 3\nafter = 8\nOutput = 5\n```\n\n```text\nbefore = 8\nafter = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Bank one uphill price move",
+      "intuition": "An adjacent rise contributes its size to a run of profitable trades.",
+      "approach": "Find the change in price over this day. Return that profit.",
+      "hints": [
+        "What does skipping earn?"
+      ],
+      "code": "function solve(before, after) {\n    return Math.max(0, after - before);\n}",
+      "pythonCode": "def solve(before, after):\n    return max(0, after - before)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION bank one uphill price move\n    Find the change in price over this day\n    If it is a gain, keep it; otherwise keep zero\n    Return that profit",
+        "python": "FUNCTION bank one uphill price move\n    Find the change in price over this day\n    If it is a gain, keep it; otherwise keep zero\n    Return that profit"
+      },
+      "walkthrough": "The price rises from 3 to 8.\nThe gain is 5, greater than skipping for zero.\nReturn 5.",
+      "pythonWalkthrough": "The price rises from 3 to 8.\nThe gain is 5, greater than skipping for zero.\nReturn 5.",
+      "explanation": "On consecutive rising days the adjacent gains add to exactly the gain from holding across the whole run.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "before = 3\nafter = 8\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        8
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        8,
+        3
+      ],
+      "want": 0
+    }
+  ]
+}

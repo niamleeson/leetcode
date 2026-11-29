@@ -21,12 +21,13 @@ interface ProblemSolutionTemplateProps {
   explanation: ReactNode;
   complexity: ReactNode;
   codeNotice?: ReactNode;
+  codeWalkthrough?: ReactNode;
 }
 
 export default function ProblemSolutionTemplate({
   intuition, approach, hints, code, language, preferredLanguage = language,
   setLanguage, solutionTitle, walkthroughText, walkthroughLabel,
-  pseudocode, explanation, complexity, codeNotice,
+  pseudocode, explanation, complexity, codeNotice, codeWalkthrough,
 }: ProblemSolutionTemplateProps) {
   const [revealedHints, setRevealedHints] = useState(0);
 
@@ -65,7 +66,7 @@ export default function ProblemSolutionTemplate({
         </h2>
         {setLanguage && <ProgrammingLanguageToggle language={preferredLanguage} setLanguage={setLanguage} />}
       </div>
-      <CodeBlock code={code} language={language} />
+      {codeWalkthrough ?? <CodeBlock code={code} language={language} />}
       {codeNotice}
       {walkthroughText && <section
         aria-label={walkthroughLabel ?? 'Step-by-step walkthrough'}

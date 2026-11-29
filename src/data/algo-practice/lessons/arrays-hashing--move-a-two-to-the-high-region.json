@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "An array contains only zero, one and two. The scan position and the inclusive high boundary are valid, scan is at most high, and the scan value is two. Perform one partition move. Return [array, next scan position, new high boundary].\n\n**Examples**\n\n```text\nnums = [2, 1, 0]\nscan = 0\nhigh = 2\nOutput = [[0, 1, 2], 0, 1]\n```\n\n```text\nnums = [1, 2]\nscan = 1\nhigh = 1\nOutput = [[1, 2], 1, 0]\n```",
+  "solutions": [
+    {
+      "title": "Move a two to the high region",
+      "intuition": "Move the known high value out of the unknown region. The swapped-in value still needs inspection.",
+      "approach": "Swap the two at the scan position with the last unknown value. Return the updated state.",
+      "hints": [
+        "Was the value swapped in from the high boundary already classified?"
+      ],
+      "code": "function solve(nums, scan, high) {\n    [nums[scan], nums[high]] = [nums[high], nums[scan]];\n    return [nums, scan, high - 1];\n}",
+      "pythonCode": "def solve(nums, scan, high):\n    nums[scan], nums[high] = nums[high], nums[scan]\n    return [nums, scan, high - 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION move a two to the high region\n    Swap the two at the scan position with the last unknown value\n    Move the high boundary one position left\n    Keep the scan position for another inspection\n    Return the updated state",
+        "python": "FUNCTION move a two to the high region\n    Swap the two at the scan position with the last unknown value\n    Move the high boundary one position left\n    Keep the scan position for another inspection\n    Return the updated state"
+      },
+      "walkthrough": "At scan 0 the unknown region in [2, 1, 0] ends at 2.\nSwap the 2 with the 0, producing [0, 1, 2].\nThe unknown region now ends at 1. Return [[0, 1, 2], 0, 1].",
+      "pythonWalkthrough": "At scan 0 the unknown region in [2, 1, 0] ends at 2.\nSwap the 2 with the 0, producing [0, 1, 2].\nThe unknown region now ends at 1. Return [[0, 1, 2], 0, 1].",
+      "explanation": "Only the high region is guaranteed to grow on this move. Inspecting the replacement prevents skipping a zero.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [2, 1, 0]\nscan = 0\nhigh = 2\nOutput = [[0, 1, 2], 0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1,
+          0
+        ],
+        0,
+        2
+      ],
+      "want": [
+        [
+          0,
+          1,
+          2
+        ],
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        1,
+        1
+      ],
+      "want": [
+        [
+          1,
+          2
+        ],
+        1,
+        0
+      ]
+    }
+  ]
+}

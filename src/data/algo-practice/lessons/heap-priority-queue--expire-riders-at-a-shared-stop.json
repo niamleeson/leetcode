@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "The car carries onboard riders just before a stop. Given the numbers exiting and entering there, return [load after exits,load after entries].\n\n**Examples**\n\n```text\nonboard = 3\nexits = 2\nenters = 3\nOutput = [1, 4]\n```\n\n```text\nonboard = 2\nexits = 2\nenters = 0\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Expire riders at a shared stop",
+      "intuition": "Seats freed at a stop are available for pickups at that same stop.",
+      "approach": "Apply departures before arrivals at a shared location.",
+      "hints": [
+        "Treat a trip as occupying seats up to its drop-off, excluding that endpoint."
+      ],
+      "code": "function solve(onboard, exits, enters) {\n    let afterExits = onboard - exits;\n    return [afterExits, afterExits + enters];\n}",
+      "pythonCode": "def solve(onboard, exits, enters):\n    afterExits = onboard-exits\n    return [afterExits,afterExits+enters]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION process one shared stop\n    Let the exiting riders leave\n    Then board the new riders\n    Return both loads in order",
+        "python": "FUNCTION process one shared stop\n    Let the exiting riders leave\n    Then board the new riders\n    Return both loads in order"
+      },
+      "walkthrough": "1. A car arrives with 3 riders. Two exit, leaving 1.\n2. Then three enter, bringing the load to 4.\n3. Return [1,4].",
+      "pythonWalkthrough": "1. A car arrives with 3 riders. Two exit, leaving 1.\n2. Then three enter, bringing the load to 4.\n3. Return [1,4].",
+      "explanation": "When sorting trips by pickup, a heap of drop-offs can remove all finished trips before each pickup.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "onboard = 3\nexits = 2\nenters = 3\nOutput = [1, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2,
+        3
+      ],
+      "want": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        2,
+        2,
+        0
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

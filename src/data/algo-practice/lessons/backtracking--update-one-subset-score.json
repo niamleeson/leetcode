@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A partial selection has a supplied bitwise XOR total. Return its new totals when you skip and when you take the next nonnegative integer. Use small integer inputs.\n\n**Examples**\n\n```text\ntotal = 3\nvalue = 1\nOutput = [3, 2]\n```\n\n```text\ntotal = 0\nvalue = 5\nOutput = [0, 5]\n```",
+  "solutions": [
+    {
+      "title": "Update one subset score",
+      "intuition": "The XOR total is a summary of the choices already made. Each branch can carry its own updated number.",
+      "approach": "Keep the old total for skipping. Toggle the bits set in the added number for taking.",
+      "hints": [
+        "Only one branch gains a new member."
+      ],
+      "code": "function solve(total, value) {\n    return [total, total ^ value];\n}",
+      "pythonCode": "def solve(total, value):\n    return [total, total ^ value]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION update one subset score\n    For the skip branch keep the old XOR total\n    For the take branch combine the old total with the new value using exclusive-or\n    Return the two branch totals",
+        "python": "FUNCTION update one subset score\n    For the skip branch keep the old XOR total\n    For the take branch combine the old total with the new value using exclusive-or\n    Return the two branch totals"
+      },
+      "walkthrough": "Total 3 has bits 11.\nValue 1 has bits 01.\nSkip retains 11 (3).\nTaking toggles the low bit, leaving 10 (2).\nReturn [3,2].",
+      "pythonWalkthrough": "Total 3 has bits 11.\nValue 1 has bits 01.\nSkip retains 11 (3).\nTaking toggles the low bit, leaving 10 (2).\nReturn [3,2].",
+      "explanation": "At a leaf the carried total is already the score of that complete subset.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "total = 3\nvalue = 1\nOutput = [3, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        1
+      ],
+      "want": [
+        3,
+        2
+      ]
+    },
+    {
+      "args": [
+        0,
+        5
+      ],
+      "want": [
+        0,
+        5
+      ]
+    }
+  ]
+}

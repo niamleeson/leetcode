@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "A stack holds indices of earlier days still awaiting a warmer temperature, with temperatures nonincreasing from bottom to top. Given temperatures and the current day, pop newly resolved days and return [earlier index, waiting days] pairs in pop order.\n\n**Examples**\n\n```text\ntemps = [75, 71, 69, 72]\npending = [0, 1, 2]\ntoday = 3\nOutput = [[2, 1], [1, 2]]\n```\n\n```text\ntemps = [70, 70]\npending = [0]\ntoday = 1\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Resolve the cooler days on top",
+      "intuition": "Only a strictly warmer reading ends a wait. Cooler pending days sit at the top where one new reading can resolve several of them.",
+      "approach": "Start with no resolved waits. Return the newly resolved waits.",
+      "hints": [
+        "A day can be removed only once its first strictly warmer reading appears."
+      ],
+      "code": "function solve(temps, pending, today) {\n    const resolved = [];\n    while (pending.length > 0 && temps[pending.at(-1)] < temps[today]) {\n        const day = pending.pop();\n        resolved.push([day, today - day]);\n    }\n    return resolved;\n}",
+      "pythonCode": "def solve(temps, pending, today):\n    resolved = []\n    while len(pending) > 0 and temps[pending[-1]] < temps[today]:\n        day = pending.pop()\n        resolved.append([day, today - day])\n    return resolved",
+      "englishPseudocode": {
+        "javascript": "FUNCTION resolve the cooler days on top\n    Start with no resolved waits\n    While the newest pending day is cooler than today:\n        Remove that day from the stack\n        Record how many days passed since it\n    Return the newly resolved waits",
+        "python": "FUNCTION resolve the cooler days on top\n    Start with no resolved waits\n    While the newest pending day is cooler than today:\n        Remove that day from the stack\n        Record how many days passed since it\n    Return the newly resolved waits"
+      },
+      "walkthrough": "Readings are [75, 71, 69, 72]. Today is day 3 at 72.\nPop day 2 at 69 and record [2, 1]. Pop day 1 at 71 and record [1, 2].\nDay 0 at 75 keeps waiting. Return [[2, 1], [1, 2]].",
+      "pythonWalkthrough": "Readings are [75, 71, 69, 72]. Today is day 3 at 72.\nPop day 2 at 69 and record [2, 1]. Pop day 1 at 71 and record [1, 2].\nDay 0 at 75 keeps waiting. Return [[2, 1], [1, 2]].",
+      "explanation": "When the top is already at least as warm as today, every older day below it is also at least as warm. The scan can stop.",
+      "timeComplexity": "O(P + 1)",
+      "spaceComplexity": "O(P + 1)",
+      "variables": {
+        "P": "Number of days popped. Space includes the returned pairs."
+      },
+      "example": "temps = [75, 71, 69, 72]\npending = [0, 1, 2]\ntoday = 3\nOutput = [[2, 1], [1, 2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          75,
+          71,
+          69,
+          72
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        3
+      ],
+      "want": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          70,
+          70
+        ],
+        [
+          0
+        ],
+        1
+      ],
+      "want": []
+    }
+  ]
+}

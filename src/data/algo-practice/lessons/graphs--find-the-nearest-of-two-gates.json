@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "Rooms are positions on a line with no walls. Given the room position and two gate positions, return the fewest single-position moves to any gate.\n\n**Examples**\n\n```text\nroom = 4\na = 0\nb = 6\nOutput = 2\n```\n\n```text\nroom = 2\na = 2\nb = 8\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find the nearest of two gates",
+      "intuition": "The first wave to reach a room starts at a nearest gate.",
+      "approach": "Measure the room’s distance to each gate and keep the smaller value.",
+      "hints": [
+        "Which gate would reach the room first if both waves move one step each minute?"
+      ],
+      "code": "function solve(room, a, b) {\n    return Math.min(Math.abs(room - a), Math.abs(room - b));\n}",
+      "pythonCode": "def solve(room, a, b):\n    return min(abs(room - a), abs(room - b))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the nearest of two gates\n    Count the moves from the room to the first gate\n    Count the moves to the second gate\n    Return the smaller distance",
+        "python": "FUNCTION find the nearest of two gates\n    Count the moves from the room to the first gate\n    Count the moves to the second gate\n    Return the smaller distance"
+      },
+      "walkthrough": "Room 4, gates 0 and 6.\nReaching gate 0 takes 4 moves.\nReaching gate 6 takes 2.\nReturn 2.",
+      "pythonWalkthrough": "Room 4, gates 0 and 6.\nReaching gate 0 takes 4 moves.\nReaching gate 6 takes 2.\nReturn 2.",
+      "explanation": "On a grid with walls, starting BFS from every gate together obtains the shortest reachable distance for each room.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "room = 4\na = 0\nb = 6\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        0,
+        6
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        2,
+        2,
+        8
+      ],
+      "want": 0
+    }
+  ]
+}

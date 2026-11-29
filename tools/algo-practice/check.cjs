@@ -9,6 +9,14 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const courses = read(path.join(dir, 'directory.json'));
 const sources = new Set();
 const numberList = [];
+const { problems } = require('../walkthroughs/load.cjs');
+const { solutionFiles } = require('../../src/data/solutions/manifest.ts');
+const excluded = new Set(['Tries', 'Math & Geometry', 'Bit Manipulation']);
+const included = problems.filter(problem => !excluded.has(problem.topic));
+const topicNames = [...new Set(included.map(problem => problem.topic))];
+assert.deepEqual(courses.map(course => course.title), ['Dynamic Programming', ...topicNames]);
+const dpSteps = read(path.join(dir, 'tracks/dynamic-programming.json')).chapters.flatMap(ch => ch.steps);
+const legacy = new Set(dpSteps.filter(s => s.legacy).map(s => s.legacy));
 let javascriptCases = 0;
 
 // Floating-point examples can round differently after the same addition.
@@ -33,8 +41,30 @@ for (const course of courses) {
   assert.equal(steps.filter(s => !s.problemId).length, course.lessons);
   assert.equal(steps.filter(s => s.problemId).length, course.challenges);
   if (course.slug === 'dynamic-programming') numberList.push(...steps.map(s => s.number));
+  else {
+    const expected = included.filter(p => p.topic === course.title).map(p => p.id).sort((a, b) => a - b);
+    assert.deepEqual(steps.filter(s => s.problemId).map(s => s.problemId).sort((a, b) => a - b), expected, course.title);
+    for (const chapter of chapters) {
+      assert.ok(chapter.bridge.trim() && chapter.steps.length && !chapter.steps[0].problemId, course.title + ' ' + chapter.title);
+    }
+  }
   for (const step of steps) {
-    if (step.legacy || step.problemId) continue;
+    assert.equal([step.legacy, step.problemId, step.source].filter(Boolean).length, 1, step.title);
+    if (step.problemId) {
+      const file = path.resolve(dir, '../../../public/solutions', solutionFiles[step.problemId]);
+      const solution = read(file);
+      assert.ok(solution.code && solution.jsCode, step.title);
+      for (const language of ['python', 'javascript']) {
+        assert.ok(solution.englishPseudocode[language], step.title);
+        const traceDir = language === 'python' ? 'generated-python' : 'generated';
+        assert.ok(fs.existsSync(path.join(dir, '../walkthroughs', traceDir, step.problemId + '.json')), step.title);
+      }
+      continue;
+    }
+    if (step.legacy) {
+      assert.ok(legacy.has(step.legacy), step.legacy);
+      continue;
+    }
     assert.ok(step.source, step.title);
     sources.add(step.source);
   }

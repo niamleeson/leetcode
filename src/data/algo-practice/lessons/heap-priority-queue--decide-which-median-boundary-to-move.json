@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "After one insertion the two size-balanced median heaps may be off by one transfer. Return \"lower to upper\", \"upper to lower\", or \"keep\" so lower ends equal in size to upper or one larger.\n\n**Examples**\n\n```text\nlowerSize = 3\nupperSize = 1\nOutput = \"lower to upper\"\n```\n\n```text\nlowerSize = 1\nupperSize = 2\nOutput = \"upper to lower\"\n```\n\n```text\nlowerSize = 2\nupperSize = 1\nOutput = \"keep\"\n```",
+  "solutions": [
+    {
+      "title": "Decide which median boundary to move",
+      "intuition": "Transferring the value nearest the boundary preserves the ordering between the two halves.",
+      "approach": "Compare the sizes and identify the direction of the single required transfer.",
+      "hints": [
+        "A transfer changes the size difference by two."
+      ],
+      "code": "function solve(lowerSize, upperSize) {\n    if (lowerSize > upperSize + 1) {\n        return \"lower to upper\";\n    }\n    if (upperSize > lowerSize) {\n        return \"upper to lower\";\n    }\n    return \"keep\";\n}",
+      "pythonCode": "def solve(lowerSize, upperSize):\n    if lowerSize > upperSize+1:\n        return \"lower to upper\"\n    if upperSize > lowerSize:\n        return \"upper to lower\"\n    return \"keep\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION restore median heap sizes\n    If the lower half has at least two extra items, send its largest to the upper half\n    If the upper half is larger, send its smallest to the lower half\n    Otherwise keep the current boundary",
+        "python": "FUNCTION restore median heap sizes\n    If the lower half has at least two extra items, send its largest to the upper half\n    If the upper half is larger, send its smallest to the lower half\n    Otherwise keep the current boundary"
+      },
+      "walkthrough": "1. After an insert, sizes are 3 and 1.\n2. Move the largest lower value across. Sizes become 2 and 2.\n3. Return lower to upper.",
+      "pythonWalkthrough": "1. After an insert, sizes are 3 and 1.\n2. Move the largest lower value across. Sizes become 2 and 2.\n3. Return lower to upper.",
+      "explanation": "Read the median only after restoring both the ordering and size invariants.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "lowerSize = 3\nupperSize = 1\nOutput = \"lower to upper\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        1
+      ],
+      "want": "lower to upper"
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "want": "upper to lower"
+    },
+    {
+      "args": [
+        2,
+        1
+      ],
+      "want": "keep"
+    }
+  ]
+}
