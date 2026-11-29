@@ -169,7 +169,7 @@ const DSA_PROBES: Probe[] = [
     question:
       'Write the template from memory. Pseudocode is fine — just capture the control flow, the variables you initialize, and the termination condition.',
     placeholder:
-      'def solve(...):\n    # initialize\n    # loop: ...\n    # update: ...\n    # return: ...',
+      'FUNCTION find the largest value in a nonempty list\n    Remember the first value as the largest so far\n    For each remaining value:\n        If it is larger than the remembered value:\n            Save it as the new largest\n    Return the largest value found',
     reveal: (c) =>
       dsaField(c, 'jsTemplate') ?? dsaField(c, 'template') ?? dsaField(c, 'overview'),
   },

@@ -7514,7 +7514,7 @@ Return the remaining 1. A max-heap supplies each pair without repeated sorting.`
     code: `class Solution:
     def defangIPaddr(self, address: str) -> str:
         return address.replace('.', '[.]')`,
-    jsCode: `var defangIPaddr = function(address) {
+    jsCode: String.raw`var defangIPaddr = function(address) {
     // Replace every dot with "[.]" — the regex /\./g matches all dots globally
     return address.replace(/\./g, '[.]');
 };`,

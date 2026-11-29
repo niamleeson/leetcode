@@ -6,8 +6,8 @@
       "code": "function countUp(n) {\n    if (n > 0) {\n        countUp(n - 1);\n    }\n    console.log(n);\n}",
       "pythonCode": "def count_up(n):\n    if n > 0:\n        count_up(n - 1)\n    print(n)",
       "englishPseudocode": {
-        "javascript": "FUNCTION count up with number n\n    If n is greater than zero:\n        Count up with one less than n\n    Print n",
-        "python": "FUNCTION count up with number n\n    If n is greater than zero:\n        Count up with one less than n\n    Print n"
+        "javascript": "FUNCTION count up to the given number\n    If the current number is above zero:\n        First let a smaller call print everything from zero through the preceding number\n    Print the current number",
+        "python": "FUNCTION count up to the given number\n    If the current number is above zero:\n        First let a smaller call print everything from zero through the preceding number\n    Print the current number"
       },
       "intuition": "A call remembers its own number while it waits for a smaller call.",
       "approach": "Visit the smaller number first if there is one. Print the current number when that call finishes.",

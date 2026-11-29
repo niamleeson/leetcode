@@ -50,7 +50,7 @@
       },
       "walkthrough": "Input: s = \"1001\"\nIndices: 0, 1, 2, 3\nInitial state: changes = 0\n\nIteration 1: i = 0\n  i < s.length: 0 < 4 -> true\n  s[0] = \"1\"\n  s[0 + 1] = s[1] = \"0\"\n  \"1\" !== \"0\" -> true\n  changes: 0 -> 1\n  i += 2: 0 + 2 = 2\n\nIteration 2: i = 2\n  i < s.length: 2 < 4 -> true\n  s[2] = \"0\"\n  s[2 + 1] = s[3] = \"1\"\n  \"0\" !== \"1\" -> true\n  changes: 1 -> 2\n  i += 2: 2 + 2 = 4\n\nLoop check: 4 < 4 -> false\nReturn changes = 2\nOne result: \"1100\" -> groups \"11\" and \"00\".\n  Flip index 1: 0 -> 1; flip index 3: 1 -> 0.",
       "englishPseudocode": {
-        "javascript": "FUNCTION minChanges(s)\n    Set changes to 0\n\n    Set i to 0\n    While i is less than the length of s, setting i to i plus 2 after each pass:\n        If the entry in s at i differs from the entry in s at (i plus 1):\n            Increase changes by one\n\n    Return changes"
+        "javascript": "FUNCTION find the fewest bit changes needed to make every pair match\n    Start with zero changes\n    Read the string two characters at a time, keeping the pairs separate\n        If the two characters in a pair differ:\n            Count one change, because flipping either character makes this pair match\n    Return the number of mismatched pairs"
       }
     }
   ]

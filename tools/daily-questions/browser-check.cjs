@@ -346,6 +346,10 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
 
     for (const width of [1280, 390]) {
       const themedPage = await makePage(width);
+      // Touch controls reserve more space above the example than mouse controls.
+      // Compare the pages on the same device.
+      await themedPage.goto(`${base}#/problem/2`);
+      referenceExample = await typography(themedPage.getByRole('region', { name: 'Problem description', exact: true }).locator(':scope pre'));
       for (const theme of width === 1280 ? ['light'] : ['dark', 'light']) {
         await themedPage.goto(`${base}#/daily`);
         await dailyList(themedPage).waitFor();

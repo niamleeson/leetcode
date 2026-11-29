@@ -6,8 +6,8 @@
       "code": "function sumTo(n) {\n    if (n === 0) return 0;\n    const smaller = sumTo(n - 1);\n    return n + smaller;\n}",
       "pythonCode": "def sum_to(n):\n    if n == 0:\n        return 0\n    smaller = sum_to(n - 1)\n    return n + smaller",
       "englishPseudocode": {
-        "javascript": "FUNCTION sum to n\n    If n is zero:\n        Return zero\n    Set smaller to the sum up to one less than n\n    Return n plus smaller",
-        "python": "FUNCTION sum to n\n    If n is zero:\n        Return zero\n    Set smaller to the sum up to one less than n\n    Return n plus smaller"
+        "javascript": "FUNCTION sum the whole numbers up to the given number\n    If the current number is zero:\n        Return zero\n    Ask a smaller call for the sum through the preceding number\n    Return that sum with the current number included",
+        "python": "FUNCTION sum the whole numbers up to the given number\n    If the current number is zero:\n        Return zero\n    Ask a smaller call for the sum through the preceding number\n    Return that sum with the current number included"
       },
       "intuition": "The sum through 3 is 3 more than the sum through 2. The same relationship works until zero.",
       "approach": "Return zero at n = 0. Ask the smaller call for its sum and add the current n.",

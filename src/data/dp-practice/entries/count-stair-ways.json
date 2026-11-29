@@ -6,8 +6,8 @@
       "code": "function countWays(n) {\n    if (n <= 1) return 1;\n    const oneStep = countWays(n - 1);\n    const twoSteps = countWays(n - 2);\n    return oneStep + twoSteps;\n}",
       "pythonCode": "def count_ways(n):\n    if n <= 1:\n        return 1\n    one_step = count_ways(n - 1)\n    two_steps = count_ways(n - 2)\n    return one_step + two_steps",
       "englishPseudocode": {
-        "javascript": "FUNCTION count ways with n stairs remaining\n    If n is zero or one:\n        Return one way\n    Set one step to the number of ways with one fewer stair\n    Set two steps to the number of ways with two fewer stairs\n    Return one step plus two steps",
-        "python": "FUNCTION count ways with n stairs remaining\n    If n is zero or one:\n        Return one way\n    Set one step to the number of ways with one fewer stair\n    Set two steps to the number of ways with two fewer stairs\n    Return one step plus two steps"
+        "javascript": "FUNCTION count the ways to climb the remaining stairs\n    If there are zero or one stairs left:\n        Return one way to finish\n\n    Count the routes whose first move climbs one stair\n    Count the routes whose first move climbs two stairs\n    Return the combined count of these two groups",
+        "python": "FUNCTION count the ways to climb the remaining stairs\n    If there are zero or one stairs left:\n        Return one way to finish\n\n    Count the routes whose first move climbs one stair\n    Count the routes whose first move climbs two stairs\n    Return the combined count of these two groups"
       },
       "intuition": "Every route starts with a one-stair move or a two-stair move. The two groups have no routes in common.",
       "approach": "Use a count for each remaining distance. At zero there is one finished route. At one there is one possible move. For larger distances, add the counts after each first move.",

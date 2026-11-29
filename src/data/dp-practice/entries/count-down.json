@@ -6,8 +6,8 @@
       "code": "function countDown(n) {\n    console.log(n);\n    if (n === 0) return;\n    countDown(n - 1);\n}",
       "pythonCode": "def count_down(n):\n    print(n)\n    if n == 0:\n        return\n    count_down(n - 1)",
       "englishPseudocode": {
-        "javascript": "FUNCTION count down with number n\n    Print n\n    If n is zero:\n        Return to the caller\n    Count down with one less than n",
-        "python": "FUNCTION count down with number n\n    Print n\n    If n is zero:\n        Return to the caller\n    Count down with one less than n"
+        "javascript": "FUNCTION count down from the given number\n    Print the current number\n    If the number just printed is zero:\n        Finish this call\n    Count down again starting one number lower",
+        "python": "FUNCTION count down from the given number\n    Print the current number\n    If the number just printed is zero:\n        Finish this call\n    Count down again starting one number lower"
       },
       "intuition": "Each call has one number to print. A smaller call can print the rest.",
       "approach": "Print the current number. Stop at zero. Otherwise repeat with the preceding number.",

@@ -4,11 +4,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
-const { spawnSync } = require('node:child_process');
+const { promisify } = require('node:util');
+const { pipeline } = require('node:stream/promises');
+const { Readable } = require('node:stream');
+const execFile = promisify(require('node:child_process').execFile);
 const { translate } = require('./javascript-english.cjs');
 const reviewed = require('./reviewed.json');
 
-function prepare(root, solutionMap, write) {
+async function prepare(root, solutionMap, write) {
   const { neetcodeTopics } = require(path.join(root, 'src/data/neetcode250.ts'));
   const targets = [];
   const outputs = [];
@@ -46,10 +49,14 @@ function prepare(root, solutionMap, write) {
     }
   }
   const python = targets.filter(t => t.language === 'python');
-  const result = spawnSync('python3', ['-B', path.join(__dirname, 'python_english.py')], {
-    input: JSON.stringify(python.map(t => t.source)), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+  const processResult = execFile('python3', ['-B', path.join(__dirname, 'python_english.py')], {
+    encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   });
-  if (result.error || result.status !== 0) throw result.error || new Error(result.stderr);
+  // Stream the full catalog with backpressure while collecting Python's output.
+  const [result] = await Promise.all([
+    processResult,
+    pipeline(Readable.from([JSON.stringify(python.map(t => t.source))]), processResult.child.stdin),
+  ]);
   const translations = JSON.parse(result.stdout);
   assert.equal(translations.length, python.length);
   let nextPython = 0;
