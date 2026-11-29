@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "Make one leaf the new root. Mark which distances increased by one and which decreased by one.\n\nNode 0 is the central root and leaves are numbered 1 through leaves. newRoot names one of those leaves. Return new distance minus old distance for every node.\n\n**Examples**\n\n```text\nleaves = 2\nnewRoot = 1\nOutput = [1, -1, 1]\n```\n\n```text\nleaves = 3\nnewRoot = 3\nOutput = [1, 1, 1, -1]\n```",
+  "solutions": [
+    {
+      "title": "Move the root across one edge",
+      "intuition": "Moving from the center of a star to a leaf moves one edge closer to that leaf and one farther from every other node.",
+      "approach": "Keep the node order fixed while changing the starting point. Record whether each node is on the leaf side or center side of the crossed edge.",
+      "hints": [
+        "Which node is on the far side of the one edge you crossed?"
+      ],
+      "code": "function solve(leaves, newRoot) {\n    const changes = [];\n    for (let node = 0; node <= leaves; node++) {\n        if (node === newRoot) changes.push(-1);\n        else changes.push(1);\n    }\n    return changes;\n}",
+      "pythonCode": "def solve(leaves, newRoot):\n    changes = []\n    for node in range(leaves + 1):\n        if node == newRoot:\n            changes.append(-1)\n        else:\n            changes.append(1)\n    return changes",
+      "englishPseudocode": {
+        "javascript": "FUNCTION move the root across one edge\n    Visit the original root and all leaf indices in order\n        For the new root, record one edge closer\n        For every other node, record one edge farther\n    Return the distance changes by node",
+        "python": "FUNCTION move the root across one edge\n    Visit the original root and all leaf indices in order\n        For the new root, record one edge closer\n        For every other node, record one edge farther\n    Return the distance changes by node"
+      },
+      "walkthrough": "Original root 0 with leaves 1 and 2 has distances [0,1,1].\nMove to leaf 1.\nDistances from 1 become [1,0,2].\nRoot 0 is one farther, node 1 one closer, node 2 one farther.\nReturn [1,-1,1].",
+      "pythonWalkthrough": "Original root 0 with leaves 1 and 2 has distances [0,1,1].\nMove to leaf 1.\nDistances from 1 become [1,0,2].\nRoot 0 is one farther, node 1 one closer, node 2 one farther.\nReturn [1,-1,1].",
+      "explanation": "The new root is the only node on its side of the edge. Every route from it to any other node begins by going back to the old root, adding one edge.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(L)",
+      "variables": {
+        "L": "number of leaves"
+      },
+      "example": "leaves = 2\nnewRoot = 1\nOutput = [1, -1, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        1
+      ],
+      "want": [
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": [
+        1,
+        1,
+        1,
+        -1
+      ]
+    }
+  ]
+}

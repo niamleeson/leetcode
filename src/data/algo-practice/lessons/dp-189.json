@@ -1,0 +1,77 @@
+{
+  "descriptionMarkdown": "Attach a grandchild worth 1 to the node worth 2. Reuse your leaf rule and addition to return every subtree total.\n\nA nonempty tree has root node 0. values gives each node’s value and children gives its list of child indices. Return totals indexed by node.\n\n**Examples**\n\n```text\nvalues = [4, 2, 3, 1]\nchildren = [[1, 2], [3], [], []]\nOutput = [10, 3, 3, 1]\n```\n\n```text\nvalues = [5]\nchildren = [[]]\nOutput = [5]\n```\n\n```text\nvalues = []\nchildren = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Return all subtree totals",
+      "intuition": "Every node belongs to exactly one child subtree below its parent. Adding the completed children before returning gives each node the sum of its own subtree.",
+      "approach": "Solve each child completely before adding its total to its parent.",
+      "hints": [
+        "Finish a child's total before adding it to the parent."
+      ],
+      "code": "function solve(values, children) {\n    const total = [...values];\n    function visit(node) {\n        for (const child of children[node]) {\n            total[node] += visit(child);\n        }\n        return total[node];\n    }\n    if (values.length) visit(0);\n    return total;\n}",
+      "pythonCode": "def solve(values, children):\n    total = values.copy()\n    def visit(node):\n        for child in children[node]:\n            total[node] += visit(child)\n        return total[node]\n    if values:\n        visit(0)\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION return all subtree totals\n    Give each node an initial total equal to its own value\n    FUNCTION visit a node:\n        For every child, visit its subtree and add its returned sum\n        Return the finished total for this node\n    Visit the root if the tree contains a node\n    Return the totals in node order",
+        "python": "FUNCTION return all subtree totals\n    Give each node an initial total equal to its own value\n    FUNCTION visit a node:\n        For every child, visit its subtree and add its returned sum\n        Return the finished total for this node\n    Visit the root if the tree contains a node\n    Return the totals in node order"
+      },
+      "walkthrough": "Values [4,2,3,1].\nNode 0 has children 1 and 2; node 1 has child 3.\nNode 3 returns 1, so node 1 returns 2 + 1 = 3.\nNode 2 returns 3.\nRoot 0 returns 4 + 3 + 3 = 10.\nReturn [10,3,3,1].",
+      "pythonWalkthrough": "Values [4,2,3,1].\nNode 0 has children 1 and 2; node 1 has child 3.\nNode 3 returns 1, so node 1 returns 2 + 1 = 3.\nNode 2 returns 3.\nRoot 0 returns 4 + 3 + 3 = 10.\nReturn [10,3,3,1].",
+      "explanation": "Attaching a grandchild changes its ancestors’ totals but leaves the other branches independent.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of nodes, including the returned totals and possible call stack"
+      },
+      "example": "values = [4, 2, 3, 1]\nchildren = [[1, 2], [3], [], []]\nOutput = [10, 3, 3, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          3,
+          1
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ]
+      ],
+      "want": [
+        10,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        [
+          []
+        ]
+      ],
+      "want": [
+        5
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": []
+    }
+  ]
+}

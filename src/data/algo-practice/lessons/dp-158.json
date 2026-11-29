@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Buy at 2 and sell at 5 on the next day. Return the profit after paying back the purchase price.\n\npaid and receipt are the prices for one completed trade. A loss produces a negative profit.\n\n**Examples**\n\n```text\npaid = 2\nreceipt = 5\nOutput = 3\n```\n\n```text\npaid = 5\nreceipt = 2\nOutput = -3\n```",
+  "solutions": [
+    {
+      "title": "One possible sale",
+      "intuition": "Only the money left after recovering the cost of the share is profit.",
+      "approach": "Subtract the price paid from the later receipt.",
+      "hints": [
+        "What amount would merely recover the purchase?"
+      ],
+      "code": "function solve(paid, receipt) {\n    return receipt - paid;\n}",
+      "pythonCode": "def solve(paid, receipt):\n    return receipt - paid",
+      "englishPseudocode": {
+        "javascript": "FUNCTION one possible sale\n    Subtract what the share cost from what its sale brings in\n    Return the difference, including any loss",
+        "python": "FUNCTION one possible sale\n    Subtract what the share cost from what its sale brings in\n    Return the difference, including any loss"
+      },
+      "walkthrough": "Pay 2 for the share.\nSell it for 5.\nOf those 5, recover the 2 spent and keep 3.\nReturn 3.",
+      "pythonWalkthrough": "Pay 2 for the share.\nSell it for 5.\nOf those 5, recover the 2 spent and keep 3.\nReturn 3.",
+      "explanation": "A positive difference is profit and a negative one is a loss on this completed trade.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "paid = 2\nreceipt = 5\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        5,
+        2
+      ],
+      "want": -3
+    }
+  ]
+}

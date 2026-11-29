@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Given matching final letters and a common length of one before both letters, calculate the new length. Test on “ab” and “ab”.\n\ndiagonal is the supplied longest common length before two equal letters were appended.\n\n**Examples**\n\n```text\ndiagonal = 1\nOutput = 2\n```\n\n```text\ndiagonal = 0\nOutput = 1\n```\n\n```text\ndiagonal = 3\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Extend a match",
+      "intuition": "This cell has two matching final letters. They extend the shared subsequence of the prefixes before both letters by one.",
+      "approach": "Add the matching final pair to the shared length already supplied for the diagonal prefixes.",
+      "hints": [
+        "What changes when both prefixes gain the same final letter?"
+      ],
+      "code": "function solve(diagonal) {\n    return diagonal + 1;\n}",
+      "pythonCode": "def solve(diagonal):\n    return diagonal + 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION extend a known match using two equal final letters\n    Keep the matched letters from the shorter prefixes\n    Append their common final letter once\n    Return the increased length",
+        "python": "FUNCTION extend a known match using two equal final letters\n    Keep the matched letters from the shorter prefixes\n    Append their common final letter once\n    Return the increased length"
+      },
+      "walkthrough": "1. Before the final b of ab and ab, the prefixes a and a share length 1.\n2. The two final b letters match, extending that answer by one.\n3. Return 2.",
+      "pythonWalkthrough": "1. Before the final b of ab and ab, the prefixes a and a share length 1.\n2. The two final b letters match, extending that answer by one.\n3. Return 2.",
+      "explanation": "The two equal final letters represent one shared letter. Adding two would count it once for each word.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "diagonal = 1\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3
+      ],
+      "want": 4
+    }
+  ]
+}

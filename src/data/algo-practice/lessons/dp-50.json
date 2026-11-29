@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Add B and consider only a 5-dollar budget. With only A, both the 5-dollar and the 2-dollar answers are 3. Use those answers to compare skipping B with buying it.\n\n**Examples**\n\n```text\nprevious = [0, 0, 3, 3, 3, 3]\nprice = 3\nvalue = 5\nbudget = 5\nOutput = 8\n```\n\n```text\nprevious = [0, 0, 3]\nprice = 3\nvalue = 5\nbudget = 2\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Fill one cell for a second offer",
+      "intuition": "Both candidates read the supplied previous row, which contains scores using only older offers. This guarantees the new offer is bought at most once.",
+      "approach": "Compare the previous score at the same budget with the new value plus the previous score after spending its price.",
+      "hints": [
+        "Which row must both alternatives read?"
+      ],
+      "code": "function solve(previous, price, value, budget) {\n    const skip = previous[budget];\n    if (price > budget) {\n        return skip;\n    }\n    const take = value + previous[budget - price];\n    return Math.max(skip, take);\n}",
+      "pythonCode": "def solve(previous, price, value, budget):\n    skip = previous[budget]\n    if price > budget:\n        return skip\n    take = value + previous[budget - price]\n    return max(skip, take)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill one cell for a second offer\n    Read the earlier score at the full budget for skipping\n    If the new offer is unaffordable, return that score\n    For buying, add the new value to the earlier score at the money left\n    Return the better candidate",
+        "python": "FUNCTION fill one cell for a second offer\n    Read the earlier score at the full budget for skipping\n    If the new offer is unaffordable, return that score\n    For buying, add the new value to the earlier score at the money left\n    Return the better candidate"
+      },
+      "walkthrough": "At budget 5 the previous score is 3.\nBuying B for 3 adds 5 and leaves 2. The previous score at 2 is 3.\nCompare skipping for 3 with buying for 8. Return 8.",
+      "pythonWalkthrough": "At budget 5 the previous score is 3.\nBuying B for 3 adds 5 and leaves 2. The previous score at 2 is 3.\nCompare skipping for 3 with buying for 8. Return 8.",
+      "explanation": "The earlier row contains no copy of the newly considered offer.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "previous = [0, 0, 3, 3, 3, 3]\nprice = 3\nvalue = 5\nbudget = 5\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          0,
+          3,
+          3,
+          3,
+          3
+        ],
+        3,
+        5,
+        5
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          3
+        ],
+        3,
+        5,
+        2
+      ],
+      "want": 3
+    }
+  ]
+}

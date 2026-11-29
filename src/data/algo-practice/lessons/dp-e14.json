@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "Digits may be 0, 1 or 2. Given a required sum of 2 and one position left, list its possible digits.\n\n**Examples**\n\n```text\ndigits = [0, 1, 2]\nneeded = 2\nOutput = [2]\n```\n\n```text\ndigits = [1, 3]\nneeded = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Complete one digit",
+      "intuition": "With one position left, the chosen digit must supply the entire missing sum.",
+      "approach": "Compare the final missing sum with each allowed digit.",
+      "hints": [
+        "With just one slot left, can any later digit correct a shortfall?"
+      ],
+      "code": "function solve(digits, needed) {\n    return digits.filter(digit => digit === needed);\n}",
+      "pythonCode": "def solve(digits, needed):\n    return [digit for digit in digits if digit == needed]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION complete the final position\n    Keep each allowed digit that equals the amount still needed\n    Return the possible endings",
+        "python": "FUNCTION complete the final position\n    Keep each allowed digit that equals the amount still needed\n    Return the possible endings"
+      },
+      "walkthrough": "Try 0: short of 2.\nTry 1: still short.\nTry 2: exact.\nReturn [2].",
+      "pythonWalkthrough": "Try 0: short of 2.\nTry 1: still short.\nTry 2: exact.\nReturn [2].",
+      "explanation": "Zero is a valid choice whenever the permitted digits include zero and the remaining sum is zero.",
+      "timeComplexity": "O(D)",
+      "spaceComplexity": "O(D)",
+      "variables": {
+        "D": "Number of distinct allowed digits."
+      },
+      "example": "digits = [0, 1, 2]\nneeded = 2\nOutput = [2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          1,
+          2
+        ],
+        2
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        2
+      ],
+      "want": []
+    }
+  ]
+}

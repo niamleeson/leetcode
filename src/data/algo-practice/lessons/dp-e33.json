@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "First compute a tiny distribution exactly. Repeat the row additions modulo 7 and check that each entry agrees with the remainder of the original answer.\n\nThe modulus is a positive integer.\n\n**Examples**\n\n```text\nprevious = [1, 4, 5]\nlimit = 1\nmodulus = 7\nOutput = [1, 5, 2]\n```\n\n```text\nprevious = [8, 1]\nlimit = 0\nmodulus = 7\nOutput = [1, 1]\n```",
+  "solutions": [
+    {
+      "title": "Keep just the remainder",
+      "intuition": "Addition and subtraction preserve residues. Normalize after removing an outgoing count so each stored answer stays between zero and the modulus minus one.",
+      "approach": "Update the moving sum and normalize its remainder after every step.",
+      "hints": [
+        "What should happen if removing an outgoing count makes the temporary remainder negative?"
+      ],
+      "code": "function solve(previous, limit, modulus) {\n    let result = [];\n    let total = 0;\n    for (let amount = 0; amount < previous.length; amount++) {\n        total += previous[amount];\n        let outgoing = (amount - limit) - 1;\n        if (outgoing >= 0) {\n            total -= previous[outgoing];\n        }\n        total = ((total % modulus) + modulus) % modulus;\n        result.push(total);\n    }\n    return result;\n}",
+      "pythonCode": "def solve(previous, limit, modulus):\n    result = []\n    total = 0\n    for amount in range(len(previous)):\n        total += previous[amount]\n        outgoing = amount - limit - 1\n        if outgoing >= 0:\n            total -= previous[outgoing]\n        total = (total % modulus + modulus) % modulus\n        result.append(total)\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep remainders for the candy counts\n    Advance the bounded window one target at a time\n        Add the incoming count and subtract any expired count\n        Reduce the total to a nonnegative remainder and save it\n    Return the row of remainders",
+        "python": "FUNCTION keep remainders for the candy counts\n    Advance the bounded window one target at a time\n        Add the incoming count and subtract any expired count\n        Reduce the total to a nonnegative remainder and save it\n    Return the row of remainders"
+      },
+      "walkthrough": "Previous [1,4,5], limit 1, modulus 7.\nTarget 0: 1.\nTarget 1: 5.\nTarget 2: add 5 and drop 1, leaving 9; its remainder is 2.\nReturn [1,5,2].",
+      "pythonWalkthrough": "Previous [1,4,5], limit 1, modulus 7.\nTarget 0: 1.\nTarget 1: 5.\nTarget 2: add 5 and drop 1, leaving 9; its remainder is 2.\nReturn [1,5,2].",
+      "explanation": "Normalization keeps all recorded residues comparable even in a language where the remainder of a negative dividend is negative.",
+      "timeComplexity": "O(T)",
+      "spaceComplexity": "O(T)",
+      "variables": {
+        "T": "Number of entries in the previous row."
+      },
+      "example": "previous = [1, 4, 5]\nlimit = 1\nmodulus = 7\nOutput = [1, 5, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          4,
+          5
+        ],
+        1,
+        7
+      ],
+      "want": [
+        1,
+        5,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          8,
+          1
+        ],
+        0,
+        7
+      ],
+      "want": [
+        1,
+        1
+      ]
+    }
+  ]
+}

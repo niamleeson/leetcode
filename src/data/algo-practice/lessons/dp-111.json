@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Save which predecessor produced each length and follow the links backward to recover one longest sequence.\n\nIf several longest subsequences exist, keep the earliest predecessor and ending that achieve a new length.\n\n**Examples**\n\n```text\nnums = [3, 1, 2, 4]\nOutput = [1, 2, 4]\n```\n\n```text\nnums = [5, 4]\nOutput = [5]\n```\n\n```text\nnums = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Return an increasing subsequence",
+      "intuition": "Alongside the best length at an ending, keep the predecessor that produced that length. Following those links recovers actual input positions.",
+      "approach": "Save a predecessor whenever a length improves. Starting from the best ending, follow predecessors until there is no earlier choice.",
+      "hints": [
+        "Which earlier index explains the saved length increase?"
+      ],
+      "code": "function solve(nums) {\n    let n = nums.length;\n    if (n === 0) {\n        return [];\n    }\n    let lengths = Array(n).fill(1);\n    let prev = Array(n).fill(-1);\n    let end = 0;\n    for (let i = 0; i < n; i++) {\n        for (let j = 0; j < i; j++) {\n            if (nums[j] < nums[i] && lengths[j] + 1 > lengths[i]) {\n                lengths[i] = lengths[j] + 1;\n                prev[i] = j;\n            }\n        }\n        if (lengths[i] > lengths[end]) {\n            end = i;\n        }\n    }\n    let path = [];\n    while (end !== -1) {\n        path.push(nums[end]);\n        end = prev[end];\n    }\n    path.reverse();\n    return path;\n}",
+      "pythonCode": "def solve(nums):\n    n = len(nums)\n    if n == 0:\n        return []\n    lengths = [1] * n\n    prev = [-1] * n\n    end = 0\n    for i in range(n):\n        for j in range(i):\n            if nums[j] < nums[i] and lengths[j] + 1 > lengths[i]:\n                lengths[i] = lengths[j] + 1\n                prev[i] = j\n        if lengths[i] > lengths[end]:\n            end = i\n    path = []\n    while end != -1:\n        path.append(nums[end])\n        end = prev[end]\n    path.reverse()\n    return path",
+      "englishPseudocode": {
+        "javascript": "FUNCTION return a longest increasing subsequence\n    For empty input return an empty selection\n    Give each position length one and no predecessor\n    For each ending position:\n        Try each smaller earlier value\n        Save its position when extending it improves the ending length\n        Remember the position with the longest ending\n    Walk backward from that ending through its predecessors\n    Reverse the collected values and return them",
+        "python": "FUNCTION return a longest increasing subsequence\n    For empty input return an empty selection\n    Give each position length one and no predecessor\n    For each ending position:\n        Try each smaller earlier value\n        Save its position when extending it improves the ending length\n        Remember the position with the longest ending\n    Walk backward from that ending through its predecessors\n    Reverse the collected values and return them"
+      },
+      "walkthrough": "1. At 3 and 1 the lengths are both 1 and neither has a predecessor.\n2. At 2, save the earlier 1 as its predecessor for length 2.\n3. At 4, earlier 3 gives length 2. Earlier 2 improves this to 3, so save 2 as its predecessor.\n4. Follow the values 4, 2, 1 backward. Reverse them and return [1,2,4].",
+      "pythonWalkthrough": "1. At 3 and 1 the lengths are both 1 and neither has a predecessor.\n2. At 2, save the earlier 1 as its predecessor for length 2.\n3. At 4, earlier 3 gives length 2. Earlier 2 improves this to 3, so save 2 as its predecessor.\n4. Follow the values 4, 2, 1 backward. Reverse them and return [1,2,4].",
+      "explanation": "The links refer to actual earlier indices and their values are smaller, so reversing the recovered chain preserves both requirements of a subsequence.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of input values."
+      },
+      "example": "nums = [3, 1, 2, 4]\nOutput = [1, 2, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          4
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          4
+        ]
+      ],
+      "want": [
+        5
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

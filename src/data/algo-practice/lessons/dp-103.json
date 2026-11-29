@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "List the two nonempty contiguous stretches ending at 2 in [-3, 2]. Return the larger sum.\n\nThe two arguments are the values of a two-entry array, in order.\n\n**Examples**\n\n```text\nfirst = -3\nlast = 2\nOutput = 2\n```\n\n```text\nfirst = 4\nlast = -1\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "End a stretch at the last value",
+      "intuition": "A stretch ending at the second number either contains the two numbers together or starts at the second.",
+      "approach": "Price the stretch consisting only of the last value, then the stretch containing both values.",
+      "hints": [
+        "If the last number must appear, where can a two-element stretch begin?"
+      ],
+      "code": "function solve(first, last) {\n    let both = first + last;\n    return Math.max(both, last);\n}",
+      "pythonCode": "def solve(first, last):\n    both = first + last\n    return max(both, last)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the largest sum ending at the second number\n    Find the sum of the two-number stretch\n    Compare it with taking the last number alone\n    Return the larger ending sum",
+        "python": "FUNCTION find the largest sum ending at the second number\n    Find the sum of the two-number stretch\n    Compare it with taking the last number alone\n    Return the larger ending sum"
+      },
+      "walkthrough": "1. The two stretches ending at 2 are [-3,2] with sum -1 and [2] with sum 2.\n2. Return 2.",
+      "pythonWalkthrough": "1. The two stretches ending at 2 are [-3,2] with sum -1 and [2] with sum 2.\n2. Return 2.",
+      "explanation": "The first value can be dropped even when the final value is required. A negative prefix can make a longer stretch worse.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = -3\nlast = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        -3,
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        -1
+      ],
+      "want": 3
+    }
+  ]
+}

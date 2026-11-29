@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "The best total ending at the previous position is 4. Append -8 and choose between extending the stretch and taking -8 alone. Repeat with a previous best of -4 and an incoming 3.\n\n**Examples**\n\n```text\nprevious = 4\nvalue = -8\nOutput = -4\n```\n\n```text\nprevious = -4\nvalue = 3\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Extend a stretch or start over",
+      "intuition": "Every nonempty stretch ending here either extends the best contiguous stretch ending immediately before it or starts fresh here.",
+      "approach": "Add the new value to the previous ending sum and compare the result with starting over at the incoming value.",
+      "hints": [
+        "Which is better, carrying the earlier sum along or leaving it behind?"
+      ],
+      "code": "function solve(previous, value) {\n    return Math.max(previous + value, value);\n}",
+      "pythonCode": "def solve(previous, value):\n    return max(previous + value, value)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION update the best sum ending here\n    Extend the previous best stretch with this value\n    Compare that sum with starting fresh at this value\n    Return the larger sum",
+        "python": "FUNCTION update the best sum ending here\n    Extend the previous best stretch with this value\n    Compare that sum with starting fresh at this value\n    Return the larger sum"
+      },
+      "walkthrough": "1. Extend the old total 4 by -8 and get -4.\n2. Restarting would give -8.\n3. The larger ending sum is -4.",
+      "pythonWalkthrough": "1. Extend the old total 4 by -8 and get -4.\n2. Restarting would give -8.\n3. The larger ending sum is -4.",
+      "explanation": "A negative earlier sum makes the incoming value worse. This single comparison covers both continuing and restarting.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "previous = 4\nvalue = -8\nOutput = -4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        -8
+      ],
+      "want": -4
+    },
+    {
+      "args": [
+        -4,
+        3
+      ],
+      "want": 3
+    }
+  ]
+}

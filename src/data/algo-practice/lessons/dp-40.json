@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Follow the winning choices for [4, 5, 4]. Return the first and third house.\n\n**Examples**\n\n```text\nhouses = [4, 5, 4]\nOutput = [0, 2]\n```\n\n```text\nhouses = [1, 5, 1]\nOutput = [1]\n```\n\n```text\nhouses = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Recover the houses selected",
+      "intuition": "A take worth more than skipping belongs to the chosen optimum. Return zero-based positions, skipping the current house on ties.",
+      "approach": "Fill suffix totals, then compare take and skip while walking forward to select positions.",
+      "hints": [
+        "How can you tell that skipping would sacrifice some value?"
+      ],
+      "code": "function solve(houses) {\n    const best = Array(houses.length + 2).fill(0);\n    for (let i = houses.length - 1; i >= 0; i--) {\n        const skip = best[i + 1];\n        const take = houses[i] + best[i + 2];\n        best[i] = Math.max(skip, take);\n    }\n    const chosen = [];\n    let i = 0;\n    while (i < houses.length) {\n        if (houses[i] + best[i + 2] > best[i + 1]) {\n            chosen.push(i);\n            i += 2;\n        } else {\n            i += 1;\n        }\n    }\n    return chosen;\n}",
+      "pythonCode": "def solve(houses):\n    best = [0] * (len(houses) + 2)\n    for i in range(len(houses) - 1, -1, -1):\n        skip = best[i + 1]\n        take = houses[i] + best[i + 2]\n        best[i] = max(skip, take)\n\n    chosen = []\n    i = 0\n    while i < len(houses):\n        if houses[i] + best[i + 2] > best[i + 1]:\n            chosen.append(i)\n            i += 2\n        else:\n            i += 1\n    return chosen",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recover the houses selected\n    Fill the best suffix totals backward using take or skip\n    Start at the first house with no selections\n    While there are houses left:\n        If taking beats skipping, save its position and pass its neighbor\n        Otherwise move one house ahead\n    Return the selected positions",
+        "python": "FUNCTION recover the houses selected\n    Fill the best suffix totals backward using take or skip\n    Start at the first house with no selections\n    While there are houses left:\n        If taking beats skipping, save its position and pass its neighbor\n        Otherwise move one house ahead\n    Return the selected positions"
+      },
+      "walkthrough": "For [4, 5, 4] the suffix totals from right to left are 4, 5 and 8.\nAt index 0, taking earns 8 and skipping earns 5. Record 0 and jump to 2.\nAt index 2 taking earns 4 and skipping earns zero. Record 2.\nReturn [0, 2].",
+      "pythonWalkthrough": "For [4, 5, 4] the suffix totals from right to left are 4, 5 and 8.\nAt index 0, taking earns 8 and skipping earns 5. Record 0 and jump to 2.\nAt index 2 taking earns 4 and skipping earns zero. Record 2.\nReturn [0, 2].",
+      "explanation": "Each chosen house contributes exactly the improvement modeled by its recurrence; jumping past its neighbor preserves legality.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of houses."
+      },
+      "example": "houses = [4, 5, 4]\nOutput = [0, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          5,
+          4
+        ]
+      ],
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "With [4, 5, 4], compare taking the middle house with taking both outside houses.\n\n**Examples**\n\n```text\nleft = 4\nmiddle = 5\nright = 4\nOutput = 8\n```\n\n```text\nleft = 1\nmiddle = 8\nright = 2\nOutput = 8\n```",
+  "solutions": [
+    {
+      "title": "Add a third house",
+      "intuition": "With three nonnegative houses, skipping the middle frees both outer houses. Taking the middle rules out both neighbors.",
+      "approach": "Compare the middle value with the sum of the two ends.",
+      "hints": [
+        "After taking the middle house, which other houses may still be taken?"
+      ],
+      "code": "function solve(left, middle, right) {\n    return Math.max(middle, left + right);\n}",
+      "pythonCode": "def solve(left, middle, right):\n    return max(middle, left + right)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add a third house\n    Find the amount available from the middle house\n    Find the total available from both ends\n    Return whichever legal choice pays more",
+        "python": "FUNCTION add a third house\n    Find the amount available from the middle house\n    Find the total available from both ends\n    Return whichever legal choice pays more"
+      },
+      "walkthrough": "Taking the middle gives 5.\nTaking both outside houses gives 4 + 4 = 8.\nReturn 8.",
+      "pythonWalkthrough": "Taking the middle gives 5.\nTaking both outside houses gives 4 + 4 = 8.\nReturn 8.",
+      "explanation": "The best choice when skipping the middle can take both ends since they are separated by a house.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 4\nmiddle = 5\nright = 4\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        5,
+        4
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        1,
+        8,
+        2
+      ],
+      "want": 8
+    }
+  ]
+}

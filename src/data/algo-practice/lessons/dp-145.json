@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "When “abca” has matching outer letters, use the best palindromic subsequence inside. When “abc” has different ends, compare dropping either end.\n\nThe range has at least two letters. Supply both endpoints, the best inner length, and the best lengths after dropping the left and right endpoints.\n\n**Examples**\n\n```text\nleft = \"a\"\nright = \"a\"\ninner = 1\ndropLeft = 1\ndropRight = 1\nOutput = 3\n```\n\n```text\nleft = \"a\"\nright = \"c\"\ninner = 1\ndropLeft = 1\ndropRight = 1\nOutput = 1\n```\n\n```text\nleft = \"a\"\nright = \"b\"\ninner = 2\ndropLeft = 3\ndropRight = 2\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Drop one end",
+      "intuition": "For a range of at least two letters, equal endpoints can surround an optimal interior subsequence. With different endpoints, a palindrome must omit at least one.",
+      "approach": "Check which case the endpoints create. Use the supplied inner or omission lengths accordingly.",
+      "hints": [
+        "Can both unequal endpoints survive in the same palindrome as its first and last letter?"
+      ],
+      "code": "function solve(left, right, inner, dropLeft, dropRight) {\n    if (left === right) {\n        return inner + 2;\n    }\n    return Math.max(dropLeft, dropRight);\n}",
+      "pythonCode": "def solve(left, right, inner, dropLeft, dropRight):\n    if left == right:\n        return inner + 2\n    return max(dropLeft, dropRight)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill the palindromic subsequence length for one range\n    If the endpoints match, surround the best inner palindrome with those two letters\n    Otherwise compare dropping the left end and dropping the right end\n    Return the larger remaining length",
+        "python": "FUNCTION fill the palindromic subsequence length for one range\n    If the endpoints match, surround the best inner palindrome with those two letters\n    Otherwise compare dropping the left end and dropping the right end\n    Return the larger remaining length"
+      },
+      "walkthrough": "1. For abca, the endpoints are a and a.\n2. The best subsequence of the inside bc has length 1.\n3. Keep both endpoints around one interior letter. Return 3.",
+      "pythonWalkthrough": "1. For abca, the endpoints are a and a.\n2. The best subsequence of the inside bc has length 1.\n3. Keep both endpoints around one interior letter. Return 3.",
+      "explanation": "Unlike a contiguous palindrome check, a subsequence can recover from a mismatch by omitting either end and preserving the better interior selection.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = \"a\"\nright = \"a\"\ninner = 1\ndropLeft = 1\ndropRight = 1\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a",
+        "a",
+        1,
+        1,
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "a",
+        "c",
+        1,
+        1,
+        1
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "a",
+        "b",
+        2,
+        3,
+        2
+      ],
+      "want": 3
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Switch to moves worth 1, 3, or 4. For a target of 6, compare the first choices 4 and 3 using your minimum-count solver.\n\n**Examples**\n\n```text\ntarget = 6\nfirst_coins = [4, 3]\nOutput = [3, 2]\n```\n\n```text\ntarget = 2\nfirst_coins = [3, 1]\nOutput = [null, 2]\n```",
+  "solutions": [
+    {
+      "title": "Find a counterexample to the largest coin first",
+      "intuition": "Fix a candidate first coin, then compare the fewest coins required for what remains. The allowed denominations are 1, 3 and 4; first_coins lists candidate first choices from those denominations.",
+      "approach": "Find the minimum cost of each smaller amount, then query the remainder for each fixed first coin.",
+      "hints": [
+        "What can you buy with the amount left after choosing 4 first?"
+      ],
+      "code": "function solve(target, firstCoins) {\n    const coins = [1, 3, 4];\n    const best = Array(target + 1).fill(0);\n    for (let amount = 1; amount <= target; amount++) {\n        best[amount] = amount;\n        for (const coin of coins) {\n            if (coin <= amount) {\n                best[amount] = Math.min(best[amount], 1 + best[amount - coin]);\n            }\n        }\n    }\n    const costs = [];\n    for (const first of firstCoins) {\n        if (first > target) {\n            costs.push(null);\n        } else {\n            costs.push(1 + best[target - first]);\n        }\n    }\n    return costs;\n}",
+      "pythonCode": "def solve(target, first_coins):\n    coins = [1, 3, 4]\n    best = [0] * (target + 1)\n    for amount in range(1, target + 1):\n        best[amount] = amount\n        for coin in coins:\n            if coin <= amount:\n                best[amount] = min(best[amount], 1 + best[amount - coin])\n    costs = []\n    for first in first_coins:\n        if first > target:\n            costs.append(None)\n        else:\n            costs.append(1 + best[target - first])\n    return costs",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a counterexample to the largest coin first\n    Give zero amount a cost of zero\n    Fill each amount from small to large\n        Start with paying in ones\n        For each coin that fits, keep the cheapest cost of the remainder plus one\n    For each proposed first coin:\n        Record no answer if too large, otherwise add one to the best cost left\n    Return the costs in proposal order",
+        "python": "FUNCTION find a counterexample to the largest coin first\n    Give zero amount a cost of zero\n    Fill each amount from small to large\n        Start with paying in ones\n        For each coin that fits, keep the cheapest cost of the remainder plus one\n    For each proposed first coin:\n        Record no answer if too large, otherwise add one to the best cost left\n    Return the costs in proposal order"
+      },
+      "walkthrough": "Amounts 0 through 6 need [0, 1, 2, 1, 1, 2, 2] coins.\nStarting with 4 leaves 2. Only two ones fit, making 3 coins total.\nStarting with 3 leaves 3. One more 3 fits, making 2 total.\nReturn [3, 2].",
+      "pythonWalkthrough": "Amounts 0 through 6 need [0, 1, 2, 1, 1, 2, 2] coins.\nStarting with 4 leaves 2. Only two ones fit, making 3 coins total.\nStarting with 3 leaves 3. One more 3 fits, making 2 total.\nReturn [3, 2].",
+      "explanation": "The smaller remainder left by a larger coin may be more expensive to finish when its denominations fit poorly.",
+      "timeComplexity": "O(A + K)",
+      "spaceComplexity": "O(A + K)",
+      "variables": {
+        "A": "Target amount.",
+        "K": "Number of proposed first coins."
+      },
+      "example": "target = 6\nfirst_coins = [4, 3]\nOutput = [3, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        [
+          4,
+          3
+        ]
+      ],
+      "want": [
+        3,
+        2
+      ]
+    },
+    {
+      "args": [
+        2,
+        [
+          3,
+          1
+        ]
+      ],
+      "want": [
+        null,
+        2
+      ]
+    }
+  ]
+}

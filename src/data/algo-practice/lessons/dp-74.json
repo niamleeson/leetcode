@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "One type grants two gifts with its first paid copy. List total items for zero through three purchases as [0, 3, 4, 5].\n\n**Examples**\n\n```text\ngifts = 2\ncopies = 3\nOutput = [0, 3, 4, 5]\n```\n\n```text\ngifts = 0\ncopies = 2\nOutput = [0, 1, 2]\n```\n\n```text\ngifts = 2\ncopies = 0\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Calculate a first-purchase bonus",
+      "intuition": "Buying nothing earns no gift. Every positive number of purchases earns one item per paid copy plus the same one-time bundle.",
+      "approach": "Create one row of totals using zero gifts for zero purchases and the full bundle for every positive purchase count.",
+      "hints": [
+        "How often is the gift bundle credited after the first purchase?"
+      ],
+      "code": "function solve(gifts, copies) {\n    const totals = [0];\n    for (let bought = 1; bought <= copies; bought++) {\n        totals.push(bought + gifts);\n    }\n    return totals;\n}",
+      "pythonCode": "def solve(gifts, copies):\n    totals = [0]\n    for bought in range(1, copies + 1):\n        totals.append(bought + gifts)\n    return totals",
+      "englishPseudocode": {
+        "javascript": "FUNCTION calculate a first-purchase bonus\n    Record zero items for zero purchases\n    For each positive purchase count:\n        Record those paid items plus the one-time gift bundle\n    Return all recorded totals",
+        "python": "FUNCTION calculate a first-purchase bonus\n    Record zero items for zero purchases\n    For each positive purchase count:\n        Record those paid items plus the one-time gift bundle\n    Return all recorded totals"
+      },
+      "walkthrough": "With two gifts, buying zero yields 0.\nOne purchase gives 1 paid item and 2 gifts, total 3.\nTwo purchases give 2 + 2 = 4. Three give 3 + 2 = 5.\nReturn [0, 3, 4, 5].",
+      "pythonWalkthrough": "With two gifts, buying zero yields 0.\nOne purchase gives 1 paid item and 2 gifts, total 3.\nTwo purchases give 2 + 2 = 4. Three give 3 + 2 = 5.\nReturn [0, 3, 4, 5].",
+      "explanation": "An additional purchase after the first increases the total by exactly one.",
+      "timeComplexity": "O(C + 1)",
+      "spaceComplexity": "O(C + 1)",
+      "variables": {
+        "C": "Largest number of purchases requested."
+      },
+      "example": "gifts = 2\ncopies = 3\nOutput = [0, 3, 4, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": [
+        0,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        2,
+        0
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

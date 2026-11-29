@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "With only A and a 4-dollar budget, update a single row from low budgets to high. Identify the update that wrongly awards 6 items.\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 6]\n```\n\n```text\nprice = 2\nvalue = 3\nbudget = 3\nOutput = [0, 0, 3, 3]\n```",
+  "solutions": [
+    {
+      "title": "Find the accidental second purchase",
+      "intuition": "This experiment intentionally runs the forward update on a one-copy item. The returned row exposes the first budget at which it has bought the item twice.",
+      "approach": "Run the ascending experiment and inspect the score at two prices.",
+      "hints": [
+        "Which value will the update at twice the price read?"
+      ],
+      "code": "function solve(price, value, budget) {\n    const row = Array(budget + 1).fill(0);\n    for (let cash = price; cash <= budget; cash++) {\n        row[cash] = Math.max(row[cash], row[cash - price] + value);\n    }\n    return row;\n}",
+      "pythonCode": "def solve(price, value, budget):\n    row = [0] * (budget + 1)\n    for cash in range(price, budget + 1):\n        row[cash] = max(row[cash], row[cash - price] + value)\n    return row",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the accidental second purchase\n    Start every budget at zero\n    Visit affordable budgets from low to high\n        Try buying from the current row at the remaining budget\n        Store the larger score so later budgets can read it\n    Return the row and inspect where the one-copy value is exceeded",
+        "python": "FUNCTION find the accidental second purchase\n    Start every budget at zero\n    Visit affordable budgets from low to high\n        Try buying from the current row at the remaining budget\n        Store the larger score so later budgets can read it\n    Return the row and inspect where the one-copy value is exceeded"
+      },
+      "walkthrough": "Price 2, value 3, budget 4: the starting row is all zeros.\nAt 2, read budget 0 and write 3. At 3, read budget 1 and write 3.\nAt 4, read the newly written 3 at budget 2. Adding 3 writes 6, exposing a second purchase.\nThe experimental row is [0, 0, 3, 3, 6].",
+      "pythonWalkthrough": "Price 2, value 3, budget 4: the starting row is all zeros.\nAt 2, read budget 0 and write 3. At 3, read budget 1 and write 3.\nAt 4, read the newly written 3 at budget 2. Adding 3 writes 6, exposing a second purchase.\nThe experimental row is [0, 0, 3, 3, 6].",
+      "explanation": "Reading a score just written by this same item incorrectly gives the one physical item a second chance.",
+      "timeComplexity": "O(B + 1)",
+      "spaceComplexity": "O(B + 1)",
+      "variables": {
+        "B": "Largest budget in the experiment."
+      },
+      "example": "price = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        4
+      ],
+      "want": [
+        0,
+        0,
+        3,
+        3,
+        6
+      ]
+    },
+    {
+      "args": [
+        2,
+        3,
+        3
+      ],
+      "want": [
+        0,
+        0,
+        3,
+        3
+      ]
+    }
+  ]
+}

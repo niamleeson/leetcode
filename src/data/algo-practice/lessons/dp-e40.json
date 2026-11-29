@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "In a two-column board, place one horizontal domino in the top row from the first column. Mark which cell of the next column is occupied.\n\nrow is 0 for upper or 1 for lower on a two-row board. Return [upper occupied, lower occupied] for the next column.\n\n**Examples**\n\n```text\nrow = 0\nOutput = [true, false]\n```\n\n```text\nrow = 1\nOutput = [false, true]\n```",
+  "solutions": [
+    {
+      "title": "Let a domino cross the boundary",
+      "intuition": "A horizontal domino extends into the next column on the same row. Only that destination cell becomes occupied.",
+      "approach": "Create two empty marks for the next column and mark the row occupied by the domino’s far half.",
+      "hints": [
+        "Does crossing a column boundary change the domino’s row?"
+      ],
+      "code": "function solve(row) {\n    const next = [false, false];\n    next[row] = true;\n    return next;\n}",
+      "pythonCode": "def solve(row):\n    nextColumn = [False, False]\n    nextColumn[row] = True\n    return nextColumn",
+      "englishPseudocode": {
+        "javascript": "FUNCTION let a domino cross the boundary\n    Start with both cells of the next column free\n    Mark the cell on the supplied row occupied\n    Return the two marks in upper-then-lower order",
+        "python": "FUNCTION let a domino cross the boundary\n    Start with both cells of the next column free\n    Mark the cell on the supplied row occupied\n    Return the two marks in upper-then-lower order"
+      },
+      "walkthrough": "A horizontal domino starts in the upper cell, row 0.\nIts other half lands in the upper cell of the next column.\nThe lower cell is free.\nReturn [true,false].",
+      "pythonWalkthrough": "A horizontal domino starts in the upper cell, row 0.\nIts other half lands in the upper cell of the next column.\nThe lower cell is free.\nReturn [true,false].",
+      "explanation": "The marks describe occupancy in the following column. The starting half has already filled its own column and contributes no second mark there.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = 0\nOutput = [true, false]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0
+      ],
+      "want": [
+        true,
+        false
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": [
+        false,
+        true
+      ]
+    }
+  ]
+}

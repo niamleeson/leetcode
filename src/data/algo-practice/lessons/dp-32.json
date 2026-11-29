@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Follow the recorded first coin from 6 down to zero. Return [3, 3].\n\n**Examples**\n\n```text\nfirst = [null, 1, 1, 3, 4, 1, 3]\namount = 6\nOutput = [3, 3]\n```\n\n```text\nfirst = [null, null, 2, null]\namount = 3\nOutput = null\n```\n\n```text\nfirst = [null]\namount = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Reconstruct a shortest coin list",
+      "intuition": "A winning first coin is a pointer to a smaller amount. Following decisions through a valid first-coin table produces the complete payment.",
+      "approach": "Read one recorded coin at a time and deduct it until nothing remains.",
+      "hints": [
+        "After choosing a recorded coin, which smaller answer should you consult?"
+      ],
+      "code": "function solve(first, amount) {\n    const chosen = [];\n    while (amount > 0) {\n        const coin = first[amount];\n        if (coin === null) {\n            return null;\n        }\n        chosen.push(coin);\n        amount -= coin;\n    }\n    return chosen;\n}",
+      "pythonCode": "def solve(first, amount):\n    chosen = []\n    while amount > 0:\n        coin = first[amount]\n        if coin is None:\n            return None\n        chosen.append(coin)\n        amount -= coin\n    return chosen",
+      "englishPseudocode": {
+        "javascript": "FUNCTION reconstruct a shortest coin list\n    Start with an empty payment\n    While money remains:\n        Read the first coin recorded for this amount\n        If no coin is recorded, return no payment\n        Include the coin and reduce the remaining amount\n    Return the recovered payment",
+        "python": "FUNCTION reconstruct a shortest coin list\n    Start with an empty payment\n    While money remains:\n        Read the first coin recorded for this amount\n        If no coin is recorded, return no payment\n        Include the coin and reduce the remaining amount\n    Return the recovered payment"
+      },
+      "walkthrough": "At amount 6 read coin 3. Keep [3] and continue at 3.\nAt amount 3 read coin 3. Keep [3, 3] and continue at 0.\nNo money remains. Return [3, 3].",
+      "pythonWalkthrough": "At amount 6 read coin 3. Keep [3] and continue at 3.\nAt amount 3 read coin 3. Keep [3, 3] and continue at 0.\nNo money remains. Return [3, 3].",
+      "explanation": "Each positive denomination decreases the amount, so successful reconstruction reaches zero.",
+      "timeComplexity": "O(K + 1)",
+      "spaceComplexity": "O(K + 1)",
+      "variables": {
+        "K": "Number of coins followed, including the returned payment."
+      },
+      "example": "first = [null, 1, 1, 3, 4, 1, 3]\namount = 6\nOutput = [3, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          null,
+          1,
+          1,
+          3,
+          4,
+          1,
+          3
+        ],
+        6
+      ],
+      "want": [
+        3,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          null,
+          2,
+          null
+        ],
+        3
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [
+          null
+        ],
+        0
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "descriptionMarkdown": "Given two lists of stop names, return one longest list of stops that occur in the same order on both routes. Stops in the answer may have gaps on either route.\n\nrouteA and routeB are lists of stop names. On equal-length choices skip from the first route first.\n\n**Examples**\n\n```text\nrouteA = [\"A\", \"B\", \"C\"]\nrouteB = [\"B\", \"C\"]\nOutput = [\"B\", \"C\"]\n```\n\n```text\nrouteA = [\"A\", \"B\"]\nrouteB = [\"B\", \"A\"]\nOutput = [\"B\"]\n```\n\n```text\nrouteA = []\nrouteB = [\"A\"]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Two delivery routes",
+      "intuition": "Store the maximum number of shared stops for every pair of remaining routes. Matching current stops extend a common route; at a mismatch an optimal route can skip one of them.",
+      "approach": "Build common-prefix answers and follow matching stops backward.",
+      "hints": [
+        "At a mismatch one route can move ahead without recording a stop."
+      ],
+      "code": "function solve(routeA, routeB) {\n    const m = routeA.length, n = routeB.length;\n    const best = Array.from({length: m + 1}, () => Array(n + 1).fill(0));\n    for (let i = m - 1; i >= 0; i--) {\n        for (let j = n - 1; j >= 0; j--) {\n            if (routeA[i] === routeB[j]) best[i][j] = 1 + best[i + 1][j + 1];\n            else best[i][j] = Math.max(best[i + 1][j], best[i][j + 1]);\n        }\n    }\n    const shared = [];\n    let i = 0, j = 0;\n    while (i < m && j < n) {\n        if (routeA[i] === routeB[j]) {\n            shared.push(routeA[i]);\n            i++;\n            j++;\n        } else if (best[i + 1][j] >= best[i][j + 1]) {\n            i++;\n        } else {\n            j++;\n        }\n    }\n    return shared;\n}",
+      "pythonCode": "def solve(routeA, routeB):\n    m, n = len(routeA), len(routeB)\n    best = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m - 1, -1, -1):\n        for j in range(n - 1, -1, -1):\n            if routeA[i] == routeB[j]:\n                best[i][j] = 1 + best[i + 1][j + 1]\n            else:\n                best[i][j] = max(best[i + 1][j], best[i][j + 1])\n    shared = []\n    i = j = 0\n    while i < m and j < n:\n        if routeA[i] == routeB[j]:\n            shared.append(routeA[i])\n            i += 1\n            j += 1\n        elif best[i + 1][j] >= best[i][j + 1]:\n            i += 1\n        else:\n            j += 1\n    return shared",
+      "englishPseudocode": {
+        "javascript": "FUNCTION two delivery routes\n    Set the answer with either route exhausted to zero\n    Work backward through the first route:\n        Work backward through the second:\n            If the current stops match, count the stop and use the answer after both\n            Otherwise store the better answer after skipping one of the stops\n    Starting at the beginning of both routes:\n        For equal stops, record the stop and advance both\n        Otherwise skip the stop preserving the greater length, preferring to skip from the first route on ties\n    Return the shared stops in order",
+        "python": "FUNCTION two delivery routes\n    Set the answer with either route exhausted to zero\n    Work backward through the first route:\n        Work backward through the second:\n            If the current stops match, count the stop and use the answer after both\n            Otherwise store the better answer after skipping one of the stops\n    Starting at the beginning of both routes:\n        For equal stops, record the stop and advance both\n        Otherwise skip the stop preserving the greater length, preferring to skip from the first route on ties\n    Return the shared stops in order"
+      },
+      "walkthrough": "Routes [\"A\",\"B\",\"C\"] and [\"B\",\"C\"].\nThe exhausted row is [0,0,0].\nRow C gives [1,1,0], matching C at the second stop.\nRow B gives [2,1,0], matching B then C.\nRow A gives [2,1,0] by skipping A.\nFollow the choices: skip A, match B, match C.\nReturn [\"B\",\"C\"].",
+      "pythonWalkthrough": "Routes [\"A\",\"B\",\"C\"] and [\"B\",\"C\"].\nThe exhausted row is [0,0,0].\nRow C gives [1,1,0], matching C at the second stop.\nRow B gives [2,1,0], matching B then C.\nRow A gives [2,1,0] by skipping A.\nFollow the choices: skip A, match B, match C.\nReturn [\"B\",\"C\"].",
+      "explanation": "Matching stops may be far apart in their original routes, so recovery must preserve their relative order.",
+      "timeComplexity": "O((M + 1) × (N + 1))",
+      "spaceComplexity": "O((M + 1) × (N + 1))",
+      "variables": {
+        "M": "number of stops on the first route",
+        "N": "number on the second route"
+      },
+      "example": "routeA = [\"A\", \"B\", \"C\"]\nrouteB = [\"B\", \"C\"]\nOutput = [\"B\", \"C\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "want": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "args": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "want": [
+        "B"
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          "A"
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

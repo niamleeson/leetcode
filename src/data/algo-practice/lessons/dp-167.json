@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "On [1, 3, 1, 3], assume you sold on day two. List what you can do on day three and when you can buy again.\n\nUse one-based day numbers. Return [allowed actions on the next day, first eligible buying day].\n\n**Examples**\n\n```text\nsaleDay = 2\nOutput = [[\"wait\"], 4]\n```\n\n```text\nsaleDay = 5\nOutput = [[\"wait\"], 7]\n```",
+  "solutions": [
+    {
+      "title": "Wait one day after selling",
+      "intuition": "The day immediately after a sale must be spent waiting. Counting one more day reaches the next eligible buying day.",
+      "approach": "Mark the day after the sale as a forced wait and find the next permitted buy day.",
+      "hints": [
+        "Count one complete waiting day before buying again."
+      ],
+      "code": "function solve(saleDay) {\n    return [[\"wait\"], saleDay + 2];\n}",
+      "pythonCode": "def solve(saleDay):\n    return [[\"wait\"], saleDay + 2]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION wait one day after selling\n    List waiting as the sole action on the day after the sale\n    Return that action list and the day immediately after the cooldown",
+        "python": "FUNCTION wait one day after selling\n    List waiting as the sole action on the day after the sale\n    Return that action list and the day immediately after the cooldown"
+      },
+      "walkthrough": "Number the days starting at 1.\nSell on day 2.\nOn day 3 the only legal action is wait.\nThe earliest new purchase is day 4.\nReturn [[\"wait\"], 4].",
+      "pythonWalkthrough": "Number the days starting at 1.\nSell on day 2.\nOn day 3 the only legal action is wait.\nThe earliest new purchase is day 4.\nReturn [[\"wait\"], 4].",
+      "explanation": "Selling and resting can both leave you without stock, but only the sale triggers a cooldown.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "saleDay = 2\nOutput = [[\"wait\"], 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2
+      ],
+      "want": [
+        [
+          "wait"
+        ],
+        4
+      ]
+    },
+    {
+      "args": [
+        5
+      ],
+      "want": [
+        [
+          "wait"
+        ],
+        7
+      ]
+    }
+  ]
+}

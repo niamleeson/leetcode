@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Give A, B and C values 1, 2 and 4. Encode the same selection as 5. Read back which keys are present.\n\nSupply up to 20 Boolean shelf positions ordered from the lowest bit upward.\n\n**Examples**\n\n```text\npicked = [true, false, true]\nOutput = [5, [true, false, true]]\n```\n\n```text\npicked = [false]\nOutput = [0, [false]]\n```",
+  "solutions": [
+    {
+      "title": "Store the same answers as one number",
+      "intuition": "Each shelf position gets a different power of two, so setting one bit preserves every other selection.",
+      "approach": "Set one bit per selected position, then test those positions to decode the marks.",
+      "hints": [
+        "Which position belongs to A even when A is absent?"
+      ],
+      "code": "function solve(picked) {\n    let mask = 0;\n    for (let i = 0; i < picked.length; i++) {\n        if (picked[i]) {\n            mask |= 1 << i;\n        }\n    }\n    let decoded = Array.from({ length: picked.length }, (_, i) => Boolean(mask & (1 << i)));\n    return [mask, decoded];\n}",
+      "pythonCode": "def solve(picked):\n    mask = 0\n    for i in range(len(picked)):\n        if picked[i]:\n            mask |= 1 << i\n    decoded = [bool(mask & (1 << i)) for i in range(len(picked))]\n    return [mask, decoded]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION encode and read back a key selection\n    For each occupied shelf position, set its bit in the number\n    Read each shelf bit to recover the original marks\n    Return the number and the recovered marks",
+        "python": "FUNCTION encode and read back a key selection\n    For each occupied shelf position, set its bit in the number\n    Read each shelf bit to recover the original marks\n    Return the number and the recovered marks"
+      },
+      "walkthrough": "A sets the ones bit: 1.\nB is missing: keep 1.\nC sets the fours bit: 5.\nReading bits for 1, 2 and 4 gives true, false, true.",
+      "pythonWalkthrough": "A sets the ones bit: 1.\nB is missing: keep 1.\nC sets the fours bit: 5.\nReading bits for 1, 2 and 4 gives true, false, true.",
+      "explanation": "Powers of two have distinct single bits. Looking at the same position recovers its original mark.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "Number of keys in a selection."
+      },
+      "example": "picked = [true, false, true]\nOutput = [5, [true, false, true]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          true,
+          false,
+          true
+        ]
+      ],
+      "want": [
+        5,
+        [
+          true,
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          false
+        ]
+      ],
+      "want": [
+        0,
+        [
+          false
+        ]
+      ]
+    }
+  ]
+}

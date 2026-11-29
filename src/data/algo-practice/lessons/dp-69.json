@@ -1,0 +1,77 @@
+{
+  "descriptionMarkdown": "With coin values 1 and 2, list the three sequences paying exactly 3.\n\n**Examples**\n\n```text\ncoins = [1, 2]\ntotal = 3\nOutput = [[1, 1, 1], [1, 2], [2, 1]]\n```\n\n```text\ncoins = [2]\ntotal = 3\nOutput = []\n```\n\n```text\ncoins = [2]\ntotal = 0\nOutput = [[]]\n```",
+  "solutions": [
+    {
+      "title": "List the ordered payments",
+      "intuition": "Trying each positive denomination at every position visits every ordered payment once when coins are distinct. Save a finished path before undoing any choice.",
+      "approach": "Try every fitting next coin at every prefix and copy routes that finish exactly.",
+      "hints": [
+        "Could the same coins in a different order follow a different first branch?"
+      ],
+      "code": "function solve(coins, total) {\n    const routes = [];\n    const path = [];\n    function visit(left) {\n        if (left === 0) {\n            routes.push(path.slice());\n            return;\n        }\n        for (const coin of coins) {\n            if (coin <= left) {\n                path.push(coin);\n                visit(left - coin);\n                path.pop();\n            }\n        }\n    }\n    visit(total);\n    return routes;\n}",
+      "pythonCode": "def solve(coins, total):\n    routes = []\n    path = []\n    def visit(left):\n        if left == 0:\n            routes.append(path.copy())\n            return\n        for coin in coins:\n            if coin <= left:\n                path.append(coin)\n                visit(left - coin)\n                path.pop()\n    visit(total)\n    return routes",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the ordered payments\n    Start with an empty payment\n    FUNCTION complete the amount left\n        If nothing remains, save a copy and finish this branch\n        For each denomination that fits:\n            Choose that coin, explore the remainder, then undo it\n    Explore from the requested total and return all saved payments",
+        "python": "FUNCTION list the ordered payments\n    Start with an empty payment\n    FUNCTION complete the amount left\n        If nothing remains, save a copy and finish this branch\n        For each denomination that fits:\n            Choose that coin, explore the remainder, then undo it\n    Explore from the requested total and return all saved payments"
+      },
+      "walkthrough": "At total 3 with [1, 2], choose 1, then 1, then 1. Save [1, 1, 1]. Undo choices to prefix [1].\nChoose 2 next and save [1, 2]. Undo back to the empty payment.\nStart instead with 2, then 1, and save [2, 1].\nReturn [[1, 1, 1], [1, 2], [2, 1]].",
+      "pythonWalkthrough": "At total 3 with [1, 2], choose 1, then 1, then 1. Save [1, 1, 1]. Undo choices to prefix [1].\nChoose 2 next and save [1, 2]. Undo back to the empty payment.\nStart instead with 2, then 1, and save [2, 1].\nReturn [[1, 1, 1], [1, 2], [2, 1]].",
+      "explanation": "Restoring the prefix after each trial lets the next denomination start from the same partial payment.",
+      "timeComplexity": "O(K × V + L + 1)",
+      "spaceComplexity": "O(T + L + 1)",
+      "variables": {
+        "K": "Number of positive denominations.",
+        "V": "Number of recursive calls.",
+        "L": "Total number of stored coins across completed payments.",
+        "T": "Target amount, which bounds recursion depth."
+      },
+      "example": "coins = [1, 2]\ntotal = 3\nOutput = [[1, 1, 1], [1, 2], [2, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "want": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        3
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        0
+      ],
+      "want": [
+        []
+      ]
+    }
+  ]
+}

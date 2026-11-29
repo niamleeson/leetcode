@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Compare the gain from buying a copy before and after collecting the gifts. Given whether the reward is available, return the number of items this purchase adds.\n\n**Examples**\n\n```text\ngifts = 2\nis_reward_available = true\nOutput = 3\n```\n\n```text\ngifts = 2\nis_reward_available = false\nOutput = 1\n```\n\n```text\ngifts = 0\nis_reward_available = true\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Price the next copy",
+      "intuition": "A paid copy always adds one item. Only a still-available first-purchase reward adds the whole bundle.",
+      "approach": "Return the paid item and add the bundle only when it is still available.",
+      "hints": [
+        "Has this type already paid out its whole reward?"
+      ],
+      "code": "function solve(gifts, isRewardAvailable) {\n    if (isRewardAvailable) {\n        return 1 + gifts;\n    }\n    return 1;\n}",
+      "pythonCode": "def solve(gifts, is_reward_available):\n    if is_reward_available:\n        return 1 + gifts\n    return 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION price the next copy\n    If this type still has its reward, return one paid item plus all its gifts\n    Otherwise return one paid item",
+        "python": "FUNCTION price the next copy\n    If this type still has its reward, return one paid item plus all its gifts\n    Otherwise return one paid item"
+      },
+      "walkthrough": "The next copy costs one purchase and its reward is still available.\nStart with one paid item, then add two gifts.\nReturn a gain of 3 items.",
+      "pythonWalkthrough": "The next copy costs one purchase and its reward is still available.\nStart with one paid item, then add two gifts.\nReturn a gain of 3 items.",
+      "explanation": "A single yes-or-no value carries all purchase history this reward rule needs.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "gifts = 2\nis_reward_available = true\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        true
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        2,
+        false
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0,
+        true
+      ],
+      "want": 1
+    }
+  ]
+}

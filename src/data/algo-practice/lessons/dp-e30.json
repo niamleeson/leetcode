@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "Return the sum of the last three using the previous total, the departing 2 and the incoming 4.\n\n**Examples**\n\n```text\ntotal = 10\noutgoing = 2\nincoming = 4\nOutput = 12\n```\n\n```text\ntotal = 3\noutgoing = 3\nincoming = 1\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Move the sum one place",
+      "intuition": "Only the departing entry and the arriving entry differ between neighboring windows.",
+      "approach": "Subtract the leaving count from the previous total and add the arriving count.",
+      "hints": [
+        "Which entry belongs to both adjacent windows?"
+      ],
+      "code": "function solve(total, outgoing, incoming) {\n    return (total - outgoing) + incoming;\n}",
+      "pythonCode": "def solve(total, outgoing, incoming):\n    return total - outgoing + incoming",
+      "englishPseudocode": {
+        "javascript": "FUNCTION shift a sum one place\n    Remove the contribution that just left\n    Include the new contribution and return the updated total",
+        "python": "FUNCTION shift a sum one place\n    Remove the contribution that just left\n    Include the new contribution and return the updated total"
+      },
+      "walkthrough": "The previous total is 10.\nRemove 2 to leave 8.\nAdd the incoming 4 and return 12.",
+      "pythonWalkthrough": "The previous total is 10.\nRemove 2 to leave 8.\nAdd the incoming 4 and return 12.",
+      "explanation": "The overlap has already been counted in the prior sum, so only the two changed entries matter.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "total = 10\noutgoing = 2\nincoming = 4\nOutput = 12"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        10,
+        2,
+        4
+      ],
+      "want": 12
+    },
+    {
+      "args": [
+        3,
+        3,
+        1
+      ],
+      "want": 1
+    }
+  ]
+}

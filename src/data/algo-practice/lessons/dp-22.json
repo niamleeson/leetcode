@@ -1,0 +1,75 @@
+{
+  "descriptionMarkdown": "Given [[1, 1]] from the one-step branch and [[2]] from the two-step branch, return one list containing both routes.\n\n**Examples**\n\n```text\nfirst_branch = [[1, 1]]\nsecond_branch = [[2]]\nOutput = [[1, 1], [2]]\n```\n\n```text\nfirst_branch = []\nsecond_branch = [[1], [2]]\nOutput = [[1], [2]]\n```",
+  "solutions": [
+    {
+      "title": "Collect two finished branches",
+      "intuition": "The inputs already contain finished routes. Combine the outer lists while preserving the moves within each route.",
+      "approach": "Copy the first outer list and extend it with finished routes from the other branch.",
+      "hints": [
+        "Should a route such as [1, 1] stay together?"
+      ],
+      "code": "function solve(firstBranch, secondBranch) {\n    const routes = firstBranch.slice();\n    routes.push(...secondBranch);\n    return routes;\n}",
+      "pythonCode": "def solve(first_branch, second_branch):\n    routes = first_branch.copy()\n    routes.extend(second_branch)\n    return routes",
+      "englishPseudocode": {
+        "javascript": "FUNCTION collect two finished branches\n    Copy the completed routes from the first branch\n    Append every finished route from the second branch\n    Return the combined collection",
+        "python": "FUNCTION collect two finished branches\n    Copy the completed routes from the first branch\n    Append every finished route from the second branch\n    Return the combined collection"
+      },
+      "walkthrough": "Copy the first branch into [[1, 1]].\nAppend [2] from the second branch as one complete route.\nReturn [[1, 1], [2]].",
+      "pythonWalkthrough": "Copy the first branch into [[1, 1]].\nAppend [2] from the second branch as one complete route.\nReturn [[1, 1], [2]].",
+      "explanation": "Each element of the result remains a whole route; combining branch collections preserves that grouping.",
+      "timeComplexity": "O(R + 1)",
+      "spaceComplexity": "O(R + 1)",
+      "variables": {
+        "R": "Total number of routes across both branches. The output copies the outer collection."
+      },
+      "example": "first_branch = [[1, 1]]\nsecond_branch = [[2]]\nOutput = [[1, 1], [2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    }
+  ]
+}

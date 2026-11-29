@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Two increasing subsequences of length two end in 5 and 3. If 4 arrives next, which ending can use it?\n\nfirst and second are ending values of subsequences with equal length. Return each usable ending, preserving input order.\n\n**Examples**\n\n```text\nfirst = 5\nsecond = 3\nvalue = 4\nOutput = [3]\n```\n\n```text\nfirst = 1\nsecond = 2\nvalue = 3\nOutput = [1, 2]\n```\n\n```text\nfirst = 4\nsecond = 4\nvalue = 4\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep the easier ending",
+      "intuition": "For equal-length increasing subsequences, a smaller last value makes more future values eligible to extend it. The next value must be strictly greater.",
+      "approach": "Check the incoming number against each of the two candidate endings and return the eligible endings in their supplied order.",
+      "hints": [
+        "If the new number equals an ending, would the longer sequence still increase strictly?"
+      ],
+      "code": "function solve(first, second, value) {\n    const usable = [];\n    if (first < value) usable.push(first);\n    if (second < value) usable.push(second);\n    return usable;\n}",
+      "pythonCode": "def solve(first, second, value):\n    usable = []\n    if first < value:\n        usable.append(first)\n    if second < value:\n        usable.append(second)\n    return usable",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the easier ending\n    Consider each of the two existing endings\n        Keep it if the incoming value is strictly greater\n    Return the usable endings in their given order",
+        "python": "FUNCTION keep the easier ending\n    Consider each of the two existing endings\n        Keep it if the incoming value is strictly greater\n    Return the usable endings in their given order"
+      },
+      "walkthrough": "The two endings are 5 and 3.\nIncoming 4 cannot extend 5, since 4 is smaller.\nIt can extend 3.\nReturn [3].",
+      "pythonWalkthrough": "The two endings are 5 and 3.\nIncoming 4 cannot extend 5, since 4 is smaller.\nIt can extend 3.\nReturn [3].",
+      "explanation": "For strict growth a candidate ending exactly equal to the incoming number fails the check. When both endings are smaller, both can extend.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = 5\nsecond = 3\nvalue = 4\nOutput = [3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        3,
+        4
+      ],
+      "want": [
+        3
+      ]
+    },
+    {
+      "args": [
+        1,
+        2,
+        3
+      ],
+      "want": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        4,
+        4,
+        4
+      ],
+      "want": []
+    }
+  ]
+}

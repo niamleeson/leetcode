@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "A one-square board starts and ends at the same square. Return the number of routes, counting the empty route once.\n\nCount only paths using zero moves. Positions are given as zero-based row and column values.\n\n**Examples**\n\n```text\nrow = 0\ncol = 0\nendRow = 0\nendCol = 0\nOutput = 1\n```\n\n```text\nrow = 0\ncol = 0\nendRow = 0\nendCol = 1\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Stand at the destination",
+      "intuition": "With no moves available, the empty route succeeds exactly when the current square is already the destination.",
+      "approach": "Compare the current row and column with the destination and turn the result into a route count.",
+      "hints": [
+        "What counts as finishing when no moves remain?"
+      ],
+      "code": "function solve(row, col, endRow, endCol) {\n    if (row === endRow && col === endCol) return 1;\n    return 0;\n}",
+      "pythonCode": "def solve(row, col, endRow, endCol):\n    if row == endRow and col == endCol:\n        return 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count ways to finish without moving\n    If the current square is the destination, count one finished route\n    Otherwise return zero",
+        "python": "FUNCTION count ways to finish without moving\n    If the current square is the destination, count one finished route\n    Otherwise return zero"
+      },
+      "walkthrough": "1. Start at (0, 0) on the one-square board.\n2. The destination is (0, 0), so the empty sequence of moves has arrived.\n3. Return 1.",
+      "pythonWalkthrough": "1. Start at (0, 0) on the one-square board.\n2. The destination is (0, 0), so the empty sequence of moves has arrived.\n3. Return 1.",
+      "explanation": "Counting the empty sequence as one successful way lets an incoming move finish a route when it arrives. A count of zero here would discard every completed route.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = 0\ncol = 0\nendRow = 0\nendCol = 0\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "want": 0
+    }
+  ]
+}

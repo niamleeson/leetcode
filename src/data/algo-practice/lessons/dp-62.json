@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Add a second reusable type. In your earlier DFS, decide where to continue after buying the first type and after skipping it.\n\n**Examples**\n\n```text\noffers = [[2, 3], [3, 4]]\nbudget = 4\nOutput = 6\n```\n\n```text\noffers = [[2, 3], [3, 5]]\nbudget = 3\nOutput = 5\n```\n\n```text\noffers = []\nbudget = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Stay on the offer after buying",
+      "intuition": "A skip closes one type, while a purchase with a positive price reduces the money and leaves the type available for another copy. Each offer is [price, value].",
+      "approach": "Stay at this type after buying and move past it after skipping.",
+      "hints": [
+        "Which offers are available immediately after purchasing one reusable copy?"
+      ],
+      "code": "function solve(offers, budget) {\n    function best(i, left) {\n        if (i === offers.length) {\n            return 0;\n        }\n        const skip = best(i + 1, left);\n        const [price, value] = offers[i];\n        if (price > left) {\n            return skip;\n        }\n        const take = value + best(i, left - price);\n        return Math.max(skip, take);\n    }\n    return best(0, budget);\n}",
+      "pythonCode": "def solve(offers, budget):\n    def best(i, left):\n        if i == len(offers):\n            return 0\n        skip = best(i + 1, left)\n        price, value = offers[i]\n        if price > left:\n            return skip\n        take = value + best(i, left - price)\n        return max(skip, take)\n    return best(0, budget)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION stay on the offer after buying\n    FUNCTION choose among the remaining types\n        Return zero after the last type\n        For skipping, advance to the next type with the same money\n        If this copy is too expensive, return the skip choice\n        For buying, earn its value and stay on this type with less money\n        Return the higher total\n    Start at the first reusable type",
+        "python": "FUNCTION stay on the offer after buying\n    FUNCTION choose among the remaining types\n        Return zero after the last type\n        For skipping, advance to the next type with the same money\n        If this copy is too expensive, return the skip choice\n        For buying, earn its value and stay on this type with less money\n        Return the higher total\n    Start at the first reusable type"
+      },
+      "walkthrough": "Use A = [2, 3], B = [3, 4], and budget 4.\nSkipping A allows one B for 4 points, with 1 dollar left. Skipping B as well earns 0.\nBuying A earns 3 and leaves 2. B cannot fit, but another A can. Buy it and finish with 6.\nCompare 4 with 6 and return 6.",
+      "pythonWalkthrough": "Use A = [2, 3], B = [3, 4], and budget 4.\nSkipping A allows one B for 4 points, with 1 dollar left. Skipping B as well earns 0.\nBuying A earns 3 and leaves 2. B cannot fit, but another A can. Buy it and finish with 6.\nCompare 4 with 6 and return 6.",
+      "explanation": "Every purchase consumes positive money, so continuing to consider the same type still terminates.",
+      "timeComplexity": "O(2^(N + B))",
+      "spaceComplexity": "O(N + B + 1)",
+      "variables": {
+        "N": "Number of positive-price offer types.",
+        "B": "Whole-dollar budget. A path can advance at most N types and buy at most B copies."
+      },
+      "example": "offers = [[2, 3], [3, 4]]\nbudget = 4\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        4
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        3
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": 0
+    }
+  ]
+}

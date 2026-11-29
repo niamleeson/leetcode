@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Model the two rewarded copies as two one-copy passes and later copies as unlimited regular purchases. At price 2 and budget 6, return 5.\n\n**Examples**\n\n```text\nprice = 2\ngifts = 2\nbudget = 6\nOutput = 5\n```\n\n```text\nprice = 2\ngifts = 0\nbudget = 5\nOutput = 2\n```\n\n```text\nprice = 4\ngifts = 3\nbudget = 1\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Spend a budget on a limited number of rewarded copies",
+      "intuition": "Each gift is one opportunity to buy a copy worth two items. Use a separate backward pass per gift, then a forward pass for reusable regular copies.",
+      "approach": "Offer one rewarded copy per available gift, then allow unlimited regular purchases.",
+      "hints": [
+        "How many separate passes may give a gain of two?"
+      ],
+      "code": "function solve(price, gifts, budget) {\n    const row = Array(budget + 1).fill(0);\n    for (let gift = 0; gift < gifts; gift++) {\n        for (let cash = budget; cash >= price; cash--) {\n            row[cash] = Math.max(row[cash], row[cash - price] + 2);\n        }\n    }\n    for (let cash = price; cash <= budget; cash++) {\n        row[cash] = Math.max(row[cash], row[cash - price] + 1);\n    }\n    return row[budget];\n}",
+      "pythonCode": "def solve(price, gifts, budget):\n    row = [0] * (budget + 1)\n    for gift in range(gifts):\n        for cash in range(budget, price - 1, -1):\n            row[cash] = max(row[cash], row[cash - price] + 2)\n    for cash in range(price, budget + 1):\n        row[cash] = max(row[cash], row[cash - price] + 1)\n    return row[budget]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION spend a budget on a limited number of rewarded copies\n    Start with zero items at every budget\n    For each available gift:\n        Scan budgets backward to buy its rewarded copy at most once\n    Scan budgets forward to offer extra paid copies worth one\n    Return the largest count within the full budget",
+        "python": "FUNCTION spend a budget on a limited number of rewarded copies\n    Start with zero items at every budget\n    For each available gift:\n        Scan budgets backward to buy its rewarded copy at most once\n    Scan budgets forward to offer extra paid copies worth one\n    Return the largest count within the full budget"
+      },
+      "walkthrough": "With price 2, two gifts and budget 6, the first backward pass gives [0, 0, 2, 2, 2, 2, 2].\nThe second pass can use earlier 2s at budgets 2, 3, and 4, giving [0, 0, 2, 2, 4, 4, 4].\nExtra regular copies keep scores 2, 2, 4, 4 for budgets 2 through 5. At 6 they raise the score from 4 to 4 + 1.\nReturn 5.",
+      "pythonWalkthrough": "With price 2, two gifts and budget 6, the first backward pass gives [0, 0, 2, 2, 2, 2, 2].\nThe second pass can use earlier 2s at budgets 2, 3, and 4, giving [0, 0, 2, 2, 4, 4, 4].\nExtra regular copies keep scores 2, 2, 4, 4 for budgets 2 through 5. At 6 they raise the score from 4 to 4 + 1.\nReturn 5.",
+      "explanation": "One backward pass per gift caps the total rewarded copies even when money remains.",
+      "timeComplexity": "O((G + 1) × (B + 1))",
+      "spaceComplexity": "O(B + 1)",
+      "variables": {
+        "G": "Number of gifts available.",
+        "B": "Whole-dollar budget. Prices are positive."
+      },
+      "example": "price = 2\ngifts = 2\nbudget = 6\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2,
+        6
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        2,
+        0,
+        5
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        3,
+        1
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Given only A, return the best scores for budgets 0 through 4. The row is [0, 0, 3, 3, 3].\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 3]\n```\n\n```text\nprice = 5\nvalue = 7\nbudget = 2\nOutput = [0, 0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Fill the row for one offer",
+      "intuition": "For a single positive-price item, all budgets below its price must skip it. Every budget at least its price can receive exactly one copy’s value.",
+      "approach": "Fill all affordable budgets with the same one-copy value.",
+      "hints": [
+        "At what budget does the row first change?"
+      ],
+      "code": "function solve(price, value, budget) {\n    const row = Array(budget + 1).fill(0);\n    for (let cash = price; cash <= budget; cash++) {\n        row[cash] = value;\n    }\n    return row;\n}",
+      "pythonCode": "def solve(price, value, budget):\n    row = [0] * (budget + 1)\n    for cash in range(price, budget + 1):\n        row[cash] = value\n    return row",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill the row for one offer\n    Give each budget a starting score of zero\n    For every budget that can afford the item, record its one-copy value\n    Return all scores from zero through the full budget",
+        "python": "FUNCTION fill the row for one offer\n    Give each budget a starting score of zero\n    For every budget that can afford the item, record its one-copy value\n    Return all scores from zero through the full budget"
+      },
+      "walkthrough": "With price 2, value 3, and budgets 0–4, start [0, 0, 0, 0, 0].\nBudgets 0 and 1 cannot buy the offer.\nBudgets 2, 3 and 4 can each buy one copy. Write 3 at each.\nReturn [0, 0, 3, 3, 3].",
+      "pythonWalkthrough": "With price 2, value 3, and budgets 0–4, start [0, 0, 0, 0, 0].\nBudgets 0 and 1 cannot buy the offer.\nBudgets 2, 3 and 4 can each buy one copy. Write 3 at each.\nReturn [0, 0, 3, 3, 3].",
+      "explanation": "Being able to afford the price twice still earns one copy when this is the only physical item.",
+      "timeComplexity": "O(B + 1)",
+      "spaceComplexity": "O(B + 1)",
+      "variables": {
+        "B": "Largest whole-dollar budget."
+      },
+      "example": "price = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        4
+      ],
+      "want": [
+        0,
+        0,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "args": [
+        5,
+        7,
+        2
+      ],
+      "want": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

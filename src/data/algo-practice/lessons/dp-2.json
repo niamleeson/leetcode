@@ -1,0 +1,36 @@
+{
+  "descriptionMarkdown": "Start at 1, print it, and call your zero-printing function. Predict the two lines before running it.\n\n**Examples**\n\n```text\nPrinted lines = [1, 0]\n```",
+  "solutions": [
+    {
+      "title": "Hand off one smaller number",
+      "intuition": "The first call delegates just the last line of output to a separate function.",
+      "approach": "Do the first print in the caller and give the last print to a helper.",
+      "hints": [
+        "Which call owns the final printed line?"
+      ],
+      "code": "function solve() {\n    function printZero() {\n        console.log(0);\n    }\n    console.log(1);\n    printZero();\n}",
+      "pythonCode": "def solve():\n    def print_zero():\n        print(0)\n    print(1)\n    print_zero()",
+      "englishPseudocode": {
+        "javascript": "FUNCTION hand off one smaller number\n    FUNCTION print the final number\n        Print zero\n    Print one\n    Call the function that prints the final number",
+        "python": "FUNCTION hand off one smaller number\n    FUNCTION print the final number\n        Print zero\n    Print one\n    Call the function that prints the final number"
+      },
+      "walkthrough": "Print 1.\nCall the smaller function. It prints 0 and finishes.\nThe first call finishes with printed output [1, 0].",
+      "pythonWalkthrough": "Print 1.\nCall the smaller function. It prints 0 and finishes.\nThe first call finishes with printed output [1, 0].",
+      "explanation": "The second line appears because the helper is called after the first print.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "Printed lines = [1, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [],
+      "want": [
+        1,
+        0
+      ]
+    }
+  ],
+  "output": "prints"
+}

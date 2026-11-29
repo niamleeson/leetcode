@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "On [3, 1, 4], list the legal buy and later sell pairs. Return the best profit.\n\nprices lists the nonnegative price on each day. An unused trade earns zero.\n\n**Examples**\n\n```text\nprices = [3, 1, 4]\nOutput = 3\n```\n\n```text\nprices = [3, 2, 1]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Choose the buying day",
+      "intuition": "Buying must happen before selling. Every legal pair appears exactly once if the selling day always starts after the buying day.",
+      "approach": "Try each earlier buying day with each later selling day.",
+      "hints": [
+        "When buying today, which selling days are still legal?"
+      ],
+      "code": "function solve(prices) {\n    let best = 0;\n    for (let buy = 0; buy < prices.length; buy++) {\n        for (let sell = buy + 1; sell < prices.length; sell++) {\n            best = Math.max(best, prices[sell] - prices[buy]);\n        }\n    }\n    return best;\n}",
+      "pythonCode": "def solve(prices):\n    best = 0\n    for buy in range(len(prices)):\n        for sell in range(buy + 1, len(prices)):\n            best = max(best, prices[sell] - prices[buy])\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the buying day\n    Begin with the profit of skipping the trade\n    For each possible buying day:\n        For every later selling day:\n            Compute the profit of this pair and retain it if it improves the best\n    Return the best profit",
+        "python": "FUNCTION choose the buying day\n    Begin with the profit of skipping the trade\n    For each possible buying day:\n        For every later selling day:\n            Compute the profit of this pair and retain it if it improves the best\n    Return the best profit"
+      },
+      "walkthrough": "Prices [3, 1, 4] give three pairs.\nDays 1 and 2 lose 2.\nDays 1 and 3 earn 1.\nDays 2 and 3 earn 3.\nThe best moves from 0 to 1 to 3.\nReturn 3.",
+      "pythonWalkthrough": "Prices [3, 1, 4] give three pairs.\nDays 1 and 2 lose 2.\nDays 1 and 3 earn 1.\nDays 2 and 3 earn 3.\nThe best moves from 0 to 1 to 3.\nReturn 3.",
+      "explanation": "The sale must come after the buy. Trying only chronological pairs excludes trades you could never make.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of trading days"
+      },
+      "example": "prices = [3, 1, 4]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          4
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

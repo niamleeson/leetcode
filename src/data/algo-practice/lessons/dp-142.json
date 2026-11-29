@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Determine which of “a”, “aa”, and “ab” read the same in both directions.\n\nThe piece has length at most two.\n\n**Examples**\n\n```text\npiece = \"ab\"\nOutput = false\n```\n\n```text\npiece = \"a\"\nOutput = true\n```\n\n```text\npiece = \"aa\"\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Check a one-letter or two-letter range",
+      "intuition": "For a piece containing one or two letters, the only possible mismatch is between its two outer letters.",
+      "approach": "Use the length to distinguish a singleton from a pair. Only a pair needs a comparison.",
+      "hints": [
+        "For a pair, which two positions must match?"
+      ],
+      "code": "function solve(piece) {\n    if (piece.length <= 1) {\n        return true;\n    }\n    return piece[0] === piece[1];\n}",
+      "pythonCode": "def solve(piece):\n    if len(piece) <= 1:\n        return True\n    return piece[0] == piece[1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a piece with at most two letters\n    Accept a singleton or empty piece\n    For a pair, accept it exactly when the letters match",
+        "python": "FUNCTION check a piece with at most two letters\n    Accept a singleton or empty piece\n    For a pair, accept it exactly when the letters match"
+      },
+      "walkthrough": "1. For ab there are two letters.\n2. Compare a against b. They differ.\n3. Return false.",
+      "pythonWalkthrough": "1. For ab there are two letters.\n2. Compare a against b. They differ.\n3. Return false.",
+      "explanation": "These base ranges have no interior letters left to inspect, which lets larger palindrome checks stop.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "piece = \"ab\"\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ab"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "aa"
+      ],
+      "want": true
+    }
+  ]
+}

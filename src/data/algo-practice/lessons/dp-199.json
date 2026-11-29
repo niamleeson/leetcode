@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A move earns 3 points now. The other player can finish the remaining game ahead by 2. Return the current player's guaranteed lead for that move.\n\nopponentLead uses the opponent’s perspective and can be negative.\n\n**Examples**\n\n```text\nprize = 3\nopponentLead = 2\nOutput = 1\n```\n\n```text\nprize = 3\nopponentLead = -2\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Switch perspective once",
+      "intuition": "After taking a prize, the remaining lead is measured for the opponent. Reverse its sign to express the final lead for the current player.",
+      "approach": "Subtract the other player’s guaranteed future lead from your immediate points.",
+      "hints": [
+        "A positive remaining lead belongs to your opponent."
+      ],
+      "code": "function solve(prize, opponentLead) {\n    return prize - opponentLead;\n}",
+      "pythonCode": "def solve(prize, opponentLead):\n    return prize - opponentLead",
+      "englishPseudocode": {
+        "javascript": "FUNCTION switch perspective once\n    Take the points earned now\n    Subtract the opponent’s predicted lead in the rest of the game\n    Return the resulting lead from the current player’s seat",
+        "python": "FUNCTION switch perspective once\n    Take the points earned now\n    Subtract the opponent’s predicted lead in the rest of the game\n    Return the resulting lead from the current player’s seat"
+      },
+      "walkthrough": "Take 3 points.\nThe opponent will lead by 2 over the remaining play.\nThe net lead for this choice is 3 − 2 = 1.\nReturn 1.",
+      "pythonWalkthrough": "Take 3 points.\nThe opponent will lead by 2 over the remaining play.\nThe net lead for this choice is 3 − 2 = 1.\nReturn 1.",
+      "explanation": "Their lead measures points in the opposite direction to yours.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "prize = 3\nopponentLead = 2\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3,
+        -2
+      ],
+      "want": 5
+    }
+  ]
+}

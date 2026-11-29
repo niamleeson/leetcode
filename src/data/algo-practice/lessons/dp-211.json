@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Two players alternate taking the leftmost or rightmost prize. Return the greatest final lead the first player can guarantee, allowing a negative answer.\n\nprizes gives box values from left to right. Both players play to maximize their own final score difference.\n\n**Examples**\n\n```text\nprizes = [2, 8, 1]\nOutput = -5\n```\n\n```text\nprizes = [2, 8]\nOutput = 6\n```\n\n```text\nprizes = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Prize boxes",
+      "intuition": "Use the player whose turn is next as the reference for each shorter interval. Taking a box earns its prize but gives the following player the lead saved on the rest.",
+      "approach": "Compare each end prize with the best lead the opponent can earn from the remaining row.",
+      "hints": [
+        "From whose perspective is the answer saved for the remaining row?"
+      ],
+      "code": "function solve(prizes) {\n    const n = prizes.length;\n    const lead = Array.from({length: n}, () => Array(n).fill(0));\n    for (let i = 0; i < n; i++) lead[i][i] = prizes[i];\n    for (let size = 2; size <= n; size++) {\n        for (let i = 0; i + size <= n; i++) {\n            const j = i + size - 1;\n            const left = prizes[i] - lead[i + 1][j];\n            const right = prizes[j] - lead[i][j - 1];\n            lead[i][j] = Math.max(left, right);\n        }\n    }\n    return n === 0 ? 0 : lead[0][n - 1];\n}",
+      "pythonCode": "def solve(prizes):\n    n = len(prizes)\n    lead = [[0] * n for _ in range(n)]\n    for i, prize in enumerate(prizes):\n        lead[i][i] = prize\n    for size in range(2, n + 1):\n        for i in range(n - size + 1):\n            j = i + size - 1\n            left = prizes[i] - lead[i + 1][j]\n            right = prizes[j] - lead[i][j - 1]\n            lead[i][j] = max(left, right)\n    return lead[0][-1] if n else 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION prize boxes\n    For each single-prize interval, its whole value is the current player's lead\n    Visit successively longer intervals:\n        For each interval of this length:\n            For either end, subtract the opponent's best lead on the remaining interval from its prize\n            Save the larger lead\n    Return the guaranteed lead for the full row, including a negative answer",
+        "python": "FUNCTION prize boxes\n    For each single-prize interval, its whole value is the current player's lead\n    Visit successively longer intervals:\n        For each interval of this length:\n            For either end, subtract the opponent's best lead on the remaining interval from its prize\n            Save the larger lead\n    Return the guaranteed lead for the full row, including a negative answer"
+      },
+      "walkthrough": "With [2,8,1], the one-box leads are 2, 8, 1.\nFor [2,8] the next player can lead by 6; for [8,1] the lead is 7.\nTaking left yields 2 − 7 = −5.\nTaking right yields 1 − 6 = −5.\nReturn −5.",
+      "pythonWalkthrough": "With [2,8,1], the one-box leads are 2, 8, 1.\nFor [2,8] the next player can lead by 6; for [8,1] the lead is 7.\nTaking left yields 2 − 7 = −5.\nTaking right yields 1 − 6 = −5.\nReturn −5.",
+      "explanation": "Taking the highest immediate prize can expose an even stronger reply at the next turn.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N²)",
+      "variables": {
+        "N": "number of prizes"
+      },
+      "example": "prizes = [2, 8, 1]\nOutput = -5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          8,
+          1
+        ]
+      ],
+      "want": -5
+    },
+    {
+      "args": [
+        [
+          2,
+          8
+        ]
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

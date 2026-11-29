@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "The saved route counts for a previous row are [1, 1, 1]. Sweep across the next open row in place and produce [1, 2, 3].\n\nUpdate the supplied nonempty count row in place and return it.\n\n**Examples**\n\n```text\ncounts = [1, 1, 1]\nOutput = [1, 2, 3]\n```\n\n```text\ncounts = [1, 2, 3]\nOutput = [1, 3, 6]\n```",
+  "solutions": [
+    {
+      "title": "Update a single row",
+      "intuition": "Before an update the current slot still describes the previous row. The left slot already describes the new row.",
+      "approach": "Sweep from the second column to the end, adding each updated left count to the current slot.",
+      "hints": [
+        "After updating the left slot, which row does it now describe?"
+      ],
+      "code": "function solve(counts) {\n    for (let c = 1; c < counts.length; c++) {\n        counts[c] += counts[c - 1];\n    }\n    return counts;\n}",
+      "pythonCode": "def solve(counts):\n    for c in range(1, len(counts)):\n        counts[c] += counts[c-1]\n    return counts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION advance the route counts to the next open row in place\n    Keep the left border count\n    For each column from the second to the last:\n        Add the newly updated left count to the count from above\n    Return the updated row",
+        "python": "FUNCTION advance the route counts to the next open row in place\n    Keep the left border count\n    For each column from the second to the last:\n        Add the newly updated left count to the count from above\n    Return the updated row"
+      },
+      "walkthrough": "1. Start with [1,1,1]. Keep the first 1.\n2. At column 1 add the 1 from above to 1 from the left. The row is [1,2,1].\n3. At column 2 add the old 1 to the updated 2. Return [1,2,3].",
+      "pythonWalkthrough": "1. Start with [1,1,1]. Keep the first 1.\n2. At column 1 add the 1 from above to 1 from the left. The row is [1,2,1].\n3. At column 2 add the old 1 to the updated 2. Return [1,2,3].",
+      "explanation": "The first slot has no left neighbor. Keeping it intact carries the single-column border from the earlier row.",
+      "timeComplexity": "O(C)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "C": "Number of columns."
+      },
+      "example": "counts = [1, 1, 1]\nOutput = [1, 2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "want": [
+        1,
+        3,
+        6
+      ]
+    }
+  ]
+}

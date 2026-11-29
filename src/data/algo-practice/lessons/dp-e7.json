@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "The cheapest routes covering A, B and C cost 5 when ending at B and 3 when ending at C. The final edges to D cost 1 from B and 6 from C. Return the cheapest cost to include D.\n\nThe two nonempty lists align by city.\n\n**Examples**\n\n```text\ncosts = [5, 3]\nfinal_edges = [1, 6]\nOutput = 6\n```\n\n```text\ncosts = [0]\nfinal_edges = [7]\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Extend a known route",
+      "intuition": "The old route and the final edge must meet at the same city. Compare complete candidates.",
+      "approach": "Pair each route with the outgoing edge at its own endpoint and minimize the total.",
+      "hints": [
+        "Can the cheapest old route use an edge from a different endpoint?"
+      ],
+      "code": "function solve(costs, finalEdges) {\n    let best = costs[0] + finalEdges[0];\n    for (let i = 1; i < costs.length; i++) {\n        const total = costs[i] + finalEdges[i];\n        best = Math.min(best, total);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(costs, final_edges):\n    best = costs[0] + final_edges[0]\n    for i in range(1, len(costs)):\n        total = costs[i] + final_edges[i]\n        best = min(best, total)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION extend the cheapest known routes\n    For each endpoint, add its route cost to its own final edge\n    Return the lowest combined price",
+        "python": "FUNCTION extend the cheapest known routes\n    For each endpoint, add its route cost to its own final edge\n    Return the lowest combined price"
+      },
+      "walkthrough": "Via B: 5 already paid, then 1, total 6.\nVia C: 3 already paid, then 6, total 9.\nReturn 6.",
+      "pythonWalkthrough": "Via B: 5 already paid, then 1, total 6.\nVia C: 3 already paid, then 6, total 9.\nReturn 6.",
+      "explanation": "Matching each route with its own outgoing edge keeps every candidate physically possible.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of possible previous endpoints."
+      },
+      "example": "costs = [5, 3]\nfinal_edges = [1, 6]\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        [
+          7
+        ]
+      ],
+      "want": 7
+    }
+  ]
+}

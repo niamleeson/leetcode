@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "From one pair of positions the joint moves can earn 5 now and 2 later, or 3 now and 6 later. Choose the better total, counting any shared landing once.\n\nEach entry [now, later] is a legal joint move. Its current reward already counts a shared landing once. The nonempty list uses zero-based indices.\n\n**Examples**\n\n```text\nchoices = [[5, 2], [3, 6]]\nOutput = [1, 9]\n```\n\n```text\nchoices = [[3, 1], [2, 2]]\nOutput = [0, 4]\n```",
+  "solutions": [
+    {
+      "title": "Use the best continuation",
+      "intuition": "A joint move earns rewards on its landing row and leaves a particular pair of columns for the future. Compare complete totals.",
+      "approach": "Compare each candidate’s current gain plus future gain. Record the first best index along with its combined score.",
+      "hints": [
+        "The largest reward on this row need not lead to the largest total."
+      ],
+      "code": "function solve(choices) {\n    let bestIndex = 0;\n    let best = choices[0][0] + choices[0][1];\n    for (let i = 1; i < choices.length; i++) {\n        const total = choices[i][0] + choices[i][1];\n        if (total > best) {\n            best = total;\n            bestIndex = i;\n        }\n    }\n    return [bestIndex, best];\n}",
+      "pythonCode": "def solve(choices):\n    bestIndex = 0\n    best = sum(choices[0])\n    for i in range(1, len(choices)):\n        total = sum(choices[i])\n        if total > best:\n            best = total\n            bestIndex = i\n    return [bestIndex, best]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION use the best continuation\n    Score each candidate by adding its current reward to its saved continuation\n    Keep the first candidate attaining the highest total\n    Return its index together with that total",
+        "python": "FUNCTION use the best continuation\n    Score each candidate by adding its current reward to its saved continuation\n    Keep the first candidate attaining the highest total\n    Return its index together with that total"
+      },
+      "walkthrough": "Choice 0 gives 5 now and 2 later, totaling 7.\nChoice 1 gives 3 now and 6 later, totaling 9.\nChoose index 1 and return [1,9].",
+      "pythonWalkthrough": "Choice 0 gives 5 now and 2 later, totaling 7.\nChoice 1 gives 3 now and 6 later, totaling 9.\nChoose index 1 and return [1,9].",
+      "explanation": "The continuation belongs to a particular destination pair. Evaluating it together with that pair’s present reward lets a smaller immediate gain beat a tempting but expensive detour.",
+      "timeComplexity": "O(M)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "M": "number of supplied candidate joint moves"
+      },
+      "example": "choices = [[5, 2], [3, 6]]\nOutput = [1, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            5,
+            2
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      ],
+      "want": [
+        1,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "want": [
+        0,
+        4
+      ]
+    }
+  ]
+}

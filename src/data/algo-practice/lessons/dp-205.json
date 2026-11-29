@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Classify every pile size through n. A move wins if it can leave the opponent a losing pile.\n\nn is a nonnegative whole number. Return a list of Boolean outcomes for pile sizes zero through n.\n\n**Examples**\n\n```text\nn = 5\nOutput = [false, true, true, false, true, true]\n```\n\n```text\nn = 0\nOutput = [false]\n```",
+  "solutions": [
+    {
+      "title": "Winning and losing piles",
+      "intuition": "Taking one or two stones only leads to smaller piles. Compute those outcomes first, then look for a move that passes a losing pile to the opponent.",
+      "approach": "Build the win-or-lose answer for each larger pile from the results of smaller piles.",
+      "hints": [
+        "Can the current player leave a pile already classified as losing?"
+      ],
+      "code": "function solve(n) {\n    const win = Array(n + 1).fill(false);\n    for (let size = 1; size <= n; size++) {\n        const takeOne = !win[size - 1];\n        const takeTwo = size >= 2 && !win[size - 2];\n        win[size] = takeOne || takeTwo;\n    }\n    return win;\n}",
+      "pythonCode": "def solve(n):\n    win = [False] * (n + 1)\n    for size in range(1, n + 1):\n        takeOne = not win[size - 1]\n        takeTwo = size >= 2 and not win[size - 2]\n        win[size] = takeOne or takeTwo\n    return win",
+      "englishPseudocode": {
+        "javascript": "FUNCTION winning and losing piles\n    Mark zero stones as losing because the player cannot move\n    For each larger pile from smallest to largest:\n        Try each allowed removal that fits in the pile\n        Mark it winning if any removal leaves a losing pile\n    Return all pile outcomes in order",
+        "python": "FUNCTION winning and losing piles\n    Mark zero stones as losing because the player cannot move\n    For each larger pile from smallest to largest:\n        Try each allowed removal that fits in the pile\n        Mark it winning if any removal leaves a losing pile\n    Return all pile outcomes in order"
+      },
+      "walkthrough": "Through 5 stones: 0 loses; 1 and 2 can empty the pile and win.\nFrom 3 the only remainders are 2 and 1, both winning, so 3 loses.\nPile 4 can leave 3 by taking one and pile 5 can leave 3 by taking two.\nReturn [false,true,true,false,true,true].",
+      "pythonWalkthrough": "Through 5 stones: 0 loses; 1 and 2 can empty the pile and win.\nFrom 3 the only remainders are 2 and 1, both winning, so 3 loses.\nPile 4 can leave 3 by taking one and pile 5 can leave 3 by taking two.\nReturn [false,true,true,false,true,true].",
+      "explanation": "Every move reduces the pile, so increasing pile size is a legal order.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "largest pile size classified"
+      },
+      "example": "n = 5\nOutput = [false, true, true, false, true, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5
+      ],
+      "want": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": [
+        false
+      ]
+    }
+  ]
+}

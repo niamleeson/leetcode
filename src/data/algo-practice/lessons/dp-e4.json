@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Two people can each do either task. Count assignments where each task is used once. Carry the used-task selection into the second decision.\n\nThere are equally many people and tasks, at most 12. Each person lists distinct allowed task indices between zero and the number of tasks minus one.\n\n**Examples**\n\n```text\nallowed = [[0, 1], [0, 1]]\nOutput = 2\n```\n\n```text\nallowed = [[1], [1]]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Assign two tasks",
+      "intuition": "Each person chooses one unused task. Finishing the last person completes exactly one assignment.",
+      "approach": "Assign the next person an unused allowed task and recursively count completions.",
+      "hints": [
+        "Once the first person takes a task, who else may take it?"
+      ],
+      "code": "function solve(allowed) {\n    function place(person, used) {\n        if (person === allowed.length) {\n            return 1;\n        }\n        let ways = 0;\n        for (const task of allowed[person]) {\n            let bit = 1 << task;\n            if (!(used & bit)) {\n                ways += place(person + 1, used | bit);\n            }\n        }\n        return ways;\n    }\n    return place(0, 0);\n}",
+      "pythonCode": "def solve(allowed):\n    def place(person, used):\n        if person == len(allowed):\n            return 1\n        ways = 0\n        for task in allowed[person]:\n            bit = 1 << task\n            if not (used & bit):\n                ways += place(person + 1, used | bit)\n        return ways\n    return place(0, 0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION assign a task to each person\n    Explore assignments for the next person and the tasks already taken\n        If every person is assigned, count one completed assignment\n        Try each allowed unused task and add the number of ways to finish\n    Start with no people assigned and no tasks taken",
+        "python": "FUNCTION assign a task to each person\n    Explore assignments for the next person and the tasks already taken\n        If every person is assigned, count one completed assignment\n        Try each allowed unused task and add the number of ways to finish\n    Start with no people assigned and no tasks taken"
+      },
+      "walkthrough": "A takes task 0: B can only take 1, one completion.\nA takes task 1: B can only take 0, one more.\nReturn 2.",
+      "pythonWalkthrough": "A takes task 0: B can only take 1, one completion.\nA takes task 1: B can only take 0, one more.\nReturn 2.",
+      "explanation": "Adding branch counts works because two branches differ in the current person’s assignment.",
+      "timeComplexity": "O(N × N!)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of people and available tasks."
+      },
+      "example": "allowed = [[0, 1], [0, 1]]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

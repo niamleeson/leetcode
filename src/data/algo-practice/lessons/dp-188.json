@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A root worth 4 has leaves worth 2 and 3. Return the value of each leaf's subtree, then the root's total.\n\nThe inputs are the three node values. Return [left total, right total, root total].\n\n**Examples**\n\n```text\nroot = 4\nleft = 2\nright = 3\nOutput = [2, 3, 9]\n```\n\n```text\nroot = 2\nleft = -1\nright = 3\nOutput = [-1, 3, 4]\n```",
+  "solutions": [
+    {
+      "title": "Add two leaves",
+      "intuition": "Each leaf’s subtree contains only itself. The root’s subtree contains its own value and the two leaf totals.",
+      "approach": "Return each leaf’s value and add both completed totals to the root.",
+      "hints": [
+        "What can a leaf contribute besides its own value?"
+      ],
+      "code": "function solve(root, left, right) {\n    return [left, right, root + left + right];\n}",
+      "pythonCode": "def solve(root, left, right):\n    return [left, right, root + left + right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add two leaves\n    Take each leaf’s value as its complete subtree sum\n    Add them to the root’s own value\n    Return the two leaf sums followed by the root sum",
+        "python": "FUNCTION add two leaves\n    Take each leaf’s value as its complete subtree sum\n    Add them to the root’s own value\n    Return the two leaf sums followed by the root sum"
+      },
+      "walkthrough": "Left leaf → 2.\nRight leaf → 3.\nThe root adds its own 4, producing 2 + 3 + 4 = 9.\nReturn [2,3,9].",
+      "pythonWalkthrough": "Left leaf → 2.\nRight leaf → 3.\nThe root adds its own 4, producing 2 + 3 + 4 = 9.\nReturn [2,3,9].",
+      "explanation": "Each node belongs to exactly one child subtree or is the root itself.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "root = 4\nleft = 2\nright = 3\nOutput = [2, 3, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        2,
+        3
+      ],
+      "want": [
+        2,
+        3,
+        9
+      ]
+    },
+    {
+      "args": [
+        2,
+        -1,
+        3
+      ],
+      "want": [
+        -1,
+        3,
+        4
+      ]
+    }
+  ]
+}

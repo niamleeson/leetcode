@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "For [2, 3, 7], decide which totals up to 5 are reachable when each entry is used once.\n\n**Examples**\n\n```text\nnums = [2, 3, 7]\ntarget = 5\nOutput = [0, 2, 3, 5]\n```\n\n```text\nnums = [2, 2]\ntarget = 4\nOutput = [0, 2, 4]\n```\n\n```text\nnums = []\ntarget = 2\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Find an exact subset sum",
+      "intuition": "The value at each total answers whether a selection spends exactly that much. Visiting totals in descending order lets each nonnegative input entry contribute at most once.",
+      "approach": "Mark sums reachable from an earlier smaller sum while scanning downward.",
+      "hints": [
+        "Which direction prevents reusing a number in the same pass?"
+      ],
+      "code": "function solve(nums, target) {\n    const reachable = Array(target + 1).fill(false);\n    reachable[0] = true;\n    for (const number of nums) {\n        for (let total = target; total >= number; total--) {\n            if (reachable[total - number]) {\n                reachable[total] = true;\n            }\n        }\n    }\n    const totals = [];\n    for (let total = 0; total <= target; total++) {\n        if (reachable[total]) {\n            totals.push(total);\n        }\n    }\n    return totals;\n}",
+      "pythonCode": "def solve(nums, target):\n    reachable = [False] * (target + 1)\n    reachable[0] = True\n    for number in nums:\n        for total in range(target, number - 1, -1):\n            if reachable[total - number]:\n                reachable[total] = True\n\n    totals = []\n    for total in range(target + 1):\n        if reachable[total]:\n            totals.append(total)\n    return totals",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find an exact subset sum\n    Mark zero reachable with an empty selection\n    For each input number:\n        Scan candidate totals downward\n        If the smaller total before adding this number was reachable, mark this total\n    Return the marked totals in ascending order",
+        "python": "FUNCTION find an exact subset sum\n    Mark zero reachable with an empty selection\n    For each input number:\n        Scan candidate totals downward\n        If the smaller total before adding this number was reachable, mark this total\n    Return the marked totals in ascending order"
+      },
+      "walkthrough": "Start with only 0 reachable through target 5.\nAfter processing 2, the reachable totals are 0 and 2.\nFor 3, total 5 can use the earlier 2, and total 3 can use zero. Reachable totals become 0, 2, 3, 5.\nSeven exceeds the target. Return [0, 2, 3, 5].",
+      "pythonWalkthrough": "Start with only 0 reachable through target 5.\nAfter processing 2, the reachable totals are 0 and 2.\nFor 3, total 5 can use the earlier 2, and total 3 can use zero. Reachable totals become 0, 2, 3, 5.\nSeven exceeds the target. Return [0, 2, 3, 5].",
+      "explanation": "A reachable target records the existence of a subset regardless of which individual subset achieved it.",
+      "timeComplexity": "O((N + 1) × (T + 1))",
+      "spaceComplexity": "O(T + 1)",
+      "variables": {
+        "N": "Number of nonnegative entries.",
+        "T": "Largest target sum."
+      },
+      "example": "nums = [2, 3, 7]\ntarget = 5\nOutput = [0, 2, 3, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          3,
+          7
+        ],
+        5
+      ],
+      "want": [
+        0,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        4
+      ],
+      "want": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

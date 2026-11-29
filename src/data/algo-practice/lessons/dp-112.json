@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "In [1, 3, 2, 4], both 3 and 2 can finish a length-two sequence. Count the two different length-three sequences ending at 4.\n\nnums includes the required ending in its last slot. lengths and counts describe only the earlier positions, in order.\n\n**Examples**\n\n```text\nnums = [1, 3, 2, 4]\nlengths = [1, 2, 2]\ncounts = [1, 1, 1]\nOutput = 2\n```\n\n```text\nnums = [5, 4]\nlengths = [1]\ncounts = [1]\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count two ways to tie",
+      "intuition": "Two equally good extensions through different penultimate positions produce distinct position sequences. Use the supplied lengths and counts for all positions before the last.",
+      "approach": "Use the earlier length and count arrays to score only the required final position. Combine ties from eligible predecessors.",
+      "hints": [
+        "Can two selections with different penultimate positions ever be the same position sequence?"
+      ],
+      "code": "function solve(nums, lengths, counts) {\n    if (nums.length === 0) {\n        return 0;\n    }\n    let last = nums.at(-1);\n    let best = 1;\n    let ways = 1;\n    for (let j = 0; j < nums.length - 1; j++) {\n        if (nums[j] >= last) {\n            continue;\n        }\n        let offer = lengths[j] + 1;\n        if (offer > best) {\n            best = offer;\n            ways = counts[j];\n        } else {\n            if (offer === best) {\n                ways += counts[j];\n            }\n        }\n    }\n    return ways;\n}",
+      "pythonCode": "def solve(nums, lengths, counts):\n    if len(nums) == 0:\n        return 0\n    last = nums[-1]\n    best = 1\n    ways = 1\n    for j in range(len(nums) - 1):\n        if nums[j] >= last:\n            continue\n        offer = lengths[j] + 1\n        if offer > best:\n            best = offer\n            ways = counts[j]\n        elif offer == best:\n            ways += counts[j]\n    return ways",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count longest increasing selections ending at the last value\n    A lone final value gives one selection of length one\n    Visit each smaller earlier value:\n        Extend its supplied length\n        If it establishes a better length, replace the count with its count\n        If it ties the best length, add its count\n    Return the count for this ending",
+        "python": "FUNCTION count longest increasing selections ending at the last value\n    A lone final value gives one selection of length one\n    Visit each smaller earlier value:\n        Extend its supplied length\n        If it establishes a better length, replace the count with its count\n        If it ties the best length, add its count\n    Return the count for this ending"
+      },
+      "walkthrough": "1. For [1,3,2,4], the earlier lengths are [1,2,2], each with count 1.\n2. Ending in 1 then 4 offers length 2 and one way.\n3. Ending in 3 then 4 offers length 3, replacing the old count with 1.\n4. Ending in 2 then 4 also offers length 3. Add its one way and return 2.",
+      "pythonWalkthrough": "1. For [1,3,2,4], the earlier lengths are [1,2,2], each with count 1.\n2. Ending in 1 then 4 offers length 2 and one way.\n3. Ending in 3 then 4 offers length 3, replacing the old count with 1.\n4. Ending in 2 then 4 also offers length 3. Add its one way and return 2.",
+      "explanation": "The penultimate index identifies a unique group of subsequences. Those groups can be added whenever they attain the same best length.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of input values."
+      },
+      "example": "nums = [1, 3, 2, 4]\nlengths = [1, 2, 2]\ncounts = [1, 1, 1]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          5,
+          4
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "want": 1
+    }
+  ]
+}

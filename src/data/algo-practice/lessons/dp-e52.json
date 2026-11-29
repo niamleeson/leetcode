@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Land both robots on the cell worth 5. Count its reward once.\n\nrow gives the rewards on this row; a and b are valid zero-based landing columns.\n\n**Examples**\n\n```text\nrow = [2, 5]\na = 1\nb = 1\nOutput = 5\n```\n\n```text\nrow = [5, 5]\na = 0\nb = 1\nOutput = 10\n```",
+  "solutions": [
+    {
+      "title": "Handle a shared landing",
+      "intuition": "Whether to count twice depends on the two column positions. Two different cells can happen to have identical rewards.",
+      "approach": "Compare column indices before adding anything. Read a single cell on a shared landing and both cells otherwise.",
+      "hints": [
+        "Test the cell addresses before comparing any reward values."
+      ],
+      "code": "function solve(row, a, b) {\n    if (a === b) return row[a];\n    return row[a] + row[b];\n}",
+      "pythonCode": "def solve(row, a, b):\n    if a == b:\n        return row[a]\n    return row[a] + row[b]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION handle a shared landing\n    If the column positions coincide, return the single cell’s reward\n    Otherwise return the sum of the two landed-on rewards",
+        "python": "FUNCTION handle a shared landing\n    If the column positions coincide, return the single cell’s reward\n    Otherwise return the sum of the two landed-on rewards"
+      },
+      "walkthrough": "Row [2,5], columns 1 and 1.\nBoth robots collect at column 1.\nCredit its 5 only once and return 5.",
+      "pythonWalkthrough": "Row [2,5], columns 1 and 1.\nBoth robots collect at column 1.\nCredit its 5 only once and return 5.",
+      "explanation": "Two equal-valued cells at different columns are both collectible. Positions supply the identity needed to separate that case from two robots sharing one cell.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = [2, 5]\na = 1\nb = 1\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5
+        ],
+        1,
+        1
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [
+          5,
+          5
+        ],
+        0,
+        1
+      ],
+      "want": 10
+    }
+  ]
+}

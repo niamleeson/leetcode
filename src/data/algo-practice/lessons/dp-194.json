@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Given downward lengths 2 and 3 measured from the same node into different children, return the length of the path through that node. Decide which single length could continue upward to its parent.\n\nleft and right are lengths in edges measured from the current node. Zero represents a missing branch.\n\n**Examples**\n\n```text\nleft = 2\nright = 3\nOutput = [5, 3]\n```\n\n```text\nleft = 0\nright = 4\nOutput = [4, 4]\n```",
+  "solutions": [
+    {
+      "title": "Join two branches",
+      "intuition": "Two branches into different children meet at this node. They form a complete path, but only one branch can grow farther upward without revisiting the node.",
+      "approach": "Add the two downward lengths for the path through the node and retain one branch for climbing upward.",
+      "hints": [
+        "Can a single branch sent upward use two children?"
+      ],
+      "code": "function solve(left, right) {\n    return [left + right, Math.max(left, right)];\n}",
+      "pythonCode": "def solve(left, right):\n    return [left + right, max(left, right)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION join two branches\n    Join both branch lengths to obtain a path through the node\n    Choose the longer single branch to extend toward the parent\n    Return the joined length followed by the extendable length",
+        "python": "FUNCTION join two branches\n    Join both branch lengths to obtain a path through the node\n    Choose the longer single branch to extend toward the parent\n    Return the joined length followed by the extendable length"
+      },
+      "walkthrough": "The two branches start at the same node and measure 2 and 3 edges.\nThe complete path crosses 2 + 3 = 5 edges.\nOnly the longer branch of 3 may continue upward.\nReturn [5,3].",
+      "pythonWalkthrough": "The two branches start at the same node and measure 2 and 3 edges.\nThe complete path crosses 2 + 3 = 5 edges.\nOnly the longer branch of 3 may continue upward.\nReturn [5,3].",
+      "explanation": "Joining two branches already uses both directions through the node. It forms a finished path.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 2\nright = 3\nOutput = [5, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": [
+        5,
+        3
+      ]
+    },
+    {
+      "args": [
+        0,
+        4
+      ],
+      "want": [
+        4,
+        4
+      ]
+    }
+  ]
+}

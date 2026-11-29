@@ -1,0 +1,101 @@
+{
+  "descriptionMarkdown": "On a three-column board, two different first moves can later bring the robots back to the same pair of columns on the same row. Given a score saved for that pair, use it for both histories.\n\nEach nonempty history lists the [first, second] columns at rows starting from zero. saved maps \"row,first,second\" to the continuation score; all queried entries exist.\n\n**Examples**\n\n```text\nhistories = [[[0, 2], [0, 1], [1, 1]], [[0, 2], [1, 2], [1, 1]]]\nsaved = {\"2,1,1\": 7}\nOutput = [7, 7]\n```\n\n```text\nhistories = [[[0, 1]], [[0, 1], [1, 1]]]\nsaved = {\"0,0,1\": 5, \"1,1,1\": 2}\nOutput = [5, 2]\n```",
+  "solutions": [
+    {
+      "title": "Read a saved pair of endpoints",
+      "intuition": "From the same row and pair of columns the legal future moves and rewards are identical. A saved continuation can serve histories that collected different earlier rewards.",
+      "approach": "For each history, read the last column pair and its row, then fetch the corresponding saved continuation.",
+      "hints": [
+        "Do earlier column choices change a move from the final pair?"
+      ],
+      "code": "function solve(histories, saved) {\n    const scores = [];\n    for (const path of histories) {\n        const row = path.length - 1;\n        const [a, b] = path[row];\n        scores.push(saved[[row, a, b].join(\",\")]);\n    }\n    return scores;\n}",
+      "pythonCode": "def solve(histories, saved):\n    scores = []\n    for path in histories:\n        row = len(path) - 1\n        a, b = path[row]\n        scores.append(saved[f\"{row},{a},{b}\"])\n    return scores",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read a saved pair of endpoints\n    For each supplied path history:\n        Read the row and the two columns at its final entry\n        Look up the saved continuation for that state\n    Return one continuation per history in its original order",
+        "python": "FUNCTION read a saved pair of endpoints\n    For each supplied path history:\n        Read the row and the two columns at its final entry\n        Look up the saved continuation for that state\n    Return one continuation per history in its original order"
+      },
+      "walkthrough": "Path 0 visits (0,2)→(0,1)→(1,1), while path 1 visits (0,2)→(1,2)→(1,1).\nBoth end on row 2 at columns 1 and 1.\nEach reads the entry \"2,1,1\" worth 7.\nReturn [7,7].",
+      "pythonWalkthrough": "Path 0 visits (0,2)→(0,1)→(1,1), while path 1 visits (0,2)→(1,2)→(1,1).\nBoth end on row 2 at columns 1 and 1.\nEach reads the entry \"2,1,1\" worth 7.\nReturn [7,7].",
+      "explanation": "The lookup represents only future rewards. Two histories with different earlier earnings can reuse it and add those earlier earnings separately when a complete-trip score is needed.",
+      "timeComplexity": "O(P)",
+      "spaceComplexity": "O(P)",
+      "variables": {
+        "P": "number of supplied histories; row and column indices use machine-sized integers"
+      },
+      "example": "histories = [[[0, 2], [0, 1], [1, 1]], [[0, 2], [1, 2], [1, 1]]]\nsaved = {\"2,1,1\": 7}\nOutput = [7, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        {
+          "2,1,1": 7
+        }
+      ],
+      "want": [
+        7,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        {
+          "0,0,1": 5,
+          "1,1,1": 2
+        }
+      ],
+      "want": [
+        5,
+        2
+      ]
+    }
+  ]
+}

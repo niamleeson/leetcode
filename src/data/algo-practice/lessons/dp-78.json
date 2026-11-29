@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "For a single type, give at most one gift with each paid copy. With two gifts available, the totals for zero through three purchases are [0, 2, 4, 5].\n\n**Examples**\n\n```text\ngifts = 2\ncopies = 3\nOutput = [0, 2, 4, 5]\n```\n\n```text\ngifts = 1\ncopies = 2\nOutput = [0, 2, 3]\n```",
+  "solutions": [
+    {
+      "title": "Spread two gifts across purchases",
+      "intuition": "After k purchases the shopper has k paid items and at most one gift per purchase, capped by the available gifts.",
+      "approach": "For each number of copies, cap the gift count by both limits.",
+      "hints": [
+        "Can more gifts be claimed than either purchases made or gifts stocked?"
+      ],
+      "code": "function solve(gifts, copies) {\n    const totals = [];\n    for (let bought = 0; bought <= copies; bought++) {\n        const claimed = Math.min(bought, gifts);\n        totals.push(bought + claimed);\n    }\n    return totals;\n}",
+      "pythonCode": "def solve(gifts, copies):\n    totals = []\n    for bought in range(copies + 1):\n        claimed = min(bought, gifts)\n        totals.append(bought + claimed)\n    return totals",
+      "englishPseudocode": {
+        "javascript": "FUNCTION spread two gifts across purchases\n    For each purchase count from zero through the limit:\n        Take one gift per purchase until the available gifts run out\n        Add paid items and claimed gifts to get the total\n    Return the totals in purchase order",
+        "python": "FUNCTION spread two gifts across purchases\n    For each purchase count from zero through the limit:\n        Take one gift per purchase until the available gifts run out\n        Add paid items and claimed gifts to get the total\n    Return the totals in purchase order"
+      },
+      "walkthrough": "Two gifts are available.\nZero purchases give 0. One purchase earns one gift for total 2.\nTwo purchases earn both gifts for total 4. Three purchases still earn only two gifts, total 5.\nReturn [0, 2, 4, 5].",
+      "pythonWalkthrough": "Two gifts are available.\nZero purchases give 0. One purchase earns one gift for total 2.\nTwo purchases earn both gifts for total 4. Three purchases still earn only two gifts, total 5.\nReturn [0, 2, 4, 5].",
+      "explanation": "After all gifts are claimed, the total continues growing by only the paid copies.",
+      "timeComplexity": "O(C + 1)",
+      "spaceComplexity": "O(C + 1)",
+      "variables": {
+        "C": "Largest purchase count requested."
+      },
+      "example": "gifts = 2\ncopies = 3\nOutput = [0, 2, 4, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": [
+        0,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "want": [
+        0,
+        2,
+        3
+      ]
+    }
+  ]
+}

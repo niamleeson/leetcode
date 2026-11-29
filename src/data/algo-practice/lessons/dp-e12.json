@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "Three people remain. Grouping A with B earns 4 and leaves a remainder worth 0. Grouping A alone earns 0 and leaves a remainder worth 6. Which of these two choices is better?\n\nSupply two aligned, nonempty lists of candidate group scores and their remaining scores. Return [zero-based winning index, best total], keeping the first candidate on a tie.\n\n**Examples**\n\n```text\ngroup_scores = [4, 0]\nremainder_scores = [0, 6]\nOutput = [1, 6]\n```\n\n```text\ngroup_scores = [3]\nremainder_scores = [7]\nOutput = [0, 10]\n```\n\n```text\ngroup_scores = [1, 4]\nremainder_scores = [3, 0]\nOutput = [0, 4]\n```",
+  "solutions": [
+    {
+      "title": "Choose the first group",
+      "intuition": "A group’s own score and the best score still available come from disjoint people and can be added.",
+      "approach": "Add each group score to its aligned remainder score and choose the maximum.",
+      "hints": [
+        "What is left to earn after forming this group?"
+      ],
+      "code": "function solve(groupScores, remainderScores) {\n    let choice = 0;\n    let best = groupScores[0] + remainderScores[0];\n    for (let i = 1; i < groupScores.length; i++) {\n        const total = groupScores[i] + remainderScores[i];\n        if (total > best) {\n            best = total;\n            choice = i;\n        }\n    }\n    return [choice, best];\n}",
+      "pythonCode": "def solve(group_scores, remainder_scores):\n    choice = 0\n    best = group_scores[0] + remainder_scores[0]\n    for i in range(1, len(group_scores)):\n        total = group_scores[i] + remainder_scores[i]\n        if total > best:\n            best = total\n            choice = i\n    return [choice, best]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the best first group\n    Save the first candidate and its combined score\n    For every other candidate:\n        Add the group score to the best remainder score\n        When this beats the record, save both the group position and its total\n    Return the winning position and combined score",
+        "python": "FUNCTION choose the best first group\n    Save the first candidate and its combined score\n    For every other candidate:\n        Add the group score to the best remainder score\n        When this beats the record, save both the group position and its total\n    Return the winning position and combined score"
+      },
+      "walkthrough": "Candidate 0, A with B, gives 4 + 0 = 4. Remember position 0.\nCandidate 1, A alone, leaves a higher-scoring remainder: 0 + 6 = 6.\nThis total beats 4, so keep position 1 and return [1, 6].",
+      "pythonWalkthrough": "Candidate 0, A with B, gives 4 + 0 = 4. Remember position 0.\nCandidate 1, A alone, leaves a higher-scoring remainder: 0 + 6 = 6.\nThis total beats 4, so keep position 1 and return [1, 6].",
+      "explanation": "A smaller immediate score can lead to a larger total because of the group it leaves available.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of candidate groups."
+      },
+      "example": "group_scores = [4, 0]\nremainder_scores = [0, 6]\nOutput = [1, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "want": [
+        1,
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "want": [
+        0,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "want": [
+        0,
+        4
+      ]
+    }
+  ]
+}

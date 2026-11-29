@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Add two positions. Save the count for each pair of positions left and sum still needed.\n\nUse distinct allowed decimal digits and a length from zero through 15 so every exact count fits in a JavaScript number.\n\n**Examples**\n\n```text\ndigits = [0, 1]\nlength = 2\ntarget = 1\nOutput = 2\n```\n\n```text\ndigits = [0, 1, 2]\nlength = 4\ntarget = 2\nOutput = 10\n```",
+  "solutions": [
+    {
+      "title": "Cache the remaining digit sum",
+      "intuition": "Prefixes with the same number of unused positions and the same missing sum have identical possible endings.",
+      "approach": "Memoize suffix counts by positions left and the amount still needed.",
+      "hints": [
+        "What remains identical after two prefixes have spent the same digit sum?"
+      ],
+      "code": "function solve(digits, length, target) {\n    const countMemo = new Map();\n    function count(left, needed) {\n        const key = JSON.stringify([left, needed]);\n        if (countMemo.has(key)) return countMemo.get(key);\n        if (needed < 0) {\n            const answer = 0;\n            countMemo.set(key, answer);\n            return answer;\n        }\n        if (left === 0) {\n            const answer = Number(needed === 0);\n            countMemo.set(key, answer);\n            return answer;\n        }\n        let ways = 0;\n        for (const digit of digits) {\n            ways += count(left - 1, needed - digit);\n        }\n        const answer = ways;\n        countMemo.set(key, answer);\n        return answer;\n    }\n    return count(length, target);\n}",
+      "pythonCode": "from functools import cache\n\ndef solve(digits, length, target):\n    @cache\n    def count(left, needed):\n        if needed < 0:\n            return 0\n        if left == 0:\n            return int(needed == 0)\n        ways = 0\n        for digit in digits:\n            ways += count(left - 1, needed - digit)\n        return ways\n    return count(length, target)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count digit completions\n    Reuse a saved count for the same positions and remaining sum\n        A sum already too large has no completions\n        When no position remains, count only an exact sum\n        Try each allowed digit and add its possible continuations\n    Begin with the full length and target",
+        "python": "FUNCTION count digit completions\n    Reuse a saved count for the same positions and remaining sum\n        A sum already too large has no completions\n        When no position remains, count only an exact sum\n        Try each allowed digit and add its possible continuations\n    Begin with the full length and target"
+      },
+      "walkthrough": "For two positions, digits 0 and 1, target 1: start at 0 and only 1 fits last.\nStart at 1 and only 0 fits last.\nAdd one completion from each branch and return 2.",
+      "pythonWalkthrough": "For two positions, digits 0 and 1, target 1: start at 0 and only 1 fits last.\nStart at 1 and only 0 fits last.\nAdd one completion from each branch and return 2.",
+      "explanation": "The base case accepts exactly the strings that fill every position and spend the required sum.",
+      "timeComplexity": "O(L × (S + D + 1) × D)",
+      "spaceComplexity": "O(L × (S + D + 1))",
+      "variables": {
+        "L": "Number of digit positions.",
+        "S": "Requested sum.",
+        "D": "Number of allowed digits (each between 0 and 9)."
+      },
+      "example": "digits = [0, 1]\nlength = 2\ntarget = 1\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          1
+        ],
+        2,
+        1
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          0,
+          1,
+          2
+        ],
+        4,
+        2
+      ],
+      "want": 10
+    }
+  ]
+}

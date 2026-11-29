@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Revisit the 4-dollar, one-type example. Show why reading the current row at 2 dollars now gives the correct score of 6.\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 6]\n```\n\n```text\nprice = 1\nvalue = 2\nbudget = 3\nOutput = [0, 2, 4, 6]\n```",
+  "solutions": [
+    {
+      "title": "Use a newly updated budget",
+      "intuition": "A forward scan deliberately reads a score that may already include this reusable type. That gives the current budget the option of buying one more copy.",
+      "approach": "Scan upward so each purchase can extend a row value already improved by this type.",
+      "hints": [
+        "Which earlier improvement should another reusable copy be able to extend?"
+      ],
+      "code": "function solve(price, value, budget) {\n    const row = Array(budget + 1).fill(0);\n    for (let cash = price; cash <= budget; cash++) {\n        row[cash] = Math.max(row[cash], row[cash - price] + value);\n    }\n    return row;\n}",
+      "pythonCode": "def solve(price, value, budget):\n    row = [0] * (budget + 1)\n    for cash in range(price, budget + 1):\n        row[cash] = max(row[cash], row[cash - price] + value)\n    return row",
+      "englishPseudocode": {
+        "javascript": "FUNCTION use a newly updated budget\n    Start every budget with zero points\n    Visit affordable budgets from lowest to highest\n        Use the best score at the remaining budget and add one more copy\n        Save the better of buying and keeping the current score\n    Return all scores",
+        "python": "FUNCTION use a newly updated budget\n    Start every budget with zero points\n    Visit affordable budgets from lowest to highest\n        Use the best score at the remaining budget and add one more copy\n        Save the better of buying and keeping the current score\n    Return all scores"
+      },
+      "walkthrough": "Price 2 and value 3: budgets 0 and 1 start at zero.\nAt 2, buying from 0 gives 3. At 3, buying from 1 also gives 3.\nAt 4, buying from the updated 2 gives 3 + 3 = 6, a legal second copy.\nReturn [0, 0, 3, 3, 6].",
+      "pythonWalkthrough": "Price 2 and value 3: budgets 0 and 1 start at zero.\nAt 2, buying from 0 gives 3. At 3, buying from 1 also gives 3.\nAt 4, buying from the updated 2 gives 3 + 3 = 6, a legal second copy.\nReturn [0, 0, 3, 3, 6].",
+      "explanation": "The same behavior that duplicated a one-copy purchase now models the unlimited supply correctly.",
+      "timeComplexity": "O(B + 1)",
+      "spaceComplexity": "O(B + 1)",
+      "variables": {
+        "B": "Largest budget in the row."
+      },
+      "example": "price = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        4
+      ],
+      "want": [
+        0,
+        0,
+        3,
+        3,
+        6
+      ]
+    },
+    {
+      "args": [
+        1,
+        2,
+        3
+      ],
+      "want": [
+        0,
+        2,
+        4,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A pays 5 for time 1 to 3 and B pays 8 for time 2 to 4. Return the best payment and name the chosen job.\n\npayA and payB are the nonnegative payments of two overlapping jobs. Prefer A on a tie and return [payment, name].\n\n**Examples**\n\n```text\npayA = 5\npayB = 8\nOutput = [8, \"B\"]\n```\n\n```text\npayA = 7\npayB = 7\nOutput = [7, \"A\"]\n```",
+  "solutions": [
+    {
+      "title": "Choose between overlapping jobs",
+      "intuition": "The two positive-paying jobs overlap, so the better individual payment is the entire answer.",
+      "approach": "Check overlap before comparing the two payments.",
+      "hints": [
+        "Can a schedule contain both of these jobs?"
+      ],
+      "code": "function solve(payA, payB) {\n    if (payB > payA) return [payB, \"B\"];\n    return [payA, \"A\"];\n}",
+      "pythonCode": "def solve(payA, payB):\n    if payB > payA:\n        return [payB, \"B\"]\n    return [payA, \"A\"]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose between overlapping jobs\n    If job B pays more, return its payment and name\n    Otherwise return job A’s payment and name, choosing A on a tie",
+        "python": "FUNCTION choose between overlapping jobs\n    If job B pays more, return its payment and name\n    Otherwise return job A’s payment and name, choosing A on a tie"
+      },
+      "walkthrough": "The jobs overlap from time 2 to 3.\nJob A pays 5; B pays 8.\nTaking both is illegal.\nReturn [8, \"B\"].",
+      "pythonWalkthrough": "The jobs overlap from time 2 to 3.\nJob A pays 5; B pays 8.\nTaking both is illegal.\nReturn [8, \"B\"].",
+      "explanation": "When both jobs use the same time, their payments cannot both be earned.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "payA = 5\npayB = 8\nOutput = [8, \"B\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        8
+      ],
+      "want": [
+        8,
+        "B"
+      ]
+    },
+    {
+      "args": [
+        7,
+        7
+      ],
+      "want": [
+        7,
+        "A"
+      ]
+    }
+  ]
+}

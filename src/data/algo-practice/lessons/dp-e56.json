@@ -1,0 +1,78 @@
+{
+  "descriptionMarkdown": "On a three-row grid, both robots advance one row per turn and may shift at most one column. Reuse the best continuation for the same row and pair of columns.\n\ngrid is a nonempty rectangular grid. The robots begin at the leftmost and rightmost columns of the first row. Both must reach the last row; their columns may coincide or cross.\n\n**Examples**\n\n```text\ngrid = [[1, 2], [3, 4], [5, 6]]\nOutput = 21\n```\n\n```text\ngrid = [[3], [2], [4]]\nOutput = 9\n```\n\n```text\ngrid = [[2, 0, 3]]\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Find the best two routes",
+      "intuition": "Once both columns and the row are known, every legal next pair and its reward is determined. Saving this answer removes repeated work after different paths reconverge.",
+      "approach": "Memoize a helper on row and both robot columns. Score the current landing, then compare all valid pairs of shifts into the next row.",
+      "hints": [
+        "For a fixed row and pair of columns, earlier rewards do not change the best remaining trip."
+      ],
+      "code": "function solve(grid) {\n    const rows = grid.length, cols = grid[0].length;\n    const memo = new Map();\n    function visit(r, a, b) {\n        const key = [r, a, b].join(\",\");\n        if (memo.has(key)) return memo.get(key);\n        let now = grid[r][a];\n        if (a !== b) now += grid[r][b];\n        let later = 0;\n        if (r + 1 < rows) {\n            later = -Infinity;\n            for (let x = Math.max(0, a - 1); x <= Math.min(cols - 1, a + 1); x++) {\n                for (let y = Math.max(0, b - 1); y <= Math.min(cols - 1, b + 1); y++) {\n                    later = Math.max(later, visit(r + 1, x, y));\n                }\n            }\n        }\n        memo.set(key, now + later);\n        return now + later;\n    }\n    return visit(0, 0, cols - 1);\n}",
+      "pythonCode": "def solve(grid):\n    from functools import cache\n    rows, cols = len(grid), len(grid[0])\n    @cache\n    def visit(r, a, b):\n        now = grid[r][a]\n        if a != b:\n            now += grid[r][b]\n        later = 0\n        if r + 1 < rows:\n            later = float('-inf')\n            for x in range(max(0, a - 1), min(cols, a + 2)):\n                for y in range(max(0, b - 1), min(cols, b + 2)):\n                    later = max(later, visit(r + 1, x, y))\n        return now + later\n    return visit(0, 0, cols - 1)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the best two routes\n    FUNCTION find the remaining reward from one row and two columns:\n        Reuse the saved total if this state has been solved\n        Collect both current cells, counting a shared cell once\n        At the final row there is no further reward\n        Otherwise try all legal pairs of shifts into the next row and keep the best continuation\n        Save and return the current reward plus that continuation\n    Start the robots at opposite ends of the top row and return their best total",
+        "python": "FUNCTION find the best two routes\n    FUNCTION find the remaining reward from one row and two columns:\n        Reuse the saved total if this state has been solved\n        Collect both current cells, counting a shared cell once\n        At the final row there is no further reward\n        Otherwise try all legal pairs of shifts into the next row and keep the best continuation\n        Save and return the current reward plus that continuation\n    Start the robots at opposite ends of the top row and return their best total"
+      },
+      "walkthrough": "Grid [[1,2],[3,4],[5,6]].\nOn the last row, column pairs (0,0),(0,1),(1,0),(1,1) give 5,11,11,6.\nFrom any middle-row pair each of those pairs is reachable, so the best continuation is 11.\nThe middle pairs collect 3,7,7,4, producing totals 14,18,18,15.\nFrom (0,1) at the top collect 1+2=3 and choose a continuation worth 18.\nReturn 21.",
+      "pythonWalkthrough": "Grid [[1,2],[3,4],[5,6]].\nOn the last row, column pairs (0,0),(0,1),(1,0),(1,1) give 5,11,11,6.\nFrom any middle-row pair each of those pairs is reachable, so the best continuation is 11.\nThe middle pairs collect 3,7,7,4, producing totals 14,18,18,15.\nFrom (0,1) at the top collect 1+2=3 and choose a continuation worth 18.\nReturn 21.",
+      "explanation": "A next column must stay within the board and within one position of its robot. The row always advances, so recursion eventually reaches the final row. One stored best total serves every route that reaches the same pair on the same row.",
+      "timeComplexity": "O(R × C²)",
+      "spaceComplexity": "O(R × C²)",
+      "variables": {
+        "R": "number of grid rows",
+        "C": "number of grid columns; each pair has at most nine successor pairs"
+      },
+      "example": "grid = [[1, 2], [3, 4], [5, 6]]\nOutput = 21"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "want": 21
+    },
+    {
+      "args": [
+        [
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "want": 9
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            0,
+            3
+          ]
+        ]
+      ],
+      "want": 5
+    }
+  ]
+}

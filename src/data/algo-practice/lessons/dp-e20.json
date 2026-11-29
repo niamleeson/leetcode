@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "Count positive integers from 8 through 32 that contain a zero in their usual spelling. Subtract the count through 7 from the count through 32.\n\nUse positive inclusive endpoints below one billion.\n\n**Examples**\n\n```text\nlow = 8\nhigh = 32\nOutput = 3\n```\n\n```text\nlow = 100\nhigh = 102\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Count a digit property in a range",
+      "intuition": "Count through each endpoint using the same bounded-prefix rule. Leading padding must never qualify as a zero in the number.",
+      "approach": "Count valid spellings through each endpoint using flags for a tight prefix, a started number, and a real zero.",
+      "hints": [
+        "How could you reuse a count that starts at one for a range starting at eight?"
+      ],
+      "code": "function solve(low, high) {\n    function through(limit) {\n        if (limit < 1) {\n            return 0;\n        }\n        let digits = String(limit);\n        const countMemo = new Map();\n        function count(i, tight, started, found) {\n            const key = JSON.stringify([i, tight, started, found]);\n            if (countMemo.has(key)) return countMemo.get(key);\n            if (i === digits.length) {\n                const answer = Number(started && found);\n                countMemo.set(key, answer);\n                return answer;\n            }\n            let cap = (tight ? Number(digits[i]) : 9);\n            let ways = 0;\n            for (let digit = 0; digit < cap + 1; digit++) {\n                ways += count(i + 1, tight && (digit === cap), started || (digit !== 0), found || (started && (digit === 0)));\n            }\n            const answer = ways;\n            countMemo.set(key, answer);\n            return answer;\n        }\n        return count(0, true, false, false);\n    }\n    return through(high) - through(low - 1);\n}",
+      "pythonCode": "from functools import cache\n\ndef solve(low, high):\n    def through(limit):\n        if limit < 1:\n            return 0\n        digits = str(limit)\n        @cache\n        def count(i, tight, started, found):\n            if i == len(digits):\n                return int(started and found)\n            cap = int(digits[i]) if tight else 9\n            ways = 0\n            for digit in range(cap + 1):\n                ways += count(i + 1, tight and digit == cap, started or digit != 0, found or (started and digit == 0))\n            return ways\n        return count(0, True, False, False)\n    return through(high) - through(low - 1)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count positive numbers containing zero in a range\n    Count qualifying spellings up through a limit\n        At each position try every digit the bound permits\n        Track whether the number has begun and whether a real zero has appeared\n        At the end count only positive numbers with a real zero\n        Reuse results for identical states\n    Subtract the count below the lower endpoint from the count through the upper endpoint",
+        "python": "FUNCTION count positive numbers containing zero in a range\n    Count qualifying spellings up through a limit\n        At each position try every digit the bound permits\n        Track whether the number has begun and whether a real zero has appeared\n        At the end count only positive numbers with a real zero\n        Reuse results for identical states\n    Subtract the count below the lower endpoint from the count through the upper endpoint"
+      },
+      "walkthrough": "Through 32, padded one-digit numbers contribute none.\n10, 20 and 30 each contain a real zero.\nThrough 7 the count is zero.\nReturn 3.",
+      "pythonWalkthrough": "Through 32, padded one-digit numbers contribute none.\n10, 20 and 30 each contain a real zero.\nThrough 7 the count is zero.\nReturn 3.",
+      "explanation": "The digit states distinguish true zeros from padding and subtraction removes every qualifying number below the requested interval.",
+      "timeComplexity": "O(10 × L)",
+      "spaceComplexity": "O(L)",
+      "variables": {
+        "L": "Number of digits in the upper endpoint."
+      },
+      "example": "low = 8\nhigh = 32\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        32
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        100,
+        102
+      ],
+      "want": 3
+    }
+  ]
+}

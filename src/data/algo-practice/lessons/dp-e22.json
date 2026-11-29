@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Flip an independent fair coin after the first. Find the probability of exactly one head by adding the two disjoint ways to get it.\n\n**Examples**\n\n```text\nfirst = 0.25\nsecond = 0.5\nOutput = 0.5\n```\n\n```text\nfirst = 0\nsecond = 1\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Add one more coin",
+      "intuition": "Exactly one head can occur in two mutually exclusive ways. Independence lets us multiply probabilities within each way.",
+      "approach": "Add the probabilities of heads then tails and tails then heads.",
+      "hints": [
+        "Which two orders give a single head?"
+      ],
+      "code": "function solve(first, second) {\n    return (first * (1 - second)) + ((1 - first) * second);\n}",
+      "pythonCode": "def solve(first, second):\n    return first * (1 - second) + (1 - first) * second",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the chance of exactly one head\n    Find the chance of heads then tails\n    Find the chance of tails then heads\n    Add those two chances",
+        "python": "FUNCTION find the chance of exactly one head\n    Find the chance of heads then tails\n    Find the chance of tails then heads\n    Add those two chances"
+      },
+      "walkthrough": "First coin heads, second tails: 0.25 × 0.5 = 0.125.\nFirst tails, second heads: 0.75 × 0.5 = 0.375.\nReturn 0.5.",
+      "pythonWalkthrough": "First coin heads, second tails: 0.25 × 0.5 = 0.125.\nFirst tails, second heads: 0.75 × 0.5 = 0.375.\nReturn 0.5.",
+      "explanation": "The two counted events cannot happen together, so adding their probabilities counts each outcome once.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = 0.25\nsecond = 0.5\nOutput = 0.5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0.25,
+        0.5
+      ],
+      "want": 0.5
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "want": 1
+    }
+  ]
+}

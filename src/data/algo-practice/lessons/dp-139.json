@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Give 1 through 26 their usual letter mapping. At the start of “27”, identify the legal next token. Repeat for “12”.\n\ndigits contains decimal digits. Return legal first tokens as strings, shorter first.\n\n**Examples**\n\n```text\ndigits = \"27\"\nOutput = [\"2\"]\n```\n\n```text\ndigits = \"12\"\nOutput = [\"1\", \"12\"]\n```\n\n```text\ndigits = \"06\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Decode a digit or a pair",
+      "intuition": "Codes are the decimal spellings of 1 through 26. A nonzero first digit makes a valid single token, and only some two-digit prefixes also fit.",
+      "approach": "Extract a one-digit choice first, then examine the first two digits together when available.",
+      "hints": [
+        "What is the largest legal two-digit token?"
+      ],
+      "code": "function solve(digits) {\n    let tokens = [];\n    if (digits.length === 0 || digits[0] === \"0\") {\n        return tokens;\n    }\n    tokens.push(digits[0]);\n    if (digits.length >= 2 && Number(digits.slice(0, 2)) <= 26) {\n        tokens.push(digits.slice(0, 2));\n    }\n    return tokens;\n}",
+      "pythonCode": "def solve(digits):\n    tokens = []\n    if len(digits) == 0 or digits[0] == \"0\":\n        return tokens\n    tokens.append(digits[0])\n    if len(digits) >= 2 and int(digits[:2]) <= 26:\n        tokens.append(digits[:2])\n    return tokens",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list legal first numeric tokens\n    If no digit remains or the first digit is zero, return no choices\n    Record the first digit as a token\n    When two digits remain and the pair is at most twenty-six, also record that pair\n    Return the tokens",
+        "python": "FUNCTION list legal first numeric tokens\n    If no digit remains or the first digit is zero, return no choices\n    Record the first digit as a token\n    When two digits remain and the pair is at most twenty-six, also record that pair\n    Return the tokens"
+      },
+      "walkthrough": "1. Read 2 at the start of 27. It is a valid one-digit code.\n2. The pair 27 exceeds 26 and cannot be used.\n3. Return [\"2\"].",
+      "pythonWalkthrough": "1. Read 2 at the start of 27. It is a valid one-digit code.\n2. The pair 27 exceeds 26 and cannot be used.\n3. Return [\"2\"].",
+      "explanation": "Returning strings preserves the token boundaries that leave different suffixes, which makes them usable as the next counting choices.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "digits = \"27\"\nOutput = [\"2\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "27"
+      ],
+      "want": [
+        "2"
+      ]
+    },
+    {
+      "args": [
+        "12"
+      ],
+      "want": [
+        "1",
+        "12"
+      ]
+    },
+    {
+      "args": [
+        "06"
+      ],
+      "want": []
+    }
+  ]
+}

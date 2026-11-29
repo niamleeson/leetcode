@@ -1,0 +1,98 @@
+{
+  "descriptionMarkdown": "For four people, compute the remainder scores yourself. Always place the first unassigned person in the next group so each partition is counted once.\n\nSupply a symmetric pair-score matrix for up to 14 people. Singletons score zero.\n\n**Examples**\n\n```text\nscores = [[0, 4], [4, 0]]\nOutput = 4\n```\n\n```text\nscores = [[0, -1, 3], [-1, 0, -2], [3, -2, 0]]\nOutput = 3\n```\n\n```text\nscores = [[0, 4, -2, -2], [4, 0, -2, -2], [-2, -2, 0, 6], [-2, -2, 6, 0]]\nOutput = 10\n```",
+  "solutions": [
+    {
+      "title": "Partition the whole set",
+      "intuition": "Anchor the first waiting person in the next group. Once a group is chosen, the remaining people form a smaller independent problem.",
+      "approach": "Precompute group scores, then optimize each waiting set over subgroups containing its anchor.",
+      "hints": [
+        "Which group must contain the first person who still needs assigning?"
+      ],
+      "code": "function solve(scores) {\n    let n = scores.length;\n    let size = 1 << n;\n    let value = Array(size).fill(0);\n    for (let mask = 1; mask < size; mask++) {\n        for (let i = 0; i < n; i++) {\n            if (mask & (1 << i)) {\n                for (let j = i + 1; j < n; j++) {\n                    if (mask & (1 << j)) {\n                        value[mask] += scores[i][j];\n                    }\n                }\n            }\n        }\n    }\n    let best = Array(size).fill(0);\n    for (let mask = 1; mask < size; mask++) {\n        let first = mask & -mask;\n        let group = mask;\n        while (group) {\n            if (group & first) {\n                let rest = mask ^ group;\n                best[mask] = Math.max(best[mask], value[group] + best[rest]);\n            }\n            group = (group - 1) & mask;\n        }\n    }\n    return best[size - 1];\n}",
+      "pythonCode": "def solve(scores):\n    n = len(scores)\n    size = 1 << n\n    value = [0] * size\n    for mask in range(1, size):\n        for i in range(n):\n            if mask & (1 << i):\n                for j in range(i + 1, n):\n                    if mask & (1 << j):\n                        value[mask] += scores[i][j]\n    best = [0] * size\n    for mask in range(1, size):\n        first = mask & -mask\n        group = mask\n        while group:\n            if group & first:\n                rest = mask ^ group\n                best[mask] = max(best[mask], value[group] + best[rest])\n            group = (group - 1) & mask\n    return best[size - 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION maximize the score of a partition\n    For every possible group, sum the scores of its distinct pairs\n    Process waiting sets from small masks to large masks\n        Choose the first waiting person as an anchor\n        Enumerate subgroups and keep those containing the anchor\n        Add the subgroup score to the best remaining score\n        Keep the highest total for this waiting set\n    Return the total for everyone",
+        "python": "FUNCTION maximize the score of a partition\n    For every possible group, sum the scores of its distinct pairs\n    Process waiting sets from small masks to large masks\n        Choose the first waiting person as an anchor\n        Enumerate subgroups and keep those containing the anchor\n        Add the subgroup score to the best remaining score\n        Keep the highest total for this waiting set\n    Return the total for everyone"
+      },
+      "walkthrough": "With two people, each singleton group scores zero.\nWaiting set {A,B}: choosing {A} leaves B, total 0.\nChoosing {A,B} gains 4 and leaves nobody.\nReturn 4.",
+      "pythonWalkthrough": "With two people, each singleton group scores zero.\nWaiting set {A,B}: choosing {A} leaves B, total 0.\nChoosing {A,B} gains 4 and leaves nobody.\nReturn 4.",
+      "explanation": "Removing a nonempty group makes a smaller mask. All its best scores are ready by the time the larger mask needs them.",
+      "timeComplexity": "O(N² × 2^N + 3^N)",
+      "spaceComplexity": "O(2^N)",
+      "variables": {
+        "N": "Number of people, at most 14."
+      },
+      "example": "scores = [[0, 4], [4, 0]]\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            -1,
+            3
+          ],
+          [
+            -1,
+            0,
+            -2
+          ],
+          [
+            3,
+            -2,
+            0
+          ]
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            4,
+            -2,
+            -2
+          ],
+          [
+            4,
+            0,
+            -2,
+            -2
+          ],
+          [
+            -2,
+            -2,
+            0,
+            6
+          ],
+          [
+            -2,
+            -2,
+            6,
+            0
+          ]
+        ]
+      ],
+      "want": 10
+    }
+  ]
+}

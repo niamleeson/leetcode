@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Apply those end choices to all ranges, shortest first. For “abca”, return three.\n\n**Examples**\n\n```text\ntext = \"abca\"\nOutput = 3\n```\n\n```text\ntext = \"aa\"\nOutput = 2\n```\n\n```text\ntext = \"\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Longest palindromic subsequence",
+      "intuition": "The two end choices require only shorter ranges. Initial zero entries below the diagonal represent the empty inside of adjacent equal letters.",
+      "approach": "Give singleton ranges length one, then build larger intervals from the equal-end and different-end choices.",
+      "hints": [
+        "In what order will both drop-an-end answers be ready?"
+      ],
+      "code": "function solve(text) {\n    let n = text.length;\n    if (n === 0) {\n        return 0;\n    }\n    let dp = Array.from({ length: n }, () => Array(n).fill(0));\n    for (let i = 0; i < n; i++) {\n        dp[i][i] = 1;\n    }\n    for (let size = 2; size < n + 1; size++) {\n        for (let lo = 0; lo < (n - size) + 1; lo++) {\n            let hi = (lo + size) - 1;\n            if (text[lo] === text[hi]) {\n                dp[lo][hi] = dp[lo + 1][hi - 1] + 2;\n            } else {\n                dp[lo][hi] = Math.max(dp[lo + 1][hi], dp[lo][hi - 1]);\n            }\n        }\n    }\n    return dp[0].at(-1);\n}",
+      "pythonCode": "def solve(text):\n    n = len(text)\n    if n == 0:\n        return 0\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n):\n        dp[i][i] = 1\n    for size in range(2, n + 1):\n        for lo in range(n - size + 1):\n            hi = lo + size - 1\n            if text[lo] == text[hi]:\n                dp[lo][hi] = dp[lo+1][hi-1] + 2\n            else:\n                dp[lo][hi] = max(dp[lo+1][hi], dp[lo][hi-1])\n    return dp[0][-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the longest palindromic subsequence\n    Return zero for an empty word\n    Give each singleton a length of one\n    Visit longer ranges in increasing size:\n        When the ends match, add both to the best inner length\n        When they differ, keep the better length after dropping one end\n    Return the full range’s best length",
+        "python": "FUNCTION find the longest palindromic subsequence\n    Return zero for an empty word\n    Give each singleton a length of one\n    Visit longer ranges in increasing size:\n        When the ends match, add both to the best inner length\n        When they differ, keep the better length after dropping one end\n    Return the full range’s best length"
+      },
+      "walkthrough": "1. For abca all singleton lengths are 1.\n2. The pairs ab, bc and ca each have best length 1.\n3. The length-three ranges abc and bca also have length 1.\n4. For abca both a endpoints match, so add 2 to the inner length 1. Return 3.",
+      "pythonWalkthrough": "1. For abca all singleton lengths are 1.\n2. The pairs ab, bc and ca each have best length 1.\n3. The length-three ranges abc and bca also have length 1.\n4. For abca both a endpoints match, so add 2 to the inner length 1. Return 3.",
+      "explanation": "A range containing two equal neighbors has an empty inside with length zero. Adding both endpoints gives its correct length of two.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N²)",
+      "variables": {
+        "N": "Number of letters in the word."
+      },
+      "example": "text = \"abca\"\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "abca"
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "aa"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": 0
+    }
+  ]
+}

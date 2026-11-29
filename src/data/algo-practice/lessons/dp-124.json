@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Go back to the common subsequence in “abc” and “ac”. Count deletions from both words needed to leave the longest shared sequence.\n\n**Examples**\n\n```text\na = \"abc\"\nb = \"ac\"\nOutput = 1\n```\n\n```text\na = \"a\"\nb = \"b\"\nOutput = 2\n```\n\n```text\na = \"\"\nb = \"ab\"\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Delete letters from both words",
+      "intuition": "The remaining words after deletion must form a common subsequence. Keeping the longest such subsequence minimizes how many letters get deleted.",
+      "approach": "Compute the longest shared subsequence length, then count the unused letters from each word.",
+      "hints": [
+        "How many letters from each word survive in the sequence both can keep?"
+      ],
+      "code": "function solve(a, b) {\n    let m = a.length;\n    let n = b.length;\n    let dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));\n    for (let i = 1; i < m + 1; i++) {\n        for (let j = 1; j < n + 1; j++) {\n            if (a[i - 1] === b[j - 1]) {\n                dp[i][j] = dp[i - 1][j - 1] + 1;\n            } else {\n                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    let keep = dp[m][n];\n    return (m - keep) + (n - keep);\n}",
+      "pythonCode": "def solve(a, b):\n    m = len(a)\n    n = len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i-1] == b[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n\n    keep = dp[m][n]\n    return (m - keep) + (n - keep)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count deletions needed to leave the same word\n    Start empty prefixes with a common length of zero\n    For each nonempty prefix of the first word:\n        Compare its last letter with the last letter of each second-word prefix\n        On a match, extend the diagonal answer by one\n        On a mismatch, keep the better answer from dropping one final letter\n    Keep that longest shared length in each word\n    Return the number of unused letters across both words",
+        "python": "FUNCTION count deletions needed to leave the same word\n    Start empty prefixes with a common length of zero\n    For each nonempty prefix of the first word:\n        Compare its last letter with the last letter of each second-word prefix\n        On a match, extend the diagonal answer by one\n        On a mismatch, keep the better answer from dropping one final letter\n    Keep that longest shared length in each word\n    Return the number of unused letters across both words"
+      },
+      "walkthrough": "1. For empty prefixes the first row is [0,0,0].\n2. Using a against the prefixes of ac gives [0,1,1].\n3. Using ab gives [0,1,1]; b adds no match.\n4. Using abc gives [0,1,2]; c extends the earlier a.\n5. Keep 2 matched letters in each word. Delete 1 from abc and 0 from ac.\n6. Return 1.",
+      "pythonWalkthrough": "1. For empty prefixes the first row is [0,0,0].\n2. Using a against the prefixes of ac gives [0,1,1].\n3. Using ab gives [0,1,1]; b adds no match.\n4. Using abc gives [0,1,2]; c extends the earlier a.\n5. Keep 2 matched letters in each word. Delete 1 from abc and 0 from ac.\n6. Return 1.",
+      "explanation": "Deleting letters preserves order. Every word that can remain in both inputs is a common subsequence, so retaining the longest one minimizes deletions.",
+      "timeComplexity": "O((M + 1) × (N + 1))",
+      "spaceComplexity": "O((M + 1) × (N + 1))",
+      "variables": {
+        "M": "Length of the first word.",
+        "N": "Length of the second word."
+      },
+      "example": "a = \"abc\"\nb = \"ac\"\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "abc",
+        "ac"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "a",
+        "b"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "",
+        "ab"
+      ],
+      "want": 2
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Run the same problem on [-5, -2, -7]. Choose the starting best so the answer is -2.\n\nThe input array contains at least one integer.\n\n**Examples**\n\n```text\nnums = [-5, -2, -7]\nOutput = -2\n```\n\n```text\nnums = [-4]\nOutput = -4\n```\n\n```text\nnums = [0, -2]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Require a nonempty answer",
+      "intuition": "The result must contain at least one value. Seeding both totals with the first actual value keeps an all-negative input from incorrectly returning zero.",
+      "approach": "Use the first number to initialize both totals, then apply the same extend-or-restart rule to each following number.",
+      "hints": [
+        "What actual input value would justify starting the best total at zero?"
+      ],
+      "code": "function solve(nums) {\n    let ending = nums[0];\n    let best = ending;\n    for (let i = 1; i < nums.length; i++) {\n        ending = Math.max(nums[i], ending + nums[i]);\n        best = Math.max(best, ending);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(nums):\n    ending = nums[0]\n    best = ending\n    for i in range(1, len(nums)):\n        ending = max(nums[i], ending + nums[i])\n        best = max(best, ending)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the maximum nonempty stretch\n    Start both totals from the first actual number\n    For each later value:\n        Keep the better of starting here or continuing the preceding stretch\n        Save an improvement over the best nonempty stretch\n    Return the best sum",
+        "python": "FUNCTION find the maximum nonempty stretch\n    Start both totals from the first actual number\n    For each later value:\n        Keep the better of starting here or continuing the preceding stretch\n        Save an improvement over the best nonempty stretch\n    Return the best sum"
+      },
+      "walkthrough": "1. Start at -5. Both totals are -5.\n2. At -2 compare -2 and -7. The ending sum and best become -2.\n3. At -7 compare -7 and -9. The ending sum is -7 and best stays -2.\n4. Return -2.",
+      "pythonWalkthrough": "1. Start at -5. Both totals are -5.\n2. At -2 compare -2 and -7. The ending sum and best become -2.\n3. At -7 compare -7 and -9. The ending sum is -7 and best stays -2.\n4. Return -2.",
+      "explanation": "A nonempty stretch on an all-negative input has a negative sum. Starting at a real element ensures every saved candidate is a legal answer.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of input values."
+      },
+      "example": "nums = [-5, -2, -7]\nOutput = -2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          -5,
+          -2,
+          -7
+        ]
+      ],
+      "want": -2
+    },
+    {
+      "args": [
+        [
+          -4
+        ]
+      ],
+      "want": -4
+    },
+    {
+      "args": [
+        [
+          0,
+          -2
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "descriptionMarkdown": "Each book has a positive price and may be chosen once. Use the voucher exactly and return a selection with the most pages. Report when exact spending is impossible.\n\nEach book is [positive integer price, nonnegative page count]. Return zero-based book indices in ascending order. Skip a later book on a tie. Return null or None for an impossible exact spend.\n\n**Examples**\n\n```text\nbooks = [[2, 3], [3, 5], [5, 7]]\nlimit = 5\nOutput = [0, 1]\n```\n\n```text\nbooks = [[2, 5], [4, 6]]\nlimit = 3\nOutput = null\n```\n\n```text\nbooks = []\nlimit = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Bookstore voucher",
+      "intuition": "The first row distinguishes a valid empty selection at cost zero from an impossible positive spend. Every take reads the preceding book row, so each book is available once.",
+      "approach": "Keep exact-spending answers and recover the selected books from the winning decisions.",
+      "hints": [
+        "What does an empty selection mean for an exact positive cost?"
+      ],
+      "code": "function solve(books, limit) {\n    const best = Array.from({length: books.length + 1}, () => Array(limit + 1).fill(-Infinity));\n    best[0][0] = 0;\n    for (let i = 0; i < books.length; i++) {\n        const [price, pages] = books[i];\n        for (let c = 0; c <= limit; c++) {\n            best[i + 1][c] = best[i][c];\n            if (price <= c) {\n                const take = pages + best[i][c - price];\n                best[i + 1][c] = Math.max(best[i + 1][c], take);\n            }\n        }\n    }\n    if (best[books.length][limit] === -Infinity) return null;\n    const picked = [];\n    let c = limit;\n    for (let i = books.length; i > 0; i--) {\n        if (best[i][c] > best[i - 1][c]) {\n            picked.push(i - 1);\n            c -= books[i - 1][0];\n        }\n    }\n    return picked.reverse();\n}",
+      "pythonCode": "def solve(books, limit):\n    best = [[float('-inf')] * (limit + 1) for _ in range(len(books) + 1)]\n    best[0][0] = 0\n    for i, (price, pages) in enumerate(books):\n        for c in range(limit + 1):\n            best[i + 1][c] = best[i][c]\n            if price <= c:\n                take = pages + best[i][c - price]\n                best[i + 1][c] = max(best[i + 1][c], take)\n    if best[-1][limit] == float('-inf'):\n        return None\n    picked = []\n    c = limit\n    for i in range(len(books), 0, -1):\n        if best[i][c] > best[i - 1][c]:\n            picked.append(i - 1)\n            c -= books[i - 1][0]\n    return picked[::-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION bookstore voucher\n    With no books, only spending zero is possible; mark positive exact spends unreachable\n    For each book:\n        For each budget or spending total:\n            Keep the previous row’s value for skipping\n            If the price fits, compare taking its pages plus the previous row’s answer for the remaining money\n            Store the higher score\n    If the exact target is unreachable, return no selection\n    Walk through the books in reverse:\n        If skipping would make the saved score worse, record this book and deduct its price\n    Return the chosen indices in their original order",
+        "python": "FUNCTION bookstore voucher\n    With no books, only spending zero is possible; mark positive exact spends unreachable\n    For each book:\n        For each budget or spending total:\n            Keep the previous row’s value for skipping\n            If the price fits, compare taking its pages plus the previous row’s answer for the remaining money\n            Store the higher score\n    If the exact target is unreachable, return no selection\n    Walk through the books in reverse:\n        If skipping would make the saved score worse, record this book and deduct its price\n    Return the chosen indices in their original order"
+      },
+      "walkthrough": "Books [price,pages] are [[2,3],[3,5],[5,7]], voucher 5.\nInitially only spend 0 has score 0.\nAfter book 0, spend 2 earns 3.\nBook 1 adds spend 3 for 5 pages and spend 5 for 8.\nBook 2 alone earns 7 at spend 5; keep 8.\nReconstruct: skip book 2, take book 1 and reduce 5 to 2, then take book 0.\nReturn indices [0,1].",
+      "pythonWalkthrough": "Books [price,pages] are [[2,3],[3,5],[5,7]], voucher 5.\nInitially only spend 0 has score 0.\nAfter book 0, spend 2 earns 3.\nBook 1 adds spend 3 for 5 pages and spend 5 for 8.\nBook 2 alone earns 7 at spend 5; keep 8.\nReconstruct: skip book 2, take book 1 and reduce 5 to 2, then take book 0.\nReturn indices [0,1].",
+      "explanation": "An unreachable remainder cannot support a purchase even if its numeric budget is nonnegative.",
+      "timeComplexity": "O(N × (B + 1))",
+      "spaceComplexity": "O((N + 1) × (B + 1))",
+      "variables": {
+        "N": "number of available books",
+        "B": "voucher value in whole dollars"
+      },
+      "example": "books = [[2, 3], [3, 5], [5, 7]]\nlimit = 5\nOutput = [0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        5
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        3
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": []
+    }
+  ]
+}

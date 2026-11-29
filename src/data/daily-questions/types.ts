@@ -10,7 +10,7 @@ export interface DailySavedSolution {
   englishPseudocode: { javascript: string; python?: string };
   explanation: string;
   timeComplexity: string;
-  timeComplexityBreakdown: TimeComplexityBreakdown;
+  timeComplexityBreakdown?: TimeComplexityBreakdown;
   spaceComplexity: string;
   variables: Record<string, string>;
   example: string;

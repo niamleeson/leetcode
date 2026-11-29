@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Given three independent coins with specified head probabilities, return the probability of each possible number of heads.\n\n**Examples**\n\n```text\ncoins = [0.5, 0.5]\nOutput = [0.25, 0.5, 0.25]\n```\n\n```text\ncoins = [0.5, 1, 0]\nOutput = [0, 0.5, 0.5, 0]\n```",
+  "solutions": [
+    {
+      "title": "Count heads after several flips",
+      "intuition": "Each previous outcome splits into a tail branch with the same head count and a head branch with one more.",
+      "approach": "Distribute the old probability mass into a new row for each coin.",
+      "hints": [
+        "Can a state with two heads send probability to a state with one head on the next toss?"
+      ],
+      "code": "function solve(coins) {\n    let probs = [1];\n    for (const p of coins) {\n        let updated = Array(probs.length + 1).fill(0);\n        for (let heads = 0; heads < probs.length; heads++) {\n            updated[heads] += probs[heads] * (1 - p);\n            updated[heads + 1] += probs[heads] * p;\n        }\n        probs = updated;\n    }\n    return probs;\n}",
+      "pythonCode": "def solve(coins):\n    probs = [1]\n    for p in coins:\n        updated = [0] * (len(probs) + 1)\n        for heads in range(len(probs)):\n            updated[heads] += probs[heads] * (1 - p)\n            updated[heads + 1] += probs[heads] * p\n        probs = updated\n    return probs",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build the distribution of head counts\n    Begin with certainty of zero heads before any toss\n    For each independent coin:\n        Start an empty distribution with room for one extra head\n        For each old head count, send its tail probability to the same count and its head probability to the next count\n        Use the new distribution for the next flip\n    Return every head-count probability",
+        "python": "FUNCTION build the distribution of head counts\n    Begin with certainty of zero heads before any toss\n    For each independent coin:\n        Start an empty distribution with room for one extra head\n        For each old head count, send its tail probability to the same count and its head probability to the next count\n        Use the new distribution for the next flip\n    Return every head-count probability"
+      },
+      "walkthrough": "Start [1].\nAfter the first fair coin: [0.5, 0.5].\nFor the second, zero heads sends 0.25 to zero and 0.25 to one.\nOne head sends 0.25 to one and 0.25 to two.\nReturn [0.25, 0.5, 0.25].",
+      "pythonWalkthrough": "Start [1].\nAfter the first fair coin: [0.5, 0.5].\nFor the second, zero heads sends 0.25 to zero and 0.25 to one.\nOne head sends 0.25 to one and 0.25 to two.\nReturn [0.25, 0.5, 0.25].",
+      "explanation": "A separate row makes each coin contribute exactly one toss. The sum of the new row remains one.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of independent coins."
+      },
+      "example": "coins = [0.5, 0.5]\nOutput = [0.25, 0.5, 0.25]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "want": [
+        0.25,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "args": [
+        [
+          0.5,
+          1,
+          0
+        ]
+      ],
+      "want": [
+        0,
+        0.5,
+        0.5,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "Cover a two-row, one-column board with dominoes. List the legal tilings.\n\nThe board is one column wide. Return a list of tilings. Each tiling is a list of [upper row, lower row] dominoes using zero-based rows.\n\n**Examples**\n\n```text\nheight = 2\nOutput = [[[0, 1]]]\n```\n\n```text\nheight = 1\nOutput = []\n```\n\n```text\nheight = 4\nOutput = [[[0, 1], [2, 3]]]\n```",
+  "solutions": [
+    {
+      "title": "Cover one column",
+      "intuition": "In a board one column wide, each domino must stand vertically. The first empty cell must pair with the one underneath it.",
+      "approach": "Start at the top of the single column and place each vertical domino on the next two unfilled cells. Record each placement by row number.",
+      "hints": [
+        "What other direction could a domino point in a one-column board?"
+      ],
+      "code": "function solve(height) {\n    if (height % 2 !== 0) return [];\n    const tiling = [];\n    for (let row = 0; row < height; row += 2) {\n        tiling.push([row, row + 1]);\n    }\n    return [tiling];\n}",
+      "pythonCode": "def solve(height):\n    if height % 2:\n        return []\n    tiling = []\n    for row in range(0, height, 2):\n        tiling.append([row, row + 1])\n    return [tiling]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION cover one column\n    If the column contains an odd number of cells, return no tilings\n    Starting at the top, pair each two successive rows with a vertical domino\n    Return the single completed tiling",
+        "python": "FUNCTION cover one column\n    If the column contains an odd number of cells, return no tilings\n    Starting at the top, pair each two successive rows with a vertical domino\n    Return the single completed tiling"
+      },
+      "walkthrough": "Height 2 gives rows 0 and 1.\nThe domino covers [0,1].\nBoth cells are now full.\nThere is one tiling, containing this one domino.\nReturn [[[0,1]]].",
+      "pythonWalkthrough": "Height 2 gives rows 0 and 1.\nThe domino covers [0,1].\nBoth cells are now full.\nThere is one tiling, containing this one domino.\nReturn [[[0,1]]].",
+      "explanation": "Every placement is forced. An odd last cell has no partner, so an odd-height column has zero tilings; an even-height column yields exactly one placement list.",
+      "timeComplexity": "O(H)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "H": "height of the column"
+      },
+      "example": "height = 2\nOutput = [[[0, 1]]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2
+      ],
+      "want": [
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        4
+      ],
+      "want": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ]
+    }
+  ]
+}

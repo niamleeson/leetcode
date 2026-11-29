@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Return the start and end positions of a maximum-sum stretch. On [4, -8, 3, 2], the winning values are [3, 2], at zero-based positions 2 and 3.\n\nReturn zero-based inclusive positions in a nonempty array. Keep the first strict improvement on a tie.\n\n**Examples**\n\n```text\nnums = [4, -8, 3, 2]\nOutput = [2, 3]\n```\n\n```text\nnums = [-3, -1]\nOutput = [1, 1]\n```\n\n```text\nnums = [3, -3, 3]\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Return the winning stretch",
+      "intuition": "A negative prefix only lowers the next sum. Reset the candidate start when that happens. Copy the candidate bounds only when they beat the best.",
+      "approach": "Update the candidate start whenever a negative running stretch is discarded. Copy its endpoints when the total breaks the record.",
+      "hints": [
+        "At what moment does a new candidate start replace the previous one?"
+      ],
+      "code": "function solve(nums) {\n    let ending = nums[0];\n    let best = ending;\n    let start = 0;\n    let lo = 0;\n    let hi = 0;\n    for (let i = 1; i < nums.length; i++) {\n        if (ending < 0) {\n            start = i;\n            ending = nums[i];\n        } else {\n            ending += nums[i];\n        }\n        if (ending > best) {\n            best = ending;\n            lo = start;\n            hi = i;\n        }\n    }\n    return [lo, hi];\n}",
+      "pythonCode": "def solve(nums):\n    ending = nums[0]\n    best = ending\n    start = 0\n    lo = 0\n    hi = 0\n    for i in range(1, len(nums)):\n        if ending < 0:\n            start = i\n            ending = nums[i]\n        else:\n            ending += nums[i]\n        if ending > best:\n            best = ending\n            lo = start\n            hi = i\n    return [lo, hi]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION return the inclusive endpoints of a maximum-sum stretch\n    Start both stretches at the first value\n    For each later position:\n        If the preceding ending sum is negative, start here\n        Otherwise extend the current stretch\n        When this sum beats the record, save both endpoints\n    Return the saved positions",
+        "python": "FUNCTION return the inclusive endpoints of a maximum-sum stretch\n    Start both stretches at the first value\n    For each later position:\n        If the preceding ending sum is negative, start here\n        Otherwise extend the current stretch\n        When this sum beats the record, save both endpoints\n    Return the saved positions"
+      },
+      "walkthrough": "1. Start at 4 with best bounds [0,0].\n2. At -8 extend to -4, keeping the best.\n3. Before 3 the ending sum is negative, so restart at index 2 with sum 3.\n4. Extend to 2 at index 3, reaching sum 5 and saving [2,3].\n5. Return [2,3].",
+      "pythonWalkthrough": "1. Start at 4 with best bounds [0,0].\n2. At -8 extend to -4, keeping the best.\n3. Before 3 the ending sum is negative, so restart at index 2 with sum 3.\n4. Extend to 2 at index 3, reaching sum 5 and saving [2,3].\n5. Return [2,3].",
+      "explanation": "Candidate bounds may change later even if the winning bounds stay fixed. Separate bounds let the scan return the correct earlier stretch.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of input values."
+      },
+      "example": "nums = [4, -8, 3, 2]\nOutput = [2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          -8,
+          3,
+          2
+        ]
+      ],
+      "want": [
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          -3,
+          -1
+        ]
+      ],
+      "want": [
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          -3,
+          3
+        ]
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

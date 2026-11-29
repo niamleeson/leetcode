@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Draw the calls for four stairs. Mark the two branches that both ask how many routes finish from two stairs away.\n\n**Examples**\n\n```text\nstairs = 4\ntarget = 2\nOutput = 2\n```\n\n```text\nstairs = 4\ntarget = 4\nOutput = 1\n```\n\n```text\nstairs = 3\ntarget = 5\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Spot the repeated call",
+      "intuition": "Each path to the target distance is one visit in ordinary recursive counting. Once a branch passes that distance, it can never come back up to it.",
+      "approach": "Count a visit at the selected distance and prune branches that already went past it.",
+      "hints": [
+        "Can a descending branch reach a larger distance again?"
+      ],
+      "code": "function solve(stairs, target) {\n    function visits(left) {\n        if (left === target) {\n            return 1;\n        }\n        if (left < target) {\n            return 0;\n        }\n        let count = visits(left - 1);\n        if (left >= 2) {\n            count += visits(left - 2);\n        }\n        return count;\n    }\n    return visits(stairs);\n}",
+      "pythonCode": "def solve(stairs, target):\n    def visits(left):\n        if left == target:\n            return 1\n        if left < target:\n            return 0\n        count = visits(left - 1)\n        if left >= 2:\n            count += visits(left - 2)\n        return count\n    return visits(stairs)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION spot the repeated call\n    FUNCTION count visits from a remaining distance\n        If this distance is the target, count this visit once\n        If already below the target, count zero\n        Count visits after a single step\n        If a double step fits, add visits after that move\n        Return the total\n    Return the visits from the original distance",
+        "python": "FUNCTION spot the repeated call\n    FUNCTION count visits from a remaining distance\n        If this distance is the target, count this visit once\n        If already below the target, count zero\n        Count visits after a single step\n        If a double step fits, add visits after that move\n        Return the total\n    Return the visits from the original distance"
+      },
+      "walkthrough": "At 4, explore the one-step branch to 3.\nAt 3, the branch to 2 counts one visit. The branch to 1 has passed 2 and counts zero.\nBack at 4, its double step lands directly at 2 and counts one visit.\nReturn 1 + 1 = 2 visits.",
+      "pythonWalkthrough": "At 4, explore the one-step branch to 3.\nAt 3, the branch to 2 counts one visit. The branch to 1 has passed 2 and counts zero.\nBack at 4, its double step lands directly at 2 and counts one visit.\nReturn 1 + 1 = 2 visits.",
+      "explanation": "Two different prefixes may reach the same unfinished staircase. Each prefix creates its own call in plain DFS.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Starting distance in stairs."
+      },
+      "example": "stairs = 4\ntarget = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3,
+        5
+      ],
+      "want": 0
+    }
+  ]
+}

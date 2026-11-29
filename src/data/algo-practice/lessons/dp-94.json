@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Extend the toll grid to three rows. For each square, save its toll plus the cheaper cost of reaching it from above or left.\n\nUse a nonempty rectangular grid of nonnegative tolls. Moves are right or down, and every visited cell is charged.\n\n**Examples**\n\n```text\ngrid = [[1, 4], [2, 1], [5, 1]]\nOutput = 5\n```\n\n```text\ngrid = [[7]]\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Find the cheapest route cost",
+      "intuition": "Every path to a cell pays the same final toll. Among paths entering it, only the cheapest predecessor cost matters.",
+      "approach": "Record the cost of arriving at each square, using the only predecessor on a border and the cheaper predecessor in the interior.",
+      "hints": [
+        "After adding the current toll, does the cheaper predecessor stay cheaper?"
+      ],
+      "code": "function solve(grid) {\n    let rows = grid.length;\n    let cols = grid[0].length;\n    let cost = Array.from({ length: rows }, () => Array(cols).fill(0));\n    for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n            if (r === 0 && c === 0) {\n                cost[r][c] = grid[r][c];\n            } else {\n                if (r === 0) {\n                    cost[r][c] = grid[r][c] + cost[r][c - 1];\n                } else {\n                    if (c === 0) {\n                        cost[r][c] = grid[r][c] + cost[r - 1][c];\n                    } else {\n                        cost[r][c] = grid[r][c] + Math.min(cost[r - 1][c], cost[r][c - 1]);\n                    }\n                }\n            }\n        }\n    }\n    return cost.at(-1).at(-1);\n}",
+      "pythonCode": "def solve(grid):\n    rows = len(grid)\n    cols = len(grid[0])\n    cost = [[0] * cols for _ in range(rows)]\n    for r in range(rows):\n        for c in range(cols):\n            if r == 0 and c == 0:\n                cost[r][c] = grid[r][c]\n            elif r == 0:\n                cost[r][c] = grid[r][c] + cost[r][c-1]\n            elif c == 0:\n                cost[r][c] = grid[r][c] + cost[r-1][c]\n            else:\n                cost[r][c] = grid[r][c] + min(cost[r-1][c], cost[r][c-1])\n    return cost[-1][-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the minimum toll to reach the destination\n    Visit every cell from top left to bottom right:\n        At the start, pay its toll\n        On an edge, extend the only possible predecessor\n        Inside the grid, extend the cheaper of the paths from above and the left\n    Return the cost stored at the destination",
+        "python": "FUNCTION find the minimum toll to reach the destination\n    Visit every cell from top left to bottom right:\n        At the start, pay its toll\n        On an edge, extend the only possible predecessor\n        Inside the grid, extend the cheaper of the paths from above and the left\n    Return the cost stored at the destination"
+      },
+      "walkthrough": "1. Row 0 costs are [1, 5].\n2. At row 1, the first cost is 1+2=3. The next is 1+min(5,3)=4.\n3. At row 2, the first cost is 3+5=8. The last is 1+min(4,8)=5.\n4. Return 5.",
+      "pythonWalkthrough": "1. Row 0 costs are [1, 5].\n2. At row 1, the first cost is 1+2=3. The next is 1+min(5,3)=4.\n3. At row 2, the first cost is 3+5=8. The last is 1+min(4,8)=5.\n4. Return 5.",
+      "explanation": "The current toll is shared by every way to enter the cell, so a more expensive predecessor can never improve the price of continuing from here.",
+      "timeComplexity": "O(R × C)",
+      "spaceComplexity": "O(R × C)",
+      "variables": {
+        "R": "Number of grid rows.",
+        "C": "Number of grid columns."
+      },
+      "example": "grid = [[1, 4], [2, 1], [5, 1]]\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [
+          [
+            7
+          ]
+        ]
+      ],
+      "want": 7
+    }
+  ]
+}

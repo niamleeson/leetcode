@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Using jumps of two or three, return whether you can land exactly on targets 1, 4 and 6. An empty jump sequence succeeds at distance zero.\n\n**Examples**\n\n```text\ndistance = 4\nOutput = true\n```\n\n```text\ndistance = 1\nOutput = false\n```\n\n```text\ndistance = 6\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Reach an exact distance",
+      "intuition": "An exact landing needs only one successful branch. Positive distances with no legal move fail.",
+      "approach": "Try each jump that fits and stop at the first branch that reaches zero distance.",
+      "hints": [
+        "When can the search stop immediately with yes?"
+      ],
+      "code": "function solve(distance) {\n    if (distance === 0) {\n        return true;\n    }\n    for (const jump of [2, 3]) {\n        if (jump <= distance && solve(distance - jump)) {\n            return true;\n        }\n    }\n    return false;\n}",
+      "pythonCode": "def solve(distance):\n    if distance == 0:\n        return True\n    for jump in [2, 3]:\n        if jump <= distance and solve(distance - jump):\n            return True\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION reach an exact distance\n    If already at the target, return true\n    For each legal jump length:\n        If it fits and its continuation succeeds, return true\n    Return false when all choices fail",
+        "python": "FUNCTION reach an exact distance\n    If already at the target, return true\n    For each legal jump length:\n        If it fits and its continuation succeeds, return true\n    Return false when all choices fail"
+      },
+      "walkthrough": "For distance 4 try jumping 2, leaving 2.\nFrom 2 jump 2 and reach 0, where the empty continuation succeeds.\nBoth waiting calls return true. The route is [2, 2].",
+      "pythonWalkthrough": "For distance 4 try jumping 2, leaving 2.\nFrom 2 jump 2 and reach 0, where the empty continuation succeeds.\nBoth waiting calls return true. The route is [2, 2].",
+      "explanation": "If every legal branch fails, there is no possible first jump for a successful route.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Requested jump distance. Time is an upper bound on the branching search."
+      },
+      "example": "distance = 4\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        6
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": true
+    }
+  ]
+}

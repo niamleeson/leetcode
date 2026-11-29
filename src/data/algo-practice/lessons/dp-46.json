@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Give both shoppers 2 dollars. One can still choose A or B, while the other can only choose B. Their best totals are 3 and 0.\n\n**Examples**\n\n```text\noffers = [[2, 3], [3, 5]]\nbudget = 2\nlater_start = 1\nOutput = [3, 0]\n```\n\n```text\noffers = [[2, 3], [3, 5]]\nbudget = 3\nlater_start = 1\nOutput = [5, 5]\n```",
+  "solutions": [
+    {
+      "title": "Explain why the next offer matters",
+      "intuition": "Equal budgets can produce different results when the remaining offers differ. Return the scores starting with all offers and with only the suffix from later_start.",
+      "approach": "Solve the same budget twice from two different positions in the offer list.",
+      "hints": [
+        "Would a cache indexed only by money distinguish these shoppers?"
+      ],
+      "code": "function solve(offers, budget, laterStart) {\n    function best(i, left) {\n        if (i === offers.length) {\n            return 0;\n        }\n        const skip = best(i + 1, left);\n        const [price, value] = offers[i];\n        if (price > left) {\n            return skip;\n        }\n        const take = value + best(i + 1, left - price);\n        return Math.max(skip, take);\n    }\n    return [best(0, budget), best(laterStart, budget)];\n}",
+      "pythonCode": "def solve(offers, budget, later_start):\n    def best(i, left):\n        if i == len(offers):\n            return 0\n        skip = best(i + 1, left)\n        price, value = offers[i]\n        if price > left:\n            return skip\n        take = value + best(i + 1, left - price)\n        return max(skip, take)\n    return [best(0, budget), best(later_start, budget)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION explain why the next offer matters\n    FUNCTION solve a given remaining offer list and budget\n        Stop with zero past the last offer\n        Explore skipping the next offer\n        If it fits, also explore buying once and spending its price\n        Return the largest legal total\n    Solve from the first offer and from the supplied later position\n    Return both answers in that order",
+        "python": "FUNCTION explain why the next offer matters\n    FUNCTION solve a given remaining offer list and budget\n        Stop with zero past the last offer\n        Explore skipping the next offer\n        If it fits, also explore buying once and spending its price\n        Return the largest legal total\n    Solve from the first offer and from the supplied later position\n    Return both answers in that order"
+      },
+      "walkthrough": "With [[2,3],[3,5]] and 2 dollars, skipping A leaves only B, which costs 3 and cannot fit.\nTaking A adds 3. B cannot fit the zero dollars left. The first shopper earns 3.\nStarting directly at B leaves the second shopper with no affordable choice.\nReturn [3, 0].",
+      "pythonWalkthrough": "With [[2,3],[3,5]] and 2 dollars, skipping A leaves only B, which costs 3 and cannot fit.\nTaking A adds 3. B cannot fit the zero dollars left. The first shopper earns 3.\nStarting directly at B leaves the second shopper with no affordable choice.\nReturn [3, 0].",
+      "explanation": "A valid cached answer depends on the next offer as well as what the shopper can spend.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of one-copy offers."
+      },
+      "example": "offers = [[2, 3], [3, 5]]\nbudget = 2\nlater_start = 1\nOutput = [3, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        2,
+        1
+      ],
+      "want": [
+        3,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        3,
+        1
+      ],
+      "want": [
+        5,
+        5
+      ]
+    }
+  ]
+}

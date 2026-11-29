@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "In [2, 5], each player takes one end in turn. Return the best final lead the current player can guarantee.\n\nleft and right are the two prizes. Both players maximize their own final lead.\n\n**Examples**\n\n```text\nleft = 2\nright = 5\nOutput = 3\n```\n\n```text\nleft = 4\nright = 4\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Pick one of two ends",
+      "intuition": "Picking either end leaves the other as a forced move for the opponent. Compare the resulting score differences.",
+      "approach": "Try each first end and account for the forced remaining move.",
+      "hints": [
+        "Once you choose an end, does the other player have any choice?"
+      ],
+      "code": "function solve(left, right) {\n    const takeLeft = left - right;\n    const takeRight = right - left;\n    return Math.max(takeLeft, takeRight);\n}",
+      "pythonCode": "def solve(left, right):\n    takeLeft = left - right\n    takeRight = right - left\n    return max(takeLeft, takeRight)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION pick one of two ends\n    For a left pick, subtract the right prize that the opponent will take\n    For a right pick, subtract the left prize that the opponent will take\n    Return the greater lead",
+        "python": "FUNCTION pick one of two ends\n    For a left pick, subtract the right prize that the opponent will take\n    For a right pick, subtract the left prize that the opponent will take\n    Return the greater lead"
+      },
+      "walkthrough": "With [2,5], left gives 2 − 5 = −3.\nRight gives 5 − 2 = 3.\nReturn 3.",
+      "pythonWalkthrough": "With [2,5], left gives 2 − 5 = −3.\nRight gives 5 − 2 = 3.\nReturn 3.",
+      "explanation": "Taking the larger of two prizes is best in the one-reply case.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 2\nright = 5\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 0
+    }
+  ]
+}

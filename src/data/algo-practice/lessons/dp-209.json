@@ -1,0 +1,92 @@
+{
+  "descriptionMarkdown": "Each request has a start time, an end time, and a payment. Return one set of compatible bookings with the highest total payment. Consecutive bookings may touch at their endpoints.\n\nEach request is [start, end, payment] with positive duration. Return the chosen requests in starting-time order. Skip on an earnings tie.\n\n**Examples**\n\n```text\njobs = [[1, 3, 5], [2, 4, 8], [3, 5, 5]]\nOutput = [[1, 3, 5], [3, 5, 5]]\n```\n\n```text\njobs = [[4, 6, 7], [1, 5, 9]]\nOutput = [[1, 5, 9]]\n```\n\n```text\njobs = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Museum bookings",
+      "intuition": "With the highest earnings known for every suffix, a job is essential to the chosen plan whenever its suffix earns more than skipping it.",
+      "approach": "Compute the best compatible earnings at each booking and recover the selected requests.",
+      "hints": [
+        "If you book this request, which is the first later request still available?"
+      ],
+      "code": "function solve(jobs) {\n    const ordered = [...jobs].sort((a, b) => a[0] - b[0]);\n    const n = ordered.length;\n    const next = [];\n    for (let i = 0; i < n; i++) {\n        let lo = i + 1;\n        let hi = n;\n        while (lo < hi) {\n            const mid = Math.floor((lo + hi) / 2);\n            if (ordered[mid][0] < ordered[i][1]) lo = mid + 1;\n            else hi = mid;\n        }\n        next.push(lo);\n    }\n    const best = Array(n + 1).fill(0);\n    for (let i = n - 1; i >= 0; i--) {\n        best[i] = Math.max(best[i + 1], ordered[i][2] + best[next[i]]);\n    }\n    const booked = [];\n    let i = 0;\n    while (i < n) {\n        if (best[i] > best[i + 1]) {\n            booked.push(ordered[i]);\n            i = next[i];\n        } else {\n            i++;\n        }\n    }\n    return booked;\n}",
+      "pythonCode": "def solve(jobs):\n    from bisect import bisect_left\n    ordered = sorted(jobs, key=lambda job: job[0])\n    starts = [job[0] for job in ordered]\n    n = len(ordered)\n    jump = []\n    for i, (_, end, _) in enumerate(ordered):\n        jump.append(bisect_left(starts, end, lo=i + 1))\n    best = [0] * (n + 1)\n    for i in range(n - 1, -1, -1):\n        best[i] = max(best[i + 1], ordered[i][2] + best[jump[i]])\n    booked = []\n    i = 0\n    while i < n:\n        if best[i] > best[i + 1]:\n            booked.append(ordered[i])\n            i = jump[i]\n        else:\n            i += 1\n    return booked",
+      "englishPseudocode": {
+        "javascript": "FUNCTION museum bookings\n    Sort the jobs by start time\n    For each job:\n        Search later start times by halves to find the first that reaches this job’s finish\n        Save the position of that compatible successor\n    Start at the end with zero earnings\n    For each job working backward:\n        Save the better of skipping it and taking it plus the best compatible continuation\n    Walk forward from the first job:\n        If skipping would reduce the earnings, record the job and continue at its successor\n        Otherwise advance one job\n    Return the booked jobs in start-time order",
+        "python": "FUNCTION museum bookings\n    Sort the jobs by start time\n    For each job:\n        Search later start times by halves to find the first that reaches this job’s finish\n        Save the position of that compatible successor\n    Start at the end with zero earnings\n    For each job working backward:\n        Save the better of skipping it and taking it plus the best compatible continuation\n    Walk forward from the first job:\n        If skipping would reduce the earnings, record the job and continue at its successor\n        Otherwise advance one job\n    Return the booked jobs in start-time order"
+      },
+      "walkthrough": "For A=(1,3,5), B=(2,4,8), C=(3,5,5), the successor search finds C for A. Neither B nor C has a later compatible job.\nWorking backward, C earns 5, B earns 8, and A plus C earns 10. The suffix earnings are [10, 8, 5, 0].\nAt A, 10 beats skipping for 8: book A and jump to C. At C, 5 beats skipping for 0: book C and finish. Return [A, C].",
+      "pythonWalkthrough": "For A=(1,3,5), B=(2,4,8), C=(3,5,5), the successor search finds C for A. Neither B nor C has a later compatible job.\nWorking backward, C earns 5, B earns 8, and A plus C earns 10. The suffix earnings are [10, 8, 5, 0].\nAt A, 10 beats skipping for 8: book A and jump to C. At C, 5 beats skipping for 0: book C and finish. Return [A, C].",
+      "explanation": "Successor indices exclude overlaps while allowing back-to-back appointments.",
+      "timeComplexity": "O(N log(N + 1))",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of jobs"
+      },
+      "example": "jobs = [[1, 3, 5], [2, 4, 8], [3, 5, 5]]\nOutput = [[1, 3, 5], [3, 5, 5]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            4,
+            8
+          ],
+          [
+            3,
+            5,
+            5
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          3,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            4,
+            6,
+            7
+          ],
+          [
+            1,
+            5,
+            9
+          ]
+        ]
+      ],
+      "want": [
+        [
+          1,
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

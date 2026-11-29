@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A costs 2 and gives 3 once. B costs 3 and gives 5 per copy. Identify which offer can supply a second copy with a 6-dollar budget.\n\n**Examples**\n\n```text\noffers = [[2, false], [3, true]]\nbudget = 6\nOutput = [1]\n```\n\n```text\noffers = [[2, false], [3, true]]\nbudget = 5\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Give two offers different stock rules",
+      "intuition": "To buy two copies you need both permission to reuse that type and enough money for two prices. Input offers give [price, unlimited]; return the eligible zero-based type indices.",
+      "approach": "For each type check both its stock rule and the price of two copies.",
+      "hints": [
+        "Is affordability enough to take a second physical copy?"
+      ],
+      "code": "function solve(offers, budget) {\n    const repeatable = [];\n    for (let i = 0; i < offers.length; i++) {\n        const [price, unlimited] = offers[i];\n        if (unlimited && 2 * price <= budget) {\n            repeatable.push(i);\n        }\n    }\n    return repeatable;\n}",
+      "pythonCode": "def solve(offers, budget):\n    repeatable = []\n    for i in range(len(offers)):\n        price, unlimited = offers[i]\n        if unlimited and 2 * price <= budget:\n            repeatable.append(i)\n    return repeatable",
+      "englishPseudocode": {
+        "javascript": "FUNCTION give two offers different stock rules\n    Start with no eligible types\n    For each offer:\n        If stock is unlimited and two copies are affordable, record its position\n    Return the eligible positions",
+        "python": "FUNCTION give two offers different stock rules\n    Start with no eligible types\n    For each offer:\n        If stock is unlimited and two copies are affordable, record its position\n    Return the eligible positions"
+      },
+      "walkthrough": "With [[2, false], [3, true]] and budget 6, two copies of type 0 would fit financially, but only one is stocked.\nType 1 is reusable and two copies cost 6. Record index 1.\nReturn [1].",
+      "pythonWalkthrough": "With [[2, false], [3, true]] and budget 6, two copies of type 0 would fit financially, but only one is stocked.\nType 1 is reusable and two copies cost 6. Record index 1.\nReturn [1].",
+      "explanation": "The answer reports which individual types can be bought twice under the supplied budget.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of offers. Space includes the eligible indices returned."
+      },
+      "example": "offers = [[2, false], [3, true]]\nbudget = 6\nOutput = [1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ],
+        6
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ],
+        5
+      ],
+      "want": []
+    }
+  ]
+}

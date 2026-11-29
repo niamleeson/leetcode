@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Given jobs (start, end, pay) of [(1, 3, 5), (2, 4, 8), (3, 5, 5)], find the best earnings. Reuse the same take-or-skip decision for each job.\n\nEach job is [start, end, pay] with start before end and nonnegative pay. Endpoint-touching jobs are compatible.\n\n**Examples**\n\n```text\njobs = [[1, 3, 5], [2, 4, 8], [3, 5, 5]]\nOutput = 10\n```\n\n```text\njobs = [[3, 6, 4], [1, 3, 3]]\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Schedule a short list",
+      "intuition": "Sort by start time. Skipping the current job leaves all later jobs open; taking it leaves only jobs starting at or after its finish.",
+      "approach": "Sort the short list and solve the suffix after each take-or-skip decision.",
+      "hints": [
+        "Which earlier choice leaves the later job available?"
+      ],
+      "code": "function solve(jobs) {\n    const ordered = [...jobs].sort((a, b) => a[0] - b[0]);\n    const n = ordered.length;\n    const best = Array(n + 1).fill(0);\n    for (let i = n - 1; i >= 0; i--) {\n        const [, end, pay] = ordered[i];\n        let j = i + 1;\n        while (j < n && ordered[j][0] < end) j++;\n        best[i] = Math.max(best[i + 1], pay + best[j]);\n    }\n    return best[0];\n}",
+      "pythonCode": "def solve(jobs):\n    ordered = sorted(jobs, key=lambda job: job[0])\n    n = len(ordered)\n    best = [0] * (n + 1)\n    for i in range(n - 1, -1, -1):\n        _, end, pay = ordered[i]\n        j = i + 1\n        while j < n and ordered[j][0] < end:\n            j += 1\n        best[i] = max(best[i + 1], pay + best[j])\n    return best[0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION schedule a short list\n    Sort the jobs by start time and assign zero earnings beyond the final job\n    For each job in reverse order:\n        Scan forward past all jobs that overlap this one\n        Compare skipping this job with taking its payment plus the best compatible continuation\n        Save the higher earnings\n    Return the best earnings available from the first job",
+        "python": "FUNCTION schedule a short list\n    Sort the jobs by start time and assign zero earnings beyond the final job\n    For each job in reverse order:\n        Scan forward past all jobs that overlap this one\n        Compare skipping this job with taking its payment plus the best compatible continuation\n        Save the higher earnings\n    Return the best earnings available from the first job"
+      },
+      "walkthrough": "The jobs are ordered A=(1,3,5), B=(2,4,8), C=(3,5,5).\nAfter the last job earn 0.\nC alone earns 5.\nB overlaps C, so taking B earns 8 versus skipping for 5.\nA can precede C, making 5 + 5 = 10 versus skipping for 8.\nReturn 10.",
+      "pythonWalkthrough": "The jobs are ordered A=(1,3,5), B=(2,4,8), C=(3,5,5).\nAfter the last job earn 0.\nC alone earns 5.\nB overlaps C, so taking B earns 8 versus skipping for 5.\nA can precede C, making 5 + 5 = 10 versus skipping for 8.\nReturn 10.",
+      "explanation": "Choosing a job rules out overlapping starts but leaves all compatible later jobs available.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of jobs"
+      },
+      "example": "jobs = [[1, 3, 5], [2, 4, 8], [3, 5, 5]]\nOutput = 10"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            4,
+            8
+          ],
+          [
+            3,
+            5,
+            5
+          ]
+        ]
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        [
+          [
+            3,
+            6,
+            4
+          ],
+          [
+            1,
+            3,
+            3
+          ]
+        ]
+      ],
+      "want": 7
+    }
+  ]
+}

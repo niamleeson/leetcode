@@ -1,0 +1,96 @@
+{
+  "descriptionMarkdown": "The diamond's four roads pay 2, 4, 5, and 1 on A→B, A→C, B→D, and C→D respectively. Return the highest total reward on a route to D.\n\nroads[node] lists [neighbor, reward] pairs in a directed acyclic graph. Return null in JavaScript or None in Python if the destination is unreachable.\n\n**Examples**\n\n```text\nroads = [[[1, 2], [2, 4]], [[3, 5]], [[3, 1]], []]\nstart = 0\nend = 3\nOutput = 7\n```\n\n```text\nroads = [[[1, -4]], [], []]\nstart = 0\nend = 2\nOutput = null\n```\n\n```text\nroads = [[[1, -4]], []]\nstart = 0\nend = 1\nOutput = -4\n```",
+  "solutions": [
+    {
+      "title": "Choose the most rewarding road",
+      "intuition": "A road contributes its reward only if its child can still reach the destination. Among complete routes, keep the largest total and save it for later visits.",
+      "approach": "At each stop compare the next road’s reward plus the best reward from its destination.",
+      "hints": [
+        "A large reward on a road that never reaches D cannot finish a route."
+      ],
+      "code": "function solve(roads, start, end) {\n    const memo = new Map();\n    function visit(node) {\n        if (node === end) return 0;\n        if (memo.has(node)) return memo.get(node);\n        let best = null;\n        for (const [child, reward] of roads[node]) {\n            const later = visit(child);\n            if (later !== null) {\n                const total = reward + later;\n                if (best === null || total > best) best = total;\n            }\n        }\n        memo.set(node, best);\n        return best;\n    }\n    return visit(start);\n}",
+      "pythonCode": "def solve(roads, start, end):\n    memo = {}\n    def visit(node):\n        if node == end:\n            return 0\n        if node in memo:\n            return memo[node]\n        best = None\n        for child, reward in roads[node]:\n            later = visit(child)\n            if later is not None:\n                total = reward + later\n                if best is None or total > best:\n                    best = total\n        memo[node] = best\n        return best\n    return visit(start)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the most rewarding road\n    FUNCTION find the best remaining reward at a node:\n        At the destination, return zero remaining reward\n        Reuse any saved answer for this node\n        For each outgoing road whose neighbor can finish:\n            Combine its reward with the neighbor's best remaining reward\n            Keep the largest completed total\n        Save the result, or mark this node unreachable if no road leads home\n    Return the answer for the starting node",
+        "python": "FUNCTION choose the most rewarding road\n    FUNCTION find the best remaining reward at a node:\n        At the destination, return zero remaining reward\n        Reuse any saved answer for this node\n        For each outgoing road whose neighbor can finish:\n            Combine its reward with the neighbor's best remaining reward\n            Keep the largest completed total\n        Save the result, or mark this node unreachable if no road leads home\n    Return the answer for the starting node"
+      },
+      "walkthrough": "At D (3), the remaining reward is 0.\nB→D earns 5 and C→D earns 1.\nFrom A, choosing B earns 2 + 5 = 7; choosing C earns 4 + 1 = 5.\nReturn 7.",
+      "pythonWalkthrough": "At D (3), the remaining reward is 0.\nB→D earns 5 and C→D earns 1.\nFrom A, choosing B earns 2 + 5 = 7; choosing C earns 4 + 1 = 5.\nReturn 7.",
+      "explanation": "The highest local edge does not necessarily begin the most valuable complete route.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of nodes",
+        "E": "number of directed edges"
+      },
+      "example": "roads = [[[1, 2], [2, 4]], [[3, 5]], [[3, 1]], []]\nstart = 0\nend = 3\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            [
+              3,
+              5
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ]
+          ],
+          []
+        ],
+        0,
+        3
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          [
+            [
+              1,
+              -4
+            ]
+          ],
+          [],
+          []
+        ],
+        0,
+        2
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [
+          [
+            [
+              1,
+              -4
+            ]
+          ],
+          []
+        ],
+        0,
+        1
+      ],
+      "want": -4
+    }
+  ]
+}

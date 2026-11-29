@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Add a third person and task. Identify two assignment orders that leave the same tasks for the next person, then reuse the count for that selection.\n\nThere are equally many people and tasks, at most 16. Each person lists distinct allowed task indices between zero and the number of tasks minus one.\n\n**Examples**\n\n```text\nallowed = [[0, 1, 2], [0, 1, 2], [0, 1, 2]]\nOutput = 6\n```\n\n```text\nallowed = [[0], [0, 1], [2]]\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Cache assignments",
+      "intuition": "Two earlier assignments using the same tasks leave exactly the same choices for the remaining people.",
+      "approach": "Cache assignment counts by the person and the set of tasks already taken.",
+      "hints": [
+        "Compare the tasks still available after the orders A then B and B then A."
+      ],
+      "code": "function solve(allowed) {\n    const placeMemo = new Map();\n    function place(person, used) {\n        const key = JSON.stringify([person, used]);\n        if (placeMemo.has(key)) return placeMemo.get(key);\n        if (person === allowed.length) {\n            const answer = 1;\n            placeMemo.set(key, answer);\n            return answer;\n        }\n        let ways = 0;\n        for (const task of allowed[person]) {\n            let bit = 1 << task;\n            if (!(used & bit)) {\n                ways += place(person + 1, used | bit);\n            }\n        }\n        const answer = ways;\n        placeMemo.set(key, answer);\n        return answer;\n    }\n    return place(0, 0);\n}",
+      "pythonCode": "from functools import cache\n\ndef solve(allowed):\n    @cache\n    def place(person, used):\n        if person == len(allowed):\n            return 1\n        ways = 0\n        for task in allowed[person]:\n            bit = 1 << task\n            if not (used & bit):\n                ways += place(person + 1, used | bit)\n        return ways\n    return place(0, 0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count assignments from a saved task set\n    If this state has been solved, reuse its count\n    If all people are assigned, count one completion\n    For each allowed unused task, add the number of completions after assigning it\n    Save the sum for this state and begin with nobody assigned",
+        "python": "FUNCTION count assignments from a saved task set\n    If this state has been solved, reuse its count\n    If all people are assigned, count one completion\n    For each allowed unused task, add the number of completions after assigning it\n    Save the sum for this state and begin with nobody assigned"
+      },
+      "walkthrough": "With three unrestricted people, first taking tasks 0 then 1 leaves task 2.\nTaking 1 then 0 reaches the same state; reuse its one completion.\nEach first task has two orders for the remaining tasks.\nReturn 6.",
+      "pythonWalkthrough": "With three unrestricted people, first taking tasks 0 then 1 leaves task 2.\nTaking 1 then 0 reaches the same state; reuse its one completion.\nEach first task has two orders for the remaining tasks.\nReturn 6.",
+      "explanation": "A cached count describes all future assignments. Each distinct prefix still contributes that count separately.",
+      "timeComplexity": "O(N × 2^N)",
+      "spaceComplexity": "O(2^N)",
+      "variables": {
+        "N": "Number of people and available tasks."
+      },
+      "example": "allowed = [[0, 1, 2], [0, 1, 2], [0, 1, 2]]\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "want": 1
+    }
+  ]
+}

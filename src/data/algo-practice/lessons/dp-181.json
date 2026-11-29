@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A can lead to B or C. You are given 1 route home from B and 2 from C. Return the number of routes home from A.\n\nviaB and viaC are the supplied counts from the two different neighboring stops.\n\n**Examples**\n\n```text\nviaB = 1\nviaC = 2\nOutput = 3\n```\n\n```text\nviaB = 0\nviaC = 2\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Choose between two outgoing roads",
+      "intuition": "Routes taking different first roads belong to disjoint groups, even if the roads meet farther on.",
+      "approach": "Add the supplied continuation counts for the separate outgoing roads.",
+      "hints": [
+        "Group routes by their first road out of A."
+      ],
+      "code": "function solve(viaB, viaC) {\n    return viaB + viaC;\n}",
+      "pythonCode": "def solve(viaB, viaC):\n    return viaB + viaC",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose between two outgoing roads\n    Count every completion available after taking the road to B\n    Add every completion available after taking the road to C\n    Return the total for the starting stop",
+        "python": "FUNCTION choose between two outgoing roads\n    Count every completion available after taking the road to B\n    Add every completion available after taking the road to C\n    Return the total for the starting stop"
+      },
+      "walkthrough": "B contributes 1 route.\nC contributes 2.\nEach route leaves A on exactly one of those roads.\nReturn 1 + 2 = 3.",
+      "pythonWalkthrough": "B contributes 1 route.\nC contributes 2.\nEach route leaves A on exactly one of those roads.\nReturn 1 + 2 = 3.",
+      "explanation": "The first road separates the two sets of routes even when roads later meet again.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "viaB = 1\nviaC = 2\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": 2
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "Use your exact-sum solver on [1, 5, 6]. Find one group totaling half the overall sum. Then decide what an odd overall sum implies.\n\n**Examples**\n\n```text\nnums = [1, 5, 6]\nOutput = [1, 5]\n```\n\n```text\nnums = [1, 2]\nOutput = null\n```\n\n```text\nnums = [2, 2]\nOutput = [2]\n```",
+  "solutions": [
+    {
+      "title": "Split into two equal groups",
+      "intuition": "Equal sums must each be half the total. Save the number that first reaches each exact amount so one group can be returned. Inputs are positive integers. Null marks an impossible partition.",
+      "approach": "Reach half the sum using each number once and record how newly reachable sums were formed.",
+      "hints": [
+        "What total must each of two equal groups have?"
+      ],
+      "code": "function solve(nums) {\n    const total = nums.reduce((total, value) => total + value, 0);\n    if (total % 2 !== 0) {\n        return null;\n    }\n    const target = Math.floor(total / 2);\n    const previous = Array(target + 1).fill(null);\n    previous[0] = 0;\n    for (const number of nums) {\n        for (let amount = target; amount >= number; amount--) {\n            if (previous[amount] === null && previous[amount - number] !== null) {\n                previous[amount] = number;\n            }\n        }\n    }\n    if (previous[target] === null) {\n        return null;\n    }\n    const group = [];\n    let amount = target;\n    while (amount > 0) {\n        let number = previous[amount];\n        group.push(number);\n        amount -= number;\n    }\n    group.reverse();\n    return group;\n}",
+      "pythonCode": "def solve(nums):\n    total = sum(nums)\n    if total % 2 != 0:\n        return None\n    target = total // 2\n    previous = [None] * (target + 1)\n    previous[0] = 0\n    for number in nums:\n        for amount in range(target, number - 1, -1):\n            if previous[amount] is None and previous[amount - number] is not None:\n                previous[amount] = number\n    if previous[target] is None:\n        return None\n    group = []\n    amount = target\n    while amount > 0:\n        number = previous[amount]\n        group.append(number)\n        amount -= number\n    group.reverse()\n    return group",
+      "englishPseudocode": {
+        "javascript": "FUNCTION split into two equal groups\n    Add the input numbers and reject an odd total\n    Mark the empty sum as reachable\n    For each number, visit candidate sums downward through half the total\n        When it reaches a new sum from a reachable remainder, record the number\n    If half the total was never reached, return no partition\n    Follow the recorded numbers back to zero and return the group in input order",
+        "python": "FUNCTION split into two equal groups\n    Add the input numbers and reject an odd total\n    Mark the empty sum as reachable\n    For each number, visit candidate sums downward through half the total\n        When it reaches a new sum from a reachable remainder, record the number\n    If half the total was never reached, return no partition\n    Follow the recorded numbers back to zero and return the group in input order"
+      },
+      "walkthrough": "[1, 5, 6] totals 12, so aim for 6.\nUsing 1 first reaches 1. Using 5 then reaches 6 from 1 and reaches 5 from zero.\nUsing 6 leaves the already recorded choice for 6 intact.\nRead back 5 at 6, then 1 at 1. In input order the group is [1, 5]; the remaining 6 has the same sum.",
+      "pythonWalkthrough": "[1, 5, 6] totals 12, so aim for 6.\nUsing 1 first reaches 1. Using 5 then reaches 6 from 1 and reaches 5 from zero.\nUsing 6 leaves the already recorded choice for 6 intact.\nRead back 5 at 6, then 1 at 1. In input order the group is [1, 5]; the remaining 6 has the same sum.",
+      "explanation": "The complement of a half-total group automatically has the same sum.",
+      "timeComplexity": "O((N + 1) × (T + 1))",
+      "spaceComplexity": "O(T + 1)",
+      "variables": {
+        "N": "Number of positive integers.",
+        "T": "Half their total, rounded down."
+      },
+      "example": "nums = [1, 5, 6]\nOutput = [1, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          5,
+          6
+        ]
+      ],
+      "want": [
+        1,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          5
+        ]
+      ],
+      "want": null
+    }
+  ]
+}

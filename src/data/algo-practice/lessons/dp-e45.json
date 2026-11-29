@@ -1,0 +1,63 @@
+{
+  "descriptionMarkdown": "Process [2, 5, 3, 4]. For each new value, scan the list for the first ending at least as large and update it, or extend the list.\n\nReturn the actual best-endings table by length. Each input position may be selected once, in order.\n\n**Examples**\n\n```text\nnums = [2, 5, 3, 4]\nOutput = [2, 3, 4]\n```\n\n```text\nnums = [2, 2, 1]\nOutput = [1]\n```\n\n```text\nnums = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Maintain one ending per length",
+      "intuition": "The entries give the smallest ending for lengths one, two, and so on. Replacing the first ending at least as large preserves its length and improves future extension options.",
+      "approach": "Maintain a sorted list of minimal endings indexed by subsequence length. Use a forward scan to select where each number belongs.",
+      "hints": [
+        "Find the first ending that cannot itself be immediately extended by the new value."
+      ],
+      "code": "function solve(nums) {\n    const tails = [];\n    for (const value of nums) {\n        let pos = 0;\n        while (pos < tails.length && tails[pos] < value) pos++;\n        if (pos === tails.length) tails.push(value);\n        else tails[pos] = value;\n    }\n    return tails;\n}",
+      "pythonCode": "def solve(nums):\n    tails = []\n    for value in nums:\n        pos = 0\n        while pos < len(tails) and tails[pos] < value:\n            pos += 1\n        if pos == len(tails):\n            tails.append(value)\n        else:\n            tails[pos] = value\n    return tails",
+      "englishPseudocode": {
+        "javascript": "FUNCTION maintain one ending per length\n    Start with no attainable lengths\n    For each incoming value:\n        Scan the existing endings until reaching one at least as large\n        If none is large enough, append the value as a new longest ending\n        Otherwise replace the first such ending with this value\n    Return one smallest ending for each attained length",
+        "python": "FUNCTION maintain one ending per length\n    Start with no attainable lengths\n    For each incoming value:\n        Scan the existing endings until reaching one at least as large\n        If none is large enough, append the value as a new longest ending\n        Otherwise replace the first such ending with this value\n    Return one smallest ending for each attained length"
+      },
+      "walkthrough": "Process [2,5,3,4].\nThe 2 starts [2].\nThe 5 extends it to [2,5].\nThe 3 replaces 5 for length two, giving [2,3].\nThe 4 can extend that ending, giving [2,3,4].\nReturn [2,3,4].",
+      "pythonWalkthrough": "Process [2,5,3,4].\nThe 2 starts [2].\nThe 5 extends it to [2,5].\nThe 3 replaces 5 for length two, giving [2,3].\nThe 4 can extend that ending, giving [2,3,4].\nReturn [2,3,4].",
+      "explanation": "Replacing a larger ending at a given length preserves an attainable subsequence of that length. Entries for different lengths may come from different subsequences, so the list describes endings rather than a reconstructed answer.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of input values"
+      },
+      "example": "nums = [2, 5, 3, 4]\nOutput = [2, 3, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          3,
+          4
+        ]
+      ],
+      "want": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

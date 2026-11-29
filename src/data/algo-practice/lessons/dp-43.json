@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A costs 2 dollars and gives 3 items. You can buy at most one copy. Return the best total for budgets of 1 and 2 dollars.\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\nbudget = 1\nOutput = 0\n```\n\n```text\nprice = 2\nvalue = 3\nbudget = 2\nOutput = 3\n```\n\n```text\nprice = 2\nvalue = 3\nbudget = 4\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Buy or skip one offer",
+      "intuition": "There is just one available copy with a nonnegative value. A budget below its price rules out taking it.",
+      "approach": "Check affordability once and choose the one item if it fits.",
+      "hints": [
+        "Does leftover budget allow a second physical copy?"
+      ],
+      "code": "function solve(price, value, budget) {\n    if (budget < price) {\n        return 0;\n    }\n    return value;\n}",
+      "pythonCode": "def solve(price, value, budget):\n    if budget < price:\n        return 0\n    return value",
+      "englishPseudocode": {
+        "javascript": "FUNCTION buy or skip one offer\n    If the item costs more than the budget, return zero\n    Otherwise buy the single copy and return its value",
+        "python": "FUNCTION buy or skip one offer\n    If the item costs more than the budget, return zero\n    Otherwise buy the single copy and return its value"
+      },
+      "walkthrough": "The offer costs 2, gives 3 and the budget is 1.\nThe offer is unaffordable, so skip it and return 0.",
+      "pythonWalkthrough": "The offer costs 2, gives 3 and the budget is 1.\nThe offer is unaffordable, so skip it and return 0.",
+      "explanation": "Having extra money left over does not change the one-copy limit.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "price = 2\nvalue = 3\nbudget = 1\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        2,
+        3,
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        2,
+        3,
+        4
+      ],
+      "want": 3
+    }
+  ]
+}

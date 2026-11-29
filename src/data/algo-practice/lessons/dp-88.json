@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Extend the board to three squares. With only rightward moves, return the number of routes to each square.\n\ncols is a nonnegative number of squares. Return counts from left to right.\n\n**Examples**\n\n```text\ncols = 3\nOutput = [1, 1, 1]\n```\n\n```text\ncols = 1\nOutput = [1]\n```\n\n```text\ncols = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Walk across one row",
+      "intuition": "The first square has one empty route. Every later square on a single row has exactly one entrance, from the previous square.",
+      "approach": "Start a count of one and record it for every column from left to right.",
+      "hints": [
+        "How many neighbors can lead into each square of a single row?"
+      ],
+      "code": "function solve(cols) {\n    let counts = [];\n    let ways = 1;\n    for (let c = 0; c < cols; c++) {\n        counts.push(ways);\n    }\n    return counts;\n}",
+      "pythonCode": "def solve(cols):\n    counts = []\n    ways = 1\n    for c in range(cols):\n        counts.append(ways)\n    return counts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION record routes along one row\n    Start with one route on the first square\n    For each column, record the count carried from its left\n    Return the row of counts",
+        "python": "FUNCTION record routes along one row\n    Start with one route on the first square\n    For each column, record the count carried from its left\n    Return the row of counts"
+      },
+      "walkthrough": "1. Begin with the empty route at column 0 and record 1.\n2. Only column 0 leads to column 1, so record 1 again.\n3. Only column 1 leads to column 2. Return [1, 1, 1].",
+      "pythonWalkthrough": "1. Begin with the empty route at column 0 and record 1.\n2. Only column 0 leads to column 1, so record 1 again.\n3. Only column 1 leads to column 2. Return [1, 1, 1].",
+      "explanation": "Extending the only route by one forced move produces exactly one new route. The row demonstrates the border values that a larger grid will reuse.",
+      "timeComplexity": "O(C)",
+      "spaceComplexity": "O(C)",
+      "variables": {
+        "C": "Number of columns."
+      },
+      "example": "cols = 3\nOutput = [1, 1, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3
+      ],
+      "want": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Compare “a” with the prefixes of “ba”. For each prefix return whether there is a matching position and the length of the longest shared subsequence.\n\nletter is one character. Return [match exists, length] for the empty prefix and then every longer prefix.\n\n**Examples**\n\n```text\nletter = \"a\"\nword = \"ba\"\nOutput = [[false, 0], [false, 0], [true, 1]]\n```\n\n```text\nletter = \"b\"\nword = \"bb\"\nOutput = [[false, 0], [true, 1], [true, 1]]\n```",
+  "solutions": [
+    {
+      "title": "Match one letter against a word",
+      "intuition": "One letter can contribute at most one match. Once an earlier prefix contains it, every longer prefix can still choose that position.",
+      "approach": "Scan the word and retain whether the searched letter has appeared. Return a record after every prefix, including the empty prefix.",
+      "hints": [
+        "After the first match, can a longer prefix still use the same position?"
+      ],
+      "code": "function solve(letter, word) {\n    let seen = false;\n    let answers = [[false, 0]];\n    for (const ch of word) {\n        if (ch === letter) {\n            seen = true;\n        }\n        answers.push([seen, Number(seen)]);\n    }\n    return answers;\n}",
+      "pythonCode": "def solve(letter, word):\n    seen = False\n    answers = [[False, 0]]\n    for ch in word:\n        if ch == letter:\n            seen = True\n        answers.append([seen, int(seen)])\n    return answers",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare a single letter with all prefixes of a word\n    Record no match of length zero for the empty prefix\n    Read each next letter:\n        Remember if the searched letter appears\n        Record whether a match exists and its length of zero or one\n    Return the records in prefix order",
+        "python": "FUNCTION compare a single letter with all prefixes of a word\n    Record no match of length zero for the empty prefix\n    Read each next letter:\n        Remember if the searched letter appears\n        Record whether a match exists and its length of zero or one\n    Return the records in prefix order"
+      },
+      "walkthrough": "1. Begin with the empty prefix: [false,0].\n2. Read b. The prefix b still has no a, so record [false,0].\n3. Read a. The prefix ba contains a, so record [true,1].\n4. Return [[false,0],[false,0],[true,1]].",
+      "pythonWalkthrough": "1. Begin with the empty prefix: [false,0].\n2. Read b. The prefix b still has no a, so record [false,0].\n3. Read a. The prefix ba contains a, so record [true,1].\n4. Return [[false,0],[false,0],[true,1]].",
+      "explanation": "Once a match exists, longer prefixes can keep that position by skipping additional letters. Matching more copies cannot exceed a one-letter target.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of letters in the word."
+      },
+      "example": "letter = \"a\"\nword = \"ba\"\nOutput = [[false, 0], [false, 0], [true, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a",
+        "ba"
+      ],
+      "want": [
+        [
+          false,
+          0
+        ],
+        [
+          false,
+          0
+        ],
+        [
+          true,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        "b",
+        "bb"
+      ],
+      "want": [
+        [
+          false,
+          0
+        ],
+        [
+          true,
+          1
+        ],
+        [
+          true,
+          1
+        ]
+      ]
+    }
+  ]
+}

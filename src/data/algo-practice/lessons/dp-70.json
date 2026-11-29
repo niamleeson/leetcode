@@ -1,0 +1,99 @@
+{
+  "descriptionMarkdown": "Group those sequences by the number of coins of each type. There are two groups.\n\n**Examples**\n\n```text\npayments = [[1, 1, 1], [1, 2], [2, 1]]\nOutput = [[[1, 1, 1]], [[1, 2], [2, 1]]]\n```\n\n```text\npayments = [[2], [1], [2]]\nOutput = [[[2], [2]], [[1]]]\n```",
+  "solutions": [
+    {
+      "title": "Group identical purchases",
+      "intuition": "The input uses only 1 and 2. Two sequences buy the same multiset exactly when their counts of ones and twos agree. Return the groups in first-seen order.",
+      "approach": "Count ones and twos in each payment and group matching count pairs.",
+      "hints": [
+        "What information is identical in [1, 2] and [2, 1]?"
+      ],
+      "code": "function solve(payments) {\n    const groups = {};\n    for (const payment of payments) {\n        let ones = 0;\n        let twos = 0;\n        for (const coin of payment) {\n            if (coin === 1) {\n                ones += 1;\n            } else {\n                twos += 1;\n            }\n        }\n        const key = `${ones},${twos}`;\n        if (!Object.hasOwn(groups, key)) {\n            groups[key] = [];\n        }\n        groups[key].push(payment);\n    }\n    return Object.values(groups);\n}",
+      "pythonCode": "def solve(payments):\n    groups = {}\n    for payment in payments:\n        ones = 0\n        twos = 0\n        for coin in payment:\n            if coin == 1:\n                ones += 1\n            else:\n                twos += 1\n        key = f\"{ones},{twos}\"\n        if key not in groups:\n            groups[key] = []\n        groups[key].append(payment)\n    return list(groups.values())",
+      "englishPseudocode": {
+        "javascript": "FUNCTION group identical purchases\n    Start with no groups\n    For each payment sequence:\n        Count how many ones and twos it contains\n        Find or create the group with those two counts\n        Add the original sequence to its group\n    Return the groups in first-seen order",
+        "python": "FUNCTION group identical purchases\n    Start with no groups\n    For each payment sequence:\n        Count how many ones and twos it contains\n        Find or create the group with those two counts\n        Add the original sequence to its group\n    Return the groups in first-seen order"
+      },
+      "walkthrough": "[1, 1, 1] has three ones and zero twos, starting its own group.\n[1, 2] has one of each and starts another group.\n[2, 1] has the same counts and joins the second group.\nReturn [[[1, 1, 1]], [[1, 2], [2, 1]]].",
+      "pythonWalkthrough": "[1, 1, 1] has three ones and zero twos, starting its own group.\n[1, 2] has one of each and starts another group.\n[2, 1] has the same counts and joins the second group.\nReturn [[[1, 1, 1]], [[1, 2], [2, 1]]].",
+      "explanation": "Coin order is discarded by the key while original sequences remain available inside their groups.",
+      "timeComplexity": "O(P + L)",
+      "spaceComplexity": "O(P + 1)",
+      "variables": {
+        "P": "Number of payment sequences.",
+        "L": "Total coins in the input sequences. The output groups hold references to the original sequences."
+      },
+      "example": "payments = [[1, 1, 1], [1, 2], [2, 1]]\nOutput = [[[1, 1, 1]], [[1, 2], [2, 1]]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "want": [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "want": [
+        [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    }
+  ]
+}

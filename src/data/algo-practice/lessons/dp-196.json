@@ -1,0 +1,72 @@
+{
+  "descriptionMarkdown": "For each node, use the longest branches from different children to test a path through it. Track the longest such path anywhere and return its length in edges.\n\nchildren lists the child indices of each tree node. Root index is zero in a nonempty tree. Length is measured in edges.\n\n**Examples**\n\n```text\nchildren = [[1], [2, 3], [], []]\nOutput = 2\n```\n\n```text\nchildren = [[1, 2], [3], [4], [], []]\nOutput = 4\n```\n\n```text\nchildren = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find a tree's diameter",
+      "intuition": "Every simple tree path has a highest node. At that node it joins its two longest downward arms, allowing a missing arm to have length zero.",
+      "approach": "Test the two longest child branches at each node and keep the greatest finished length anywhere.",
+      "hints": [
+        "The two longest arms must come from distinct children."
+      ],
+      "code": "function solve(children) {\n    let diameter = 0;\n    function depth(node) {\n        let first = 0;\n        let second = 0;\n        for (const child of children[node]) {\n            const branch = 1 + depth(child);\n            if (branch >= first) {\n                second = first;\n                first = branch;\n            } else if (branch > second) {\n                second = branch;\n            }\n        }\n        diameter = Math.max(diameter, first + second);\n        return first;\n    }\n    if (children.length) depth(0);\n    return diameter;\n}",
+      "pythonCode": "def solve(children):\n    diameter = 0\n    def depth(node):\n        nonlocal diameter\n        first = second = 0\n        for child in children[node]:\n            branch = 1 + depth(child)\n            if branch >= first:\n                second, first = first, branch\n            elif branch > second:\n                second = branch\n        diameter = max(diameter, first + second)\n        return first\n    if children:\n        depth(0)\n    return diameter",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a tree's diameter\n    Start the longest complete path at zero\n    FUNCTION find a node's downward depth:\n        Start two empty branches\n        For each child, include the connecting edge in its returned depth\n            Insert this branch among the two longest when it qualifies\n        Test whether the two longest joined branches improve the longest complete path\n        Return only the longest single branch for use by the parent\n    Visit the root of a nonempty tree and return the best complete path",
+        "python": "FUNCTION find a tree's diameter\n    Start the longest complete path at zero\n    FUNCTION find a node's downward depth:\n        Start two empty branches\n        For each child, include the connecting edge in its returned depth\n            Insert this branch among the two longest when it qualifies\n        Test whether the two longest joined branches improve the longest complete path\n        Return only the longest single branch for use by the parent\n    Visit the root of a nonempty tree and return the best complete path"
+      },
+      "walkthrough": "The root has child 1; child 1 points to leaves 2 and 3.\nBoth leaves return depth 0.\nTheir parent has two branches of length 1, so it records diameter 2 and returns depth 1.\nThe root has a branch of length 2 and a missing second branch of length 0.\nIts path also measures 2.\nReturn 2.",
+      "pythonWalkthrough": "The root has child 1; child 1 points to leaves 2 and 3.\nBoth leaves return depth 0.\nTheir parent has two branches of length 1, so it records diameter 2 and returns depth 1.\nThe root has a branch of length 2 and a missing second branch of length 0.\nIts path also measures 2.\nReturn 2.",
+      "explanation": "Every tree path has a highest node where its downward branches meet.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "N": "number of nodes in the tree",
+        "H": "height of the rooted tree"
+      },
+      "example": "children = [[1], [2, 3], [], []]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [],
+          []
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [],
+          []
+        ]
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

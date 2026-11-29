@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Count ways “aaa” can form “aa”. Separate selections that use the last source letter from those that skip it.\n\nsource and target are short words in this plain recursive version. Each source position may be selected at most once.\n\n**Examples**\n\n```text\nsource = \"aaa\"\ntarget = \"aa\"\nOutput = 3\n```\n\n```text\nsource = \"aba\"\ntarget = \"aa\"\nOutput = 1\n```\n\n```text\nsource = \"\"\ntarget = \"\"\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Use or skip a matching letter",
+      "intuition": "Every matching selection either uses the final source position or skips it. These disjoint choices explain why a match adds two counts.",
+      "approach": "Branch on skipping the final source letter, then also using it when it matches the final target letter.",
+      "hints": [
+        "Split selections by whether they use the last source position."
+      ],
+      "code": "function solve(source, target) {\n    function count(i, j) {\n        if (j === 0) {\n            return 1;\n        }\n        if (i === 0) {\n            return 0;\n        }\n        let ways = count(i - 1, j);\n        if (source[i - 1] === target[j - 1]) {\n            ways += count(i - 1, j - 1);\n        }\n        return ways;\n    }\n    return count(source.length, target.length);\n}",
+      "pythonCode": "def solve(source, target):\n    def count(i, j):\n        if j == 0:\n            return 1\n        if i == 0:\n            return 0\n        ways = count(i-1, j)\n        if source[i-1] == target[j-1]:\n            ways += count(i-1, j-1)\n        return ways\n\n    return count(len(source), len(target))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count selections for a target prefix\n    FUNCTION count using the given source and target prefix lengths\n        An empty target has one selection\n        A nonempty target with no source letters has zero\n        Count selections skipping the last source position\n        If the last letters match, add selections that use this position for the final target letter\n        Return the combined count\n    Run the count on both complete words",
+        "python": "FUNCTION count selections for a target prefix\n    FUNCTION count using the given source and target prefix lengths\n        An empty target has one selection\n        A nonempty target with no source letters has zero\n        Count selections skipping the last source position\n        If the last letters match, add selections that use this position for the final target letter\n        Return the combined count\n    Run the count on both complete words"
+      },
+      "walkthrough": "1. For aaa and aa, skipping the final a leaves aa forming aa in one way: positions [0,1].\n2. Using the final a as the second match lets either position 0 or 1 supply the first a, giving [0,2] or [1,2].\n3. The branches are disjoint. Return 1+2=3.",
+      "pythonWalkthrough": "1. For aaa and aa, skipping the final a leaves aa forming aa in one way: positions [0,1].\n2. Using the final a as the second match lets either position 0 or 1 supply the first a, giving [0,2] or [1,2].\n3. The branches are disjoint. Return 1+2=3.",
+      "explanation": "Running out of target letters succeeds exactly once. Running out of source letters with a nonempty target leaves no selection.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Length of the source word."
+      },
+      "example": "source = \"aaa\"\ntarget = \"aa\"\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aaa",
+        "aa"
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "aba",
+        "aa"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "",
+        ""
+      ],
+      "want": 1
+    }
+  ]
+}

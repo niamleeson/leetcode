@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "For [3, 1, 2], the best lengths ending at the first two positions are both one. At 2, choose the longest eligible predecessor and extend its length, or start with 2 alone.\n\nearlier and lengths are aligned arrays. value is the new ending that follows them.\n\n**Examples**\n\n```text\nearlier = [3, 1]\nlengths = [1, 1]\nvalue = 2\nOutput = 2\n```\n\n```text\nearlier = [2, 2]\nlengths = [1, 1]\nvalue = 2\nOutput = 1\n```\n\n```text\nearlier = []\nlengths = []\nvalue = 7\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Find a length ending here",
+      "intuition": "Each strictly smaller earlier value is eligible as the penultimate element. Its existing sequence can gain one new final value.",
+      "approach": "Scan earlier values and compare the lengths offered by every strictly smaller predecessor.",
+      "hints": [
+        "A predecessor must occur earlier and have a strictly smaller value."
+      ],
+      "code": "function solve(earlier, lengths, value) {\n    let best = 1;\n    for (let j = 0; j < earlier.length; j++) {\n        if (earlier[j] < value) {\n            best = Math.max(best, lengths[j] + 1);\n        }\n    }\n    return best;\n}",
+      "pythonCode": "def solve(earlier, lengths, value):\n    best = 1\n    for j in range(len(earlier)):\n        if earlier[j] < value:\n            best = max(best, lengths[j] + 1)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the best increasing length ending at a new value\n    Begin with the new value alone\n    For each earlier position:\n        If its value is strictly smaller, try extending its best sequence\n        Keep the largest eligible length\n    Return the saved length",
+        "python": "FUNCTION find the best increasing length ending at a new value\n    Begin with the new value alone\n    For each earlier position:\n        If its value is strictly smaller, try extending its best sequence\n        Keep the largest eligible length\n    Return the saved length"
+      },
+      "walkthrough": "1. At 2 start with length 1.\n2. The earlier 3 is too large.\n3. Earlier 1 can extend its length 1 by taking 2, producing length 2.\n4. Return 2.",
+      "pythonWalkthrough": "1. At 2 start with length 1.\n2. The earlier 3 is too large.\n3. Earlier 1 can extend its length 1 by taking 2, producing length 2.\n4. Return 2.",
+      "explanation": "The best predecessor is chosen by its sequence length, even if another eligible value is numerically closer to the new value.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of input values."
+      },
+      "example": "earlier = [3, 1]\nlengths = [1, 1]\nvalue = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        2
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [],
+        [],
+        7
+      ],
+      "want": 1
+    }
+  ]
+}

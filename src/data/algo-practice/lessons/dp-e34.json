@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Draw a root with two leaf children. Return the sum of the distances from the root to all three nodes.\n\nleaves is the number of leaves connected directly to the root. All edges have unit length.\n\n**Examples**\n\n```text\nleaves = 2\nOutput = 2\n```\n\n```text\nleaves = 0\nOutput = 0\n```\n\n```text\nleaves = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Add distances from one root",
+      "intuition": "In this star-shaped tree every leaf lies exactly one edge from the root. The root contributes zero distance to itself.",
+      "approach": "Treat the root’s contribution and the leaves’ contributions separately. The root adds zero and each leaf adds one.",
+      "hints": [
+        "What distance does each direct child contribute?"
+      ],
+      "code": "function solve(leaves) {\n    return leaves;\n}",
+      "pythonCode": "def solve(leaves):\n    return leaves",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add distances from one root\n    Count one unit of distance for each leaf\n    Add zero for the root and return the total",
+        "python": "FUNCTION add distances from one root\n    Count one unit of distance for each leaf\n    Add zero for the root and return the total"
+      },
+      "walkthrough": "Start at the root.\nThe root is distance 0 from itself.\nThe left leaf is distance 1, and the right leaf is distance 1.\nReturn 0 + 1 + 1 = 2.",
+      "pythonWalkthrough": "Start at the root.\nThe root is distance 0 from itself.\nThe left leaf is distance 1, and the right leaf is distance 1.\nReturn 0 + 1 + 1 = 2.",
+      "explanation": "For two leaves the distances are 0, 1, and 1. Increasing the number of leaves by one increases the total by exactly one.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "leaves = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        4
+      ],
+      "want": 4
+    }
+  ]
+}

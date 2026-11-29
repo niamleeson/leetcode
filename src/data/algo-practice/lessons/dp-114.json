@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Carry both lengths and counts across the whole input. Count selections by position, so [2, 2, 2] has three longest selections of length one.\n\n**Examples**\n\n```text\nnums = [2, 2, 2]\nOutput = 3\n```\n\n```text\nnums = [1, 3, 2, 4]\nOutput = 2\n```\n\n```text\nnums = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count longest increasing subsequences",
+      "intuition": "Store both the best length and how many ways attain it for each ending. Combine counts across ending positions only when their lengths reach the global maximum.",
+      "approach": "At every ending, track its best length and number of ways. Sum the counts from all endings that reach the longest length.",
+      "hints": [
+        "Once the longest length is known, which ending counts should be added?"
+      ],
+      "code": "function solve(nums) {\n    let n = nums.length;\n    let lengths = Array(n).fill(1);\n    let counts = Array(n).fill(1);\n    let best = 0;\n    for (let i = 0; i < n; i++) {\n        for (let j = 0; j < i; j++) {\n            if (nums[j] < nums[i]) {\n                let offer = lengths[j] + 1;\n                if (offer > lengths[i]) {\n                    lengths[i] = offer;\n                    counts[i] = counts[j];\n                } else {\n                    if (offer === lengths[i]) {\n                        counts[i] += counts[j];\n                    }\n                }\n            }\n        }\n        best = Math.max(best, lengths[i]);\n    }\n    let ways = 0;\n    for (let i = 0; i < n; i++) {\n        if (lengths[i] === best) {\n            ways += counts[i];\n        }\n    }\n    return ways;\n}",
+      "pythonCode": "def solve(nums):\n    n = len(nums)\n    lengths = [1] * n\n    counts = [1] * n\n    best = 0\n    for i in range(n):\n        for j in range(i):\n            if nums[j] < nums[i]:\n                offer = lengths[j] + 1\n                if offer > lengths[i]:\n                    lengths[i] = offer\n                    counts[i] = counts[j]\n                elif offer == lengths[i]:\n                    counts[i] += counts[j]\n        best = max(best, lengths[i])\n    ways = 0\n    for i in range(n):\n        if lengths[i] == best:\n            ways += counts[i]\n    return ways",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count the longest increasing position selections\n    Start each position with its one single-value selection\n    For each ending, visit smaller earlier values:\n        On a better extension, replace its length and count\n        On an equally long extension, add the predecessor count\n    Remember the longest length anywhere\n    Add the counts of all endings that reach that length and return the sum",
+        "python": "FUNCTION count the longest increasing position selections\n    Start each position with its one single-value selection\n    For each ending, visit smaller earlier values:\n        On a better extension, replace its length and count\n        On an equally long extension, add the predecessor count\n    Remember the longest length anywhere\n    Add the counts of all endings that reach that length and return the sum"
+      },
+      "walkthrough": "1. Each 2 starts with length 1 and count 1.\n2. The second 2 cannot extend the first because they are equal.\n3. The third cannot extend either of the first two.\n4. All three endings attain the best length 1. Return 1+1+1 = 3.",
+      "pythonWalkthrough": "1. Each 2 starts with length 1 and count 1.\n2. The second 2 cannot extend the first because they are equal.\n3. The third cannot extend either of the first two.\n4. All three endings attain the best length 1. Return 1+1+1 = 3.",
+      "explanation": "Counting by positions makes three equal input values three distinct singleton choices, even though their displayed values agree.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of input values."
+      },
+      "example": "nums = [2, 2, 2]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          2,
+          4
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "Keep the surviving positions in decreasing order of score. Remove expired positions from the front and dominated positions from the back as the window moves.\n\nmaxJump is at least one. Return the same per-position scores as the direct scan, permitting jumps of one through maxJump positions.\n\n**Examples**\n\n```text\nvalues = [4, -2, 3, -1, 5]\nmaxJump = 3\nOutput = [4, 2, 7, 6, 12]\n```\n\n```text\nvalues = [5, -9, -8, 1]\nmaxJump = 1\nOutput = [5, -4, -12, -11]\n```\n\n```text\nvalues = []\nmaxJump = 3\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Maintain the best legal jump",
+      "intuition": "Keep only positions that can still beat a newer one. The surviving scores decrease from the front, so after removing old positions the front is the best legal predecessor.",
+      "approach": "Keep candidate indices in a queue ordered by descending path score. Drop expired entries from the front and dominated entries from the back at every new landing.",
+      "hints": [
+        "A candidate may disappear because it expires or because a more recent score dominates it."
+      ],
+      "code": "function solve(values, maxJump) {\n    if (!values.length) return [];\n    const best = [values[0]];\n    const queue = [0];\n    let front = 0;\n    for (let i = 1; i < values.length; i++) {\n        while (queue[front] < i - maxJump) front++;\n        best.push(values[i] + best[queue[front]]);\n        while (queue.length > front && best[queue[queue.length - 1]] <= best[i]) {\n            queue.pop();\n        }\n        queue.push(i);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(values, maxJump):\n    from collections import deque\n    if not values:\n        return []\n    best = [values[0]]\n    queue = deque([0])\n    for i in range(1, len(values)):\n        while queue[0] < i - maxJump:\n            queue.popleft()\n        best.append(values[i] + best[queue[0]])\n        while queue and best[queue[-1]] <= best[i]:\n            queue.pop()\n        queue.append(i)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION maintain the best legal jump\n    Begin with the first position as the only candidate and record its score\n    For each later position:\n        Remove candidates at the front that are too far away to jump here\n        Add this landing’s value to the best surviving predecessor at the front\n        Remove candidates from the back while the new position is at least as good\n        Put the new position at the back\n    Return all recorded landing scores",
+        "python": "FUNCTION maintain the best legal jump\n    Begin with the first position as the only candidate and record its score\n    For each later position:\n        Remove candidates at the front that are too far away to jump here\n        Add this landing’s value to the best surviving predecessor at the front\n        Remove candidates from the back while the new position is at least as good\n        Put the new position at the back\n    Return all recorded landing scores"
+      },
+      "walkthrough": "Values [4,-2,3,-1,5], jump limit 3.\nStart queue [0:4].\nAt 1, use 4 to earn 2; queue [0:4,1:2].\nAt 2, earn 7; remove 1 and 0 as dominated, giving [2:7].\nAt 3, earn 6; keep [2:7,3:6].\nAt 4, earn 12; remove 3 and 2 and retain [4:12].\nReturn [4,2,7,6,12].",
+      "pythonWalkthrough": "Values [4,-2,3,-1,5], jump limit 3.\nStart queue [0:4].\nAt 1, use 4 to earn 2; queue [0:4,1:2].\nAt 2, earn 7; remove 1 and 0 as dominated, giving [2:7].\nAt 3, earn 6; keep [2:7,3:6].\nAt 4, earn 12; remove 3 and 2 and retain [4:12].\nReturn [4,2,7,6,12].",
+      "explanation": "Index order increases along the queue, so expired candidates form a prefix. Score order decreases, so the first live index is the best predecessor. Each index is inserted once and can be removed only once.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of positions; each position enters once and leaves at most once, and all scores are returned"
+      },
+      "example": "values = [4, -2, 3, -1, 5]\nmaxJump = 3\nOutput = [4, 2, 7, 6, 12]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          -2,
+          3,
+          -1,
+          5
+        ],
+        3
+      ],
+      "want": [
+        4,
+        2,
+        7,
+        6,
+        12
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          -9,
+          -8,
+          1
+        ],
+        1
+      ],
+      "want": [
+        5,
+        -4,
+        -12,
+        -11
+      ]
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": []
+    }
+  ]
+}

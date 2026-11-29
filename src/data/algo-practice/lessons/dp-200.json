@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "With [1, 5, 2], compare both first moves, accounting for the other player's best reply. Return the best guaranteed lead.\n\nThe three numeric arguments are the three row prizes in order. Players take one end each turn.\n\n**Examples**\n\n```text\nleft = 1\nmiddle = 5\nright = 2\nOutput = -2\n```\n\n```text\nleft = 5\nmiddle = 1\nright = 2\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Play three end prizes",
+      "intuition": "With two prizes left, the next player takes the larger and leaves the smaller. The absolute difference is that player’s guaranteed lead.",
+      "approach": "Evaluate both end picks by giving the opponent their strongest reply.",
+      "hints": [
+        "Solve each possible two-prize remainder first."
+      ],
+      "code": "function solve(left, middle, right) {\n    const afterLeft = Math.abs(middle - right);\n    const afterRight = Math.abs(left - middle);\n    return Math.max(left - afterLeft, right - afterRight);\n}",
+      "pythonCode": "def solve(left, middle, right):\n    afterLeft = abs(middle - right)\n    afterRight = abs(left - middle)\n    return max(left - afterLeft, right - afterRight)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION play three end prizes\n    For a first pick on the left, measure the opponent’s lead from the remaining pair\n    For a first pick on the right, measure the opponent’s lead from the other pair\n    Subtract each reply from its first prize and return the better lead",
+        "python": "FUNCTION play three end prizes\n    For a first pick on the left, measure the opponent’s lead from the remaining pair\n    For a first pick on the right, measure the opponent’s lead from the other pair\n    Subtract each reply from its first prize and return the better lead"
+      },
+      "walkthrough": "From [1,5,2], choosing 1 leaves the opponent ahead by 5 − 2 = 3, so that lead is −2.\nChoosing 2 leaves the opponent ahead by 5 − 1 = 4, also giving −2.\nReturn −2.",
+      "pythonWalkthrough": "From [1,5,2], choosing 1 leaves the opponent ahead by 5 − 2 = 3, so that lead is −2.\nChoosing 2 leaves the opponent ahead by 5 − 1 = 4, also giving −2.\nReturn −2.",
+      "explanation": "A guaranteed lead assumes the other player will choose the response most favorable to them.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 1\nmiddle = 5\nright = 2\nOutput = -2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        5,
+        2
+      ],
+      "want": -2
+    },
+    {
+      "args": [
+        5,
+        1,
+        2
+      ],
+      "want": 4
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Using [1, 3, 2, 5] and a fee of 1 per sale, change only the selling payoff in your repeated-trading solution.\n\nprices lists nonnegative daily prices. Deduct the nonnegative fee for every sale.\n\n**Examples**\n\n```text\nprices = [1, 3, 2, 5]\nfee = 1\nOutput = 3\n```\n\n```text\nprices = [5, 2]\nfee = 2\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Trade with a fee",
+      "intuition": "Holding a share gives a choice between selling it today and keeping it for tomorrow. Starting empty gives a choice between buying today and waiting. The fee reduces the proceeds of each sale.",
+      "approach": "Use the existing holding and cash choices, deducting the fee upon each sale.",
+      "hints": [
+        "From the selling price, subtract the fee before you compare selling with waiting."
+      ],
+      "code": "function solve(prices, fee) {\n    if (prices.length === 0) return 0;\n    let hold = prices[prices.length - 1] - fee;\n    let empty = 0;\n    for (let day = prices.length - 2; day >= 0; day--) {\n        const price = prices[day];\n        const sell = price - fee + empty;\n        const buy = hold - price;\n        hold = Math.max(hold, sell);\n        empty = Math.max(empty, buy);\n    }\n    return empty;\n}",
+      "pythonCode": "def solve(prices, fee):\n    if not prices:\n        return 0\n    hold = prices[-1] - fee\n    empty = 0\n    for day in range(len(prices) - 2, -1, -1):\n        price = prices[day]\n        sell = price - fee + empty\n        buy = hold - price\n        hold = max(hold, sell)\n        empty = max(empty, buy)\n    return empty",
+      "englishPseudocode": {
+        "javascript": "FUNCTION trade with a fee\n    If there are no days, return zero\n    On the last day a share must be sold; an empty trader finishes with zero\n    Work back through the earlier days:\n        Calculate the proceeds of selling today after the fee and continuing empty tomorrow\n        Calculate the proceeds of buying today and continuing with a share tomorrow\n        Keep the better choice for each starting situation, including waiting\n    Return the best future profit when starting empty",
+        "python": "FUNCTION trade with a fee\n    If there are no days, return zero\n    On the last day a share must be sold; an empty trader finishes with zero\n    Work back through the earlier days:\n        Calculate the proceeds of selling today after the fee and continuing empty tomorrow\n        Calculate the proceeds of buying today and continuing with a share tomorrow\n        Keep the better choice for each starting situation, including waiting\n    Return the best future profit when starting empty"
+      },
+      "walkthrough": "Prices are [1, 3, 2, 5], with fee 1. Each pair is [holding, empty].\nDay 4: selling at 5 credits 4 after the fee → [4, 0].\nDay 3: holding is worth 4; buying at 2 earns 4 − 2 = 2 → [4, 2].\nDay 2: selling at 3 credits 2 and leaves future profit 2; waiting while empty earns 2 → [4, 2].\nDay 1: holding is worth 4; buying at 1 earns 4 − 1 = 3 → [4, 3].\nReturn the empty starting profit, 3.",
+      "pythonWalkthrough": "Prices are [1, 3, 2, 5], with fee 1. Each pair is [holding, empty].\nDay 4: selling at 5 credits 4 after the fee → [4, 0].\nDay 3: holding is worth 4; buying at 2 earns 4 − 2 = 2 → [4, 2].\nDay 2: selling at 3 credits 2 and leaves future profit 2; waiting while empty earns 2 → [4, 2].\nDay 1: holding is worth 4; buying at 1 earns 4 − 1 = 3 → [4, 3].\nReturn the empty starting profit, 3.",
+      "explanation": "A trade whose rise only covers the fee adds no profit. Waiting through such a price change remains legal.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of trading days"
+      },
+      "example": "prices = [1, 3, 2, 5]\nfee = 1\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2,
+          5
+        ],
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          5,
+          2
+        ],
+        2
+      ],
+      "want": 0
+    }
+  ]
+}

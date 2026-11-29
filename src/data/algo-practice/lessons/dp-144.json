@@ -1,0 +1,78 @@
+{
+  "descriptionMarkdown": "For “abba”, mark one-letter ranges first, then longer ranges whose inside answers are ready. Return all palindromic ranges.\n\nEach result is an inclusive zero-based [start, end] pair. Order pairs by length and then start.\n\n**Examples**\n\n```text\ntext = \"abba\"\nOutput = [[0, 0], [1, 1], [2, 2], [3, 3], [1, 2], [0, 3]]\n```\n\n```text\ntext = \"a\"\nOutput = [[0, 0]]\n```\n\n```text\ntext = \"\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Fill palindromes by length",
+      "intuition": "Test ranges in increasing length so their insides are available. Return inclusive, zero-based index pairs ordered by length and then start.",
+      "approach": "Fill a range table in length order, then collect every true interval using inclusive positions.",
+      "hints": [
+        "Which shorter range sits inside the current endpoints?"
+      ],
+      "code": "function solve(text) {\n    let n = text.length;\n    let pal = Array.from({ length: n }, () => Array(n).fill(false));\n    for (let size = 1; size < n + 1; size++) {\n        for (let lo = 0; lo < (n - size) + 1; lo++) {\n            let hi = (lo + size) - 1;\n            if (text[lo] === text[hi]) {\n                pal[lo][hi] = size <= 2 || pal[lo + 1][hi - 1];\n            }\n        }\n    }\n    let ranges = [];\n    for (let size = 1; size < n + 1; size++) {\n        for (let lo = 0; lo < (n - size) + 1; lo++) {\n            let hi = (lo + size) - 1;\n            if (pal[lo][hi]) {\n                ranges.push([lo, hi]);\n            }\n        }\n    }\n    return ranges;\n}",
+      "pythonCode": "def solve(text):\n    n = len(text)\n    pal = [[False] * n for _ in range(n)]\n    for size in range(1, n + 1):\n        for lo in range(n - size + 1):\n            hi = lo + size - 1\n            if text[lo] == text[hi]:\n                pal[lo][hi] = size <= 2 or pal[lo+1][hi-1]\n\n    ranges = []\n    for size in range(1, n + 1):\n        for lo in range(n - size + 1):\n            hi = lo + size - 1\n            if pal[lo][hi]:\n                ranges.append([lo, hi])\n    return ranges",
+      "englishPseudocode": {
+        "javascript": "FUNCTION collect every palindromic range\n    Examine ranges from shortest to longest:\n        Mark a matching pair of ends if the range has at most two letters or its inside is already palindromic\n    Gather all marked start and end pairs in the same order\n    Return the pairs",
+        "python": "FUNCTION collect every palindromic range\n    Examine ranges from shortest to longest:\n        Mark a matching pair of ends if the range has at most two letters or its inside is already palindromic\n    Gather all marked start and end pairs in the same order\n    Return the pairs"
+      },
+      "walkthrough": "1. On abba the four single letters give [0,0], [1,1], [2,2], [3,3].\n2. At length two only bb matches, giving [1,2].\n3. Neither length-three range has matching ends.\n4. At length four a matches a and bb is marked. Add [0,3] and return all six pairs.",
+      "pythonWalkthrough": "1. On abba the four single letters give [0,0], [1,1], [2,2], [3,3].\n2. At length two only bb matches, giving [1,2].\n3. Neither length-three range has matching ends.\n4. At length four a matches a and bb is marked. Add [0,3] and return all six pairs.",
+      "explanation": "The relation depends on a range two letters shorter. Filling by length guarantees that answer exists when the outer letters match.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N²)",
+      "variables": {
+        "N": "Number of letters in the word."
+      },
+      "example": "text = \"abba\"\nOutput = [[0, 0], [1, 1], [2, 2], [3, 3], [1, 2], [0, 3]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "abba"
+      ],
+      "want": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "want": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": []
+    }
+  ]
+}

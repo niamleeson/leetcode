@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "At the first toll of [2, 5], record the cost paid so far with the pass unused and the cost with it already used. Extend each situation to the second toll.\n\nReturn two [unused, used] cost pairs, one for each of the two successive nonnegative tolls.\n\n**Examples**\n\n```text\na = 2\nb = 5\nOutput = [[2, 0], [7, 2]]\n```\n\n```text\na = 6\nb = 1\nOutput = [[6, 0], [7, 1]]\n```",
+  "solutions": [
+    {
+      "title": "Keep two answers at one square",
+      "intuition": "Keep the least payment for two distinct situations. A used pass at the second toll was either spent earlier or spent on this toll.",
+      "approach": "For each of the two visited cells record both possible payment states, first keeping the pass and then having used it.",
+      "hints": [
+        "Could the pass already have been used before you reached the second toll?"
+      ],
+      "code": "function solve(a, b) {\n    let unused = a;\n    let used = 0;\n    let nextUnused = unused + b;\n    let nextUsed = Math.min(used + b, unused);\n    return [[unused, used], [nextUnused, nextUsed]];\n}",
+      "pythonCode": "def solve(a, b):\n    unused = a\n    used = 0\n    nextUnused = unused + b\n    nextUsed = min(used + b, unused)\n    return [[unused, used], [nextUnused, nextUsed]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION record both pass states after each of two tolls\n    At the first toll, paying leaves the pass unused and waiving leaves zero paid\n    At the second toll:\n        Add its price to the unused path to keep the pass\n        Compare paying after an earlier waiver with waiving this toll now\n    Return both pairs in visit order, unused cost first",
+        "python": "FUNCTION record both pass states after each of two tolls\n    At the first toll, paying leaves the pass unused and waiving leaves zero paid\n    At the second toll:\n        Add its price to the unused path to keep the pass\n        Compare paying after an earlier waiver with waiving this toll now\n    Return both pairs in visit order, unused cost first"
+      },
+      "walkthrough": "1. At toll 2 the costs are [2,0].\n2. At toll 5 an unused pass means paying 2+5=7.\n3. With the pass used, compare 0+5=5 against 2+0=2.\n4. Return [[2,0],[7,2]].",
+      "pythonWalkthrough": "1. At toll 2 the costs are [2,0].\n2. At toll 5 an unused pass means paying 2+5=7.\n3. With the pass used, compare 0+5=5 against 2+0=2.\n4. Return [[2,0],[7,2]].",
+      "explanation": "The less expensive arrival at the first cell has already spent the pass. Throwing away the more expensive unused arrival would lose the opportunity to waive a larger second toll.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 2\nb = 5\nOutput = [[2, 0], [7, 2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5
+      ],
+      "want": [
+        [
+          2,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        6,
+        1
+      ],
+      "want": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          1
+        ]
+      ]
+    }
+  ]
+}

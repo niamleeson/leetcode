@@ -1,0 +1,40 @@
+{
+  "descriptionMarkdown": "At the final square, a fair flip either finishes the game or leaves you on the square. Write the equation for the expected number of flips and solve it.\n\nEach attempt succeeds independently with probability greater than zero and at most one.\n\n**Examples**\n\n```text\nsuccess = 0.5\nOutput = 2\n```\n\n```text\nsuccess = 0.25\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Pay for a retry",
+      "intuition": "A failed flip puts you back at the same square. If its expectation is E, one attempt costs one flip and failure adds E again.",
+      "approach": "Solve the equation for one attempt plus the remaining cost if that attempt fails.",
+      "hints": [
+        "If an attempt fails, how many flips have already been spent?"
+      ],
+      "code": "function solve(success) {\n    return 1 / success;\n}",
+      "pythonCode": "def solve(success):\n    return 1 / success",
+      "englishPseudocode": {
+        "javascript": "FUNCTION price repeated attempts at one square\n    Separate the first attempt from all possible retries\n    Solve the retry equation by dividing one attempt by its success probability\n    Return the expected number of attempts",
+        "python": "FUNCTION price repeated attempts at one square\n    Separate the first attempt from all possible retries\n    Solve the retry equation by dividing one attempt by its success probability\n    Return the expected number of attempts"
+      },
+      "walkthrough": "For p = 0.5, E = 1 + 0.5 × E.\nSubtract half of E from both sides.\nHalf of E is 1, so E is 2.",
+      "pythonWalkthrough": "For p = 0.5, E = 1 + 0.5 × E.\nSubtract half of E from both sides.\nHalf of E is 1, so E is 2.",
+      "explanation": "One flip is always paid. The entire remaining expectation returns only on failure.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "success = 0.5\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0.5
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        0.25
+      ],
+      "want": 4
+    }
+  ]
+}

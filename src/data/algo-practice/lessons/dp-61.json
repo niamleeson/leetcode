@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "One type costs 2 dollars and gives 3 items. With unlimited stock, return the best totals for budgets 0 through 4.\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 6]\n```\n\n```text\nprice = 3\nvalue = 2\nbudget = 3\nOutput = [0, 0, 0, 2]\n```",
+  "solutions": [
+    {
+      "title": "Buy the same item twice",
+      "intuition": "With just one type, the best number of copies for a budget is the number of whole prices that fit. Every additional copy contributes the same nonnegative value.",
+      "approach": "Compute the affordable copy count for each budget, then multiply by the per-copy value.",
+      "hints": [
+        "How many whole prices fit within the next budget?"
+      ],
+      "code": "function solve(price, value, budget) {\n    const row = [];\n    for (let cash = 0; cash <= budget; cash++) {\n        const copies = Math.floor(cash / price);\n        row.push(copies * value);\n    }\n    return row;\n}",
+      "pythonCode": "def solve(price, value, budget):\n    row = []\n    for cash in range(budget + 1):\n        copies = cash // price\n        row.append(copies * value)\n    return row",
+      "englishPseudocode": {
+        "javascript": "FUNCTION buy the same item twice\n    For every budget from zero through the limit:\n        Find how many complete copies that budget can buy\n        Record their combined value\n    Return the scores for all budgets",
+        "python": "FUNCTION buy the same item twice\n    For every budget from zero through the limit:\n        Find how many complete copies that budget can buy\n        Record their combined value\n    Return the scores for all budgets"
+      },
+      "walkthrough": "Price 2, value 3. Budgets 0 and 1 buy zero copies, giving 0 and 0.\nBudgets 2 and 3 buy one copy each, giving 3 and 3.\nBudget 4 buys two copies, giving 6.\nReturn [0, 0, 3, 3, 6].",
+      "pythonWalkthrough": "Price 2, value 3. Budgets 0 and 1 buy zero copies, giving 0 and 0.\nBudgets 2 and 3 buy one copy each, giving 3 and 3.\nBudget 4 buys two copies, giving 6.\nReturn [0, 0, 3, 3, 6].",
+      "explanation": "Here surplus budget smaller than one more price cannot change the answer.",
+      "timeComplexity": "O(B + 1)",
+      "spaceComplexity": "O(B + 1)",
+      "variables": {
+        "B": "Maximum budget. The price must be positive."
+      },
+      "example": "price = 2\nvalue = 3\nbudget = 4\nOutput = [0, 0, 3, 3, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        4
+      ],
+      "want": [
+        0,
+        0,
+        3,
+        3,
+        6
+      ]
+    },
+    {
+      "args": [
+        3,
+        2,
+        3
+      ],
+      "want": [
+        0,
+        0,
+        0,
+        2
+      ]
+    }
+  ]
+}

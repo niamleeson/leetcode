@@ -1,0 +1,112 @@
+{
+  "descriptionMarkdown": "For each of the four arrival patterns of a two-cell column, list every way to finish the column and its outgoing pattern.\n\nCall once for each two-Boolean arrival [upper, lower]. Each returned entry is [new placements, outgoing marks]. A following column is available.\n\n**Examples**\n\n```text\narrival = [false, false]\nOutput = [[[\"vertical\"], [false, false]], [[\"top horizontal\", \"bottom horizontal\"], [true, true]]]\n```\n\n```text\narrival = [true, false]\nOutput = [[[\"bottom horizontal\"], [false, true]]]\n```\n\n```text\narrival = [false, true]\nOutput = [[[\"top horizontal\"], [true, false]]]\n```",
+  "solutions": [
+    {
+      "title": "List the possible transitions",
+      "intuition": "The incoming upper and lower marks determine exactly which cells still need a domino. For this two-row board there are just four arrival patterns.",
+      "approach": "Handle the four upper-and-lower arrival patterns individually. For each, record the new domino placements and the exact cells they carry forward.",
+      "hints": [
+        "If the current column is empty, which placement covers the first cell either vertically or horizontally?"
+      ],
+      "code": "function solve(arrival) {\n    const [top, bottom] = arrival;\n    if (top && bottom) return [[[], [false, false]]];\n    if (top) return [[[\"bottom horizontal\"], [false, true]]];\n    if (bottom) return [[[\"top horizontal\"], [true, false]]];\n    return [\n        [[\"vertical\"], [false, false]],\n        [[\"top horizontal\", \"bottom horizontal\"], [true, true]]\n    ];\n}",
+      "pythonCode": "def solve(arrival):\n    top, bottom = arrival\n    if top and bottom:\n        return [[[], [False, False]]]\n    if top:\n        return [[[\"bottom horizontal\"], [False, True]]]\n    if bottom:\n        return [[[\"top horizontal\"], [True, False]]]\n    return [\n        [[\"vertical\"], [False, False]],\n        [[\"top horizontal\", \"bottom horizontal\"], [True, True]]\n    ]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the possible transitions\n    Read the two occupied marks\n    If both are full, return one way with no new dominoes and no outgoing marks\n    If only one is full, extend a horizontal domino from the other row\n    If both are empty, return the two completions:\n        Place a single vertical domino and carry no occupancy\n        Place two horizontal dominoes and carry both rows occupied",
+        "python": "FUNCTION list the possible transitions\n    Read the two occupied marks\n    If both are full, return one way with no new dominoes and no outgoing marks\n    If only one is full, extend a horizontal domino from the other row\n    If both are empty, return the two completions:\n        Place a single vertical domino and carry no occupancy\n        Place two horizontal dominoes and carry both rows occupied"
+      },
+      "walkthrough": "With [false,false], first stand one vertical domino across the two cells.\nNeither outgoing cell is occupied.\nAlternatively lay a top horizontal and a bottom horizontal, marking both cells of the next column.\nThese are the two completions and their corresponding marks.",
+      "pythonWalkthrough": "With [false,false], first stand one vertical domino across the two cells.\nNeither outgoing cell is occupied.\nAlternatively lay a top horizontal and a bottom horizontal, marking both cells of the next column.\nThese are the two completions and their corresponding marks.",
+      "explanation": "Every completion covers the first free cell vertically or horizontally. On a two-cell column this choice either finishes the column or forces the final horizontal domino, so the resulting list is exhaustive.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "arrival = [false, false]\nOutput = [[[\"vertical\"], [false, false]], [[\"top horizontal\", \"bottom horizontal\"], [true, true]]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          false,
+          false
+        ]
+      ],
+      "want": [
+        [
+          [
+            "vertical"
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        [
+          [
+            "top horizontal",
+            "bottom horizontal"
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          true,
+          false
+        ]
+      ],
+      "want": [
+        [
+          [
+            "bottom horizontal"
+          ],
+          [
+            false,
+            true
+          ]
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          false,
+          true
+        ]
+      ],
+      "want": [
+        [
+          [
+            "top horizontal"
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          true,
+          true
+        ]
+      ],
+      "want": [
+        [
+          [],
+          [
+            false,
+            false
+          ]
+        ]
+      ]
+    }
+  ]
+}

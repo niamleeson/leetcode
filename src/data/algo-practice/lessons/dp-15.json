@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Start with no saved entry for two stairs. Compute and store it the first time so the second call can read it.\n\n**Examples**\n\n```text\nstairs = 4\ntarget = 2\nOutput = 5\n```\n\n```text\nstairs = 3\ntarget = 1\nOutput = 3\n```\n\n```text\nstairs = 0\ntarget = 2\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Save one missing count",
+      "intuition": "Writing one selected answer into the cache turns the second visit to that distance into a lookup. Other distances still follow the original recursion.",
+      "approach": "Look up the selected state before exploring; save its total after both legal branches finish.",
+      "hints": [
+        "At what moment is the selected distance’s full answer known?"
+      ],
+      "code": "function solve(stairs, target) {\n    const saved = {};\n    function count(left) {\n        if (Object.hasOwn(saved, left)) {\n            return saved[left];\n        }\n        if (left === 0) {\n            return 1;\n        }\n        let total = count(left - 1);\n        if (left >= 2) {\n            total += count(left - 2);\n        }\n        if (left === target) {\n            saved[left] = total;\n        }\n        return total;\n    }\n    return count(stairs);\n}",
+      "pythonCode": "def solve(stairs, target):\n    saved = {}\n    def count(left):\n        if left in saved:\n            return saved[left]\n        if left == 0:\n            return 1\n        total = count(left - 1)\n        if left >= 2:\n            total += count(left - 2)\n        if left == target:\n            saved[left] = total\n        return total\n    return count(stairs)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION save one missing count\n    Start with an empty cache\n    FUNCTION count routes from a distance\n        Return a saved answer if present\n        If at the top, count one route\n        Add completions for the single step and any double step that fits\n        If this is the selected distance, store its total\n        Return the total\n    Count from the full distance",
+        "python": "FUNCTION save one missing count\n    Start with an empty cache\n    FUNCTION count routes from a distance\n        Return a saved answer if present\n        If at the top, count one route\n        Add completions for the single step and any double step that fits\n        If this is the selected distance, store its total\n        Return the total\n    Count from the full distance"
+      },
+      "walkthrough": "From 4 follow 3, then 2. The cache is empty.\nAt 2, taking one then one reaches 0; taking two reaches 0. Save the two completions at 2.\nAt 3, the extra branch to 1 has one route, so return 3.\nAt 4, the remaining branch asks for distance 2 and reads the saved 2.\nReturn 3 + 2 = 5.",
+      "pythonWalkthrough": "From 4 follow 3, then 2. The cache is empty.\nAt 2, taking one then one reaches 0; taking two reaches 0. Save the two completions at 2.\nAt 3, the extra branch to 1 has one route, so return 3.\nAt 4, the remaining branch asks for distance 2 and reads the saved 2.\nReturn 3 + 2 = 5.",
+      "explanation": "The next visit to that selected distance can return the number the earlier call already proved.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of stairs. Only one distance is cached."
+      },
+      "example": "stairs = 4\ntarget = 2\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        3,
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": 1
+    }
+  ]
+}

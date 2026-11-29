@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Two robots land on different cells worth 2 and 5. Return the combined reward.\n\nThe robots are known to land in distinct cells.\n\n**Examples**\n\n```text\nfirstReward = 2\nsecondReward = 5\nOutput = 7\n```\n\n```text\nfirstReward = 0\nsecondReward = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Score a fixed pair of landings",
+      "intuition": "Two different landing cells each contribute their full reward.",
+      "approach": "Read the two supplied rewards and add them once each.",
+      "hints": [
+        "How many different cells have been visited?"
+      ],
+      "code": "function solve(firstReward, secondReward) {\n    return firstReward + secondReward;\n}",
+      "pythonCode": "def solve(firstReward, secondReward):\n    return firstReward + secondReward",
+      "englishPseudocode": {
+        "javascript": "FUNCTION score a fixed pair of landings\n    Collect the reward on the first landing\n    Add the reward on the distinct second landing\n    Return the combined reward",
+        "python": "FUNCTION score a fixed pair of landings\n    Collect the reward on the first landing\n    Add the reward on the distinct second landing\n    Return the combined reward"
+      },
+      "walkthrough": "One robot lands on a cell worth 2.\nThe other lands on another cell worth 5.\nCollect both once for 2 + 5 = 7.",
+      "pythonWalkthrough": "One robot lands on a cell worth 2.\nThe other lands on another cell worth 5.\nCollect both once for 2 + 5 = 7.",
+      "explanation": "Knowing the positions are distinct lets the two robots earn both rewards even if the numbers printed on those cells happen to match.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "firstReward = 2\nsecondReward = 5\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        0,
+        4
+      ],
+      "want": 4
+    }
+  ]
+}

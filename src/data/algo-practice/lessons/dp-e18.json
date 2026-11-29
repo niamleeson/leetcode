@@ -1,0 +1,45 @@
+{
+  "descriptionMarkdown": "Count the two-position strings from 00 through 24 whose digits sum to 4. Remember whether the current prefix still equals the bound's prefix.\n\nUse a decimal upper bound with one through 15 digits. Leading zeros are valid padding and the digit sum is a nonnegative whole number.\n\n**Examples**\n\n```text\nbound = \"24\"\ntarget = 4\nOutput = 3\n```\n\n```text\nbound = \"09\"\ntarget = 0\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Carry the bound into the count",
+      "intuition": "A smaller prefix releases all later positions from the upper limit. Equal prefixes still have to follow the bound.",
+      "approach": "Try each digit within the active limit and reuse counts with the same position, sum, and bound status.",
+      "hints": [
+        "If an earlier digit was smaller, can matching a later digit make the bound tight again?"
+      ],
+      "code": "function solve(bound, target) {\n    const countMemo = new Map();\n    function count(i, needed, tight) {\n        const key = JSON.stringify([i, needed, tight]);\n        if (countMemo.has(key)) return countMemo.get(key);\n        if (needed < 0) {\n            const answer = 0;\n            countMemo.set(key, answer);\n            return answer;\n        }\n        if (i === bound.length) {\n            const answer = Number(needed === 0);\n            countMemo.set(key, answer);\n            return answer;\n        }\n        let cap = (tight ? Number(bound[i]) : 9);\n        let ways = 0;\n        for (let digit = 0; digit < cap + 1; digit++) {\n            ways += count(i + 1, needed - digit, tight && (digit === cap));\n        }\n        const answer = ways;\n        countMemo.set(key, answer);\n        return answer;\n    }\n    return count(0, target, true);\n}",
+      "pythonCode": "from functools import cache\n\ndef solve(bound, target):\n    @cache\n    def count(i, needed, tight):\n        if needed < 0:\n            return 0\n        if i == len(bound):\n            return int(needed == 0)\n        cap = int(bound[i]) if tight else 9\n        ways = 0\n        for digit in range(cap + 1):\n            ways += count(i + 1, needed - digit, tight and digit == cap)\n        return ways\n    return count(0, target, True)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count bounded digit strings\n    Track the next position, missing sum and whether the prefix equals the bound\n        Reject overspent sums and count only exact final sums\n        Try every legal next digit\n        Keep the bound active only when its digit is matched\n        Add and cache the counts for all legal continuations\n    Start with an empty prefix",
+        "python": "FUNCTION count bounded digit strings\n    Track the next position, missing sum and whether the prefix equals the bound\n        Reject overspent sums and count only exact final sums\n        Try every legal next digit\n        Keep the bound active only when its digit is matched\n        Add and cache the counts for all legal continuations\n    Start with an empty prefix"
+      },
+      "walkthrough": "With bound 24 and sum 4, the first digit may be 0, 1 or 2.\nTheir legal endings are 04, 13 and 22.\nEach contributes one. Return 3.",
+      "pythonWalkthrough": "With bound 24 and sum 4, the first digit may be 0, 1 or 2.\nTheir legal endings are 04, 13 and 22.\nEach contributes one. Return 3.",
+      "explanation": "The flag stays false once the prefix falls below the bound. This permits every legal suffix exactly once.",
+      "timeComplexity": "O(10 × L × (S + 10))",
+      "spaceComplexity": "O(L × (S + 10))",
+      "variables": {
+        "L": "Number of digits in the bound.",
+        "S": "Required sum."
+      },
+      "example": "bound = \"24\"\ntarget = 4\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "24",
+        4
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "09",
+        0
+      ],
+      "want": 1
+    }
+  ]
+}

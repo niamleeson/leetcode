@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "A job pays 5. Skipping it gives 9, and its first compatible successor can earn 6. Return the better amount and whether to take the job.\n\npay is today’s job payment, skip is the best total after skipping, and after is the best compatible continuation. Prefer skipping on a tie.\n\n**Examples**\n\n```text\npay = 5\nskip = 9\nafter = 6\nOutput = [11, true]\n```\n\n```text\npay = 2\nskip = 8\nafter = 6\nOutput = [8, false]\n```",
+  "solutions": [
+    {
+      "title": "Make one scheduling decision",
+      "intuition": "Taking the job earns its own payment and preserves every compatible later opportunity. Skipping already has a complete alternative total.",
+      "approach": "Compare the payoff for skipping with the current payment plus the best compatible continuation.",
+      "hints": [
+        "What money can the chosen job still earn after it ends?"
+      ],
+      "code": "function solve(pay, skip, after) {\n    const take = pay + after;\n    if (take > skip) return [take, true];\n    return [skip, false];\n}",
+      "pythonCode": "def solve(pay, skip, after):\n    take = pay + after\n    if take > skip:\n        return [take, True]\n    return [skip, False]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION make one scheduling decision\n    Add this job’s payment to the earnings after it finishes\n    If this beats skipping, return that total and choose the job\n    Otherwise return the skip total and leave the job out",
+        "python": "FUNCTION make one scheduling decision\n    Add this job’s payment to the earnings after it finishes\n    If this beats skipping, return that total and choose the job\n    Otherwise return the skip total and leave the job out"
+      },
+      "walkthrough": "Taking earns 5 + 6 = 11.\nSkipping earns 9.\nReturn [11, true].",
+      "pythonWalkthrough": "Taking earns 5 + 6 = 11.\nSkipping earns 9.\nReturn [11, true].",
+      "explanation": "A worthwhile continuation may make a smaller individual job part of the better schedule.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "pay = 5\nskip = 9\nafter = 6\nOutput = [11, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        9,
+        6
+      ],
+      "want": [
+        11,
+        true
+      ]
+    },
+    {
+      "args": [
+        2,
+        8,
+        6
+      ],
+      "want": [
+        8,
+        false
+      ]
+    }
+  ]
+}

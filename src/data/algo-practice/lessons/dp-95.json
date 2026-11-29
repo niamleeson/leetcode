@@ -1,0 +1,74 @@
+{
+  "descriptionMarkdown": "Use the completed cost table to trace one cheapest route backward. On the two-by-two toll grid, return down then right.\n\nThe input contains the completed minimum arrival costs, not the original tolls. Return forward moves from start to destination.\n\n**Examples**\n\n```text\ncost = [[1, 5], [3, 4]]\nOutput = [\"down\", \"right\"]\n```\n\n```text\ncost = [[2, 3, 5]]\nOutput = [\"right\", \"right\"]\n```\n\n```text\ncost = [[1]]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Return one cheapest route",
+      "intuition": "Walking backward through a completed minimum-cost table reveals the predecessor that made the best path. Prefer the upper neighbor on a tie.",
+      "approach": "Start at the final cost and repeatedly find a cheapest predecessor. Reverse the move names once you reach the start.",
+      "hints": [
+        "Which neighbor could have supplied the cheaper arrival?"
+      ],
+      "code": "function solve(cost) {\n    let r = cost.length - 1;\n    let c = cost[0].length - 1;\n    let moves = [];\n    while (r > 0 || c > 0) {\n        if (c === 0 || r > 0 && cost[r - 1][c] <= cost[r][c - 1]) {\n            moves.push(\"down\");\n            r -= 1;\n        } else {\n            moves.push(\"right\");\n            c -= 1;\n        }\n    }\n    moves.reverse();\n    return moves;\n}",
+      "pythonCode": "def solve(cost):\n    r = len(cost) - 1\n    c = len(cost[0]) - 1\n    moves = []\n    while r > 0 or c > 0:\n        if c == 0 or (r > 0 and cost[r-1][c] <= cost[r][c-1]):\n            moves.append(\"down\")\n            r -= 1\n        else:\n            moves.append(\"right\")\n            c -= 1\n    moves.reverse()\n    return moves",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recover one route from the completed cost table\n    Start at the destination\n    Until the start is reached:\n        Choose the cheaper existing predecessor, preferring above on ties\n        Record its forward move and step backward to that predecessor\n    Reverse the collected moves and return them",
+        "python": "FUNCTION recover one route from the completed cost table\n    Start at the destination\n    Until the start is reached:\n        Choose the cheaper existing predecessor, preferring above on ties\n        Record its forward move and step backward to that predecessor\n    Reverse the collected moves and return them"
+      },
+      "walkthrough": "1. Use completed costs [[1,5],[3,4]]. At (1,1), the left predecessor costs 3 versus 5 above.\n2. Move back to (1,0) and record right.\n3. Only (0,0) can precede (1,0). Record down.\n4. Reverse [right, down] and return [down, right].",
+      "pythonWalkthrough": "1. Use completed costs [[1,5],[3,4]]. At (1,1), the left predecessor costs 3 versus 5 above.\n2. Move back to (1,0) and record right.\n3. Only (0,0) can precede (1,0). Record down.\n4. Reverse [right, down] and return [down, right].",
+      "explanation": "Stepping to the left while tracing backward corresponds to having moved right on the original route. The reverse at the end restores travel order.",
+      "timeComplexity": "O(R + C)",
+      "spaceComplexity": "O(R + C)",
+      "variables": {
+        "R": "Number of grid rows.",
+        "C": "Number of grid columns."
+      },
+      "example": "cost = [[1, 5], [3, 4]]\nOutput = [\"down\", \"right\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "want": [
+        "down",
+        "right"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      ],
+      "want": [
+        "right",
+        "right"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

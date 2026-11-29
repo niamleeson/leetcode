@@ -1,0 +1,83 @@
+{
+  "descriptionMarkdown": "For the diamond, fill the same counts in the supplied order D, B, C, A. Record which already-known values each node reads.\n\nroads is a directed acyclic adjacency list. order lists each node once, after every outgoing neighbor.\n\n**Examples**\n\n```text\nroads = [[1, 2], [3], [3], []]\nend = 3\norder = [3, 1, 2, 0]\nOutput = [2, 1, 1, 1]\n```\n\n```text\nroads = [[1], [], []]\nend = 1\norder = [2, 1, 0]\nOutput = [1, 1, 0]\n```",
+  "solutions": [
+    {
+      "title": "Use a supplied order",
+      "intuition": "The supplied order places every successor before its predecessor. Each outgoing road can read the successor’s completed count directly.",
+      "approach": "Follow the supplied fill order and add outgoing neighbors whose counts are already known.",
+      "hints": [
+        "Which neighbors have counts before you process A?"
+      ],
+      "code": "function solve(roads, end, order) {\n    const count = Array(roads.length).fill(0);\n    for (const node of order) {\n        if (node === end) {\n            count[node] = 1;\n        } else {\n            for (const child of roads[node]) count[node] += count[child];\n        }\n    }\n    return count;\n}",
+      "pythonCode": "def solve(roads, end, order):\n    count = [0] * len(roads)\n    for node in order:\n        if node == end:\n            count[node] = 1\n        else:\n            count[node] = sum(count[child] for child in roads[node])\n    return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION use a supplied order\n    Start a count for every node\n    Read nodes in the supplied dependency order:\n        Give the destination one completed route\n        For every other node, add the saved counts for its outgoing roads\n    Return the counts in node order",
+        "python": "FUNCTION use a supplied order\n    Start a count for every node\n    Read nodes in the supplied dependency order:\n        Give the destination one completed route\n        For every other node, add the saved counts for its outgoing roads\n    Return the counts in node order"
+      },
+      "walkthrough": "Order [3,1,2,0]: node 3, the destination, gets 1.\nNode 1 reads 3 and gets 1.\nNode 2 also reads 3 and gets 1.\nNode 0 reads 1 and 2, adding 1 + 1 = 2.\nReturn [2,1,1,1].",
+      "pythonWalkthrough": "Order [3,1,2,0]: node 3, the destination, gets 1.\nNode 1 reads 3 and gets 1.\nNode 2 also reads 3 and gets 1.\nNode 0 reads 1 and 2, adding 1 + 1 = 2.\nReturn [2,1,1,1].",
+      "explanation": "The order can swap unrelated stops while keeping every dependency ready.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of nodes",
+        "E": "number of directed edges"
+      },
+      "example": "roads = [[1, 2], [3], [3], []]\nend = 3\norder = [3, 1, 2, 0]\nOutput = [2, 1, 1, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          []
+        ],
+        3,
+        [
+          3,
+          1,
+          2,
+          0
+        ]
+      ],
+      "want": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        1,
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "want": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Use the same A and B. Branch on buying or skipping A, then do the same for B with the money left.\n\n**Examples**\n\n```text\noffers = [[2, 3], [3, 5]]\nbudget = 5\nOutput = 8\n```\n\n```text\noffers = [[2, 3], [3, 5]]\nbudget = 4\nOutput = 5\n```\n\n```text\noffers = []\nbudget = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Generate those selections with DFS",
+      "intuition": "Each offer can be bought once. Both choices advance to the next offer, and only the buy choice spends money. Each offer is [price, value].",
+      "approach": "At each type advance on both branches, subtracting the price only on the take branch.",
+      "hints": [
+        "What changes about the budget on each branch?"
+      ],
+      "code": "function solve(offers, budget) {\n    function best(i, left) {\n        if (i === offers.length) {\n            return 0;\n        }\n        const skip = best(i + 1, left);\n        const [price, value] = offers[i];\n        if (price > left) {\n            return skip;\n        }\n        const take = value + best(i + 1, left - price);\n        return Math.max(skip, take);\n    }\n    return best(0, budget);\n}",
+      "pythonCode": "def solve(offers, budget):\n    def best(i, left):\n        if i == len(offers):\n            return 0\n        skip = best(i + 1, left)\n        price, value = offers[i]\n        if price > left:\n            return skip\n        take = value + best(i + 1, left - price)\n        return max(skip, take)\n    return best(0, budget)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION generate those selections with dfs\n    FUNCTION choose among remaining offers\n        If no offers remain, return zero\n        Explore skipping this offer with the same budget\n        If its price is too high, return the skip total\n        Explore buying it once with the smaller budget\n        Return the better total\n    Start with all offers and the whole budget",
+        "python": "FUNCTION generate those selections with dfs\n    FUNCTION choose among remaining offers\n        If no offers remain, return zero\n        Explore skipping this offer with the same budget\n        If its price is too high, return the skip total\n        Explore buying it once with the smaller budget\n        Return the better total\n    Start with all offers and the whole budget"
+      },
+      "walkthrough": "For offers [[2,3],[3,5]] and budget 5, skipping A leaves both choices for B. Skipping B earns 0, buying B earns 5.\nBuying A earns 3 and leaves 3. Skipping B keeps 3; buying B brings the total to 8.\nThe four outcomes are 0, 5, 3, 8. Return 8.",
+      "pythonWalkthrough": "For offers [[2,3],[3,5]] and budget 5, skipping A leaves both choices for B. Skipping B earns 0, buying B earns 5.\nBuying A earns 3 and leaves 3. Skipping B keeps 3; buying B brings the total to 8.\nThe four outcomes are 0, 5, 3, 8. Return 8.",
+      "explanation": "Advancing the offer index gives each subset of purchases a single decision sequence.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of one-copy offers."
+      },
+      "example": "offers = [[2, 3], [3, 5]]\nbudget = 5\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        5
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        4
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "After choosing a group containing A, return the people still waiting to be grouped. Give the empty remainder a score of zero.\n\n**Examples**\n\n```text\npeople = [\"A\", \"B\", \"C\"]\ngroup = [\"A\", \"C\"]\nOutput = [\"B\"]\n```\n\n```text\npeople = [\"A\"]\ngroup = [\"A\"]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Find what is left",
+      "intuition": "The members chosen now cannot appear again in a later group.",
+      "approach": "Filter the people list by membership in the group just chosen.",
+      "hints": [
+        "Which people may appear in the next group?"
+      ],
+      "code": "function solve(people, group) {\n    return people.filter(person => !group.includes(person));\n}",
+      "pythonCode": "def solve(people, group):\n    return [person for person in people if person not in group]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the remaining people\n    Read the original list in order\n    Keep every person outside the chosen group\n    Return the remainder",
+        "python": "FUNCTION find the remaining people\n    Read the original list in order\n    Keep every person outside the chosen group\n    Return the remainder"
+      },
+      "walkthrough": "Read A: chosen; drop it.\nB is available; keep it.\nC is chosen; drop it.\nReturn [B].",
+      "pythonWalkthrough": "Read A: chosen; drop it.\nB is available; keep it.\nC is chosen; drop it.\nReturn [B].",
+      "explanation": "Keeping the original order of those who remain makes it easy to choose the next anchor.",
+      "timeComplexity": "O(N × K)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of people.",
+        "K": "Size of the chosen group."
+      },
+      "example": "people = [\"A\", \"B\", \"C\"]\ngroup = [\"A\", \"C\"]\nOutput = [\"B\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "want": [
+        "B"
+      ]
+    },
+    {
+      "args": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

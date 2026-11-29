@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Return the common subsequence length for “a” and “a”, then for “a” and “b”. Allow an empty match.\n\nThe two arguments each contain one letter.\n\n**Examples**\n\n```text\na = \"a\"\nb = \"a\"\nOutput = 1\n```\n\n```text\na = \"a\"\nb = \"b\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Match two letters",
+      "intuition": "Two single letters can share either the one letter itself or only the empty subsequence.",
+      "approach": "Test the two letters once and return the length of the resulting match.",
+      "hints": [
+        "Can a one-letter word ever contribute two letters to a shared sequence?"
+      ],
+      "code": "function solve(a, b) {\n    if (a === b) return 1;\n    return 0;\n}",
+      "pythonCode": "def solve(a, b):\n    if a == b:\n        return 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION match two single letters\n    Return one when the two letters match\n    Otherwise return zero",
+        "python": "FUNCTION match two single letters\n    Return one when the two letters match\n    Otherwise return zero"
+      },
+      "walkthrough": "1. Compare a with a.\n2. The same letter can be selected once from each input.\n3. Return 1.",
+      "pythonWalkthrough": "1. Compare a with a.\n2. The same letter can be selected once from each input.\n3. Return 1.",
+      "explanation": "When the letters differ, the empty subsequence is still shared, so its length of zero is a valid answer.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = \"a\"\nb = \"a\"\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a",
+        "a"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "a",
+        "b"
+      ],
+      "want": 0
+    }
+  ]
+}

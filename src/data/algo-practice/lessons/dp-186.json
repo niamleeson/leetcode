@@ -1,0 +1,87 @@
+{
+  "descriptionMarkdown": "Generate a valid order for any small acyclic graph by repeatedly selecting ready nodes. Fill the route counts in the generated order.\n\nroads is a directed acyclic adjacency list. Return [fill order, counts by node]. Break ties between ready nodes using the smallest number.\n\n**Examples**\n\n```text\nroads = [[1, 2], [3], [3], []]\nend = 3\nOutput = [[3, 1, 2, 0], [2, 1, 1, 1]]\n```\n\n```text\nroads = [[1], [], []]\nend = 1\nOutput = [[1, 0, 2], [1, 1, 0]]\n```",
+  "solutions": [
+    {
+      "title": "Build and use a dependency order",
+      "intuition": "First resolve which answers must come earlier. In that order each route count can be computed from its finished neighbors.",
+      "approach": "Construct a successor-first order, then fill the counts in that order.",
+      "hints": [
+        "First make every dependency available, then add its route count."
+      ],
+      "code": "function solve(roads, end) {\n    const done = Array(roads.length).fill(false);\n    const order = [];\n    while (order.length < roads.length) {\n        for (let node = 0; node < roads.length; node++) {\n            if (!done[node] && roads[node].every(child => done[child])) {\n                done[node] = true;\n                order.push(node);\n                break;\n            }\n        }\n    }\n    const count = Array(roads.length).fill(0);\n    for (const node of order) {\n        if (node === end) count[node] = 1;\n        else for (const child of roads[node]) count[node] += count[child];\n    }\n    return [order, count];\n}",
+      "pythonCode": "def solve(roads, end):\n    done = [False] * len(roads)\n    order = []\n    while len(order) < len(roads):\n        for node, children in enumerate(roads):\n            if not done[node] and all(done[child] for child in children):\n                done[node] = True\n                order.append(node)\n                break\n    count = [0] * len(roads)\n    for node in order:\n        if node == end:\n            count[node] = 1\n        else:\n            count[node] = sum(count[child] for child in roads[node])\n    return [order, count]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build and use a dependency order\n    Begin with an empty order and mark every node unfinished\n    Until all nodes have been ordered:\n        Scan the nodes from the lowest number upward\n        Select the first unfinished node whose outgoing neighbors are all finished\n        Mark it finished and append it to the order\n    Visit nodes in the order you built:\n        Count one route at the destination\n        Else add the route counts on every outgoing road\n    Return both the fill order and the counts by node",
+        "python": "FUNCTION build and use a dependency order\n    Begin with an empty order and mark every node unfinished\n    Until all nodes have been ordered:\n        Scan the nodes from the lowest number upward\n        Select the first unfinished node whose outgoing neighbors are all finished\n        Mark it finished and append it to the order\n    Visit nodes in the order you built:\n        Count one route at the destination\n        Else add the route counts on every outgoing road\n    Return both the fill order and the counts by node"
+      },
+      "walkthrough": "For the diamond, only 3 has no unfinished neighbors, so pick 3.\nBoth 1 and 2 now qualify; choose 1 by the lowest-number rule.\nNode 0 still waits for 2.\nPick 2, then 0.\nThe order is [3,1,2,0].\nRead that order: 3 gets 1; 1 and 2 each read 1; 0 gets their sum 2.\nReturn [[3,1,2,0],[2,1,1,1]].",
+      "pythonWalkthrough": "For the diamond, only 3 has no unfinished neighbors, so pick 3.\nBoth 1 and 2 now qualify; choose 1 by the lowest-number rule.\nNode 0 still waits for 2.\nPick 2, then 0.\nThe order is [3,1,2,0].\nRead that order: 3 gets 1; 1 and 2 each read 1; 0 gets their sum 2.\nReturn [[3,1,2,0],[2,1,1,1]].",
+      "explanation": "A finite acyclic graph always has a remaining stop with no unfinished successor.",
+      "timeComplexity": "O(V × (V + E))",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of nodes",
+        "E": "number of directed edges"
+      },
+      "example": "roads = [[1, 2], [3], [3], []]\nend = 3\nOutput = [[3, 1, 2, 0], [2, 1, 1, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          []
+        ],
+        3
+      ],
+      "want": [
+        [
+          3,
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        1
+      ],
+      "want": [
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

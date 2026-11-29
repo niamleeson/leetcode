@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "dynamic-programming",
+    "title": "Dynamic Programming",
+    "focus": "Start with one recursive call, then build toward knapsack, strings, grids, trees, and mixed problems. Includes 212 core lessons and 56 electives.",
+    "lessons": 268,
+    "challenges": 0
+  }
+]

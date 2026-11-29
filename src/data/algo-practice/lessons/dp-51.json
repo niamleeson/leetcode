@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "Compute that decision for every budget through 5. The new row is [0, 0, 3, 5, 5, 8].\n\n**Examples**\n\n```text\nprevious = [0, 0, 3, 3, 3, 3]\nprice = 3\nvalue = 5\nOutput = [0, 0, 3, 5, 5, 8]\n```\n\n```text\nprevious = [0, 0, 0]\nprice = 3\nvalue = 5\nOutput = [0, 0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Fill the whole second row",
+      "intuition": "Apply the one-cell decision independently at every budget. Keep the earlier row available until the new row is complete.",
+      "approach": "Copy the earlier row and calculate all purchase candidates from the original scores.",
+      "hints": [
+        "Can filling a different cell change the earlier row?"
+      ],
+      "code": "function solve(previous, price, value) {\n    const row = previous.slice();\n    for (let cash = price; cash < previous.length; cash++) {\n        const take = value + previous[cash - price];\n        row[cash] = Math.max(previous[cash], take);\n    }\n    return row;\n}",
+      "pythonCode": "def solve(previous, price, value):\n    row = previous.copy()\n    for cash in range(price, len(previous)):\n        take = value + previous[cash - price]\n        row[cash] = max(previous[cash], take)\n    return row",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill the whole second row\n    Copy the earlier scores for the skip choices\n    For every budget that can buy the new offer:\n        Add its value to the earlier score for the remainder\n        Keep the larger of buying and skipping\n    Return the completed new row",
+        "python": "FUNCTION fill the whole second row\n    Copy the earlier scores for the skip choices\n    For every budget that can buy the new offer:\n        Add its value to the earlier score for the remainder\n        Keep the larger of buying and skipping\n    Return the completed new row"
+      },
+      "walkthrough": "Start with [0, 0, 3, 3, 3, 3] and new offer [3, 5]. Budgets 0, 1 and 2 keep 0, 0 and 3.\nAt 3, compare 3 with 5 + 0 and save 5. At 4, compare 3 with 5 + 0 and save 5.\nAt 5, compare 3 with 5 + 3 and save 8.\nReturn [0, 0, 3, 5, 5, 8].",
+      "pythonWalkthrough": "Start with [0, 0, 3, 3, 3, 3] and new offer [3, 5]. Budgets 0, 1 and 2 keep 0, 0 and 3.\nAt 3, compare 3 with 5 + 0 and save 5. At 4, compare 3 with 5 + 0 and save 5.\nAt 5, compare 3 with 5 + 3 and save 8.\nReturn [0, 0, 3, 5, 5, 8].",
+      "explanation": "Each new budget answers the same question for a different allowance.",
+      "timeComplexity": "O(B + 1)",
+      "spaceComplexity": "O(B + 1)",
+      "variables": {
+        "B": "Largest budget represented by the earlier row."
+      },
+      "example": "previous = [0, 0, 3, 3, 3, 3]\nprice = 3\nvalue = 5\nOutput = [0, 0, 3, 5, 5, 8]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          0,
+          3,
+          3,
+          3,
+          3
+        ],
+        3,
+        5
+      ],
+      "want": [
+        0,
+        0,
+        3,
+        5,
+        5,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        3,
+        5
+      ],
+      "want": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

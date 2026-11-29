@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Decide which next tokens are legal for “10”, “06”, and “100”, then solve any short digit string. Their counts are one, zero, and zero.\n\ndigits is a decimal digit string. A token cannot start with zero. The empty continuation counts once.\n\n**Examples**\n\n```text\ndigits = \"10\"\nOutput = 1\n```\n\n```text\ndigits = \"06\"\nOutput = 0\n```\n\n```text\ndigits = \"100\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Decode ways with zeros",
+      "intuition": "A zero can finish codes 10 or 20 but cannot begin a token. Its suffix count stays zero even when an earlier two-digit token can jump over it.",
+      "approach": "Give any suffix beginning with zero no decodings, then apply the earlier single-digit and pair choices to other suffixes.",
+      "hints": [
+        "A zero can follow a leading one or two, but can it begin a token?"
+      ],
+      "code": "function solve(digits) {\n    let n = digits.length;\n    let ways = Array(n + 1).fill(0);\n    ways[n] = 1;\n    for (let i = n - 1; i > -1; i--) {\n        if (digits[i] === \"0\") {\n            continue;\n        }\n        ways[i] = ways[i + 1];\n        if (i + 1 < n && Number(digits.slice(i, i + 2)) <= 26) {\n            ways[i] += ways[i + 2];\n        }\n    }\n    return ways[0];\n}",
+      "pythonCode": "def solve(digits):\n    n = len(digits)\n    ways = [0] * (n + 1)\n    ways[n] = 1\n    for i in range(n - 1, -1, -1):\n        if digits[i] == \"0\":\n            continue\n        ways[i] = ways[i+1]\n        if i + 1 < n and int(digits[i:i+2]) <= 26:\n            ways[i] += ways[i+2]\n    return ways[0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count legal decodings including zero digits\n    Give the empty suffix one completion\n    Visit starting digits backward:\n        If the digit is zero, keep zero ways from this start\n        Otherwise count all continuations after the single digit\n        If a pair fits within the code range, also count continuations after the pair\n    Return the first count",
+        "python": "FUNCTION count legal decodings including zero digits\n    Give the empty suffix one completion\n    Visit starting digits backward:\n        If the digit is zero, keep zero ways from this start\n        Otherwise count all continuations after the single digit\n        If a pair fits within the code range, also count continuations after the pair\n    Return the first count"
+      },
+      "walkthrough": "1. At the end of 10 the empty continuation counts once.\n2. At index 1 the digit 0 cannot stand alone, so its count is 0.\n3. At index 0, taking 1 alone leads to 0 ways. Taking 10 leads to one completed decoding.\n4. Return 1.",
+      "pythonWalkthrough": "1. At the end of 10 the empty continuation counts once.\n2. At index 1 the digit 0 cannot stand alone, so its count is 0.\n3. At index 0, taking 1 alone leads to 0 ways. Taking 10 leads to one completed decoding.\n4. Return 1.",
+      "explanation": "A legal pair can step across a zero even though a separate decoding beginning at that very zero is impossible.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of digits."
+      },
+      "example": "digits = \"10\"\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "10"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "06"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "100"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "226"
+      ],
+      "want": 3
+    }
+  ]
+}

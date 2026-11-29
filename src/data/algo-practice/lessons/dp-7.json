@@ -1,0 +1,40 @@
+{
+  "descriptionMarkdown": "You are already at the top. Return the number of ways to finish by taking no more moves.\n\n**Examples**\n\n```text\nremaining = 0\nOutput = 1\n```\n\n```text\nremaining = 1\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count an empty route",
+      "intuition": "With no moves permitted, a route is successful exactly when it has already reached the destination. Doing nothing is one sequence of moves.",
+      "approach": "Check whether the remaining distance is already zero.",
+      "hints": [
+        "What sequence of moves finishes without moving?"
+      ],
+      "code": "function solve(remaining) {\n    if (remaining === 0) {\n        return 1;\n    }\n    return 0;\n}",
+      "pythonCode": "def solve(remaining):\n    if remaining == 0:\n        return 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count an empty route\n    If the destination has already been reached:\n        Count the single empty route\n    Otherwise return zero because no moves are available",
+        "python": "FUNCTION count an empty route\n    If the destination has already been reached:\n        Count the single empty route\n    Otherwise return zero because no moves are available"
+      },
+      "walkthrough": "The remaining distance is 0.\nNo movement is needed. Count the empty route once.\nReturn 1.",
+      "pythonWalkthrough": "The remaining distance is 0.\nNo movement is needed. Count the empty route once.\nReturn 1.",
+      "explanation": "Counting the empty route once lets a last move contribute a successful completion.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "remaining = 0\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": 0
+    }
+  ]
+}

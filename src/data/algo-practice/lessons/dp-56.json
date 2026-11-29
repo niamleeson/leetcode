@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Give that item a value of 3. Return the best score for an exact spend of 0, 2, and 3, distinguishing a valid zero from an impossible purchase.\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\ntarget = 3\nOutput = null\n```\n\n```text\nprice = 2\nvalue = 3\ntarget = 0\nOutput = 0\n```\n\n```text\nprice = 2\nvalue = 3\ntarget = 2\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Spend exactly the requested amount",
+      "intuition": "The empty selection spends exactly zero. A positive target is attainable with this single item only when it equals the price; null means impossible.",
+      "approach": "Compare the requested spending with the two totals one item can create.",
+      "hints": [
+        "What should be returned for a legal exact spend earning zero points?"
+      ],
+      "code": "function solve(price, value, target) {\n    if (target === 0) {\n        return 0;\n    }\n    if (target === price) {\n        return value;\n    }\n    return null;\n}",
+      "pythonCode": "def solve(price, value, target):\n    if target == 0:\n        return 0\n    if target == price:\n        return value\n    return None",
+      "englishPseudocode": {
+        "javascript": "FUNCTION spend exactly the requested amount\n    Return zero score for an empty target\n    If the target equals the item’s price, return its score\n    Otherwise return no exact purchase",
+        "python": "FUNCTION spend exactly the requested amount\n    Return zero score for an empty target\n    If the target equals the item’s price, return its score\n    Otherwise return no exact purchase"
+      },
+      "walkthrough": "With price 2, value 3 and target 3, the empty selection spends 0.\nBuying once spends 2, leaving 1 unspent.\nNeither uses exactly 3, so return null.",
+      "pythonWalkthrough": "With price 2, value 3 and target 3, the empty selection spends 0.\nBuying once spends 2, leaving 1 unspent.\nNeither uses exactly 3, so return null.",
+      "explanation": "A missing purchase plan and a valid empty plan have different meanings to a later optimization.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "price = 2\nvalue = 3\ntarget = 3\nOutput = null"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        3
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        2,
+        3,
+        2
+      ],
+      "want": 3
+    }
+  ]
+}

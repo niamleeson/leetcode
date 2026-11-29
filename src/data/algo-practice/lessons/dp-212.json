@@ -1,0 +1,79 @@
+{
+  "descriptionMarkdown": "Solve the bookstore voucher again when the voucher can have money left over. Predict one input whose answer changes, adapt your solution, and check your prediction.\n\nEach book is [positive integer price, nonnegative page count]. Return indices in original order. Money may remain. Skip a later book on a tie.\n\n**Examples**\n\n```text\nbooks = [[2, 5], [4, 6]]\nlimit = 3\nOutput = [0]\n```\n\n```text\nbooks = [[2, 3], [3, 5], [5, 7]]\nlimit = 5\nOutput = [0, 1]\n```\n\n```text\nbooks = []\nlimit = 3\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "A changed rule",
+      "intuition": "Changing the voucher to an upper limit makes the empty selection valid at every initial budget. The same take-or-skip recurrence and reconstruction continue to work.",
+      "approach": "Allow any affordable spending total when choosing the winning selection.",
+      "hints": [
+        "Revisit the empty selection at an allowance of one dollar."
+      ],
+      "code": "function solve(books, limit) {\n    const best = Array.from({length: books.length + 1}, () => Array(limit + 1).fill(0));\n    best[0][0] = 0;\n    for (let i = 0; i < books.length; i++) {\n        const [price, pages] = books[i];\n        for (let c = 0; c <= limit; c++) {\n            best[i + 1][c] = best[i][c];\n            if (price <= c) {\n                const take = pages + best[i][c - price];\n                best[i + 1][c] = Math.max(best[i + 1][c], take);\n            }\n        }\n    }\n    const picked = [];\n    let c = limit;\n    for (let i = books.length; i > 0; i--) {\n        if (best[i][c] > best[i - 1][c]) {\n            picked.push(i - 1);\n            c -= books[i - 1][0];\n        }\n    }\n    return picked.reverse();\n}",
+      "pythonCode": "def solve(books, limit):\n    best = [[0] * (limit + 1) for _ in range(len(books) + 1)]\n    best[0][0] = 0\n    for i, (price, pages) in enumerate(books):\n        for c in range(limit + 1):\n            best[i + 1][c] = best[i][c]\n            if price <= c:\n                take = pages + best[i][c - price]\n                best[i + 1][c] = max(best[i + 1][c], take)\n    picked = []\n    c = limit\n    for i in range(len(books), 0, -1):\n        if best[i][c] > best[i - 1][c]:\n            picked.append(i - 1)\n            c -= books[i - 1][0]\n    return picked[::-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION a changed rule\n    With no books, zero pages fits within every allowance, since money can be left unspent\n    For each book:\n        For each budget or spending total:\n            Keep the previous row’s value for skipping\n            If the price fits, compare taking its pages plus the previous row’s answer for the remaining money\n            Store the higher score\n    Walk through the books in reverse:\n        If skipping would make the saved score worse, record this book and deduct its price\n    Return the chosen indices in their original order",
+        "python": "FUNCTION a changed rule\n    With no books, zero pages fits within every allowance, since money can be left unspent\n    For each book:\n        For each budget or spending total:\n            Keep the previous row’s value for skipping\n            If the price fits, compare taking its pages plus the previous row’s answer for the remaining money\n            Store the higher score\n    Walk through the books in reverse:\n        If skipping would make the saved score worse, record this book and deduct its price\n    Return the chosen indices in their original order"
+      },
+      "walkthrough": "Books [[2,5],[4,6]], budget 3.\nSpending exactly 3 would be impossible.\nNow the empty first row earns zero at every allowance.\nBook 0 produces [0,0,5,5] across budgets 0 through 3.\nBook 1 is too expensive and copies that row.\nAt budget 3 skip book 1, take book 0 and leave 1 unused.\nReturn [0].",
+      "pythonWalkthrough": "Books [[2,5],[4,6]], budget 3.\nSpending exactly 3 would be impossible.\nNow the empty first row earns zero at every allowance.\nBook 0 produces [0,0,5,5] across budgets 0 through 3.\nBook 1 is too expensive and copies that row.\nAt budget 3 skip book 1, take book 0 and leave 1 unused.\nReturn [0].",
+      "explanation": "A purchase plan previously rejected for leaving money over can now become optimal.",
+      "timeComplexity": "O(N × (B + 1))",
+      "spaceComplexity": "O((N + 1) × (B + 1))",
+      "variables": {
+        "N": "number of available books",
+        "B": "voucher value in whole dollars"
+      },
+      "example": "books = [[2, 5], [4, 6]]\nlimit = 3\nOutput = [0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        3
+      ],
+      "want": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        5
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": []
+    }
+  ]
+}

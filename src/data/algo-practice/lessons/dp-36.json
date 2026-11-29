@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Generate those two later answers recursively. Trace where the next call starts for each choice on [4, 5, 4].\n\n**Examples**\n\n```text\nhouses = [4, 5, 4]\nOutput = 8\n```\n\n```text\nhouses = []\nOutput = 0\n```\n\n```text\nhouses = [2, 1]\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Rob any straight row with DFS",
+      "intuition": "At each index, solve the remaining row twice: once after skipping this house and once after taking it and leaving its neighbor untouched.",
+      "approach": "Ask smaller recursive calls for the skip and take continuations.",
+      "hints": [
+        "Can you make your one-house decision work when the two future totals are unknown?"
+      ],
+      "code": "function solve(houses) {\n    function best(i) {\n        if (i >= houses.length) {\n            return 0;\n        }\n        const skip = best(i + 1);\n        const take = houses[i] + best(i + 2);\n        return Math.max(skip, take);\n    }\n    return best(0);\n}",
+      "pythonCode": "def solve(houses):\n    def best(i):\n        if i >= len(houses):\n            return 0\n        skip = best(i + 1)\n        take = houses[i] + best(i + 2)\n        return max(skip, take)\n    return best(0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rob any straight row with dfs\n    FUNCTION find the best total starting here\n        If no houses remain, return zero\n        For skipping, start the next call at the neighbor\n        For taking, add this house and call from two places ahead\n        Return the better total\n    Start at the first house",
+        "python": "FUNCTION rob any straight row with dfs\n    FUNCTION find the best total starting here\n        If no houses remain, return zero\n        For skipping, start the next call at the neighbor\n        For taking, add this house and call from two places ahead\n        Return the better total\n    Start at the first house"
+      },
+      "walkthrough": "For [4, 5, 4], skipping the first means solving [5, 4]. At its final 4 the two empty continuations give skip 0 and take 4.\nAt 5 compare skipping for 4 with taking 5 and stopping. Return 5.\nTaking the first 4 skips the 5. Its call on the final 4 returns 4 again.\nCompare 5 with 4 + 4. Return 8.",
+      "pythonWalkthrough": "For [4, 5, 4], skipping the first means solving [5, 4]. At its final 4 the two empty continuations give skip 0 and take 4.\nAt 5 compare skipping for 4 with taking 5 and stopping. Return 5.\nTaking the first 4 skips the 5. Its call on the final 4 returns 4 again.\nCompare 5 with 4 + 4. Return 8.",
+      "explanation": "The call index increases on every move, so eventually each branch reaches the empty suffix.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of houses."
+      },
+      "example": "houses = [4, 5, 4]\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          5,
+          4
+        ]
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "want": 2
+    }
+  ]
+}

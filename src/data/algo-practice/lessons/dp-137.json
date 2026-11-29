@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "For “aaaa” with {a, aa}, record one successful next boundary and follow the saved boundaries to return actual words.\n\nUse distinct nonempty dictionary words in supplied order. Return one list of words or null (None in Python) if no split exists.\n\n**Examples**\n\n```text\ntext = \"aaaa\"\nwords = [\"a\", \"aa\"]\nOutput = [\"a\", \"a\", \"a\", \"a\"]\n```\n\n```text\ntext = \"aab\"\nwords = [\"aa\", \"b\"]\nOutput = [\"aa\", \"b\"]\n```\n\n```text\ntext = \"abc\"\nwords = [\"ab\"]\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Return a valid split",
+      "intuition": "Save a next boundary only if a dictionary word reaches a suffix that can finish. Following these boundaries recovers a complete split. Prefer the first successful word in dictionary order.",
+      "approach": "Solve start boundaries backward so each possible end is already classified. Save a successful next boundary and walk the resulting links.",
+      "hints": [
+        "Which word ends at a suffix already known to be solvable?"
+      ],
+      "code": "function solve(text, words) {\n    let n = text.length;\n    let ends = Array(n + 1).fill(-1);\n    ends[n] = n;\n    for (let start = n - 1; start > -1; start--) {\n        for (const word of words) {\n            let end = start + word.length;\n            if (text.startsWith(word, start) && ends[end] !== -1) {\n                ends[start] = end;\n                break;\n            }\n        }\n    }\n    if (ends[0] === -1) {\n        return null;\n    }\n    let pieces = [];\n    let start = 0;\n    while (start < n) {\n        let end = ends[start];\n        pieces.push(text.slice(start, end));\n        start = end;\n    }\n    return pieces;\n}",
+      "pythonCode": "def solve(text, words):\n    n = len(text)\n    ends = [-1] * (n + 1)\n    ends[n] = n\n    for start in range(n - 1, -1, -1):\n        for word in words:\n            end = start + len(word)\n            if text.startswith(word, start) and ends[end] != -1:\n                ends[start] = end\n                break\n    if ends[0] == -1:\n        return None\n    pieces = []\n    start = 0\n    while start < n:\n        end = ends[start]\n        pieces.append(text[start:end])\n        start = end\n    return pieces",
+      "englishPseudocode": {
+        "javascript": "FUNCTION return one complete word split\n    Mark the empty suffix as finished\n    Visit the possible start positions from right to left:\n        Try dictionary words in order\n        Save the first matching end whose suffix can finish\n    If the first position cannot finish, return no split\n    Follow the saved boundaries, collecting their words in order\n    Return the collected split",
+        "python": "FUNCTION return one complete word split\n    Mark the empty suffix as finished\n    Visit the possible start positions from right to left:\n        Try dictionary words in order\n        Save the first matching end whose suffix can finish\n    If the first position cannot finish, return no split\n    Follow the saved boundaries, collecting their words in order\n    Return the collected split"
+      },
+      "walkthrough": "1. For aaaa and words [a,aa], mark end 4 as reachable.\n2. At 3 choose a ending at 4. At 2 choose a ending at 3.\n3. At 1 choose a ending at 2. At 0 choose a ending at 1.\n4. Follow 0→1→2→3→4 and return [a,a,a,a].",
+      "pythonWalkthrough": "1. For aaaa and words [a,aa], mark end 4 as reachable.\n2. At 3 choose a ending at 4. At 2 choose a ending at 3.\n3. At 1 choose a ending at 2. At 0 choose a ending at 1.\n4. Follow 0→1→2→3→4 and return [a,a,a,a].",
+      "explanation": "The saved boundary is strictly later because the dictionary words are nonempty. Following successful links therefore reaches the end.",
+      "timeComplexity": "O(N × K × L)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Length of the text.",
+        "K": "Number of distinct nonempty dictionary words.",
+        "L": "Maximum dictionary word length."
+      },
+      "example": "text = \"aaaa\"\nwords = [\"a\", \"aa\"]\nOutput = [\"a\", \"a\", \"a\", \"a\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aaaa",
+        [
+          "a",
+          "aa"
+        ]
+      ],
+      "want": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ]
+    },
+    {
+      "args": [
+        "aab",
+        [
+          "aa",
+          "b"
+        ]
+      ],
+      "want": [
+        "aa",
+        "b"
+      ]
+    },
+    {
+      "args": [
+        "abc",
+        [
+          "ab"
+        ]
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        "",
+        []
+      ],
+      "want": []
+    }
+  ]
+}

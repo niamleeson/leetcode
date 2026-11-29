@@ -1,0 +1,83 @@
+{
+  "descriptionMarkdown": "Start at A, visit B, C and D once, then return to A. Reuse the visited set and last city to find the cheapest full tour.\n\nSupply a complete cost matrix of 1 to 15 cities with zero diagonal costs. Start and finish in city 0.\n\n**Examples**\n\n```text\ncost = [[0, 2, 4], [2, 0, 3], [4, 3, 0]]\nOutput = 9\n```\n\n```text\ncost = [[0, 2, 9, 3], [2, 0, 2, 9], [9, 2, 0, 2], [3, 9, 2, 0]]\nOutput = 9\n```",
+  "solutions": [
+    {
+      "title": "Finish a small tour",
+      "intuition": "After choosing a city, the remaining price depends only on where you are and which cities still need visiting.",
+      "approach": "Choose one new city per move and memoize the cheapest way to complete the tour and return home.",
+      "hints": [
+        "What information would let another traveler finish the same tour?"
+      ],
+      "code": "function solve(cost) {\n    let n = cost.length;\n    const finishMemo = new Map();\n    function finish(visited, last) {\n        const key = JSON.stringify([visited, last]);\n        if (finishMemo.has(key)) return finishMemo.get(key);\n        if (visited === ((1 << n) - 1)) {\n            const answer = cost[last][0];\n            finishMemo.set(key, answer);\n            return answer;\n        }\n        let best = Infinity;\n        for (let city = 1; city < n; city++) {\n            let bit = 1 << city;\n            if (!(visited & bit)) {\n                best = Math.min(best, cost[last][city] + finish(visited | bit, city));\n            }\n        }\n        const answer = best;\n        finishMemo.set(key, answer);\n        return answer;\n    }\n    return finish(1, 0);\n}",
+      "pythonCode": "from functools import cache\n\ndef solve(cost):\n    n = len(cost)\n    @cache\n    def finish(visited, last):\n        if visited == (1 << n) - 1:\n            return cost[last][0]\n        best = float(\"inf\")\n        for city in range(1, n):\n            bit = 1 << city\n            if not (visited & bit):\n                best = min(best, cost[last][city] + finish(visited | bit, city))\n        return best\n    return finish(1, 0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION price a tour starting at city zero\n    Remember answers by visited cities and current endpoint\n        Once all are visited, pay the edge home\n        For every unvisited city, add the next edge to the cheapest way to finish there\n        Save and return the cheapest candidate\n    Begin at city zero with just that city marked",
+        "python": "FUNCTION price a tour starting at city zero\n    Remember answers by visited cities and current endpoint\n        Once all are visited, pay the edge home\n        For every unvisited city, add the next edge to the cheapest way to finish there\n        Save and return the cheapest candidate\n    Begin at city zero with just that city marked"
+      },
+      "walkthrough": "From A take B: cost 2, then B→C costs 3 and C→A costs 4. Total 9.\nFrom A take C: 4 + 3 + 2 gives 9.\nReturn 9.",
+      "pythonWalkthrough": "From A take B: cost 2, then B→C costs 3 and C→A costs 4. Total 9.\nFrom A take C: 4 + 3 + 2 gives 9.\nReturn 9.",
+      "explanation": "Visiting a new city grows the mask, so the recursion reaches the homeward edge after every city has been included.",
+      "timeComplexity": "O(N² × 2^N)",
+      "spaceComplexity": "O(N × 2^N)",
+      "variables": {
+        "N": "Number of cities."
+      },
+      "example": "cost = [[0, 2, 4], [2, 0, 3], [4, 3, 0]]\nOutput = 9"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            2,
+            0,
+            3
+          ],
+          [
+            4,
+            3,
+            0
+          ]
+        ]
+      ],
+      "want": 9
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            2,
+            9,
+            3
+          ],
+          [
+            2,
+            0,
+            2,
+            9
+          ],
+          [
+            9,
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            9,
+            2,
+            0
+          ]
+        ]
+      ],
+      "want": 9
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "The last balloon pays 6 coins. The already-solved intervals to its left and right pay 4 and 5 coins. Return the combined reward while the outside neighbors stay fixed.\n\nThe three inputs are the last burst payout and the best payouts from its left and right intervals.\n\n**Examples**\n\n```text\nlast = 6\nleft = 4\nright = 5\nOutput = 15\n```\n\n```text\nlast = 3\nleft = 0\nright = 2\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Combine two finished balloon intervals",
+      "intuition": "Choosing the last balloon keeps it in place as a boundary for both sides until each side has finished. Their rewards can be added independently.",
+      "approach": "Combine the saved left and right rewards before adding the reward from bursting their shared boundary balloon.",
+      "hints": [
+        "While working on either side, which balloon is still present as a boundary?"
+      ],
+      "code": "function solve(last, left, right) {\n    return (left + right) + last;\n}",
+      "pythonCode": "def solve(last, left, right):\n    return left + right + last",
+      "englishPseudocode": {
+        "javascript": "FUNCTION score a known last-balloon choice\n    Collect the best reward from each side while the chosen balloon stays put\n    Add the final balloon’s own reward\n    Return the total coins",
+        "python": "FUNCTION score a known last-balloon choice\n    Collect the best reward from each side while the chosen balloon stays put\n    Add the final balloon’s own reward\n    Return the total coins"
+      },
+      "walkthrough": "1. The left interval earns 4 and the right earns 5 before the chosen balloon is burst.\n2. The last burst earns 6 more.\n3. Return 4+5+6 = 15.",
+      "pythonWalkthrough": "1. The left interval earns 4 and the right earns 5 before the chosen balloon is burst.\n2. The last burst earns 6 more.\n3. Return 4+5+6 = 15.",
+      "explanation": "Leaving the chosen balloon until last keeps the left and right interiors from changing each other’s boundary values.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "last = 6\nleft = 4\nright = 5\nOutput = 15"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        4,
+        5
+      ],
+      "want": 15
+    },
+    {
+      "args": [
+        3,
+        0,
+        2
+      ],
+      "want": 5
+    }
+  ]
+}

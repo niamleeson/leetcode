@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Use counts for totals 1 and 2 to count sequences for 3. Each final coin gives a distinct group of sequences.\n\n**Examples**\n\n```text\ncoins = [1, 2]\ncounts = [1, 1, 2]\nOutput = 3\n```\n\n```text\ncoins = [2]\ncounts = [1, 0]\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count sequences by their last coin",
+      "intuition": "The supplied counts give ordered payments for every amount below the new target, starting with one for zero. All payments ending in a particular final coin come from paying the remainder first.",
+      "approach": "For each possible final coin, add the earlier sequence count for its remainder.",
+      "hints": [
+        "After fixing a final coin, what amount must the earlier coins make?"
+      ],
+      "code": "function solve(coins, counts) {\n    const target = counts.length;\n    let total = 0;\n    for (const coin of coins) {\n        if (coin <= target) {\n            total += counts[target - coin];\n        }\n    }\n    return total;\n}",
+      "pythonCode": "def solve(coins, counts):\n    target = len(counts)\n    total = 0\n    for coin in coins:\n        if coin <= target:\n            total += counts[target - coin]\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count sequences by their last coin\n    Use the next missing amount as the target\n    For each distinct coin small enough to finish this target:\n        Add the known count for the remainder before the final coin\n    Return the combined sequence count",
+        "python": "FUNCTION count sequences by their last coin\n    Use the next missing amount as the target\n    For each distinct coin small enough to finish this target:\n        Add the known count for the remainder before the final coin\n    Return the combined sequence count"
+      },
+      "walkthrough": "For coins [1, 2], counts [1, 1, 2] cover amounts 0, 1, 2. The new target is 3.\nEnd with a 1: the preceding amount 2 has two sequences.\nEnd with a 2: the preceding amount 1 has one sequence.\nReturn 2 + 1 = 3.",
+      "pythonWalkthrough": "For coins [1, 2], counts [1, 1, 2] cover amounts 0, 1, 2. The new target is 3.\nEnd with a 1: the preceding amount 2 has two sequences.\nEnd with a 2: the preceding amount 1 has one sequence.\nReturn 2 + 1 = 3.",
+      "explanation": "Different final denominations separate the ordered payments into disjoint groups.",
+      "timeComplexity": "O(K + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Number of positive denominations."
+      },
+      "example": "coins = [1, 2]\ncounts = [1, 1, 2]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "want": 1
+    }
+  ]
+}

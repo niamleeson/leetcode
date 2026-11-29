@@ -1,0 +1,63 @@
+{
+  "descriptionMarkdown": "Model the same two copies with two one-copy backward passes. Check the resulting score at 6 dollars.\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\nstock = 2\nbudget = 6\nOutput = [0, 0, 3, 3, 6, 6, 6]\n```\n\n```text\nprice = 2\nvalue = 4\nstock = 1\nbudget = 4\nOutput = [0, 0, 4, 4, 4]\n```",
+  "solutions": [
+    {
+      "title": "Run one pass per physical copy",
+      "intuition": "Each descending pass offers one more physical copy. Two passes can buy two copies, even when the budget could afford three.",
+      "approach": "Give each available copy its own descending pass.",
+      "hints": [
+        "How many one-copy opportunities should two physical items create?"
+      ],
+      "code": "function solve(price, value, stock, budget) {\n    const row = Array(budget + 1).fill(0);\n    for (let copy = 0; copy < stock; copy++) {\n        for (let cash = budget; cash >= price; cash--) {\n            row[cash] = Math.max(row[cash], row[cash - price] + value);\n        }\n    }\n    return row;\n}",
+      "pythonCode": "def solve(price, value, stock, budget):\n    row = [0] * (budget + 1)\n    for copy in range(stock):\n        for cash in range(budget, price - 1, -1):\n            row[cash] = max(row[cash], row[cash - price] + value)\n    return row",
+      "englishPseudocode": {
+        "javascript": "FUNCTION run one pass per physical copy\n    Initialize all scores to zero\n    For each available copy:\n        Scan budgets downward so this pass uses the new copy at most once\n        Compare skipping it with adding it to the lower budget’s earlier answer\n    Return the scores after all copies have been considered",
+        "python": "FUNCTION run one pass per physical copy\n    Initialize all scores to zero\n    For each available copy:\n        Scan budgets downward so this pass uses the new copy at most once\n        Compare skipping it with adding it to the lower budget’s earlier answer\n    Return the scores after all copies have been considered"
+      },
+      "walkthrough": "Price 2, value 3, stock 2, budget 6. The starting row has seven zeros.\nFirst descending pass writes 3 at budgets 6, 5, 4, 3, 2 because all lower sources are zero.\nSecond descending pass at 6, 5 and 4 reads a one-copy score of 3 and writes 6. At 3 and 2 it still reads zero and keeps 3.\nReturn [0, 0, 3, 3, 6, 6, 6]. Budget 6 earns 6.",
+      "pythonWalkthrough": "Price 2, value 3, stock 2, budget 6. The starting row has seven zeros.\nFirst descending pass writes 3 at budgets 6, 5, 4, 3, 2 because all lower sources are zero.\nSecond descending pass at 6, 5 and 4 reads a one-copy score of 3 and writes 6. At 3 and 2 it still reads zero and keeps 3.\nReturn [0, 0, 3, 3, 6, 6, 6]. Budget 6 earns 6.",
+      "explanation": "A later pass can extend an earlier copy’s purchase without allowing repeated use within a single pass.",
+      "timeComplexity": "O((S + 1) × (B + 1))",
+      "spaceComplexity": "O(B + 1)",
+      "variables": {
+        "S": "Stock of physical copies.",
+        "B": "Whole-dollar budget."
+      },
+      "example": "price = 2\nvalue = 3\nstock = 2\nbudget = 6\nOutput = [0, 0, 3, 3, 6, 6, 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        2,
+        6
+      ],
+      "want": [
+        0,
+        0,
+        3,
+        3,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "args": [
+        2,
+        4,
+        1,
+        4
+      ],
+      "want": [
+        0,
+        0,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

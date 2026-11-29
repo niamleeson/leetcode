@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Repeat the four-stair calculation with the answer for two stairs already stored. Return it whenever that distance comes up.\n\n**Examples**\n\n```text\nstairs = 4\nsaved_distance = 2\nsaved_count = 2\nOutput = 5\n```\n\n```text\nstairs = 3\nsaved_distance = 1\nsaved_count = 1\nOutput = 3\n```\n\n```text\nstairs = 2\nsaved_distance = 2\nsaved_count = 2\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Read one saved count",
+      "intuition": "The supplied count must be correct for its saved distance. Every earlier route reaching that distance has the same choices left to finish.",
+      "approach": "Check the supplied answer before expanding the ordinary stair branches.",
+      "hints": [
+        "What can a call return immediately when its distance matches the saved one?"
+      ],
+      "code": "function solve(stairs, savedDistance, savedCount) {\n    function count(left) {\n        if (left === savedDistance) {\n            return savedCount;\n        }\n        if (left === 0) {\n            return 1;\n        }\n        let total = count(left - 1);\n        if (left >= 2) {\n            total += count(left - 2);\n        }\n        return total;\n    }\n    return count(stairs);\n}",
+      "pythonCode": "def solve(stairs, saved_distance, saved_count):\n    def count(left):\n        if left == saved_distance:\n            return saved_count\n        if left == 0:\n            return 1\n        total = count(left - 1)\n        if left >= 2:\n            total += count(left - 2)\n        return total\n    return count(stairs)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read one saved count\n    FUNCTION count routes from here\n        If this distance has the supplied answer, return it\n        If at the top, count one completed route\n        Explore a single step and any double step that fits\n        Return the sum of the branch counts\n    Start at the full distance",
+        "python": "FUNCTION read one saved count\n    FUNCTION count routes from here\n        If this distance has the supplied answer, return it\n        If at the top, count one completed route\n        Explore a single step and any double step that fits\n        Return the sum of the branch counts\n    Start at the full distance"
+      },
+      "walkthrough": "Start at 4 with the correct saved count 2 for distance 2.\nFor distance 3, read 2 at distance 2. Its other branch goes to 1, then 0, returning 1.\nThe distance-3 answer is 2 + 1 = 3.\nFrom 4 the double-step branch reads the saved 2 again.\nReturn 3 + 2 = 5.",
+      "pythonWalkthrough": "Start at 4 with the correct saved count 2 for distance 2.\nFor distance 3, read 2 at distance 2. Its other branch goes to 1, then 0, returning 1.\nThe distance-3 answer is 2 + 1 = 3.\nFrom 4 the double-step branch reads the saved 2 again.\nReturn 3 + 2 = 5.",
+      "explanation": "A cache hit represents the entire subtree of continuations that would have been counted again.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of stairs. Saving just one distance gives this worst-case upper bound."
+      },
+      "example": "stairs = 4\nsaved_distance = 2\nsaved_count = 2\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        2,
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        3,
+        1,
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        2,
+        2,
+        2
+      ],
+      "want": 2
+    }
+  ]
+}

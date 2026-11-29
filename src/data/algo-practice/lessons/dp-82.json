@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "For factors [2, 3, 6], list the other entries divisible by 2. Only 6 earns this type a gift.\n\n**Examples**\n\n```text\nfactors = [2, 3, 6]\nselected = 0\nOutput = [6]\n```\n\n```text\nfactors = [2, 2, 4]\nselected = 1\nOutput = [2, 4]\n```\n\n```text\nfactors = [5]\nselected = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Find the rewards of one factor",
+      "intuition": "A reward must come from another type, identified by a different index, whose positive factor is a multiple of the chosen type’s factor. Return the eligible factors in input order.",
+      "approach": "Scan every other index and keep factors that are whole multiples of the chosen factor.",
+      "hints": [
+        "Which index must be excluded even though its factor divides itself?"
+      ],
+      "code": "function solve(factors, selected) {\n    const rewards = [];\n    for (let i = 0; i < factors.length; i++) {\n        if (i !== selected && factors[i] % factors[selected] === 0) {\n            rewards.push(factors[i]);\n        }\n    }\n    return rewards;\n}",
+      "pythonCode": "def solve(factors, selected):\n    rewards = []\n    for i in range(len(factors)):\n        if i != selected and factors[i] % factors[selected] == 0:\n            rewards.append(factors[i])\n    return rewards",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the rewards of one factor\n    Visit all offer positions\n        If this is a different type and its factor is divisible by the selected factor:\n            Collect its factor as a reward\n    Return the eligible factors",
+        "python": "FUNCTION find the rewards of one factor\n    Visit all offer positions\n        If this is a different type and its factor is divisible by the selected factor:\n            Collect its factor as a reward\n    Return the eligible factors"
+      },
+      "walkthrough": "Select index 0 in [2, 3, 6], so the chosen factor is 2.\nSkip the chosen index. Factor 3 is not a multiple of 2; factor 6 is.\nCollect 6 and return [6].",
+      "pythonWalkthrough": "Select index 0 in [2, 3, 6], so the chosen factor is 2.\nSkip the chosen index. Factor 3 is not a multiple of 2; factor 6 is.\nCollect 6 and return [6].",
+      "explanation": "A different item with the same factor still counts as a reward.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of item types. Space includes the returned factors."
+      },
+      "example": "factors = [2, 3, 6]\nselected = 0\nOutput = [6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          3,
+          6
+        ],
+        0
+      ],
+      "want": [
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2,
+          4
+        ],
+        1
+      ],
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        0
+      ],
+      "want": []
+    }
+  ]
+}

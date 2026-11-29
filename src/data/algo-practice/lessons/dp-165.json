@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "A share bought at 2 sells at 5. Return the profit when selling costs 1. Identify the one action whose payoff changed.\n\nbuy, sell, and fee are dollar amounts for one completed round trip.\n\n**Examples**\n\n```text\nbuy = 2\nsell = 5\nfee = 1\nOutput = 2\n```\n\n```text\nbuy = 6\nsell = 5\nfee = 1\nOutput = -2\n```",
+  "solutions": [
+    {
+      "title": "Charge one sale fee",
+      "intuition": "Start with the net sale credit, then recover the money spent buying the share.",
+      "approach": "Deduct the fee from the sale receipt and compare the net result with the original purchase cost.",
+      "hints": [
+        "At what single moment is the fee deducted?"
+      ],
+      "code": "function solve(buy, sell, fee) {\n    return sell - fee - buy;\n}",
+      "pythonCode": "def solve(buy, sell, fee):\n    return sell - fee - buy",
+      "englishPseudocode": {
+        "javascript": "FUNCTION charge one sale fee\n    Take the selling price after the fee\n    Deduct the original purchase price\n    Return the net profit from this completed trade",
+        "python": "FUNCTION charge one sale fee\n    Take the selling price after the fee\n    Deduct the original purchase price\n    Return the net profit from this completed trade"
+      },
+      "walkthrough": "Sell at 5 and pay fee 1, leaving 4.\nRecover the 2 used to buy the share.\nReturn 2.",
+      "pythonWalkthrough": "Sell at 5 and pay fee 1, leaving 4.\nRecover the 2 used to buy the share.\nReturn 2.",
+      "explanation": "The fee belongs to the sale once. Charging it again when buying would understate the profit.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "buy = 2\nsell = 5\nfee = 1\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5,
+        1
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        6,
+        5,
+        1
+      ],
+      "want": -2
+    }
+  ]
+}

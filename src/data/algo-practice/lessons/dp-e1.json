@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "You picked up A and C from a shelf holding A, B and C. Return one yes-or-no answer per key in shelf order.\n\n**Examples**\n\n```text\nshelf = [\"A\", \"B\", \"C\"]\npicked = [\"A\", \"C\"]\nOutput = [true, false, true]\n```\n\n```text\nshelf = [\"B\", \"A\"]\npicked = []\nOutput = [false, false]\n```",
+  "solutions": [
+    {
+      "title": "Remember three keys",
+      "intuition": "A fixed shelf order gives each key its own place in the answer.",
+      "approach": "Read the shelf once, testing membership for each key.",
+      "hints": [
+        "Which fact would you record beside each key?"
+      ],
+      "code": "function solve(shelf, picked) {\n    return shelf.map(key => picked.includes(key));\n}",
+      "pythonCode": "def solve(shelf, picked):\n    return [key in picked for key in shelf]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION mark the collected keys\n    For each key on the shelf:\n        Mark whether that key appears in the collection\n    Return the marks in shelf order",
+        "python": "FUNCTION mark the collected keys\n    For each key on the shelf:\n        Mark whether that key appears in the collection\n    Return the marks in shelf order"
+      },
+      "walkthrough": "A is present: true.\nB is absent: false.\nC is present: true.\nReturn [true, false, true].",
+      "pythonWalkthrough": "A is present: true.\nB is absent: false.\nC is present: true.\nReturn [true, false, true].",
+      "explanation": "The answer keeps shelf order even when the pickup order differs.",
+      "timeComplexity": "O(N × K)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of keys on the shelf.",
+        "K": "Number of picked keys."
+      },
+      "example": "shelf = [\"A\", \"B\", \"C\"]\npicked = [\"A\", \"C\"]\nOutput = [true, false, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "want": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "args": [
+        [
+          "B",
+          "A"
+        ],
+        []
+      ],
+      "want": [
+        false,
+        false
+      ]
+    }
+  ]
+}

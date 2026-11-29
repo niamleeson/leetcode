@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "With one prize worth 4, compute the final score difference from the first player's perspective and then from the second player's.\n\nprize is the value in the only box. Return [first player’s lead, second player’s lead].\n\n**Examples**\n\n```text\nprize = 4\nOutput = [4, -4]\n```\n\n```text\nprize = 0\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Take the only prize",
+      "intuition": "The two perspectives subtract the same scores in opposite orders.",
+      "approach": "Compute the prize difference from each player’s point of view.",
+      "hints": [
+        "Whose points are being subtracted?"
+      ],
+      "code": "function solve(prize) {\n    return [prize, -prize];\n}",
+      "pythonCode": "def solve(prize):\n    return [prize, -prize]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION take the only prize\n    Give the only prize to the first player\n    Return the first player’s lead and then the second player’s lead",
+        "python": "FUNCTION take the only prize\n    Give the only prize to the first player\n    Return the first player’s lead and then the second player’s lead"
+      },
+      "walkthrough": "The first player takes 4 and the second finishes with 0.\nFrom the first seat the lead is 4 − 0 = 4.\nFrom the second it is 0 − 4 = −4.\nReturn [4,-4].",
+      "pythonWalkthrough": "The first player takes 4 and the second finishes with 0.\nFrom the first seat the lead is 4 − 0 = 4.\nFrom the second it is 0 − 4 = −4.\nReturn [4,-4].",
+      "explanation": "The same payout changes sign when the player whose lead you measure changes.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "prize = 4\nOutput = [4, -4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4
+      ],
+      "want": [
+        4,
+        -4
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

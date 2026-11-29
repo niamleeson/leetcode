@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Two candidate positions have scores 4 and 6, and the 6 arrived later. Decide which candidate can win a future comparison before either one expires.\n\nReturn the age labels to retain for current and future windows. Both positions are currently eligible.\n\n**Examples**\n\n```text\nolder = 4\nnewer = 6\nOutput = [\"newer\"]\n```\n\n```text\nolder = 6\nnewer = 4\nOutput = [\"older\", \"newer\"]\n```\n\n```text\nolder = 5\nnewer = 5\nOutput = [\"newer\"]\n```",
+  "solutions": [
+    {
+      "title": "Discard a dominated score",
+      "intuition": "A newer score that is at least as high is at least as good now and remains eligible longer. A lower newer score may become useful after the old one leaves.",
+      "approach": "Compare the two scores while their age order is known. Keep the older candidate only when it currently beats the newer one.",
+      "hints": [
+        "Which candidate will expire first?"
+      ],
+      "code": "function solve(older, newer) {\n    if (newer >= older) return [\"newer\"];\n    return [\"older\", \"newer\"];\n}",
+      "pythonCode": "def solve(older, newer):\n    if newer >= older:\n        return [\"newer\"]\n    return [\"older\", \"newer\"]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION discard a dominated score\n    If the newer score matches or exceeds the older, retain only the newer candidate\n    Otherwise preserve both because the older can win now and the newer can outlast it",
+        "python": "FUNCTION discard a dominated score\n    If the newer score matches or exceeds the older, retain only the newer candidate\n    Otherwise preserve both because the older can win now and the newer can outlast it"
+      },
+      "walkthrough": "Older earns 4 and newer earns 6.\nWhenever 4 is still legal, 6 is also legal and larger.\nLater, 6 will remain after 4 expires.\nReturn [\"newer\"].",
+      "pythonWalkthrough": "Older earns 4 and newer earns 6.\nWhenever 4 is still legal, 6 is also legal and larger.\nLater, 6 will remain after 4 expires.\nReturn [\"newer\"].",
+      "explanation": "When the older score is larger it can win immediately. The smaller but newer candidate must still be retained because it may become the best after the older one expires.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "older = 4\nnewer = 6\nOutput = [\"newer\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        6
+      ],
+      "want": [
+        "newer"
+      ]
+    },
+    {
+      "args": [
+        6,
+        4
+      ],
+      "want": [
+        "older",
+        "newer"
+      ]
+    },
+    {
+      "args": [
+        5,
+        5
+      ],
+      "want": [
+        "newer"
+      ]
+    }
+  ]
+}

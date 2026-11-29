@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "With A and C already marked, list the keys you can still take. Return the new selection after taking B.\n\nThe choice is an unused shelf key. The shelf has at most 20 keys.\n\n**Examples**\n\n```text\nshelf = [\"A\", \"B\", \"C\"]\nmask = 5\nchoice = \"B\"\nOutput = [[\"B\"], 7]\n```\n\n```text\nshelf = [\"A\", \"B\"]\nmask = 0\nchoice = \"A\"\nOutput = [[\"A\", \"B\"], 1]\n```",
+  "solutions": [
+    {
+      "title": "Try one unused key",
+      "intuition": "An empty bit identifies a possible next key. Setting just the chosen bit records that move.",
+      "approach": "Collect keys with clear bits, then turn on the bit for the chosen key.",
+      "hints": [
+        "What does a zero in the current mask mean?"
+      ],
+      "code": "function solve(shelf, mask, choice) {\n    let unused = [];\n    for (let i = 0; i < shelf.length; i++) {\n        if (!(mask & (1 << i))) {\n            unused.push(shelf[i]);\n        }\n    }\n    let i = shelf.indexOf(choice);\n    return [unused, mask | (1 << i)];\n}",
+      "pythonCode": "def solve(shelf, mask, choice):\n    unused = []\n    for i in range(len(shelf)):\n        if not (mask & (1 << i)):\n            unused.append(shelf[i])\n    i = shelf.index(choice)\n    return [unused, mask | (1 << i)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose an unused key\n    List keys whose positions are clear\n    Find the shelf position of the chosen key\n    Set its bit and return the options and the new selection",
+        "python": "FUNCTION choose an unused key\n    List keys whose positions are clear\n    Find the shelf position of the chosen key\n    Set its bit and return the options and the new selection"
+      },
+      "walkthrough": "Mask 5 holds A and C.\nOnly B has a clear bit.\nSet its bit, worth 2, to get 7.\nReturn [[B], 7].",
+      "pythonWalkthrough": "Mask 5 holds A and C.\nOnly B has a clear bit.\nSet its bit, worth 2, to get 7.\nReturn [[B], 7].",
+      "explanation": "Returning options before updating the selection shows which moves were legal at the start.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "Number of keys in a selection."
+      },
+      "example": "shelf = [\"A\", \"B\", \"C\"]\nmask = 5\nchoice = \"B\"\nOutput = [[\"B\"], 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        5,
+        "B"
+      ],
+      "want": [
+        [
+          "B"
+        ],
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          "A",
+          "B"
+        ],
+        0,
+        "A"
+      ],
+      "want": [
+        [
+          "A",
+          "B"
+        ],
+        1
+      ]
+    }
+  ]
+}

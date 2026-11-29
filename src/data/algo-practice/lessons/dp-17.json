@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "With the counts for distances zero through two supplied as [1, 1, 2], calculate only the count for distance three.\n\n**Examples**\n\n```text\ncounts = [1, 1, 2]\nOutput = 3\n```\n\n```text\ncounts = [1, 1, 2, 3]\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Fill one stair-table cell",
+      "intuition": "The next landing has two possible final moves. Their starting landings are the last two entries of the supplied table, which contains at least two consecutive counts beginning at zero stairs.",
+      "approach": "Add the last two counts in the provided table.",
+      "hints": [
+        "Which two landings could immediately precede this one?"
+      ],
+      "code": "function solve(counts) {\n    return counts.at(-1) + counts.at(-2);\n}",
+      "pythonCode": "def solve(counts):\n    return counts[-1] + counts[-2]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill one stair-table cell\n    Look up the count one stair before the new landing\n    Add the count two stairs before it\n    Return the number of routes to the new landing",
+        "python": "FUNCTION fill one stair-table cell\n    Look up the count one stair before the new landing\n    Add the count two stairs before it\n    Return the number of routes to the new landing"
+      },
+      "walkthrough": "The supplied table is [1, 1, 2].\nA final single step contributes the last count, 2.\nA final double step contributes the previous count, 1.\nReturn 3 for distance three.",
+      "pythonWalkthrough": "The supplied table is [1, 1, 2].\nA final single step contributes the last count, 2.\nA final double step contributes the previous count, 1.\nReturn 3 for distance three.",
+      "explanation": "The two incoming groups use different final moves, so adding their counts covers every arrival exactly once.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "counts = [1, 1, 2]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          3
+        ]
+      ],
+      "want": 5
+    }
+  ]
+}

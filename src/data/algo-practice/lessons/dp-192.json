@@ -1,0 +1,78 @@
+{
+  "descriptionMarkdown": "Have each subtree return its take and skip totals for a whole tree. Combine independent choices from the children and return the better total at the root.\n\nThe root of a nonempty tree is node 0. values gives node values and children lists their children by index. Taking no nodes earns zero.\n\n**Examples**\n\n```text\nvalues = [4, 2, 3, 5]\nchildren = [[1, 2], [3], [], []]\nOutput = 9\n```\n\n```text\nvalues = [1, 7, 8]\nchildren = [[1, 2], [], []]\nOutput = 15\n```\n\n```text\nvalues = []\nchildren = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "House Robber on a tree",
+      "intuition": "A child subtree only needs to tell its parent the total when its root is taken and the total when it is skipped. Different children can then be combined independently.",
+      "approach": "Have each subtree report the totals for taking or skipping its root, then combine child reports.",
+      "hints": [
+        "Can the parent make its decision from just two numbers per child?"
+      ],
+      "code": "function solve(values, children) {\n    function visit(node) {\n        let take = values[node];\n        let skip = 0;\n        for (const child of children[node]) {\n            const [childTake, childSkip] = visit(child);\n            take += childSkip;\n            skip += Math.max(childTake, childSkip);\n        }\n        return [take, skip];\n    }\n    if (!values.length) return 0;\n    const [take, skip] = visit(0);\n    return Math.max(take, skip);\n}",
+      "pythonCode": "def solve(values, children):\n    def visit(node):\n        take = values[node]\n        skip = 0\n        for child in children[node]:\n            childTake, childSkip = visit(child)\n            take += childSkip\n            skip += max(childTake, childSkip)\n        return [take, skip]\n    if not values:\n        return 0\n    return max(visit(0))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION house Robber on a tree\n    FUNCTION score one subtree:\n        Start its take total with the node's value and its skip total at zero\n        For each child:\n            Ask for the child’s take and skip totals\n            When taking this node, add the child’s skip total\n            When skipping this node, add the child’s better total\n        Return the two totals\n    Return zero for an empty tree; otherwise return the higher root total",
+        "python": "FUNCTION house Robber on a tree\n    FUNCTION score one subtree:\n        Start its take total with the node's value and its skip total at zero\n        For each child:\n            Ask for the child’s take and skip totals\n            When taking this node, add the child’s skip total\n            When skipping this node, add the child’s better total\n        Return the two totals\n    Return zero for an empty tree; otherwise return the higher root total"
+      },
+      "walkthrough": "Values [4,2,3,5].\nNode 0 has children 1 and 2; node 1 has child 3.\nNode 3 returns [5,0].\nNode 1 returns [2,5].\nNode 2 returns [3,0].\nRoot take = 4 + 5 + 0 = 9.\nRoot skip = 5 + 3 = 8.\nReturn 9.",
+      "pythonWalkthrough": "Values [4,2,3,5].\nNode 0 has children 1 and 2; node 1 has child 3.\nNode 3 returns [5,0].\nNode 1 returns [2,5].\nNode 2 returns [3,0].\nRoot take = 4 + 5 + 0 = 9.\nRoot skip = 5 + 3 = 8.\nReturn 9.",
+      "explanation": "Separate child subtrees have no edge between them, so their legal gains can be added.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "N": "number of nodes in the tree",
+        "H": "height of the rooted tree"
+      },
+      "example": "values = [4, 2, 3, 5]\nchildren = [[1, 2], [3], [], []]\nOutput = 9"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          3,
+          5
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ]
+      ],
+      "want": 9
+    },
+    {
+      "args": [
+        [
+          1,
+          7,
+          8
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [],
+          []
+        ]
+      ],
+      "want": 15
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

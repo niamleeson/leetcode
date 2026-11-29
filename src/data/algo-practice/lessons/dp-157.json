@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "Try each possible last balloon in an interval and use the two smaller interval answers. For [3, 1, 5], return thirty-five.\n\nBalloon values are nonnegative. Outside neighbors have value one and stay in place.\n\n**Examples**\n\n```text\nnums = [3, 1, 5]\nOutput = 35\n```\n\n```text\nnums = [3, 1, 5, 8]\nOutput = 167\n```\n\n```text\nnums = [2, 3]\nOutput = 9\n```",
+  "solutions": [
+    {
+      "title": "Burst Balloons",
+      "intuition": "An interval answer covers the balloons strictly between two surviving boundaries. If one balloon is left for last, its neighbors at the last burst are precisely those two boundaries.",
+      "approach": "Pad the row with ones, build interval answers by increasing size, and compare all possible final balloons in each interval.",
+      "hints": [
+        "Choosing the last balloon fixes its neighbors at the exact moment of its burst."
+      ],
+      "code": "function solve(nums) {\n    const values = [1, ...nums, 1];\n    const n = values.length;\n    const dp = Array.from({ length: n }, () => Array(n).fill(0));\n    for (let gap = 2; gap < n; gap++) {\n        for (let lo = 0; lo + gap < n; lo++) {\n            const hi = lo + gap;\n            for (let last = lo + 1; last < hi; last++) {\n                const final = values[lo] * values[last] * values[hi];\n                const total = dp[lo][last] + dp[last][hi] + final;\n                dp[lo][hi] = Math.max(dp[lo][hi], total);\n            }\n        }\n    }\n    return dp[0][n - 1];\n}",
+      "pythonCode": "def solve(nums):\n    values = [1] + nums + [1]\n    n = len(values)\n    dp = [[0] * n for _ in range(n)]\n    for gap in range(2, n):\n        for lo in range(n - gap):\n            hi = lo + gap\n            for last in range(lo + 1, hi):\n                final = values[lo] * values[last] * values[hi]\n                total = dp[lo][last] + dp[last][hi] + final\n                dp[lo][hi] = max(dp[lo][hi], total)\n    return dp[0][-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION maximize coins from bursting all balloons\n    Add a permanent neighbor worth one at each end\n    Give every interval with no interior balloon zero coins\n    Visit intervals in increasing size:\n        Try each interior balloon as the last to burst\n        Combine the best rewards on its two sides and the reward from bursting it between the fixed boundaries\n        Keep the greatest total for the interval\n    Return the full interval’s reward",
+        "python": "FUNCTION maximize coins from bursting all balloons\n    Add a permanent neighbor worth one at each end\n    Give every interval with no interior balloon zero coins\n    Visit intervals in increasing size:\n        Try each interior balloon as the last to burst\n        Combine the best rewards on its two sides and the reward from bursting it between the fixed boundaries\n        Keep the greatest total for the interval\n    Return the full interval’s reward"
+      },
+      "walkthrough": "1. Pad [3,1,5] to [1,3,1,5,1]. For a single interior balloon the three interval rewards are 3, 15 and 5.\n2. For the first two balloons, leaving 3 last gives 15+15=30 and leaving 1 last gives 3+5=8. Save 30.\n3. For the final two balloons, leaving 1 last gives 5+3=8 and leaving 5 last gives 15+15=30. Save 30.\n4. Across all three, last 3 gives 30+3=33; last 1 gives 3+5+1=9; last 5 gives 30+5=35.\n5. Return 35.",
+      "pythonWalkthrough": "1. Pad [3,1,5] to [1,3,1,5,1]. For a single interior balloon the three interval rewards are 3, 15 and 5.\n2. For the first two balloons, leaving 3 last gives 15+15=30 and leaving 1 last gives 3+5=8. Save 30.\n3. For the final two balloons, leaving 1 last gives 5+3=8 and leaving 5 last gives 15+15=30. Save 30.\n4. Across all three, last 3 gives 30+3=33; last 1 gives 3+5+1=9; last 5 gives 30+5=35.\n5. Return 35.",
+      "explanation": "Guessing the last balloon fixes both of its final neighbors. Earlier bursts stay confined to the smaller intervals summed for that choice.",
+      "timeComplexity": "O(N³)",
+      "spaceComplexity": "O(N²)",
+      "variables": {
+        "N": "Number of balloons plus the two fixed boundaries."
+      },
+      "example": "nums = [3, 1, 5]\nOutput = 35"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          5
+        ]
+      ],
+      "want": 35
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          5,
+          8
+        ]
+      ],
+      "want": 167
+    },
+    {
+      "args": [
+        [
+          2,
+          3
+        ]
+      ],
+      "want": 9
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

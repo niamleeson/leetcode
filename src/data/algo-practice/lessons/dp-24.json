@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Starting with an empty path, try move 1, undo it, then try move 2. The second branch should begin at [2].\n\n**Examples**\n\n```text\npath = []\nfirst = 1\nsecond = 2\nOutput = [2]\n```\n\n```text\npath = [1]\nfirst = 2\nsecond = 1\nOutput = [1, 1]\n```",
+  "solutions": [
+    {
+      "title": "Undo a choice",
+      "intuition": "Both choices branch from the same starting path. Removing the first choice restores that path for the second choice.",
+      "approach": "Add the first move, remove it, then add the alternative.",
+      "hints": [
+        "Which moves belong to the shared prefix?"
+      ],
+      "code": "function solve(path, first, second) {\n    path.push(first);\n    path.pop();\n    path.push(second);\n    return path;\n}",
+      "pythonCode": "def solve(path, first, second):\n    path.append(first)\n    path.pop()\n    path.append(second)\n    return path",
+      "englishPseudocode": {
+        "javascript": "FUNCTION undo a choice\n    Try the first move on the current path\n    Undo it to restore the original prefix\n    Try the second move and return that path",
+        "python": "FUNCTION undo a choice\n    Try the first move on the current path\n    Undo it to restore the original prefix\n    Try the second move and return that path"
+      },
+      "walkthrough": "Start with [].\nTry 1 to get [1].\nUndo it to get [] again.\nTry 2. Return [2].",
+      "pythonWalkthrough": "Start with [].\nTry 1 to get [1].\nUndo it to get [] again.\nTry 2. Return [2].",
+      "explanation": "Undoing exactly one move makes the two trials siblings extending the same prefix.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "path = []\nfirst = 1\nsecond = 2\nOutput = [2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [],
+        1,
+        2
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        2,
+        1
+      ],
+      "want": [
+        1,
+        1
+      ]
+    }
+  ]
+}

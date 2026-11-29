@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A runs from 1 to 3. Decide whether B can start at 2, then whether it can start at 3. A job may start the instant another ends.\n\nend is the end time of job A. nextStart is the start time of job B.\n\n**Examples**\n\n```text\nend = 3\nnextStart = 2\nOutput = false\n```\n\n```text\nend = 3\nnextStart = 3\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Do two jobs fit?",
+      "intuition": "Two jobs can touch at an endpoint because the finishing time is already free for the next job.",
+      "approach": "Compare the end of the first job with the start of the next.",
+      "hints": [
+        "Touching at an endpoint leaves the second job free to begin."
+      ],
+      "code": "function solve(end, nextStart) {\n    return nextStart >= end;\n}",
+      "pythonCode": "def solve(end, nextStart):\n    return nextStart >= end",
+      "englishPseudocode": {
+        "javascript": "FUNCTION do two jobs fit?\n    Compare the next start with the current finish\n    Return whether the start is at or after the finish",
+        "python": "FUNCTION do two jobs fit?\n    Compare the next start with the current finish\n    Return whether the start is at or after the finish"
+      },
+      "walkthrough": "A ends at 3.\nB starts at 2.\nThe hour from 2 to 3 overlaps, so return false.\nA start at 3 instead is legal.",
+      "pythonWalkthrough": "A ends at 3.\nB starts at 2.\nThe hour from 2 to 3 overlaps, so return false.\nA start at 3 instead is legal.",
+      "explanation": "A job may start at the exact instant the previous one ends, so an equality is compatible.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "end = 3\nnextStart = 2\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": true
+    }
+  ]
+}

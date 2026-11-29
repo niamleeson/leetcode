@@ -1,0 +1,87 @@
+{
+  "descriptionMarkdown": "Keep the input order but allow a gap. List the strictly increasing selections that end at 2 in [1, 3, 2].\n\nThe array is nonempty. List selections by input position, keeping distinct position choices even when values match.\n\n**Examples**\n\n```text\nnums = [1, 3, 2]\nOutput = [[2], [1, 2]]\n```\n\n```text\nnums = [4]\nOutput = [[4]]\n```\n\n```text\nnums = [1, 2, 3]\nOutput = [[3], [1, 3], [2, 3], [1, 2, 3]]\n```",
+  "solutions": [
+    {
+      "title": "Skip one value",
+      "intuition": "Keep prefix selections that can still end in the required final value. Each earlier position may be skipped or appended after a smaller value.",
+      "approach": "Build eligible prefixes before the final position. For each accepted value, extend copies of the prefixes it can follow.",
+      "hints": [
+        "Which earlier values could legally appear before the required ending?"
+      ],
+      "code": "function solve(nums) {\n    const last = nums[nums.length - 1];\n    const paths = [[]];\n    for (let i = 0; i < nums.length - 1; i++) {\n        const value = nums[i];\n        const added = [];\n        for (const path of paths) {\n            const increases = path.length === 0 || path[path.length - 1] < value;\n            if (increases && value < last) added.push([...path, value]);\n        }\n        for (const path of added) paths.push(path);\n    }\n    return paths.map(path => [...path, last]);\n}",
+      "pythonCode": "def solve(nums):\n    last = nums[-1]\n    paths = [[]]\n    for i in range(len(nums) - 1):\n        value = nums[i]\n        added = []\n        for path in paths:\n            if (len(path) == 0 or path[-1] < value) and value < last:\n                added.append(path + [value])\n        paths.extend(added)\n    return [path + [last] for path in paths]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list increasing selections ending at the final value\n    Start with an empty prefix as a possible selection\n    For each earlier value:\n        Keep the existing selections to represent skipping it\n        Make an extended copy wherever the value increases the selection and stays below the final value\n    Append the final value to every surviving prefix\n    Return the selections",
+        "python": "FUNCTION list increasing selections ending at the final value\n    Start with an empty prefix as a possible selection\n    For each earlier value:\n        Keep the existing selections to represent skipping it\n        Make an extended copy wherever the value increases the selection and stays below the final value\n    Append the final value to every surviving prefix\n    Return the selections"
+      },
+      "walkthrough": "1. Start with the empty prefix [].\n2. Value 1 can precede the required 2. Keep [] and add [1].\n3. Value 3 cannot precede 2. The prefixes stay unchanged.\n4. Append 2 to each prefix. Return [[2],[1,2]].",
+      "pythonWalkthrough": "1. Start with the empty prefix [].\n2. Value 1 can precede the required 2. Keep [] and add [1].\n3. Value 3 cannot precede 2. The prefixes stay unchanged.\n4. Append 2 to each prefix. Return [[2],[1,2]].",
+      "explanation": "Keep the old prefixes as well as the extended ones to allow skipping the current position. The empty prefix gives the valid singleton ending.",
+      "timeComplexity": "O(N × 2^N)",
+      "spaceComplexity": "O(N × 2^N)",
+      "variables": {
+        "N": "Number of input values."
+      },
+      "example": "nums = [1, 3, 2]\nOutput = [[2], [1, 2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "want": [
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          4
+        ]
+      ],
+      "want": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "want": [
+        [
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  ]
+}

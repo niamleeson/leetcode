@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "A costs 2 and earns 3 points. B costs 3 and earns 5. For budgets zero through five, return the best score for each exact spend, marking unreachable amounts. At budget four both items individually fit but no selection spends four.\n\n**Examples**\n\n```text\noffers = [[2, 3], [3, 5]]\ntarget = 5\nOutput = [0, null, 3, 5, null, 8]\n```\n\n```text\noffers = []\ntarget = 2\nOutput = [0, null, null]\n```",
+  "solutions": [
+    {
+      "title": "Fill an exact-spending row",
+      "intuition": "An exact row starts with only zero spending reachable. For each [price, value] offer, a purchase is legal only if the earlier row can spend the remainder exactly.",
+      "approach": "Keep one row per item and allow purchases only from reachable exact remainders.",
+      "hints": [
+        "Can you extend an amount that still has no exact purchase?"
+      ],
+      "code": "function solve(offers, target) {\n    const rows = [Array(target + 1).fill(null)];\n    rows[0][0] = 0;\n    for (const [price, value] of offers) {\n        const previous = rows.at(-1);\n        const row = previous.slice();\n        for (let cash = price; cash <= target; cash++) {\n            const rest = previous[cash - price];\n            if (rest !== null) {\n                const take = rest + value;\n                if (row[cash] === null || take > row[cash]) {\n                    row[cash] = take;\n                }\n            }\n        }\n        rows.push(row);\n    }\n    return rows.at(-1);\n}",
+      "pythonCode": "def solve(offers, target):\n    rows = [[None] * (target + 1)]\n    rows[0][0] = 0\n    for price, value in offers:\n        previous = rows[-1]\n        row = previous.copy()\n        for cash in range(price, target + 1):\n            rest = previous[cash - price]\n            if rest is not None:\n                take = rest + value\n                if row[cash] is None or take > row[cash]:\n                    row[cash] = take\n        rows.append(row)\n    return rows[-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill an exact-spending row\n    In the empty row, give only zero spending a score\n    For each one-copy offer:\n        Copy the previous row to preserve skips\n        For each budget that fits the price:\n            If the previous row can fill the remainder, compare the purchase score with skipping\n        Save the new row\n    Return all exact scores after the last offer",
+        "python": "FUNCTION fill an exact-spending row\n    In the empty row, give only zero spending a score\n    For each one-copy offer:\n        Copy the previous row to preserve skips\n        For each budget that fits the price:\n            If the previous row can fill the remainder, compare the purchase score with skipping\n        Save the new row\n    Return all exact scores after the last offer"
+      },
+      "walkthrough": "At target 5 the empty row is [0, null, null, null, null, null].\nA costs 2 and gives 3. Only remainder zero is reachable, giving [0, null, 3, null, null, null].\nB costs 3 and gives 5. At 3, zero remains and the new score is 5. At 4, remainder 1 is impossible. At 5, remainder 2 gives 3, for total 8.\nReturn [0, null, 3, 5, null, 8].",
+      "pythonWalkthrough": "At target 5 the empty row is [0, null, null, null, null, null].\nA costs 2 and gives 3. Only remainder zero is reachable, giving [0, null, 3, null, null, null].\nB costs 3 and gives 5. At 3, zero remains and the new score is 5. At 4, remainder 1 is impossible. At 5, remainder 2 gives 3, for total 8.\nReturn [0, null, 3, 5, null, 8].",
+      "explanation": "A copied skip keeps existing exact scores while a legal purchase adds exactly its price to a formerly reachable sum.",
+      "timeComplexity": "O((N + 1) × (B + 1))",
+      "spaceComplexity": "O((N + 1) × (B + 1))",
+      "variables": {
+        "N": "Number of offers.",
+        "B": "Largest exact spending target."
+      },
+      "example": "offers = [[2, 3], [3, 5]]\ntarget = 5\nOutput = [0, null, 3, 5, null, 8]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        5
+      ],
+      "want": [
+        0,
+        null,
+        3,
+        5,
+        null,
+        8
+      ]
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "want": [
+        0,
+        null,
+        null
+      ]
+    }
+  ]
+}

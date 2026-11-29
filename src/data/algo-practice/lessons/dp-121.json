@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Follow the completed table backward to return one sequence of matching letters. For “abc” and “ac”, return “ac”.\n\nWhen either omission preserves the same length, omit the final letter of the first word.\n\n**Examples**\n\n```text\na = \"abc\"\nb = \"ac\"\nOutput = \"ac\"\n```\n\n```text\na = \"ab\"\nb = \"ba\"\nOutput = \"a\"\n```\n\n```text\na = \"\"\nb = \"a\"\nOutput = \"\"\n```",
+  "solutions": [
+    {
+      "title": "Recover a shared subsequence",
+      "intuition": "At a matching cell the common final letter can be kept. Otherwise follow a neighbor preserving the largest length. A tie can be resolved consistently upward.",
+      "approach": "Build the prefix length table first, then follow a sequence of choices that preserves its full answer.",
+      "hints": [
+        "During a backward walk, when can an actual letter be collected?"
+      ],
+      "code": "function solve(a, b) {\n    let m = a.length;\n    let n = b.length;\n    let dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));\n    for (let i = 1; i < m + 1; i++) {\n        for (let j = 1; j < n + 1; j++) {\n            if (a[i - 1] === b[j - 1]) {\n                dp[i][j] = dp[i - 1][j - 1] + 1;\n            } else {\n                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    let i = m;\n    let j = n;\n    let letters = [];\n    while (i > 0 && j > 0) {\n        if (a[i - 1] === b[j - 1]) {\n            letters.push(a[i - 1]);\n            i -= 1;\n            j -= 1;\n        } else {\n            if (dp[i - 1][j] >= dp[i][j - 1]) {\n                i -= 1;\n            } else {\n                j -= 1;\n            }\n        }\n    }\n    letters.reverse();\n    return letters.join(\"\");\n}",
+      "pythonCode": "def solve(a, b):\n    m = len(a)\n    n = len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i-1] == b[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n\n    i = m\n    j = n\n    letters = []\n    while i > 0 and j > 0:\n        if a[i-1] == b[j-1]:\n            letters.append(a[i-1])\n            i -= 1\n            j -= 1\n        elif dp[i-1][j] >= dp[i][j-1]:\n            i -= 1\n        else:\n            j -= 1\n    letters.reverse()\n    return \"\".join(letters)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recover one longest common subsequence\n    Start empty prefixes with a common length of zero\n    For each nonempty prefix of the first word:\n        Compare its last letter with the last letter of each second-word prefix\n        On a match, extend the diagonal answer by one\n        On a mismatch, keep the better answer from dropping one final letter\n    Start at the full-word cell\n    Until one prefix is empty:\n        On a match, collect the letter and move diagonally back\n        Otherwise follow the better neighbor, preferring the upper neighbor on a tie\n    Reverse the collected letters and join them into the answer",
+        "python": "FUNCTION recover one longest common subsequence\n    Start empty prefixes with a common length of zero\n    For each nonempty prefix of the first word:\n        Compare its last letter with the last letter of each second-word prefix\n        On a match, extend the diagonal answer by one\n        On a mismatch, keep the better answer from dropping one final letter\n    Start at the full-word cell\n    Until one prefix is empty:\n        On a match, collect the letter and move diagonally back\n        Otherwise follow the better neighbor, preferring the upper neighbor on a tie\n    Reverse the collected letters and join them into the answer"
+      },
+      "walkthrough": "1. For empty prefixes the first row is [0,0,0].\n2. Using a against the prefixes of ac gives [0,1,1].\n3. Using ab gives [0,1,1]; b adds no match.\n4. Using abc gives [0,1,2]; c extends the earlier a.\n5. At abc and ac collect c. Back at ab and a drop b and keep the score 1.\n6. At a and a collect a. Reverse c,a and return ac.",
+      "pythonWalkthrough": "1. For empty prefixes the first row is [0,0,0].\n2. Using a against the prefixes of ac gives [0,1,1].\n3. Using ab gives [0,1,1]; b adds no match.\n4. Using abc gives [0,1,2]; c extends the earlier a.\n5. At abc and ac collect c. Back at ab and a drop b and keep the score 1.\n6. At a and a collect a. Reverse c,a and return ac.",
+      "explanation": "Only a diagonal step on matching letters contributes a letter to the output. Moving up or left simply skips an unused letter.",
+      "timeComplexity": "O((M + 1) × (N + 1))",
+      "spaceComplexity": "O((M + 1) × (N + 1))",
+      "variables": {
+        "M": "Length of the first word.",
+        "N": "Length of the second word."
+      },
+      "example": "a = \"abc\"\nb = \"ac\"\nOutput = \"ac\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "abc",
+        "ac"
+      ],
+      "want": "ac"
+    },
+    {
+      "args": [
+        "ab",
+        "ba"
+      ],
+      "want": "a"
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "want": ""
+    }
+  ]
+}

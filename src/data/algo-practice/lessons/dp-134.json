@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "For “aaa” with {a, aa}, list the legal first words and the suffix left after each choice.\n\nThe dictionary is an ordered list of distinct nonempty words. Return [first word, remaining suffix] for every match in dictionary order.\n\n**Examples**\n\n```text\ntext = \"aaa\"\nwords = [\"a\", \"aa\"]\nOutput = [[\"a\", \"aa\"], [\"aa\", \"a\"]]\n```\n\n```text\ntext = \"cat\"\nwords = [\"car\", \"c\"]\nOutput = [[\"c\", \"at\"]]\n```",
+  "solutions": [
+    {
+      "title": "Choose the first piece",
+      "intuition": "A legal first piece must match the beginning exactly. Removing it exposes the smaller suffix for that branch. The dictionary contains distinct nonempty words.",
+      "approach": "Try the dictionary entries in order and return the unused tail after each matching entry.",
+      "hints": [
+        "Remove each matching dictionary prefix and inspect what remains."
+      ],
+      "code": "function solve(text, words) {\n    let choices = [];\n    for (const word of words) {\n        if (text.startsWith(word)) {\n            choices.push([word, text.slice(word.length)]);\n        }\n    }\n    return choices;\n}",
+      "pythonCode": "def solve(text, words):\n    choices = []\n    for word in words:\n        if text.startswith(word):\n            choices.append([word, text[len(word):]])\n    return choices",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list first pieces and the suffix left by each\n    For each dictionary word in its given order:\n        If it matches the beginning, pair it with the remaining suffix\n    Return the pairs",
+        "python": "FUNCTION list first pieces and the suffix left by each\n    For each dictionary word in its given order:\n        If it matches the beginning, pair it with the remaining suffix\n    Return the pairs"
+      },
+      "walkthrough": "1. For aaa the candidate a matches and leaves aa. Record [a,aa].\n2. The candidate aa also matches and leaves a. Record [aa,a].\n3. Return both entries in dictionary order.",
+      "pythonWalkthrough": "1. For aaa the candidate a matches and leaves aa. Record [a,aa].\n2. The candidate aa also matches and leaves a. Record [aa,a].\n3. Return both entries in dictionary order.",
+      "explanation": "Multiple words can be valid at the same starting position. Each returned suffix is a distinct smaller question for the next exercise.",
+      "timeComplexity": "O(K × (N + L))",
+      "spaceComplexity": "O(K × (N + L))",
+      "variables": {
+        "K": "Number of dictionary words.",
+        "N": "Length of the text.",
+        "L": "Maximum dictionary word length."
+      },
+      "example": "text = \"aaa\"\nwords = [\"a\", \"aa\"]\nOutput = [[\"a\", \"aa\"], [\"aa\", \"a\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aaa",
+        [
+          "a",
+          "aa"
+        ]
+      ],
+      "want": [
+        [
+          "a",
+          "aa"
+        ],
+        [
+          "aa",
+          "a"
+        ]
+      ]
+    },
+    {
+      "args": [
+        "cat",
+        [
+          "car",
+          "c"
+        ]
+      ],
+      "want": [
+        [
+          "c",
+          "at"
+        ]
+      ]
+    }
+  ]
+}

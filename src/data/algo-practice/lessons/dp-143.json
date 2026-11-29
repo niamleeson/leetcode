@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "You are told that “bb” is a palindrome. Check only the new outside letters to decide whether “abba” and “abbc” are palindromes.\n\ninside says whether the substring strictly between the two outside letters is a palindrome.\n\n**Examples**\n\n```text\npiece = \"abba\"\ninside = true\nOutput = true\n```\n\n```text\npiece = \"abbc\"\ninside = true\nOutput = false\n```\n\n```text\npiece = \"abca\"\ninside = false\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Grow around a known inside",
+      "intuition": "A longer palindrome encloses a palindrome and adds the same letter at both ends. The supplied inside result avoids rechecking the middle.",
+      "approach": "Use the provided answer for the inside and check only the new pair of outer characters.",
+      "hints": [
+        "What can you reuse from the already-checked inside?"
+      ],
+      "code": "function solve(piece, inside) {\n    if (piece.length < 2) {\n        return true;\n    }\n    return inside && piece[0] === piece.at(-1);\n}",
+      "pythonCode": "def solve(piece, inside):\n    if len(piece) < 2:\n        return True\n    return inside and piece[0] == piece[-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION grow a palindrome around a known inside\n    Accept a piece shorter than two letters\n    Otherwise require both a palindromic inside and matching new endpoints\n    Return whether both conditions hold",
+        "python": "FUNCTION grow a palindrome around a known inside\n    Accept a piece shorter than two letters\n    Otherwise require both a palindromic inside and matching new endpoints\n    Return whether both conditions hold"
+      },
+      "walkthrough": "1. The inside bb of abba is already known to be palindromic.\n2. The left and right added letters are both a.\n3. Return true.",
+      "pythonWalkthrough": "1. The inside bb of abba is already known to be palindromic.\n2. The left and right added letters are both a.\n3. Return true.",
+      "explanation": "Both parts are necessary: matching ends cannot repair a non-palindromic interior, and a valid interior cannot repair different ends.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "piece = \"abba\"\ninside = true\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "abba",
+        true
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "abbc",
+        true
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "abca",
+        false
+      ],
+      "want": false
+    }
+  ]
+}

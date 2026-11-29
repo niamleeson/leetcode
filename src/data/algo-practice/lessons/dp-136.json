@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "In “aaaaab” with {a, aa}, different choices leave the same suffix. Save whether each suffix can finish.\n\nThe dictionary contains distinct nonempty words and each can be reused.\n\n**Examples**\n\n```text\ntext = \"aaaaab\"\nwords = [\"a\", \"aa\"]\nOutput = false\n```\n\n```text\ntext = \"applepenapple\"\nwords = [\"apple\", \"pen\"]\nOutput = true\n```\n\n```text\ntext = \"\"\nwords = []\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Word Break",
+      "intuition": "Once a word ends, the feasibility of the remaining text depends only on the next start position. Cache failure as well as success so unsuccessful branches are not retried.",
+      "approach": "Remember whether each suffix can finish. Reuse that saved boolean whenever another split reaches the same start.",
+      "hints": [
+        "Does a suffix’s answer depend on the words chosen before it?"
+      ],
+      "code": "function solve(text, words) {\n    let memo = Array(text.length).fill(null);\n    function can(start) {\n        if (start === text.length) {\n            return true;\n        }\n        if (memo[start] !== null) {\n            return memo[start];\n        }\n        for (const word of words) {\n            if (text.startsWith(word, start) && can(start + word.length)) {\n                memo[start] = true;\n                return true;\n            }\n        }\n        memo[start] = false;\n        return false;\n    }\n    return can(0);\n}",
+      "pythonCode": "def solve(text, words):\n    memo = [None] * len(text)\n    def can(start):\n        if start == len(text):\n            return True\n        if memo[start] is not None:\n            return memo[start]\n        for word in words:\n            if text.startswith(word, start) and can(start + len(word)):\n                memo[start] = True\n                return True\n        memo[start] = False\n        return False\n\n    return can(0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide whether a dictionary can split the text\n    FUNCTION check a suffix from a start position\n        Return true at the end of the text\n        If this start already has an answer, reuse it\n        For each matching word, recursively test the remainder\n            On success, save and return true\n        When all choices fail, save and return false\n    Check the full text from the beginning",
+        "python": "FUNCTION decide whether a dictionary can split the text\n    FUNCTION check a suffix from a start position\n        Return true at the end of the text\n        If this start already has an answer, reuse it\n        For each matching word, recursively test the remainder\n            On success, save and return true\n        When all choices fail, save and return false\n    Check the full text from the beginning"
+      },
+      "walkthrough": "1. For aaaaab and [a,aa], following a repeatedly visits starts 0,1,2,3,4,5.\n2. At 5 the text starts with b, so save false. At 4 the one-letter choice leads to 5 and aa does not fit. Save false.\n3. At 3 both choices lead to known failures 4 and 5. Save false.\n4. At 2 the starts 3 and 4 fail, at 1 the starts 2 and 3 fail, and at 0 the starts 1 and 2 fail.\n5. Return false.",
+      "pythonWalkthrough": "1. For aaaaab and [a,aa], following a repeatedly visits starts 0,1,2,3,4,5.\n2. At 5 the text starts with b, so save false. At 4 the one-letter choice leads to 5 and aa does not fit. Save false.\n3. At 3 both choices lead to known failures 4 and 5. Save false.\n4. At 2 the starts 3 and 4 fail, at 1 the starts 2 and 3 fail, and at 0 the starts 1 and 2 fail.\n5. Return false.",
+      "explanation": "A saved false value carries as much information as a saved true value. A separate unset marker distinguishes unsolved starts from known failures.",
+      "timeComplexity": "O(N × K × L)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Length of the text.",
+        "K": "Number of distinct nonempty dictionary words.",
+        "L": "Maximum dictionary word length."
+      },
+      "example": "text = \"aaaaab\"\nwords = [\"a\", \"aa\"]\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aaaaab",
+        [
+          "a",
+          "aa"
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "applepenapple",
+        [
+          "apple",
+          "pen"
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "",
+        []
+      ],
+      "want": true
+    }
+  ]
+}

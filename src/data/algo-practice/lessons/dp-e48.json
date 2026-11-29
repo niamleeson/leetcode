@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Move a three-position window forward one place. Remove the departing score and identify the largest surviving score by hand.\n\nwindow contains exactly three scores from oldest to newest. Report survivors before adding the incoming candidate.\n\n**Examples**\n\n```text\nwindow = [9, 4, 6]\nOutput = [[4, 6], 6]\n```\n\n```text\nwindow = [-1, -7, -3]\nOutput = [[-7, -3], -3]\n```",
+  "solutions": [
+    {
+      "title": "Expire one predecessor",
+      "intuition": "The window moves one position, which expires its leftmost candidate regardless of that candidate’s value.",
+      "approach": "Drop the oldest position before reading the maximum of the two surviving scores. Keep their original time order in the return value.",
+      "hints": [
+        "A high score still expires when its position becomes too old."
+      ],
+      "code": "function solve(window) {\n    const surviving = window.slice(1);\n    return [surviving, Math.max(surviving[0], surviving[1])];\n}",
+      "pythonCode": "def solve(window):\n    surviving = window[1:]\n    return [surviving, max(surviving)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION expire one predecessor\n    Remove the oldest of the three previous candidate scores\n    Compare the two scores that remain\n    Return the survivors in their original order and their maximum",
+        "python": "FUNCTION expire one predecessor\n    Remove the oldest of the three previous candidate scores\n    Compare the two scores that remain\n    Return the survivors in their original order and their maximum"
+      },
+      "walkthrough": "The candidates in time order are [9,4,6].\nOn advancing, the 9 is too old and expires.\nThe survivors are [4,6], with maximum 6.\nReturn [[4,6],6].",
+      "pythonWalkthrough": "The candidates in time order are [9,4,6].\nOn advancing, the 9 is too old and expires.\nThe survivors are [4,6], with maximum 6.\nReturn [[4,6],6].",
+      "explanation": "Expiry is decided by age. Once the first position leaves the three-place window its score cannot compete, even when it was the previous maximum.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "window = [9, 4, 6]\nOutput = [[4, 6], 6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          9,
+          4,
+          6
+        ]
+      ],
+      "want": [
+        [
+          4,
+          6
+        ],
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          -7,
+          -3
+        ]
+      ],
+      "want": [
+        [
+          -7,
+          -3
+        ],
+        -3
+      ]
+    }
+  ]
+}

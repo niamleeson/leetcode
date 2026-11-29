@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Advance the target one candy at a time and reuse the moving sum to fill a row for the child.\n\n**Examples**\n\n```text\nprevious = [1, 2, 3, 4]\nlimit = 1\nOutput = [1, 3, 5, 7]\n```\n\n```text\nprevious = [1, 3]\nlimit = 0\nOutput = [1, 3]\n```",
+  "solutions": [
+    {
+      "title": "Fill all candy totals",
+      "intuition": "Each new target needs the same interval of previous counts shifted by one place. Keeping its sum avoids summing the interval again.",
+      "approach": "Maintain the sum of all previous totals still inside the child’s allowance as the target grows.",
+      "hints": [
+        "When does an entry first fall outside the allowed share?"
+      ],
+      "code": "function solve(previous, limit) {\n    let result = [];\n    let total = 0;\n    for (let amount = 0; amount < previous.length; amount++) {\n        total += previous[amount];\n        let outgoing = (amount - limit) - 1;\n        if (outgoing >= 0) {\n            total -= previous[outgoing];\n        }\n        result.push(total);\n    }\n    return result;\n}",
+      "pythonCode": "def solve(previous, limit):\n    result = []\n    total = 0\n    for amount in range(len(previous)):\n        total += previous[amount]\n        outgoing = amount - limit - 1\n        if outgoing >= 0:\n            total -= previous[outgoing]\n        result.append(total)\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill one bounded-candy row\n    Begin with an empty window\n    For each target from zero upward:\n        Add the count for the incoming amount\n        If an amount lies beyond the child’s allowance, subtract its count\n        Save the window sum for this target\n    Return the row",
+        "python": "FUNCTION fill one bounded-candy row\n    Begin with an empty window\n    For each target from zero upward:\n        Add the count for the incoming amount\n        If an amount lies beyond the child’s allowance, subtract its count\n        Save the window sum for this target\n    Return the row"
+      },
+      "walkthrough": "Previous [1,2,3,4], limit 1.\nTarget 0: 1.\nTarget 1: 1 + 2 = 3.\nTarget 2: add 3, remove 1, get 5.\nTarget 3: add 4, remove 2, get 7.\nReturn [1,3,5,7].",
+      "pythonWalkthrough": "Previous [1,2,3,4], limit 1.\nTarget 0: 1.\nTarget 1: 1 + 2 = 3.\nTarget 2: add 3, remove 1, get 5.\nTarget 3: add 4, remove 2, get 7.\nReturn [1,3,5,7].",
+      "explanation": "The window includes all possible previous totals from the target less the limit through the target itself.",
+      "timeComplexity": "O(T)",
+      "spaceComplexity": "O(T)",
+      "variables": {
+        "T": "Number of entries in the previous row."
+      },
+      "example": "previous = [1, 2, 3, 4]\nlimit = 1\nOutput = [1, 3, 5, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        1
+      ],
+      "want": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        0
+      ],
+      "want": [
+        1,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Given counts [2, 5, 3, 4], return the sum of the first three.\n\nThe window width is between zero and the list length.\n\n**Examples**\n\n```text\ncounts = [2, 5, 3, 4]\nwidth = 3\nOutput = 10\n```\n\n```text\ncounts = [3, 4]\nwidth = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Add a window of counts",
+      "intuition": "The first window contains the prefix ending just before its width.",
+      "approach": "Take the prefix of the requested width and add its entries.",
+      "hints": [
+        "Where does a width-three prefix stop?"
+      ],
+      "code": "function solve(counts, width) {\n    return counts.slice(0, width).reduce((total, value) => total + value, 0);\n}",
+      "pythonCode": "def solve(counts, width):\n    return sum(counts[:width])",
+      "englishPseudocode": {
+        "javascript": "FUNCTION total the first window\n    Take the requested number of entries from the beginning\n    Add their counts and return the sum",
+        "python": "FUNCTION total the first window\n    Take the requested number of entries from the beginning\n    Add their counts and return the sum"
+      },
+      "walkthrough": "Take 2, 5 and 3 from [2,5,3,4].\nThe running sum goes 2, 7, 10.\nReturn 10.",
+      "pythonWalkthrough": "Take 2, 5 and 3 from [2,5,3,4].\nThe running sum goes 2, 7, 10.\nReturn 10.",
+      "explanation": "Each selected entry contributes once; entries beyond the initial window do not affect its total.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "Number of entries in the window."
+      },
+      "example": "counts = [2, 5, 3, 4]\nwidth = 3\nOutput = 10"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          3,
+          4
+        ],
+        3
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        [
+          3,
+          4
+        ],
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

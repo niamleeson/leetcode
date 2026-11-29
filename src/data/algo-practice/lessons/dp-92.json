@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "On the two-by-two board, block the upper-right square. Set its count to zero and recalculate the destination. Also try blocking the start.\n\nUse a nonempty rectangular boolean grid. A true cell is blocked; moves go right or down.\n\n**Examples**\n\n```text\nblocked = [[false, true], [false, false]]\nOutput = 1\n```\n\n```text\nblocked = [[true, false], [false, false]]\nOutput = 0\n```\n\n```text\nblocked = [[false]]\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Block one square",
+      "intuition": "A blocked square contributes zero routes to later squares. Check the obstacle before giving the start its one empty route.",
+      "approach": "Fill an initially empty table in row order. Leave obstacles at zero and add only existing neighbor counts.",
+      "hints": [
+        "Check the start for an obstacle before initializing its count."
+      ],
+      "code": "function solve(blocked) {\n    let rows = blocked.length;\n    let cols = blocked[0].length;\n    let dp = Array.from({ length: rows }, () => Array(cols).fill(0));\n    for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n            if (blocked[r][c]) {\n                continue;\n            }\n            if (r === 0 && c === 0) {\n                dp[r][c] = 1;\n            }\n            if (r > 0) {\n                dp[r][c] += dp[r - 1][c];\n            }\n            if (c > 0) {\n                dp[r][c] += dp[r][c - 1];\n            }\n        }\n    }\n    return dp.at(-1).at(-1);\n}",
+      "pythonCode": "def solve(blocked):\n    rows = len(blocked)\n    cols = len(blocked[0])\n    dp = [[0] * cols for _ in range(rows)]\n    for r in range(rows):\n        for c in range(cols):\n            if blocked[r][c]:\n                continue\n            if r == 0 and c == 0:\n                dp[r][c] = 1\n            if r > 0:\n                dp[r][c] += dp[r-1][c]\n            if c > 0:\n                dp[r][c] += dp[r][c-1]\n    return dp[-1][-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count grid routes past blocked squares\n    Start every square with zero routes\n    Visit the squares row by row:\n        Leave a blocked square at zero\n        Give an open start one route\n        Add routes from each existing upper and left neighbor\n    Return the destination count",
+        "python": "FUNCTION count grid routes past blocked squares\n    Start every square with zero routes\n    Visit the squares row by row:\n        Leave a blocked square at zero\n        Give an open start one route\n        Add routes from each existing upper and left neighbor\n    Return the destination count"
+      },
+      "walkthrough": "1. The start is open, so (0,0) receives 1.\n2. The upper-right square is blocked and stays 0.\n3. The lower-left square receives 1 from above.\n4. The destination receives 0 from above and 1 from the left. Return 1.",
+      "pythonWalkthrough": "1. The start is open, so (0,0) receives 1.\n2. The upper-right square is blocked and stays 0.\n3. The lower-left square receives 1 from above.\n4. The destination receives 0 from above and 1 from the left. Return 1.",
+      "explanation": "An open square downstream of an obstacle may still have routes from its other neighbor. Clearing the obstacle’s count handles that without special cases elsewhere.",
+      "timeComplexity": "O(R × C)",
+      "spaceComplexity": "O(R × C)",
+      "variables": {
+        "R": "Number of grid rows.",
+        "C": "Number of grid columns."
+      },
+      "example": "blocked = [[false, true], [false, false]]\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            false,
+            true
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            false
+          ]
+        ]
+      ],
+      "want": 1
+    }
+  ]
+}

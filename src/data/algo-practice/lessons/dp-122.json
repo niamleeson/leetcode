@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "Compare contiguous endings for “ab” and “ax”. When the last letters differ, decide the length of the common stretch ending at both letters.\n\na and b are the two final letters; diagonal is the contiguous match ending immediately before both.\n\n**Examples**\n\n```text\na = \"b\"\nb = \"x\"\ndiagonal = 1\nOutput = 0\n```\n\n```text\na = \"b\"\nb = \"b\"\ndiagonal = 1\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Require neighboring matches",
+      "intuition": "A common contiguous stretch that must end at both final positions stops immediately on a mismatch. On a match, only the two preceding positions can extend it.",
+      "approach": "Check whether the final letters match. A match extends the preceding diagonal run and a mismatch clears it.",
+      "hints": [
+        "Can a contiguous match ending at both final letters survive when they differ?"
+      ],
+      "code": "function solve(a, b, diagonal) {\n    if (a === b) {\n        return diagonal + 1;\n    }\n    return 0;\n}",
+      "pythonCode": "def solve(a, b, diagonal):\n    if a == b:\n        return diagonal + 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the common contiguous length ending at two supplied letters\n    If the letters match, extend the preceding diagonal stretch by one\n    Otherwise return zero because a contiguous ending cannot skip either letter",
+        "python": "FUNCTION find the common contiguous length ending at two supplied letters\n    If the letters match, extend the preceding diagonal stretch by one\n    Otherwise return zero because a contiguous ending cannot skip either letter"
+      },
+      "walkthrough": "1. The preceding a letters matched in ab and ax, giving diagonal length 1.\n2. The final b and x differ. No nonempty common stretch ends at both.\n3. Return 0.",
+      "pythonWalkthrough": "1. The preceding a letters matched in ab and ax, giving diagonal length 1.\n2. The final b and x differ. No nonempty common stretch ends at both.\n3. Return 0.",
+      "explanation": "Allowing a mismatch to inherit an earlier run would skip a character and silently change the task into a subsequence problem.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = \"b\"\nb = \"x\"\ndiagonal = 1\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "b",
+        "x",
+        1
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "b",
+        "b",
+        1
+      ],
+      "want": 2
+    }
+  ]
+}

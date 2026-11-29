@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Use those two operations and zero-cost matches throughout a table for “ab” and “ac”. Return two edits.\n\n**Examples**\n\n```text\na = \"ab\"\nb = \"ac\"\nOutput = 2\n```\n\n```text\na = \"abc\"\nb = \"\"\nOutput = 3\n```\n\n```text\na = \"a\"\nb = \"a\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Fill the insertion and deletion table",
+      "intuition": "An edit sequence finishes by matching the last letters for free or by changing a prefix using one insertion or deletion. Fill smaller prefix costs first.",
+      "approach": "Initialize both empty-prefix edges. For each interior pair use a free match or pay one for a deletion or insertion.",
+      "hints": [
+        "What cost belongs on the edge representing an empty prefix?"
+      ],
+      "code": "function solve(a, b) {\n    let m = a.length;\n    let n = b.length;\n    let dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));\n    for (let i = 0; i < m + 1; i++) {\n        dp[i][0] = i;\n    }\n    for (let j = 0; j < n + 1; j++) {\n        dp[0][j] = j;\n    }\n    for (let i = 1; i < m + 1; i++) {\n        for (let j = 1; j < n + 1; j++) {\n            if (a[i - 1] === b[j - 1]) {\n                dp[i][j] = dp[i - 1][j - 1];\n            } else {\n                dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    return dp[m][n];\n}",
+      "pythonCode": "def solve(a, b):\n    m = len(a)\n    n = len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i-1] == b[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the fewest insertions and deletions\n    Price the empty-prefix edges with one deletion or insertion per letter\n    For each nonempty pair of prefixes:\n        If the final letters match, keep the cost from before both letters\n        Otherwise add one to the cheaper cost left by deleting or inserting\n    Return the cost for the full words",
+        "python": "FUNCTION find the fewest insertions and deletions\n    Price the empty-prefix edges with one deletion or insertion per letter\n    For each nonempty pair of prefixes:\n        If the final letters match, keep the cost from before both letters\n        Otherwise add one to the cheaper cost left by deleting or inserting\n    Return the cost for the full words"
+      },
+      "walkthrough": "1. For target prefixes empty, a, ac, the empty-source row is [0,1,2].\n2. Source a yields [1,0,1]: a matches for free, then c can be inserted.\n3. Source ab yields [2,1,2]: remove b from ab to keep a, then insert c.\n4. Return 2.",
+      "pythonWalkthrough": "1. For target prefixes empty, a, ac, the empty-source row is [0,1,2].\n2. Source a yields [1,0,1]: a matches for free, then c can be inserted.\n3. Source ab yields [2,1,2]: remove b from ab to keep a, then insert c.\n4. Return 2.",
+      "explanation": "Deleting shortens only the source prefix. An insertion supplies a required target letter and therefore leaves a shorter target prefix to explain.",
+      "timeComplexity": "O((M + 1) × (N + 1))",
+      "spaceComplexity": "O((M + 1) × (N + 1))",
+      "variables": {
+        "M": "Length of the first word.",
+        "N": "Length of the second word."
+      },
+      "example": "a = \"ab\"\nb = \"ac\"\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ab",
+        "ac"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "abc",
+        ""
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "a",
+        "a"
+      ],
+      "want": 0
+    }
+  ]
+}

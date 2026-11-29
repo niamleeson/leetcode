@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "Cutting anywhere in a piece costs 7. Finishing the two sides costs (2, 3) after the first candidate cut or (1, 3) after the second. Choose the cheaper first cut.\n\nsides contains at least one [left finishing cost, right finishing cost] pair. Return [candidate index, full cost].\n\n**Examples**\n\n```text\nprice = 7\nsides = [[2, 3], [1, 3]]\nOutput = [1, 11]\n```\n\n```text\nprice = 5\nsides = [[0, 1], [1, 0]]\nOutput = [0, 6]\n```",
+  "solutions": [
+    {
+      "title": "Choose a cut in one interval",
+      "intuition": "Every candidate pays the same immediate price, but its side costs can differ. Return the winning candidate’s zero-based position and cost, preferring the first on ties. There is at least one candidate.",
+      "approach": "Track a best candidate and cost while comparing the supplied pairs of side costs.",
+      "hints": [
+        "Write the full cost for each proposed first cut before comparing them."
+      ],
+      "code": "function solve(price, sides) {\n    let best = Infinity;\n    let choice = 0;\n    for (let i = 0; i < sides.length; i++) {\n        let total = (price + sides[i][0]) + sides[i][1];\n        if (total < best) {\n            best = total;\n            choice = i;\n        }\n    }\n    return [choice, best];\n}",
+      "pythonCode": "def solve(price, sides):\n    best = float(\"inf\")\n    choice = 0\n    for i in range(len(sides)):\n        total = price + sides[i][0] + sides[i][1]\n        if total < best:\n            best = total\n            choice = i\n    return [choice, best]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the cheapest proposed first cut\n    Start with no winning cost\n    For each candidate’s left and right finishing costs:\n        Add both to the immediate price\n        Remember the candidate when its total improves the best\n    Return its position and cost",
+        "python": "FUNCTION choose the cheapest proposed first cut\n    Start with no winning cost\n    For each candidate’s left and right finishing costs:\n        Add both to the immediate price\n        Remember the candidate when its total improves the best\n    Return its position and cost"
+      },
+      "walkthrough": "1. Candidate 0 costs 7+2+3=12. Save [0,12].\n2. Candidate 1 costs 7+1+3=11. It improves the record.\n3. Return [1,11].",
+      "pythonWalkthrough": "1. Candidate 0 costs 7+2+3=12. Save [0,12].\n2. Candidate 1 costs 7+1+3=11. It improves the record.\n3. Return [1,11].",
+      "explanation": "The immediate price can stay constant across candidates because the current piece has not yet been cut.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Number of candidate cuts."
+      },
+      "example": "price = 7\nsides = [[2, 3], [1, 3]]\nOutput = [1, 11]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "want": [
+        1,
+        11
+      ]
+    },
+    {
+      "args": [
+        5,
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "want": [
+        0,
+        6
+      ]
+    }
+  ]
+}

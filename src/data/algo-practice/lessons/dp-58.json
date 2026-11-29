@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Use those two rows at budget five to return the selected items. If the best score came from buying B, move back to the A row with two dollars left.\n\n**Examples**\n\n```text\noffers = [[2, 3], [3, 5]]\ntarget = 5\nOutput = [0, 1]\n```\n\n```text\noffers = [[2, 3]]\ntarget = 1\nOutput = null\n```\n\n```text\noffers = []\ntarget = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Recover an exact purchase",
+      "intuition": "Recover a selection by comparing adjacent exact-spending rows. If the previous row already achieves the current score, skipping is valid. Return indices in original order or null when unreachable.",
+      "approach": "Trace a reachable score backward through the saved rows and deduct the price of each required offer.",
+      "hints": [
+        "How can a difference between neighboring rows reveal a purchase?"
+      ],
+      "code": "function solve(offers, target) {\n    const rows = [Array(target + 1).fill(null)];\n    rows[0][0] = 0;\n    for (const [price, value] of offers) {\n        const previous = rows.at(-1);\n        const row = previous.slice();\n        for (let cash = price; cash <= target; cash++) {\n            const rest = previous[cash - price];\n            if (rest !== null) {\n                const take = rest + value;\n                if (row[cash] === null || take > row[cash]) {\n                    row[cash] = take;\n                }\n            }\n        }\n        rows.push(row);\n    }\n    if (rows.at(-1)[target] === null) {\n        return null;\n    }\n    const chosen = [];\n    let cash = target;\n    for (let i = offers.length - 1; i >= 0; i--) {\n        if (rows[i + 1][cash] !== rows[i][cash]) {\n            chosen.push(i);\n            cash -= offers[i][0];\n        }\n    }\n    chosen.reverse();\n    return chosen;\n}",
+      "pythonCode": "def solve(offers, target):\n    rows = [[None] * (target + 1)]\n    rows[0][0] = 0\n    for price, value in offers:\n        previous = rows[-1]\n        row = previous.copy()\n        for cash in range(price, target + 1):\n            rest = previous[cash - price]\n            if rest is not None:\n                take = rest + value\n                if row[cash] is None or take > row[cash]:\n                    row[cash] = take\n        rows.append(row)\n\n    if rows[-1][target] is None:\n        return None\n    chosen = []\n    cash = target\n    for i in range(len(offers) - 1, -1, -1):\n        if rows[i + 1][cash] != rows[i][cash]:\n            chosen.append(i)\n            cash -= offers[i][0]\n    chosen.reverse()\n    return chosen",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recover an exact purchase\n    Fill exact-spending rows, retaining each row\n    If the final target is unreachable, return no selection\n    Visit offers from last to first:\n        If removing the offer changes the best score, record it and subtract its price\n        Otherwise keep the same remaining target\n    Return the chosen positions in original order",
+        "python": "FUNCTION recover an exact purchase\n    Fill exact-spending rows, retaining each row\n    If the final target is unreachable, return no selection\n    Visit offers from last to first:\n        If removing the offer changes the best score, record it and subtract its price\n        Otherwise keep the same remaining target\n    Return the chosen positions in original order"
+      },
+      "walkthrough": "For [2,3] and [3,5] at budget 5, the empty row reaches only 0. A adds exact total 2 with score 3. B adds 3 with score 5 and 5 with score 8.\nAt total 5 the B row holds 8, while the A row cannot fill 5. Take B at index 1 and move to total 2.\nAt total 2 the A row holds 3, while the empty row cannot fill 2. Take A at index 0.\nReverse [1, 0] and return [0, 1].",
+      "pythonWalkthrough": "For [2,3] and [3,5] at budget 5, the empty row reaches only 0. A adds exact total 2 with score 3. B adds 3 with score 5 and 5 with score 8.\nAt total 5 the B row holds 8, while the A row cannot fill 5. Take B at index 1 and move to total 2.\nAt total 2 the A row holds 3, while the empty row cannot fill 2. Take A at index 0.\nReverse [1, 0] and return [0, 1].",
+      "explanation": "Once a chosen offer has been deducted, the earlier row describes exactly the remaining part of that selection.",
+      "timeComplexity": "O((N + 1) × (B + 1))",
+      "spaceComplexity": "O((N + 1) × (B + 1))",
+      "variables": {
+        "N": "Number of offers.",
+        "B": "Exact budget."
+      },
+      "example": "offers = [[2, 3], [3, 5]]\ntarget = 5\nOutput = [0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        5
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ]
+        ],
+        1
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": []
+    }
+  ]
+}

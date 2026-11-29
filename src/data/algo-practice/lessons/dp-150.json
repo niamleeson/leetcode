@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "On a stick of length seven, cut at two and four. Try both first choices and price the remaining cut in its smaller piece. The two totals are twelve and eleven.\n\nBoth cuts are distinct and strictly inside the stick. Return [lower cut first, higher cut first] in that order.\n\n**Examples**\n\n```text\nlength = 7\nfirst = 2\nsecond = 4\nOutput = [12, 11]\n```\n\n```text\nlength = 10\nfirst = 8\nsecond = 3\nOutput = [17, 18]\n```",
+  "solutions": [
+    {
+      "title": "Compare two first cuts",
+      "intuition": "Cutting at the lower location first leaves the other cut on the right piece. Cutting the higher location first leaves the lower cut on the left piece.",
+      "approach": "Order the two positions and compute the remaining piece length for each possible first cut.",
+      "hints": [
+        "After the first cut, in which of the two pieces does the remaining cut lie?"
+      ],
+      "code": "function solve(length, first, second) {\n    let lo = Math.min(first, second);\n    let hi = Math.max(first, second);\n    let cutLowFirst = length + (length - lo);\n    let cutHighFirst = length + hi;\n    return [cutLowFirst, cutHighFirst];\n}",
+      "pythonCode": "def solve(length, first, second):\n    lo = min(first, second)\n    hi = max(first, second)\n    cutLowFirst = length + (length - lo)\n    cutHighFirst = length + hi\n    return [cutLowFirst, cutHighFirst]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION price both orders for two distinct interior cuts\n    Identify the lower and higher cut positions\n    For the lower-first order, pay for the whole stick and then the right piece\n    For the higher-first order, pay for the whole stick and then the left piece\n    Return both totals with the lower-first order first",
+        "python": "FUNCTION price both orders for two distinct interior cuts\n    Identify the lower and higher cut positions\n    For the lower-first order, pay for the whole stick and then the right piece\n    For the higher-first order, pay for the whole stick and then the left piece\n    Return both totals with the lower-first order first"
+      },
+      "walkthrough": "1. Both first cuts on the length-seven stick cost 7.\n2. Cut at 2 first. The remaining cut at 4 is in the piece from 2 to 7, costing 5 more. Total 12.\n3. Cut at 4 first. The remaining cut at 2 is in the piece from 0 to 4, costing 4 more. Total 11.\n4. Return [12,11].",
+      "pythonWalkthrough": "1. Both first cuts on the length-seven stick cost 7.\n2. Cut at 2 first. The remaining cut at 4 is in the piece from 2 to 7, costing 5 more. Total 12.\n3. Cut at 4 first. The remaining cut at 2 is in the piece from 0 to 4, costing 4 more. Total 11.\n4. Return [12,11].",
+      "explanation": "Each candidate pays the same price for its first cut. The second price distinguishes the two orders.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "length = 7\nfirst = 2\nsecond = 4\nOutput = [12, 11]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        2,
+        4
+      ],
+      "want": [
+        12,
+        11
+      ]
+    },
+    {
+      "args": [
+        10,
+        8,
+        3
+      ],
+      "want": [
+        17,
+        18
+      ]
+    }
+  ]
+}

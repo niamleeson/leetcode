@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Start with only the top cell already occupied. Fill the current column and report which cells you occupied in the next column.\n\nExactly one current cell is full from the preceding column. occupiedRow is 0 or 1, and there is a following column.\n\n**Examples**\n\n```text\noccupiedRow = 0\nOutput = [false, true]\n```\n\n```text\noccupiedRow = 1\nOutput = [true, false]\n```",
+  "solutions": [
+    {
+      "title": "Finish a partly covered column",
+      "intuition": "Exactly one cell in the current column is free. A vertical domino cannot fit beside the arrival, so a horizontal domino must extend out of that free row.",
+      "approach": "Find the other row and fill its free cell by extending horizontally. Only that row carries a mark into the next column.",
+      "hints": [
+        "Can a vertical domino cover just the lower free cell?"
+      ],
+      "code": "function solve(occupiedRow) {\n    const next = [false, false];\n    const freeRow = 1 - occupiedRow;\n    next[freeRow] = true;\n    return next;\n}",
+      "pythonCode": "def solve(occupiedRow):\n    nextColumn = [False, False]\n    freeRow = 1 - occupiedRow\n    nextColumn[freeRow] = True\n    return nextColumn",
+      "englishPseudocode": {
+        "javascript": "FUNCTION finish a partly covered column\n    Find the unoccupied row of the current column\n    Extend a domino horizontally from that row\n    Return which cell it now occupies in the next column",
+        "python": "FUNCTION finish a partly covered column\n    Find the unoccupied row of the current column\n    Extend a domino horizontally from that row\n    Return which cell it now occupies in the next column"
+      },
+      "walkthrough": "Incoming row 0 is already full.\nRow 1 still needs covering.\nPut a horizontal domino from row 1 into the next column, leaving its upper cell free.\nReturn [false,true].",
+      "pythonWalkthrough": "Incoming row 0 is already full.\nRow 1 still needs covering.\nPut a horizontal domino from row 1 into the next column, leaving its upper cell free.\nReturn [false,true].",
+      "explanation": "A vertical domino would overlap the incoming domino. The horizontal placement is forced and leaves the opposite cell of the next column available.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "occupiedRow = 0\nOutput = [false, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0
+      ],
+      "want": [
+        false,
+        true
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": [
+        true,
+        false
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "For a four-node tree, remove a specified edge. Return the number of nodes in each component using the child subtree size.\n\nchildren is a rooted tree indexed from zero. child is a non-root index whose parent edge is removed. Return [child side, root side].\n\n**Examples**\n\n```text\nchildren = [[1, 2], [3], [], []]\nchild = 1\nOutput = [2, 2]\n```\n\n```text\nchildren = [[1, 2], [3], [], []]\nchild = 3\nOutput = [1, 3]\n```",
+  "solutions": [
+    {
+      "title": "Count nodes on each side",
+      "intuition": "Removing the edge from a parent to its child disconnects exactly that child’s subtree. All remaining nodes are on the original root’s side.",
+      "approach": "Run a subtree-size search from the designated child. Subtract that count from the size of the whole tree to get the opposite component.",
+      "hints": [
+        "Can you count the second side without a second traversal?"
+      ],
+      "code": "function solve(children, child) {\n    function size(node) {\n        let count = 1;\n        for (const next of children[node]) count += size(next);\n        return count;\n    }\n    const below = size(child);\n    return [below, children.length - below];\n}",
+      "pythonCode": "def solve(children, child):\n    def size(node):\n        count = 1\n        for nextNode in children[node]:\n            count += size(nextNode)\n        return count\n    below = size(child)\n    return [below, len(children) - below]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count nodes on each side\n    FUNCTION count a subtree:\n        Count its root once\n        Add the sizes returned by all its child subtrees\n        Return the total\n    Count the subtree below the removed edge\n    Return its size and the number of nodes outside it",
+        "python": "FUNCTION count nodes on each side\n    FUNCTION count a subtree:\n        Count its root once\n        Add the sizes returned by all its child subtrees\n        Return the total\n    Count the subtree below the removed edge\n    Return its size and the number of nodes outside it"
+      },
+      "walkthrough": "In [[1,2],[3],[],[]], remove the parent edge of child 1.\nIts child 3 has size 1.\nNode 1 has size 1 + 1 = 2.\nThe whole tree has 4 nodes, leaving 4 − 2 = 2 on the other side.\nReturn [2,2].",
+      "pythonWalkthrough": "In [[1,2],[3],[],[]], remove the parent edge of child 1.\nIts child 3 has size 1.\nNode 1 has size 1 + 1 = 2.\nThe whole tree has 4 nodes, leaving 4 − 2 = 2 on the other side.\nReturn [2,2].",
+      "explanation": "A tree has a unique path between each pair of nodes. Every path from the designated child to a node outside its subtree crosses the one edge being removed.",
+      "timeComplexity": "O(S)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "S": "number of nodes below the removed edge",
+        "H": "height of that subtree"
+      },
+      "example": "children = [[1, 2], [3], [], []]\nchild = 1\nOutput = [2, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ],
+        1
+      ],
+      "want": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [],
+          []
+        ],
+        3
+      ],
+      "want": [
+        1,
+        3
+      ]
+    }
+  ]
+}

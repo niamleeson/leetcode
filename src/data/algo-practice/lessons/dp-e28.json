@@ -1,0 +1,44 @@
+{
+  "descriptionMarkdown": "In the board exercise, replace the moves on one square with the retry rule. Recompute that square before the earlier squares that lead to it.\n\nOrdinary squares move forward one or two with equal probability. The retry square either stays put or moves one square, also equally likely.\n\n**Examples**\n\n```text\nfinish = 3\nretry = 2\nOutput = 3\n```\n\n```text\nfinish = 1\nretry = 0\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Allow a retry on the board",
+      "intuition": "At the special square a fair flip either retries there or advances exactly one square. Leaving it costs two flips on average, then its successor still needs finishing.",
+      "approach": "Price the retry square by its expected exit cost and apply the ordinary move rule to the other squares.",
+      "hints": [
+        "After the retry square finally releases you, where are you?"
+      ],
+      "code": "function solve(finish, retry) {\n    let expected = Array(finish + 2).fill(0);\n    for (let pos = finish - 1; pos > -1; pos--) {\n        if (pos === retry) {\n            expected[pos] = 2 + expected[pos + 1];\n        } else {\n            expected[pos] = 1 + ((expected[pos + 1] + expected[pos + 2]) / 2);\n        }\n    }\n    return expected[0];\n}",
+      "pythonCode": "def solve(finish, retry):\n    expected = [0] * (finish + 2)\n    for pos in range(finish - 1, -1, -1):\n        if pos == retry:\n            expected[pos] = 2 + expected[pos + 1]\n        else:\n            expected[pos] = 1 + (expected[pos + 1] + expected[pos + 2]) / 2\n    return expected[0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION price a board with one retry square\n    Give finished positions zero cost\n    For each earlier square in reverse order:\n        On the retry square, add two expected flips to the next square’s remaining cost\n        Else pay one flip plus the average of the two ordinary successors\n    Return the expectation at the start",
+        "python": "FUNCTION price a board with one retry square\n    Give finished positions zero cost\n    For each earlier square in reverse order:\n        On the retry square, add two expected flips to the next square’s remaining cost\n        Else pay one flip plus the average of the two ordinary successors\n    Return the expectation at the start"
+      },
+      "walkthrough": "Finish 3, retry on 2.\nSquare 2 costs 2 to advance to the finish.\nSquare 1 costs 1 + (2 + 0)/2 = 2.\nSquare 0 costs 1 + (2 + 2)/2 = 3.",
+      "pythonWalkthrough": "Finish 3, retry on 2.\nSquare 2 costs 2 to advance to the finish.\nSquare 1 costs 1 + (2 + 0)/2 = 2.\nSquare 0 costs 1 + (2 + 2)/2 = 3.",
+      "explanation": "Treating repeated attempts as a single expected exit cost restores the ordinary backward dependency.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of unfinished squares."
+      },
+      "example": "finish = 3\nretry = 2\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "want": 2
+    }
+  ]
+}

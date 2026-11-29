@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Using the interval scores you just calculated, return one sequence of left and right picks when both players play optimally.\n\nReturn one move per prize using \"left\" or \"right\". Either player chooses left when the two moves are equally good.\n\n**Examples**\n\n```text\nprizes = [1, 5, 2]\nOutput = [\"left\", \"left\", \"left\"]\n```\n\n```text\nprizes = [2, 5]\nOutput = [\"right\", \"left\"]\n```\n\n```text\nprizes = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Recover optimal moves",
+      "intuition": "A move belongs to an optimal play sequence if its guaranteed lead equals the best lead for that interval. The next interval then belongs to the other player.",
+      "approach": "Read the saved interval scores to follow optimal left or right decisions for both turns.",
+      "hints": [
+        "Which end reaches the same lead as the saved interval score?"
+      ],
+      "code": "function solve(prizes) {\n    const n = prizes.length;\n    const lead = Array.from({length: n}, () => Array(n).fill(0));\n    for (let i = 0; i < n; i++) lead[i][i] = prizes[i];\n    for (let size = 2; size <= n; size++) {\n        for (let i = 0; i + size <= n; i++) {\n            const j = i + size - 1;\n            const left = prizes[i] - lead[i + 1][j];\n            const right = prizes[j] - lead[i][j - 1];\n            lead[i][j] = Math.max(left, right);\n        }\n    }\n    const moves = [];\n    let i = 0, j = n - 1;\n    while (i <= j) {\n        if (i === j || prizes[i] - lead[i + 1][j] === lead[i][j]) {\n            moves.push(\"left\");\n            i++;\n        } else {\n            moves.push(\"right\");\n            j--;\n        }\n    }\n    return moves;\n}",
+      "pythonCode": "def solve(prizes):\n    n = len(prizes)\n    lead = [[0] * n for _ in range(n)]\n    for i, prize in enumerate(prizes):\n        lead[i][i] = prize\n    for size in range(2, n + 1):\n        for i in range(n - size + 1):\n            j = i + size - 1\n            left = prizes[i] - lead[i + 1][j]\n            right = prizes[j] - lead[i][j - 1]\n            lead[i][j] = max(left, right)\n    moves = []\n    i, j = 0, n - 1\n    while i <= j:\n        if i == j or prizes[i] - lead[i + 1][j] == lead[i][j]:\n            moves.append(\"left\")\n            i += 1\n        else:\n            moves.append(\"right\")\n            j -= 1\n    return moves",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recover optimal moves\n    For each single-prize interval, its whole value is the current player's lead\n    Visit successively longer intervals:\n        For each interval of this length:\n            For either end, subtract the opponent's best lead on the remaining interval from its prize\n            Save the larger lead\n    Starting with the whole row:\n        If taking left achieves its saved lead, record a left pick and remove that end\n        Otherwise record a right pick and remove that end\n        Give the remaining interval to the next player\n    Return the recorded picks, choosing left on a tie",
+        "python": "FUNCTION recover optimal moves\n    For each single-prize interval, its whole value is the current player's lead\n    Visit successively longer intervals:\n        For each interval of this length:\n            For either end, subtract the opponent's best lead on the remaining interval from its prize\n            Save the larger lead\n    Starting with the whole row:\n        If taking left achieves its saved lead, record a left pick and remove that end\n        Otherwise record a right pick and remove that end\n        Give the remaining interval to the next player\n    Return the recorded picks, choosing left on a tie"
+      },
+      "walkthrough": "For [1,5,2], single leads are 1,5,2.\nPair leads are 4 and 3; the full lead is −2 from either end.\nPick left on the tie (1).\nOn [5,2], left gives 3 and right gives −3; pick left (5).\nThe final 2 is the sole prize, labeled left.\nReturn [\"left\",\"left\",\"left\"].",
+      "pythonWalkthrough": "For [1,5,2], single leads are 1,5,2.\nPair leads are 4 and 3; the full lead is −2 from either end.\nPick left on the tie (1).\nOn [5,2], left gives 3 and right gives −3; pick left (5).\nThe final 2 is the sole prize, labeled left.\nReturn [\"left\",\"left\",\"left\"].",
+      "explanation": "Both players use the same best-lead rule once the interval and current perspective change.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N²)",
+      "variables": {
+        "N": "number of prizes"
+      },
+      "example": "prizes = [1, 5, 2]\nOutput = [\"left\", \"left\", \"left\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          5,
+          2
+        ]
+      ],
+      "want": [
+        "left",
+        "left",
+        "left"
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          5
+        ]
+      ],
+      "want": [
+        "right",
+        "left"
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

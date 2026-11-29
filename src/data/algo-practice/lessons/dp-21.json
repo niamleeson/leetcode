@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "A known continuation is [2, 1]. Put a one-step move in front of it and return [1, 2, 1].\n\n**Examples**\n\n```text\nfirst = 1\ncontinuation = [2, 1]\nOutput = [1, 2, 1]\n```\n\n```text\nfirst = 2\ncontinuation = []\nOutput = [2]\n```",
+  "solutions": [
+    {
+      "title": "Attach a first move",
+      "intuition": "A completed route has a first move followed by all moves still needed afterward. Their order determines the route.",
+      "approach": "Create a new route starting with the first move and copy the continuation behind it.",
+      "hints": [
+        "Does a first move belong before or after the supplied continuation?"
+      ],
+      "code": "function solve(first, continuation) {\n    return [first, ...continuation];\n}",
+      "pythonCode": "def solve(first, continuation):\n    return [first] + continuation",
+      "englishPseudocode": {
+        "javascript": "FUNCTION attach a first move\n    Place the new first move at the front\n    Copy the remaining moves after it in their original order\n    Return the extended route",
+        "python": "FUNCTION attach a first move\n    Place the new first move at the front\n    Copy the remaining moves after it in their original order\n    Return the extended route"
+      },
+      "walkthrough": "Start the new route with 1.\nCopy 2 from [2, 1], then copy 1.\nReturn [1, 2, 1].",
+      "pythonWalkthrough": "Start the new route with 1.\nCopy 2 from [2, 1], then copy 1.\nReturn [1, 2, 1].",
+      "explanation": "The supplied continuation stays in travel order and can still be used elsewhere.",
+      "timeComplexity": "O(L + 1)",
+      "spaceComplexity": "O(L + 1)",
+      "variables": {
+        "L": "Number of moves in the continuation. Space includes the returned route."
+      },
+      "example": "first = 1\ncontinuation = [2, 1]\nOutput = [1, 2, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        [
+          2,
+          1
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        2,
+        []
+      ],
+      "want": [
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "One type costs 2 dollars and gives 3 items, but only two copies exist. Find the best total at 6 dollars by trying zero, one, or two copies.\n\n**Examples**\n\n```text\nprice = 2\nvalue = 3\nstock = 2\nbudget = 6\nOutput = 6\n```\n\n```text\nprice = 2\nvalue = 3\nstock = 2\nbudget = 3\nOutput = 3\n```\n\n```text\nprice = 2\nvalue = 3\nstock = 0\nbudget = 5\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Allow two copies",
+      "intuition": "A quantity must satisfy the stock limit as well as the budget. Enumerate the affordable counts up to the number of physical copies.",
+      "approach": "Try quantities only while the stock and budget both allow them.",
+      "hints": [
+        "Which limit prevents a third copy when funds would cover it?"
+      ],
+      "code": "function solve(price, value, stock, budget) {\n    let best = 0;\n    for (let count = 0; count <= stock; count++) {\n        if (count * price > budget) {\n            break;\n        }\n        best = Math.max(best, count * value);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(price, value, stock, budget):\n    best = 0\n    for count in range(stock + 1):\n        if count * price > budget:\n            break\n        best = max(best, count * value)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION allow two copies\n    Start with zero value from buying nothing\n    Try each quantity up to the available stock\n        Stop if its price exceeds the budget\n        Otherwise keep its total value when larger\n    Return the best affordable value",
+        "python": "FUNCTION allow two copies\n    Start with zero value from buying nothing\n    Try each quantity up to the available stock\n        Stop if its price exceeds the budget\n        Otherwise keep its total value when larger\n    Return the best affordable value"
+      },
+      "walkthrough": "Two copies in stock, each price 2 and value 3; budget 6.\nZero copies cost 0 and earn 0. One costs 2 and earns 3. Two cost 4 and earn 6.\nThe stock runs out before a third purchase. Return 6.",
+      "pythonWalkthrough": "Two copies in stock, each price 2 and value 3; budget 6.\nZero copies cost 0 and earn 0. One costs 2 and earns 3. Two cost 4 and earn 6.\nThe stock runs out before a third purchase. Return 6.",
+      "explanation": "Each tested quantity uses the sole type, so exhausting the affordable quantities covers every legal selection.",
+      "timeComplexity": "O(S + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "S": "Number of available copies. This is the maximum number of purchase counts to check."
+      },
+      "example": "price = 2\nvalue = 3\nstock = 2\nbudget = 6\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        3,
+        2,
+        6
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        2,
+        3,
+        0,
+        5
+      ],
+      "want": 0
+    }
+  ]
+}

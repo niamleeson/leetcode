@@ -1,0 +1,72 @@
+{
+  "descriptionMarkdown": "Given a directed graph with no cycles and one destination, return each node's route count using memoized DFS. An unrelated dead end has zero routes.\n\nroads is a directed acyclic adjacency list. Stop a route immediately upon reaching end. Return counts indexed by node number.\n\n**Examples**\n\n```text\nroads = [[1, 2], [3], [3], []]\nend = 3\nOutput = [2, 1, 1, 1]\n```\n\n```text\nroads = [[1], [], []]\nend = 1\nOutput = [1, 1, 0]\n```",
+  "solutions": [
+    {
+      "title": "Count routes from every stop",
+      "intuition": "Once a traveler reaches a given node, the number of ways to finish depends only on that node. A saved zero for a dead end is a valid answer too.",
+      "approach": "Save each stop’s route count after exploring its outgoing neighbors.",
+      "hints": [
+        "Store zero as an answer for an unrelated dead end."
+      ],
+      "code": "function solve(roads, end) {\n    const count = Array(roads.length).fill(null);\n    function visit(node) {\n        if (count[node] !== null) return count[node];\n        let total = 0;\n        if (node === end) {\n            total = 1;\n        } else {\n            for (const child of roads[node]) total += visit(child);\n        }\n        count[node] = total;\n        return total;\n    }\n    for (let node = 0; node < roads.length; node++) visit(node);\n    return count;\n}",
+      "pythonCode": "def solve(roads, end):\n    count = [None] * len(roads)\n    def visit(node):\n        if count[node] is not None:\n            return count[node]\n        if node == end:\n            total = 1\n        else:\n            total = sum(visit(child) for child in roads[node])\n        count[node] = total\n        return total\n    for node in range(len(roads)):\n        visit(node)\n    return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count routes from every stop\n    Begin with every node’s answer unknown\n    FUNCTION count routes from one node:\n        If an answer is saved here, reuse it\n        At the destination count the empty route once\n        Else sum the counts of every outgoing neighbor, starting from zero\n        Save and return the count\n    Request the count for each node and return the answers in node order",
+        "python": "FUNCTION count routes from every stop\n    Begin with every node’s answer unknown\n    FUNCTION count routes from one node:\n        If an answer is saved here, reuse it\n        At the destination count the empty route once\n        Else sum the counts of every outgoing neighbor, starting from zero\n        Save and return the count\n    Request the count for each node and return the answers in node order"
+      },
+      "walkthrough": "For the diamond, ask for 0.\nFollow 1 to 3: save 3→1 route, then 1→1.\nFollow 2 to 3: reuse 3’s count of 1 and save 2→1.\nSave 0→2.\nAll remaining node requests read saved answers.\nReturn [2,1,1,1].",
+      "pythonWalkthrough": "For the diamond, ask for 0.\nFollow 1 to 3: save 3→1 route, then 1→1.\nFollow 2 to 3: reuse 3’s count of 1 and save 2→1.\nSave 0→2.\nAll remaining node requests read saved answers.\nReturn [2,1,1,1].",
+      "explanation": "Shared suffix routes contribute to every incoming route even though their count is computed only once.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of nodes",
+        "E": "number of directed edges"
+      },
+      "example": "roads = [[1, 2], [3], [3], []]\nend = 3\nOutput = [2, 1, 1, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          []
+        ],
+        3
+      ],
+      "want": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        1
+      ],
+      "want": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

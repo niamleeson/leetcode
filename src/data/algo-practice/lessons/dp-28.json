@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "For a target of 3, compare a first jump of two with a first jump of three. Identify which branch supplies a usable jump count.\n\n**Examples**\n\n```text\ndistance = 3\nOutput = [null, 1]\n```\n\n```text\ndistance = 4\nOutput = [2, null]\n```\n\n```text\ndistance = 1\nOutput = [null, null]\n```",
+  "solutions": [
+    {
+      "title": "Recognize an impossible minimum",
+      "intuition": "An impossible branch has no jump count. Zero means that a legal route has already finished. Return the counts after starting with 2 and with 3, including the first move; null marks impossibility.",
+      "approach": "Evaluate each proposed first jump separately and keep a missing value when it cannot finish.",
+      "hints": [
+        "Should a dead end get the same numerical cost as being finished?"
+      ],
+      "code": "function solve(distance) {\n    function fewest(left) {\n        if (left === 0) {\n            return 0;\n        }\n        let best = null;\n        for (const jump of [2, 3]) {\n            if (jump <= left) {\n                const rest = fewest(left - jump);\n                if (rest !== null) {\n                    if (best === null || rest + 1 < best) {\n                        best = rest + 1;\n                    }\n                }\n            }\n        }\n        return best;\n    }\n    const branches = [];\n    for (const first of [2, 3]) {\n        let cost = null;\n        if (first <= distance) {\n            let rest = fewest(distance - first);\n            if (rest !== null) {\n                cost = 1 + rest;\n            }\n        }\n        branches.push(cost);\n    }\n    return branches;\n}",
+      "pythonCode": "def solve(distance):\n    def fewest(left):\n        if left == 0:\n            return 0\n        best = None\n        for jump in [2, 3]:\n            if jump <= left:\n                rest = fewest(left - jump)\n                if rest is not None:\n                    if best is None or rest + 1 < best:\n                        best = rest + 1\n        return best\n\n    branches = []\n    for first in [2, 3]:\n        cost = None\n        if first <= distance:\n            rest = fewest(distance - first)\n            if rest is not None:\n                cost = 1 + rest\n        branches.append(cost)\n    return branches",
+      "englishPseudocode": {
+        "javascript": "FUNCTION recognize an impossible minimum\n    FUNCTION find a usable minimum from here\n        If at the target, return zero more jumps\n        For each jump that fits:\n            If its continuation finishes, compare its cost plus one with the best found\n        Return the best cost, or no answer if no branch succeeds\n    For each possible first move:\n        Record its full cost when it fits and finishes\n        Otherwise record no answer\n    Return the two branch costs",
+        "python": "FUNCTION recognize an impossible minimum\n    FUNCTION find a usable minimum from here\n        If at the target, return zero more jumps\n        For each jump that fits:\n            If its continuation finishes, compare its cost plus one with the best found\n        Return the best cost, or no answer if no branch succeeds\n    For each possible first move:\n        Record its full cost when it fits and finishes\n        Otherwise record no answer\n    Return the two branch costs"
+      },
+      "walkthrough": "For target 3, first jumping 2 leaves 1. Neither jump fits, so this branch has no answer.\nFirst jumping 3 leaves 0. It needs zero extra jumps, so its full cost is 1.\nReturn [null, 1].",
+      "pythonWalkthrough": "For target 3, first jumping 2 leaves 1. Neither jump fits, so this branch has no answer.\nFirst jumping 3 leaves 0. It needs zero extra jumps, so its full cost is 1.\nReturn [null, 1].",
+      "explanation": "Keeping the two branch costs visible explains why an impossible route must never win a minimum comparison.",
+      "timeComplexity": "O(2^N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Target distance."
+      },
+      "example": "distance = 3\nOutput = [null, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3
+      ],
+      "want": [
+        null,
+        1
+      ]
+    },
+    {
+      "args": [
+        4
+      ],
+      "want": [
+        2,
+        null
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": [
+        null,
+        null
+      ]
+    }
+  ]
+}

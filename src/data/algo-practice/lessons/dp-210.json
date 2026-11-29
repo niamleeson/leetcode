@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "Move right or down through a grid of nonnegative tolls, paying for every visited cell including the first and last. Find the cheapest trip when one cell's toll may be waived.\n\ngrid is a nonempty rectangular array of nonnegative tolls. Include the first and last toll, and permit at most one waiver.\n\n**Examples**\n\n```text\ngrid = [[1, 4], [2, 1]]\nOutput = 2\n```\n\n```text\ngrid = [[7]]\nOutput = 0\n```\n\n```text\ngrid = [[0, 5, 1]]\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Trail with a free pass",
+      "intuition": "The cheapest arrival can differ depending on whether the pass remains available. Paying preserves its status, while waiving today’s toll consumes a previously unused pass.",
+      "approach": "Track separate minimum costs for a still-available pass and a pass already used.",
+      "hints": [
+        "Try reaching the same cell with the pass used and with it unused."
+      ],
+      "code": "function solve(grid) {\n    const rows = grid.length, cols = grid[0].length;\n    const unused = Array.from({length: rows}, () => Array(cols).fill(Infinity));\n    const used = Array.from({length: rows}, () => Array(cols).fill(Infinity));\n    unused[0][0] = grid[0][0];\n    used[0][0] = 0;\n    for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n            if (r === 0 && c === 0) continue;\n            let beforeUnused = Infinity, beforeUsed = Infinity;\n            if (r > 0) {\n                beforeUnused = unused[r - 1][c];\n                beforeUsed = used[r - 1][c];\n            }\n            if (c > 0) {\n                beforeUnused = Math.min(beforeUnused, unused[r][c - 1]);\n                beforeUsed = Math.min(beforeUsed, used[r][c - 1]);\n            }\n            unused[r][c] = beforeUnused + grid[r][c];\n            used[r][c] = Math.min(beforeUsed + grid[r][c], beforeUnused);\n        }\n    }\n    return Math.min(used[rows - 1][cols - 1], unused[rows - 1][cols - 1]);\n}",
+      "pythonCode": "def solve(grid):\n    rows, cols = len(grid), len(grid[0])\n    unused = [[float('inf')] * cols for _ in range(rows)]\n    used = [[float('inf')] * cols for _ in range(rows)]\n    unused[0][0], used[0][0] = grid[0][0], 0\n    for r in range(rows):\n        for c in range(cols):\n            if r == 0 and c == 0:\n                continue\n            beforeUnused = beforeUsed = float('inf')\n            if r > 0:\n                beforeUnused = unused[r - 1][c]\n                beforeUsed = used[r - 1][c]\n            if c > 0:\n                beforeUnused = min(beforeUnused, unused[r][c - 1])\n                beforeUsed = min(beforeUsed, used[r][c - 1])\n            unused[r][c] = beforeUnused + grid[r][c]\n            used[r][c] = min(beforeUsed + grid[r][c], beforeUnused)\n    return min(used[-1][-1], unused[-1][-1])",
+      "englishPseudocode": {
+        "javascript": "FUNCTION trail with a free pass\n    At the start, pay its toll to keep the pass or waive it and pay zero\n    For each remaining cell in row order:\n        Read the cheapest incoming unused and used costs from above and the left\n        To finish unused, pay today's toll from the unused incoming cost\n        To finish used, choose between paying after earlier use or waiving this toll from an unused arrival\n    Return the cheaper of the two destination costs",
+        "python": "FUNCTION trail with a free pass\n    At the start, pay its toll to keep the pass or waive it and pay zero\n    For each remaining cell in row order:\n        Read the cheapest incoming unused and used costs from above and the left\n        To finish unused, pay today's toll from the unused incoming cost\n        To finish used, choose between paying after earlier use or waiving this toll from an unused arrival\n    Return the cheaper of the two destination costs"
+      },
+      "walkthrough": "Grid [[1,4],[2,1]].\nKeep pairs [pass unused, pass used].\nStart 1 → [1,0].\nUpper-right 4 → [5,1], waiving 4.\nLower-left 2 → [3,1], waiving 2.\nAt the destination the cheapest incoming unused cost is 3, and used is 1.\nPaying gives [4,2], while waiving here would cost 3.\nReturn 2.",
+      "pythonWalkthrough": "Grid [[1,4],[2,1]].\nKeep pairs [pass unused, pass used].\nStart 1 → [1,0].\nUpper-right 4 → [5,1], waiving 4.\nLower-left 2 → [3,1], waiving 2.\nAt the destination the cheapest incoming unused cost is 3, and used is 1.\nPaying gives [4,2], while waiving here would cost 3.\nReturn 2.",
+      "explanation": "Arriving at the same cell with a pass left can beat a cheaper arrival that has already spent it.",
+      "timeComplexity": "O(R × C)",
+      "spaceComplexity": "O(R × C)",
+      "variables": {
+        "R": "number of rows",
+        "C": "number of columns"
+      },
+      "example": "grid = [[1, 4], [2, 1]]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          [
+            7
+          ]
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            5,
+            1
+          ]
+        ]
+      ],
+      "want": 1
+    }
+  ]
+}

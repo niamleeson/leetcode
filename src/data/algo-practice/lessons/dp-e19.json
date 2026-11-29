@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Compare 007 and 107 when counting zero digits in the usual spelling of each number. Identify when the number has started.\n\nThe padded spelling contains at least one decimal digit. The spelling of zero itself has one zero.\n\n**Examples**\n\n```text\npadded = \"007\"\nOutput = 0\n```\n\n```text\npadded = \"107\"\nOutput = 1\n```\n\n```text\npadded = \"000\"\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Recognize a leading zero",
+      "intuition": "A zero counts only after the number starts, except that the number zero itself is spelled with one zero.",
+      "approach": "Begin counting zero digits at the first nonzero digit and handle the spelling of zero separately.",
+      "hints": [
+        "Where would you begin writing the number in ordinary decimal notation?"
+      ],
+      "code": "function solve(padded) {\n    let started = false;\n    let zeros = 0;\n    for (const digit of padded) {\n        if (digit !== \"0\") {\n            started = true;\n        }\n        if (started && (digit === \"0\")) {\n            zeros += 1;\n        }\n    }\n    return (started ? zeros : 1);\n}",
+      "pythonCode": "def solve(padded):\n    started = False\n    zeros = 0\n    for digit in padded:\n        if digit != \"0\":\n            started = True\n        if started and digit == \"0\":\n            zeros += 1\n    return zeros if started else 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count zeros in ordinary spelling\n    Ignore zero padding before the first nonzero digit\n    After the number starts, count every zero\n    If it never starts, return one for the spelling of zero\n    Otherwise return the count",
+        "python": "FUNCTION count zeros in ordinary spelling\n    Ignore zero padding before the first nonzero digit\n    After the number starts, count every zero\n    If it never starts, return one for the spelling of zero\n    Otherwise return the count"
+      },
+      "walkthrough": "In 007, the two leading zeros occur before the number starts.\nReading 7 starts it.\nNo later zeros occur, so return 0.",
+      "pythonWalkthrough": "In 007, the two leading zeros occur before the number starts.\nReading 7 starts it.\nNo later zeros occur, so return 0.",
+      "explanation": "A zero between real digits survives even though identical padding digits were ignored at the beginning.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "Length of the padded input string."
+      },
+      "example": "padded = \"007\"\nOutput = 0"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "007"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "107"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "000"
+      ],
+      "want": 1
+    }
+  ]
+}

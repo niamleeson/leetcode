@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "From position zero you may advance 1, 3, or 4 positions. Some positions are broken. Return the number of move sequences that land exactly on the target without landing on a broken position.\n\ntarget is a nonnegative position. broken lists unusable positions. A broken starting point permits zero routes.\n\n**Examples**\n\n```text\ntarget = 5\nbroken = [2]\nOutput = 4\n```\n\n```text\ntarget = 0\nbroken = []\nOutput = 1\n```\n\n```text\ntarget = 3\nbroken = [3]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Broken keypad",
+      "intuition": "Look at the final jump of a successful sequence. Its previous position is fixed by the jump length, and a broken landing contributes zero successful sequences.",
+      "approach": "Count legal arrivals from each of the permitted predecessor positions.",
+      "hints": [
+        "Name the possible starting position for each kind of final jump."
+      ],
+      "code": "function solve(target, broken) {\n    const blocked = new Set(broken);\n    const ways = Array(target + 1).fill(0);\n    ways[0] = blocked.has(0) ? 0 : 1;\n    for (let pos = 1; pos <= target; pos++) {\n        if (blocked.has(pos)) continue;\n        for (const jump of [1, 3, 4]) {\n            if (jump <= pos) ways[pos] += ways[pos - jump];\n        }\n    }\n    return ways[target];\n}",
+      "pythonCode": "def solve(target, broken):\n    blocked = set(broken)\n    ways = [0] * (target + 1)\n    ways[0] = 0 if 0 in blocked else 1\n    for pos in range(1, target + 1):\n        if pos in blocked:\n            continue\n        for jump in (1, 3, 4):\n            if jump <= pos:\n                ways[pos] += ways[pos - jump]\n    return ways[target]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION broken keypad\n    Count one empty route at a usable start and zero at a blocked start\n    For each position up to the target:\n        Leave its count at zero when it is broken\n        Otherwise add the known counts for the positions one, three, or four places behind it, when present\n    Return the target count",
+        "python": "FUNCTION broken keypad\n    Count one empty route at a usable start and zero at a blocked start\n    For each position up to the target:\n        Leave its count at zero when it is broken\n        Otherwise add the known counts for the positions one, three, or four places behind it, when present\n    Return the target count"
+      },
+      "walkthrough": "Target 5, broken position 2.\nPosition 0 starts at 1 route.\nPosition 1 reads 0 for 1 route.\nPosition 2 is blocked → 0.\nPosition 3 reads positions 2 and 0 → 0+1=1.\nPosition 4 reads 3,1,0 → 1+1+1=3.\nPosition 5 reads 4,2,1 → 3+0+1=4.\nReturn 4.",
+      "pythonWalkthrough": "Target 5, broken position 2.\nPosition 0 starts at 1 route.\nPosition 1 reads 0 for 1 route.\nPosition 2 is blocked → 0.\nPosition 3 reads positions 2 and 0 → 0+1=1.\nPosition 4 reads 3,1,0 → 1+1+1=3.\nPosition 5 reads 4,2,1 → 3+0+1=4.\nReturn 4.",
+      "explanation": "A blocked landing contributes zero routes, while the starting position supplies one empty prefix.",
+      "timeComplexity": "O(N + B)",
+      "spaceComplexity": "O(N + B)",
+      "variables": {
+        "N": "target position",
+        "B": "number of broken positions supplied"
+      },
+      "example": "target = 5\nbroken = [2]\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        [
+          2
+        ]
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        0,
+        []
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3,
+        [
+          3
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

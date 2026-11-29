@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Use those suffixes for smaller calls. Return whether a word can be fully split using the supplied dictionary.\n\nThe dictionary contains distinct nonempty words and each can be reused.\n\n**Examples**\n\n```text\ntext = \"aaa\"\nwords = [\"aa\", \"a\"]\nOutput = true\n```\n\n```text\ntext = \"cat\"\nwords = [\"ca\", \"b\"]\nOutput = false\n```\n\n```text\ntext = \"\"\nwords = [\"cat\"]\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Try every legal first word",
+      "intuition": "Choose a matching first word and let the recursive call split everything after it. One branch reaching the end proves the full split. Use distinct nonempty dictionary words.",
+      "approach": "Try each word at the current start, recursively checking only the suffix after an exact match.",
+      "hints": [
+        "If a matching word leads to a dead end, is there another word to try?"
+      ],
+      "code": "function solve(text, words) {\n    function can(start) {\n        if (start === text.length) {\n            return true;\n        }\n        for (const word of words) {\n            if (text.startsWith(word, start) && can(start + word.length)) {\n                return true;\n            }\n        }\n        return false;\n    }\n    return can(0);\n}",
+      "pythonCode": "def solve(text, words):\n    def can(start):\n        if start == len(text):\n            return True\n        for word in words:\n            if text.startswith(word, start) and can(start + len(word)):\n                return True\n        return False\n\n    return can(0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide whether words can cover the text\n    FUNCTION check the remaining suffix\n        If no letters remain, return true\n        For each dictionary word matching the current start:\n            If the rest of the text can be split, return true\n        After every choice fails, return false\n    Check the suffix beginning at the first letter",
+        "python": "FUNCTION decide whether words can cover the text\n    FUNCTION check the remaining suffix\n        If no letters remain, return true\n        For each dictionary word matching the current start:\n            If the rest of the text can be split, return true\n        After every choice fails, return false\n    Check the suffix beginning at the first letter"
+      },
+      "walkthrough": "1. For aaa with [aa,a], try aa at position 0, leaving position 2.\n2. At position 2 the remaining a is too short for aa. The word a fits.\n3. The next position is 3, the end. Return true through both calls.",
+      "pythonWalkthrough": "1. For aaa with [aa,a], try aa at position 0, leaving position 2.\n2. At position 2 the remaining a is too short for aa. The word a fits.\n3. The next position is 3, the end. Return true through both calls.",
+      "explanation": "Success needs one complete chain of matching words. If a choice fails downstream, the caller can still test the next first word.",
+      "timeComplexity": "O(2^N × K × L)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Length of the text.",
+        "K": "Number of distinct nonempty dictionary words.",
+        "L": "Maximum dictionary word length."
+      },
+      "example": "text = \"aaa\"\nwords = [\"aa\", \"a\"]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aaa",
+        [
+          "aa",
+          "a"
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "cat",
+        [
+          "ca",
+          "b"
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "",
+        [
+          "cat"
+        ]
+      ],
+      "want": true
+    }
+  ]
+}

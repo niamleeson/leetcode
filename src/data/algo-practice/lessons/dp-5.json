@@ -1,0 +1,40 @@
+{
+  "descriptionMarkdown": "Have the zero case return 0. Its caller adds 1 and returns the answer. Check the value the caller receives.\n\n**Examples**\n\n```text\namount = 1\nOutput = 1\n```\n\n```text\namount = 3\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Use one returned value",
+      "intuition": "A return value travels back to the caller, where it can contribute to a larger answer.",
+      "approach": "Call a helper that returns the empty sum, then add the caller’s contribution.",
+      "hints": [
+        "Which number comes back from the smaller call?"
+      ],
+      "code": "function solve(amount) {\n    function zero() {\n        return 0;\n    }\n    const smaller = zero();\n    return smaller + amount;\n}",
+      "pythonCode": "def solve(amount):\n    def zero():\n        return 0\n    smaller = zero()\n    return smaller + amount",
+      "englishPseudocode": {
+        "javascript": "FUNCTION use one returned value\n    FUNCTION solve the empty sum\n        Return zero\n    Ask for the empty sum\n    Add the supplied amount and return the new sum",
+        "python": "FUNCTION use one returned value\n    FUNCTION solve the empty sum\n        Return zero\n    Ask for the empty sum\n    Add the supplied amount and return the new sum"
+      },
+      "walkthrough": "The caller wants to add 1.\nThe smaller function returns 0.\nThe caller adds 1 to 0 and returns 1.",
+      "pythonWalkthrough": "The caller wants to add 1.\nThe smaller function returns 0.\nThe caller adds 1 to 0 and returns 1.",
+      "explanation": "The larger answer can use a smaller answer even when the helper itself prints nothing.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "amount = 1\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3
+      ],
+      "want": 3
+    }
+  ]
+}

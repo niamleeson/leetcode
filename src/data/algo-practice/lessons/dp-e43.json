@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Pass counts from one column's patterns to the next. Count the tilings ending with no domino extending past a two-by-four board.\n\nThe board has two rows and width columns, with nonnegative small integer width. Count complete tilings using 2-by-1 dominoes.\n\n**Examples**\n\n```text\nwidth = 4\nOutput = 5\n```\n\n```text\nwidth = 1\nOutput = 1\n```\n\n```text\nwidth = 0\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count whole-board tilings",
+      "intuition": "The next column only needs to know which of its cells are already occupied. A complete board must end with no domino extending past its last column.",
+      "approach": "Start with one empty arrival. For each column distribute the four counts according to the incoming-to-outgoing pattern table and replace the old row.",
+      "hints": [
+        "Which final pattern guarantees every domino fits inside the board?"
+      ],
+      "code": "function solve(width) {\n    // Patterns: 0 empty, 1 top occupied, 2 bottom occupied, 3 both occupied.\n    const transitions = [[0, 3], [2], [1], [0]];\n    let counts = [1, 0, 0, 0];\n    for (let col = 0; col < width; col++) {\n        const next = [0, 0, 0, 0];\n        for (let arrival = 0; arrival < 4; arrival++) {\n            for (const outgoing of transitions[arrival]) {\n                next[outgoing] += counts[arrival];\n            }\n        }\n        counts = next;\n    }\n    return counts[0];\n}",
+      "pythonCode": "def solve(width):\n    # Patterns: 0 empty, 1 top occupied, 2 bottom occupied, 3 both occupied.\n    transitions = [[0, 3], [2], [1], [0]]\n    counts = [1, 0, 0, 0]\n    for col in range(width):\n        nextCounts = [0, 0, 0, 0]\n        for arrival in range(4):\n            for outgoing in transitions[arrival]:\n                nextCounts[outgoing] += counts[arrival]\n        counts = nextCounts\n    return counts[0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count whole-board tilings\n    Start with one way to arrive at the first column with neither cell occupied\n    For every column:\n        Start its outgoing counts at zero\n        For each arrival pattern:\n            Add its count to each outgoing pattern reachable by covering this column\n        Pass those counts to the next column\n    Return the final count with both cells free past the board",
+        "python": "FUNCTION count whole-board tilings\n    Start with one way to arrive at the first column with neither cell occupied\n    For every column:\n        Start its outgoing counts at zero\n        For each arrival pattern:\n            Add its count to each outgoing pattern reachable by covering this column\n        Pass those counts to the next column\n    Return the final count with both cells free past the board"
+      },
+      "walkthrough": "Width 4.\nWrite [empty, top, bottom, both].\nBegin [1,0,0,0].\nColumn 1 can finish empty or fill both ahead → [1,0,0,1].\nColumn 2: empty ends empty or both; both ends empty → [2,0,0,1].\nColumn 3 → [3,0,0,2].\nColumn 4 → [5,0,0,3].\nOnly 5 leave no domino outside.\nReturn 5.",
+      "pythonWalkthrough": "Width 4.\nWrite [empty, top, bottom, both].\nBegin [1,0,0,0].\nColumn 1 can finish empty or fill both ahead → [1,0,0,1].\nColumn 2: empty ends empty or both; both ends empty → [2,0,0,1].\nColumn 3 → [3,0,0,2].\nColumn 4 → [5,0,0,3].\nOnly 5 leave no domino outside.\nReturn 5.",
+      "explanation": "A horizontal domino may cross into a real next column. After the final column, only the empty outgoing pattern represents a complete tiling; the other counts include dominoes extending beyond the board.",
+      "timeComplexity": "O(W)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "W": "board width"
+      },
+      "example": "width = 4\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 1
+    }
+  ]
+}

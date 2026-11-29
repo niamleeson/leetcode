@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "One child may receive zero, one or two candies. Given counts for the previous children, add the entries that can make a target of three candies.\n\nThe previous row contains an entry for every amount through target.\n\n**Examples**\n\n```text\nprevious = [2, 5, 3, 4]\ntarget = 3\nlimit = 2\nOutput = 12\n```\n\n```text\nprevious = [1, 1]\ntarget = 0\nlimit = 2\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count choices with one limit",
+      "intuition": "Choosing how many candies the new child receives uniquely fixes how many the previous children must receive.",
+      "approach": "For each allowed share for this child, add the previous count for the amount still needed.",
+      "hints": [
+        "What amount must the older children receive if the new child gets two?"
+      ],
+      "code": "function solve(previous, target, limit) {\n    let ways = 0;\n    for (let give = 0; give < Math.min(target, limit) + 1; give++) {\n        ways += previous[target - give];\n    }\n    return ways;\n}",
+      "pythonCode": "def solve(previous, target, limit):\n    ways = 0\n    for give in range(min(target, limit) + 1):\n        ways += previous[target - give]\n    return ways",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count distributions for one target\n    Try each affordable share from zero up to the child’s limit\n        Add the known ways for the previous children to supply the remainder\n    Return the sum",
+        "python": "FUNCTION count distributions for one target\n    Try each affordable share from zero up to the child’s limit\n        Add the known ways for the previous children to supply the remainder\n    Return the sum"
+      },
+      "walkthrough": "Target 3 with limit 2.\nGive zero: previous[3] contributes 4.\nGive one: previous[2] contributes 3.\nGive two: previous[1] contributes 5.\nReturn 12.",
+      "pythonWalkthrough": "Target 3 with limit 2.\nGive zero: previous[3] contributes 4.\nGive one: previous[2] contributes 3.\nGive two: previous[1] contributes 5.\nReturn 12.",
+      "explanation": "Every distribution has one definite share for the new child. Those shares divide the possibilities into disjoint groups.",
+      "timeComplexity": "O(K + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "Smaller of the target and child limit."
+      },
+      "example": "previous = [2, 5, 3, 4]\ntarget = 3\nlimit = 2\nOutput = 12"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          3,
+          4
+        ],
+        3,
+        2
+      ],
+      "want": 12
+    },
+    {
+      "args": [
+        [
+          1,
+          1
+        ],
+        0,
+        2
+      ],
+      "want": 1
+    }
+  ]
+}

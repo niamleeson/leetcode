@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "You may take from at most one of two adjacent houses holding [4, 5]. Return 5.\n\n**Examples**\n\n```text\nfirst = 4\nsecond = 5\nOutput = 5\n```\n\n```text\nfirst = 7\nsecond = 2\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Choose from two houses",
+      "intuition": "The two houses share an edge, so either single nonnegative value is legal and taking both is forbidden.",
+      "approach": "Compare the two legal one-house choices.",
+      "hints": [
+        "Which selections obey the neighboring-house rule?"
+      ],
+      "code": "function solve(first, second) {\n    return Math.max(first, second);\n}",
+      "pythonCode": "def solve(first, second):\n    return max(first, second)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose from two houses\n    Compare the values of the two houses\n    Return the larger legal total",
+        "python": "FUNCTION choose from two houses\n    Compare the values of the two houses\n    Return the larger legal total"
+      },
+      "walkthrough": "The first house offers 4.\nThe second offers 5.\nTaking both is illegal. Return 5.",
+      "pythonWalkthrough": "The first house offers 4.\nThe second offers 5.\nTaking both is illegal. Return 5.",
+      "explanation": "With nonnegative values, skipping both cannot improve the best legal single-house choice.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = 4\nsecond = 5\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        5
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        7,
+        2
+      ],
+      "want": 7
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Put two distinct 2-dollar offers before C. With 4 dollars, buying either one and skipping the other reaches C with the same 2 dollars left.\n\n**Examples**\n\n```text\nfirst_price = 2\nsecond_price = 2\nbudget = 4\nOutput = [[2, 2], [2, 2]]\n```\n\n```text\nfirst_price = 2\nsecond_price = 3\nbudget = 4\nOutput = [[2, 2], [2, 1]]\n```",
+  "solutions": [
+    {
+      "title": "Find a repeated shopper state",
+      "intuition": "Compare two histories where both first offers individually fit: buy only the first, or buy only the second. Both now face the third offer at index 2. Identify the future state of each shopper.",
+      "approach": "Compare the next index and the remaining dollars after each history.",
+      "hints": [
+        "Which details about the purchases already made can affect future choices?"
+      ],
+      "code": "function solve(firstPrice, secondPrice, budget) {\n    const leftAfterFirst = budget - firstPrice;\n    const leftAfterSecond = budget - secondPrice;\n    return [[2, leftAfterFirst], [2, leftAfterSecond]];\n}",
+      "pythonCode": "def solve(first_price, second_price, budget):\n    left_after_first = budget - first_price\n    left_after_second = budget - second_price\n    return [[2, left_after_first], [2, left_after_second]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a repeated shopper state\n    After buying only the first offer, record the third offer and the money left\n    After buying only the second offer, record the third offer and the money left\n    Return the two states for comparison",
+        "python": "FUNCTION find a repeated shopper state\n    After buying only the first offer, record the third offer and the money left\n    After buying only the second offer, record the third offer and the money left\n    Return the two states for comparison"
+      },
+      "walkthrough": "Start with 4 dollars.\nBuy the first 2-dollar offer and skip the second. The next offer has index 2 and the budget is 2.\nSkip the first and buy the second for 2. The same third offer and 2 dollars remain.\nReturn [[2, 2], [2, 2]].",
+      "pythonWalkthrough": "Start with 4 dollars.\nBuy the first 2-dollar offer and skip the second. The next offer has index 2 and the budget is 2.\nSkip the first and buy the second for 2. The same third offer and 2 dollars remain.\nReturn [[2, 2], [2, 2]].",
+      "explanation": "If both coordinates agree, the future reward from that point is the same even if the shopper already earned different rewards.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first_price = 2\nsecond_price = 2\nbudget = 4\nOutput = [[2, 2], [2, 2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2,
+        4
+      ],
+      "want": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        2,
+        3,
+        4
+      ],
+      "want": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

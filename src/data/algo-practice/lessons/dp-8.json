@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Allow only one-stair moves. Use the count for zero stairs to return the count for one stair.\n\n**Examples**\n\n```text\nremaining = 1\nOutput = 1\n```\n\n```text\nremaining = 0\nOutput = 1\n```\n\n```text\nremaining = 2\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count a single possible move",
+      "intuition": "When at most one one-stair move is available, its only continuation must already be at the destination. Inputs are nonnegative distances.",
+      "approach": "When a move is needed, take one step and test whether it finishes.",
+      "hints": [
+        "Where must the single allowed step land?"
+      ],
+      "code": "function solve(remaining) {\n    function finish(distance) {\n        if (distance === 0) {\n            return 1;\n        }\n        return 0;\n    }\n    if (remaining === 0) {\n        return finish(0);\n    }\n    return finish(remaining - 1);\n}",
+      "pythonCode": "def solve(remaining):\n    def finish(distance):\n        if distance == 0:\n            return 1\n        return 0\n    if remaining == 0:\n        return finish(0)\n    return finish(remaining - 1)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count a single possible move\n    FUNCTION count routes after the move is spent\n        Return one if at the top, otherwise zero\n    If already at the top, count the empty route\n    Otherwise take the single permitted step and count its completions",
+        "python": "FUNCTION count a single possible move\n    FUNCTION count routes after the move is spent\n        Return one if at the top, otherwise zero\n    If already at the top, count the empty route\n    Otherwise take the single permitted step and count its completions"
+      },
+      "walkthrough": "Start one stair away.\nTake one step. The distance left is 0.\nThe finish check counts the empty continuation. Return 1.",
+      "pythonWalkthrough": "Start one stair away.\nTake one step. The distance left is 0.\nThe finish check counts the empty continuation. Return 1.",
+      "explanation": "This version permits at most one move; being two stairs away leaves one stair unfinished.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "remaining = 1\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        2
+      ],
+      "want": 0
+    }
+  ]
+}

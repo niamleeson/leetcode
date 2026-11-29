@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "On two stairs, also allow a two-stair move. Write the two routes and circle the first move of each.\n\n**Examples**\n\n```text\nallow_double = true\nOutput = [[1, 1], [2]]\n```\n\n```text\nallow_double = false\nOutput = [[1, 1]]\n```",
+  "solutions": [
+    {
+      "title": "Find one new route by hand",
+      "intuition": "On a two-stair climb, a first step of one leaves exactly one step; a first step of two finishes immediately. The first number in each route identifies its branch.",
+      "approach": "Write the route through the middle stair, then check whether jumping directly to the top is allowed.",
+      "hints": [
+        "What can the first move be on a climb of exactly two stairs?"
+      ],
+      "code": "function solve(allowDouble) {\n    const routes = [[1, 1]];\n    if (allowDouble) {\n        routes.push([2]);\n    }\n    return routes;\n}",
+      "pythonCode": "def solve(allow_double):\n    routes = [[1, 1]]\n    if allow_double:\n        routes.append([2])\n    return routes",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find one new route by hand\n    Start with the two single steps as one finished route\n    If a double step is allowed:\n        Include the direct route\n    Return the routes",
+        "python": "FUNCTION find one new route by hand\n    Start with the two single steps as one finished route\n    If a double step is allowed:\n        Include the direct route\n    Return the routes"
+      },
+      "walkthrough": "Two single steps give [1, 1]. Its first move is 1.\nDouble steps are allowed, so add [2]. Its first move is 2.\nReturn [[1, 1], [2]].",
+      "pythonWalkthrough": "Two single steps give [1, 1]. Its first move is 1.\nDouble steps are allowed, so add [2]. Its first move is 2.\nReturn [[1, 1], [2]].",
+      "explanation": "The two routes differ immediately in their first moves, so they count separately.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "allow_double = true\nOutput = [[1, 1], [2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        true
+      ],
+      "want": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        false
+      ],
+      "want": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

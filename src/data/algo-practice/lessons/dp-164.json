@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "One paid share produces a sale receipt of 5 with a fee of 1. Return the amount credited by this sale before accounting for the purchase price.\n\nreceipt is the gross sale price. fee is paid once on selling.\n\n**Examples**\n\n```text\nreceipt = 5\nfee = 1\nOutput = 4\n```\n\n```text\nreceipt = 7\nfee = 0\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Distinguish a fee from the purchase price",
+      "intuition": "The sale credits its price after the exchange takes its fee. Earlier purchases are already paid for.",
+      "approach": "Reduce this sale’s receipt by its fee.",
+      "hints": [
+        "The sale receipt already gives the gross proceeds."
+      ],
+      "code": "function solve(receipt, fee) {\n    return receipt - fee;\n}",
+      "pythonCode": "def solve(receipt, fee):\n    return receipt - fee;",
+      "englishPseudocode": {
+        "javascript": "FUNCTION distinguish a fee from the purchase price\n    Take the amount received for this sale\n    Deduct the sale fee once\n    Return the credited cash",
+        "python": "FUNCTION distinguish a fee from the purchase price\n    Take the amount received for this sale\n    Deduct the sale fee once\n    Return the credited cash"
+      },
+      "walkthrough": "Selling credits 5 before fees.\nDeduct 1 and receive 4.\nReturn 4.",
+      "pythonWalkthrough": "Selling credits 5 before fees.\nDeduct 1 and receive 4.\nReturn 4.",
+      "explanation": "Paying a fee changes the money collected on this action.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "receipt = 5\nfee = 1\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        1
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        7,
+        0
+      ],
+      "want": 7
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A single child offers 6 if taken or 4 if skipped. If its parent is skipped, choose the child's better total. If the parent is taken, choose its legal total.\n\nReturn the child’s contribution when the parent is skipped first and when the parent is taken second.\n\n**Examples**\n\n```text\nchildTake = 6\nchildSkip = 4\nOutput = [6, 4]\n```\n\n```text\nchildTake = 2\nchildSkip = 8\nOutput = [8, 8]\n```",
+  "solutions": [
+    {
+      "title": "Combine a child's two answers",
+      "intuition": "The parent determines which child choices are legal. These values describe the child’s contribution before the parent adds its own value.",
+      "approach": "Choose the child’s skip answer beneath a taken parent, and its better answer beneath a skipped parent.",
+      "hints": [
+        "When the parent is skipped, must the child be taken?"
+      ],
+      "code": "function solve(childTake, childSkip) {\n    return [Math.max(childTake, childSkip), childSkip];\n}",
+      "pythonCode": "def solve(childTake, childSkip):\n    return [max(childTake, childSkip), childSkip]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION combine a child's two answers\n    If the parent is skipped, select the higher of the child’s take and skip totals\n    If the parent is taken, use only the child’s skip total\n    Return the child contributions in that order",
+        "python": "FUNCTION combine a child's two answers\n    If the parent is skipped, select the higher of the child’s take and skip totals\n    If the parent is taken, use only the child’s skip total\n    Return the child contributions in that order"
+      },
+      "walkthrough": "Child offers 6 when taken and 4 when skipped.\nA skipped parent allows 6.\nA taken parent forces 4.\nReturn [6,4].",
+      "pythonWalkthrough": "Child offers 6 when taken and 4 when skipped.\nA skipped parent allows 6.\nA taken parent forces 4.\nReturn [6,4].",
+      "explanation": "These two totals describe all legal choices at that child for either decision made above it.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "childTake = 6\nchildSkip = 4\nOutput = [6, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        4
+      ],
+      "want": [
+        6,
+        4
+      ]
+    },
+    {
+      "args": [
+        2,
+        8
+      ],
+      "want": [
+        8,
+        8
+      ]
+    }
+  ]
+}

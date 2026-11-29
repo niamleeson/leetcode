@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Using ordinary decimal digits and the bound 24, list the legal next digits after prefix 1, then after prefix 2. Keep both strings two positions wide.\n\nGive decimal strings. The prefix is shorter than the bound and already legal.\n\n**Examples**\n\n```text\nbound = \"24\"\nprefix = \"2\"\nOutput = [0, 1, 2, 3, 4]\n```\n\n```text\nbound = \"24\"\nprefix = \"1\"\nOutput = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n```",
+  "solutions": [
+    {
+      "title": "Follow an upper bound",
+      "intuition": "Only a prefix that is still equal to the bound needs to respect its next digit.",
+      "approach": "Use the next bound digit when the prefix matches and allow digits through nine otherwise.",
+      "hints": [
+        "What changes after the first digit falls below the bound?"
+      ],
+      "code": "function solve(bound, prefix) {\n    let limit = (bound.slice(0, prefix.length) === prefix ? Number(bound[prefix.length]) : 9);\n    return Array.from({ length: limit + 1 }, (_, digit) => digit);\n}",
+      "pythonCode": "def solve(bound, prefix):\n    limit = int(bound[len(prefix)]) if bound[:len(prefix)] == prefix else 9\n    return [digit for digit in range(limit + 1)]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the legal next digits\n    Compare the prefix with the matching leading positions of the bound\n    If equal, cap the next digit at the bound digit\n    If already smaller, permit any decimal digit\n    Return the digits from zero to the cap",
+        "python": "FUNCTION list the legal next digits\n    Compare the prefix with the matching leading positions of the bound\n    If equal, cap the next digit at the bound digit\n    If already smaller, permit any decimal digit\n    Return the digits from zero to the cap"
+      },
+      "walkthrough": "Bound 24 and prefix 2 agree so far.\nThe next bound digit is 4.\nReturn [0, 1, 2, 3, 4].",
+      "pythonWalkthrough": "Bound 24 and prefix 2 agree so far.\nThe next bound digit is 4.\nReturn [0, 1, 2, 3, 4].",
+      "explanation": "No suffix can make a shorter-valued prefix overtake the bound when the total number of positions stays fixed.",
+      "timeComplexity": "O(L + 10)",
+      "spaceComplexity": "O(L + 10)",
+      "variables": {
+        "L": "Length of the supplied prefix."
+      },
+      "example": "bound = \"24\"\nprefix = \"2\"\nOutput = [0, 1, 2, 3, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "24",
+        "2"
+      ],
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        "24",
+        "1"
+      ],
+      "want": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

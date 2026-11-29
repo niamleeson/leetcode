@@ -1,0 +1,94 @@
+{
+  "descriptionMarkdown": "A supplied table marks the palindromic ranges of “aab”. Given the minimum piece counts for shorter prefixes, choose a final piece to minimize the total.\n\npal is a supplied square true/false table of palindromic ranges. pieces[k] is the minimum for the first k letters, for k from zero through the last shorter prefix. Return [last piece start, total pieces].\n\n**Examples**\n\n```text\npal = [[true, true, false], [false, true, false], [false, false, true]]\npieces = [0, 1, 1]\nOutput = [2, 2]\n```\n\n```text\npal = [[true, true], [false, true]]\npieces = [0, 1]\nOutput = [0, 1]\n```\n\n```text\npal = []\npieces = [0]\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Choose the final palindrome",
+      "intuition": "Each valid final piece leaves a shorter prefix with a known minimum. Return the final piece’s starting index and the total number of pieces; use the earliest start on a tie.",
+      "approach": "Try every start of the supplied final palindrome and look up the earlier prefix’s piece count.",
+      "hints": [
+        "A candidate final piece fixes exactly one prefix that still needs to be split."
+      ],
+      "code": "function solve(pal, pieces) {\n    let n = pal.length;\n    if (n === 0) {\n        return [0, 0];\n    }\n    let best = n + 1;\n    let start = 0;\n    for (let lo = 0; lo < n; lo++) {\n        if (pal[lo][n - 1] && pieces[lo] + 1 < best) {\n            best = pieces[lo] + 1;\n            start = lo;\n        }\n    }\n    return [start, best];\n}",
+      "pythonCode": "def solve(pal, pieces):\n    n = len(pal)\n    if n == 0:\n        return [0, 0]\n    best = n + 1\n    start = 0\n    for lo in range(n):\n        if pal[lo][n-1] and pieces[lo] + 1 < best:\n            best = pieces[lo] + 1\n            start = lo\n    return [start, best]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose a palindromic final piece\n    For the empty text return zero pieces at boundary zero\n    Try each start of the final piece:\n        If it is palindromic, add one to the saved minimum for the preceding prefix\n        Keep the starting boundary with the fewest total pieces\n    Return the boundary and piece count",
+        "python": "FUNCTION choose a palindromic final piece\n    For the empty text return zero pieces at boundary zero\n    Try each start of the final piece:\n        If it is palindromic, add one to the saved minimum for the preceding prefix\n        Keep the starting boundary with the fewest total pieces\n    Return the boundary and piece count"
+      },
+      "walkthrough": "1. The supplied table for aab marks a, a, aa and b palindromic.\n2. At start 0 the suffix aab fails. At start 1 the suffix ab fails.\n3. At start 2 the suffix b works. The prefix aa needs 1 piece, so the total is 2.\n4. Return [2,2].",
+      "pythonWalkthrough": "1. The supplied table for aab marks a, a, aa and b palindromic.\n2. At start 0 the suffix aab fails. At start 1 the suffix ab fails.\n3. At start 2 the suffix b works. The prefix aa needs 1 piece, so the total is 2.\n4. Return [2,2].",
+      "explanation": "Once the last boundary is fixed, the earlier split is independent of the final palindrome. The cheapest earlier prefix gives the best split for that boundary.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of letters in the word."
+      },
+      "example": "pal = [[true, true, false], [false, true, false], [false, false, true]]\npieces = [0, 1, 1]\nOutput = [2, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            true,
+            true,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            true
+          ]
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "want": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          0
+        ]
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}
