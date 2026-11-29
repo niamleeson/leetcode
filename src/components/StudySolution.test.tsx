@@ -14,7 +14,7 @@ const solution: DailySavedSolution = {
   intuition: 'An array already keeps track of its length.',
   approach: 'Count the items in the input.',
   hints: ['Use the array metadata.', 'Read the length without a loop.'],
-  pseudocode: { concept: 'Use the stored length.', steps: ['Read the input length.', 'Return that length.'] },
+  englishPseudocode: { javascript: 'FUNCTION count with items\n    Return the length of items', python: 'FUNCTION count with items\n    Return the number of items' },
   explanation: 'Reading the stored length does not visit the items.',
   example: 'count([1, 2]) → 2',
   timeComplexity: 'O(1)',
@@ -75,7 +75,7 @@ it('keeps saved JavaScript visible without changing a Python preference and reta
   expect(within(section).getByRole('heading', { name: 'JavaScript Solution' })).toBeTruthy();
   expect(screen.getByLabelText('Shared preference').textContent).toBe('python');
   expect(JSON.parse(localStorage.getItem('lc-language')!)).toBe('python');
-  for (const name of ['Intuition', 'Approach', 'Hints', 'JavaScript Solution', 'Step-by-Step Walkthrough', 'Pseudocode (for memorization)', 'Explanation']) {
+  for (const name of ['Intuition', 'Approach', 'Hints', 'JavaScript Solution', 'Step-by-Step Walkthrough', 'Pseudocode', 'Explanation']) {
     expect(within(section).getByRole('heading', { name })).toBeTruthy();
   }
   expect(within(section).getByText('Number of input items.', { exact: true })).toBeTruthy();

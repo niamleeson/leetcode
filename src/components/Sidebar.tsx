@@ -4,6 +4,7 @@ import { useTheme } from '../hooks/useTheme';
 
 const navItems = [
   { path: '/practice', label: 'Practice logic' },
+  { path: '/dp-practice', label: 'DP Practice' },
   { path: '/problems', label: 'All Problems' },
   { path: '/daily', label: 'Daily Questions' },
   { path: '/dsa', label: 'DSA Reference' },
@@ -89,6 +90,8 @@ export default function Sidebar() {
           {navItems.map(item => {
             const isActive = location.pathname === item.path || (
               item.path === '/daily' && location.pathname.startsWith('/problem/') && new URLSearchParams(location.search).has('daily')
+            ) || (
+              item.path === '/dp-practice' && location.pathname.startsWith('/dp-practice/')
             ) || (
               item.path === '/practice' && location.pathname.startsWith('/practice/')
             ) || (

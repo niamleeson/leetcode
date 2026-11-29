@@ -30,71 +30,6 @@ const difficultyColors = {
   Hard: 'text-red-400 light:text-red-700 bg-red-400/10 border-red-400/20',
 };
 
-/**
- * Build terse natural-language pseudocode from approach + explanation.
- * Uses the approach as a summary line, then extracts key steps from the
- * explanation (which is already numbered), keeping only the most
- * important 5-8 steps.
- */
-/**
- * Build pseudocode: a one-liner core concept, then numbered steps.
- * Returns { concept, steps } for separate rendering.
- */
-function buildPseudocode(approach: string, explanation: string): { concept: string; steps: string[] } {
-  // Get the core concept — first sentence of approach
-  const concept = approach
-    .replace(/\n+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .split(/(?<=\.)\s+/)[0]
-    ?.replace(/\.$/, '') || approach.trim();
-
-  // Extract steps from explanation (usually numbered "1. ...\n2. ...")
-  const stepPattern = /(?:^|\n)\s*(?:\d+[\.\)]\s*|[-•]\s*)/;
-  const rawSteps = explanation
-    .split(stepPattern)
-    .map(s => s.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim())
-    .filter(s => s.length > 10);
-
-  let steps: string[];
-
-  if (rawSteps.length >= 2) {
-    // Use explanation steps, keep each concise
-    steps = rawSteps.slice(0, 7).map(step => {
-      const firstSentence = step.split(/(?<=\.)\s/)[0];
-      return (firstSentence.length > 140
-        ? firstSentence.substring(0, 137) + '...'
-        : firstSentence
-      ).replace(/\.$/, '');
-    });
-  } else {
-    // Fallback: split approach + explanation into sentences
-    const allSentences = [
-      ...approach.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim()
-        .split(/(?<=\.)\s+/).slice(1), // skip first (already used as concept)
-      ...explanation.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim()
-        .split(/(?<=\.)\s+/),
-    ]
-      .map(s => s.trim().replace(/\.$/, ''))
-      .filter(s => s.length > 10);
-
-    // Deduplicate
-    const unique: string[] = [];
-    for (const s of allSentences) {
-      const isDuplicate = unique.some(prev => {
-        const words = new Set(s.toLowerCase().split(/\s+/));
-        const prevWords = prev.toLowerCase().split(/\s+/);
-        const overlap = prevWords.filter(w => words.has(w)).length;
-        return overlap / Math.max(prevWords.length, 1) > 0.7;
-      });
-      if (!isDuplicate) unique.push(s);
-    }
-    steps = unique.slice(0, 7);
-  }
-
-  return { concept, steps };
-}
-
 export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
@@ -167,7 +102,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
             solutionTitle={solution.solutionTitle}
             codeNotice={language === 'javascript' && !solution.jsCode && <p className="text-xs text-gray-500 light:text-gray-500 mt-1">JavaScript solution not available, showing Python.</p>}
             walkthroughText={language === 'javascript' ? solution.jsWalkthrough : undefined}
-            pseudocode={buildPseudocode(prose.approach, prose.explanation)}
+            pseudocode={solution.englishPseudocode?.[language === 'javascript' && solution.jsCode ? 'javascript' : 'python']}
             explanation={<GlossaryHighlighter text={prose.explanation} className="text-sm text-gray-400 light:text-gray-600 leading-relaxed whitespace-pre-line" />}
             complexity={<SolutionComplexity solution={solution} language={language === 'javascript' && solution.jsCode ? 'javascript' : 'python'} />}
           />

@@ -32,7 +32,7 @@ export default function StudySolution({ solution, index = 0, label }: {
       setLanguage={hasPython ? setLanguage : undefined}
       walkthroughText={walkthroughText}
       walkthroughLabel={`${solution.title} walkthrough`}
-      pseudocode={solution.pseudocode}
+      pseudocode={solution.englishPseudocode[language]}
       explanation={<>
         <GlossaryHighlighter text={solution.explanation} className="text-sm text-gray-400 light:text-gray-600 leading-relaxed whitespace-pre-line" />
         {solution.notes?.map(note => <p key={note} className="mt-2 text-sm text-gray-400 light:text-gray-600 leading-relaxed">{note}</p>)}

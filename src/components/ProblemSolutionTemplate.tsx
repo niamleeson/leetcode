@@ -1,3 +1,4 @@
+import EnglishPseudocode from './EnglishPseudocode';
 import CopyableBlock from './CopyableBlock';
 import { useState, type ReactNode } from 'react';
 import type { ProgrammingLanguage } from '../hooks/useProgrammingLanguage';
@@ -16,7 +17,7 @@ interface ProblemSolutionTemplateProps {
   solutionTitle?: string;
   walkthroughText?: string;
   walkthroughLabel?: string;
-  pseudocode: { concept: string; steps: string[] };
+  pseudocode?: string;
   explanation: ReactNode;
   complexity: ReactNode;
   codeNotice?: ReactNode;
@@ -75,15 +76,7 @@ export default function ProblemSolutionTemplate({
       </section>}
     </section>
 
-    <section data-solution-section="pseudocode">
-      <h2 className="text-xs font-semibold text-purple-400 light:text-purple-700 uppercase tracking-wider mb-2">Pseudocode (for memorization)</h2>
-      <div className="bg-gray-950 light:bg-purple-50 border border-purple-900/30 light:border-purple-200 rounded-md p-4 text-sm leading-relaxed">
-        <p className="text-purple-300 light:text-purple-700 font-semibold mb-3">{pseudocode.concept}</p>
-        <ol className="space-y-1 text-purple-200/90 light:text-purple-700 list-decimal list-inside">
-          {pseudocode.steps.map((step, index) => <li key={index}>{step}</li>)}
-        </ol>
-      </div>
-    </section>
+    {pseudocode && <EnglishPseudocode text={pseudocode} />}
 
     <section data-solution-section="explanation">
       <h2 className="text-xs font-semibold text-yellow-400 light:text-yellow-700 uppercase tracking-wider mb-2">Explanation</h2>

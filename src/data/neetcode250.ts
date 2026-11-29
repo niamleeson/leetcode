@@ -31,7 +31,6 @@ export interface NeetCodeTemplate {
   id: string;
   name: string;
   mnemonic: string;
-  pseudocode: string;
   python: string;
   javascript: string;
   reference?: NeetCodeReference;
@@ -52,10 +51,6 @@ const topic_arrays___hashing: NeetCodeTopic = {
       id: "hashmap-counter",
       name: "HashMap Frequency / Lookup",
       mnemonic: "See it, store it, ask if you've seen it.",
-      pseudocode: `count = {}
-for x in arr:
-    if f(x) seen in count: answer = combine(answer, count[f(x)])
-    count[x] = count.get(x, 0) + 1`,
       python: `def solve(arr):
     count = {}
     for x in arr:
@@ -215,11 +210,6 @@ const topic_two_pointers: NeetCodeTopic = {
       id: "converging-pointers",
       name: "Converging Two Pointers",
       mnemonic: "Two ends walk inward based on the sum/condition.",
-      pseudocode: `left, right = 0, n-1
-while left < right:
-    if condition(arr[left], arr[right]) is good: record; move both
-    elif too small: left += 1
-    else: right -= 1`,
       python: `def solve(arr):
     arr.sort()
     left, right = 0, len(arr) - 1
@@ -335,12 +325,6 @@ const topic_sliding_window: NeetCodeTopic = {
       id: "variable-window",
       name: "Variable-Size Sliding Window",
       mnemonic: "Expand right \u2192 shrink left while invalid \u2192 record.",
-      pseudocode: `left = 0; state = empty
-for right in 0..n-1:
-    add arr[right] to state
-    while state INVALID:
-        remove arr[left] from state; left += 1
-    update answer with window [left..right]`,
       python: `def sliding_window(arr):
     state = {}
     left = 0
@@ -465,12 +449,6 @@ const topic_stack: NeetCodeTopic = {
       id: "monotonic-stack",
       name: "Monotonic Stack",
       mnemonic: "Push small, pop when the newcomer breaks the trend.",
-      pseudocode: `stack = []
-for i, x in enumerate(arr):
-    while stack and stack.top is worse than x:
-        prev = stack.pop()
-        answer[prev] = x  # x is the 'next greater' for prev
-    stack.push(i)`,
       python: `def solve(arr):
     stack = []
     answer = [-1] * len(arr)
@@ -588,14 +566,6 @@ const topic_binary_search: NeetCodeTopic = {
       id: "binary-search-answer",
       name: "Binary Search (on index or answer)",
       mnemonic: "Halve the space until the condition flips.",
-      pseudocode: `lo, hi = bounds
-while lo < hi:
-    mid = (lo + hi) // 2
-    if feasible(mid):
-        hi = mid    # shrink toward smaller valid answer
-    else:
-        lo = mid + 1
-return lo`,
       python: `def solve(arr, target):
     lo, hi = 0, len(arr) - 1
     while lo <= hi:
@@ -715,13 +685,6 @@ const topic_linked_list: NeetCodeTopic = {
       id: "dummy-two-pointer",
       name: "Dummy Head + Prev/Curr Pointers",
       mnemonic: "Dummy head, walk with prev and curr, rewire.",
-      pseudocode: `dummy -> head
-prev, curr = dummy, head
-while curr:
-    # decide to keep, skip, or reverse
-    prev.next = curr (or new node)
-    prev, curr = prev.next, curr.next
-return dummy.next`,
       python: `def reverse_list(head):
     prev, curr = None, head
     while curr:
@@ -837,11 +800,6 @@ const topic_trees: NeetCodeTopic = {
       id: "dfs-recurse",
       name: "DFS Recursion (solve left, solve right, combine)",
       mnemonic: "Solve left, solve right, combine at the root.",
-      pseudocode: `def dfs(node):
-    if not node: return base
-    left = dfs(node.left)
-    right = dfs(node.right)
-    return combine(node.val, left, right)`,
       python: `def max_depth(root):
     if not root:
         return 0
@@ -1097,12 +1055,6 @@ heap.size(); // 0`,
       id: "top-k-heap",
       name: "Top-K with Min-Heap",
       mnemonic: "Keep the best K on the heap, evict the worst.",
-      pseudocode: `heap = []
-for x in arr:
-    heappush(heap, x)
-    if len(heap) > k:
-        heappop(heap)   # drop worst, keep K best
-return heap`,
       python: `import heapq
 def top_k(arr, k):
     heap = []
@@ -1207,14 +1159,6 @@ const topic_backtracking: NeetCodeTopic = {
       id: "choose-recurse-unchoose",
       name: "Choose / Recurse / Unchoose",
       mnemonic: "Pick it, go deeper, undo before the next pick.",
-      pseudocode: `def backtrack(path, choices):
-    if base_case(path):
-        record(path); return
-    for choice in choices:
-        if valid(choice, path):
-            path.append(choice)         # choose
-            backtrack(path, next_choices)   # recurse
-            path.pop()                  # unchoose`,
       python: `def subsets(nums):
     result = []
     path = []
@@ -1356,13 +1300,6 @@ const topic_tries: NeetCodeTopic = {
       id: "trie-insert-search",
       name: "Trie Insert / Search",
       mnemonic: "Walk character by character, branch on need.",
-      pseudocode: `class Trie:
-    root = {'end': False, 'kids': {}}
-    def insert(word):
-        node = root
-        for c in word:
-            node = node.kids.setdefault(c, new_node)
-        node.end = True`,
       python: `class Trie:
     def __init__(self):
         self.root = {}
@@ -1435,13 +1372,6 @@ const topic_graphs: NeetCodeTopic = {
       id: "bfs-grid",
       name: "BFS on Grid / Graph",
       mnemonic: "Queue, mark visited, expand neighbors.",
-      pseudocode: `queue = [start]
-seen = {start}
-while queue:
-    node = queue.popleft()
-    for nb in neighbors(node):
-        if nb not in seen:
-            seen.add(nb); queue.append(nb)`,
       python: `from collections import deque
 def bfs(grid, start):
     q = deque([start])
@@ -1611,14 +1541,6 @@ const topic_advanced_graphs: NeetCodeTopic = {
       id: "dijkstra",
       name: "Dijkstra (shortest path, non-negative)",
       mnemonic: "Always expand the closest unvisited node.",
-      pseudocode: `dist = {start: 0}; heap = [(0, start)]
-while heap:
-    d, node = heappop(heap)
-    if d > dist[node]: continue
-    for nb, w in edges(node):
-        if d + w < dist.get(nb, inf):
-            dist[nb] = d + w
-            heappush(heap, (d + w, nb))`,
       python: `import heapq
 def dijkstra(graph, start):
     dist = {start: 0}
@@ -1752,11 +1674,6 @@ const topic_1_d_dynamic_programming: NeetCodeTopic = {
       id: "1d-dp",
       name: "Bottom-Up 1D DP",
       mnemonic: "Today = rule applied to yesterday(s).",
-      pseudocode: `dp = array(n)
-dp[0] = base
-for i in 1..n-1:
-    dp[i] = f(dp[i-1], dp[i-2], ...)
-return dp[n-1]`,
       python: `def climb_stairs(n):
     if n <= 2:
         return n
@@ -1889,9 +1806,6 @@ const topic_2_d_dynamic_programming: NeetCodeTopic = {
       id: "2d-dp",
       name: "Bottom-Up 2D DP",
       mnemonic: "Cell = rule applied to neighbors above and left.",
-      pseudocode: `dp[i][j] = f(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])
-fill row by row, column by column
-return dp[m-1][n-1]`,
       python: `def unique_paths(m, n):
     dp = [[1] * n for _ in range(m)]
     for i in range(1, m):
@@ -2017,12 +1931,6 @@ const topic_greedy: NeetCodeTopic = {
       id: "sort-and-scan",
       name: "Sort + Single Pass",
       mnemonic: "Sort by the right key, then take what fits.",
-      pseudocode: `sort arr by key
-for x in arr:
-    if x fits with current state:
-        take(x)
-    else:
-        skip or reset`,
       python: `def jump_game(nums):
     reach = 0
     for i, x in enumerate(nums):
@@ -2136,13 +2044,6 @@ const topic_intervals: NeetCodeTopic = {
       id: "sort-and-merge",
       name: "Sort by Start \u2192 Merge Overlaps",
       mnemonic: "Sort, then merge if next.start <= current.end.",
-      pseudocode: `sort intervals by start
-merged = [intervals[0]]
-for iv in intervals[1:]:
-    if iv.start <= merged[-1].end:
-        merged[-1].end = max(merged[-1].end, iv.end)
-    else:
-        merged.append(iv)`,
       python: `def merge(intervals):
     intervals.sort(key=lambda x: x[0])
     merged = [intervals[0]]
@@ -2221,9 +2122,6 @@ const topic_math___geometry: NeetCodeTopic = {
       id: "matrix-inplace",
       name: "Matrix In-Place Transformation",
       mnemonic: "Transpose, then reverse \u2014 or walk in layers.",
-      pseudocode: `# rotate 90 clockwise
-transpose(matrix)
-reverse each row`,
       python: `def rotate(matrix):
     n = len(matrix)
     # transpose
@@ -2332,13 +2230,6 @@ const topic_bit_manipulation: NeetCodeTopic = {
       id: "xor-tricks",
       name: "XOR Pairs / Bit Counting",
       mnemonic: "XOR kills pairs. n & (n-1) drops the lowest 1.",
-      pseudocode: `# single number
-result = 0
-for x in arr: result ^= x
-return result
-
-# count bits
-while n: count += 1; n &= n - 1`,
       python: `def single_number(nums):
     result = 0
     for x in nums:

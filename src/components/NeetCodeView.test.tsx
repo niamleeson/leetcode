@@ -4,16 +4,16 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { MemoryRouter } from 'react-router-dom';
 import { NeetCodeTopic, neetcodeTopics } from '../data/neetcode250';
 import NeetCodeView from './NeetCodeView';
+import patternEnglish from '../data/pattern-pseudocode.json';
 import { solutionMap } from '../data/solutions';
 
 const topics: NeetCodeTopic[] = ['Arrays', 'Trees'].map(name => ({
   name,
   problems: [],
   templates: [{
-    id: name.toLowerCase(),
+    id: name === 'Arrays' ? 'hashmap-counter' : 'dfs-recurse',
     name: `${name} template`,
     mnemonic: `${name} pattern`,
-    pseudocode: `${name} pseudocode`,
     python: `${name} Python code`,
     javascript: `${name} JavaScript code`,
     problemIds: [],
@@ -115,8 +115,8 @@ it('shows one heap-based Dijkstra example while preserving the other tabs and ev
   expect(code()).toContain(template.reference!.usage);
   expect(code().join('\n')).not.toMatch(/heap\.sort|heap\.shift/);
   expect(screen.getAllByRole('button',{name:'Expand solution'})).toHaveLength(topic.problems.length);
-  fireEvent.click(screen.getByRole('button',{name:'Pseudocode (memorize)'}));
-  expect(screen.getByLabelText('Template pseudocode').textContent).toBe(template.pseudocode);
+  fireEvent.click(screen.getByRole('button',{name:'Pseudocode'}));
+  expect(screen.getByLabelText('Template pseudocode').textContent).toBe(patternEnglish[template.id as keyof typeof patternEnglish].javascript);
   expect(screen.queryByRole('region',{name:template.reference!.title})).toBeNull();
   fireEvent.click(screen.getByRole('button',{name:'Python'}));
   fireEvent.click(screen.getByRole('button',{name:'Python',pressed:false}));
@@ -208,19 +208,19 @@ describe('shared template tab preference', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Python' }));
     expect(selectedTemplateButtons('Python')).toHaveLength(2);
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Pseudocode (memorize)' })[1]);
-    expect(screen.getAllByRole('button', { name: 'Pseudocode (memorize)', pressed: true })).toHaveLength(2);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Pseudocode' })[1]);
+    expect(screen.getAllByRole('button', { name: 'Pseudocode', pressed: true })).toHaveLength(2);
     expect(JSON.parse(localStorage.getItem('nc250-template-tab')!)).toBe('pseudocode');
     page.unmount();
     showPage();
-    expect(screen.getAllByRole('button', { name: 'Pseudocode (memorize)', pressed: true })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'Pseudocode', pressed: true })).toHaveLength(2);
   });
 
   it('keeps the preference scoped to its page', () => {
     localStorage.setItem('nc250-template-tab', JSON.stringify('code'));
     showPage('nc150');
     fireEvent.click(screen.getByRole('button', { name: /^Arrays 1 template/ }));
-    expect(screen.getByRole('button', { name: 'Pseudocode (memorize)', pressed: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Pseudocode', pressed: true })).toBeTruthy();
     expect(JSON.parse(localStorage.getItem('nc250-template-tab')!)).toBe('code');
   });
 });

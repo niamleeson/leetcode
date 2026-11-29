@@ -18,6 +18,7 @@ vi.mock('../SolutionComplexity', () => ({ default: () => null }));
 vi.mock('../walkthroughs/ExecutionWalkthrough', () => ({ default: () => null, hasExecutionWalkthrough: () => false }));
 
 const solution: ProblemSolution = {
+  englishPseudocode: { javascript: 'Return answer', python: 'Return lo minus one' },
   id: 69, description: 'Find the integer square root.', examples: 'x = 8 → 2', hints: [],
   intuition: 'Locate the first square above x.',
   approach: 'Find the first candidate whose square is too large.',
@@ -61,16 +62,15 @@ describe('solution text follows the displayed language', () => {
   it('updates the problem page explanation and memorization steps when its language toggle changes', () => {
     const progress = { problemId: 69, status: 'unseen' as const, confidence: 0, lastReviewed: null, nextReview: null, easeFactor: 2.5, interval: 0, repetitions: 0, notes: '' };
     render(<MemoryRouter initialEntries={['/problem/69']}><Routes><Route path="/problem/:id" element={<ProblemPage getProgress={() => progress} onRate={() => {}} onUpdateNotes={() => {}} onReset={() => {}} />} /></Routes></MemoryRouter>);
-    const pseudocode = () => within(screen.getByRole('heading', {name:'Pseudocode (for memorization)'}).closest('section')!);
+    const pseudocode = () => within(screen.getByRole('heading', {name:'Pseudocode'}).closest('section')!);
     expect(screen.getByText(solution.jsIntuition!)).toBeTruthy();
-    expect(pseudocode().getByText('Search an inclusive range and save a valid answer')).toBeTruthy();
-    expect(pseudocode().getByText('Return the saved answer after the range empties')).toBeTruthy();
+    expect(pseudocode().getByText('Return answer')).toBeTruthy();
     expect(screen.queryByText(solution.intuition)).toBeNull();
     fireEvent.click(screen.getByRole('button', {name:'Python'}));
     expect(screen.getByText(solution.intuition)).toBeTruthy();
-    expect(pseudocode().getByText('Return the preceding integer')).toBeTruthy();
+    expect(pseudocode().getByText('Return lo minus one')).toBeTruthy();
     expect(screen.queryByText(solution.jsIntuition!)).toBeNull();
-    expect(pseudocode().queryByText('Return the saved answer after the range empties')).toBeNull();
+    expect(pseudocode().queryByText('Return answer')).toBeNull();
   });
 
   it('uses matching practice prose while preserving an explicit guided lesson explanation', () => {

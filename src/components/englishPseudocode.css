@@ -1,0 +1,12 @@
+/* Align wrapped continuations with their statement. The source whitespace
+   stays in the DOM for selection, accessibility and exact copying. */
+.pseudocode-line {
+  display: block;
+  padding-inline-start: min(calc(var(--indent) * 1ch), 45%);
+  overflow-wrap: anywhere;
+  min-height: 1lh;
+}
+.pseudocode-indent { font-size: 0; }
+@media (max-width: 640px) {
+  .pseudocode-line { padding-inline-start: min(calc(var(--indent) * .6ch), 38%); }
+}

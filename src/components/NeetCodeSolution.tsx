@@ -1,3 +1,4 @@
+import EnglishPseudocode from './EnglishPseudocode';
 import CopyableBlock from './CopyableBlock';
 import { ProblemSolution } from '../data/solutions/types';
 import { solutionProse } from '../data/solutions/prose';
@@ -74,6 +75,7 @@ function InlineSolution({ solution, language }: { solution: ProblemSolution; lan
         )}
       </div>
 
+      {solution.englishPseudocode?.[codeLang] && <EnglishPseudocode text={solution.englishPseudocode[codeLang]!} />}
       {prose.explanation && (
         <div>
           <h4 className="text-[10px] font-semibold text-yellow-400 light:text-yellow-700 uppercase tracking-wider mb-1.5">Explanation</h4>

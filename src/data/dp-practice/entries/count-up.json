@@ -1,0 +1,41 @@
+{
+  "descriptionMarkdown": "Given a whole number n from 0 to 50, print every number from 0 up to n, one number per line. Use a recursive call with a smaller number.\n\n**Examples**\n\n```text\nn = 2  →  print 0, 1, 2\nn = 0  →  print 0\n```",
+  "solutions": [
+    {
+      "title": "Print after the recursive call",
+      "code": "function countUp(n) {\n    if (n > 0) {\n        countUp(n - 1);\n    }\n    console.log(n);\n}",
+      "pythonCode": "def count_up(n):\n    if n > 0:\n        count_up(n - 1)\n    print(n)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count up with number n\n    If n is greater than zero:\n        Count up with one less than n\n    Print n",
+        "python": "FUNCTION count up with number n\n    If n is greater than zero:\n        Count up with one less than n\n    Print n"
+      },
+      "intuition": "A call remembers its own number while it waits for a smaller call.",
+      "approach": "Visit the smaller number first if there is one. Print the current number when that call finishes.",
+      "hints": [
+        "Where should the print happen if the smallest number must appear first?"
+      ],
+      "explanation": "At zero, skip the recursive call and continue to print. Each waiting call then prints its own number as control returns to it.",
+      "walkthrough": "Call with 2. Since 2 is positive, call with 1 before printing.\n    Call with 1. Since 1 is positive, call with 0 before printing.\n        Call with 0. The condition is false. Print 0 and return.\n    Resume the call with 1. Print 1 and return.\nResume the call with 2. Print 2 and return.\nPrinted in order: 0, 1, 2.",
+      "pythonWalkthrough": "Call with 2. Since 2 is positive, call with 1 before printing.\n    Call with 1. Since 1 is positive, call with 0 before printing.\n        Call with 0. The condition is false. Print 0 and return.\n    Resume the call with 1. Print 1 and return.\nResume the call with 2. Print 2 and return.\nPrinted in order: 0, 1, 2.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1) stack",
+      "variables": {
+        "N": "N is the nonnegative input number."
+      },
+      "timeComplexityBreakdown": {
+        "variables": "N is the nonnegative input number.",
+        "phases": [
+          {
+            "label": "Make and print from N + 1 calls",
+            "cost": "O(N + 1)"
+          }
+        ],
+        "simplifications": [
+          "O(N + 1)"
+        ],
+        "note": "The deepest chain contains the calls from N through zero. Each prints one number."
+      },
+      "example": "n = 2  →  print 0, 1, 2\nn = 0  →  print 0"
+    }
+  ]
+}

@@ -26,16 +26,6 @@
         "What single ordering violation makes the answer false?",
         "Once a b has appeared, every later character must also be b. Keep one boolean that records this transition."
       ],
-      "pseudocode": {
-        "concept": "Reject the first a that appears after any b.",
-        "steps": [
-          "Start with seenB set to false.",
-          "Scan the string from left to right.",
-          "When the current character is b, set seenB to true.",
-          "When the current character is a and seenB is true, return false immediately.",
-          "If the scan finishes without a violation, return true."
-        ]
-      },
       "explanation": "1. Before the first b, any number of a characters is allowed. The flag remains false during that initial run.\n2. Seeing b permanently sets the flag. Any later a now proves that at least one b occurs before an a, so the function can return false without examining the rest of the string.\n3. If the loop finishes, no such pair exists. All a characters therefore precede all b characters, including strings containing only one of the two letters.",
       "timeComplexityBreakdown": {
         "variables": "n is the number of characters in the string.",
@@ -59,7 +49,10 @@
         ],
         "note": "An ordering violation can end the scan early, but a valid string requires reading all n characters. The worst-case bound is therefore linear."
       },
-      "walkthrough": "Input: s = \"abab\"\nInitial state: seenB = false\n\nIteration 1: index = 0, char = \"a\"\n  char === \"b\" -> false\n  seenB stays false\n  char === \"a\" -> true\n  seenB = false; true && false -> false\n  No early return. Advance to the next character.\n\nIteration 2: index = 1, char = \"b\"\n  char === \"b\" -> true\n  seenB = true\n  char === \"a\" -> false\n  && short-circuits; condition is false.\n  No early return. Advance to the next character.\n\nIteration 3: index = 2, char = \"a\"\n  char === \"b\" -> false\n  seenB stays true\n  char === \"a\" -> true\n  seenB = true; true && true -> true\n  Return false immediately.\nIndex 3 is not visited; final return true is not reached.\n\nInput: s = \"ab\"\nInitial state: seenB = false\n\nIteration 1: index = 0, char = \"a\"\n  char === \"b\" -> false\n  seenB stays false\n  char === \"a\" -> true\n  seenB = false; true && false -> false\n  No early return. Advance to the next character.\n\nIteration 2: index = 1, char = \"b\"\n  char === \"b\" -> true\n  seenB = true\n  char === \"a\" -> false\n  && short-circuits; condition is false.\n  No early return. Advance to the next character.\n\nNo characters remain. Return true."
+      "walkthrough": "Input: s = \"abab\"\nInitial state: seenB = false\n\nIteration 1: index = 0, char = \"a\"\n  char === \"b\" -> false\n  seenB stays false\n  char === \"a\" -> true\n  seenB = false; true && false -> false\n  No early return. Advance to the next character.\n\nIteration 2: index = 1, char = \"b\"\n  char === \"b\" -> true\n  seenB = true\n  char === \"a\" -> false\n  && short-circuits; condition is false.\n  No early return. Advance to the next character.\n\nIteration 3: index = 2, char = \"a\"\n  char === \"b\" -> false\n  seenB stays true\n  char === \"a\" -> true\n  seenB = true; true && true -> true\n  Return false immediately.\nIndex 3 is not visited; final return true is not reached.\n\nInput: s = \"ab\"\nInitial state: seenB = false\n\nIteration 1: index = 0, char = \"a\"\n  char === \"b\" -> false\n  seenB stays false\n  char === \"a\" -> true\n  seenB = false; true && false -> false\n  No early return. Advance to the next character.\n\nIteration 2: index = 1, char = \"b\"\n  char === \"b\" -> true\n  seenB = true\n  char === \"a\" -> false\n  && short-circuits; condition is false.\n  No early return. Advance to the next character.\n\nNo characters remain. Return true.",
+      "englishPseudocode": {
+        "javascript": "FUNCTION checkString(s)\n    Set seenB to false\n\n    For each char in s:\n        If char equals “b”:\n            Set seenB to true\n        If char equals “a” and seenB:\n            Return false\n\n    Return true"
+      }
     }
   ]
 }

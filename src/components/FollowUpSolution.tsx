@@ -1,3 +1,4 @@
+import EnglishPseudocode from './EnglishPseudocode';
 import CopyableBlock from './CopyableBlock';
 import { SolutionFollowUp } from '../data/solutions/types';
 import CodeBlock from './CodeBlock';
@@ -30,6 +31,7 @@ export default function FollowUpSolution({ solution, language, problemId }: {
           <CopyableBlock text={solution.jsWalkthrough}><pre className="text-xs text-gray-300 light:text-gray-700 whitespace-pre-wrap leading-relaxed">{solution.jsWalkthrough}</pre></CopyableBlock>
         </div>
       )}
+      {solution.englishPseudocode?.[codeLanguage] && <EnglishPseudocode text={solution.englishPseudocode[codeLanguage]!} />}
       <h4 className="text-xs font-semibold text-yellow-400 light:text-yellow-700">Explanation</h4>
       <p className="text-sm text-gray-400 light:text-gray-600 leading-relaxed whitespace-pre-line">{solution.explanation}</p>
       <SolutionComplexity solution={solution} language={showJs ? 'javascript' : 'python'} />

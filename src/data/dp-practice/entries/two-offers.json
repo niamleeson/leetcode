@@ -1,0 +1,39 @@
+{
+  "descriptionMarkdown": "A costs 2 dollars and gives 3 items. B costs 3 dollars and gives 5 items. Each offer can be bought at most once. Given a nonnegative whole-dollar budget, return the most items you can get. You may leave money unspent.\n\n**Examples**\n\n```text\nbudget = 4  →  5\nbudget = 5  →  8\nbudget = 1  →  0\n```",
+  "solutions": [
+    {
+      "title": "Check each affordable combination",
+      "code": "function bestOffer(budget) {\n    let best = 0;\n    if (budget >= 2) best = Math.max(best, 3);\n    if (budget >= 3) best = Math.max(best, 5);\n    if (budget >= 5) best = Math.max(best, 8);\n    return best;\n}",
+      "pythonCode": "def best_offer(budget):\n    best = 0\n    if budget >= 2:\n        best = max(best, 3)\n    if budget >= 3:\n        best = max(best, 5)\n    if budget >= 5:\n        best = max(best, 8)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the best offer with the given budget\n    Set best to zero for buying nothing\n    If the budget is at least two dollars:\n        Set best to the greater of best and the three items from A\n    If the budget is at least three dollars:\n        Set best to the greater of best and the five items from B\n    If the budget is at least five dollars:\n        Set best to the greater of best and the eight items from both offers\n    Return best",
+        "python": "FUNCTION find the best offer with the given budget\n    Set best to zero for buying nothing\n    If the budget is at least two dollars:\n        Set best to the greater of best and the three items from A\n    If the budget is at least three dollars:\n        Set best to the greater of best and the five items from B\n    If the budget is at least five dollars:\n        Set best to the greater of best and the eight items from both offers\n    Return best"
+      },
+      "intuition": "With two single-use offers, you can list every possible purchase.",
+      "approach": "Consider buying neither, just A, just B, or both. Update the best count only when that combination fits the budget.",
+      "hints": [
+        "Can a budget of 4 cover the combined cost of A and B?"
+      ],
+      "explanation": "There are exactly four combinations because each offer can be chosen or skipped independently. The checks consider all four, including buying nothing. When the number of offers starts to grow, recursion can generate these combinations instead of spelling them out.",
+      "walkthrough": "Budget = 4. Start best = 0 for no offers.\nA costs 2. It fits because 4 ≥ 2. Keep max(0, 3) = 3.\nB costs 3. It fits because 4 ≥ 3. Keep max(3, 5) = 5.\nBoth cost 2 + 3 = 5. They do not fit because 4 < 5. Keep 5.\nReturn 5. Buy B and leave 1 dollar unspent.",
+      "pythonWalkthrough": "Budget = 4. Start best = 0 for no offers.\nA costs 2. It fits because 4 ≥ 2. Keep max(0, 3) = 3.\nB costs 3. It fits because 4 ≥ 3. Keep max(3, 5) = 5.\nBoth cost 2 + 3 = 5. They do not fit because 4 < 5. Keep 5.\nReturn 5. Buy B and leave 1 dollar unspent.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "timeComplexityBreakdown": {
+        "variables": "The number of offers is fixed at two.",
+        "phases": [
+          {
+            "label": "Compare the three nonempty combinations",
+            "cost": "O(1)"
+          }
+        ],
+        "simplifications": [
+          "O(1)"
+        ],
+        "note": "The number of checks and stored values stays constant for any budget."
+      },
+      "example": "budget = 4  →  5\nbudget = 5  →  8\nbudget = 1  →  0"
+    }
+  ]
+}

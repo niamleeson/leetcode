@@ -1,0 +1,114 @@
+{
+  "descriptionMarkdown": "Given the nonnegative amounts in a row of houses, return the most money you can collect without taking from adjacent houses. You may skip any house.\n\n**Examples**\n\n```text\nhouses = [4, 5, 4]  →  8\nhouses = [4, 9, 4]  →  9\n```",
+  "solutions": [
+    {
+      "title": "Plain DFS: rob or skip",
+      "code": "function rob(nums) {\n    function dfs(i) {\n        if (i >= nums.length) return 0;\n        const skip = dfs(i + 1);\n        const take = nums[i] + dfs(i + 2);\n        return Math.max(skip, take);\n    }\n\n    return dfs(0);\n}",
+      "pythonCode": "def rob(nums):\n    def dfs(i):\n        if i >= len(nums):\n            return 0\n        skip = dfs(i + 1)\n        take = nums[i] + dfs(i + 2)\n        return max(skip, take)\n\n    return dfs(0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rob with the list of house amounts\n    FUNCTION search from house index i\n        If i is past the final house:\n            Return zero\n        Set skip to the best amount starting one house later\n        Set take to this house’s money plus the best amount starting two houses later\n        Return the greater of skip and take\n\n    Return the result of searching from house zero",
+        "python": "FUNCTION rob with the list of house amounts\n    FUNCTION search from house index i\n        If i is past the final house:\n            Return zero\n        Set skip to the best amount starting one house later\n        Set take to this house’s money plus the best amount starting two houses later\n        Return the greater of skip and take\n\n    Return the result of searching from house zero"
+      },
+      "intuition": "Robbing a house rules out its neighbor. Skipping a house leaves the neighbor available.",
+      "approach": "Let dfs(i) return the best amount from house i onward. Compare skipping one house with taking its amount and jumping over its neighbor.",
+      "hints": [
+        "After robbing house 0, what is the first house you can legally visit?"
+      ],
+      "explanation": "The skip branch counts no money at i. The take branch adds its money exactly once. Each legal plan has one of these two first decisions. Past the last house, neither decision can earn anything. Use this plain version on small inputs.",
+      "walkthrough": "House amounts = [4, 5, 4]. Start at index 0.\nSkip house 0: visit index 1.\n    Skip house 1: visit index 2.\n        Skip house 2: index 3 is past the last house. Return 0.\n        Take house 2: index 4 returns 0. Its value is 4 + 0 = 4.\n        The better value at index 2 is 4. Return 4.\n    Take house 1: index 3 returns 0. Its value is 5 + 0 = 5.\n    The better value at index 1 is 5. Return 5.\nTake house 0: visit index 2 again.\n    Skip house 2: index 3 returns 0.\n    Take house 2: index 4 returns 0. Its value is 4 + 0 = 4.\n    Return the greater value, 4.\nTaking house 0 gives 4 + 4 = 8. Skipping it gives 5.\nReturn 8.",
+      "pythonWalkthrough": "House amounts = [4, 5, 4]. Start at index 0.\nSkip house 0: visit index 1.\n    Skip house 1: visit index 2.\n        Skip house 2: index 3 is past the last house. Return 0.\n        Take house 2: index 4 returns 0. Its value is 4 + 0 = 4.\n        The better value at index 2 is 4. Return 4.\n    Take house 1: index 3 returns 0. Its value is 5 + 0 = 5.\n    The better value at index 1 is 5. Return 5.\nTake house 0: visit index 2 again.\n    Skip house 2: index 3 returns 0.\n    Take house 2: index 4 returns 0. Its value is 4 + 0 = 4.\n    Return the greater value, 4.\nTaking house 0 gives 4 + 4 = 8. Skipping it gives 5.\nReturn 8.",
+      "timeComplexity": "O(2ᴺ) upper bound",
+      "spaceComplexity": "O(N + 1) stack",
+      "variables": {
+        "N": "N is the number of houses."
+      },
+      "timeComplexityBreakdown": {
+        "variables": "N is the number of houses.",
+        "phases": [
+          {
+            "label": "Explore take and skip at each visited house",
+            "cost": "O(2ᴺ) upper bound"
+          }
+        ],
+        "simplifications": [
+          "O(2ᴺ) upper bound"
+        ],
+        "note": "The recursion has at most N decisions on a path and up to two child calls per decision."
+      },
+      "example": "houses = [4, 5, 4]  →  8\nhouses = [4, 9, 4]  →  9"
+    },
+    {
+      "title": "Bottom-up DP: fill the houses from right to left",
+      "code": "function rob(nums) {\n    const n = nums.length;\n    const best = Array(n + 2).fill(0);\n    for (let i = n - 1; i >= 0; i--) {\n        const skip = best[i + 1];\n        const take = nums[i] + best[i + 2];\n        best[i] = Math.max(skip, take);\n    }\n    return best[0];\n}",
+      "pythonCode": "def rob(nums):\n    n = len(nums)\n    best = [0] * (n + 2)\n    for i in range(n - 1, -1, -1):\n        skip = best[i + 1]\n        take = nums[i] + best[i + 2]\n        best[i] = max(skip, take)\n    return best[0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rob with the list of house amounts\n    Set n to the number of houses\n    Create a best table with n plus two entries, all zero\n    For each index i from the last house backward through house zero:\n        Set skip to the best amount starting one house later\n        Set take to this house’s money plus the best amount starting two houses later\n        Store the greater of skip and take at index i in best\n    Return the best amount at index zero",
+        "python": "FUNCTION rob with the list of house amounts\n    Set n to the number of houses\n    Create a best table with n plus two entries, all zero\n    For each index i from the last house backward through house zero:\n        Set skip to the best amount starting one house later\n        Set take to this house’s money plus the best amount starting two houses later\n        Store the greater of skip and take at index i in best\n    Return the best amount at index zero"
+      },
+      "intuition": "A table cell can hold exactly the answer that dfs(i) returned.",
+      "approach": "Give the two cells past the last house value zero. Fill the houses right to left so both possible next answers already exist.",
+      "hints": [
+        "When you are filling house 2, which cells will you read?"
+      ],
+      "explanation": "The two branches still represent taking or skipping house i. Reading later cells replaces recursive calls. The extra two zero entries handle both jumps from the final house without a special check.",
+      "walkthrough": "House amounts = [4, 5, 4]. Set n = 3 and best = [0, 0, 0, 0, 0].\ni = 2: skip = best[3] = 0. Take = 4 + best[4] = 4. Save 4: [0, 0, 4, 0, 0].\ni = 1: skip = best[2] = 4. Take = 5 + best[3] = 5. Save 5: [0, 5, 4, 0, 0].\ni = 0: skip = best[1] = 5. Take = 4 + best[2] = 8. Save 8: [8, 5, 4, 0, 0].\nReturn best[0] = 8.",
+      "pythonWalkthrough": "House amounts = [4, 5, 4]. Set n = 3 and best = [0, 0, 0, 0, 0].\ni = 2: skip = best[3] = 0. Take = 4 + best[4] = 4. Save 4: [0, 0, 4, 0, 0].\ni = 1: skip = best[2] = 4. Take = 5 + best[3] = 5. Save 5: [0, 5, 4, 0, 0].\ni = 0: skip = best[1] = 5. Take = 4 + best[2] = 8. Save 8: [8, 5, 4, 0, 0].\nReturn best[0] = 8.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1) table",
+      "variables": {
+        "N": "N is the number of houses."
+      },
+      "timeComplexityBreakdown": {
+        "variables": "N is the number of houses.",
+        "phases": [
+          {
+            "label": "Initialize the table and fill each house once",
+            "cost": "O(N + 1)"
+          }
+        ],
+        "simplifications": [
+          "O(N + 1)"
+        ],
+        "note": "The loop performs two table reads, one addition, and one comparison per house."
+      },
+      "example": "houses = [4, 5, 4]  →  8\nhouses = [4, 9, 4]  →  9"
+    },
+    {
+      "title": "Memoized DFS: save the best from each house",
+      "code": "function rob(nums) {\n    const memo = new Map();\n\n    function dfs(i) {\n        if (i >= nums.length) return 0;\n        if (memo.has(i)) return memo.get(i);\n        const skip = dfs(i + 1);\n        const take = nums[i] + dfs(i + 2);\n        const best = Math.max(skip, take);\n        memo.set(i, best);\n        return best;\n    }\n\n    return dfs(0);\n}",
+      "pythonCode": "def rob(nums):\n    memo = {}\n\n    def dfs(i):\n        if i >= len(nums):\n            return 0\n        if i in memo:\n            return memo[i]\n        skip = dfs(i + 1)\n        take = nums[i] + dfs(i + 2)\n        best = max(skip, take)\n        memo[i] = best\n        return best\n\n    return dfs(0)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rob with the list of house amounts\n    Start an empty memo of saved answers\n\n    FUNCTION search from house index i\n        If i is past the final house:\n            Return zero\n        If the memo contains an answer for i:\n            Return the saved answer\n        Set skip to the best amount starting one house later\n        Set take to this house’s money plus the best amount starting two houses later\n        Set best to the greater of skip and take\n        Save best in the memo for i\n        Return best\n\n    Return the result of searching from house zero",
+        "python": "FUNCTION rob with the list of house amounts\n    Start an empty memo of saved answers\n\n    FUNCTION search from house index i\n        If i is past the final house:\n            Return zero\n        If the memo contains an answer for i:\n            Return the saved answer\n        Set skip to the best amount starting one house later\n        Set take to this house’s money plus the best amount starting two houses later\n        Set best to the greater of skip and take\n        Save best in the memo for i\n        Return best\n\n    Return the result of searching from house zero"
+      },
+      "intuition": "Different decisions can lead to the same next house. What you can earn from there depends only on that house index.",
+      "approach": "Use the house index as the memo key. Save the larger of taking and skipping after both smaller calls return.",
+      "hints": [
+        "Why do skipping two houses and robbing the first house both let you start from index 2?"
+      ],
+      "explanation": "The saved result contains only money still available from index i onward. Different earlier purchases or earnings cannot change that suffix, so every call with i may reuse it.",
+      "walkthrough": "House amounts = [4, 5, 4]. Start with an empty memo at index 0. A new in-range index is calculated unless its answer is already saved.\nSkip house 0: visit index 1.\n    Skip house 1: visit index 2.\n        Skip house 2: index 3 is past the last house. Return 0.\n        Take house 2: index 4 returns 0. Its value is 4 + 0 = 4.\n        The better value at index 2 is 4. Save 2 → 4 and return 4.\n    Take house 1: index 3 returns 0. Its value is 5 + 0 = 5.\n    The better value at index 1 is 5. Save 1 → 5 and return 5.\nTake house 0: visit index 2. Find the saved value 4 and return it.\nTaking house 0 gives 4 + 4 = 8. Skipping it gives 5.\nSave 0 → 8 and return 8.",
+      "pythonWalkthrough": "House amounts = [4, 5, 4]. Start with an empty memo at index 0. A new in-range index is calculated unless its answer is already saved.\nSkip house 0: visit index 1.\n    Skip house 1: visit index 2.\n        Skip house 2: index 3 is past the last house. Return 0.\n        Take house 2: index 4 returns 0. Its value is 4 + 0 = 4.\n        The better value at index 2 is 4. Save 2 → 4 and return 4.\n    Take house 1: index 3 returns 0. Its value is 5 + 0 = 5.\n    The better value at index 1 is 5. Save 1 → 5 and return 5.\nTake house 0: visit index 2. Find the saved value 4 and return it.\nTaking house 0 gives 4 + 4 = 8. Skipping it gives 5.\nSave 0 → 8 and return 8.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1) memo and stack",
+      "variables": {
+        "N": "N is the number of houses."
+      },
+      "timeComplexityBreakdown": {
+        "variables": "N is the number of houses.",
+        "phases": [
+          {
+            "label": "Compute at most one result per house",
+            "cost": "O(N + 1)"
+          }
+        ],
+        "simplifications": [
+          "O(N + 1)"
+        ],
+        "note": "Map lookups take constant expected time and each new house explores two smaller calls."
+      },
+      "example": "houses = [4, 5, 4]  →  8\nhouses = [4, 9, 4]  →  9"
+    }
+  ],
+  "compareSolutions": true
+}

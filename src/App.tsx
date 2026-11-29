@@ -9,6 +9,7 @@ const ENABLE_ASK_CLAUDE = false;
 const HackerRankReact = lazy(() => import('./components/HackerRankReact'));
 const TopicView = lazy(() => import('./components/TopicView'));
 const AllProblems = lazy(() => import('./components/AllProblems'));
+const DPPractice = lazy(() => import('./components/DPPractice'));
 const DailyQuestions = lazy(() => import('./components/DailyQuestions'));
 const ProblemPage = lazy(() => import('./components/ProblemPage'));
 const DSAReference = lazy(() => import('./components/DSAReference'));
@@ -101,6 +102,7 @@ export default function App() {
               stats={store.stats}
             />
           } />
+          <Route path="/dp-practice/:slug?" element={<DPPractice />} />
           <Route path="/daily" element={<DailyQuestions />} />
           <Route path="/search" element={<Navigate to="/problems" replace />} />
           <Route path="/dsa" element={<DSAReference />} />

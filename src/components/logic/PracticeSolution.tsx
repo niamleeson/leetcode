@@ -1,5 +1,6 @@
 import { useProblemSolution } from '../../hooks/useProblemSolution';
 import { solutionProse } from '../../data/solutions/prose';
+import EnglishPseudocode from '../EnglishPseudocode';
 import CodeBlock from '../CodeBlock';
 import ComplexityVariables from '../ComplexityVariables';
 
@@ -24,6 +25,7 @@ export default function PracticeSolution({ id, language = 'python', approach, ex
           <h3>Approach</h3>
           <p className="whitespace-pre-line">{approach ?? prose.approach}</p>
           <CodeBlock code={code} language={language} />
+          {solution.englishPseudocode?.[language] && <EnglishPseudocode text={solution.englishPseudocode[language]!} />}
           <h3>Explanation</h3>
           <p className="whitespace-pre-line">{explanation ?? prose.explanation}</p>
           <dl>

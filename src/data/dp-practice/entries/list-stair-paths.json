@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Climb a staircase of n stairs using moves of one or two stairs. Return every sequence of moves that reaches the top exactly. Explore the one-stair move first. For this exercise, n is 0, 1, or 2. At zero stairs there is one route with no moves.\n\n**Examples**\n\n```text\nn = 2  →  [[1, 1], [2]]\nn = 1  →  [[1]]\nn = 0  →  [[]]\n```",
+  "solutions": [
+    {
+      "title": "List the routes with depth-first search",
+      "code": "function stairPaths(n) {\n    const routes = [];\n    const path = [];\n\n    function visit(left) {\n        if (left === 0) {\n            routes.push([...path]);\n            return;\n        }\n        for (const step of [1, 2]) {\n            if (step <= left) {\n                path.push(step);\n                visit(left - step);\n                path.pop();\n            }\n        }\n    }\n\n    visit(n);\n    return routes;\n}",
+      "pythonCode": "def stair_paths(n):\n    routes = []\n    path = []\n\n    def visit(left):\n        if left == 0:\n            routes.append(path.copy())\n            return\n        for step in [1, 2]:\n            if step <= left:\n                path.append(step)\n                visit(left - step)\n                path.pop()\n\n    visit(n)\n    return routes",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list stair paths with n stairs\n    Start an empty list of routes\n    Start an empty path\n\n    FUNCTION visit with left stairs remaining\n        If left is zero:\n            Save a separate copy of the path in routes\n            Return to the caller\n        For each step size, first one and then two:\n            If the step fits in the remaining distance:\n                Add the step to the end of the path\n                Visit the distance left after taking that step\n                Remove the last step from the path\n\n    Visit the starting distance n\n    Return all saved routes",
+        "python": "FUNCTION list stair paths with n stairs\n    Start an empty list of routes\n    Start an empty path\n\n    FUNCTION visit with left stairs remaining\n        If left is zero:\n            Save a separate copy of the path in routes\n            Return to the caller\n        For each step size, first one and then two:\n            If the step fits in the remaining distance:\n                Add the step to the end of the path\n                Visit the distance left after taking that step\n                Remove the last step from the path\n\n    Visit the starting distance n\n    Return all saved routes"
+      },
+      "intuition": "A choice gives you a smaller staircase. Finish the routes that start with one step, then try the routes that start with two.",
+      "approach": "Keep the moves already taken in path. At the top, save a copy. After each child returns, remove the move so the next choice starts from the same path.",
+      "hints": [
+        "If you switch from exploring [1, 1] to exploring [2], which old moves must be removed?"
+      ],
+      "explanation": "Saving a copy keeps a finished route intact while the working path changes. The fit check prevents overshooting, and taking a step always reduces the remaining distance.",
+      "walkthrough": "Start routes = [], path = []. Visit 2.\n    Step 1 fits. Add 1: path = [1]. Visit 1.\n        Step 1 fits. Add 1: path = [1, 1]. Visit 0.\n            Save a copy: routes = [[1, 1]]. Return.\n        Remove the last 1: path = [1]. Step 2 does not fit. Return.\n    Remove the first 1: path = [].\n    Step 2 fits. Add 2: path = [2]. Visit 0.\n        Save a copy: routes = [[1, 1], [2]]. Return.\n    Remove 2: path = []. Both moves have been tried. Return.\nReturn [[1, 1], [2]].",
+      "pythonWalkthrough": "Start routes = [], path = []. Visit 2.\n    Step 1 fits. Add 1: path = [1]. Visit 1.\n        Step 1 fits. Add 1: path = [1, 1]. Visit 0.\n            Save a copy: routes = [[1, 1]]. Return.\n        Remove the last 1: path = [1]. Step 2 does not fit. Return.\n    Remove the first 1: path = [].\n    Step 2 fits. Add 2: path = [2]. Visit 0.\n        Save a copy: routes = [[1, 1], [2]]. Return.\n    Remove 2: path = []. Both moves have been tried. Return.\nReturn [[1, 1], [2]].",
+      "timeComplexity": "O((N + 1) × R)",
+      "spaceComplexity": "O(N + 1) working space plus O((N + 1) × R) output",
+      "variables": {
+        "N": "N is the number of stairs to climb.",
+        "R": "R is the number of finished routes."
+      },
+      "timeComplexityBreakdown": {
+        "variables": "N is the number of stairs to climb. R is the number of finished routes.",
+        "phases": [
+          {
+            "label": "Explore paths and copy each complete route",
+            "cost": "O((N + 1) × R)"
+          }
+        ],
+        "simplifications": [
+          "O((N + 1) × R)"
+        ],
+        "note": "This bound describes how the same code scales to longer stairs. Each route has at most N moves, and at most N + 1 calls can be active at once."
+      },
+      "example": "n = 2  →  [[1, 1], [2]]\nn = 1  →  [[1]]\nn = 0  →  [[]]"
+    }
+  ]
+}

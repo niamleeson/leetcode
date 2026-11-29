@@ -7,7 +7,7 @@ export interface DailySavedSolution {
   intuition: string;
   approach: string;
   hints: string[];
-  pseudocode: { concept: string; steps: string[] };
+  englishPseudocode: { javascript: string; python?: string };
   explanation: string;
   timeComplexity: string;
   timeComplexityBreakdown: TimeComplexityBreakdown;

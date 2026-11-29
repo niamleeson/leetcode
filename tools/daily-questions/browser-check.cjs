@@ -158,13 +158,14 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
       assert.deepEqual(await templateSections(section), referenceSections, `${solution.title}: same template and heading styles as problem #2`);
       assert.ok((await section.locator('[data-solution-section="intuition"]').innerText()).includes(solution.intuition));
       assert.ok((await section.locator('[data-solution-section="explanation"]').innerText()).includes(solution.explanation));
-      assert.deepEqual(await section.locator('[data-solution-section="pseudocode"] li').allTextContents(), solution.pseudocode.steps);
-      assert.ok((await section.locator('[data-solution-section="pseudocode"]').innerText()).includes(solution.pseudocode.concept));
+      const pseudocode = section.locator('[data-solution-section="pseudocode"] pre');
+      const language = preference === 'python' && solution.pythonCode ? 'python' : 'javascript';
+      assert.equal(await pseudocode.textContent(), solution.englishPseudocode[language]);
       assert.ok((await section.locator('[data-solution-section="complexity"]').innerText()).includes(solution.timeComplexityBreakdown.note));
       for (const definition of Object.values(solution.variables)) {
         assert.ok((await section.locator('[data-solution-section="complexity"]').innerText()).includes(definition));
       }
-      for (const name of ['Intuition', 'Approach', 'Hints', 'Pseudocode (for memorization)', 'Explanation', 'Step-by-Step Walkthrough']) {
+      for (const name of ['Intuition', 'Approach', 'Hints', 'Pseudocode', 'Explanation', 'Step-by-Step Walkthrough']) {
         assert.equal(await section.getByRole('heading', { name, exact: true }).count(), 1, `${solution.title}: ${name}`);
       }
       assert.equal(await section.locator('details:not([open])').count(), 0);
@@ -250,7 +251,7 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
     assert.ok(entries.length > 0, 'At least one daily question is saved');
     const page = await makePage(1280);
     await page.goto(`${base}#/problem/2`);
-    await page.getByRole('heading', { name: 'Pseudocode (for memorization)', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Pseudocode', exact: true }).waitFor();
     referenceSections = await templateSections(page.locator('main'));
     referenceTrace = await page.getByRole('region', { name: 'Step-by-step walkthrough', exact: true }).locator(':scope pre').getAttribute('class');
     referenceApproach = await page.locator('[data-solution-section="approach"] > span').getAttribute('class');

@@ -4,6 +4,8 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const { root, solutionMap } = require('../walkthroughs/load.cjs');
 
+require('../pseudocode/prepare.cjs').prepare(root, solutionMap, process.argv.includes('--write'));
+
 const directory = path.join(root, 'public/solutions');
 const manifestPath = path.join(root, 'src/data/solutions/manifest.ts');
 const documents = new Map();

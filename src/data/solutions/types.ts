@@ -11,6 +11,7 @@ export interface TimeComplexityBreakdown extends TimeComplexityCalculation {
 }
 
 export interface SolutionFollowUp {
+  englishPseudocode?: Partial<Record<'javascript' | 'python', string>>;
   title: string;
   label?: 'Alternative' | 'Follow-up' | 'Optimized';
   walkthroughVariant?: string;
@@ -29,6 +30,7 @@ export interface SolutionFollowUp {
 }
 
 export interface ProblemSolution {
+  englishPseudocode?: Partial<Record<'javascript' | 'python', string>>;
   id: number;
   description: string;
   examples: string;

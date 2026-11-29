@@ -59,8 +59,8 @@ for (const filename of entries) {
       assert.ok(typeof solution[field] === 'string' && solution[field].trim(), `${filename}: ${field} is present`);
     }
     assert.ok(Array.isArray(solution.hints) && solution.hints.length > 0 && solution.hints.every(hint => typeof hint === 'string' && hint.trim()), `${filename}: incremental hints are present`);
-    assert.ok(typeof solution.pseudocode?.concept === 'string' && solution.pseudocode.concept.trim(), `${filename}: pseudocode concept is present`);
-    assert.ok(Array.isArray(solution.pseudocode.steps) && solution.pseudocode.steps.length > 1 && solution.pseudocode.steps.every(step => typeof step === 'string' && step.trim()), `${filename}: complete pseudocode steps are present`);
+    assert.ok(solution.englishPseudocode?.javascript?.includes('\n'), `${filename}: structured JavaScript pseudocode is present`);
+    if (solution.pythonCode) assert.ok(solution.englishPseudocode.python?.includes('\n'), `${filename}: matching Python pseudocode is present`);
     const breakdown = solution.timeComplexityBreakdown;
     assert.ok(breakdown?.variables?.trim() && breakdown.note?.trim(), `${filename}: complexity derivation is explained`);
     assert.ok(Array.isArray(breakdown.phases) && breakdown.phases.length > 0 && breakdown.phases.every(phase => phase.label?.trim() && phase.cost?.trim()), `${filename}: complexity phases are present`);
