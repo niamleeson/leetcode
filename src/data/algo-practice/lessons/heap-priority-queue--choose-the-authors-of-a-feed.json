@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "A viewer has a set of distinct followed author IDs. If unfollow is present, remove that follow. Return eligible timeline IDs in this order: the viewer first, then still-followed authors in their original order. Include the viewer exactly once, even when unfollow names the viewer. IDs are integers; null means no unfollow.\n\n**Examples**\n\n```text\nviewer = 4\nfollows = [8, 4, 2]\nunfollow = 8\nOutput = [4, 2]\n```\n\n```text\nviewer = 7\nfollows = []\nunfollow = null\nOutput = [7]\n```",
+  "solutions": [
+    {
+      "title": "Choose the authors of a feed",
+      "intuition": "A user’s own posts are always visible. Removing a follow removes a source from that viewer’s feed without deleting the underlying posts.",
+      "approach": "Seed the result with the viewer, then add the permitted followees in order.",
+      "hints": [
+        "Does unfollowing an author change that author’s stored posts?"
+      ],
+      "code": "function solve(viewer, follows, unfollow) {\n    const authors = [viewer];\n    for (const id of follows) {\n        if (id !== viewer && id !== unfollow) authors.push(id);\n    }\n    return authors;\n}",
+      "pythonCode": "def solve(viewer, follows, unfollow):\n    authors = [viewer]\n    for author in follows:\n        if author != viewer and author != unfollow:\n            authors.append(author)\n    return authors",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the authors of a feed\n    Include the viewer as a timeline source\n    For each followed author:\n        Skip the viewer and any author just unfollowed\n        Keep every other source\n    Return the eligible authors",
+        "python": "FUNCTION choose the authors of a feed\n    Include the viewer as a timeline source\n    For each followed author:\n        Skip the viewer and any author just unfollowed\n        Keep every other source\n    Return the eligible authors"
+      },
+      "walkthrough": "1. Viewer 4 follows [8,4,2] and unfollows 8.\n2. Start with 4. Drop 8, skip the duplicate 4, and keep 2.\n3. Return [4,2].",
+      "pythonWalkthrough": "1. Viewer 4 follows [8,4,2] and unfollows 8.\n2. Start with 4. Drop 8, skip the duplicate 4, and keep 2.\n3. Return [4,2].",
+      "explanation": "After choosing these authors, enqueue only the newest post of each nonempty timeline. The existing winning-feed exercise handles the merge.",
+      "timeComplexity": "O(F)",
+      "spaceComplexity": "O(F + 1)",
+      "variables": {
+        "F": "number of followed IDs supplied"
+      },
+      "example": "viewer = 4\nfollows = [8, 4, 2]\nunfollow = 8\nOutput = [4, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          8,
+          4,
+          2
+        ],
+        8
+      ],
+      "want": [
+        4,
+        2
+      ]
+    },
+    {
+      "args": [
+        7,
+        [],
+        null
+      ],
+      "want": [
+        7
+      ]
+    },
+    {
+      "args": [
+        3,
+        [
+          3,
+          5
+        ],
+        3
+      ],
+      "want": [
+        3,
+        5
+      ]
+    }
+  ]
+}

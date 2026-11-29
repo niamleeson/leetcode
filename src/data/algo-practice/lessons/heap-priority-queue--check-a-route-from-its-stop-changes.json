@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "A list gives the net change in passengers at each stop. The car starts empty and the changes describe valid trips. Return whether occupancy stays within capacity for the entire route.\n\n**Examples**\n\n```text\nchanges = [0, 2, 0, 1, -3]\ncapacity = 2\nOutput = false\n```\n\n```text\nchanges = [2, 0, -2]\ncapacity = 2\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Check a route from its stop changes",
+      "intuition": "The number aboard after a stop is the sum of every change through that stop.",
+      "approach": "Track occupancy along the route and stop on the first overload.",
+      "hints": [
+        "Should you compare the change itself or the load after applying it?"
+      ],
+      "code": "function solve(changes, capacity) {\n    let load = 0;\n    for (const change of changes) {\n        load += change;\n        if (load > capacity) return false;\n    }\n    return true;\n}",
+      "pythonCode": "def solve(changes, capacity):\n    load = 0\n    for change in changes:\n        load += change\n        if load > capacity:\n            return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a route from its stop changes\n    Start with an empty car\n    For each stop in travel order:\n        Apply the net passenger change\n        Return false if the load exceeds available seats\n    Return true after every stop fits",
+        "python": "FUNCTION check a route from its stop changes\n    Start with an empty car\n    For each stop in travel order:\n        Apply the net passenger change\n        Return false if the load exceeds available seats\n    Return true after every stop fits"
+      },
+      "walkthrough": "1. Changes [0,2,0,1,-3] and capacity 2. The first three stops leave 0, 2 and 2 riders.\n2. At the fourth stop the net +1 raises the load to 3, above capacity.\n3. Return false immediately.",
+      "pythonWalkthrough": "1. Changes [0,2,0,1,-3] and capacity 2. The first three stops leave 0, 2 and 2 riders.\n2. At the fourth stop the net +1 raises the load to 3, above capacity.\n3. Return false immediately.",
+      "explanation": "This scan reconstructs the load without updating every location inside each trip.",
+      "timeComplexity": "O(S)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "S": "number of stops"
+      },
+      "example": "changes = [0, 2, 0, 1, -3]\ncapacity = 2\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          2,
+          0,
+          1,
+          -3
+        ],
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          2,
+          0,
+          -2
+        ],
+        2
+      ],
+      "want": true
+    }
+  ]
+}

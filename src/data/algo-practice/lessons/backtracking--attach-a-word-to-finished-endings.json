@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given one nonempty word and a list of possible completed suffix sentences, return the sentences formed by placing the word first. An empty string represents one valid empty ending. An empty list represents no possible endings. Words contain lowercase ASCII letters.\n\n**Examples**\n\n```text\nword = \"red\"\nendings = [\"fox\", \"\"]\nOutput = [\"red fox\", \"red\"]\n```\n\n```text\nword = \"red\"\nendings = []\nOutput = []\n```\n\n```text\nword = \"a\"\nendings = [\"\"]\nOutput = [\"a\"]\n```",
+  "solutions": [
+    {
+      "title": "Attach a word to finished endings",
+      "intuition": "A chosen prefix makes one sentence per valid ending. A valid empty ending completes the prefix as a sentence in its own right.",
+      "approach": "Create one full sentence per suffix sentence. Use the word alone for an empty ending and add one space before a nonempty ending.",
+      "hints": [
+        "How many answers should a prefix produce if its suffix cannot be completed?"
+      ],
+      "code": "function solve(word, endings) {\n    const sentences = [];\n    for (const ending of endings) {\n        if (ending === \"\") {\n            sentences.push(word);\n        } else {\n            sentences.push(word + \" \" + ending);\n        }\n    }\n    return sentences;\n}",
+      "pythonCode": "def solve(word, endings):\n    sentences = []\n    for ending in endings:\n        if ending == \"\":\n            sentences.append(word)\n        else:\n            sentences.append(word + \" \" + ending)\n    return sentences",
+      "englishPseudocode": {
+        "javascript": "FUNCTION attach a word to finished endings\n    Begin with no completed sentences\n    For each valid ending:\n        If the ending is empty, record just the first word\n        Otherwise join the first word and ending with one space\n    Return the sentences",
+        "python": "FUNCTION attach a word to finished endings\n    Begin with no completed sentences\n    For each valid ending:\n        If the ending is empty, record just the first word\n        Otherwise join the first word and ending with one space\n    Return the sentences"
+      },
+      "walkthrough": "The first word is red. The endings are fox and the empty string.\nJoin red to fox and record red fox.\nThe empty ending completes red by itself. Return [\"red fox\", \"red\"].",
+      "pythonWalkthrough": "The first word is red. The endings are fox and the empty string.\nJoin red to fox and record red fox.\nThe empty ending completes red by itself. Return [\"red fox\", \"red\"].",
+      "explanation": "A completed suffix yields one way to end a sentence; an impossible suffix produces no branch at all.",
+      "timeComplexity": "O(L + 1)",
+      "spaceComplexity": "O(L + 1)",
+      "variables": {
+        "L": "Combined length of the returned sentences, including spaces."
+      },
+      "example": "word = \"red\"\nendings = [\"fox\", \"\"]\nOutput = [\"red fox\", \"red\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "red",
+        [
+          "fox",
+          ""
+        ]
+      ],
+      "want": [
+        "red fox",
+        "red"
+      ]
+    },
+    {
+      "args": [
+        "red",
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        "a",
+        [
+          ""
+        ]
+      ],
+      "want": [
+        "a"
+      ]
+    }
+  ]
+}

@@ -83,6 +83,18 @@
           "problemId": 1011
         },
         {
+          "slug": "split-one-load-without-raising-its-limit",
+          "title": "Split one load without raising its limit",
+          "number": "7",
+          "source": "binary-search--split-one-load-without-raising-its-limit"
+        },
+        {
+          "slug": "decide-whether-exactly-k-groups-fit",
+          "title": "Decide whether exactly k groups fit",
+          "number": "8",
+          "source": "binary-search--decide-whether-exactly-k-groups-fit"
+        },
+        {
           "slug": "leetcode-410",
           "title": "Split Array Largest Sum",
           "number": "#410",
@@ -97,7 +109,7 @@
         {
           "slug": "read-a-flat-slot-from-a-grid",
           "title": "Read a flat slot from a grid",
-          "number": "7",
+          "number": "9",
           "source": "binary-search--read-a-flat-slot-from-a-grid"
         },
         {
@@ -109,7 +121,7 @@
         {
           "slug": "find-the-latest-eligible-timestamp",
           "title": "Find the latest eligible timestamp",
-          "number": "8",
+          "number": "10",
           "source": "binary-search--find-the-latest-eligible-timestamp"
         },
         {
@@ -121,13 +133,13 @@
         {
           "slug": "locate-the-turn-in-a-mountain",
           "title": "Locate the turn in a mountain",
-          "number": "9",
+          "number": "11",
           "source": "binary-search--locate-the-turn-in-a-mountain"
         },
         {
           "slug": "search-a-descending-slope",
           "title": "Search a descending slope",
-          "number": "10",
+          "number": "12",
           "source": "binary-search--search-a-descending-slope"
         },
         {
@@ -145,13 +157,13 @@
         {
           "slug": "identify-the-ordered-half",
           "title": "Identify the ordered half",
-          "number": "11",
+          "number": "13",
           "source": "binary-search--identify-the-ordered-half"
         },
         {
           "slug": "keep-the-side-with-the-rotation-minimum",
           "title": "Keep the side with the rotation minimum",
-          "number": "12",
+          "number": "14",
           "source": "binary-search--keep-the-side-with-the-rotation-minimum"
         },
         {
@@ -159,6 +171,12 @@
           "title": "Find Minimum In Rotated Sorted Array",
           "number": "#153",
           "problemId": 153
+        },
+        {
+          "slug": "route-a-target-using-the-sorted-half",
+          "title": "Route a target using the sorted half",
+          "number": "15",
+          "source": "binary-search--route-a-target-using-the-sorted-half"
         },
         {
           "slug": "leetcode-33",
@@ -169,7 +187,7 @@
         {
           "slug": "drop-an-indistinguishable-endpoint",
           "title": "Drop an indistinguishable endpoint",
-          "number": "13",
+          "number": "16",
           "source": "binary-search--drop-an-indistinguishable-endpoint"
         },
         {
@@ -187,26 +205,56 @@
         {
           "slug": "count-the-left-half-of-two-lists",
           "title": "Count the left half of two lists",
-          "number": "14",
+          "number": "17",
           "source": "binary-search--count-the-left-half-of-two-lists"
         },
         {
           "slug": "check-a-pair-of-interior-cuts",
           "title": "Check a pair of interior cuts",
-          "number": "15",
+          "number": "18",
           "source": "binary-search--check-a-pair-of-interior-cuts"
         },
         {
           "slug": "read-a-cut-at-the-edge-of-a-list",
           "title": "Read a cut at the edge of a list",
-          "number": "16",
+          "number": "19",
           "source": "binary-search--read-a-cut-at-the-edge-of-a-list"
+        },
+        {
+          "slug": "find-cuts-that-fit-both-lists",
+          "title": "Find cuts that fit both lists",
+          "number": "20",
+          "source": "binary-search--find-cuts-that-fit-both-lists"
+        },
+        {
+          "slug": "read-the-median-after-a-valid-cut",
+          "title": "Read the median after a valid cut",
+          "number": "21",
+          "source": "binary-search--read-the-median-after-a-valid-cut"
         },
         {
           "slug": "leetcode-4",
           "title": "Median of Two Sorted Arrays",
           "number": "#4",
           "problemId": 4
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Try these two scenarios after the preceding chapters. Each has its own problem and solution.",
+      "steps": [
+        {
+          "slug": "a-reading-taken-earlier",
+          "title": "A reading taken earlier",
+          "number": "22",
+          "source": "binary-search--a-reading-taken-earlier"
+        },
+        {
+          "slug": "reserve-a-bakery-oven",
+          "title": "Reserve a bakery oven",
+          "number": "23",
+          "source": "binary-search--reserve-a-bakery-oven"
         }
       ]
     }

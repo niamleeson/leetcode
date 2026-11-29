@@ -29,6 +29,12 @@
           "source": "advanced-graphs--read-the-last-arrival-time"
         },
         {
+          "slug": "accept-a-first-finalized-arrival",
+          "title": "Accept a first finalized arrival",
+          "number": "5",
+          "source": "advanced-graphs--accept-a-first-finalized-arrival"
+        },
+        {
           "slug": "leetcode-743",
           "title": "Network Delay Time",
           "number": "#743",
@@ -37,7 +43,7 @@
         {
           "slug": "extend-a-path-by-one-height-change",
           "title": "Extend a path by one height change",
-          "number": "5",
+          "number": "6",
           "source": "advanced-graphs--extend-a-path-by-one-height-change"
         },
         {
@@ -49,8 +55,14 @@
         {
           "slug": "find-when-a-fixed-route-opens",
           "title": "Find when a fixed route opens",
-          "number": "6",
+          "number": "7",
           "source": "advanced-graphs--find-when-a-fixed-route-opens"
+        },
+        {
+          "slug": "compare-two-arrivals-at-the-same-rising-cell",
+          "title": "Compare two arrivals at the same rising cell",
+          "number": "8",
+          "source": "advanced-graphs--compare-two-arrivals-at-the-same-rising-cell"
         },
         {
           "slug": "leetcode-778",
@@ -67,13 +79,13 @@
         {
           "slug": "convert-stops-into-flight-legs",
           "title": "Convert stops into flight legs",
-          "number": "7",
+          "number": "9",
           "source": "advanced-graphs--convert-stops-into-flight-legs"
         },
         {
           "slug": "allow-one-more-flight",
           "title": "Allow one more flight",
-          "number": "8",
+          "number": "10",
           "source": "advanced-graphs--allow-one-more-flight"
         },
         {
@@ -86,19 +98,31 @@
     },
     {
       "title": "Connect every vertex at minimum total cost",
-      "bridge": "Use distances to price edges, grow a tree one connection at a time, then test which edges an optimal tree needs.",
+      "bridge": "First price one connection. Compare two selection rules, then follow globally sorted edges for the point-connection problem. Use the same construction to test required and forbidden connections.",
       "steps": [
         {
           "slug": "price-a-manhattan-connection",
           "title": "Price a Manhattan connection",
-          "number": "9",
+          "number": "11",
           "source": "advanced-graphs--price-a-manhattan-connection"
         },
         {
           "slug": "choose-the-cheapest-crossing-edge",
-          "title": "Choose the cheapest crossing edge",
-          "number": "10",
+          "title": "Choose the cheapest crossing edge (Prim alternative)",
+          "number": "12",
           "source": "advanced-graphs--choose-the-cheapest-crossing-edge"
+        },
+        {
+          "slug": "test-one-globally-cheapest-remaining-edge",
+          "title": "Test one globally cheapest remaining edge",
+          "number": "13",
+          "source": "advanced-graphs--test-one-globally-cheapest-remaining-edge"
+        },
+        {
+          "slug": "build-a-tree-from-sorted-edges",
+          "title": "Build a tree from sorted edges",
+          "number": "14",
+          "source": "advanced-graphs--build-a-tree-from-sorted-edges"
         },
         {
           "slug": "leetcode-1584",
@@ -107,16 +131,22 @@
           "problemId": 1584
         },
         {
-          "slug": "build-a-tree-from-sorted-edges",
-          "title": "Build a tree from sorted edges",
-          "number": "11",
-          "source": "advanced-graphs--build-a-tree-from-sorted-edges"
-        },
-        {
           "slug": "classify-one-edge-by-two-trials",
           "title": "Classify one edge by two trials",
-          "number": "12",
+          "number": "15",
           "source": "advanced-graphs--classify-one-edge-by-two-trials"
+        },
+        {
+          "slug": "finish-a-three-vertex-tree-with-one-required-link",
+          "title": "Finish a three-vertex tree with one required link",
+          "number": "16",
+          "source": "advanced-graphs--finish-a-three-vertex-tree-with-one-required-link"
+        },
+        {
+          "slug": "finish-a-three-vertex-tree-with-one-closed-link",
+          "title": "Finish a three-vertex tree with one closed link",
+          "number": "17",
+          "source": "advanced-graphs--finish-a-three-vertex-tree-with-one-closed-link"
         },
         {
           "slug": "leetcode-1489",
@@ -133,13 +163,25 @@
         {
           "slug": "spend-just-one-matching-ticket",
           "title": "Spend just one matching ticket",
-          "number": "13",
+          "number": "18",
           "source": "advanced-graphs--spend-just-one-matching-ticket"
+        },
+        {
+          "slug": "spend-or-finish-at-one-airport",
+          "title": "Spend or finish at one airport",
+          "number": "19",
+          "source": "advanced-graphs--spend-or-finish-at-one-airport"
+        },
+        {
+          "slug": "read-a-route-from-finished-airports",
+          "title": "Read a route from finished airports",
+          "number": "20",
+          "source": "advanced-graphs--read-a-route-from-finished-airports"
         },
         {
           "slug": "finish-a-route-when-tickets-run-out",
           "title": "Finish a route when tickets run out",
-          "number": "14",
+          "number": "21",
           "source": "advanced-graphs--finish-a-route-when-tickets-run-out"
         },
         {
@@ -157,7 +199,7 @@
         {
           "slug": "infer-one-alphabet-constraint",
           "title": "Infer one alphabet constraint",
-          "number": "15",
+          "number": "22",
           "source": "advanced-graphs--infer-one-alphabet-constraint"
         },
         {
@@ -169,7 +211,7 @@
         {
           "slug": "place-labels-using-two-valid-orders",
           "title": "Place labels using two valid orders",
-          "number": "16",
+          "number": "23",
           "source": "advanced-graphs--place-labels-using-two-valid-orders"
         },
         {
@@ -185,15 +227,27 @@
       "bridge": "Replace a test between every pair of numbers with connections through the prime factors they have in common.",
       "steps": [
         {
+          "slug": "remove-every-copy-of-one-prime",
+          "title": "Remove every copy of one prime",
+          "number": "24",
+          "source": "advanced-graphs--remove-every-copy-of-one-prime"
+        },
+        {
+          "slug": "decide-whether-a-factor-pair-still-fits",
+          "title": "Decide whether a factor pair still fits",
+          "number": "25",
+          "source": "advanced-graphs--decide-whether-a-factor-pair-still-fits"
+        },
+        {
           "slug": "list-distinct-prime-factors",
           "title": "List distinct prime factors",
-          "number": "17",
+          "number": "26",
           "source": "advanced-graphs--list-distinct-prime-factors"
         },
         {
           "slug": "connect-numbers-through-shared-primes",
           "title": "Connect numbers through shared primes",
-          "number": "18",
+          "number": "27",
           "source": "advanced-graphs--connect-numbers-through-shared-primes"
         },
         {
@@ -201,6 +255,24 @@
           "title": "Greatest Common Divisor Traversal",
           "number": "#2709",
           "problemId": 2709
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Apply familiar route and connection rules to new requirements. Decide which information matters before looking at either solution.",
+      "steps": [
+        {
+          "slug": "the-transfer-voucher",
+          "title": "The transfer voucher",
+          "number": "28",
+          "source": "advanced-graphs--the-transfer-voucher"
+        },
+        {
+          "slug": "three-festival-booths",
+          "title": "Three festival booths",
+          "number": "29",
+          "source": "advanced-graphs--three-festival-booths"
         }
       ]
     }

@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Paintings are on view during integer hours from start through end, inclusive. The gallery now closes just before hour noon. Given one exhibit and a visitor’s hour, return whether the visitor can see it. All four hours use the same time scale.\n\n**Examples**\n\n```text\nstart = 9\nend = 12\nnoon = 12\nhour = 12\nOutput = false\n```\n\n```text\nstart = 9\nend = 11\nnoon = 12\nhour = 11\nOutput = true\n```\n\n```text\nstart = 9\nend = 11\nnoon = 12\nhour = 8\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "The gallery closes at noon",
+      "intuition": "The exhibit includes its final listed hour, while the building is already closed at the newly imposed cutoff.",
+      "approach": "Check the exhibit endpoints and then apply the separate closing hour.",
+      "hints": [
+        "At the closing hour, does a painting’s later end still matter?"
+      ],
+      "code": "function solve(start, end, noon, hour) {\n    return start <= hour && hour <= end && hour < noon;\n}",
+      "pythonCode": "def solve(start, end, noon, hour):\n    return start <= hour <= end and hour < noon",
+      "englishPseudocode": {
+        "javascript": "FUNCTION The gallery closes at noon\n    Check that the visitor arrives within the exhibit’s inclusive hours.\n    Also require the visitor to arrive before the building closes.\n    Return whether both conditions hold.",
+        "python": "FUNCTION The gallery closes at noon\n    Check that the visitor arrives within the exhibit’s inclusive hours.\n    Also require the visitor to arrive before the building closes.\n    Return whether both conditions hold."
+      },
+      "walkthrough": "The painting is listed for hours 9 through 12. The building closes at hour 12.\nA visitor at 12 meets the exhibit endpoints but misses the building cutoff.\nReturn false.",
+      "pythonWalkthrough": "The painting is listed for hours 9 through 12. The building closes at hour 12.\nA visitor at 12 meets the exhibit endpoints but misses the building cutoff.\nReturn false.",
+      "explanation": "Changing which endpoint is included changes the answer for a visit exactly at closing.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "start = 9\nend = 12\nnoon = 12\nhour = 12\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        9,
+        12,
+        12,
+        12
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        9,
+        11,
+        12,
+        11
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        9,
+        11,
+        12,
+        8
+      ],
+      "want": false
+    }
+  ]
+}

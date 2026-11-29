@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "There are n people numbered from zero. An invitation is an ordered pair of distinct IDs. Return the people who invited start and also received an invitation from start, in increasing ID order. Repeated invitations have no extra effect.\n\n**Examples**\n\n```text\nn = 3\ninvitations = [[0, 2], [1, 0], [2, 0], [0, 2]]\nstart = 0\nOutput = [2]\n```\n\n```text\nn = 2\ninvitations = [[0, 1]]\nstart = 0\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Invitations that go both ways",
+      "intuition": "A one-way invitation satisfies only one side of the agreement. Remember the two directions separately before deciding who qualifies.",
+      "approach": "Track invitations from the chosen person and invitations to that person separately. Collect IDs present in both lists of marks.",
+      "hints": [
+        "How would you tell an invitation from start apart from an invitation to start?"
+      ],
+      "code": "function solve(n, invitations, start) {\n    const sent = Array(n).fill(false);\n    const received = Array(n).fill(false);\n    for (const [a, b] of invitations) {\n        if (a === start) {\n            sent[b] = true;\n        }\n        if (b === start) {\n            received[a] = true;\n        }\n    }\n    const mutual = [];\n    for (let v = 0; v < n; v++) {\n        if (sent[v] && received[v]) {\n            mutual.push(v);\n        }\n    }\n    return mutual;\n}",
+      "pythonCode": "def solve(n, invitations, start):\n    sent = [False] * n\n    received = [False] * n\n    for a, b in invitations:\n        if a == start:\n            sent[b] = True\n        if b == start:\n            received[a] = True\n    mutual = []\n    for v in range(n):\n        if sent[v] and received[v]:\n            mutual.append(v)\n    return mutual",
+      "englishPseudocode": {
+        "javascript": "FUNCTION invitations that go both ways\n    Begin with no outgoing or incoming matches\n    For each invitation:\n        If it starts with the chosen person, remember its destination\n        If it ends with the chosen person, remember its sender\n    Visit people by ID and collect those who appear in both groups\n    Return the mutual contacts",
+        "python": "FUNCTION invitations that go both ways\n    Begin with no outgoing or incoming matches\n    For each invitation:\n        If it starts with the chosen person, remember its destination\n        If it ends with the chosen person, remember its sender\n    Visit people by ID and collect those who appear in both groups\n    Return the mutual contacts"
+      },
+      "walkthrough": "For start 0, 0→2 records outgoing 2. Then 1→0 records incoming 1.\n2→0 records incoming 2. Another 0→2 changes nothing.\nOnly ID 2 appears in both directions. Return [2].",
+      "pythonWalkthrough": "For start 0, 0→2 records outgoing 2. Then 1→0 records incoming 1.\n2→0 records incoming 2. Another 0→2 changes nothing.\nOnly ID 2 appears in both directions. Return [2].",
+      "explanation": "Separate marks ensure two copies of the same one-way invitation cannot imitate a reciprocal connection.",
+      "timeComplexity": "O(N + E)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of people.",
+        "E": "Number of invitations."
+      },
+      "example": "n = 3\ninvitations = [[0, 2], [1, 0], [2, 0], [0, 2]]\nstart = 0\nOutput = [2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        0
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        2,
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        0
+      ],
+      "want": []
+    }
+  ]
+}

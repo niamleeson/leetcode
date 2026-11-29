@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "You are landing at index i and must have jumped forward between short and long positions, inclusive. Indices begin at zero. Return the first and last possible launch indices as a pair, or an empty list if no such launch exists. Assume 1 ≤ short ≤ long.\n\n**Examples**\n\n```text\ni = 3\nshort = 2\nlong = 5\nOutput = [0, 1]\n```\n\n```text\ni = 1\nshort = 2\nlong = 5\nOutput = []\n```\n\n```text\ni = 8\nshort = 2\nlong = 5\nOutput = [3, 6]\n```",
+  "solutions": [
+    {
+      "title": "Locate the first and last launch",
+      "intuition": "The longest jump starts farthest back. The shortest jump starts closest to the landing.",
+      "approach": "Work backward from the landing using the two legal distances. Clip the earlier launch to the beginning of the board.",
+      "hints": [
+        "If even the closest launch lies before zero, is there any legal launch?"
+      ],
+      "code": "function solve(i, short, long) {\n    const last = i - short;\n    if (last < 0) return [];\n    const first = Math.max(0, i - long);\n    return [first, last];\n}",
+      "pythonCode": "def solve(i, short, long):\n    last = i - short\n    if last < 0:\n        return []\n    first = max(0, i - long)\n    return [first, last]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Locate the first and last launch\n    Locate the closest launch by undoing the shortest jump.\n    If it falls before the board, return no launches.\n    Locate the farthest launch by undoing the longest jump, stopping at the start of the board.\n    Return the farthest and closest indices.",
+        "python": "FUNCTION Locate the first and last launch\n    Locate the closest launch by undoing the shortest jump.\n    If it falls before the board, return no launches.\n    Locate the farthest launch by undoing the longest jump, stopping at the start of the board.\n    Return the farthest and closest indices."
+      },
+      "walkthrough": "Landing 3 allows jumps of 2 through 5.\nReversing a two-place jump reaches 1. Reversing five would reach −2, before the board, so use 0.\nBoth indices 0 and 1 can launch. Return [0, 1].",
+      "pythonWalkthrough": "Landing 3 allows jumps of 2 through 5.\nReversing a two-place jump reaches 1. Reversing five would reach −2, before the board, so use 0.\nBoth indices 0 and 1 can launch. Return [0, 1].",
+      "explanation": "Every index between the returned endpoints is the right distance away. A later step checks which of those positions are actually reachable.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "i = 3\nshort = 2\nlong = 5\nOutput = [0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2,
+        5
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        1,
+        2,
+        5
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        8,
+        2,
+        5
+      ],
+      "want": [
+        3,
+        6
+      ]
+    }
+  ]
+}

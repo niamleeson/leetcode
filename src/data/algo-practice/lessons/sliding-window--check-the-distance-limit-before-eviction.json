@@ -1,0 +1,72 @@
+{
+  "descriptionMarkdown": "The previous list contains exactly k distinct entries in arrival order, where k may be zero. For one incoming value, first test whether it repeats within distance k. Return [is repeat, last k entries after arrival], retaining duplicates in this illustrative history.\n\n**Examples**\n\n```text\nprevious = [1, 2]\nincoming = 1\nOutput = [true, [2, 1]]\n```\n\n```text\nprevious = [1, 2]\nincoming = 3\nOutput = [false, [2, 3]]\n```\n\n```text\nprevious = []\nincoming = 4\nOutput = [false, []]\n```",
+  "solutions": [
+    {
+      "title": "Check the distance limit before eviction",
+      "intuition": "An entry at the distance limit still qualifies now even though it will be too old for the following arrival.",
+      "approach": "Check before eviction, then replace the oldest entry with the new one for the next turn.",
+      "hints": [
+        "Include the oldest entry in the comparison for this turn."
+      ],
+      "code": "function solve(previous, incoming) {\n    let hit = false;\n    for (const value of previous) {\n        if (value === incoming) {\n            hit = true;\n        }\n    }\n    if (previous.length === 0) {\n        return [hit, []];\n    }\n    let nextWindow = previous.slice(1);\n    nextWindow.push(incoming);\n    return [hit, nextWindow];\n}",
+      "pythonCode": "def solve(previous, incoming):\n    hit = False\n    for value in previous:\n        if value == incoming:\n            hit = True\n    if len(previous) == 0:\n        return [hit,[]]\n    nextWindow = previous[1:]\n    nextWindow.append(incoming)\n    return [hit,nextWindow]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check one arrival at the distance limit\n    Look for the arriving value among all previously eligible entries\n    For zero distance keep the history empty\n    Otherwise let the oldest entry leave only after checking it\n    Record the incoming entry and return both the decision and new history",
+        "python": "FUNCTION check one arrival at the distance limit\n    Look for the arriving value among all previously eligible entries\n    For zero distance keep the history empty\n    Otherwise let the oldest entry leave only after checking it\n    Record the incoming entry and return both the decision and new history"
+      },
+      "walkthrough": "1. For [1,2] and incoming 1, the older 1 is exactly two positions away.\n2. It qualifies, so record a repeat before removing that oldest slot.\n3. The new two entries are [2,1]. Return [true,[2,1]].",
+      "pythonWalkthrough": "1. For [1,2] and incoming 1, the older 1 is exactly two positions away.\n2. It qualifies, so record a repeat before removing that oldest slot.\n3. The new two entries are [2,1]. Return [true,[2,1]].",
+      "explanation": "The real search can return immediately upon a hit. Until its first hit, all stored values are distinct and a set is sufficient.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "Size of the earlier window."
+      },
+      "example": "previous = [1, 2]\nincoming = 1\nOutput = [true, [2, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        1
+      ],
+      "want": [
+        true,
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "want": [
+        false,
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        4
+      ],
+      "want": [
+        false,
+        []
+      ]
+    }
+  ]
+}

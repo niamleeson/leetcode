@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Given distinct lowercase words of the same nonzero length, a valid letter position i, and a pattern with a star at i, index the words by their pattern at i. Return the bucket for the supplied pattern in input order, or an empty list.\n\n**Examples**\n\n```text\nwords = [\"hot\", \"dot\", \"hit\", \"hut\"]\ni = 1\npattern = \"h*t\"\nOutput = [\"hot\", \"hit\", \"hut\"]\n```\n\n```text\nwords = [\"cat\", \"cot\"]\ni = 1\npattern = \"d*g\"\nOutput = []\n```\n\n```text\nwords = []\ni = 0\npattern = \"*\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Look up a word-pattern bucket",
+      "intuition": "Using the masked word as a key groups all words consistent with those fixed letters. Every later lookup can go straight to its candidates.",
+      "approach": "Index the original words under their masked spellings. One lookup by the requested masked spelling retrieves its complete bucket.",
+      "hints": [
+        "The masked spelling chooses the bucket; which spelling should you store in it?"
+      ],
+      "code": "function solve(words, i, pattern) {\n    const buckets = new Map();\n    for (const word of words) {\n        const key = word.slice(0, i) + \"*\" + word.slice(i + 1);\n        if (!buckets.has(key)) {\n            buckets.set(key, []);\n        }\n        buckets.get(key).push(word);\n    }\n    return buckets.get(pattern) ?? [];\n}",
+      "pythonCode": "def solve(words, i, pattern):\n    buckets = {}\n    for word in words:\n        key = word[:i] + \"*\" + word[i + 1:]\n        if key not in buckets:\n            buckets[key] = []\n        buckets[key].append(word)\n    return buckets.get(pattern, [])",
+      "englishPseudocode": {
+        "javascript": "FUNCTION look up a word-pattern bucket\n    Begin with no pattern buckets\n    For each word:\n        Hide the selected position to obtain its key\n        If this key is new, start an empty bucket\n        Add the original word to its bucket\n    Return the requested bucket, or an empty list if it does not exist",
+        "python": "FUNCTION look up a word-pattern bucket\n    Begin with no pattern buckets\n    For each word:\n        Hide the selected position to obtain its key\n        If this key is new, start an empty bucket\n        Add the original word to its bucket\n    Return the requested bucket, or an empty list if it does not exist"
+      },
+      "walkthrough": "At index 1, hot makes h*t, so its bucket starts [hot].\ndot makes d*t. hit makes h*t and joins hot. hut also makes h*t and joins them.\nLook up h*t and return [\"hot\", \"hit\", \"hut\"].",
+      "pythonWalkthrough": "At index 1, hot makes h*t, so its bucket starts [hot].\ndot makes d*t. hit makes h*t and joins hot. hut also makes h*t and joins them.\nLook up h*t and return [\"hot\", \"hit\", \"hut\"].",
+      "explanation": "Indexing all positions gives the full Word Ladder neighbor table. When exploring, omit the current word itself via the visited check.",
+      "timeComplexity": "O(W × L + 1)",
+      "spaceComplexity": "O(W × L + 1)",
+      "variables": {
+        "W": "Number of input words.",
+        "L": "Characters per word; copied pattern keys may be this long."
+      },
+      "example": "words = [\"hot\", \"dot\", \"hit\", \"hut\"]\ni = 1\npattern = \"h*t\"\nOutput = [\"hot\", \"hit\", \"hut\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "hot",
+          "dot",
+          "hit",
+          "hut"
+        ],
+        1,
+        "h*t"
+      ],
+      "want": [
+        "hot",
+        "hit",
+        "hut"
+      ]
+    },
+    {
+      "args": [
+        [
+          "cat",
+          "cot"
+        ],
+        1,
+        "d*g"
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [],
+        0,
+        "*"
+      ],
+      "want": []
+    }
+  ]
+}

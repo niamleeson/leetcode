@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Temperatures are recorded in order. Earlier and today are valid indices with earlier < today, and the earlier day is still waiting. Return [earlier,days waited] if today is strictly warmer or null if it is not.\n\n**Examples**\n\n```text\ntemps = [70, 69, 72]\nearlier = 0\ntoday = 2\nOutput = [0, 2]\n```\n\n```text\ntemps = [70, 70]\nearlier = 0\ntoday = 1\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Write a wait time for one earlier day",
+      "intuition": "The answer belongs to the day that started waiting. Saving its index supplies both the destination and the waiting distance.",
+      "approach": "Compare the two readings but compute the delay from their indices.",
+      "hints": [
+        "An equal temperature does not end the wait."
+      ],
+      "code": "function solve(temps, earlier, today) {\n    if (temps[today] <= temps[earlier]) {\n        return null;\n    }\n    return [earlier, today - earlier];\n}",
+      "pythonCode": "def solve(temps, earlier, today):\n    if temps[today] <= temps[earlier]:\n        return None\n    return [earlier,today-earlier]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION resolve one recorded day\n    Read the temperatures at the stored earlier index and today’s index\n    If today is no warmer, leave the earlier day unresolved\n    Otherwise return the earlier day’s position and the elapsed days",
+        "python": "FUNCTION resolve one recorded day\n    Read the temperatures at the stored earlier index and today’s index\n    If today is no warmer, leave the earlier day unresolved\n    Otherwise return the earlier day’s position and the elapsed days"
+      },
+      "walkthrough": "1. Temperatures [70,69,72] have day 0 still waiting at day 2.\n2. Today’s 72 is warmer than day 0’s 70, after two days.\n3. Return [0,2]. The wait is written under the earlier index.",
+      "pythonWalkthrough": "1. Temperatures [70,69,72] have day 0 still waiting at day 2.\n2. Today’s 72 is warmer than day 0’s 70, after two days.\n3. Return [0,2]. The wait is written under the earlier index.",
+      "explanation": "A stack of unresolved indices lets a single warm day perform this same update for several earlier days.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "temps = [70, 69, 72]\nearlier = 0\ntoday = 2\nOutput = [0, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          70,
+          69,
+          72
+        ],
+        0,
+        2
+      ],
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          70,
+          70
+        ],
+        0,
+        1
+      ],
+      "want": null
+    }
+  ]
+}

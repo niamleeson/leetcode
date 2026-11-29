@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "seats is a list of labels and marked is a parallel list of Booleans. Reverse the order of labels in marked seats while every unmarked seat keeps its label. Return the updated seats.\n\n**Examples**\n\n```text\nseats = [\"A\", \"B\", \"C\", \"D\", \"E\"]\nmarked = [true, false, true, false, true]\nOutput = [\"E\", \"B\", \"C\", \"D\", \"A\"]\n```\n\n```text\nseats = [\"A\", \"B\"]\nmarked = [false, true]\nOutput = [\"A\", \"B\"]\n```",
+  "solutions": [
+    {
+      "title": "Reverse only the marked seats",
+      "intuition": "Only marked seats take part in the reversal. Ignored seats do not change the relative reversal order of the participating labels.",
+      "approach": "Skip unmarked endpoints and swap the remaining marked endpoints in pairs.",
+      "hints": [
+        "Does an unmarked seat need a swap or just a cursor move?"
+      ],
+      "code": "function solve(seats, marked) {\n    let left = 0;\n    let right = seats.length - 1;\n    while (left < right) {\n        if (!marked[left]) {\n            left += 1;\n        } else {\n            if (!marked[right]) {\n                right -= 1;\n            } else {\n                let saved = seats[left];\n                seats[left] = seats[right];\n                seats[right] = saved;\n                left += 1;\n                right -= 1;\n            }\n        }\n    }\n    return seats;\n}",
+      "pythonCode": "def solve(seats, marked):\n    left = 0\n    right = len(seats)-1\n    while left < right:\n        if not marked[left]:\n            left += 1\n        elif not marked[right]:\n            right -= 1\n        else:\n            saved = seats[left]\n            seats[left] = seats[right]\n            seats[right] = saved\n            left += 1\n            right -= 1\n    return seats",
+      "englishPseudocode": {
+        "javascript": "FUNCTION reverse labels in marked seats\n    Start with the two ends of the row\n    While the cursors are apart:\n        Pass an unmarked seat without moving its label\n        If both seats are marked, exchange their labels and advance inward\n    Return the seating row",
+        "python": "FUNCTION reverse labels in marked seats\n    Start with the two ends of the row\n    While the cursors are apart:\n        Pass an unmarked seat without moving its label\n        If both seats are marked, exchange their labels and advance inward\n    Return the seating row"
+      },
+      "walkthrough": "1. In [A,B,C,D,E], seats 0,2,4 are marked.\n2. Exchange A and E. Skip unmarked seats 1 and 3.\n3. The marked center stays C. Return [E,B,C,D,A].",
+      "pythonWalkthrough": "1. In [A,B,C,D,E], seats 0,2,4 are marked.\n2. Exchange A and E. Skip unmarked seats 1 and 3.\n3. The marked center stays C. Return [E,B,C,D,A].",
+      "explanation": "A full reversal changes every mirrored pair. Here the mirrors are positions within the eligible seats only.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of seats."
+      },
+      "example": "seats = [\"A\", \"B\", \"C\", \"D\", \"E\"]\nmarked = [true, false, true, false, true]\nOutput = [\"E\", \"B\", \"C\", \"D\", \"A\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        [
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      ],
+      "want": [
+        "E",
+        "B",
+        "C",
+        "D",
+        "A"
+      ]
+    },
+    {
+      "args": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "want": [
+        "A",
+        "B"
+      ]
+    }
+  ]
+}

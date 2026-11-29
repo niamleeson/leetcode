@@ -1,0 +1,77 @@
+{
+  "descriptionMarkdown": "Prices are sorted, distinct positive integers. Choose two different products that cost exactly budget together. Return all [lower price, higher price] pairs, ordered by lower price.\n\n**Examples**\n\n```text\nprices = [1, 2, 3, 4]\nbudget = 5\nOutput = [[1, 4], [2, 3]]\n```\n\n```text\nprices = [3]\nbudget = 6\nOutput = []\n```\n\n```text\nprices = [2, 4, 8]\nbudget = 10\nOutput = [[2, 8]]\n```",
+  "solutions": [
+    {
+      "title": "A pair for the picnic",
+      "intuition": "Buying two different products fixes their relative index order. Sorted prices tell you when a chosen first product can no longer have an affordable partner.",
+      "approach": "Fix each first price and test only later partners. Record exact matches and stop the inner search when its prices have become too high.",
+      "hints": [
+        "After choosing a first product, can a cheaper partner appear after an over-budget one?"
+      ],
+      "code": "function solve(prices, budget) {\n    const pairs = [];\n    for (let i = 0; i < prices.length; i++) {\n        for (let j = i + 1; j < prices.length; j++) {\n            const total = prices[i] + prices[j];\n            if (total > budget) {\n                break;\n            }\n            if (total === budget) {\n                pairs.push([prices[i], prices[j]]);\n            }\n        }\n    }\n    return pairs;\n}",
+      "pythonCode": "def solve(prices, budget):\n    pairs = []\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            total = prices[i] + prices[j]\n            if total > budget:\n                break\n            if total == budget:\n                pairs.append([prices[i], prices[j]])\n    return pairs",
+      "englishPseudocode": {
+        "javascript": "FUNCTION a pair for the picnic\n    Start an empty list of pairs\n    For each first product:\n        Try only later products as its partner\n            If the pair is too expensive, stop trying partners for this first product\n            If the pair costs exactly the budget, record its prices\n    Return the recorded pairs",
+        "python": "FUNCTION a pair for the picnic\n    Start an empty list of pairs\n    For each first product:\n        Try only later products as its partner\n            If the pair is too expensive, stop trying partners for this first product\n            If the pair costs exactly the budget, record its prices\n    Return the recorded pairs"
+      },
+      "walkthrough": "For prices [1, 2, 3, 4] and budget 5, pair 1 with 2 and 3 for totals 3 and 4; record [1,4] at total 5.\nWith 2, record [2,3] at total 5, then stop at 2+4=6.\nWith 3, stop at 3+4=7. The final product has no later partner.\nReturn [[1,4], [2,3]].",
+      "pythonWalkthrough": "For prices [1, 2, 3, 4] and budget 5, pair 1 with 2 and 3 for totals 3 and 4; record [1,4] at total 5.\nWith 2, record [2,3] at total 5, then stop at 2+4=6.\nWith 3, stop at 3+4=7. The final product has no later partner.\nReturn [[1,4], [2,3]].",
+      "explanation": "Increasing indices prevent duplicate purchase pairs. A later price can only raise the total, which makes early stopping safe.",
+      "timeComplexity": "O(N² + 1)",
+      "spaceComplexity": "O(K + 1)",
+      "variables": {
+        "N": "Number of products.",
+        "K": "Number of returned pairs."
+      },
+      "example": "prices = [1, 2, 3, 4]\nbudget = 5\nOutput = [[1, 4], [2, 3]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        5
+      ],
+      "want": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        6
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          2,
+          4,
+          8
+        ],
+        10
+      ],
+      "want": [
+        [
+          2,
+          8
+        ]
+      ]
+    }
+  ]
+}

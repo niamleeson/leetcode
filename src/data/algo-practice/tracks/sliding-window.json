@@ -23,6 +23,12 @@
           "source": "sliding-window--find-the-first-eligible-earlier-index"
         },
         {
+          "slug": "check-the-distance-limit-before-eviction",
+          "title": "Check the distance limit before eviction",
+          "number": "4",
+          "source": "sliding-window--check-the-distance-limit-before-eviction"
+        },
+        {
           "slug": "leetcode-219",
           "title": "Contains Duplicate II",
           "number": "#219",
@@ -31,8 +37,20 @@
         {
           "slug": "shift-a-two-letter-frequency-window",
           "title": "Shift a two-letter frequency window",
-          "number": "4",
+          "number": "5",
           "source": "sliding-window--shift-a-two-letter-frequency-window"
+        },
+        {
+          "slug": "update-one-exactly-matched-count",
+          "title": "Update one exactly matched count",
+          "number": "6",
+          "source": "sliding-window--update-one-exactly-matched-count"
+        },
+        {
+          "slug": "slide-the-exact-match-score-across-two-letters",
+          "title": "Slide the exact-match score across two letters",
+          "number": "7",
+          "source": "sliding-window--slide-the-exact-match-score-across-two-letters"
         },
         {
           "slug": "leetcode-567",
@@ -43,7 +61,7 @@
         {
           "slug": "remember-the-cheapest-earlier-price",
           "title": "Remember the cheapest earlier price",
-          "number": "5",
+          "number": "8",
           "source": "sliding-window--remember-the-cheapest-earlier-price"
         },
         {
@@ -61,7 +79,7 @@
         {
           "slug": "remove-one-conflicting-letter",
           "title": "Remove one conflicting letter",
-          "number": "6",
+          "number": "9",
           "source": "sliding-window--remove-one-conflicting-letter"
         },
         {
@@ -73,8 +91,20 @@
         {
           "slug": "price-the-replacement-budget",
           "title": "Price the replacement budget",
-          "number": "7",
+          "number": "10",
           "source": "sliding-window--price-the-replacement-budget"
+        },
+        {
+          "slug": "distinguish-an-exact-count-from-a-saved-record",
+          "title": "Distinguish an exact count from a saved record",
+          "number": "11",
+          "source": "sliding-window--distinguish-an-exact-count-from-a-saved-record"
+        },
+        {
+          "slug": "check-whether-the-current-window-witnesses-the-best",
+          "title": "Check whether the current window witnesses the best",
+          "number": "12",
+          "source": "sliding-window--check-whether-the-current-window-witnesses-the-best"
         },
         {
           "slug": "leetcode-424",
@@ -85,7 +115,7 @@
         {
           "slug": "shrink-a-qualifying-positive-sum",
           "title": "Shrink a qualifying positive sum",
-          "number": "8",
+          "number": "13",
           "source": "sliding-window--shrink-a-qualifying-positive-sum"
         },
         {
@@ -97,13 +127,13 @@
         {
           "slug": "recognize-a-newly-satisfied-letter",
           "title": "Recognize a newly satisfied letter",
-          "number": "9",
+          "number": "14",
           "source": "sliding-window--recognize-a-newly-satisfied-letter"
         },
         {
           "slug": "know-when-a-left-removal-loses-coverage",
           "title": "Know when a left removal loses coverage",
-          "number": "10",
+          "number": "15",
           "source": "sliding-window--know-when-a-left-removal-loses-coverage"
         },
         {
@@ -121,13 +151,19 @@
         {
           "slug": "choose-between-neighboring-closest-windows",
           "title": "Choose between neighboring closest windows",
-          "number": "11",
+          "number": "16",
           "source": "sliding-window--choose-between-neighboring-closest-windows"
+        },
+        {
+          "slug": "keep-one-possible-first-passing-window",
+          "title": "Keep one possible first passing window",
+          "number": "17",
+          "source": "sliding-window--keep-one-possible-first-passing-window"
         },
         {
           "slug": "find-the-first-window-that-can-stay",
           "title": "Find the first window that can stay",
-          "number": "12",
+          "number": "18",
           "source": "sliding-window--find-the-first-window-that-can-stay"
         },
         {
@@ -145,26 +181,56 @@
         {
           "slug": "expire-a-maximum-candidate",
           "title": "Expire a maximum candidate",
-          "number": "13",
+          "number": "19",
           "source": "sliding-window--expire-a-maximum-candidate"
         },
         {
           "slug": "discard-a-dominated-maximum",
           "title": "Discard a dominated maximum",
-          "number": "14",
+          "number": "20",
           "source": "sliding-window--discard-a-dominated-maximum"
         },
         {
           "slug": "update-both-ends-of-a-maximum-deque",
           "title": "Update both ends of a maximum deque",
-          "number": "15",
+          "number": "21",
           "source": "sliding-window--update-both-ends-of-a-maximum-deque"
+        },
+        {
+          "slug": "locate-the-ends-of-a-wrapped-candidate-queue",
+          "title": "Locate the ends of a wrapped candidate queue",
+          "number": "22",
+          "source": "sliding-window--locate-the-ends-of-a-wrapped-candidate-queue"
+        },
+        {
+          "slug": "expire-then-append-across-a-ring-boundary",
+          "title": "Expire then append across a ring boundary",
+          "number": "23",
+          "source": "sliding-window--expire-then-append-across-a-ring-boundary"
         },
         {
           "slug": "leetcode-239",
           "title": "Sliding Window Maximum",
           "number": "#239",
           "problemId": 239
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Work out which information to remember as each new day or label arrives.",
+      "steps": [
+        {
+          "slug": "longest-two-design-streak",
+          "title": "Longest two-design streak",
+          "number": "24",
+          "source": "sliding-window--longest-two-design-streak"
+        },
+        {
+          "slug": "cheapest-inspection-shift",
+          "title": "Cheapest inspection shift",
+          "number": "25",
+          "source": "sliding-window--cheapest-inspection-shift"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "descriptionMarkdown": "A pending entry carries cost queued. The best distance currently stored for that vertex is best, which is no larger than queued. Return whether this entry still needs to be expanded.\n\n**Examples**\n\n```text\nqueued = 9\nbest = 4\nOutput = false\n```\n\n```text\nqueued = 4\nbest = 4\nOutput = true\n```",
+  "descriptionMarkdown": "A pending entry carries cost queued. The best distance currently stored for that vertex is best, which is no larger than queued. Return whether this entry still needs to be expanded.\n\nHere the saved value is a tentative best, as in Path with Minimum Effort. Network Delay Time instead records finalized vertices, a distinction practiced before that problem.\n\n**Examples**\n\n```text\nqueued = 9\nbest = 4\nOutput = false\n```\n\n```text\nqueued = 4\nbest = 4\nOutput = true\n```",
   "solutions": [
     {
       "title": "Discard an outdated path entry",

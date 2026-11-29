@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "The cell immediately below and right of three known origin-based prefix totals contains value. Given the prefix above it, the prefix left of it, and their shared diagonal prefix, return the new prefix total including this cell. Boundary padding supplies zero when needed.\n\n**Examples**\n\n```text\nvalue = 4\nabove = 3\nleft = 4\ndiagonal = 1\nOutput = 10\n```\n\n```text\nvalue = 2\nabove = 0\nleft = 1\ndiagonal = 0\nOutput = 3\n```\n\n```text\nvalue = 1\nabove = 0\nleft = 0\ndiagonal = 0\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Fill one padded rectangle prefix cell",
+      "intuition": "The two prior rectangles cover everything needed except the new cell and count their intersection twice.",
+      "approach": "Combine the two completed prefix neighbors, correct their overlap, and add the current cell.",
+      "hints": [
+        "Building a prefix adds strips; reading a subrectangle removes strips."
+      ],
+      "code": "function solve(value, above, left, diagonal) {\n    return ((value + above) + left) - diagonal;\n}",
+      "pythonCode": "def solve(value, above, left, diagonal):\n    return value + above + left - diagonal",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build one grid prefix\n    Combine the rectangles directly above and to the left\n    Remove their shared diagonal rectangle once\n    Include the newly reached cell and return the total",
+        "python": "FUNCTION build one grid prefix\n    Combine the rectangles directly above and to the left\n    Remove their shared diagonal rectangle once\n    Include the newly reached cell and return the total"
+      },
+      "walkthrough": "1. In [[1,2],[3,4]], the prefix above the final cell totals 3 and the prefix left of it totals 4.\n2. Their diagonal overlap is 1, so together they cover 6.\n3. Add the new cell 4. Return 10.",
+      "pythonWalkthrough": "1. In [[1,2],[3,4]], the prefix above the final cell totals 3 and the prefix left of it totals 4.\n2. Their diagonal overlap is 1, so together they cover 6.\n3. Add the new cell 4. Return 10.",
+      "explanation": "A row-major fill works because both neighbors and their shared diagonal are available before the current cell.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 4\nabove = 3\nleft = 4\ndiagonal = 1\nOutput = 10"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        3,
+        4,
+        1
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "want": 1
+    }
+  ]
+}

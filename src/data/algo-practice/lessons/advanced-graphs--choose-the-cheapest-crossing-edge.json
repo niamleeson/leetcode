@@ -1,8 +1,8 @@
 {
-  "descriptionMarkdown": "Given a list of vertices already inside a growing tree and edges [a,b,cost] in input order, return the cheapest edge touching exactly one inside vertex. Break ties by input order. Return an empty list if none crosses.\n\n**Examples**\n\n```text\ninside = [0, 1]\nedges = [[0, 1, 1], [0, 2, 6], [1, 2, 3], [2, 3, 1]]\nOutput = [1, 2, 3]\n```\n\n```text\ninside = [0]\nedges = [[1, 2, 1]]\nOutput = []\n```",
+  "descriptionMarkdown": "Given a list of vertices already inside a growing tree and edges [a,b,cost] in input order, return the cheapest edge touching exactly one inside vertex. Break ties by input order. Return an empty list if none crosses.\n\nThis exercise teaches Prim’s one-tree rule. The point-connection problem later in this chapter uses Kruskal’s growing forest, where a useful edge can join any two separate groups.\n\n**Examples**\n\n```text\ninside = [0, 1]\nedges = [[0, 1, 1], [0, 2, 6], [1, 2, 3], [2, 3, 1]]\nOutput = [1, 2, 3]\n```\n\n```text\ninside = [0]\nedges = [[1, 2, 1]]\nOutput = []\n```",
   "solutions": [
     {
-      "title": "Choose the cheapest crossing edge",
+      "title": "Choose the cheapest crossing edge (Prim alternative)",
       "intuition": "Exactly one endpoint inside means the edge grows the current tree by one vertex without making a cycle.",
       "approach": "Discard internal and external edges, then minimize the cost among the crossing edges.",
       "hints": [

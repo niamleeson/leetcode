@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "A combined left partition must hold half items. The first list has a items and the second has b. Given proposed cut x in the first list, return whether both lists can supply their assigned counts. All inputs are nonnegative integers.\n\n**Examples**\n\n```text\na = 2\nb = 8\nhalf = 5\nx = 0\nOutput = true\n```\n\n```text\na = 8\nb = 2\nhalf = 5\nx = 0\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Find cuts that fit both lists",
+      "intuition": "The second cut is forced by the first. Both counts must stay inside their own lists.",
+      "approach": "Compute the count owed by the second list and check both capacities.",
+      "hints": [
+        "How many entries must the second list supply if the first supplies none?"
+      ],
+      "code": "function solve(a, b, half, x) {\n    const y = half - x;\n    return x <= a && y >= 0 && y <= b;\n}",
+      "pythonCode": "def solve(a, b, half, x):\n    y = half - x\n    return x <= a and 0 <= y <= b",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find cuts that fit both lists\n    Subtract the chosen first count from the total seats on the left\n    Check that the first list can supply its count\n    Check that the remaining count is nonnegative and fits in the second list\n    Return whether both cuts exist",
+        "python": "FUNCTION find cuts that fit both lists\n    Subtract the chosen first count from the total seats on the left\n    Check that the first list can supply its count\n    Check that the remaining count is nonnegative and fits in the second list\n    Return whether both cuts exist"
+      },
+      "walkthrough": "1. The search list has 2 entries, the other 8, and 5 entries must be on the left.\n2. Cut 0 leaves the second list responsible for all 5; it has 8 available.\n3. Both counts fit, so return true.",
+      "pythonWalkthrough": "1. The search list has 2 entries, the other 8, and 5 entries must be on the left.\n2. Cut 0 leaves the second list responsible for all 5; it has 8 available.\n3. Both counts fit, so return true.",
+      "explanation": "With lengths 2 and 8, every cut of the shorter list works as a count. Cutting the longer list at zero would ask the shorter list for five. The shorter list is the safe search axis when half is the median partition size.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 2\nb = 8\nhalf = 5\nx = 0\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        8,
+        5,
+        0
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        8,
+        2,
+        5,
+        0
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        2,
+        8,
+        5,
+        2
+      ],
+      "want": true
+    }
+  ]
+}

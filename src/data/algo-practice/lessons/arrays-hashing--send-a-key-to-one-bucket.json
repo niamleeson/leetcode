@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A tiny hash table has a positive number of buckets numbered from zero. Assign a nonnegative integer key to a bucket by wrapping around after the last bucket. Return the bucket number.\n\n**Examples**\n\n```text\nkey = 4\nbuckets = 3\nOutput = 1\n```\n\n```text\nkey = 1\nbuckets = 3\nOutput = 1\n```\n\n```text\nkey = 3\nbuckets = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Send a key to one bucket",
+      "intuition": "A bucket number identifies a small group to search. Different keys may arrive at the same bucket.",
+      "approach": "Use the remainder after complete cycles of the bucket count.",
+      "hints": [
+        "Keys one full cycle apart share a bucket."
+      ],
+      "code": "function solve(key, buckets) {\n    return key % buckets;\n}",
+      "pythonCode": "def solve(key, buckets):\n    return key % buckets",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the bucket for a key\n    Count through the bucket numbers in a repeating cycle\n    Return the position reached by the key",
+        "python": "FUNCTION choose the bucket for a key\n    Count through the bucket numbers in a repeating cycle\n    Return the position reached by the key"
+      },
+      "walkthrough": "1. Three buckets cycle through 0, 1, 2.\n2. Key 4 completes one cycle and advances one more position.\n3. Return 1.",
+      "pythonWalkthrough": "1. Three buckets cycle through 0, 1, 2.\n2. Key 4 completes one cycle and advances one more position.\n3. Return 1.",
+      "explanation": "Keys 1 and 4 both go to bucket 1 in a three-bucket table. Their original keys still distinguish them inside that bucket.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "key = 4\nbuckets = 3\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        3
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        1,
+        3
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": 0
+    }
+  ]
+}

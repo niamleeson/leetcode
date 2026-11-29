@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Node i has left child left[i] or −1. Starting at root, return the node IDs pushed as you descend left, in bottom-to-top stack order. The input is an acyclic tree; root may be −1.\n\n**Examples**\n\n```text\nleft = [1, 2, -1]\nroot = 0\nOutput = [0, 1, 2]\n```\n\n```text\nleft = [-1]\nroot = -1\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Save the unfinished left spine",
+      "intuition": "An inorder traversal must finish the left subtree before visiting a pending parent. The deepest pending node is the first ready to visit.",
+      "approach": "Follow left links while saving each encountered node to return to later.",
+      "hints": [
+        "Should a parent be emitted when you first move down its left branch?"
+      ],
+      "code": "function solve(left, root) {\n    const stack = [];\n    let current = root;\n    while (current !== -1) {\n        stack.push(current);\n        current = left[current];\n    }\n    return stack;\n}",
+      "pythonCode": "def solve(left, root):\n    stack = []\n    current = root\n    while current != -1:\n        stack.append(current)\n        current = left[current]\n    return stack",
+      "englishPseudocode": {
+        "javascript": "FUNCTION save the unfinished left spine\n    Begin at the supplied root\n    While a node exists:\n        Save it for a later visit\n        Descend to its left child\n    Return the pending nodes in stack order",
+        "python": "FUNCTION save the unfinished left spine\n    Begin at the supplied root\n    While a node exists:\n        Save it for a later visit\n        Descend to its left child\n    Return the pending nodes in stack order"
+      },
+      "walkthrough": "1. Left links [1,2,-1], root 0. Save 0 and descend to 1.\n2. Save 1 and descend to 2. Save 2, then reach −1.\n3. Return [0,1,2]. Node 2 is now ready to visit.",
+      "pythonWalkthrough": "1. Left links [1,2,-1], root 0. Save 0 and descend to 1.\n2. Save 1 and descend to 2. Save 2, then reach −1.\n3. Return [0,1,2]. Node 2 is now ready to visit.",
+      "explanation": "If the root is missing, the old traversal context can resume immediately because no additional nodes were pushed.",
+      "timeComplexity": "O(H)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "H": "number of nodes on the left spine"
+      },
+      "example": "left = [1, 2, -1]\nroot = 0\nOutput = [0, 1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ],
+        0
+      ],
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          -1
+        ],
+        -1
+      ],
+      "want": []
+    }
+  ]
+}

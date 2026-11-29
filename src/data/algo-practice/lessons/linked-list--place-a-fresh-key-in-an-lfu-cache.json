@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "After any required eviction, bucketOne lists the frequency-one keys in oldest-first order. A fresh key enters with one use. Return [new minimum,updated frequency-one bucket].\n\n**Examples**\n\n```text\nbucketOne = []\nkey = \"k\"\nOutput = [1, [\"k\"]]\n```\n\n```text\nbucketOne = [\"a\"]\nkey = \"k\"\nOutput = [1, [\"a\", \"k\"]]\n```",
+  "solutions": [
+    {
+      "title": "Place a fresh key in an LFU cache",
+      "intuition": "A newly inserted key has the lowest possible positive frequency and is the most recent among keys with that frequency.",
+      "approach": "Append it at the newest end of frequency one and reset the minimum.",
+      "hints": [
+        "At which end of its bucket should a brand-new key enter?"
+      ],
+      "code": "function solve(bucketOne, key) {\n    return [1, [...bucketOne, key]];\n}",
+      "pythonCode": "def solve(bucketOne, key):\n    return [1, bucketOne + [key]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION place a fresh key in an LFU cache\n    Place the new key after all older frequency-one keys\n    Set the cache minimum to one\n    Return the minimum and updated bucket",
+        "python": "FUNCTION place a fresh key in an LFU cache\n    Place the new key after all older frequency-one keys\n    Set the cache minimum to one\n    Return the minimum and updated bucket"
+      },
+      "walkthrough": "1. The eviction left bucket one empty; keys in higher buckets can remain. Insert k.\n2. The new frequency-one bucket is [k], so its frequency is now the minimum.\n3. Return [1,[\"k\"]].",
+      "pythonWalkthrough": "1. The eviction left bucket one empty; keys in higher buckets can remain. Insert k.\n2. The new frequency-one bucket is [k], so its frequency is now the minimum.\n3. Return [1,[\"k\"]].",
+      "explanation": "Insertion can lower the minimum just after a promotion or eviction raised it.",
+      "timeComplexity": "O(B)",
+      "spaceComplexity": "O(B)",
+      "variables": {
+        "B": "size of the returned frequency-one bucket"
+      },
+      "example": "bucketOne = []\nkey = \"k\"\nOutput = [1, [\"k\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [],
+        "k"
+      ],
+      "want": [
+        1,
+        [
+          "k"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "a"
+        ],
+        "k"
+      ],
+      "want": [
+        1,
+        [
+          "a",
+          "k"
+        ]
+      ]
+    }
+  ]
+}

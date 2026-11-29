@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "An array of adjacency lists has one list for each vertex. Add one undirected edge between two distinct vertices a and b and return the updated adjacency lists. The edge was absent.\n\n**Examples**\n\n```text\nadj = [[1], [0], []]\na = 1\nb = 2\nOutput = [[1], [0, 2], [1]]\n```\n\n```text\nadj = [[], []]\na = 0\nb = 1\nOutput = [[1], [0]]\n```",
+  "solutions": [
+    {
+      "title": "Store a two-way connection",
+      "intuition": "An undirected edge must be discoverable from either endpoint, even if the input lists the pair only once.",
+      "approach": "Append each endpoint to the other endpoint’s existing neighbor list.",
+      "hints": [
+        "Could a search starting at b discover a if you store only the first direction?"
+      ],
+      "code": "function solve(adj, a, b) {\n    adj[a].push(b);\n    adj[b].push(a);\n    return adj;\n}",
+      "pythonCode": "def solve(adj, a, b):\n    adj[a].append(b)\n    adj[b].append(a)\n    return adj",
+      "englishPseudocode": {
+        "javascript": "FUNCTION store a two-way connection\n    Add the second endpoint to the first endpoint’s neighbors\n    Add the first endpoint to the second endpoint’s neighbors\n    Return the updated adjacency lists",
+        "python": "FUNCTION store a two-way connection\n    Add the second endpoint to the first endpoint’s neighbors\n    Add the first endpoint to the second endpoint’s neighbors\n    Return the updated adjacency lists"
+      },
+      "walkthrough": "The lists [[1], [0], []] already connect 0 with 1.\nAdd edge [1, 2]: append 2 to the neighbors of 1 and 1 to the neighbors of 2.\nReturn [[1], [0, 2], [1]].",
+      "pythonWalkthrough": "The lists [[1], [0], []] already connect 0 with 1.\nAdd edge [1, 2]: append 2 to the neighbors of 1 and 1 to the neighbors of 2.\nReturn [[1], [0, 2], [1]].",
+      "explanation": "Two appended entries represent a single undirected edge. Existing adjacency lists are updated in place. Appending is amortized constant time.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "adj = [[1], [0], []]\na = 1\nb = 2\nOutput = [[1], [0, 2], [1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          []
+        ],
+        1,
+        2
+      ],
+      "want": [
+        [
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [],
+          []
+        ],
+        0,
+        1
+      ],
+      "want": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A nonempty array has n entries. Equal values occupy separate positions. Given one-based rank k counting from the largest, return its zero-based position counting from the smallest. Assume 1 ≤ k ≤ n.\n\n**Examples**\n\n```text\nn = 5\nk = 3\nOutput = 2\n```\n\n```text\nn = 4\nk = 1\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Locate a descending rank in ascending order",
+      "intuition": "The largest item occupies the final sorted slot. Each additional rank moves one place left.",
+      "approach": "Count k slots back from the position just past the ascending order.",
+      "hints": [
+        "Where does rank one land?"
+      ],
+      "code": "function solve(n, k) {\n    return n - k;\n}",
+      "pythonCode": "def solve(n, k):\n    return n - k",
+      "englishPseudocode": {
+        "javascript": "FUNCTION locate a descending rank in ascending order\n    Start just after the sorted array\n    Move left once per rank counted from the largest\n    Return the resulting index",
+        "python": "FUNCTION locate a descending rank in ascending order\n    Start just after the sorted array\n    Move left once per rank counted from the largest\n    Return the resulting index"
+      },
+      "walkthrough": "1. Five sorted entries occupy indices 0 through 4. The largest is at 4.\n2. For the third largest, move two more slots left to 2.\n3. Return 2.",
+      "pythonWalkthrough": "1. Five sorted entries occupy indices 0 through 4. The largest is at 4.\n2. For the third largest, move two more slots left to 2.\n3. Return 2.",
+      "explanation": "Quickselect searches for this index even though it never sorts the entire array.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 5\nk = 3\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        3
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "descriptionMarkdown": "costs and scheduled are parallel daily lists, with scheduled containing Booleans. Choose exactly k consecutive days that include at least one scheduled inspection. Return their lowest combined cost, or null if no eligible period exists. Assume 1 ≤ k ≤ number of days.\n\n**Examples**\n\n```text\ncosts = [2, 5, 1, 3]\nscheduled = [false, true, false, false]\nk = 2\nOutput = 6\n```\n\n```text\ncosts = [1, 2]\nscheduled = [false, false]\nk = 1\nOutput = null\n```\n\n```text\ncosts = [2]\nscheduled = [true]\nk = 1\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Cheapest inspection shift",
+      "intuition": "A fixed move changes both summaries at the same two endpoints. A cheap shift is a candidate only if its live inspection count is positive.",
+      "approach": "Maintain a sliding sum and a count of inspections, then minimize over qualifying full windows.",
+      "hints": [
+        "Can you update cost and eligibility without scanning the k days again?"
+      ],
+      "code": "function solve(costs, scheduled, k) {\n    let total = 0;\n    let visits = 0;\n    let best = null;\n    for (let i = 0; i < costs.length; i++) {\n        total += costs[i];\n        if (scheduled[i]) {\n            visits += 1;\n        }\n        if (i >= k) {\n            total -= costs[i - k];\n            if (scheduled[i - k]) {\n                visits -= 1;\n            }\n        }\n        if (i + 1 >= k && visits > 0) {\n            if (best === null || total < best) {\n                best = total;\n            }\n        }\n    }\n    return best;\n}",
+      "pythonCode": "def solve(costs, scheduled, k):\n    total = 0\n    visits = 0\n    best = None\n    for i in range(len(costs)):\n        total += costs[i]\n        if scheduled[i]:\n            visits += 1\n        if i >= k:\n            total -= costs[i-k]\n            if scheduled[i-k]:\n                visits -= 1\n        if i+1 >= k and visits > 0:\n            if best is None or total < best:\n                best = total\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the cheapest eligible shift\n    Track both the cost and number of inspections in the current days\n    Add the new day and remove the expired day from both summaries\n    When a full shift contains an inspection, compare its cost with the cheapest eligible shift\n    Return the best cost, or no shift if none qualified",
+        "python": "FUNCTION choose the cheapest eligible shift\n    Track both the cost and number of inspections in the current days\n    Add the new day and remove the expired day from both summaries\n    When a full shift contains an inspection, compare its cost with the cheapest eligible shift\n    Return the best cost, or no shift if none qualified"
+      },
+      "walkthrough": "1. For costs [2,5,1,3] and inspections [false,true,false,false], k=2 gives three shifts.\n2. Days 0–1 cost 7 and include a visit. Days 1–2 also qualify and cost 6.\n3. Days 2–3 cost only 4 but have no inspection. Return 6.",
+      "pythonWalkthrough": "1. For costs [2,5,1,3] and inspections [false,true,false,false], k=2 gives three shifts.\n2. Days 0–1 cost 7 and include a visit. Days 1–2 also qualify and cost 6.\n3. Days 2–3 cost only 4 but have no inspection. Return 6.",
+      "explanation": "Keeping a count handles multiple inspections: when one leaves, another may still make that shift eligible.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of days."
+      },
+      "example": "costs = [2, 5, 1, 3]\nscheduled = [false, true, false, false]\nk = 2\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          1,
+          3
+        ],
+        [
+          false,
+          true,
+          false,
+          false
+        ],
+        2
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          false,
+          false
+        ],
+        1
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        [
+          true
+        ],
+        1
+      ],
+      "want": 2
+    }
+  ]
+}

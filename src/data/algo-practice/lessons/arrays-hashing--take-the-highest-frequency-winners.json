@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "buckets[f] contains keys occurring f times, already in the order to use for ties. Collect the first k keys from the highest frequencies down. Assume k is positive and there are at least k keys.\n\n**Examples**\n\n```text\nbuckets = [[], [8], [4, 7], [], [9]]\nk = 2\nOutput = [9, 4]\n```\n\n```text\nbuckets = [[], [5, 6]]\nk = 1\nOutput = [5]\n```",
+  "solutions": [
+    {
+      "title": "Take the highest-frequency winners",
+      "intuition": "The frequency is already encoded by the bucket’s position, so visiting buckets backward ranks all their contents.",
+      "approach": "Visit decreasing frequencies and stop immediately after collecting the kth key.",
+      "hints": [
+        "A tie need not be read past the requested number of winners."
+      ],
+      "code": "function solve(buckets, k) {\n    let winners = [];\n    for (let f = buckets.length - 1; f > 0; f--) {\n        for (const key of buckets[f]) {\n            winners.push(key);\n            if (winners.length === k) {\n                return winners;\n            }\n        }\n    }\n}",
+      "pythonCode": "def solve(buckets, k):\n    winners = []\n    for f in range(len(buckets)-1,0,-1):\n        for key in buckets[f]:\n            winners.append(key)\n            if len(winners) == k:\n                return winners",
+      "englishPseudocode": {
+        "javascript": "FUNCTION collect high-frequency keys\n    Read bucket sizes from highest frequency to lowest\n    For each key in a visited bucket:\n        Add it to the result\n        Return immediately when the requested number have been collected",
+        "python": "FUNCTION collect high-frequency keys\n    Read bucket sizes from highest frequency to lowest\n    For each key in a visited bucket:\n        Add it to the result\n        Return immediately when the requested number have been collected"
+      },
+      "walkthrough": "1. For [[],[8],[4,7],[],[9]], start at frequency 4 and take 9.\n2. Frequency 3 is empty. At frequency 2 take 4.\n3. Two keys are enough; return [9,4].",
+      "pythonWalkthrough": "1. For [[],[8],[4,7],[],[9]], start at frequency 4 and take 9.\n2. Frequency 3 is empty. At frequency 2 take 4.\n3. Two keys are enough; return [9,4].",
+      "explanation": "The frequency-counting pass and the bucket-building pass can both finish before this final selection pass begins.",
+      "timeComplexity": "O(B + K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "B": "Number of frequency buckets.",
+        "K": "Number of selected keys."
+      },
+      "example": "buckets = [[], [8], [4, 7], [], [9]]\nk = 2\nOutput = [9, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [],
+          [
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [],
+          [
+            9
+          ]
+        ],
+        2
+      ],
+      "want": [
+        9,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          [],
+          [
+            5,
+            6
+          ]
+        ],
+        1
+      ],
+      "want": [
+        5
+      ]
+    }
+  ]
+}

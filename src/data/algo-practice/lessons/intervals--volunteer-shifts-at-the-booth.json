@@ -1,0 +1,113 @@
+{
+  "descriptionMarkdown": "A booth has one seat and closes for one meal break. Each volunteer requests a shift [start, end) and must stay for the whole shift. Return the largest number of requests you can accept without overlapping the break or another accepted shift. Touching endpoints are allowed. Every interval has positive duration.\n\n**Examples**\n\n```text\nrequests = [[1, 6], [2, 3], [3, 4], [4, 7]]\npause = [1, 2]\nOutput = 3\n```\n\n```text\nrequests = []\npause = [2, 4]\nOutput = 0\n```\n\n```text\nrequests = [[0, 3], [1, 2], [3, 5]]\npause = [1, 4]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Volunteer shifts at the booth",
+      "intuition": "A shift that touches the break boundary can still be worked. Among eligible conflicting shifts, an earlier finish leaves more time for later volunteers.",
+      "approach": "Process shifts by finish time, reject any that cross into the break, and accept a remaining shift whenever the booth is free at its start.",
+      "hints": [
+        "Which shifts are impossible even with no other volunteers present?"
+      ],
+      "code": "function solve(requests, pause) {\n    const ordered = requests.slice().sort((a, b) => a[1] - b[1]);\n    let free = -Infinity;\n    let accepted = 0;\n    for (const [start, end] of ordered) {\n        if (start < pause[1] && end > pause[0]) continue;\n        if (start >= free) {\n            accepted++;\n            free = end;\n        }\n    }\n    return accepted;\n}",
+      "pythonCode": "def solve(requests, pause):\n    ordered = sorted(requests, key=lambda shift: shift[1])\n    free = float(\"-inf\")\n    accepted = 0\n    for start, end in ordered:\n        if start < pause[1] and end > pause[0]:\n            continue\n        if start >= free:\n            accepted += 1\n            free = end\n    return accepted",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Volunteer shifts at the booth\n    Read requests in order of finishing time.\n    Begin with a free booth and zero accepted shifts.\n    For each request:\n        Skip a shift that overlaps the meal break.\n        If the booth is free by the start, accept the shift and reserve the seat until it ends.\n    Return the number accepted.",
+        "python": "FUNCTION Volunteer shifts at the booth\n    Read requests in order of finishing time.\n    Begin with a free booth and zero accepted shifts.\n    For each request:\n        Skip a shift that overlaps the meal break.\n        If the booth is free by the start, accept the shift and reserve the seat until it ends.\n    Return the number accepted."
+      },
+      "walkthrough": "For requests [[1, 6], [2, 3], [3, 4], [4, 7]] and break [1, 2), consider [2, 3] first. It begins when the break ends, so accept it.\nAccept [3, 4] at the shared boundary.\nSkip [1, 6], which overlaps the break. Accept [4, 7].\nReturn 3.",
+      "pythonWalkthrough": "For requests [[1, 6], [2, 3], [3, 4], [4, 7]] and break [1, 2), consider [2, 3] first. It begins when the break ends, so accept it.\nAccept [3, 4] at the shared boundary.\nSkip [1, 6], which overlaps the break. Accept [4, 7].\nReturn 3.",
+      "explanation": "Removing shifts that intersect the break leaves a scheduling problem with equal-value requests. At each opening, exchanging a later-finishing compatible shift for the earliest-finishing one preserves every possible later booking.",
+      "timeComplexity": "O(N log N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of shift requests."
+      },
+      "example": "requests = [[1, 6], [2, 3], [3, 4], [4, 7]]\npause = [1, 2]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [],
+        [
+          2,
+          4
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "want": 2
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "For unit jobs sharing one cooldown rule, a valid cooldown lower bound has already been computed using the maximum frequency and its ties. Given total task count jobs and that bound, return the shortest schedule length.\n\n**Examples**\n\n```text\njobs = 10\nbound = 8\nOutput = 10\n```\n\n```text\njobs = 6\nbound = 8\nOutput = 8\n```",
+  "solutions": [
+    {
+      "title": "Fit all work into the cooldown bound",
+      "intuition": "Every task requires a slot. Idle slots remain only when the most frequent labels force more time than the work itself.",
+      "approach": "Compare the amount of real work with the separated-label bound and keep the larger.",
+      "hints": [
+        "What if the cooldown arrangement predicts fewer slots than there are jobs?"
+      ],
+      "code": "function solve(jobs, bound) {\n    return Math.max(jobs, bound);\n}",
+      "pythonCode": "def solve(jobs, bound):\n    return max(jobs, bound)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fit all work into the cooldown bound\n    Determine the minimum length needed for all real tasks\n    Compare it with the minimum imposed by repeat spacing\n    Return the larger requirement",
+        "python": "FUNCTION fit all work into the cooldown bound\n    Determine the minimum length needed for all real tasks\n    Compare it with the minimum imposed by repeat spacing\n    Return the larger requirement"
+      },
+      "walkthrough": "1. Ten jobs must be processed, while the most frequent labels impose a bound of 8.\n2. A schedule of 8 slots cannot contain ten jobs. Other labels fill the cooldown gaps.\n3. Return 10.",
+      "pythonWalkthrough": "1. Ten jobs must be processed, while the most frequent labels impose a bound of 8.\n2. A schedule of 8 slots cannot contain ten jobs. Other labels fill the cooldown gaps.\n3. Return 10.",
+      "explanation": "Together with the previous two exercises this is the frequency-based result used in Task Scheduler.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "jobs = 10\nbound = 8\nOutput = 10"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        10,
+        8
+      ],
+      "want": 10
+    },
+    {
+      "args": [
+        6,
+        8
+      ],
+      "want": 8
+    }
+  ]
+}

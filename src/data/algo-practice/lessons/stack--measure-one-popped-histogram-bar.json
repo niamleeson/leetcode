@@ -16,7 +16,7 @@
       },
       "walkthrough": "For height 3, shorter boundaries are indices 0 and 4.\nIndices 1, 2, and 3 fit, so the width is 3.\nReturn area 3 × 3 = 9.",
       "pythonWalkthrough": "For height 3, shorter boundaries are indices 0 and 4.\nIndices 1, 2, and 3 fit, so the width is 3.\nReturn area 3 × 3 = 9.",
-      "explanation": "A first shorter bar to the right reveals how far a waiting height could extend. Its nearest shorter left boundary supplies the other edge.",
+      "explanation": "A first shorter bar to the right reveals how far a waiting height could extend. Its nearest shorter left boundary supplies the other edge. Here the boundary indices are supplied. In an index-stack implementation, an equal-height bar can temporarily serve as the left boundary of one pop; the earlier equal bar later receives the wider span.",
       "timeComplexity": "O(1)",
       "spaceComplexity": "O(1)",
       "variables": {},

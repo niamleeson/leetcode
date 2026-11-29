@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "Given counts of A and B after a slide, a replacement budget, and an already achieved best length, return [is this particular window valid, updated best achievable length]. This exercise tracks actual validity; earlier valid lengths remain achievable.\n\n**Examples**\n\n```text\na = 2\nb = 2\nbudget = 1\nbest = 4\nOutput = [false, 4]\n```\n\n```text\na = 4\nb = 1\nbudget = 1\nbest = 4\nOutput = [true, 5]\n```\n\n```text\na = 1\nb = 1\nbudget = 0\nbest = 2\nOutput = [false, 2]\n```",
+  "solutions": [
+    {
+      "title": "Check whether the current window witnesses the best",
+      "intuition": "The best result belongs to any earlier valid window, not necessarily the one currently under inspection.",
+      "approach": "Test the current window with its actual most frequent letter and compare with the previously achieved best.",
+      "hints": [
+        "Count ABAB’s true replacements, then ask whether the old length-4 witness disappeared."
+      ],
+      "code": "function solve(a, b, budget, best) {\n    let width = a + b;\n    let cost = width - Math.max(a, b);\n    if (cost <= budget) {\n        return [true, Math.max(best, width)];\n    }\n    return [false, best];\n}",
+      "pythonCode": "def solve(a, b, budget, best):\n    width = a+b\n    cost = width-max(a,b)\n    if cost <= budget:\n        return [True,max(best,width)]\n    return [False,best]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION separate a witness from the saved best\n    Compute the true replacement cost using the current counts\n    If the current window fits the budget, it may improve the best length\n    If it does not fit, retain the previous best\n    Return actual validity and the best length",
+        "python": "FUNCTION separate a witness from the saved best\n    Compute the true replacement cost using the current counts\n    If the current window fits the budget, it may improve the best length\n    If it does not fit, retain the previous best\n    Return actual validity and the best length"
+      },
+      "walkthrough": "1. AABA previously achieved length 4 with budget 1 and frequency record 3.\n2. Append B and drop the first A, giving ABAB with two As and two Bs. It needs two replacements.\n3. Return [false,4]. ABAB is not a new witness; AABA still justifies 4.",
+      "pythonWalkthrough": "1. AABA previously achieved length 4 with budget 1 and frequency record 3.\n2. Append B and drop the first A, giving ABAB with two As and two Bs. It needs two replacements.\n3. Return [false,4]. ABAB is not a new witness; AABA still justifies 4.",
+      "explanation": "A stale frequency record can let the optimized scan preserve a size that was already possible. To grow beyond that size, the length must stay within the budget of a sufficiently high record; when a new record is reached, the corresponding window contains the repetitions needed for that growth.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 2\nb = 2\nbudget = 1\nbest = 4\nOutput = [false, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2,
+        1,
+        4
+      ],
+      "want": [
+        false,
+        4
+      ]
+    },
+    {
+      "args": [
+        4,
+        1,
+        1,
+        4
+      ],
+      "want": [
+        true,
+        5
+      ]
+    },
+    {
+      "args": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "want": [
+        false,
+        2
+      ]
+    }
+  ]
+}

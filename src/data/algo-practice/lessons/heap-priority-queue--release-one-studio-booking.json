@@ -1,0 +1,90 @@
+{
+  "descriptionMarkdown": "Each studio has a list of available recording slots in ascending time order and a cursor to its earliest unused slot. Some studios are closed for the day. Choose the earliest unused slot among open studios, preferring the smaller studio index on ties. Return [studio index,updated cursors], or [−1,original cursors] if no slot qualifies.\n\n**Examples**\n\n```text\nslots = [[1, 8], [2, 5], [2]]\ncursors = [0, 0, 0]\nopen = [false, true, true]\nOutput = [1, [0, 1, 0]]\n```\n\n```text\nslots = [[1], []]\ncursors = [1, 0]\nopen = [true, true]\nOutput = [-1, [1, 0]]\n```",
+  "solutions": [
+    {
+      "title": "Release one studio booking",
+      "intuition": "Each open studio can contribute only its first unused slot. Closed studios and exhausted sources have no eligible entry.",
+      "approach": "Filter the current sources, compare their exposed times, and advance only the chosen studio.",
+      "hints": [
+        "Should a closed studio’s cursor move just because it exposes the earliest clock time?"
+      ],
+      "code": "function solve(slots, cursors, open) {\n    let winner = -1;\n    for (let i = 0; i < slots.length; i++) {\n        if (!open[i] || cursors[i] === slots[i].length) continue;\n        if (winner === -1 || slots[i][cursors[i]] < slots[winner][cursors[winner]]) winner = i;\n    }\n    if (winner !== -1) cursors[winner]++;\n    return [winner, cursors];\n}",
+      "pythonCode": "def solve(slots, cursors, open):\n    winner = -1\n    for i, schedule in enumerate(slots):\n        if not open[i] or cursors[i] == len(schedule):\n            continue\n        if winner == -1 or schedule[cursors[i]] < slots[winner][cursors[winner]]:\n            winner = i\n    if winner != -1:\n        cursors[winner] += 1\n    return [winner, cursors]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION release one studio booking\n    Start without a winner\n    Inspect studios in increasing index order:\n        Ignore closed studios and those with no unused slots\n        Replace the winner when the exposed time is strictly earlier\n    Advance the winner’s cursor if there is one\n    Return the winner and cursors",
+        "python": "FUNCTION release one studio booking\n    Start without a winner\n    Inspect studios in increasing index order:\n        Ignore closed studios and those with no unused slots\n        Replace the winner when the exposed time is strictly earlier\n    Advance the winner’s cursor if there is one\n    Return the winner and cursors"
+      },
+      "walkthrough": "1. Slots [[1,8],[2,5],[2]], all cursors at zero. Studio 0 is closed, so its 1 is ineligible.\n2. Studios 1 and 2 both offer 2. Keep studio 1 on the tie.\n3. Advance just its cursor. Return [1,[0,1,0]].",
+      "pythonWalkthrough": "1. Slots [[1,8],[2,5],[2]], all cursors at zero. Studio 0 is closed, so its 1 is ineligible.\n2. Studios 1 and 2 both offer 2. Keep studio 1 on the tie.\n3. Advance just its cursor. Return [1,[0,1,0]].",
+      "explanation": "This combines choosing eligible sources, ordering exposed items and preserving every unchosen source for the next selection.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1) auxiliary",
+      "variables": {
+        "K": "number of studios"
+      },
+      "example": "slots = [[1, 8], [2, 5], [2]]\ncursors = [0, 0, 0]\nopen = [false, true, true]\nOutput = [1, [0, 1, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          false,
+          true,
+          true
+        ]
+      ],
+      "want": [
+        1,
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          []
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "want": [
+        -1,
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

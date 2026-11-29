@@ -17,16 +17,40 @@
           "source": "trees--place-the-parent-in-traversal-order"
         },
         {
+          "slug": "schedule-children-for-left-first-visits",
+          "title": "Schedule children for left-first visits",
+          "number": "3",
+          "source": "trees--schedule-children-for-left-first-visits"
+        },
+        {
           "slug": "leetcode-144",
           "title": "Binary Tree Preorder Traversal",
           "number": "#144",
           "problemId": 144
         },
         {
+          "slug": "save-the-unfinished-left-spine",
+          "title": "Save the unfinished left spine",
+          "number": "4",
+          "source": "trees--save-the-unfinished-left-spine"
+        },
+        {
+          "slug": "resume-after-one-inorder-visit",
+          "title": "Resume after one inorder visit",
+          "number": "5",
+          "source": "trees--resume-after-one-inorder-visit"
+        },
+        {
           "slug": "leetcode-94",
           "title": "Binary Tree Inorder Traversal",
           "number": "#94",
           "problemId": 94
+        },
+        {
+          "slug": "read-a-reversed-traversal",
+          "title": "Read a reversed traversal",
+          "number": "6",
+          "source": "trees--read-a-reversed-traversal"
         },
         {
           "slug": "leetcode-145",
@@ -37,7 +61,7 @@
         {
           "slug": "swap-two-branches-at-one-parent",
           "title": "Swap two branches at one parent",
-          "number": "3",
+          "number": "7",
           "source": "trees--swap-two-branches-at-one-parent"
         },
         {
@@ -55,7 +79,7 @@
         {
           "slug": "build-height-from-two-child-heights",
           "title": "Build height from two child heights",
-          "number": "4",
+          "number": "8",
           "source": "trees--build-height-from-two-child-heights"
         },
         {
@@ -67,7 +91,7 @@
         {
           "slug": "measure-a-path-through-the-parent",
           "title": "Measure a path through the parent",
-          "number": "5",
+          "number": "9",
           "source": "trees--measure-a-path-through-the-parent"
         },
         {
@@ -79,7 +103,7 @@
         {
           "slug": "propagate-a-balance-failure",
           "title": "Propagate a balance failure",
-          "number": "6",
+          "number": "10",
           "source": "trees--propagate-a-balance-failure"
         },
         {
@@ -91,7 +115,7 @@
         {
           "slug": "compare-two-root-positions",
           "title": "Compare two root positions",
-          "number": "7",
+          "number": "11",
           "source": "trees--compare-two-root-positions"
         },
         {
@@ -115,7 +139,7 @@
         {
           "slug": "check-one-root-to-node-record",
           "title": "Check one root-to-node record",
-          "number": "8",
+          "number": "12",
           "source": "trees--check-one-root-to-node-record"
         },
         {
@@ -127,8 +151,14 @@
         {
           "slug": "build-the-next-tree-level",
           "title": "Build the next tree level",
-          "number": "9",
+          "number": "13",
           "source": "trees--build-the-next-tree-level"
+        },
+        {
+          "slug": "keep-the-nodes-for-the-next-row",
+          "title": "Keep the nodes for the next row",
+          "number": "14",
+          "source": "trees--keep-the-nodes-for-the-next-row"
         },
         {
           "slug": "leetcode-102",
@@ -139,7 +169,7 @@
         {
           "slug": "choose-the-visible-node-on-each-level",
           "title": "Choose the visible node on each level",
-          "number": "10",
+          "number": "15",
           "source": "trees--choose-the-visible-node-on-each-level"
         },
         {
@@ -157,7 +187,7 @@
         {
           "slug": "choose-a-bst-branch",
           "title": "Choose a BST branch",
-          "number": "11",
+          "number": "16",
           "source": "trees--choose-a-bst-branch"
         },
         {
@@ -169,7 +199,7 @@
         {
           "slug": "find-where-two-search-paths-separate",
           "title": "Find where two search paths separate",
-          "number": "12",
+          "number": "17",
           "source": "trees--find-where-two-search-paths-separate"
         },
         {
@@ -181,7 +211,7 @@
         {
           "slug": "respect-both-inherited-bounds",
           "title": "Respect both inherited bounds",
-          "number": "13",
+          "number": "18",
           "source": "trees--respect-both-inherited-bounds"
         },
         {
@@ -193,7 +223,7 @@
         {
           "slug": "count-visits-in-sorted-tree-order",
           "title": "Count visits in sorted tree order",
-          "number": "14",
+          "number": "19",
           "source": "trees--count-visits-in-sorted-tree-order"
         },
         {
@@ -205,13 +235,13 @@
         {
           "slug": "find-the-successor-for-a-bst-deletion",
           "title": "Find the successor for a BST deletion",
-          "number": "15",
+          "number": "20",
           "source": "trees--find-the-successor-for-a-bst-deletion"
         },
         {
           "slug": "replace-a-node-with-its-only-surviving-child",
           "title": "Replace a node with its only surviving child",
-          "number": "16",
+          "number": "21",
           "source": "trees--replace-a-node-with-its-only-surviving-child"
         },
         {
@@ -229,8 +259,14 @@
         {
           "slug": "split-an-inorder-traversal-at-its-root",
           "title": "Split an inorder traversal at its root",
-          "number": "17",
+          "number": "22",
           "source": "trees--split-an-inorder-traversal-at-its-root"
+        },
+        {
+          "slug": "find-the-next-root-after-building-the-left-subtree",
+          "title": "Find the next root after building the left subtree",
+          "number": "23",
+          "source": "trees--find-the-next-root-after-building-the-left-subtree"
         },
         {
           "slug": "leetcode-105",
@@ -241,14 +277,20 @@
         {
           "slug": "decide-whether-a-square-is-a-quad-tree-leaf",
           "title": "Decide whether a square is a quad-tree leaf",
-          "number": "18",
+          "number": "24",
           "source": "trees--decide-whether-a-square-is-a-quad-tree-leaf"
         },
         {
           "slug": "locate-four-quadrant-starts",
           "title": "Locate four quadrant starts",
-          "number": "19",
+          "number": "25",
           "source": "trees--locate-four-quadrant-starts"
+        },
+        {
+          "slug": "collapse-four-completed-quadrants",
+          "title": "Collapse four completed quadrants",
+          "number": "26",
+          "source": "trees--collapse-four-completed-quadrants"
         },
         {
           "slug": "leetcode-427",
@@ -259,7 +301,7 @@
         {
           "slug": "prune-a-parent-after-visiting-its-children",
           "title": "Prune a parent after visiting its children",
-          "number": "20",
+          "number": "27",
           "source": "trees--prune-a-parent-after-visiting-its-children"
         },
         {
@@ -271,7 +313,7 @@
         {
           "slug": "compare-taking-or-skipping-a-tree-node",
           "title": "Compare taking or skipping a tree node",
-          "number": "21",
+          "number": "28",
           "source": "trees--compare-taking-or-skipping-a-tree-node"
         },
         {
@@ -283,7 +325,7 @@
         {
           "slug": "separate-an-extendable-arm-from-a-completed-path",
           "title": "Separate an extendable arm from a completed path",
-          "number": "22",
+          "number": "29",
           "source": "trees--separate-an-extendable-arm-from-a-completed-path"
         },
         {
@@ -295,13 +337,13 @@
         {
           "slug": "preserve-missing-children-in-preorder",
           "title": "Preserve missing children in preorder",
-          "number": "23",
+          "number": "30",
           "source": "trees--preserve-missing-children-in-preorder"
         },
         {
           "slug": "decode-one-subtree-and-report-the-next-unread-token",
           "title": "Decode one subtree and report the next unread token",
-          "number": "24",
+          "number": "31",
           "source": "trees--decode-one-subtree-and-report-the-next-unread-token"
         },
         {
@@ -309,6 +351,24 @@
           "title": "Serialize And Deserialize Binary Tree",
           "number": "#297",
           "problemId": 297
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Try these two scenarios after the preceding chapters. Each has its own problem and solution.",
+      "steps": [
+        {
+          "slug": "photograph-a-display-from-the-left",
+          "title": "Photograph a display from the left",
+          "number": "32",
+          "source": "trees--photograph-a-display-from-the-left"
+        },
+        {
+          "slug": "find-record-holders-on-the-team-chart",
+          "title": "Find record holders on the team chart",
+          "number": "33",
+          "source": "trees--find-record-holders-on-the-team-chart"
         }
       ]
     }

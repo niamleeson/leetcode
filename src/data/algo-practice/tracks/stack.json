@@ -71,6 +71,12 @@
           "source": "stack--turn-arrivals-into-departures"
         },
         {
+          "slug": "choose-when-a-queue-may-transfer-arrivals",
+          "title": "Choose when a queue may transfer arrivals",
+          "number": "7",
+          "source": "stack--choose-when-a-queue-may-transfer-arrivals"
+        },
+        {
           "slug": "leetcode-232",
           "title": "Implement Queue using Stacks",
           "number": "#232",
@@ -79,7 +85,7 @@
         {
           "slug": "move-a-pushed-item-to-the-queue-front",
           "title": "Move a pushed item to the queue front",
-          "number": "7",
+          "number": "8",
           "source": "stack--move-a-pushed-item-to-the-queue-front"
         },
         {
@@ -91,7 +97,7 @@
         {
           "slug": "keep-a-minimum-at-every-depth",
           "title": "Keep a minimum at every depth",
-          "number": "8",
+          "number": "9",
           "source": "stack--keep-a-minimum-at-every-depth"
         },
         {
@@ -103,14 +109,20 @@
         {
           "slug": "push-into-a-frequency-bucket",
           "title": "Push into a frequency bucket",
-          "number": "9",
+          "number": "10",
           "source": "stack--push-into-a-frequency-bucket"
         },
         {
           "slug": "pick-the-most-frequent-top",
           "title": "Pick the most frequent top",
-          "number": "10",
+          "number": "11",
           "source": "stack--pick-the-most-frequent-top"
+        },
+        {
+          "slug": "adjust-the-maximum-frequency-after-one-pop",
+          "title": "Adjust the maximum frequency after one pop",
+          "number": "12",
+          "source": "stack--adjust-the-maximum-frequency-after-one-pop"
         },
         {
           "slug": "leetcode-895",
@@ -127,7 +139,7 @@
         {
           "slug": "resolve-one-head-on-collision",
           "title": "Resolve one head-on collision",
-          "number": "11",
+          "number": "13",
           "source": "stack--resolve-one-head-on-collision"
         },
         {
@@ -137,9 +149,15 @@
           "problemId": 735
         },
         {
+          "slug": "write-a-wait-time-for-one-earlier-day",
+          "title": "Write a wait time for one earlier day",
+          "number": "14",
+          "source": "stack--write-a-wait-time-for-one-earlier-day"
+        },
+        {
           "slug": "resolve-the-cooler-days-on-top",
           "title": "Resolve the cooler days on top",
-          "number": "12",
+          "number": "15",
           "source": "stack--resolve-the-cooler-days-on-top"
         },
         {
@@ -151,7 +169,7 @@
         {
           "slug": "extend-a-price-span-by-one-block",
           "title": "Extend a price span by one block",
-          "number": "13",
+          "number": "16",
           "source": "stack--extend-a-price-span-by-one-block"
         },
         {
@@ -163,8 +181,26 @@
         {
           "slug": "decide-whether-two-cars-become-one-fleet",
           "title": "Decide whether two cars become one fleet",
-          "number": "14",
+          "number": "17",
           "source": "stack--decide-whether-two-cars-become-one-fleet"
+        },
+        {
+          "slug": "calculate-one-car-s-free-arrival-time",
+          "title": "Calculate one car’s free arrival time",
+          "number": "18",
+          "source": "stack--calculate-one-car-s-free-arrival-time"
+        },
+        {
+          "slug": "line-two-cars-up-for-the-scan",
+          "title": "Line two cars up for the scan",
+          "number": "19",
+          "source": "stack--line-two-cars-up-for-the-scan"
+        },
+        {
+          "slug": "ignore-the-speed-of-a-car-that-already-joined",
+          "title": "Ignore the speed of a car that already joined",
+          "number": "20",
+          "source": "stack--ignore-the-speed-of-a-car-that-already-joined"
         },
         {
           "slug": "leetcode-853",
@@ -181,8 +217,20 @@
         {
           "slug": "close-one-repetition-frame",
           "title": "Close one repetition frame",
-          "number": "15",
+          "number": "21",
           "source": "stack--close-one-repetition-frame"
+        },
+        {
+          "slug": "read-one-more-repetition-digit",
+          "title": "Read one more repetition digit",
+          "number": "22",
+          "source": "stack--read-one-more-repetition-digit"
+        },
+        {
+          "slug": "save-the-outer-frame-when-a-group-opens",
+          "title": "Save the outer frame when a group opens",
+          "number": "23",
+          "source": "stack--save-the-outer-frame-when-a-group-opens"
         },
         {
           "slug": "leetcode-394",
@@ -193,20 +241,50 @@
         {
           "slug": "measure-one-popped-histogram-bar",
           "title": "Measure one popped histogram bar",
-          "number": "16",
+          "number": "24",
           "source": "stack--measure-one-popped-histogram-bar"
         },
         {
           "slug": "carry-the-earliest-start-after-a-pop",
           "title": "Carry the earliest start after a pop",
-          "number": "17",
+          "number": "25",
           "source": "stack--carry-the-earliest-start-after-a-pop"
+        },
+        {
+          "slug": "read-the-width-after-popping-one-histogram-index",
+          "title": "Read the width after popping one histogram index",
+          "number": "26",
+          "source": "stack--read-the-width-after-popping-one-histogram-index"
+        },
+        {
+          "slug": "close-the-last-histogram-bars-at-the-right-edge",
+          "title": "Close the last histogram bars at the right edge",
+          "number": "27",
+          "source": "stack--close-the-last-histogram-bars-at-the-right-edge"
         },
         {
           "slug": "leetcode-84",
           "title": "Largest Rectangle In Histogram",
           "number": "#84",
           "problemId": 84
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Use the earlier decisions about pending items and undo history to solve two new cases.",
+      "steps": [
+        {
+          "slug": "pair-inspection-stamps",
+          "title": "Pair inspection stamps",
+          "number": "28",
+          "source": "stack--pair-inspection-stamps"
+        },
+        {
+          "slug": "lowest-reading-after-each-revision",
+          "title": "Lowest reading after each revision",
+          "number": "29",
+          "source": "stack--lowest-reading-after-each-revision"
         }
       ]
     }

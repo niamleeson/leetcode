@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Land squares are being counted in row-major order. A new land square has four sides. Given booleans telling whether land already touches it above and on the left, return the change in total perimeter.\n\n**Examples**\n\n```text\nabove = true\nleft = false\nOutput = 2\n```\n\n```text\nabove = true\nleft = true\nOutput = 0\n```\n\n```text\nabove = false\nleft = false\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Attach a square along counted edges",
+      "intuition": "A shared edge hides one side of the new square and one previously counted side of its neighbor.",
+      "approach": "Start with four new sides and subtract two for every shared edge to a previously counted neighbor.",
+      "hints": [
+        "How many exposed sides disappear when two separate squares touch?"
+      ],
+      "code": "function solve(above, left) {\n    let change = 4;\n    if (above) {\n        change -= 2;\n    }\n    if (left) {\n        change -= 2;\n    }\n    return change;\n}",
+      "pythonCode": "def solve(above, left):\n    change = 4\n    if above:\n        change -= 2\n    if left:\n        change -= 2\n    return change",
+      "englishPseudocode": {
+        "javascript": "FUNCTION attach a square along counted edges\n    Begin with the four sides of a new square\n    If land touches above, cancel both touching sides\n    If land touches the left, cancel those two sides too\n    Return the net change",
+        "python": "FUNCTION attach a square along counted edges\n    Begin with the four sides of a new square\n    If land touches above, cancel both touching sides\n    If land touches the left, cancel those two sides too\n    Return the net change"
+      },
+      "walkthrough": "Start with 4 potential sides. Land is present above, so remove the two touching sides, leaving 2.\nThere is no land on the left, so nothing else changes.\nReturn a perimeter increase of 2.",
+      "pythonWalkthrough": "Start with 4 potential sides. Land is present above, so remove the two touching sides, leaving 2.\nThere is no land on the left, so nothing else changes.\nReturn a perimeter increase of 2.",
+      "explanation": "Above and left are the already processed sides. Any future neighbor will take care of its shared edge when it is added.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "above = true\nleft = false\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        true,
+        false
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        true,
+        true
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        false,
+        false
+      ],
+      "want": 4
+    }
+  ]
+}

@@ -47,6 +47,18 @@
           "problemId": 703
         },
         {
+          "slug": "locate-a-descending-rank-in-ascending-order",
+          "title": "Locate a descending rank in ascending order",
+          "number": "6",
+          "source": "heap-priority-queue--locate-a-descending-rank-in-ascending-order"
+        },
+        {
+          "slug": "choose-the-remaining-partition",
+          "title": "Choose the remaining partition",
+          "number": "7",
+          "source": "heap-priority-queue--choose-the-remaining-partition"
+        },
+        {
           "slug": "leetcode-215",
           "title": "Kth Largest Element In An Array",
           "number": "#215",
@@ -55,7 +67,7 @@
         {
           "slug": "resolve-one-stone-collision",
           "title": "Resolve one stone collision",
-          "number": "6",
+          "number": "8",
           "source": "heap-priority-queue--resolve-one-stone-collision"
         },
         {
@@ -67,7 +79,7 @@
         {
           "slug": "rank-a-point-without-a-square-root",
           "title": "Rank a point without a square root",
-          "number": "7",
+          "number": "9",
           "source": "heap-priority-queue--rank-a-point-without-a-square-root"
         },
         {
@@ -85,8 +97,20 @@
         {
           "slug": "expire-riders-at-a-shared-stop",
           "title": "Expire riders at a shared stop",
-          "number": "8",
+          "number": "10",
           "source": "heap-priority-queue--expire-riders-at-a-shared-stop"
+        },
+        {
+          "slug": "record-a-trip-at-its-two-stops",
+          "title": "Record a trip at its two stops",
+          "number": "11",
+          "source": "heap-priority-queue--record-a-trip-at-its-two-stops"
+        },
+        {
+          "slug": "check-a-route-from-its-stop-changes",
+          "title": "Check a route from its stop changes",
+          "number": "12",
+          "source": "heap-priority-queue--check-a-route-from-its-stop-changes"
         },
         {
           "slug": "leetcode-1094",
@@ -97,13 +121,13 @@
         {
           "slug": "choose-an-eligible-cpu-job",
           "title": "Choose an eligible CPU job",
-          "number": "9",
+          "number": "13",
           "source": "heap-priority-queue--choose-an-eligible-cpu-job"
         },
         {
           "slug": "advance-an-idle-clock",
           "title": "Advance an idle clock",
-          "number": "10",
+          "number": "14",
           "source": "heap-priority-queue--advance-an-idle-clock"
         },
         {
@@ -115,14 +139,32 @@
         {
           "slug": "compute-the-next-legal-repeat-time",
           "title": "Compute the next legal repeat time",
-          "number": "11",
+          "number": "15",
           "source": "heap-priority-queue--compute-the-next-legal-repeat-time"
         },
         {
           "slug": "choose-work-while-a-task-cools-down",
           "title": "Choose work while a task cools down",
-          "number": "12",
+          "number": "16",
           "source": "heap-priority-queue--choose-work-while-a-task-cools-down"
+        },
+        {
+          "slug": "space-repeated-copies-of-one-job",
+          "title": "Space repeated copies of one job",
+          "number": "17",
+          "source": "heap-priority-queue--space-repeated-copies-of-one-job"
+        },
+        {
+          "slug": "count-the-final-tied-jobs",
+          "title": "Count the final tied jobs",
+          "number": "18",
+          "source": "heap-priority-queue--count-the-final-tied-jobs"
+        },
+        {
+          "slug": "fit-all-work-into-the-cooldown-bound",
+          "title": "Fit all work into the cooldown bound",
+          "number": "19",
+          "source": "heap-priority-queue--fit-all-work-into-the-cooldown-bound"
         },
         {
           "slug": "leetcode-621",
@@ -139,7 +181,7 @@
         {
           "slug": "pick-the-most-frequent-allowed-label",
           "title": "Pick the most frequent allowed label",
-          "number": "13",
+          "number": "20",
           "source": "heap-priority-queue--pick-the-most-frequent-allowed-label"
         },
         {
@@ -151,7 +193,7 @@
         {
           "slug": "prevent-a-run-of-three",
           "title": "Prevent a run of three",
-          "number": "14",
+          "number": "21",
           "source": "heap-priority-queue--prevent-a-run-of-three"
         },
         {
@@ -169,8 +211,14 @@
         {
           "slug": "advance-the-winning-feed-only",
           "title": "Advance the winning feed only",
-          "number": "15",
+          "number": "22",
           "source": "heap-priority-queue--advance-the-winning-feed-only"
+        },
+        {
+          "slug": "choose-the-authors-of-a-feed",
+          "title": "Choose the authors of a feed",
+          "number": "23",
+          "source": "heap-priority-queue--choose-the-authors-of-a-feed"
         },
         {
           "slug": "leetcode-355",
@@ -181,14 +229,20 @@
         {
           "slug": "read-a-median-at-two-boundaries",
           "title": "Read a median at two boundaries",
-          "number": "16",
+          "number": "24",
           "source": "heap-priority-queue--read-a-median-at-two-boundaries"
         },
         {
           "slug": "decide-which-median-boundary-to-move",
           "title": "Decide which median boundary to move",
-          "number": "17",
+          "number": "25",
           "source": "heap-priority-queue--decide-which-median-boundary-to-move"
+        },
+        {
+          "slug": "repair-a-crossed-median-boundary",
+          "title": "Repair a crossed median boundary",
+          "number": "26",
+          "source": "heap-priority-queue--repair-a-crossed-median-boundary"
         },
         {
           "slug": "leetcode-295",
@@ -199,7 +253,7 @@
         {
           "slug": "choose-the-best-project-you-can-afford",
           "title": "Choose the best project you can afford",
-          "number": "18",
+          "number": "27",
           "source": "heap-priority-queue--choose-the-best-project-you-can-afford"
         },
         {
@@ -207,6 +261,24 @@
           "title": "IPO",
           "number": "#502",
           "problemId": 502
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Try these two scenarios after the preceding chapters. Each has its own problem and solution.",
+      "steps": [
+        {
+          "slug": "select-a-delivery-on-a-tied-deadline",
+          "title": "Select a delivery on a tied deadline",
+          "number": "28",
+          "source": "heap-priority-queue--select-a-delivery-on-a-tied-deadline"
+        },
+        {
+          "slug": "release-one-studio-booking",
+          "title": "Release one studio booking",
+          "number": "29",
+          "source": "heap-priority-queue--release-one-studio-booking"
         }
       ]
     }

@@ -42,6 +42,8 @@ for (const course of courses) {
   assert.equal(steps.filter(s => s.problemId).length, course.challenges);
   if (course.slug === 'dynamic-programming') numberList.push(...steps.map(s => s.number));
   else {
+    const practiceNumbers = steps.filter(step => !step.problemId).map(step => step.number);
+    assert.deepEqual(practiceNumbers, practiceNumbers.map((_, i) => String(i + 1)), course.title + ' lesson order');
     const expected = included.filter(p => p.topic === course.title).map(p => p.id).sort((a, b) => a - b);
     assert.deepEqual(steps.filter(s => s.problemId).map(s => s.problemId).sort((a, b) => a - b), expected, course.title);
     for (const chapter of chapters) {

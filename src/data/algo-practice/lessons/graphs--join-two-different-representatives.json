@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "A parent array describes a forest. You are given the roots a and b of two vertices. If they differ, attach root a to root b. Return whether this action joined two previously different groups.\n\n**Examples**\n\n```text\nparent = [0, 0, 2]\na = 0\nb = 2\nOutput = true\n```\n\n```text\nparent = [0, 0]\na = 0\nb = 0\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Join two different representatives",
+      "intuition": "A pointer from one root to the other merges two groups in one step. Equal representatives mean the connection was already present.",
+      "approach": "Compare the supplied roots, then link the first root beneath the second only when they differ.",
+      "hints": [
+        "Changing the parent of a non-root could detach only part of a group."
+      ],
+      "code": "function solve(parent, a, b) {\n    if (a === b) {\n        return false;\n    }\n    parent[a] = b;\n    return true;\n}",
+      "pythonCode": "def solve(parent, a, b):\n    if a == b:\n        return False\n    parent[a] = b\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION join two different representatives\n    If both vertices have the same root, return false\n    Otherwise make the first root point to the second\n    Return true to report one group merger",
+        "python": "FUNCTION join two different representatives\n    If both vertices have the same root, return false\n    Otherwise make the first root point to the second\n    Return true to report one group merger"
+      },
+      "walkthrough": "The parent array [0,0,2] represents groups {0,1} and {2}. The supplied roots are 0 and 2.\nThey differ. Change the parent of 0 to 2, so vertex 1 now reaches root 2 through 0.\nReturn true.",
+      "pythonWalkthrough": "The parent array [0,0,2] represents groups {0,1} and {2}. The supplied roots are 0 and 2.\nThey differ. Change the parent of 0 to 2, so vertex 1 now reaches root 2 through 0.\nReturn true.",
+      "explanation": "Each successful union reduces the number of components by one. A repeated connection leaves that count unchanged.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "parent = [0, 0, 2]\na = 0\nb = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          0,
+          2
+        ],
+        0,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ],
+        0,
+        0
+      ],
+      "want": false
+    }
+  ]
+}

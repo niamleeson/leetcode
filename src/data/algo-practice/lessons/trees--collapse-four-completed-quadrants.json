@@ -1,0 +1,97 @@
+{
+  "descriptionMarkdown": "Each completed quadrant is [isLeaf,value]. A leaf value is zero or one; an internal node may carry any placeholder value. Return the merged leaf value when the whole parent is uniform, otherwise −1. Exactly four quadrants are given.\n\n**Examples**\n\n```text\nchildren = [[true, 1], [true, 1], [false, 1], [true, 1]]\nOutput = -1\n```\n\n```text\nchildren = [[true, 0], [true, 0], [true, 0], [true, 0]]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Collapse four completed quadrants",
+      "intuition": "A child’s value summarizes every cell only when that child is itself a leaf. Four equal placeholders cannot certify uniform contents.",
+      "approach": "Require four leaves and equal values before replacing their parent with one leaf.",
+      "hints": [
+        "Which property makes a quadrant’s value meaningful for every cell inside it?"
+      ],
+      "code": "function solve(children) {\n    const value = children[0][1];\n    for (const [leaf, other] of children) {\n        if (!leaf || other !== value) return -1;\n    }\n    return value;\n}",
+      "pythonCode": "def solve(children):\n    value = children[0][1]\n    for leaf, other in children:\n        if not leaf or other != value:\n            return -1\n    return value",
+      "englishPseudocode": {
+        "javascript": "FUNCTION collapse four completed quadrants\n    Remember the first quadrant’s value\n    Inspect each quadrant:\n        Reject the merge if it is internal or its value differs\n    Return the shared value if every quadrant passed",
+        "python": "FUNCTION collapse four completed quadrants\n    Remember the first quadrant’s value\n    Inspect each quadrant:\n        Reject the merge if it is internal or its value differs\n    Return the shared value if every quadrant passed"
+      },
+      "walkthrough": "1. Quadrants are [[true,1],[true,1],[false,1],[true,1]]. The first two certify uniform ones.\n2. The third is internal, so its 1 is only a placeholder. Stop checking.\n3. Return −1 and keep the parent internal.",
+      "pythonWalkthrough": "1. Quadrants are [[true,1],[true,1],[false,1],[true,1]]. The first two certify uniform ones.\n2. The third is internal, so its 1 is only a placeholder. Stop checking.\n3. Return −1 and keep the parent internal.",
+      "explanation": "The recursive constructor can apply this test after building the four subregions without scanning all their cells again.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "children = [[true, 1], [true, 1], [false, 1], [true, 1]]\nOutput = -1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            true,
+            1
+          ],
+          [
+            true,
+            1
+          ],
+          [
+            false,
+            1
+          ],
+          [
+            true,
+            1
+          ]
+        ]
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        [
+          [
+            true,
+            0
+          ],
+          [
+            true,
+            0
+          ],
+          [
+            true,
+            0
+          ],
+          [
+            true,
+            0
+          ]
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            true,
+            0
+          ],
+          [
+            true,
+            0
+          ],
+          [
+            true,
+            1
+          ],
+          [
+            true,
+            0
+          ]
+        ]
+      ],
+      "want": -1
+    }
+  ]
+}

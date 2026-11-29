@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Badge numbers appear in arrival order. Return the earliest badge number used exactly once during the entire event, or null if none qualifies.\n\n**Examples**\n\n```text\nbadges = [4, 2, 4, 3]\nOutput = 2\n```\n\n```text\nbadges = [1, 2, 2, 1]\nOutput = null\n```\n\n```text\nbadges = []\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "First single-use badge",
+      "intuition": "An apparent singleton may return later. Arrival order still decides which final singleton wins.",
+      "approach": "Collect final frequencies and then evaluate badges in arrival order.",
+      "hints": [
+        "Which fact about a badge cannot be known at its first arrival?"
+      ],
+      "code": "function solve(badges) {\n    const counts = new Map();\n    for (const badge of badges) {\n        counts.set(badge, (counts.get(badge) ?? 0) + 1);\n    }\n    for (const badge of badges) {\n        if (counts.get(badge) === 1) return badge;\n    }\n    return null;\n}",
+      "pythonCode": "def solve(badges):\n    counts = {}\n    for badge in badges:\n        counts[badge] = counts.get(badge,0)+1\n    for badge in badges:\n        if counts[badge] == 1:\n            return badge\n    return None",
+      "englishPseudocode": {
+        "javascript": "FUNCTION identify the earliest single-use badge\n    Count every badge’s total appearances for the day\n    Read the arrivals again in their original order:\n        Return the first badge whose final count is exactly one\n    Return no badge if there is no such arrival",
+        "python": "FUNCTION identify the earliest single-use badge\n    Count every badge’s total appearances for the day\n    Read the arrivals again in their original order:\n        Return the first badge whose final count is exactly one\n    Return no badge if there is no such arrival"
+      },
+      "walkthrough": "1. Badges [4,2,4,3] finish with counts 4→2, 2→1, and 3→1.\n2. Read in arrival order. Skip 4 because it came back later.\n3. Badge 2 qualifies before 3. Return 2.",
+      "pythonWalkthrough": "1. Badges [4,2,4,3] finish with counts 4→2, 2→1, and 3→1.\n2. Read in arrival order. Skip 4 because it came back later.\n3. Badge 2 qualifies before 3. Return 2.",
+      "explanation": "This changes the repeat-detection rule: a first repeated arrival can be reported immediately, but proving a badge remained unique requires seeing the rest of the event.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(D)",
+      "variables": {
+        "N": "Number of badge arrivals.",
+        "D": "Number of distinct badge numbers."
+      },
+      "example": "badges = [4, 2, 4, 3]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          4,
+          3
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          1
+        ]
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": null
+    }
+  ]
+}

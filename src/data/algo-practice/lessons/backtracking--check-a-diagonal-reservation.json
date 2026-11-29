@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Two queens are in different rows and columns. Given their [row, column] pairs, return whether they share either diagonal.\n\n**Examples**\n\n```text\nfirst = [1, 3]\nsecond = [2, 2]\nOutput = true\n```\n\n```text\nfirst = [1, 1]\nsecond = [3, 3]\nOutput = true\n```\n\n```text\nfirst = [0, 1]\nsecond = [2, 4]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Check a diagonal reservation",
+      "intuition": "Diagonal attack reduces to testing whether one of the two types of reservation matches.",
+      "approach": "Compare the coordinate sums of the two squares. If those differ, compare the coordinate differences to check the other diagonal direction.",
+      "hints": [
+        "Compare identifiers of the same type."
+      ],
+      "code": "function solve(first, second) {\n    const [a, b] = first;\n    const [c, d] = second;\n    if (a + b === c + d) {\n        return true;\n    }\n    return a - b === c - d;\n}",
+      "pythonCode": "def solve(first, second):\n    a, b = first\n    c, d = second\n    if a + b == c + d:\n        return True\n    return a - b == c - d",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a diagonal reservation\n    Read the coordinates of both queens\n    If their diagonal sums match, return true\n    Otherwise return whether their diagonal differences match",
+        "python": "FUNCTION check a diagonal reservation\n    Read the coordinates of both queens\n    If their diagonal sums match, return true\n    Otherwise return whether their diagonal differences match"
+      },
+      "walkthrough": "Squares [1,3] and [2,2] have sums 4 and 4.\nThe first diagonal already matches, so the first queen attacks the second.\nReturn true.",
+      "pythonWalkthrough": "Squares [1,3] and [2,2] have sums 4 and 4.\nThe first diagonal already matches, so the first queen attacks the second.\nReturn true.",
+      "explanation": "With many queens, one set of sums and one set of differences answer the same question without scanning queen positions.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = [1, 3]\nsecond = [2, 2]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "want": false
+    }
+  ]
+}

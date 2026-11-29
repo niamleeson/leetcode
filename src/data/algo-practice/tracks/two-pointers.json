@@ -41,6 +41,12 @@
           "source": "two-pointers--test-a-remaining-mirror-range"
         },
         {
+          "slug": "choose-the-two-possible-deletion-ranges",
+          "title": "Choose the two possible deletion ranges",
+          "number": "5",
+          "source": "two-pointers--choose-the-two-possible-deletion-ranges"
+        },
+        {
           "slug": "leetcode-680",
           "title": "Valid Palindrome II",
           "number": "#680",
@@ -49,8 +55,14 @@
         {
           "slug": "find-the-rotation-split",
           "title": "Find the rotation split",
-          "number": "5",
+          "number": "6",
           "source": "two-pointers--find-the-rotation-split"
+        },
+        {
+          "slug": "mark-the-blocks-after-a-full-reversal",
+          "title": "Mark the blocks after a full reversal",
+          "number": "7",
+          "source": "two-pointers--mark-the-blocks-after-a-full-reversal"
         },
         {
           "slug": "leetcode-189",
@@ -67,7 +79,7 @@
         {
           "slug": "take-one-alternating-turn",
           "title": "Take one alternating turn",
-          "number": "6",
+          "number": "8",
           "source": "two-pointers--take-one-alternating-turn"
         },
         {
@@ -79,8 +91,14 @@
         {
           "slug": "choose-the-next-value-from-the-back",
           "title": "Choose the next value from the back",
-          "number": "7",
+          "number": "9",
           "source": "two-pointers--choose-the-next-value-from-the-back"
+        },
+        {
+          "slug": "write-one-merged-value-without-overwriting-input",
+          "title": "Write one merged value without overwriting input",
+          "number": "10",
+          "source": "two-pointers--write-one-merged-value-without-overwriting-input"
         },
         {
           "slug": "leetcode-88",
@@ -91,7 +109,7 @@
         {
           "slug": "keep-one-copy-of-each-sorted-run",
           "title": "Keep one copy of each sorted run",
-          "number": "8",
+          "number": "11",
           "source": "two-pointers--keep-one-copy-of-each-sorted-run"
         },
         {
@@ -109,7 +127,7 @@
         {
           "slug": "move-one-sorted-pair-pointer",
           "title": "Move one sorted pair pointer",
-          "number": "9",
+          "number": "12",
           "source": "two-pointers--move-one-sorted-pair-pointer"
         },
         {
@@ -121,14 +139,20 @@
         {
           "slug": "fix-one-number-in-a-triple",
           "title": "Fix one number in a triple",
-          "number": "10",
+          "number": "13",
           "source": "two-pointers--fix-one-number-in-a-triple"
         },
         {
           "slug": "skip-equal-fixed-choices",
           "title": "Skip equal fixed choices",
-          "number": "11",
+          "number": "14",
           "source": "two-pointers--skip-equal-fixed-choices"
+        },
+        {
+          "slug": "move-past-a-pair-already-reported",
+          "title": "Move past a pair already reported",
+          "number": "15",
+          "source": "two-pointers--move-past-a-pair-already-reported"
         },
         {
           "slug": "leetcode-15",
@@ -139,8 +163,14 @@
         {
           "slug": "fix-the-first-two-of-four",
           "title": "Fix the first two of four",
-          "number": "12",
+          "number": "16",
           "source": "two-pointers--fix-the-first-two-of-four"
+        },
+        {
+          "slug": "choose-a-second-anchor-at-its-own-depth",
+          "title": "Choose a second anchor at its own depth",
+          "number": "17",
+          "source": "two-pointers--choose-a-second-anchor-at-its-own-depth"
         },
         {
           "slug": "leetcode-18",
@@ -157,7 +187,7 @@
         {
           "slug": "assign-the-heaviest-person-one-boat",
           "title": "Assign the heaviest person one boat",
-          "number": "13",
+          "number": "18",
           "source": "two-pointers--assign-the-heaviest-person-one-boat"
         },
         {
@@ -169,7 +199,7 @@
         {
           "slug": "measure-water-between-two-walls",
           "title": "Measure water between two walls",
-          "number": "14",
+          "number": "19",
           "source": "two-pointers--measure-water-between-two-walls"
         },
         {
@@ -181,20 +211,44 @@
         {
           "slug": "measure-water-at-one-position",
           "title": "Measure water at one position",
-          "number": "15",
+          "number": "20",
           "source": "two-pointers--measure-water-at-one-position"
         },
         {
           "slug": "finalize-one-side-of-a-basin",
           "title": "Finalize one side of a basin",
-          "number": "16",
+          "number": "21",
           "source": "two-pointers--finalize-one-side-of-a-basin"
+        },
+        {
+          "slug": "update-the-boundary-that-pays-for-water",
+          "title": "Update the boundary that pays for water",
+          "number": "22",
+          "source": "two-pointers--update-the-boundary-that-pays-for-water"
         },
         {
           "slug": "leetcode-42",
           "title": "Trapping Rain Water",
           "number": "#42",
           "problemId": 42
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Try two variations that leave choosing the right pointer movement to you.",
+      "steps": [
+        {
+          "slug": "reverse-only-the-marked-seats",
+          "title": "Reverse only the marked seats",
+          "number": "23",
+          "source": "two-pointers--reverse-only-the-marked-seats"
+        },
+        {
+          "slug": "count-ticket-price-offers",
+          "title": "Count ticket-price offers",
+          "number": "24",
+          "source": "two-pointers--count-ticket-price-offers"
         }
       ]
     }

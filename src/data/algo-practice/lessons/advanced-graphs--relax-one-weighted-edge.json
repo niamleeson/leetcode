@@ -1,5 +1,5 @@
 {
-  "descriptionMarkdown": "A vertex can already be reached with cost best. Another route has reached its predecessor with cost prefix and the final edge costs weight. Return its cheapest known cost after considering that edge. Costs are nonnegative.\n\n**Examples**\n\n```text\nbest = 8\nprefix = 3\nweight = 2\nOutput = 5\n```\n\n```text\nbest = 4\nprefix = 3\nweight = 2\nOutput = 4\n```",
+  "descriptionMarkdown": "A vertex can already be reached with cost best. Another route has reached its predecessor with cost prefix and the final edge costs weight. Return its cheapest known cost after considering that edge. Costs are nonnegative.\n\nThis track revisits [BFS layers](#/algo-practice/graphs/expand-one-bfs-layer) and the [minimum-heap operations](#/algo-practice/heap-priority-queue/read-the-smallest-heap-value). A weighted path uses a cost priority instead of arrival order.\n\n**Examples**\n\n```text\nbest = 8\nprefix = 3\nweight = 2\nOutput = 5\n```\n\n```text\nbest = 4\nprefix = 3\nweight = 2\nOutput = 4\n```",
   "solutions": [
     {
       "title": "Relax one weighted edge",

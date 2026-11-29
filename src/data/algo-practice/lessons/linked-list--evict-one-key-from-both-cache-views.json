@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "A full nonempty cache supplies its keys oldest first and a key-to-value dictionary. Keys are lowercase words. A missing fresh key is being inserted. Return [evicted key,new order,new dictionary]. This exercise models one event.\n\n**Examples**\n\n```text\norder = [\"a\", \"b\"]\nvalues = {\"a\": 4, \"b\": 8}\nfresh = \"c\"\nvalue = 6\nOutput = [\"a\", [\"b\", \"c\"], {\"b\": 8, \"c\": 6}]\n```\n\n```text\norder = [\"x\"]\nvalues = {\"x\": 1}\nfresh = \"z\"\nvalue = 0\nOutput = [\"x\", [\"z\"], {\"z\": 0}]\n```",
+  "solutions": [
+    {
+      "title": "Evict one key from both cache views",
+      "intuition": "The eviction order and the lookup table are two views of exactly the same live keys.",
+      "approach": "Remove the oldest key from both views, then insert the fresh key at the newest end.",
+      "hints": [
+        "Would an evicted key still be returned by a lookup if you changed only the recency order?"
+      ],
+      "code": "function solve(order, values, fresh, value) {\n    const victim = order[0];\n    delete values[victim];\n    values[fresh] = value;\n    return [victim, [...order.slice(1), fresh], values];\n}",
+      "pythonCode": "def solve(order, values, fresh, value):\n    victim = order[0]\n    del values[victim]\n    values[fresh] = value\n    return [victim, order[1:] + [fresh], values]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION evict one key from both cache views\n    Identify the oldest key as the victim\n    Remove it from the lookup and store the new key and value\n    Drop the oldest key from the order and append the new key\n    Return the victim and both updated views",
+        "python": "FUNCTION evict one key from both cache views\n    Identify the oldest key as the victim\n    Remove it from the lookup and store the new key and value\n    Drop the oldest key from the order and append the new key\n    Return the victim and both updated views"
+      },
+      "walkthrough": "1. Oldest-to-newest order is [a,b], with values a=4 and b=8. Insert c=6.\n2. Evict a from both views. Keep b, then add c as newest.\n3. Return [\"a\",[\"b\",\"c\"],{\"b\":8,\"c\":6}].",
+      "pythonWalkthrough": "1. Oldest-to-newest order is [a,b], with values a=4 and b=8. Insert c=6.\n2. Evict a from both views. Keep b, then add c as newest.\n3. Return [\"a\",[\"b\",\"c\"],{\"b\":8,\"c\":6}].",
+      "explanation": "The LRU implementation replaces this order array with the linked-list operations already practiced, so removing the victim and adding the newcomer are constant-time.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "K": "number of cached keys whose recency order is copied"
+      },
+      "example": "order = [\"a\", \"b\"]\nvalues = {\"a\": 4, \"b\": 8}\nfresh = \"c\"\nvalue = 6\nOutput = [\"a\", [\"b\", \"c\"], {\"b\": 8, \"c\": 6}]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ],
+        {
+          "a": 4,
+          "b": 8
+        },
+        "c",
+        6
+      ],
+      "want": [
+        "a",
+        [
+          "b",
+          "c"
+        ],
+        {
+          "b": 8,
+          "c": 6
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          "x"
+        ],
+        {
+          "x": 1
+        },
+        "z",
+        0
+      ],
+      "want": [
+        "x",
+        [
+          "z"
+        ],
+        {
+          "z": 0
+        }
+      ]
+    }
+  ]
+}

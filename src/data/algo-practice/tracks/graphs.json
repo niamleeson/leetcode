@@ -23,9 +23,21 @@
           "problemId": 997
         },
         {
+          "slug": "compare-two-letters-in-a-new-alphabet",
+          "title": "Compare two letters in a new alphabet",
+          "number": "3",
+          "source": "graphs--compare-two-letters-in-a-new-alphabet"
+        },
+        {
+          "slug": "decide-a-prefix-tie",
+          "title": "Decide a prefix tie",
+          "number": "4",
+          "source": "graphs--decide-a-prefix-tie"
+        },
+        {
           "slug": "compare-two-alien-words",
           "title": "Compare two alien words",
-          "number": "3",
+          "number": "5",
           "source": "graphs--compare-two-alien-words"
         },
         {
@@ -43,8 +55,14 @@
         {
           "slug": "count-exposed-sides-of-one-cell",
           "title": "Count exposed sides of one cell",
-          "number": "4",
+          "number": "6",
           "source": "graphs--count-exposed-sides-of-one-cell"
+        },
+        {
+          "slug": "attach-a-square-along-counted-edges",
+          "title": "Attach a square along counted edges",
+          "number": "7",
+          "source": "graphs--attach-a-square-along-counted-edges"
         },
         {
           "slug": "leetcode-463",
@@ -53,15 +71,21 @@
           "problemId": 463
         },
         {
+          "slug": "discover-neighbors-from-one-popped-vertex",
+          "title": "Discover neighbors from one popped vertex",
+          "number": "8",
+          "source": "graphs--discover-neighbors-from-one-popped-vertex"
+        },
+        {
           "slug": "visit-one-connected-component",
           "title": "Visit one connected component",
-          "number": "5",
+          "number": "9",
           "source": "graphs--visit-one-connected-component"
         },
         {
           "slug": "find-the-next-flood-fill-seed",
           "title": "Find the next flood-fill seed",
-          "number": "6",
+          "number": "10",
           "source": "graphs--find-the-next-flood-fill-seed"
         },
         {
@@ -77,6 +101,36 @@
           "problemId": 695
         },
         {
+          "slug": "store-a-two-way-connection",
+          "title": "Store a two-way connection",
+          "number": "11",
+          "source": "graphs--store-a-two-way-connection"
+        },
+        {
+          "slug": "expand-one-bfs-layer",
+          "title": "Expand one BFS layer",
+          "number": "12",
+          "source": "graphs--expand-one-bfs-layer"
+        },
+        {
+          "slug": "follow-a-parent-chain",
+          "title": "Follow a parent chain",
+          "number": "13",
+          "source": "graphs--follow-a-parent-chain"
+        },
+        {
+          "slug": "join-two-different-representatives",
+          "title": "Join two different representatives",
+          "number": "14",
+          "source": "graphs--join-two-different-representatives"
+        },
+        {
+          "slug": "shorten-one-link-on-the-way-to-a-root",
+          "title": "Shorten one link on the way to a root",
+          "number": "15",
+          "source": "graphs--shorten-one-link-on-the-way-to-a-root"
+        },
+        {
           "slug": "leetcode-323",
           "title": "Number of Connected Components In An Undirected Graph",
           "number": "#323",
@@ -85,7 +139,7 @@
         {
           "slug": "recognize-a-non-parent-edge",
           "title": "Recognize a non-parent edge",
-          "number": "7",
+          "number": "16",
           "source": "graphs--recognize-a-non-parent-edge"
         },
         {
@@ -97,7 +151,7 @@
         {
           "slug": "reuse-one-copy-per-original",
           "title": "Reuse one copy per original",
-          "number": "8",
+          "number": "17",
           "source": "graphs--reuse-one-copy-per-original"
         },
         {
@@ -113,15 +167,9 @@
       "bridge": "Explore all places at one distance before the next. Multiple starting places can share the first layer.",
       "steps": [
         {
-          "slug": "expand-one-bfs-layer",
-          "title": "Expand one BFS layer",
-          "number": "9",
-          "source": "graphs--expand-one-bfs-layer"
-        },
-        {
           "slug": "find-the-nearest-of-two-gates",
           "title": "Find the nearest of two gates",
-          "number": "10",
+          "number": "18",
           "source": "graphs--find-the-nearest-of-two-gates"
         },
         {
@@ -133,7 +181,7 @@
         {
           "slug": "spread-rot-for-exactly-one-minute",
           "title": "Spread rot for exactly one minute",
-          "number": "11",
+          "number": "19",
           "source": "graphs--spread-rot-for-exactly-one-minute"
         },
         {
@@ -145,7 +193,7 @@
         {
           "slug": "find-the-open-border-cells",
           "title": "Find the open border cells",
-          "number": "12",
+          "number": "20",
           "source": "graphs--find-the-open-border-cells"
         },
         {
@@ -157,7 +205,7 @@
         {
           "slug": "take-one-reverse-water-step",
           "title": "Take one reverse water step",
-          "number": "13",
+          "number": "21",
           "source": "graphs--take-one-reverse-water-step"
         },
         {
@@ -175,7 +223,7 @@
         {
           "slug": "turn-one-lock-wheel",
           "title": "Turn one lock wheel",
-          "number": "14",
+          "number": "22",
           "source": "graphs--turn-one-lock-wheel"
         },
         {
@@ -187,8 +235,20 @@
         {
           "slug": "test-a-one-letter-move",
           "title": "Test a one-letter move",
-          "number": "15",
+          "number": "23",
           "source": "graphs--test-a-one-letter-move"
+        },
+        {
+          "slug": "hide-one-letter-position",
+          "title": "Hide one letter position",
+          "number": "24",
+          "source": "graphs--hide-one-letter-position"
+        },
+        {
+          "slug": "look-up-a-word-pattern-bucket",
+          "title": "Look up a word-pattern bucket",
+          "number": "25",
+          "source": "graphs--look-up-a-word-pattern-bucket"
         },
         {
           "slug": "leetcode-127",
@@ -205,13 +265,13 @@
         {
           "slug": "find-the-ready-courses",
           "title": "Find the ready courses",
-          "number": "16",
+          "number": "26",
           "source": "graphs--find-the-ready-courses"
         },
         {
           "slug": "unlock-courses-after-one-completion",
           "title": "Unlock courses after one completion",
-          "number": "17",
+          "number": "27",
           "source": "graphs--unlock-courses-after-one-completion"
         },
         {
@@ -229,8 +289,20 @@
         {
           "slug": "pass-prerequisites-down-one-edge",
           "title": "Pass prerequisites down one edge",
-          "number": "18",
+          "number": "28",
           "source": "graphs--pass-prerequisites-down-one-edge"
+        },
+        {
+          "slug": "record-destinations-for-one-starting-course",
+          "title": "Record destinations for one starting course",
+          "number": "29",
+          "source": "graphs--record-destinations-for-one-starting-course"
+        },
+        {
+          "slug": "allow-one-course-as-a-stopover",
+          "title": "Allow one course as a stopover",
+          "number": "30",
+          "source": "graphs--allow-one-course-as-a-stopover"
         },
         {
           "slug": "leetcode-1462",
@@ -241,8 +313,14 @@
         {
           "slug": "peel-one-ring-of-leaves",
           "title": "Peel one ring of leaves",
-          "number": "19",
+          "number": "31",
           "source": "graphs--peel-one-ring-of-leaves"
+        },
+        {
+          "slug": "remove-exactly-the-current-tree-leaves",
+          "title": "Remove exactly the current tree leaves",
+          "number": "32",
+          "source": "graphs--remove-exactly-the-current-tree-leaves"
         },
         {
           "slug": "leetcode-310",
@@ -254,13 +332,19 @@
     },
     {
       "title": "Track connected groups and weighted links",
-      "bridge": "Use a representative for an entire group. When edges carry numerical information, keep their direction and multiply along a path.",
+      "bridge": "Test what stays connected when an edge closes, when a pair of groups merges, and when accounts share an email. For ratios, keep the direction and weight of each connection.",
       "steps": [
         {
-          "slug": "follow-a-parent-chain",
-          "title": "Follow a parent chain",
-          "number": "20",
-          "source": "graphs--follow-a-parent-chain"
+          "slug": "find-a-detour-around-a-closed-edge",
+          "title": "Find a detour around a closed edge",
+          "number": "33",
+          "source": "graphs--find-a-detour-around-a-closed-edge"
+        },
+        {
+          "slug": "join-roots-without-growing-the-taller-tree",
+          "title": "Join roots without growing the taller tree",
+          "number": "34",
+          "source": "graphs--join-roots-without-growing-the-taller-tree"
         },
         {
           "slug": "leetcode-684",
@@ -271,8 +355,14 @@
         {
           "slug": "link-accounts-by-one-shared-email",
           "title": "Link accounts by one shared email",
-          "number": "21",
+          "number": "35",
           "source": "graphs--link-accounts-by-one-shared-email"
+        },
+        {
+          "slug": "connect-the-addresses-on-one-account",
+          "title": "Connect the addresses on one account",
+          "number": "36",
+          "source": "graphs--connect-the-addresses-on-one-account"
         },
         {
           "slug": "leetcode-721",
@@ -283,13 +373,13 @@
         {
           "slug": "read-a-ratio-in-reverse",
           "title": "Read a ratio in reverse",
-          "number": "22",
+          "number": "37",
           "source": "graphs--read-a-ratio-in-reverse"
         },
         {
           "slug": "multiply-ratios-along-a-path",
           "title": "Multiply ratios along a path",
-          "number": "23",
+          "number": "38",
           "source": "graphs--multiply-ratios-along-a-path"
         },
         {
@@ -297,6 +387,24 @@
           "title": "Evaluate Division",
           "number": "#399",
           "problemId": 399
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Apply the connection rule to a network that requires agreement, then follow messages with multiple starting points and closed links.",
+      "steps": [
+        {
+          "slug": "invitations-that-go-both-ways",
+          "title": "Invitations that go both ways",
+          "number": "39",
+          "source": "graphs--invitations-that-go-both-ways"
+        },
+        {
+          "slug": "evening-bulletin",
+          "title": "Evening bulletin",
+          "number": "40",
+          "source": "graphs--evening-bulletin"
         }
       ]
     }

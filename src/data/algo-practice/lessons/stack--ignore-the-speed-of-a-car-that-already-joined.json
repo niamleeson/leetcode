@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Three cars are listed from nearest to farthest from the target. Their free arrival times are front, middle and back. The middle car catches the front car (middle ≤ front). Return whether the back car also joins this fleet by the target.\n\n**Examples**\n\n```text\nfront = 4\nmiddle = 2\nback = 3\nOutput = true\n```\n\n```text\nfront = 4\nmiddle = 2\nback = 5\nOutput = false\n```\n\n```text\nfront = 4\nmiddle = 4\nback = 4\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Ignore the speed of a car that already joined",
+      "intuition": "A car that joins a fleet loses the ability to pass and arrive at its faster free time.",
+      "approach": "Compare the back car with the effective fleet time instead of the middle car’s original free time.",
+      "hints": [
+        "Which car sets the arrival time for the first two once they merge?"
+      ],
+      "code": "function solve(front, middle, back) {\n    let fleetTime = front;\n    return back <= fleetTime;\n}",
+      "pythonCode": "def solve(front, middle, back):\n    fleetTime = front\n    return back <= fleetTime",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare a third car with a merged fleet\n    The middle car adopts the front car’s arrival time after joining\n    Use that fleet time as the effective time of the car ahead\n    Return whether the back car can catch this fleet",
+        "python": "FUNCTION compare a third car with a merged fleet\n    The middle car adopts the front car’s arrival time after joining\n    Use that fleet time as the effective time of the car ahead\n    Return whether the back car can catch this fleet"
+      },
+      "walkthrough": "1. Free times in front-to-back order are [4,2,3].\n2. The middle car joins the front and must arrive at time 4.\n3. The back car’s free time 3 beats 4, so it joins as well. Return true.",
+      "pythonWalkthrough": "1. Free times in front-to-back order are [4,2,3].\n2. The middle car joins the front and must arrive at time 4.\n3. The back car’s free time 3 beats 4, so it joins as well. Return true.",
+      "explanation": "Ordering by starting position from front to back makes the next fleet ahead available when each new car is examined.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "front = 4\nmiddle = 2\nback = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        2,
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        4,
+        2,
+        5
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        4,
+        4,
+        4
+      ],
+      "want": true
+    }
+  ]
+}

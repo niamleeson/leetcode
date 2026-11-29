@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "Two popped frontier cells have opening times first and later, with first at most later. Both can step directly into a cell of height h. Movement is instantaneous once the cell is open. Return [arrival from first, arrival from later, whether later is strictly better].\n\n**Examples**\n\n```text\nfirst = 2\nlater = 5\nh = 4\nOutput = [4, 5, false]\n```\n\n```text\nfirst = 2\nlater = 5\nh = 8\nOutput = [8, 8, false]\n```\n\n```text\nfirst = 4\nlater = 4\nh = 1\nOutput = [4, 4, false]\n```",
+  "solutions": [
+    {
+      "title": "Compare two arrivals at the same rising cell",
+      "intuition": "Every entrance into this cell faces the same elevation threshold. Starting from a later frontier cannot lower either that threshold or the time already spent waiting.",
+      "approach": "Compute the later of each parent’s time and the destination’s elevation for both approaches, then compare those two arrivals.",
+      "hints": [
+        "The incoming edge does not have its own height threshold. Which threshold do both parents face?"
+      ],
+      "code": "function solve(first, later, h) {\n    const a = Math.max(first, h);\n    const b = Math.max(later, h);\n    return [a, b, b < a];\n}",
+      "pythonCode": "def solve(first, later, h):\n    a = max(first, h)\n    b = max(later, h)\n    return [a, b, b < a]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare two arrivals at the same rising cell\n    For the earlier frontier, wait until both its route and the cell are open\n    Repeat for the later frontier and the same cell\n    Return both arrival times and whether the second improves the first",
+        "python": "FUNCTION compare two arrivals at the same rising cell\n    For the earlier frontier, wait until both its route and the cell are open\n    Repeat for the later frontier and the same cell\n    Return both arrival times and whether the second improves the first"
+      },
+      "walkthrough": "The first frontier opens at 2 and the later one at 5. The neighboring cell opens at height 4.\nFrom the first frontier its earliest arrival is 4; from the later one it is 5.\n5 is later than 4. Return [4,5,false].",
+      "pythonWalkthrough": "The first frontier opens at 2 and the later one at 5. The neighboring cell opens at height 4.\nFrom the first frontier its earliest arrival is 4; from the later one it is 5.\n5 is later than 4. Return [4,5,false].",
+      "explanation": "Swim in Rising Water can mark this cell on insertion because parents pop in nondecreasing time and the destination height is fixed. An effort based on the difference between two cells lacks that guarantee.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = 2\nlater = 5\nh = 4\nOutput = [4, 5, false]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5,
+        4
+      ],
+      "want": [
+        4,
+        5,
+        false
+      ]
+    },
+    {
+      "args": [
+        2,
+        5,
+        8
+      ],
+      "want": [
+        8,
+        8,
+        false
+      ]
+    },
+    {
+      "args": [
+        4,
+        4,
+        1
+      ],
+      "want": [
+        4,
+        4,
+        false
+      ]
+    }
+  ]
+}

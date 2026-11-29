@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "One alphabet slot requires need occurrences. Its count changes from before to after by one insertion or removal. Return the change in the number of alphabet slots matching their target exactly: −1, 0, or +1.\n\n**Examples**\n\n```text\nneed = 2\nbefore = 2\nafter = 3\nOutput = -1\n```\n\n```text\nneed = 2\nbefore = 3\nafter = 2\nOutput = 1\n```\n\n```text\nneed = 2\nbefore = 0\nafter = 1\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Update one exactly matched count",
+      "intuition": "Only equality with the required count matters; exceeding it does not satisfy an exact match.",
+      "approach": "Look for a transition into or out of equality.",
+      "hints": [
+        "Compare equality before the change and after the change."
+      ],
+      "code": "function solve(need, before, after) {\n    if (before === need && after !== need) {\n        return -1;\n    }\n    if (before !== need && after === need) {\n        return 1;\n    }\n    return 0;\n}",
+      "pythonCode": "def solve(need, before, after):\n    if before == need and after != need:\n        return -1\n    if before != need and after == need:\n        return 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION update an exact match\n    If a previously exact count stops matching, lose one match\n    If a previously unequal count becomes exact, gain one match\n    Otherwise leave the match total unchanged",
+        "python": "FUNCTION update an exact match\n    If a previously exact count stops matching, lose one match\n    If a previously unequal count becomes exact, gain one match\n    Otherwise leave the match total unchanged"
+      },
+      "walkthrough": "1. The target is 2 and a letter count rises from 2 to 3.\n2. It used to match exactly; one surplus breaks the match.\n3. Return −1.",
+      "pythonWalkthrough": "1. The target is 2 and a letter count rises from 2 to 3.\n2. It used to match exactly; one surplus breaks the match.\n3. Return −1.",
+      "explanation": "Adding or removing one copy can only alter the match status of that particular letter.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "need = 2\nbefore = 2\nafter = 3\nOutput = -1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2,
+        3
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        2,
+        3,
+        2
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        2,
+        0,
+        1
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        0,
+        1,
+        0
+      ],
+      "want": 1
+    }
+  ]
+}

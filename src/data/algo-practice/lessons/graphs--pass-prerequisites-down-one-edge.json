@@ -1,5 +1,5 @@
 {
-  "descriptionMarkdown": "Course p is a direct prerequisite of the current course. Given sorted IDs already known for the current course and sorted earlier prerequisites of p, return the sorted union including p. IDs are nonnegative integers.\n\n**Examples**\n\n```text\nknown = [1, 4]\np = 3\nearlier = [0, 1]\nOutput = [0, 1, 3, 4]\n```\n\n```text\nknown = []\np = 2\nearlier = []\nOutput = [2]\n```",
+  "descriptionMarkdown": "Course p is a direct prerequisite of the current course. Given sorted IDs already known for the current course and sorted earlier prerequisites of p, return the sorted union including p. IDs are nonnegative integers.\n\nThis set-propagation method explains transitive prerequisites. The Course Schedule IV solutions on the next page use reachability rows and intermediate stops; the next two exercises practice those representations.\n\n**Examples**\n\n```text\nknown = [1, 4]\np = 3\nearlier = [0, 1]\nOutput = [0, 1, 3, 4]\n```\n\n```text\nknown = []\np = 2\nearlier = []\nOutput = [2]\n```",
   "solutions": [
     {
       "title": "Pass prerequisites down one edge",

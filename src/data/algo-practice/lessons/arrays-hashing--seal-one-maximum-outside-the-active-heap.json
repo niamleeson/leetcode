@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "The first size entries of nums form a max-heap, with size at least two. Move its maximum into the final active slot and return [array,new active size]. Stop before repairing the replacement root. Entries beyond size were already sorted.\n\n**Examples**\n\n```text\nnums = [8, 5, 4, 1]\nsize = 4\nOutput = [[1, 5, 4, 8], 3]\n```\n\n```text\nnums = [5, 2, 8]\nsize = 2\nOutput = [[2, 5, 8], 1]\n```",
+  "solutions": [
+    {
+      "title": "Seal one maximum outside the active heap",
+      "intuition": "The root is already the greatest unsorted value. Its final sorted position is the rightmost slot that remains active.",
+      "approach": "Swap the root with the last active entry and reduce the active size by one.",
+      "hints": [
+        "Which index must the next sift never visit?"
+      ],
+      "code": "function solve(nums, size) {\n    let last = size - 1;\n    let maximum = nums[0];\n    nums[0] = nums[last];\n    nums[last] = maximum;\n    return [nums, last];\n}",
+      "pythonCode": "def solve(nums, size):\n    last = size-1\n    maximum = nums[0]\n    nums[0] = nums[last]\n    nums[last] = maximum\n    return [nums,last]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION finish one heapsort position\n    Locate the last active slot\n    Exchange that slot with the heap maximum at the root\n    Exclude the newly finished position from the heap\n    Return the updated array and smaller active size",
+        "python": "FUNCTION finish one heapsort position\n    Locate the last active slot\n    Exchange that slot with the heap maximum at the root\n    Exclude the newly finished position from the heap\n    Return the updated array and smaller active size"
+      },
+      "walkthrough": "1. The active heap [8,5,4,1] has size 4.\n2. Swap 8 and 1 to get [1,5,4,8].\n3. Return [[1,5,4,8],3]. Only slots 0 through 2 may take part in the next repair.",
+      "pythonWalkthrough": "1. The active heap [8,5,4,1] has size 4.\n2. Swap 8 and 1 to get [1,5,4,8].\n3. Return [[1,5,4,8],3]. Only slots 0 through 2 may take part in the next repair.",
+      "explanation": "The previously learned sift can now repair the replacement root as long as it treats the reduced size as the end.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "nums = [8, 5, 4, 1]\nsize = 4\nOutput = [[1, 5, 4, 8], 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          5,
+          4,
+          1
+        ],
+        4
+      ],
+      "want": [
+        [
+          1,
+          5,
+          4,
+          8
+        ],
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          2,
+          8
+        ],
+        2
+      ],
+      "want": [
+        [
+          2,
+          5,
+          8
+        ],
+        1
+      ]
+    }
+  ]
+}

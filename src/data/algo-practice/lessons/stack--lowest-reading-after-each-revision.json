@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "A lab log contains integer readings or null to retract the most recent surviving reading. Every retraction has a reading to remove. Return the minimum surviving reading after each event, using null when the log is empty.\n\n**Examples**\n\n```text\nevents = [5, 2, 2, null, null]\nOutput = [5, 2, 2, 2, 5]\n```\n\n```text\nevents = [3, null]\nOutput = [3, null]\n```\n\n```text\nevents = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Lowest reading after each revision",
+      "intuition": "Undo returns the log to an earlier depth. The minimum recorded at that depth is immediately valid again, even with duplicate minima.",
+      "approach": "Combine the undo discipline of a score stack with one saved running minimum per remaining reading.",
+      "hints": [
+        "Which data should survive a retraction of just one of two equal lows?"
+      ],
+      "code": "function solve(events) {\n    let minimums = [];\n    let history = [];\n    for (const value of events) {\n        if (value === null) {\n            minimums.pop();\n        } else {\n            if (minimums.length === 0) {\n                minimums.push(value);\n            } else {\n                minimums.push(Math.min(value, minimums.at(-1)));\n            }\n        }\n        if (minimums.length === 0) {\n            history.push(null);\n        } else {\n            history.push(minimums.at(-1));\n        }\n    }\n    return history;\n}",
+      "pythonCode": "def solve(events):\n    minimums = []\n    history = []\n    for value in events:\n        if value is None:\n            minimums.pop()\n        elif len(minimums) == 0:\n            minimums.append(value)\n        else:\n            minimums.append(min(value,minimums[-1]))\n        if len(minimums) == 0:\n            history.append(None)\n        else:\n            history.append(minimums[-1])\n    return history",
+      "englishPseudocode": {
+        "javascript": "FUNCTION report the live minimum after each revision\n    Keep a minimum for every surviving depth of the log\n    For a retraction, remove the latest minimum\n    For a new reading, save the better of it and the previous minimum\n    Record the resulting top minimum, or an empty result when the log is empty\n    Return the reports in event order",
+        "python": "FUNCTION report the live minimum after each revision\n    Keep a minimum for every surviving depth of the log\n    For a retraction, remove the latest minimum\n    For a new reading, save the better of it and the previous minimum\n    Record the resulting top minimum, or an empty result when the log is empty\n    Return the reports in event order"
+      },
+      "walkthrough": "1. Readings 5,2,2 produce minima 5,2,2.\n2. The first retraction leaves the older 2. The next exposes 5.\n3. Return [5,2,2,2,5] for [5,2,2,null,null].",
+      "pythonWalkthrough": "1. Readings 5,2,2 produce minima 5,2,2.\n2. The first retraction leaves the older 2. The next exposes 5.\n3. Return [5,2,2,2,5] for [5,2,2,null,null].",
+      "explanation": "The task requests minima alone, so storing the full readings on an additional stack would be redundant.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of events and requested output reports."
+      },
+      "example": "events = [5, 2, 2, null, null]\nOutput = [5, 2, 2, 2, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          2,
+          null,
+          null
+        ]
+      ],
+      "want": [
+        5,
+        2,
+        2,
+        2,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          null
+        ]
+      ],
+      "want": [
+        3,
+        null
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

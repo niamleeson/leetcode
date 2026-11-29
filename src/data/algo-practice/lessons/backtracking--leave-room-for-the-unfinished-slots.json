@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "Choose increasing numbers from 1 through n. There are slots positive places still unfilled, and the next number must be at least start. Return the greatest feasible next number or −1 when no choice leaves enough later numbers.\n\n**Examples**\n\n```text\nn = 5\nstart = 1\nslots = 3\nOutput = 3\n```\n\n```text\nn = 5\nstart = 4\nslots = 3\nOutput = -1\n```\n\n```text\nn = 5\nstart = 2\nslots = 1\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Leave room for the unfinished slots",
+      "intuition": "The largest legal starting choice has exactly enough larger values left to fill the remaining places.",
+      "approach": "Count backward from the final available value, reserving one larger value for every later slot. Compare that boundary with the allowed start.",
+      "hints": [
+        "How many values strictly greater than the next choice are needed?"
+      ],
+      "code": "function solve(n, start, slots) {\n    const latest = n - slots + 1;\n    if (latest < start) {\n        return -1;\n    }\n    return latest;\n}",
+      "pythonCode": "def solve(n, start, slots):\n    latest = n - slots + 1\n    if latest < start:\n        return -1\n    return latest",
+      "englishPseudocode": {
+        "javascript": "FUNCTION leave room for the unfinished slots\n    Reserve one later number for every slot after the next one\n    Find the latest number that leaves that reserve\n    If it is before the allowed start, return minus one\n    Otherwise return that latest choice",
+        "python": "FUNCTION leave room for the unfinished slots\n    Reserve one later number for every slot after the next one\n    Find the latest number that leaves that reserve\n    If it is before the allowed start, return minus one\n    Otherwise return that latest choice"
+      },
+      "walkthrough": "With n=5 and three places open, reserve room for two later values.\nChoosing 3 leaves 4 and 5. Choosing 4 would leave only 5.\nThe allowed start is 1, so return 3.",
+      "pythonWalkthrough": "With n=5 and three places open, reserve room for two later values.\nChoosing 3 leaves 4 and 5. Choosing 4 would leave only 5.\nThe allowed start is 1, so return 3.",
+      "explanation": "The latest value is an inclusive limit in a JavaScript loop. A Python range that visits it must stop one position later.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "n = 5\nstart = 1\nslots = 3\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        1,
+        3
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        5,
+        4,
+        3
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        5,
+        2,
+        1
+      ],
+      "want": 5
+    }
+  ]
+}

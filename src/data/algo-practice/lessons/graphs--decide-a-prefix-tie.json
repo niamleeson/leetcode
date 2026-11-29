@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Two words agree throughout their shared length. Given only their lengths, return whether the first word may appear before or equal to the second in dictionary order.\n\n**Examples**\n\n```text\nfirst_length = 3\nsecond_length = 2\nOutput = false\n```\n\n```text\nfirst_length = 2\nsecond_length = 3\nOutput = true\n```\n\n```text\nfirst_length = 2\nsecond_length = 2\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Decide a prefix tie",
+      "intuition": "When all shared positions agree, the shorter word is a prefix of the longer one and appears first.",
+      "approach": "Use the lengths to determine which word ends first after all shared letters agree.",
+      "hints": [
+        "Which word ends while the other still has a letter?"
+      ],
+      "code": "function solve(firstLength, secondLength) {\n    return firstLength <= secondLength;\n}",
+      "pythonCode": "def solve(first_length, second_length):\n    return first_length <= second_length",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide a prefix tie\n    Compare the word lengths\n    Return true if the first word ends no later than the second",
+        "python": "FUNCTION decide a prefix tie\n    Compare the word lengths\n    Return true if the first word ends no later than the second"
+      },
+      "walkthrough": "A first word of length 3 and a second of length 2 agree in their first two positions.\nThe second word is the shorter prefix, so it belongs first.\nReturn false.",
+      "pythonWalkthrough": "A first word of length 3 and a second of length 2 agree in their first two positions.\nThe second word is the shorter prefix, so it belongs first.\nReturn false.",
+      "explanation": "This rule is reached only when there was no earlier disagreement about letter order.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first_length = 3\nsecond_length = 2\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": true
+    }
+  ]
+}

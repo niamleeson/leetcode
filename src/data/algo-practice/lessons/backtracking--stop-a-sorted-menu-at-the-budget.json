@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Given sorted positive integer prices, a valid starting index or the end, and a nonnegative budget, return prices from that index that fit the budget. Stop reading as soon as the price is too high.\n\n**Examples**\n\n```text\nprices = [1, 2, 5, 8]\nstart = 1\nbudget = 5\nOutput = [2, 5]\n```\n\n```text\nprices = [3, 5]\nstart = 0\nbudget = 2\nOutput = []\n```\n\n```text\nprices = [3]\nstart = 1\nbudget = 3\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Stop a sorted menu at the budget",
+      "intuition": "Increasing prices allow the first over-budget value to rule out everything after it.",
+      "approach": "Collect prices from the allowed start while they fit. End the whole scan on the first price above budget.",
+      "hints": [
+        "An exact fit is still a legal next choice."
+      ],
+      "code": "function solve(prices, start, budget) {\n    const choices = [];\n    for (let i = start; i < prices.length; i++) {\n        if (prices[i] > budget) {\n            break;\n        }\n        choices.push(prices[i]);\n    }\n    return choices;\n}",
+      "pythonCode": "def solve(prices, start, budget):\n    choices = []\n    for i in range(start, len(prices)):\n        if prices[i] > budget:\n            break\n        choices.append(prices[i])\n    return choices",
+      "englishPseudocode": {
+        "javascript": "FUNCTION stop a sorted menu at the budget\n    Start with no affordable choices\n    Read prices from the starting position onward\n        If the price exceeds the budget, finish scanning\n        Otherwise record the price\n    Return the recorded choices",
+        "python": "FUNCTION stop a sorted menu at the budget\n    Start with no affordable choices\n    Read prices from the starting position onward\n        If the price exceeds the budget, finish scanning\n        Otherwise record the price\n    Return the recorded choices"
+      },
+      "walkthrough": "Start at position 1 in [1, 2, 5, 8] with budget 5.\nTake 2, then take 5 because equality fits.\n8 exceeds 5. Stop and return [2, 5].",
+      "pythonWalkthrough": "Start at position 1 in [1, 2, 5, 8] with budget 5.\nTake 2, then take 5 because equality fits.\n8 exceeds 5. Stop and return [2, 5].",
+      "explanation": "Breaking out of the entire sibling loop is safe only because no later candidate can be cheaper.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of prices. Space includes the affordable choices."
+      },
+      "example": "prices = [1, 2, 5, 8]\nstart = 1\nbudget = 5\nOutput = [2, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          5,
+          8
+        ],
+        1,
+        5
+      ],
+      "want": [
+        2,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          5
+        ],
+        0,
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        1,
+        3
+      ],
+      "want": []
+    }
+  ]
+}

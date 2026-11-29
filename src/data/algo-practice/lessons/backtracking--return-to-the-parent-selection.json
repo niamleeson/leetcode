@@ -1,0 +1,77 @@
+{
+  "descriptionMarkdown": "Given a selection and two choices, first explore the branch that takes both in order. Record a copy after each take and each undo. Return the four recorded selections.\n\n**Examples**\n\n```text\npath = []\nfirst = 1\nsecond = 2\nOutput = [[1], [1, 2], [1], []]\n```\n\n```text\npath = [4]\nfirst = 5\nsecond = 6\nOutput = [[4, 5], [4, 5, 6], [4, 5], [4]]\n```",
+  "solutions": [
+    {
+      "title": "Return to the parent selection",
+      "intuition": "After a nested visit finishes, removing its last decision returns control to exactly the path that called it.",
+      "approach": "Use one working path and save a separate snapshot after each take and undo. Undo the deeper choice first.",
+      "hints": [
+        "Undo the inner choice before undoing the outer one."
+      ],
+      "code": "function solve(path, first, second) {\n    const record = [];\n    path.push(first);\n    record.push(path.slice());\n    path.push(second);\n    record.push(path.slice());\n    path.pop();\n    record.push(path.slice());\n    path.pop();\n    record.push(path.slice());\n    return record;\n}",
+      "pythonCode": "def solve(path, first, second):\n    record = []\n    path.append(first)\n    record.append(path.copy())\n    path.append(second)\n    record.append(path.copy())\n    path.pop()\n    record.append(path.copy())\n    path.pop()\n    record.append(path.copy())\n    return record",
+      "englishPseudocode": {
+        "javascript": "FUNCTION return to the parent selection\n    Begin a list of snapshots\n    Take the first choice and record the path\n    Take the second choice and record the child path\n    Undo the second choice and record the parent again\n    Undo the first choice and record the original path\n    Return the snapshots",
+        "python": "FUNCTION return to the parent selection\n    Begin a list of snapshots\n    Take the first choice and record the path\n    Take the second choice and record the child path\n    Undo the second choice and record the parent again\n    Undo the first choice and record the original path\n    Return the snapshots"
+      },
+      "walkthrough": "Begin with [] and take 1. Record [1].\nTake 2 under that branch. Record [1, 2].\nUndo 2 and record [1]. Undo 1 and record [].\nReturn [[1], [1, 2], [1], []].",
+      "pythonWalkthrough": "Begin with [] and take 1. Record [1].\nTake 2 under that branch. Record [1, 2].\nUndo 2 and record [1]. Undo 1 and record [].\nReturn [[1], [1, 2], [1], []].",
+      "explanation": "Copies freeze each moment. Reusing a single list reference would make every snapshot show the final state.",
+      "timeComplexity": "O(P + 1)",
+      "spaceComplexity": "O(P + 1)",
+      "variables": {
+        "P": "Number of entries originally in the path. Space includes the four snapshots."
+      },
+      "example": "path = []\nfirst = 1\nsecond = 2\nOutput = [[1], [1, 2], [1], []]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [],
+        1,
+        2
+      ],
+      "want": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        5,
+        6
+      ],
+      "want": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    }
+  ]
+}

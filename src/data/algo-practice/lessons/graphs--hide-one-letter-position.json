@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Given a lowercase ASCII word and a valid index, return the word with just that character replaced by a star. The alphabet excludes the star.\n\n**Examples**\n\n```text\nword = \"hot\"\ni = 1\nOutput = \"h*t\"\n```\n\n```text\nword = \"a\"\ni = 0\nOutput = \"*\"\n```\n\n```text\nword = \"cat\"\ni = 2\nOutput = \"ca*\"\n```",
+  "solutions": [
+    {
+      "title": "Hide one letter position",
+      "intuition": "Two equal-length words that differ only at this index leave the same pattern when the letter is hidden.",
+      "approach": "Keep both sides of the selected position and place a star between them.",
+      "hints": [
+        "How many characters do you skip before copying the suffix?"
+      ],
+      "code": "function solve(word, i) {\n    return word.slice(0, i) + \"*\" + word.slice(i + 1);\n}",
+      "pythonCode": "def solve(word, i):\n    return word[:i] + \"*\" + word[i + 1:]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION hide one letter position\n    Keep the part before the selected letter\n    Write a star in its place\n    Attach the suffix after the hidden letter and return the pattern",
+        "python": "FUNCTION hide one letter position\n    Keep the part before the selected letter\n    Write a star in its place\n    Attach the suffix after the hidden letter and return the pattern"
+      },
+      "walkthrough": "For hot with index 1, keep h before the selected position.\nReplace o with a star and attach t.\nReturn h*t.",
+      "pythonWalkthrough": "For hot with index 1, keep h before the selected position.\nReplace o with a star and attach t.\nReturn h*t.",
+      "explanation": "The position stays visible through the star; replacing a different position produces a different key.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(L)",
+      "variables": {
+        "L": "Number of characters in the word."
+      },
+      "example": "word = \"hot\"\ni = 1\nOutput = \"h*t\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "hot",
+        1
+      ],
+      "want": "h*t"
+    },
+    {
+      "args": [
+        "a",
+        0
+      ],
+      "want": "*"
+    },
+    {
+      "args": [
+        "cat",
+        2
+      ],
+      "want": "ca*"
+    }
+  ]
+}

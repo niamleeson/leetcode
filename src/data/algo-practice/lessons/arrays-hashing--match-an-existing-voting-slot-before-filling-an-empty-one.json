@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "A two-candidate vote tracker stores different integer candidates and their nonnegative balances. One incoming vote either matches an active candidate or fits in an empty slot. Return [first candidate, first balance, second candidate, second balance]. Prefer the first empty slot if both are empty.\n\n**Examples**\n\n```text\nfirst = 2\na = 0\nsecond = 7\nb = 1\nvote = 7\nOutput = [2, 0, 7, 2]\n```\n\n```text\nfirst = 2\na = 1\nsecond = 7\nb = 0\nvote = 5\nOutput = [2, 1, 5, 1]\n```\n\n```text\nfirst = 2\na = 0\nsecond = 7\nb = 1\nvote = 5\nOutput = [5, 1, 7, 1]\n```",
+  "solutions": [
+    {
+      "title": "Match an existing voting slot before filling an empty one",
+      "intuition": "Two candidate slots are meant to count distinct active choices. Giving an existing active choice a second slot would waste a candidate.",
+      "approach": "Try active matches first; use an empty slot only for a genuinely new candidate.",
+      "hints": [
+        "Ask who already owns this vote before looking for an empty seat."
+      ],
+      "code": "function solve(first, a, second, b, vote) {\n    if (a > 0 && vote === first) {\n        a += 1;\n    } else {\n        if (b > 0 && vote === second) {\n            b += 1;\n        } else {\n            if (a === 0) {\n                first = vote;\n                a = 1;\n            } else {\n                second = vote;\n                b = 1;\n            }\n        }\n    }\n    return [first, a, second, b];\n}",
+      "pythonCode": "def solve(first, a, second, b, vote):\n    if a > 0 and vote == first:\n        a += 1\n    elif b > 0 and vote == second:\n        b += 1\n    elif a == 0:\n        first = vote\n        a = 1\n    else:\n        second = vote\n        b = 1\n    return [first,a,second,b]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION place a vote into two candidate slots\n    Check each active candidate for a match before assigning an empty slot\n    If one matches, increase only that balance\n    If neither matches, initialize the first available slot with this vote\n    Return both candidate balances and labels",
+        "python": "FUNCTION place a vote into two candidate slots\n    Check each active candidate for a match before assigning an empty slot\n    If one matches, increase only that balance\n    If neither matches, initialize the first available slot with this vote\n    Return both candidate balances and labels"
+      },
+      "walkthrough": "1. The slots hold 2 with balance 0 and 7 with balance 1. The new vote is 7.\n2. It already belongs to the second candidate; the empty first slot is unnecessary.\n3. Return [2,0,7,2].",
+      "pythonWalkthrough": "1. The slots hold 2 with balance 0 and 7 with balance 1. The new vote is 7.\n2. It already belongs to the second candidate; the empty first slot is unnecessary.\n3. Return [2,0,7,2].",
+      "explanation": "The earlier triple-cancellation rule handles the remaining situation: two active slots and a third distinct value.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "first = 2\na = 0\nsecond = 7\nb = 1\nvote = 7\nOutput = [2, 0, 7, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        0,
+        7,
+        1,
+        7
+      ],
+      "want": [
+        2,
+        0,
+        7,
+        2
+      ]
+    },
+    {
+      "args": [
+        2,
+        1,
+        7,
+        0,
+        5
+      ],
+      "want": [
+        2,
+        1,
+        5,
+        1
+      ]
+    },
+    {
+      "args": [
+        2,
+        0,
+        7,
+        1,
+        5
+      ],
+      "want": [
+        5,
+        1,
+        7,
+        1
+      ]
+    }
+  ]
+}

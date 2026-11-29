@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "Given the original vote list and one proposed candidate, return whether it actually occurs strictly more than one third of the time.\n\n**Examples**\n\n```text\nvotes = [1, 2, 3, 2, 1, 3]\ncandidate = 2\nOutput = false\n```\n\n```text\nvotes = [4, 4, 1, 2]\ncandidate = 4\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Verify a surviving majority candidate",
+      "intuition": "Candidate selection can leave a survivor even when nobody exceeds the threshold.",
+      "approach": "Count actual occurrences and use a strict comparison with one third of the original length.",
+      "hints": [
+        "Use the original votes for this check."
+      ],
+      "code": "function solve(votes, candidate) {\n    let count = 0;\n    for (const vote of votes) {\n        if (vote === candidate) {\n            count += 1;\n        }\n    }\n    return 3 * count > votes.length;\n}",
+      "pythonCode": "def solve(votes, candidate):\n    count = 0\n    for vote in votes:\n        if vote == candidate:\n            count += 1\n    return 3*count > len(votes)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a possible winner\n    Count the candidate’s votes in the original list\n    Return whether three times that count exceeds the total number of votes",
+        "python": "FUNCTION check a possible winner\n    Count the candidate’s votes in the original list\n    Return whether three times that count exceeds the total number of votes"
+      },
+      "walkthrough": "1. Candidate 2 appears twice in [1,2,3,2,1,3].\n2. Twice is exactly one third of six, so it does not clear the threshold.\n3. Return false.",
+      "pythonWalkthrough": "1. Candidate 2 appears twice in [1,2,3,2,1,3].\n2. Twice is exactly one third of six, so it does not clear the threshold.\n3. Return false.",
+      "explanation": "A positive cancellation balance nominates a candidate. Its final frequency decides whether the answer may include it.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of original votes."
+      },
+      "example": "votes = [1, 2, 3, 2, 1, 3]\ncandidate = 2\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          2,
+          1,
+          3
+        ],
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          4,
+          4,
+          1,
+          2
+        ],
+        4
+      ],
+      "want": true
+    }
+  ]
+}

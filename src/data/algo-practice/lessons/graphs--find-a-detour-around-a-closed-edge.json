@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "A simple undirected graph is given as adjacency lists. An existing edge between distinct vertices a and b is closed. Return whether a can still reach b while that edge is closed.\n\n**Examples**\n\n```text\nadj = [[1, 2], [0, 2], [0, 1]]\na = 0\nb = 1\nOutput = true\n```\n\n```text\nadj = [[1], [0, 2], [1]]\na = 0\nb = 1\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Find a detour around a closed edge",
+      "intuition": "A removable edge has an alternate path between its two endpoints. Starting at one endpoint makes it enough to skip the direct first hop to the other and stop when the destination is reached.",
+      "approach": "Start a visit-once search at one endpoint, suppress the direct hop, and look for the other endpoint along the remaining edges.",
+      "hints": [
+        "Could a path still connect the two endpoints without the candidate edge?"
+      ],
+      "code": "function solve(adj, a, b) {\n    const seen = Array(adj.length).fill(false);\n    seen[a] = true;\n    const pending = [a];\n    while (pending.length > 0) {\n        const u = pending.pop();\n        if (u === b) {\n            return true;\n        }\n        for (const v of adj[u]) {\n            if (u === a && v === b) {\n                continue;\n            }\n            if (!(seen[v])) {\n                seen[v] = true;\n                pending.push(v);\n            }\n        }\n    }\n    return false;\n}",
+      "pythonCode": "def solve(adj, a, b):\n    seen = [False] * len(adj)\n    seen[a] = True\n    pending = [a]\n    while len(pending) > 0:\n        u = pending.pop()\n        if u == b:\n            return True\n        for v in adj[u]:\n            if u == a and v == b:\n                continue\n            if not seen[v]:\n                seen[v] = True\n                pending.append(v)\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a detour around a closed edge\n    Mark the starting endpoint and put it on the pending stack\n    While work remains:\n        Remove one pending vertex\n        If it is the other endpoint, return true\n        For each neighbor:\n            Skip the closed direct hop from the start\n            Mark and schedule any unseen neighbor\n    Return false if the search runs out of vertices",
+        "python": "FUNCTION find a detour around a closed edge\n    Mark the starting endpoint and put it on the pending stack\n    While work remains:\n        Remove one pending vertex\n        If it is the other endpoint, return true\n        For each neighbor:\n            Skip the closed direct hop from the start\n            Mark and schedule any unseen neighbor\n    Return false if the search runs out of vertices"
+      },
+      "walkthrough": "In the triangle 0–1–2–0, close 0–1. Start at 0.\nSkip neighbor 1 at the closed edge and schedule 2.\nAt 2, skip seen 0 and schedule 1. Pop 1 and reach the destination.\nReturn true.",
+      "pythonWalkthrough": "In the triangle 0–1–2–0, close 0–1. Start at 0.\nSkip neighbor 1 at the closed edge and schedule 2.\nAt 2, skip seen 0 and schedule 1. Pop 1 and reach the destination.\nReturn true.",
+      "explanation": "The primary Redundant Connection solution tests candidate edges from the end of the input. An alternate path proves the first successful candidate in that order can be removed.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "Number of vertices.",
+        "E": "Number of undirected edges."
+      },
+      "example": "adj = [[1, 2], [0, 2], [0, 1]]\na = 0\nb = 1\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        0,
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        0,
+        1
+      ],
+      "want": false
+    }
+  ]
+}

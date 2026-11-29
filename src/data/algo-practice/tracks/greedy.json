@@ -77,6 +77,12 @@
           "source": "greedy--extend-an-alternating-run"
         },
         {
+          "slug": "update-both-alternating-endings",
+          "title": "Update both alternating endings",
+          "source": "greedy--update-both-alternating-endings",
+          "number": "9"
+        },
+        {
           "slug": "leetcode-978",
           "title": "Longest Turbulent Subarray",
           "number": "#978",
@@ -91,7 +97,7 @@
         {
           "slug": "extend-the-farthest-reachable-landing",
           "title": "Extend the farthest reachable landing",
-          "number": "9",
+          "number": "10",
           "source": "greedy--extend-the-farthest-reachable-landing"
         },
         {
@@ -103,7 +109,7 @@
         {
           "slug": "find-the-edge-after-one-more-jump",
           "title": "Find the edge after one more jump",
-          "number": "10",
+          "number": "11",
           "source": "greedy--find-the-edge-after-one-more-jump"
         },
         {
@@ -115,19 +121,31 @@
         {
           "slug": "add-a-window-of-counts",
           "title": "Add a window of counts",
-          "number": "11",
+          "number": "12",
           "source": "dp-e29"
         },
         {
           "slug": "move-the-sum-one-place",
           "title": "Move the sum one place",
-          "number": "12",
+          "number": "13",
           "source": "dp-e30"
+        },
+        {
+          "slug": "locate-the-first-and-last-launch",
+          "title": "Locate the first and last launch",
+          "source": "greedy--locate-the-first-and-last-launch",
+          "number": "14"
+        },
+        {
+          "slug": "slide-the-launch-range-one-landing",
+          "title": "Slide the launch range one landing",
+          "source": "greedy--slide-the-launch-range-one-landing",
+          "number": "15"
         },
         {
           "slug": "is-there-a-legal-launch",
           "title": "Is there a legal launch?",
-          "number": "13",
+          "number": "16",
           "source": "greedy--is-there-a-legal-launch"
         },
         {
@@ -145,7 +163,7 @@
         {
           "slug": "restart-after-an-empty-tank",
           "title": "Restart after an empty tank",
-          "number": "14",
+          "number": "17",
           "source": "greedy--restart-after-an-empty-tank"
         },
         {
@@ -163,7 +181,7 @@
         {
           "slug": "build-the-group-containing-the-smallest-card",
           "title": "Build the group containing the smallest card",
-          "number": "15",
+          "number": "18",
           "source": "greedy--build-the-group-containing-the-smallest-card"
         },
         {
@@ -175,8 +193,14 @@
         {
           "slug": "schedule-the-survivor-of-one-vote",
           "title": "Schedule the survivor of one vote",
-          "number": "16",
+          "number": "19",
           "source": "greedy--schedule-the-survivor-of-one-vote"
+        },
+        {
+          "slug": "play-one-council-vote",
+          "title": "Play one council vote",
+          "source": "greedy--play-one-council-vote",
+          "number": "20"
         },
         {
           "slug": "leetcode-649",
@@ -187,7 +211,7 @@
         {
           "slug": "close-a-letter-group",
           "title": "Close a letter group",
-          "number": "17",
+          "number": "21",
           "source": "greedy--close-a-letter-group"
         },
         {
@@ -205,7 +229,7 @@
         {
           "slug": "can-this-triple-help-the-target",
           "title": "Can this triple help the target?",
-          "number": "18",
+          "number": "22",
           "source": "greedy--can-this-triple-help-the-target"
         },
         {
@@ -215,10 +239,28 @@
           "problemId": 1899
         },
         {
+          "slug": "match-one-literal-bracket",
+          "title": "Match one literal bracket",
+          "source": "greedy--match-one-literal-bracket",
+          "number": "23"
+        },
+        {
+          "slug": "close-every-possible-balance",
+          "title": "Close every possible balance",
+          "source": "greedy--close-every-possible-balance",
+          "number": "24"
+        },
+        {
           "slug": "update-a-wildcard-balance-range",
           "title": "Update a wildcard balance range",
-          "number": "19",
+          "number": "25",
           "source": "greedy--update-a-wildcard-balance-range"
+        },
+        {
+          "slug": "can-the-bracket-string-finish-here",
+          "title": "Can the bracket string finish here?",
+          "source": "greedy--can-the-bracket-string-finish-here",
+          "number": "26"
         },
         {
           "slug": "leetcode-678",
@@ -229,13 +271,13 @@
         {
           "slug": "give-candy-on-an-uphill-step",
           "title": "Give candy on an uphill step",
-          "number": "20",
+          "number": "27",
           "source": "greedy--give-candy-on-an-uphill-step"
         },
         {
           "slug": "meet-both-candy-requirements",
           "title": "Meet both candy requirements",
-          "number": "21",
+          "number": "28",
           "source": "greedy--meet-both-candy-requirements"
         },
         {
@@ -243,6 +285,24 @@
           "title": "Candy",
           "number": "#135",
           "problemId": 135
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Try the new rule on the first example by hand. For the next problem, choose which earlier decisions you can reuse.",
+      "steps": [
+        {
+          "slug": "a-closed-donation-box",
+          "title": "A closed donation box",
+          "source": "greedy--a-closed-donation-box",
+          "number": "29"
+        },
+        {
+          "slug": "survey-stations",
+          "title": "Survey stations",
+          "source": "greedy--survey-stations",
+          "number": "30"
         }
       ]
     }

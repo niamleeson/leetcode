@@ -53,6 +53,24 @@
           "source": "arrays-hashing--mark-one-integer-as-present"
         },
         {
+          "slug": "send-a-key-to-one-bucket",
+          "title": "Send a key to one bucket",
+          "number": "5",
+          "source": "arrays-hashing--send-a-key-to-one-bucket"
+        },
+        {
+          "slug": "add-a-key-to-an-occupied-bucket",
+          "title": "Add a key to an occupied bucket",
+          "number": "6",
+          "source": "arrays-hashing--add-a-key-to-an-occupied-bucket"
+        },
+        {
+          "slug": "remove-only-the-matching-collision",
+          "title": "Remove only the matching collision",
+          "number": "7",
+          "source": "arrays-hashing--remove-only-the-matching-collision"
+        },
+        {
           "slug": "leetcode-705",
           "title": "Design HashSet",
           "number": "#705",
@@ -61,7 +79,7 @@
         {
           "slug": "find-the-first-repeated-integer",
           "title": "Find the first repeated integer",
-          "number": "5",
+          "number": "8",
           "source": "arrays-hashing--find-the-first-repeated-integer"
         },
         {
@@ -73,7 +91,7 @@
         {
           "slug": "search-one-collision-bucket",
           "title": "Search one collision bucket",
-          "number": "6",
+          "number": "9",
           "source": "arrays-hashing--search-one-collision-bucket"
         },
         {
@@ -85,7 +103,7 @@
         {
           "slug": "count-three-letter-frequencies",
           "title": "Count three letter frequencies",
-          "number": "7",
+          "number": "10",
           "source": "arrays-hashing--count-three-letter-frequencies"
         },
         {
@@ -97,7 +115,7 @@
         {
           "slug": "name-a-rearrangement-group",
           "title": "Name a rearrangement group",
-          "number": "8",
+          "number": "11",
           "source": "arrays-hashing--name-a-rearrangement-group"
         },
         {
@@ -109,7 +127,7 @@
         {
           "slug": "find-the-earlier-partner",
           "title": "Find the earlier partner",
-          "number": "9",
+          "number": "12",
           "source": "arrays-hashing--find-the-earlier-partner"
         },
         {
@@ -121,8 +139,14 @@
         {
           "slug": "collect-keys-in-a-frequency-bucket",
           "title": "Collect keys in a frequency bucket",
-          "number": "10",
+          "number": "13",
           "source": "arrays-hashing--collect-keys-in-a-frequency-bucket"
+        },
+        {
+          "slug": "take-the-highest-frequency-winners",
+          "title": "Take the highest-frequency winners",
+          "number": "14",
+          "source": "arrays-hashing--take-the-highest-frequency-winners"
         },
         {
           "slug": "leetcode-347",
@@ -133,7 +157,7 @@
         {
           "slug": "start-only-at-the-beginning-of-a-run",
           "title": "Start only at the beginning of a run",
-          "number": "11",
+          "number": "15",
           "source": "arrays-hashing--start-only-at-the-beginning-of-a-run"
         },
         {
@@ -151,7 +175,7 @@
         {
           "slug": "bank-one-uphill-price-move",
           "title": "Bank one uphill price move",
-          "number": "12",
+          "number": "16",
           "source": "arrays-hashing--bank-one-uphill-price-move"
         },
         {
@@ -163,7 +187,7 @@
         {
           "slug": "cast-one-cancellation-vote",
           "title": "Cast one cancellation vote",
-          "number": "13",
+          "number": "17",
           "source": "arrays-hashing--cast-one-cancellation-vote"
         },
         {
@@ -175,8 +199,20 @@
         {
           "slug": "cancel-a-triple-of-distinct-votes",
           "title": "Cancel a triple of distinct votes",
-          "number": "14",
+          "number": "18",
           "source": "arrays-hashing--cancel-a-triple-of-distinct-votes"
+        },
+        {
+          "slug": "match-an-existing-voting-slot-before-filling-an-empty-one",
+          "title": "Match an existing voting slot before filling an empty one",
+          "number": "19",
+          "source": "arrays-hashing--match-an-existing-voting-slot-before-filling-an-empty-one"
+        },
+        {
+          "slug": "verify-a-surviving-majority-candidate",
+          "title": "Verify a surviving majority candidate",
+          "number": "20",
+          "source": "arrays-hashing--verify-a-surviving-majority-candidate"
         },
         {
           "slug": "leetcode-229",
@@ -187,7 +223,7 @@
         {
           "slug": "record-the-product-before-each-value",
           "title": "Record the product before each value",
-          "number": "15",
+          "number": "21",
           "source": "arrays-hashing--record-the-product-before-each-value"
         },
         {
@@ -199,14 +235,20 @@
         {
           "slug": "subtract-two-prefix-totals",
           "title": "Subtract two prefix totals",
-          "number": "16",
+          "number": "22",
           "source": "arrays-hashing--subtract-two-prefix-totals"
         },
         {
           "slug": "count-matching-earlier-totals",
           "title": "Count matching earlier totals",
-          "number": "17",
+          "number": "23",
           "source": "arrays-hashing--count-matching-earlier-totals"
+        },
+        {
+          "slug": "count-a-zero-sum-ending-before-saving-its-prefix",
+          "title": "Count a zero-sum ending before saving its prefix",
+          "number": "24",
+          "source": "arrays-hashing--count-a-zero-sum-ending-before-saving-its-prefix"
         },
         {
           "slug": "leetcode-560",
@@ -217,8 +259,20 @@
         {
           "slug": "remove-overlap-from-a-rectangle-total",
           "title": "Remove overlap from a rectangle total",
-          "number": "18",
+          "number": "25",
           "source": "arrays-hashing--remove-overlap-from-a-rectangle-total"
+        },
+        {
+          "slug": "fill-one-padded-rectangle-prefix-cell",
+          "title": "Fill one padded rectangle prefix cell",
+          "number": "26",
+          "source": "arrays-hashing--fill-one-padded-rectangle-prefix-cell"
+        },
+        {
+          "slug": "locate-the-four-padded-query-corners",
+          "title": "Locate the four padded query corners",
+          "number": "27",
+          "source": "arrays-hashing--locate-the-four-padded-query-corners"
         },
         {
           "slug": "leetcode-304",
@@ -229,7 +283,7 @@
         {
           "slug": "locate-the-sudoku-box",
           "title": "Locate the Sudoku box",
-          "number": "19",
+          "number": "28",
           "source": "arrays-hashing--locate-the-sudoku-box"
         },
         {
@@ -247,7 +301,7 @@
         {
           "slug": "read-one-length-prefixed-word",
           "title": "Read one length-prefixed word",
-          "number": "20",
+          "number": "29",
           "source": "arrays-hashing--read-one-length-prefixed-word"
         },
         {
@@ -259,8 +313,14 @@
         {
           "slug": "move-a-two-to-the-high-region",
           "title": "Move a two to the high region",
-          "number": "21",
+          "number": "30",
           "source": "arrays-hashing--move-a-two-to-the-high-region"
+        },
+        {
+          "slug": "move-a-zero-to-the-low-region",
+          "title": "Move a zero to the low region",
+          "number": "31",
+          "source": "arrays-hashing--move-a-zero-to-the-low-region"
         },
         {
           "slug": "leetcode-75",
@@ -271,8 +331,14 @@
         {
           "slug": "place-a-positive-value-in-its-home-slot",
           "title": "Place a positive value in its home slot",
-          "number": "22",
+          "number": "32",
           "source": "arrays-hashing--place-a-positive-value-in-its-home-slot"
+        },
+        {
+          "slug": "read-the-missing-positive-from-occupied-homes",
+          "title": "Read the missing positive from occupied homes",
+          "number": "33",
+          "source": "arrays-hashing--read-the-missing-positive-from-occupied-homes"
         },
         {
           "slug": "leetcode-41",
@@ -283,20 +349,50 @@
         {
           "slug": "choose-the-larger-heap-child",
           "title": "Choose the larger heap child",
-          "number": "23",
+          "number": "34",
           "source": "arrays-hashing--choose-the-larger-heap-child"
         },
         {
           "slug": "sink-the-root-through-a-max-heap",
           "title": "Sink the root through a max heap",
-          "number": "24",
+          "number": "35",
           "source": "arrays-hashing--sink-the-root-through-a-max-heap"
+        },
+        {
+          "slug": "choose-a-safe-bottom-up-heap-repair-order",
+          "title": "Choose a safe bottom-up heap repair order",
+          "number": "36",
+          "source": "arrays-hashing--choose-a-safe-bottom-up-heap-repair-order"
+        },
+        {
+          "slug": "seal-one-maximum-outside-the-active-heap",
+          "title": "Seal one maximum outside the active heap",
+          "number": "37",
+          "source": "arrays-hashing--seal-one-maximum-outside-the-active-heap"
         },
         {
           "slug": "leetcode-912",
           "title": "Sort an Array",
           "number": "#912",
           "problemId": 912
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Use what you have learned about counts, positions, and running totals in two new settings.",
+      "steps": [
+        {
+          "slug": "first-single-use-badge",
+          "title": "First single-use badge",
+          "number": "38",
+          "source": "arrays-hashing--first-single-use-badge"
+        },
+        {
+          "slug": "longest-settled-account-interval",
+          "title": "Longest settled account interval",
+          "number": "39",
+          "source": "arrays-hashing--longest-settled-account-interval"
         }
       ]
     }

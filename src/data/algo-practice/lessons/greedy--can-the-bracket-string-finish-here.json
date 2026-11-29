@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "All prefixes were processed legally. At the end, every count from low through high is possible. Decide whether at least one interpretation closes all brackets. The range is nonempty and nonnegative.\n\n**Examples**\n\n```text\nlow = 0\nhigh = 2\nOutput = true\n```\n\n```text\nlow = 1\nhigh = 2\nOutput = false\n```\n\n```text\nlow = 0\nhigh = 0\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Can the bracket string finish here?",
+      "intuition": "One finished interpretation is enough. It has no unmatched openings.",
+      "approach": "Check whether zero belongs to the final range.",
+      "hints": [
+        "When the range is nonnegative, which endpoint could be zero?"
+      ],
+      "code": "function solve(low, high) {\n    return low === 0;\n}",
+      "pythonCode": "def solve(low, high):\n    return low == 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Can the bracket string finish here?\n    Read the smallest possible number of unmatched openings.\n    Return true if a complete interpretation can leave none.",
+        "python": "FUNCTION Can the bracket string finish here?\n    Read the smallest possible number of unmatched openings.\n    Return true if a complete interpretation can leave none."
+      },
+      "walkthrough": "The final range [0, 2] allows zero, one or two outstanding openings.\nChoose the interpretation with zero. Return true.",
+      "pythonWalkthrough": "The final range [0, 2] allows zero, one or two outstanding openings.\nChoose the interpretation with zero. Return true.",
+      "explanation": "If even the smallest possible balance is positive, every interpretation leaves an opening unmatched.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "low = 0\nhigh = 2\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": true
+    }
+  ]
+}

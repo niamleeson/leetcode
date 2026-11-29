@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Given one nonempty list of distinct email addresses on a single account, return [vertices, edges]. Include all the addresses as vertices. Add one undirected edge from the first address to each later one, preserving input order.\n\n**Examples**\n\n```text\nemails = [\"a@x\", \"b@x\", \"c@x\"]\nOutput = [[\"a@x\", \"b@x\", \"c@x\"], [[\"a@x\", \"b@x\"], [\"a@x\", \"c@x\"]]]\n```\n\n```text\nemails = [\"solo@x\"]\nOutput = [[\"solo@x\"], []]\n```",
+  "solutions": [
+    {
+      "title": "Connect the addresses on one account",
+      "intuition": "Making the first email a common connection puts the whole account in one connected component without listing every possible pair.",
+      "approach": "Register every email and connect each later address to the first, including isolated addresses in the vertex list.",
+      "hints": [
+        "Does a single-address account still need a vertex?"
+      ],
+      "code": "function solve(emails) {\n    const edges = [];\n    const first = emails[0];\n    for (let i = 1; i < emails.length; i++) {\n        edges.push([first, emails[i]]);\n    }\n    return [emails, edges];\n}",
+      "pythonCode": "def solve(emails):\n    edges = []\n    first = emails[0]\n    for i in range(1, len(emails)):\n        edges.append([first, emails[i]])\n    return [emails, edges]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION connect the addresses on one account\n    Keep all email addresses as vertices\n    Use the first address as a common neighbor\n    For each remaining address:\n        Create an edge connecting it to the first\n    Return the vertices and edges",
+        "python": "FUNCTION connect the addresses on one account\n    Keep all email addresses as vertices\n    Use the first address as a common neighbor\n    For each remaining address:\n        Create an edge connecting it to the first\n    Return the vertices and edges"
+      },
+      "walkthrough": "The account lists [a@x,b@x,c@x]. Keep all three vertices.\nUse a@x as the anchor. Connect it first to b@x, then c@x.\nReturn [[\"a@x\",\"b@x\",\"c@x\"],[[\"a@x\",\"b@x\"],[\"a@x\",\"c@x\"]]].",
+      "pythonWalkthrough": "The account lists [a@x,b@x,c@x]. Keep all three vertices.\nUse a@x as the anchor. Connect it first to b@x, then c@x.\nReturn [[\"a@x\",\"b@x\",\"c@x\"],[[\"a@x\",\"b@x\"],[\"a@x\",\"c@x\"]]].",
+      "explanation": "An address shared by several account lists becomes the same vertex in each group of edges, joining their components transitively.",
+      "timeComplexity": "O(E)",
+      "spaceComplexity": "O(E)",
+      "variables": {
+        "E": "Number of email addresses in this account. Space includes the output edges."
+      },
+      "example": "emails = [\"a@x\", \"b@x\", \"c@x\"]\nOutput = [[\"a@x\", \"b@x\", \"c@x\"], [[\"a@x\", \"b@x\"], [\"a@x\", \"c@x\"]]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a@x",
+          "b@x",
+          "c@x"
+        ]
+      ],
+      "want": [
+        [
+          "a@x",
+          "b@x",
+          "c@x"
+        ],
+        [
+          [
+            "a@x",
+            "b@x"
+          ],
+          [
+            "a@x",
+            "c@x"
+          ]
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "solo@x"
+        ]
+      ],
+      "want": [
+        [
+          "solo@x"
+        ],
+        []
+      ]
+    }
+  ]
+}

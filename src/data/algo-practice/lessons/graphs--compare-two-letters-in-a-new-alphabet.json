@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "An ASCII alphabet string lists every allowed letter once, earliest first. Given two letters in it, return whether the first letter may appear before or equal to the second.\n\n**Examples**\n\n```text\nalphabet = \"cab\"\nfirst = \"c\"\nsecond = \"a\"\nOutput = true\n```\n\n```text\nalphabet = \"cab\"\nfirst = \"b\"\nsecond = \"a\"\nOutput = false\n```\n\n```text\nalphabet = \"cab\"\nfirst = \"b\"\nsecond = \"b\"\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Compare two letters in a new alphabet",
+      "intuition": "Position in the supplied alphabet, rather than the usual English alphabet, determines the comparison.",
+      "approach": "Look up both letters in the supplied order and compare their positions, accepting equality.",
+      "hints": [
+        "Read positions from the given alphabet itself."
+      ],
+      "code": "function solve(alphabet, first, second) {\n    return alphabet.indexOf(first) <= alphabet.indexOf(second);\n}",
+      "pythonCode": "def solve(alphabet, first, second):\n    return alphabet.index(first) <= alphabet.index(second)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare two letters in a new alphabet\n    Find the first letter’s position in the supplied order\n    Find the second letter’s position\n    Return whether the first position is earlier or equal",
+        "python": "FUNCTION compare two letters in a new alphabet\n    Find the first letter’s position in the supplied order\n    Find the second letter’s position\n    Return whether the first position is earlier or equal"
+      },
+      "walkthrough": "The order is cab. The letter c is at 0, and a is at 1.\nPosition 0 comes before 1.\nReturn true.",
+      "pythonWalkthrough": "The order is cab. The letter c is at 0, and a is at 1.\nPosition 0 comes before 1.\nReturn true.",
+      "explanation": "A full word comparison uses the same rule at its first mismatching letters.",
+      "timeComplexity": "O(A)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "A": "Length of the alphabet."
+      },
+      "example": "alphabet = \"cab\"\nfirst = \"c\"\nsecond = \"a\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "cab",
+        "c",
+        "a"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "cab",
+        "b",
+        "a"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "cab",
+        "b",
+        "b"
+      ],
+      "want": true
+    }
+  ]
+}

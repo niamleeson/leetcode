@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Given the nonnegative ranks of two different roots a and b, return [winning root label, new rank]. Attach the lower-rank tree under the higher-rank tree. For equal ranks, choose a.\n\n**Examples**\n\n```text\nrank_a = 2\nrank_b = 2\nOutput = [\"a\", 3]\n```\n\n```text\nrank_a = 1\nrank_b = 3\nOutput = [\"b\", 3]\n```\n\n```text\nrank_a = 4\nrank_b = 0\nOutput = [\"a\", 4]\n```",
+  "solutions": [
+    {
+      "title": "Join roots without growing the taller tree",
+      "intuition": "Joining a shorter tree beneath a taller one need not increase the height bound. Equal ranks allow an extra level.",
+      "approach": "Choose the larger-rank root as the parent. When ranks tie, choose a and increase its rank once.",
+      "hints": [
+        "Which connection leaves the larger tree’s existing height intact?"
+      ],
+      "code": "function solve(rankA, rankB) {\n    if (rankA > rankB) {\n        return [\"a\", rankA];\n    }\n    if (rankB > rankA) {\n        return [\"b\", rankB];\n    }\n    return [\"a\", rankA + 1];\n}",
+      "pythonCode": "def solve(rank_a, rank_b):\n    if rank_a > rank_b:\n        return [\"a\", rank_a]\n    if rank_b > rank_a:\n        return [\"b\", rank_b]\n    return [\"a\", rank_a + 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION join roots without growing the taller tree\n    If the first rank is larger, keep root a and its rank\n    If the second rank is larger, keep root b and its rank\n    If tied, keep a and increase its rank once\n    Return the chosen root and rank",
+        "python": "FUNCTION join roots without growing the taller tree\n    If the first rank is larger, keep root a and its rank\n    If the second rank is larger, keep root b and its rank\n    If tied, keep a and increase its rank once\n    Return the chosen root and rank"
+      },
+      "walkthrough": "Both roots have rank 2.\nChoose a on the tie and let b point to it.\nIncrease the surviving root’s rank to 3. Return [\"a\",3].",
+      "pythonWalkthrough": "Both roots have rank 2.\nChoose a on the tie and let b point to it.\nIncrease the surviving root’s rank to 3. Return [\"a\",3].",
+      "explanation": "The union-find alternative uses this choice after finding both roots. A successful merge between equal ranks is the only time it raises the stored rank.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "rank_a = 2\nrank_b = 2\nOutput = [\"a\", 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": [
+        "a",
+        3
+      ]
+    },
+    {
+      "args": [
+        1,
+        3
+      ],
+      "want": [
+        "b",
+        3
+      ]
+    },
+    {
+      "args": [
+        4,
+        0
+      ],
+      "want": [
+        "a",
+        4
+      ]
+    }
+  ]
+}

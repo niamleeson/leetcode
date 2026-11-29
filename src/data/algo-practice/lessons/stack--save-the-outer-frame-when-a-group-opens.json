@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "frames holds [prefix,repeat] pairs for open groups. When a new opening bracket appears, save the current prefix and count. Return [updated frames,new inner text,new inner digit count].\n\n**Examples**\n\n```text\nframes = [[\"a\", 2]]\nprefix = \"b\"\ncount = 3\nOutput = [[[\"a\", 2], [\"b\", 3]], \"\", 0]\n```\n\n```text\nframes = []\nprefix = \"\"\ncount = 12\nOutput = [[[\"\", 12]], \"\", 0]\n```",
+  "solutions": [
+    {
+      "title": "Save the outer frame when a group opens",
+      "intuition": "The earlier prefix and repeat count must outlive the inner scan and must be restored together in last-opened order.",
+      "approach": "Push a frame before clearing the working text and digit count.",
+      "hints": [
+        "Which state will the closing bracket need once the inner text is complete?"
+      ],
+      "code": "function solve(frames, prefix, count) {\n    frames.push([prefix, count]);\n    return [frames, \"\", 0];\n}",
+      "pythonCode": "def solve(frames, prefix, count):\n    frames.append([prefix,count])\n    return [frames,\"\",0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION open a nested repetition group\n    Save the current prefix and repeat count together above older frames\n    Start the inner text empty\n    Reset the number accumulator for any inner counts\n    Return the saved frames and fresh inner state",
+        "python": "FUNCTION open a nested repetition group\n    Save the current prefix and repeat count together above older frames\n    Start the inner text empty\n    Reset the number accumulator for any inner counts\n    Return the saved frames and fresh inner state"
+      },
+      "walkthrough": "1. In a2[b3[c]], the outer frame [a,2] is already saved. The new [ follows inner prefix b and repeat count 3.\n2. Save [b,3] above [a,2]. Begin fresh text and a fresh count.\n3. Return [[[a,2],[b,3]],\"\",0].",
+      "pythonWalkthrough": "1. In a2[b3[c]], the outer frame [a,2] is already saved. The new [ follows inner prefix b and repeat count 3.\n2. Save [b,3] above [a,2]. Begin fresh text and a fresh count.\n3. Return [[[a,2],[b,3]],\"\",0].",
+      "explanation": "The full implementations use parallel stacks for prefixes and counts. Entries at the same depth form exactly this pair.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "frames = [[\"a\", 2]]\nprefix = \"b\"\ncount = 3\nOutput = [[[\"a\", 2], [\"b\", 3]], \"\", 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "a",
+            2
+          ]
+        ],
+        "b",
+        3
+      ],
+      "want": [
+        [
+          [
+            "a",
+            2
+          ],
+          [
+            "b",
+            3
+          ]
+        ],
+        "",
+        0
+      ]
+    },
+    {
+      "args": [
+        [],
+        "",
+        12
+      ],
+      "want": [
+        [
+          [
+            "",
+            12
+          ]
+        ],
+        "",
+        0
+      ]
+    }
+  ]
+}

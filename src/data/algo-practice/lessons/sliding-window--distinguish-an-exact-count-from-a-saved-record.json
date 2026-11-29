@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A window currently contains just one tracked letter type repeated count times along with other letters. Its frequency record previously reached record, including this current count. Remove one copy of the tracked letter and return [its new count,the historical record]. Assume count is positive.\n\n**Examples**\n\n```text\ncount = 3\nrecord = 3\nOutput = [2, 3]\n```\n\n```text\ncount = 2\nrecord = 4\nOutput = [1, 4]\n```",
+  "solutions": [
+    {
+      "title": "Distinguish an exact count from a saved record",
+      "intuition": "A historical maximum describes an earlier achievement. It need not equal any current frequency.",
+      "approach": "Update only the live count when a left-edge removal occurs.",
+      "hints": [
+        "Which quantity answers “right now”, and which answers “at any earlier step”?"
+      ],
+      "code": "function solve(count, record) {\n    return [count - 1, record];\n}",
+      "pythonCode": "def solve(count, record):\n    return [count-1,record]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remove one occurrence without erasing history\n    Reduce the live count of this letter by one\n    Preserve the largest frequency seen earlier\n    Return both quantities",
+        "python": "FUNCTION remove one occurrence without erasing history\n    Reduce the live count of this letter by one\n    Preserve the largest frequency seen earlier\n    Return both quantities"
+      },
+      "walkthrough": "1. The tracked letter appears three times and the record is 3.\n2. Removing one copy leaves two current occurrences.\n3. The earlier observation still happened. Return [2,3].",
+      "pythonWalkthrough": "1. The tracked letter appears three times and the record is 3.\n2. Removing one copy leaves two current occurrences.\n3. The earlier observation still happened. Return [2,3].",
+      "explanation": "The optimized replacement search retains the record specifically to track if a longer feasible length can be achieved.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "count = 3\nrecord = 3\nOutput = [2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": [
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        2,
+        4
+      ],
+      "want": [
+        1,
+        4
+      ]
+    }
+  ]
+}

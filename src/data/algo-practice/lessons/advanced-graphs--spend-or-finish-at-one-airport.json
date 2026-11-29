@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "A nonempty trail stores airport names, newest last. For its final airport you receive a list of unspent destinations in reverse alphabetical order, plus a list of finished airports. Make exactly one traversal action; return [trail, destinations, finished].\n\n**Examples**\n\n```text\ntrail = [\"A\", \"B\"]\ndestinations = []\nfinished = []\nOutput = [[\"A\"], [], [\"B\"]]\n```\n\n```text\ntrail = [\"A\"]\ndestinations = [\"C\", \"B\"]\nfinished = []\nOutput = [[\"A\", \"B\"], [\"C\"], []]\n```",
+  "solutions": [
+    {
+      "title": "Spend or finish at one airport",
+      "intuition": "An airport belongs on the finished list only when it has no departures left. Spending a ticket extends the unfinished trail instead.",
+      "approach": "Use one available departure to extend the unfinished trail. At an airport with no departure, move that airport from the trail to the finished list.",
+      "hints": [
+        "The smallest available destination is last in reverse alphabetical order."
+      ],
+      "code": "function solve(trail, destinations, finished) {\n    if (destinations.length > 0) {\n        const destination = destinations.pop();\n        trail.push(destination);\n    } else {\n        const airport = trail.pop();\n        finished.push(airport);\n    }\n    return [trail, destinations, finished];\n}",
+      "pythonCode": "def solve(trail, destinations, finished):\n    if len(destinations) > 0:\n        destination = destinations.pop()\n        trail.append(destination)\n    else:\n        airport = trail.pop()\n        finished.append(airport)\n    return [trail, destinations, finished]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION spend or finish at one airport\n    If the airport at the end of the trail has a departure:\n        Remove the last destination and extend the trail to it\n    Otherwise:\n        Remove the airport from the trail and record it as finished\n    Return the three updated lists",
+        "python": "FUNCTION spend or finish at one airport\n    If the airport at the end of the trail has a departure:\n        Remove the last destination and extend the trail to it\n    Otherwise:\n        Remove the airport from the trail and record it as finished\n    Return the three updated lists"
+      },
+      "walkthrough": "The unfinished trail is [A,B], and B has no tickets left.\nRemove B from that trail and append it to the initially empty finished list.\nReturn [[\"A\"],[],[\"B\"]].",
+      "pythonWalkthrough": "The unfinished trail is [A,B], and B has no tickets left.\nRemove B from that trail and append it to the initially empty finished list.\nReturn [[\"A\"],[],[\"B\"]].",
+      "explanation": "A finished dead end can already be known to belong at the far end of the final trip even when earlier airports still have unspent departures.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "trail = [\"A\", \"B\"]\ndestinations = []\nfinished = []\nOutput = [[\"A\"], [], [\"B\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B"
+        ],
+        [],
+        []
+      ],
+      "want": [
+        [
+          "A"
+        ],
+        [],
+        [
+          "B"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "A"
+        ],
+        [
+          "C",
+          "B"
+        ],
+        []
+      ],
+      "want": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C"
+        ],
+        []
+      ]
+    }
+  ]
+}

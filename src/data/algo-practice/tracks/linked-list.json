@@ -35,6 +35,12 @@
           "source": "linked-list--choose-the-next-merge-node"
         },
         {
+          "slug": "splice-the-first-winning-head",
+          "title": "Splice the first winning head",
+          "number": "5",
+          "source": "linked-list--splice-the-first-winning-head"
+        },
+        {
           "slug": "leetcode-21",
           "title": "Merge Two Sorted Lists",
           "number": "#21",
@@ -49,7 +55,7 @@
         {
           "slug": "move-one-walker-twice",
           "title": "Move one walker twice",
-          "number": "5",
+          "number": "6",
           "source": "linked-list--move-one-walker-twice"
         },
         {
@@ -61,13 +67,13 @@
         {
           "slug": "interpret-array-values-as-successor-links",
           "title": "Interpret array values as successor links",
-          "number": "6",
+          "number": "7",
           "source": "linked-list--interpret-array-values-as-successor-links"
         },
         {
           "slug": "find-the-entrance-after-two-walkers-meet",
           "title": "Find the entrance after two walkers meet",
-          "number": "7",
+          "number": "8",
           "source": "linked-list--find-the-entrance-after-two-walkers-meet"
         },
         {
@@ -79,14 +85,20 @@
         {
           "slug": "preserve-a-fixed-gap",
           "title": "Preserve a fixed gap",
-          "number": "8",
+          "number": "9",
           "source": "linked-list--preserve-a-fixed-gap"
         },
         {
           "slug": "bypass-the-node-after-a-predecessor",
           "title": "Bypass the node after a predecessor",
-          "number": "9",
+          "number": "10",
           "source": "linked-list--bypass-the-node-after-a-predecessor"
+        },
+        {
+          "slug": "set-the-gap-before-deleting-from-the-end",
+          "title": "Set the gap before deleting from the end",
+          "number": "11",
+          "source": "linked-list--set-the-gap-before-deleting-from-the-end"
         },
         {
           "slug": "leetcode-19",
@@ -97,7 +109,7 @@
         {
           "slug": "reconnect-a-reversed-segment",
           "title": "Reconnect a reversed segment",
-          "number": "10",
+          "number": "12",
           "source": "linked-list--reconnect-a-reversed-segment"
         },
         {
@@ -109,7 +121,7 @@
         {
           "slug": "check-whether-a-full-group-remains",
           "title": "Check whether a full group remains",
-          "number": "11",
+          "number": "13",
           "source": "linked-list--check-whether-a-full-group-remains"
         },
         {
@@ -121,8 +133,14 @@
         {
           "slug": "weave-two-short-chains",
           "title": "Weave two short chains",
-          "number": "12",
+          "number": "14",
           "source": "linked-list--weave-two-short-chains"
+        },
+        {
+          "slug": "split-a-chain-for-alternating-ends",
+          "title": "Split a chain for alternating ends",
+          "number": "15",
+          "source": "linked-list--split-a-chain-for-alternating-ends"
         },
         {
           "slug": "leetcode-143",
@@ -139,7 +157,7 @@
         {
           "slug": "add-one-digit-column",
           "title": "Add one digit column",
-          "number": "13",
+          "number": "16",
           "source": "linked-list--add-one-digit-column"
         },
         {
@@ -151,7 +169,7 @@
         {
           "slug": "translate-a-random-link-to-its-copy",
           "title": "Translate a random link to its copy",
-          "number": "14",
+          "number": "17",
           "source": "linked-list--translate-a-random-link-to-its-copy"
         },
         {
@@ -163,8 +181,20 @@
         {
           "slug": "choose-among-several-live-heads",
           "title": "Choose among several live heads",
-          "number": "15",
+          "number": "18",
           "source": "linked-list--choose-among-several-live-heads"
+        },
+        {
+          "slug": "seed-the-candidates-for-a-k-way-merge",
+          "title": "Seed the candidates for a k-way merge",
+          "number": "19",
+          "source": "linked-list--seed-the-candidates-for-a-k-way-merge"
+        },
+        {
+          "slug": "refill-a-merge-frontier-after-one-pop",
+          "title": "Refill a merge frontier after one pop",
+          "number": "20",
+          "source": "linked-list--refill-a-merge-frontier-after-one-pop"
         },
         {
           "slug": "leetcode-23",
@@ -181,8 +211,20 @@
         {
           "slug": "wrap-the-queue-s-insertion-slot",
           "title": "Wrap the queue’s insertion slot",
-          "number": "16",
+          "number": "21",
           "source": "linked-list--wrap-the-queue-s-insertion-slot"
+        },
+        {
+          "slug": "remove-a-rider-from-a-circular-queue",
+          "title": "Remove a rider from a circular queue",
+          "number": "22",
+          "source": "linked-list--remove-a-rider-from-a-circular-queue"
+        },
+        {
+          "slug": "read-the-ends-after-reusing-a-queue-slot",
+          "title": "Read the ends after reusing a queue slot",
+          "number": "23",
+          "source": "linked-list--read-the-ends-after-reusing-a-queue-slot"
         },
         {
           "slug": "leetcode-622",
@@ -193,14 +235,26 @@
         {
           "slug": "detach-a-node-between-two-sentinels",
           "title": "Detach a node between two sentinels",
-          "number": "17",
+          "number": "24",
           "source": "linked-list--detach-a-node-between-two-sentinels"
         },
         {
           "slug": "make-a-cache-key-most-recent",
           "title": "Make a cache key most recent",
-          "number": "18",
+          "number": "25",
           "source": "linked-list--make-a-cache-key-most-recent"
+        },
+        {
+          "slug": "attach-a-node-beside-the-recent-sentinel",
+          "title": "Attach a node beside the recent sentinel",
+          "number": "26",
+          "source": "linked-list--attach-a-node-beside-the-recent-sentinel"
+        },
+        {
+          "slug": "evict-one-key-from-both-cache-views",
+          "title": "Evict one key from both cache views",
+          "number": "27",
+          "source": "linked-list--evict-one-key-from-both-cache-views"
         },
         {
           "slug": "leetcode-146",
@@ -211,20 +265,50 @@
         {
           "slug": "break-an-eviction-tie-by-recency",
           "title": "Break an eviction tie by recency",
-          "number": "19",
+          "number": "28",
           "source": "linked-list--break-an-eviction-tie-by-recency"
         },
         {
           "slug": "move-a-key-into-its-next-frequency-group",
           "title": "Move a key into its next frequency group",
-          "number": "20",
+          "number": "29",
           "source": "linked-list--move-a-key-into-its-next-frequency-group"
+        },
+        {
+          "slug": "update-the-least-occupied-frequency",
+          "title": "Update the least occupied frequency",
+          "number": "30",
+          "source": "linked-list--update-the-least-occupied-frequency"
+        },
+        {
+          "slug": "place-a-fresh-key-in-an-lfu-cache",
+          "title": "Place a fresh key in an LFU cache",
+          "number": "31",
+          "source": "linked-list--place-a-fresh-key-in-an-lfu-cache"
         },
         {
           "slug": "leetcode-460",
           "title": "LFU Cache",
           "number": "#460",
           "problemId": 460
+        }
+      ]
+    },
+    {
+      "title": "Mixed practice",
+      "bridge": "Try these two scenarios after the preceding chapters. Each has its own problem and solution.",
+      "steps": [
+        {
+          "slug": "serve-the-next-waiting-customer",
+          "title": "Serve the next waiting customer",
+          "number": "32",
+          "source": "linked-list--serve-the-next-waiting-customer"
+        },
+        {
+          "slug": "move-a-saved-message-to-the-front",
+          "title": "Move a saved message to the front",
+          "number": "33",
+          "source": "linked-list--move-a-saved-message-to-the-front"
         }
       ]
     }

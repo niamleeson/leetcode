@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "A triangle has one edge per pair of vertices. Costs are listed in original edge-ID order 0, 1, 2. One edge ID is forbidden. Return the cost of the cheapest spanning tree that avoids it.\n\n**Examples**\n\n```text\nweights = [7, 2, 4]\nclosed = 1\nOutput = 11\n```\n\n```text\nweights = [7, 2, 4]\nclosed = 0\nOutput = 6\n```\n\n```text\nweights = [3, 3, 3]\nclosed = 2\nOutput = 6\n```",
+  "solutions": [
+    {
+      "title": "Finish a three-vertex tree with one closed link",
+      "intuition": "Closing one edge in a triangle leaves a connected two-edge path. Both remaining edges are required to span its three vertices.",
+      "approach": "Ignore the closed edge ID and add the costs of the two edges left in the triangle.",
+      "hints": [
+        "A banned edge stays unavailable for the entire scan."
+      ],
+      "code": "function solve(weights, closed) {\n    let total = 0;\n    for (let i = 0; i < 3; i++) {\n        if (i !== closed) {\n            total += weights[i];\n        }\n    }\n    return total;\n}",
+      "pythonCode": "def solve(weights, closed):\n    total = 0\n    for i in range(3):\n        if i != closed:\n            total += weights[i]\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION finish a three-vertex tree with one closed link\n    Begin with no chosen cost\n    Visit every original edge ID\n        Skip the closed ID and add each permitted edge’s weight\n    Return the cost of the resulting path",
+        "python": "FUNCTION finish a three-vertex tree with one closed link\n    Begin with no chosen cost\n    Visit every original edge ID\n        Skip the closed ID and add each permitted edge’s weight\n    Return the cost of the resulting path"
+      },
+      "walkthrough": "Weights [7,2,4] have original IDs 0, 1, 2. Close ID 1, the weight-2 edge.\nKeep weight 7 from ID 0 and weight 4 from ID 2.\nReturn 11. The unrestricted tree would have cost 6.",
+      "pythonWalkthrough": "Weights [7,2,4] have original IDs 0, 1, 2. Close ID 1, the weight-2 edge.\nKeep weight 7 from ID 0 and weight 4 from ID 2.\nReturn 11. The unrestricted tree would have cost 6.",
+      "explanation": "For larger graphs, exclusion may disconnect the graph or raise its minimum cost. Either outcome identifies an edge used by every minimum tree.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "weights = [7, 2, 4]\nclosed = 1\nOutput = 11"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          7,
+          2,
+          4
+        ],
+        1
+      ],
+      "want": 11
+    },
+    {
+      "args": [
+        [
+          7,
+          2,
+          4
+        ],
+        0
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ],
+        2
+      ],
+      "want": 6
+    }
+  ]
+}

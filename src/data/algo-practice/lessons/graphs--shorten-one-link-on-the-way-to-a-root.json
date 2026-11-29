@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Given a parent array describing a forest and a valid vertex v, make v point directly to its current grandparent. Return the updated array. A root points to itself.\n\n**Examples**\n\n```text\nparent = [0, 0, 1, 2]\nv = 3\nOutput = [0, 0, 1, 1]\n```\n\n```text\nparent = [0, 0]\nv = 0\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Shorten one link on the way to a root",
+      "intuition": "A grandparent lies on the very same path to the root. Skipping one link shortens future searches without changing group membership.",
+      "approach": "Read the parent, then its parent. Redirect the original vertex directly to that second vertex.",
+      "hints": [
+        "Where would the next two parent links take you?"
+      ],
+      "code": "function solve(parent, v) {\n    const p = parent[v];\n    parent[v] = parent[p];\n    return parent;\n}",
+      "pythonCode": "def solve(parent, v):\n    p = parent[v]\n    parent[v] = parent[p]\n    return parent",
+      "englishPseudocode": {
+        "javascript": "FUNCTION shorten one link on the way to a root\n    Read the current parent\n    Follow one more link to find the grandparent\n    Replace the vertex’s parent with that grandparent\n    Return the updated forest",
+        "python": "FUNCTION shorten one link on the way to a root\n    Read the current parent\n    Follow one more link to find the grandparent\n    Replace the vertex’s parent with that grandparent\n    Return the updated forest"
+      },
+      "walkthrough": "In [0,0,1,2], vertex 3 currently points to 2.\nVertex 2 points to 1, so redirect 3 to 1.\nReturn [0,0,1,1]. Vertex 3 still belongs to the group rooted at 0.",
+      "pythonWalkthrough": "In [0,0,1,2], vertex 3 currently points to 2.\nVertex 2 points to 1, so redirect 3 to 1.\nReturn [0,0,1,1]. Vertex 3 still belongs to the group rooted at 0.",
+      "explanation": "Repeating this operation during root lookup is path halving, used in the optional union-find solution.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "parent = [0, 0, 1, 2]\nv = 3\nOutput = [0, 0, 1, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          0,
+          1,
+          2
+        ],
+        3
+      ],
+      "want": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

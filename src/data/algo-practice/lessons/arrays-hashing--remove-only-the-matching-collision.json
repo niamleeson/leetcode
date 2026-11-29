@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "One bucket of a hash set stores distinct integer keys. Remove the given key if present, without removing any other key in the bucket. Return the surviving keys in their original order.\n\n**Examples**\n\n```text\nbucket = [1, 4]\nkey = 1\nOutput = [4]\n```\n\n```text\nbucket = [1, 4]\nkey = 7\nOutput = [1, 4]\n```\n\n```text\nbucket = [4]\nkey = 4\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Remove only the matching collision",
+      "intuition": "Sharing an address does not make two keys equal.",
+      "approach": "Compare the full key at each entry and keep every different one.",
+      "hints": [
+        "Deleting the whole bucket would also delete its neighbors."
+      ],
+      "code": "function solve(bucket, key) {\n    let kept = [];\n    for (const other of bucket) {\n        if (other !== key) {\n            kept.push(other);\n        }\n    }\n    return kept;\n}",
+      "pythonCode": "def solve(bucket, key):\n    kept = []\n    for other in bucket:\n        if other != key:\n            kept.append(other)\n    return kept",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remove a key from its collision bucket\n    Start with an empty list of survivors\n    For each original key sharing the bucket:\n        Keep it if it differs from the key being removed\n    Return the surviving keys",
+        "python": "FUNCTION remove a key from its collision bucket\n    Start with an empty list of survivors\n    For each original key sharing the bucket:\n        Keep it if it differs from the key being removed\n    Return the surviving keys"
+      },
+      "walkthrough": "1. Keys 1 and 4 share a bucket. Remove key 1.\n2. Skip 1 and keep 4.\n3. Return [4]. A future lookup of 4 must still succeed.",
+      "pythonWalkthrough": "1. Keys 1 and 4 share a bucket. Remove key 1.\n2. Skip 1 and keep 4.\n3. Return [4]. A future lookup of 4 must still succeed.",
+      "explanation": "A set can search, append, or remove inside the chosen bucket while all other buckets stay untouched.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Number of keys in this bucket."
+      },
+      "example": "bucket = [1, 4]\nkey = 1\nOutput = [4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          4
+        ],
+        1
+      ],
+      "want": [
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          4
+        ],
+        7
+      ],
+      "want": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        4
+      ],
+      "want": []
+    }
+  ]
+}

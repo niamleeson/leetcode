@@ -1,0 +1,88 @@
+{
+  "descriptionMarkdown": "A tiny hash set has three buckets. Each stores distinct keys and a key goes to its remainder modulo three. Given its buckets and one nonnegative key, insert that key only if absent. Return all buckets.\n\n**Examples**\n\n```text\nbuckets = [[], [1], []]\nkey = 4\nOutput = [[], [1, 4], []]\n```\n\n```text\nbuckets = [[], [1, 4], []]\nkey = 4\nOutput = [[], [1, 4], []]\n```\n\n```text\nbuckets = [[], [], []]\nkey = 5\nOutput = [[], [], [5]]\n```",
+  "solutions": [
+    {
+      "title": "Add a key to an occupied bucket",
+      "intuition": "The hash address locates candidates. Equality of the original keys decides whether an insertion is a duplicate.",
+      "approach": "Visit only the assigned bucket and append the key exactly once.",
+      "hints": [
+        "Meeting a different key in this bucket is not the end of the search."
+      ],
+      "code": "function solve(buckets, key) {\n    let bucket = buckets[key % 3];\n    for (const other of bucket) {\n        if (other === key) {\n            return buckets;\n        }\n    }\n    bucket.push(key);\n    return buckets;\n}",
+      "pythonCode": "def solve(buckets, key):\n    bucket = buckets[key % 3]\n    for other in bucket:\n        if other == key:\n            return buckets\n    bucket.append(key)\n    return buckets",
+      "englishPseudocode": {
+        "javascript": "FUNCTION insert into a hash set\n    Choose the bucket assigned to this key\n    Inspect the full keys sharing this address\n    If this exact key already exists, return the buckets immediately\n    Otherwise append it to its bucket and return the buckets",
+        "python": "FUNCTION insert into a hash set\n    Choose the bucket assigned to this key\n    Inspect the full keys sharing this address\n    If this exact key already exists, return the buckets immediately\n    Otherwise append it to its bucket and return the buckets"
+      },
+      "walkthrough": "1. Insert 4 into [[],[1],[]]. The shared bucket address is 1.\n2. The existing key 1 differs from 4, so both may occupy that bucket.\n3. Return [[],[1,4],[]]. Inserting 4 again makes no change.",
+      "pythonWalkthrough": "1. Insert 4 into [[],[1],[]]. The shared bucket address is 1.\n2. The existing key 1 differs from 4, so both may occupy that bucket.\n3. Return [[],[1,4],[]]. Inserting 4 again makes no change.",
+      "explanation": "One bucket can hold several distinct keys. Repeated insertions of the same key must still leave just one copy.",
+      "timeComplexity": "O(B + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "B": "Number of keys in the chosen bucket before insertion; array append time is amortized."
+      },
+      "example": "buckets = [[], [1], []]\nkey = 4\nOutput = [[], [1, 4], []]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [],
+          [
+            1
+          ],
+          []
+        ],
+        4
+      ],
+      "want": [
+        [],
+        [
+          1,
+          4
+        ],
+        []
+      ]
+    },
+    {
+      "args": [
+        [
+          [],
+          [
+            1,
+            4
+          ],
+          []
+        ],
+        4
+      ],
+      "want": [
+        [],
+        [
+          1,
+          4
+        ],
+        []
+      ]
+    },
+    {
+      "args": [
+        [
+          [],
+          [],
+          []
+        ],
+        5
+      ],
+      "want": [
+        [],
+        [],
+        [
+          5
+        ]
+      ]
+    }
+  ]
+}

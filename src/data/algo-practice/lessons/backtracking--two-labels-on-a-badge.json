@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "A badge must display two distinct labels from the supplied list of unique one-character ASCII labels. The display order matters. Return every two-label string, choosing each position in input order.\n\n**Examples**\n\n```text\nlabels = [\"A\", \"B\", \"C\"]\nOutput = [\"AB\", \"AC\", \"BA\", \"BC\", \"CA\", \"CB\"]\n```\n\n```text\nlabels = [\"Q\"]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Two labels on a badge",
+      "intuition": "Leaving labels available in either order allows both AB and BA. Only repeating the same label is forbidden.",
+      "approach": "Fix the first label and try every different label in the second place. Repeat for each possible first label.",
+      "hints": [
+        "Would choosing only labels to the right ever produce BA?"
+      ],
+      "code": "function solve(labels) {\n    const badges = [];\n    for (const first of labels) {\n        for (const second of labels) {\n            if (first !== second) {\n                badges.push(first + second);\n            }\n        }\n    }\n    return badges;\n}",
+      "pythonCode": "def solve(labels):\n    badges = []\n    for first in labels:\n        for second in labels:\n            if first != second:\n                badges.append(first + second)\n    return badges",
+      "englishPseudocode": {
+        "javascript": "FUNCTION two labels on a badge\n    Begin with no badges\n    For each possible first label:\n        Try every label in the second position\n            If the two differ, record the two-character badge\n    Return all badges",
+        "python": "FUNCTION two labels on a badge\n    Begin with no badges\n    For each possible first label:\n        Try every label in the second position\n            If the two differ, record the two-character badge\n    Return all badges"
+      },
+      "walkthrough": "For [A, B, C], first choose A: skip A, record AB and AC.\nChoose B: record BA, skip B, record BC.\nChoose C: record CA and CB, skip C.\nReturn [\"AB\", \"AC\", \"BA\", \"BC\", \"CA\", \"CB\"].",
+      "pythonWalkthrough": "For [A, B, C], first choose A: skip A, record AB and AC.\nChoose B: record BA, skip B, record BC.\nChoose C: record CA and CB, skip C.\nReturn [\"AB\", \"AC\", \"BA\", \"BC\", \"CA\", \"CB\"].",
+      "explanation": "Each badge has a unique first and second label. Trying every legal second label once per first label covers them all.",
+      "timeComplexity": "O(N² + 1)",
+      "spaceComplexity": "O(N² + 1)",
+      "variables": {
+        "N": "Number of distinct labels. Space includes the output."
+      },
+      "example": "labels = [\"A\", \"B\", \"C\"]\nOutput = [\"AB\", \"AC\", \"BA\", \"BC\", \"CA\", \"CB\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "want": [
+        "AB",
+        "AC",
+        "BA",
+        "BC",
+        "CA",
+        "CB"
+      ]
+    },
+    {
+      "args": [
+        [
+          "Q"
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

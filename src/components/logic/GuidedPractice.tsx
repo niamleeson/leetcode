@@ -27,7 +27,10 @@ const recoveryKey = (id: number, language: Language) => `lc-guided-recovery-${id
 function normalizeProgress(value: unknown, lesson: GuidedLesson, allowCompleted = false): Progress | null {
   if (!value || typeof value !== 'object') return null;
   const saved = value as Partial<Progress>;
-  if (saved.revision !== lesson.revision || !Array.isArray(saved.answered) || typeof saved.attempts !== 'number' || !Number.isSafeInteger(saved.attempts) || saved.attempts < 0) return null;
+  // The #424 comment correction kept all 500 lessons' graded questions identical.
+  const sameQuestions = saved.revision === lesson.revision ||
+    (saved.revision === 'd4c59a11a102967e' && lesson.revision === 'f560123e78371169');
+  if (!sameQuestions || !Array.isArray(saved.answered) || typeof saved.attempts !== 'number' || !Number.isSafeInteger(saved.attempts) || saved.attempts < 0) return null;
   const answered = saved.answered;
   const skipped = saved.skipped === undefined ? [] : saved.skipped;
   if (!Array.isArray(skipped)) return null;

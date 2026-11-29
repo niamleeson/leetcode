@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "There are n courses. You know the IDs reached from a single starting course using at least one prerequisite edge. Build and return one Boolean row with true at those destination IDs.\n\n**Examples**\n\n```text\nn = 4\nreached = [1, 3]\nOutput = [false, true, false, true]\n```\n\n```text\nn = 2\nreached = []\nOutput = [false, false]\n```",
+  "solutions": [
+    {
+      "title": "Record destinations for one starting course",
+      "intuition": "The row is identified by the source. The positions within it identify possible destinations. A zero-length path is excluded here.",
+      "approach": "Allocate one Boolean per destination. Mark the entries for IDs reached by the supplied nonempty paths.",
+      "hints": [
+        "When the source is fixed, which coordinate still changes?"
+      ],
+      "code": "function solve(n, reached) {\n    const row = Array(n).fill(false);\n    for (const course of reached) {\n        row[course] = true;\n    }\n    return row;\n}",
+      "pythonCode": "def solve(n, reached):\n    row = [False] * n\n    for course in reached:\n        row[course] = True\n    return row",
+      "englishPseudocode": {
+        "javascript": "FUNCTION record destinations for one starting course\n    Make one false entry for each possible destination\n    For every course reached from this one source:\n        Mark that destination in the row\n    Return the completed row",
+        "python": "FUNCTION record destinations for one starting course\n    Make one false entry for each possible destination\n    For every course reached from this one source:\n        Mark that destination in the row\n    Return the completed row"
+      },
+      "walkthrough": "In a graph with links 0→1→3, the supplied destinations reached from 0 are [1,3].\nStart with four false entries; mark positions 1 and 3.\nReturn [false,true,false,true]. A question about 0→3 reads true at position 3.",
+      "pythonWalkthrough": "In a graph with links 0→1→3, the supplied destinations reached from 0 are [1,3].\nStart with four false entries; mark positions 1 and 3.\nReturn [false,true,false,true]. A question about 0→3 reads true at position 3.",
+      "explanation": "A separate search from each course supplies one row per source. A prerequisite query then reads the entry at its source row and destination column.",
+      "timeComplexity": "O(V + R)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "Number of courses.",
+        "R": "Number of reached destination IDs supplied."
+      },
+      "example": "n = 4\nreached = [1, 3]\nOutput = [false, true, false, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          1,
+          3
+        ]
+      ],
+      "want": [
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "args": [
+        2,
+        []
+      ],
+      "want": [
+        false,
+        false
+      ]
+    }
+  ]
+}

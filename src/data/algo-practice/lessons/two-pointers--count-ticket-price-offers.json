@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "Ticket prices are sorted in nondecreasing order. A promotion pairs two distinct tickets whose prices sum to target. Return how many different pairs of price values can be advertised. Two tickets with the same price may form one offer.\n\n**Examples**\n\n```text\nprices = [1, 1, 2, 2, 3, 3]\ntarget = 4\nOutput = 2\n```\n\n```text\nprices = [2]\ntarget = 4\nOutput = 0\n```\n\n```text\nprices = [3, 3, 3]\ntarget = 6\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count ticket-price offers",
+      "intuition": "Sorted prices justify eliminating a low or high endpoint, while equal prices must be grouped to avoid advertising duplicate offers.",
+      "approach": "Shrink the search according to the sum, then deduplicate only after reporting a valid match.",
+      "hints": [
+        "A pair uses distinct tickets but need not use distinct prices."
+      ],
+      "code": "function solve(prices, target) {\n    let left = 0;\n    let right = prices.length - 1;\n    let offers = 0;\n    while (left < right) {\n        let total = prices[left] + prices[right];\n        if (total < target) {\n            left += 1;\n        } else {\n            if (total > target) {\n                right -= 1;\n            } else {\n                offers += 1;\n                let low = prices[left];\n                let high = prices[right];\n                while (left < right && prices[left] === low) {\n                    left += 1;\n                }\n                while (left < right && prices[right] === high) {\n                    right -= 1;\n                }\n            }\n        }\n    }\n    return offers;\n}",
+      "pythonCode": "def solve(prices, target):\n    left = 0\n    right = len(prices)-1\n    offers = 0\n    while left < right:\n        total = prices[left]+prices[right]\n        if total < target:\n            left += 1\n        elif total > target:\n            right -= 1\n        else:\n            offers += 1\n            low = prices[left]\n            high = prices[right]\n            while left < right and prices[left] == low:\n                left += 1\n            while left < right and prices[right] == high:\n                right -= 1\n    return offers",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count eligible price pairs\n    Start at the cheapest and dearest remaining tickets\n    If their sum is too low, move the cheaper end inward\n    If too high, move the dearer end inward\n    On a match, count one offer and skip copies of both matched prices\n    Return the count when fewer than two positions remain",
+        "python": "FUNCTION count eligible price pairs\n    Start at the cheapest and dearest remaining tickets\n    If their sum is too low, move the cheaper end inward\n    If too high, move the dearer end inward\n    On a match, count one offer and skip copies of both matched prices\n    Return the count when fewer than two positions remain"
+      },
+      "walkthrough": "1. For [1,1,2,2,3,3] and target 4, the outer values 1 and 3 form one offer.\n2. Skip every 1 and 3. Two distinct tickets priced 2 remain and form one more offer.\n3. Return 2.",
+      "pythonWalkthrough": "1. For [1,1,2,2,3,3] and target 4, the outer values 1 and 3 form one offer.\n2. Skip every 1 and 3. Two distinct tickets priced 2 remain and form one more offer.\n3. Return 2.",
+      "explanation": "Moving both equal-price runs past a hit preserves all offers with different values and counts no repeated offer.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of tickets."
+      },
+      "example": "prices = [1, 1, 2, 2, 3, 3]\ntarget = 4\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        4
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        4
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ],
+        6
+      ],
+      "want": 1
+    }
+  ]
+}

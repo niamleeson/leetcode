@@ -1237,11 +1237,11 @@ function isAlphanumeric(c) {
     description:
       "You are given a string s and an integer k. You can choose any character in the string and change it to any other uppercase English letter at most k times. Return the length of the longest substring containing the same letter after performing at most k replacements.",
     examples:
-      'Input: s = "AABABBA", k = 1\nOutput: 4\nExplanation: Replace one B in "ABAB" to get "AAAA" (or replace one A to get "BBBB"), giving length 4.',
+      'Input: s = "AABABBA", k = 1\nOutput: 4\nExplanation: The first four letters are "AABA". Replace the B to get "AAAA", giving length 4.',
     intuition:
-      "In any window, the optimal strategy is to keep the most frequent character and replace all others. So the number of replacements needed is window_size minus the count of the most frequent character. If that exceeds k, the window is too big. The clever trick is that you never need to decrease the max frequency when shrinking -- a smaller max frequency could never produce a longer answer than what you already found.",
+      "A run of four letters with three copies of A needs one replacement. To beat length four with the same budget, a longer window must contain more matching letters. Keep the highest count seen so far as a limit on how far the window can grow.",
     approach:
-      "Use a sliding window tracking the frequency of each character. The key insight: if window_length - max_frequency > k, the window is invalid (too many replacements needed). Shrink from the left in that case. We do not need to decrease max_frequency when shrinking because a smaller max_frequency cannot produce a longer valid window.",
+      "Count each incoming letter and update the highest frequency seen so far. If the enlarged window exceeds that historical count plus k, remove one letter from the left. The window then keeps its previous length. Otherwise it grows by one. Return the greatest length reached.",
     code: `class Solution:
     def characterReplacement(self, s: str, k: int) -> int:
         count = {}
@@ -1261,8 +1261,8 @@ function isAlphanumeric(c) {
     const count = {};
     let left = 0;
 
-    // maxFreq is the highest frequency of any single character in the window
-    // We never decrease it -- only a higher maxFreq can beat our current best
+    // maxFreq is the highest count any letter has reached during the scan.
+    // It can stay high after matching letters leave from the left.
     let maxFreq = 0;
     let maxLen = 0;
 
@@ -1273,23 +1273,23 @@ function isAlphanumeric(c) {
         const prevCount = count[rightChar] || 0;
         count[rightChar] = prevCount + 1;
 
-        // Update the max frequency seen in this window
+        // Raise the record if the incoming letter sets a new high.
         if (count[rightChar] > maxFreq) {
             maxFreq = count[rightChar];
         }
 
-        // Replacements needed = window size minus the most frequent character
+        // The historical record gives a lower bound on replacements needed.
         const windowSize = right - left + 1;
         const replacementsNeeded = windowSize - maxFreq;
 
         if (replacementsNeeded > k) {
-            // Window is invalid, shrink by one from the left
+            // Even the historical record cannot support this longer window.
             const leftChar = s[left];
             count[leftChar] = count[leftChar] - 1;
             left = left + 1;
         }
 
-        // Window is now valid (or was already valid), record its length
+        // A shrink preserves the previous best length; a new length has a valid witness.
         const currentLen = right - left + 1;
         if (currentLen > maxLen) {
             maxLen = currentLen;
@@ -1305,7 +1305,7 @@ function isAlphanumeric(c) {
       'right=2 "B": count={A:2,B:1}, maxFreq=2, windowSize=3, replacements=1 <= 1 → maxLen=3\n\n' +
       'right=3 "A": count={A:3,B:1}, maxFreq=3, windowSize=4, replacements=1 <= 1 → maxLen=4\n\n' +
       'right=4 "B": count={A:3,B:2}, maxFreq=3, windowSize=5, replacements=2 > 1\n' +
-      '            shrink: remove s[left=0]="A", count={A:2,B:2}, left=1\n' +
+      '            shrink: remove s[left=0]="A", count={A:2,B:2}, left=1. These four letters need two changes. The earlier AABA already earned length 4.\n' +
       '            currentLen=4, maxLen=4\n\n' +
       'right=5 "B": count={A:2,B:3}, maxFreq=3, windowSize=5, replacements=2 > 1\n' +
       '            shrink: remove s[left=1]="A", count={A:1,B:3}, left=2\n' +
@@ -1315,12 +1315,12 @@ function isAlphanumeric(c) {
       '            currentLen=4, maxLen=4\n\n' +
       'return 4',
     explanation:
-      "Expand the window rightward, updating character counts and max_freq (the highest frequency of any single character in the window). If the number of characters to replace (window_size - max_freq) exceeds k, shrink by one from the left. max_freq is never decremented -- this is safe because we only care about finding a longer valid window, which requires a higher max_freq.",
+      "When a shrink first makes the saved frequency stale, the scan has already witnessed a window of that frequency plus k letters. The retained length can stay the same even when its current contents require too many changes. It cannot grow past that length until a letter sets a new frequency record. At that moment the new record is present in the window.",
     timeComplexity: "O(n)",
     spaceComplexity: "O(1) (at most 26 entries in the map)",
     hints: [
       "In any valid window, you keep the most frequent character and replace the rest.",
-      "The number of replacements needed is window_length - max_frequency_in_window.",
+      "For an exact validity check, subtract the true current maximum count from the window length.",
       "You do not need to decrease max_freq when shrinking -- a smaller max_freq cannot improve the answer.",
     ],
   },

@@ -1,5 +1,5 @@
 {
-  "descriptionMarkdown": "Save a copy of a supplied selection, remove its last choice from the working selection, and return [saved, working]. Assume the selection contains at least one item.\n\n**Examples**\n\n```text\npath = [2, 4]\nOutput = [[2, 4], [2]]\n```\n\n```text\npath = [7]\nOutput = [[7], []]\n```",
+  "descriptionMarkdown": "Save a copy of a supplied selection, remove its last choice from the working selection, and return [saved, working]. Assume the selection contains at least one item.\n\nFor a first encounter with recursive calls, try [hand off one smaller number](#/algo-practice/dynamic-programming/hand-off-one-smaller-number). The [save, undo, and explore exercises](#/algo-practice/dynamic-programming/save-a-copy-of-a-route) show how a working path changes across calls.\n\n**Examples**\n\n```text\npath = [2, 4]\nOutput = [[2, 4], [2]]\n```\n\n```text\npath = [7]\nOutput = [[7], []]\n```",
   "solutions": [
     {
       "title": "Keep a finished selection",

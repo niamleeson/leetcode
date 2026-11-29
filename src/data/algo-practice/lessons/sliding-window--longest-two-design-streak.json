@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Given a row of labels drawn only from A, B and C, return the longest consecutive stretch containing at most two different designs. Repeated copies of a design are allowed.\n\n**Examples**\n\n```text\nlabels = \"ABAC\"\nOutput = 3\n```\n\n```text\nlabels = \"AAAA\"\nOutput = 4\n```\n\n```text\nlabels = \"\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Longest two-design streak",
+      "intuition": "Validity depends on how many different designs remain represented. Removing one copy may leave the design present.",
+      "approach": "Grow right and shrink left while a third design remains, maintaining each design’s live count.",
+      "hints": [
+        "A design leaves the set only when its count reaches zero."
+      ],
+      "code": "function solve(labels) {\n    const counts = [0, 0, 0];\n    let distinct = 0;\n    let left = 0;\n    let best = 0;\n    for (let right = 0; right < labels.length; right++) {\n        const design = \"ABC\".indexOf(labels[right]);\n        if (counts[design] === 0) distinct++;\n        counts[design]++;\n        while (distinct > 2) {\n            const outgoing = \"ABC\".indexOf(labels[left]);\n            counts[outgoing]--;\n            if (counts[outgoing] === 0) distinct--;\n            left++;\n        }\n        best = Math.max(best, right - left + 1);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(labels):\n    counts = [0,0,0]\n    distinct = 0\n    left = 0\n    best = 0\n    for right in range(len(labels)):\n        design = \"ABC\".index(labels[right])\n        if counts[design] == 0:\n            distinct += 1\n        counts[design] += 1\n        while distinct > 2:\n            outgoing = \"ABC\".index(labels[left])\n            counts[outgoing] -= 1\n            if counts[outgoing] == 0:\n                distinct -= 1\n            left += 1\n        best = max(best,right-left+1)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the longest stretch with two designs\n    Start with an empty stretch and zero counts\n    When a design enters, count it as newly present only on its first live copy\n    While three designs are present, remove labels from the left\n    When a design loses its last copy, stop counting that design as present\n    Compare each valid stretch with the best and return the best length",
+        "python": "FUNCTION find the longest stretch with two designs\n    Start with an empty stretch and zero counts\n    When a design enters, count it as newly present only on its first live copy\n    While three designs are present, remove labels from the left\n    When a design loses its last copy, stop counting that design as present\n    Compare each valid stretch with the best and return the best length"
+      },
+      "walkthrough": "1. In ABAC, A, B, A form a valid length-three stretch.\n2. Adding C introduces a third design. Removing the first A leaves another A; removing B finally restores validity.\n3. The final AC has length two. Return the earlier best, 3.",
+      "pythonWalkthrough": "1. In ABAC, A, B, A form a valid length-three stretch.\n2. Adding C introduces a third design. Removing the first A leaves another A; removing B finally restores validity.\n3. The final AC has length two. Return the earlier best, 3.",
+      "explanation": "This changes the no-repeats rule into a limit on distinct designs. A repeated label can now increase the best length.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of labels; only three counts are stored."
+      },
+      "example": "labels = \"ABAC\"\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ABAC"
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "AAAA"
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": 0
+    }
+  ]
+}

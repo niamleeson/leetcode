@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "A popped vertex has the supplied list of neighbor IDs. A Boolean list records which vertex IDs are already seen, including the popped vertex. Mark a neighbor at its first discovery. Return the newly scheduled IDs in the order they should be pushed.\n\n**Examples**\n\n```text\nneighbors = [0, 2, 2, 1]\nseen = [true, false, false]\nOutput = [2, 1]\n```\n\n```text\nneighbors = [1, 1]\nseen = [false, true]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Discover neighbors from one popped vertex",
+      "intuition": "Marking a neighbor before examining the next edge prevents two edges from scheduling that neighbor twice.",
+      "approach": "Scan the neighbor list once. Mark unseen IDs as soon as you add them to the pending list.",
+      "hints": [
+        "When should the second encounter of the same neighbor see a mark?"
+      ],
+      "code": "function solve(neighbors, seen) {\n    const pending = [];\n    for (const v of neighbors) {\n        if (seen[v]) {\n            continue;\n        }\n        seen[v] = true;\n        pending.push(v);\n    }\n    return pending;\n}",
+      "pythonCode": "def solve(neighbors, seen):\n    pending = []\n    for v in neighbors:\n        if seen[v]:\n            continue\n        seen[v] = True\n        pending.append(v)\n    return pending",
+      "englishPseudocode": {
+        "javascript": "FUNCTION discover neighbors from one popped vertex\n    Begin with no new work\n    For each neighboring vertex:\n        Skip it if it has been discovered already\n        Otherwise mark it seen and save it for the stack\n    Return the new entries in push order",
+        "python": "FUNCTION discover neighbors from one popped vertex\n    Begin with no new work\n    For each neighboring vertex:\n        Skip it if it has been discovered already\n        Otherwise mark it seen and save it for the stack\n    Return the new entries in push order"
+      },
+      "walkthrough": "Only vertex 0 is marked. The neighbor list is [0, 2, 2, 1].\nSkip 0. Mark 2 and schedule it. Its repeated edge now sees the mark and is skipped.\nMark and schedule 1. Return [2, 1].",
+      "pythonWalkthrough": "Only vertex 0 is marked. The neighbor list is [0, 2, 2, 1].\nSkip 0. Mark 2 and schedule it. Its repeated edge now sees the mark and is skipped.\nMark and schedule 1. Return [2, 1].",
+      "explanation": "Repeating this action for each popped vertex explores every reachable vertex once.",
+      "timeComplexity": "O(D + 1)",
+      "spaceComplexity": "O(D + 1)",
+      "variables": {
+        "D": "Number of supplied neighbor entries. Space includes the output."
+      },
+      "example": "neighbors = [0, 2, 2, 1]\nseen = [true, false, false]\nOutput = [2, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ],
+      "want": [
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

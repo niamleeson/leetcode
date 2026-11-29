@@ -1,0 +1,74 @@
+{
+  "descriptionMarkdown": "The busy list contains distinct rooms as [end, room] pairs sorted by end time. No room is initially available. At time t, return the smallest number of any room that has become available, or −1 if every room is still busy.\n\n**Examples**\n\n```text\nbusy = [[2, 3], [4, 1], [7, 0]]\nt = 5\nOutput = 1\n```\n\n```text\nbusy = [[6, 1]]\nt = 5\nOutput = -1\n```\n\n```text\nbusy = [[5, 4]]\nt = 5\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Release every ready room",
+      "intuition": "Once rooms are free, the priority changes from earliest release to smallest available room number.",
+      "approach": "Examine every finish up to the start, then select the lowest room number among that group.",
+      "hints": [
+        "Can a room that finishes later than the first released room still get the booking?"
+      ],
+      "code": "function solve(busy, t) {\n    let room = -1;\n    for (const [end, id] of busy) {\n        if (end > t) break;\n        if (room === -1 || id < room) room = id;\n    }\n    return room;\n}",
+      "pythonCode": "def solve(busy, t):\n    room = -1\n    for end, roomId in busy:\n        if end > t:\n            break\n        if room == -1 or roomId < room:\n            room = roomId\n    return room",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Release every ready room\n    Start without an available room.\n    Read busy rooms in release order:\n        Stop at the first finish after the meeting time.\n        Remember the smallest room number among the rooms released so far.\n    Return that number or the missing marker.",
+        "python": "FUNCTION Release every ready room\n    Start without an available room.\n    Read busy rooms in release order:\n        Stop at the first finish after the meeting time.\n        Remember the smallest room number among the rooms released so far.\n    Return that number or the missing marker."
+      },
+      "walkthrough": "At t = 5 the busy list is [[2, 3], [4, 1], [7, 0]].\nRoom 3 is ready first. Room 1 is also ready, and has the smaller number.\nRoom 0 is still busy. Return 1.",
+      "pythonWalkthrough": "At t = 5 the busy list is [[2, 3], [4, 1], [7, 0]].\nRoom 3 is ready first. Room 1 is also ready, and has the smaller number.\nRoom 0 is still busy. Return 1.",
+      "explanation": "During repeated scheduling the two heaps implement exactly these priorities. Every room finishing by the requested start moves into the available heap before the next assignment.",
+      "timeComplexity": "O(R)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "R": "Number of busy-room entries."
+      },
+      "example": "busy = [[2, 3], [4, 1], [7, 0]]\nt = 5\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        5
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          [
+            6,
+            1
+          ]
+        ],
+        5
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        [
+          [
+            5,
+            4
+          ]
+        ],
+        5
+      ],
+      "want": 4
+    }
+  ]
+}

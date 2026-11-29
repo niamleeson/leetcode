@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "A prefix with wildcards can finish with any unmatched-open count from low through high, inclusive. Append one literal closing bracket. Return the smallest and largest remaining legal counts, or an empty list if every possibility fails.\n\n**Examples**\n\n```text\nlow = 0\nhigh = 2\nOutput = [0, 1]\n```\n\n```text\nlow = 0\nhigh = 0\nOutput = []\n```\n\n```text\nlow = 2\nhigh = 3\nOutput = [1, 2]\n```",
+  "solutions": [
+    {
+      "title": "Close every possible balance",
+      "intuition": "Only positive balances have a partner for the new close. Every surviving balance loses one.",
+      "approach": "Test whether the largest possible balance can pay for a close, then shift the feasible endpoints.",
+      "hints": [
+        "When zero is present, other balances in the same range may still survive."
+      ],
+      "code": "function solve(low, high) {\n    if (high === 0) return [];\n    return [Math.max(0, low - 1), high - 1];\n}",
+      "pythonCode": "def solve(low, high):\n    if high == 0:\n        return []\n    return [max(0, low - 1), high - 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Close every possible balance\n    If the largest possible count is zero, return no legal range.\n    Use one opening from every surviving possibility.\n    Return the shifted endpoints, keeping the smallest legal count at least zero.",
+        "python": "FUNCTION Close every possible balance\n    If the largest possible count is zero, return no legal range.\n    Use one opening from every surviving possibility.\n    Return the shifted endpoints, keeping the smallest legal count at least zero."
+      },
+      "walkthrough": "The prefix permits counts 0, 1 and 2.\nAppending a close rules out 0. Counts 1 and 2 become 0 and 1.\nReturn [0, 1].",
+      "pythonWalkthrough": "The prefix permits counts 0, 1 and 2.\nAppending a close rules out 0. Counts 1 and 2 become 0 and 1.\nReturn [0, 1].",
+      "explanation": "The smallest balance may vanish while a higher one survives. A zero maximum rules out every possible interpretation.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "low = 0\nhigh = 2\nOutput = [0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0,
+        2
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": [
+        1,
+        2
+      ]
+    }
+  ]
+}

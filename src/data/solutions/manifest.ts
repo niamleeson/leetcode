@@ -339,7 +339,7 @@ export const solutionFiles: Record<number, string> = {
   "416": "416-d59fabd4833b1d24.json",
   "417": "417-18d3fd5db686a6b6.json",
   "421": "421-c8bc28c66d81d6be.json",
-  "424": "424-4c638560594a990c.json",
+  "424": "424-f4f1da84c538ec73.json",
   "425": "425-713f0ae4cf7f1d30.json",
   "426": "426-708910c45b645a56.json",
   "427": "427-fd57c2fa456b0198.json",

@@ -2,11 +2,11 @@
   "problems": 250,
   "languages": 2,
   "lessons": 500,
-  "revision": "d4c59a11a102967e",
+  "revision": "f560123e78371169",
   "questions": 7536,
   "structureQuestions": 1140,
   "implementationQuestions": 5896,
   "referenceCases": 1460,
   "testedWrongChoices": 16132,
-  "bytes": 14932891
+  "bytes": 14932949
 }

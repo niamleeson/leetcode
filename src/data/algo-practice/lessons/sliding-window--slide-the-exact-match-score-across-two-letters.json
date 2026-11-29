@@ -1,0 +1,91 @@
+{
+  "descriptionMarkdown": "An alphabet has only a and b, represented by slots 0 and 1. Given target counts, current-window counts, and the outgoing and incoming slots, return [new window counts,new number of exactly matching slots]. Process the incoming letter first.\n\n**Examples**\n\n```text\nneed = [2, 1]\ncounts = [2, 1]\noutgoing = 1\nincoming = 1\nOutput = [[2, 1], 2]\n```\n\n```text\nneed = [2, 1]\ncounts = [1, 2]\noutgoing = 1\nincoming = 0\nOutput = [[2, 1], 2]\n```\n\n```text\nneed = [2, 1]\ncounts = [2, 1]\noutgoing = 0\nincoming = 1\nOutput = [[1, 2], 0]\n```",
+  "solutions": [
+    {
+      "title": "Slide the exact-match score across two letters",
+      "intuition": "The two updates may touch the same slot, so its second old count is the result of its first update.",
+      "approach": "Maintain one score and update only the affected slot for each insertion or removal.",
+      "hints": [
+        "Process the two changes one after the other even when the letters are identical."
+      ],
+      "code": "function solve(need, counts, outgoing, incoming) {\n    let matches = 0;\n    for (let i = 0; i < 2; i++) {\n        if (counts[i] === need[i]) {\n            matches += 1;\n        }\n    }\n    for (const [slot, change] of [[incoming, 1], [outgoing, -1]]) {\n        if (counts[slot] === need[slot]) {\n            matches -= 1;\n        }\n        counts[slot] += change;\n        if (counts[slot] === need[slot]) {\n            matches += 1;\n        }\n    }\n    return [counts, matches];\n}",
+      "pythonCode": "def solve(need, counts, outgoing, incoming):\n    matches = 0\n    for i in range(2):\n        if counts[i] == need[i]:\n            matches += 1\n    for slot, change in [[incoming,1],[outgoing,-1]]:\n        if counts[slot] == need[slot]:\n            matches -= 1\n        counts[slot] += change\n        if counts[slot] == need[slot]:\n            matches += 1\n    return [counts,matches]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION shift an exact-match window\n    Count the two initially exact slots\n    For the incoming copy and then the outgoing copy:\n        Remove that slot’s old equality contribution\n        Apply the change and restore its contribution if equality now holds\n    Return the updated counts and score",
+        "python": "FUNCTION shift an exact-match window\n    Count the two initially exact slots\n    For the incoming copy and then the outgoing copy:\n        Remove that slot’s old equality contribution\n        Apply the change and restore its contribution if equality now holds\n    Return the updated counts and score"
+      },
+      "walkthrough": "1. Target and current counts are [2,1]. Two slots initially match.\n2. A b arrives, changing its count 1→2 and lowering matches to 1.\n3. The same b leaves, restoring 2→1 and both matches. Return [[2,1],2].",
+      "pythonWalkthrough": "1. Target and current counts are [2,1]. Two slots initially match.\n2. A b arrives, changing its count 1→2 and lowering matches to 1.\n3. The same b leaves, restoring 2→1 and both matches. Return [[2,1],2].",
+      "explanation": "For a 26-letter alphabet, all counts matching means the score is 26. Untouched letters retain their previous contributions.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "need = [2, 1]\ncounts = [2, 1]\noutgoing = 1\nincoming = 1\nOutput = [[2, 1], 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        1,
+        1
+      ],
+      "want": [
+        [
+          2,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        1,
+        0
+      ],
+      "want": [
+        [
+          2,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        0,
+        1
+      ],
+      "want": [
+        [
+          1,
+          2
+        ],
+        0
+      ]
+    }
+  ]
+}

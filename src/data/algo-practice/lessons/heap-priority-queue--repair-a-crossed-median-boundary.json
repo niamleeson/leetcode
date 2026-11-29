@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "After placing a new value in the lower heap, lowerMax is its largest element. upperMin is the upper heap’s smallest element or null when empty. Return the value that must cross from lower to upper to restore ordering, or null if ordering already holds. Size balancing happens later.\n\n**Examples**\n\n```text\nlowerMax = 8\nupperMin = 4\nOutput = 8\n```\n\n```text\nlowerMax = 3\nupperMin = 4\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Repair a crossed median boundary",
+      "intuition": "Only the new lower-side maximum can cross an order boundary that was valid before one insertion.",
+      "approach": "Compare the two touching values before considering heap sizes.",
+      "hints": [
+        "Which single lower-side value can be out of order after one new insertion?"
+      ],
+      "code": "function solve(lowerMax, upperMin) {\n    if (upperMin !== null && lowerMax > upperMin) return lowerMax;\n    return null;\n}",
+      "pythonCode": "def solve(lowerMax, upperMin):\n    if upperMin is not None and lowerMax > upperMin:\n        return lowerMax\n    return None",
+      "englishPseudocode": {
+        "javascript": "FUNCTION repair a crossed median boundary\n    If the upper half exists and the lower maximum exceeds its minimum:\n        Return the lower maximum as the value to transfer\n    Otherwise return no transfer",
+        "python": "FUNCTION repair a crossed median boundary\n    If the upper half exists and the lower maximum exceeds its minimum:\n        Return the lower maximum as the value to transfer\n    Otherwise return no transfer"
+      },
+      "walkthrough": "1. The ordered halves were [1,3] and [4,6]. Tentatively insert 8 below, so lowerMax is 8 and upperMin is 4.\n2. This puts 8 on the wrong side of 4. Move the greatest lower value across.\n3. Return 8. The earlier size-balancing rule can now run.",
+      "pythonWalkthrough": "1. The ordered halves were [1,3] and [4,6]. Tentatively insert 8 below, so lowerMax is 8 and upperMin is 4.\n2. This puts 8 on the wrong side of 4. Move the greatest lower value across.\n3. Return 8. The earlier size-balancing rule can now run.",
+      "explanation": "Choosing the median requires both ordered halves and balanced sizes. Legal sizes alone do not fix an inverted boundary.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "lowerMax = 8\nupperMin = 4\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        4
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        3,
+        4
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        2,
+        null
+      ],
+      "want": null
+    }
+  ]
+}

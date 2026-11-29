@@ -136,6 +136,18 @@ describe('guided approach-to-code workflow',()=>{
  });
 });
 
+it('preserves a saved attempt across the comment-only correction to #424', async () => {
+  localStorage.setItem('lc-guided-progress-1-python', JSON.stringify({
+    revision: 'd4c59a11a102967e', answered: ['pattern'], skipped: [], attempts: 3,
+  }));
+  mocks.load.mockResolvedValue({ ...lesson(), revision: 'f560123e78371169' });
+  show();
+  await screen.findByRole('region', { name: 'Approach question' });
+  expect(savedProgress('python')).toEqual({
+    revision: 'f560123e78371169', answered: ['pattern'], skipped: [], attempts: 3,
+  });
+});
+
 describe('guided step navigation', () => {
  beforeEach(() => mocks.load.mockImplementation((_id, language) => Promise.resolve(navigationLesson(language))));
 

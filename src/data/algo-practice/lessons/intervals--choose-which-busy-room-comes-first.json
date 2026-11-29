@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Two busy rooms are described by [finish time, room number]. Return the room number of the one that should come out first, breaking equal finish times by smaller room number. Room numbers are distinct.\n\n**Examples**\n\n```text\na = [4, 3]\nb = [4, 1]\nOutput = 1\n```\n\n```text\na = [2, 8]\nb = [5, 0]\nOutput = 8\n```",
+  "solutions": [
+    {
+      "title": "Choose which busy room comes first",
+      "intuition": "Finish time decides when a delayed meeting can start. Room number settles only a time tie.",
+      "approach": "Compare finish times first. If they match, compare the two room numbers.",
+      "hints": [
+        "Could a larger room number win when it finishes earlier?"
+      ],
+      "code": "function solve(a, b) {\n    if (a[0] < b[0]) return a[1];\n    if (b[0] < a[0]) return b[1];\n    return Math.min(a[1], b[1]);\n}",
+      "pythonCode": "def solve(a, b):\n    if a[0] < b[0]:\n        return a[1]\n    if b[0] < a[0]:\n        return b[1]\n    return min(a[1], b[1])",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Choose which busy room comes first\n    If the first room finishes earlier, return its number.\n    If the second room finishes earlier, return its number.\n    For equal finish times, return the smaller room number.",
+        "python": "FUNCTION Choose which busy room comes first\n    If the first room finishes earlier, return its number.\n    If the second room finishes earlier, return its number.\n    For equal finish times, return the smaller room number."
+      },
+      "walkthrough": "Room 3 and room 1 both finish at 4.\nNeither finishes earlier, so compare 3 with 1.\nReturn room 1.",
+      "pythonWalkthrough": "Room 3 and room 1 both finish at 4.\nNeither finishes earlier, so compare 3 with 1.\nReturn room 1.",
+      "explanation": "A busy-room queue uses both fields. An available-room queue needs only the room number.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = [4, 3]\nb = [4, 1]\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "want": 8
+    }
+  ]
+}

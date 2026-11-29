@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "The arrival and departure stacks store entries bottom to top. A queue implemented with these stacks has at least one item. Peek at its oldest item, transferring arrivals only if needed. Return [oldest,arrivals,departures].\n\n**Examples**\n\n```text\narrivals = [3]\ndepartures = [2, 1]\nOutput = [1, [3], [2, 1]]\n```\n\n```text\narrivals = [4, 5]\ndepartures = []\nOutput = [4, [], [5, 4]]\n```",
+  "solutions": [
+    {
+      "title": "Choose when a queue may transfer arrivals",
+      "intuition": "If the departure stack holds an item, its top is older than every arrival. Transferring early would let a newer entry jump the line.",
+      "approach": "Transfer only on an empty departure stack, then read its top.",
+      "hints": [
+        "Is the current oldest item already exposed?"
+      ],
+      "code": "function solve(arrivals, departures) {\n    if (departures.length === 0) {\n        while (arrivals.length > 0) {\n            departures.push(arrivals.pop());\n        }\n    }\n    return [departures.at(-1), arrivals, departures];\n}",
+      "pythonCode": "def solve(arrivals, departures):\n    if len(departures) == 0:\n        while len(arrivals) > 0:\n            departures.append(arrivals.pop())\n    return [departures[-1],arrivals,departures]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION peek at a queue split across two stacks\n    If older departures are still waiting, leave both stacks alone\n    Otherwise move arrivals onto the departure stack to expose the oldest\n    Read its top without consuming it\n    Return that item and both stack states",
+        "python": "FUNCTION peek at a queue split across two stacks\n    If older departures are still waiting, leave both stacks alone\n    Otherwise move arrivals onto the departure stack to expose the oldest\n    Read its top without consuming it\n    Return that item and both stack states"
+      },
+      "walkthrough": "1. Arrivals [3] are newer than the older items in departures [2,1].\n2. The departure stack still has an item, so do not transfer 3.\n3. Read the top 1. Return [1,[3],[2,1]].",
+      "pythonWalkthrough": "1. Arrivals [3] are newer than the older items in departures [2,1].\n2. The departure stack still has an item, so do not transfer 3.\n3. Read the top 1. Return [1,[3],[2,1]].",
+      "explanation": "New arrivals can accumulate safely while older entries are served. Each will be transferred at most once.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of arrivals available for transfer; extra slots may be appended to the departure array."
+      },
+      "example": "arrivals = [3]\ndepartures = [2, 1]\nOutput = [1, [3], [2, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "want": [
+        1,
+        [
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          4,
+          5
+        ],
+        []
+      ],
+      "want": [
+        4,
+        [],
+        [
+          5,
+          4
+        ]
+      ]
+    }
+  ]
+}

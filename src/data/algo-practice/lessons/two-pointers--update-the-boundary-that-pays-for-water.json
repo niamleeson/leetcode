@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Known left and right maxima enclose the remaining bars. Given the next ground on each side, settle one position. Choose the left only when its maximum is strictly smaller; a tie uses the right. Return [side, updated maximum on that side, added water].\n\n**Examples**\n\n```text\nleftMax = 3\nrightMax = 3\nleftGround = 1\nrightGround = 5\nOutput = [\"right\", 5, 0]\n```\n\n```text\nleftMax = 2\nrightMax = 6\nleftGround = 1\nrightGround = 4\nOutput = [\"left\", 2, 1]\n```",
+  "solutions": [
+    {
+      "title": "Update the boundary that pays for water",
+      "intuition": "A new high bar raises the boundary for later positions but has no water over itself. Equal boundary maxima make either end safe to process.",
+      "approach": "Advance the lower boundary and update its maximum before charging depth.",
+      "hints": [
+        "Store the newly reached bar before calculating the water at that position."
+      ],
+      "code": "function solve(leftMax, rightMax, leftGround, rightGround) {\n    if (leftMax < rightMax) {\n        let boundary = Math.max(leftMax, leftGround);\n        return [\"left\", boundary, boundary - leftGround];\n    }\n    let boundary = Math.max(rightMax, rightGround);\n    return [\"right\", boundary, boundary - rightGround];\n}",
+      "pythonCode": "def solve(leftMax, rightMax, leftGround, rightGround):\n    if leftMax < rightMax:\n        boundary = max(leftMax,leftGround)\n        return [\"left\",boundary,boundary-leftGround]\n    boundary = max(rightMax,rightGround)\n    return [\"right\",boundary,boundary-rightGround]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION carry one basin boundary forward\n    Select the side with the lower known boundary, taking the right on a tie\n    Include that side’s newly reached bar in its maximum\n    Charge only the water between that updated level and its ground\n    Return the side, new maximum and depth",
+        "python": "FUNCTION carry one basin boundary forward\n    Select the side with the lower known boundary, taking the right on a tie\n    Include that side’s newly reached bar in its maximum\n    Charge only the water between that updated level and its ground\n    Return the side, new maximum and depth"
+      },
+      "walkthrough": "1. The boundaries are both 3; the next ground is 1 on the left and 5 on the right.\n2. The tie chooses right. Ground 5 raises the right maximum to 5.\n3. Its own water depth is zero. Return [right,5,0].",
+      "pythonWalkthrough": "1. The boundaries are both 3; the next ground is 1 on the left and 5 on the right.\n2. The tie chooses right. Ground 5 raises the right maximum to 5.\n3. Its own water depth is zero. Return [right,5,0].",
+      "explanation": "Choosing right on equality makes this drill’s trace agree with both implementations of Trapping Rain Water.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "leftMax = 3\nrightMax = 3\nleftGround = 1\nrightGround = 5\nOutput = [\"right\", 5, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        3,
+        1,
+        5
+      ],
+      "want": [
+        "right",
+        5,
+        0
+      ]
+    },
+    {
+      "args": [
+        2,
+        6,
+        1,
+        4
+      ],
+      "want": [
+        "left",
+        2,
+        1
+      ]
+    }
+  ]
+}

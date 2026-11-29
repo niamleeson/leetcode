@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "Two nonempty lists red and blue hold upcoming turns, earliest first. The earlier of the two front members removes the other member and returns to their own line after a cycle of n turns. Both front members leave their current slots. Return the two waiting lists after exactly one vote. Turn numbers are distinct and span less than one cycle.\n\n**Examples**\n\n```text\nred = [0, 3]\nblue = [1, 2]\nn = 4\nOutput = [[3, 4], [2]]\n```\n\n```text\nred = [2]\nblue = [0, 1]\nn = 3\nOutput = [[], [1, 3]]\n```",
+  "solutions": [
+    {
+      "title": "Play one council vote",
+      "intuition": "Both front turns are resolved. Only the earlier voter will act again.",
+      "approach": "Take one member from each line, advance the survivor by one cycle and append them to their own line.",
+      "hints": [
+        "After the vote, which party still has this member?"
+      ],
+      "code": "function solve(red, blue, n) {\n    const r = red[0];\n    const b = blue[0];\n    const nextRed = red.slice(1);\n    const nextBlue = blue.slice(1);\n    if (r < b) nextRed.push(r + n);\n    else nextBlue.push(b + n);\n    return [nextRed, nextBlue];\n}",
+      "pythonCode": "def solve(red, blue, n):\n    r, b = red[0], blue[0]\n    nextRed, nextBlue = red[1:], blue[1:]\n    if r < b:\n        nextRed.append(r + n)\n    else:\n        nextBlue.append(b + n)\n    return [nextRed, nextBlue]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Play one council vote\n    Read the earliest turn of each party.\n    Keep the unplayed remainder of both lines.\n    If red acts earlier, put red’s next turn at the end of the red line.\n    Otherwise put blue’s next turn at the end of the blue line.\n    Return the red and blue waiting lines.",
+        "python": "FUNCTION Play one council vote\n    Read the earliest turn of each party.\n    Keep the unplayed remainder of both lines.\n    If red acts earlier, put red’s next turn at the end of the red line.\n    Otherwise put blue’s next turn at the end of the blue line.\n    Return the red and blue waiting lines."
+      },
+      "walkthrough": "Red waits at [0, 3] and blue at [1, 2].\nTake turns 0 and 1 out, leaving [3] and [2].\nRed acts first and returns at 0 + 4 = 4.\nReturn [[3, 4], [2]].",
+      "pythonWalkthrough": "Red waits at [0, 3] and blue at [1, 2].\nTake turns 0 and 1 out, leaving [3] and [2].\nRed acts first and returns at 0 + 4 = 4.\nReturn [[3, 4], [2]].",
+      "explanation": "The next vote uses the two new fronts. The full game can keep front indices or use queues to avoid copying a line after each vote.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N) including the returned lists",
+      "variables": {
+        "N": "Number of upcoming turns in both lines combined."
+      },
+      "example": "red = [0, 3]\nblue = [1, 2]\nn = 4\nOutput = [[3, 4], [2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        4
+      ],
+      "want": [
+        [
+          3,
+          4
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        3
+      ],
+      "want": [
+        [],
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  ]
+}

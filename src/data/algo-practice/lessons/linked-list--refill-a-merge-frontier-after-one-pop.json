@@ -1,0 +1,47 @@
+{
+  "descriptionMarkdown": "An entry from source i was just removed from a minimum-priority queue and its node appended to the output. Its next node has value next or is null. Return the new entries to enqueue, each as [value,source]. Other sources remain in the queue.\n\n**Examples**\n\n```text\ni = 2\nnext = 5\nOutput = [[5, 2]]\n```\n\n```text\ni = 0\nnext = null\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Refill a merge frontier after one pop",
+      "intuition": "Only the source that just lost its representative needs another entry. An exhausted source leaves the frontier.",
+      "approach": "Check the winning node’s successor and enqueue it with the same source if present.",
+      "hints": [
+        "Should the entry for an untouched chain be enqueued again?"
+      ],
+      "code": "function solve(i, next) {\n    if (next === null) return [];\n    return [[next, i]];\n}",
+      "pythonCode": "def solve(i, next):\n    if next is None:\n        return []\n    return [[next, i]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION refill a merge frontier after one pop\n    If the winning node has no successor:\n        Return no new entries\n    Otherwise return its successor paired with the winning source ID",
+        "python": "FUNCTION refill a merge frontier after one pop\n    If the winning node has no successor:\n        Return no new entries\n    Otherwise return its successor paired with the winning source ID"
+      },
+      "walkthrough": "1. Queue candidates are [1,2] and [4,0]. Entry [1,2] wins, and source 2 now exposes 5.\n2. Leave [4,0] alone. Put [5,2] in the queue.\n3. Return [[5,2]] as the new entries.",
+      "pythonWalkthrough": "1. Queue candidates are [1,2] and [4,0]. Entry [1,2] wins, and source 2 now exposes 5.\n2. Leave [4,0] alone. Put [5,2] in the queue.\n3. Return [[5,2]] as the new entries.",
+      "explanation": "Repeating one pop and at most one push keeps the frontier bounded by the number of sources.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "i = 2\nnext = 5\nOutput = [[5, 2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        5
+      ],
+      "want": [
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        0,
+        null
+      ],
+      "want": []
+    }
+  ]
+}
