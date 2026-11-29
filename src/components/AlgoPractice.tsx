@@ -1,6 +1,7 @@
 import { lazy, useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { loadTrack, tracks, stepUrl, locateStep, type Track, type TrackSummary } from '../data/algo-practice';
+import { isRetiredDPTrack, replacementDPPath } from '../data/algo-practice/retired-dp';
 const AlgoPracticeLesson = lazy(() => import('./AlgoPracticeLesson'));
 
 const home = '/algo-practice';
@@ -64,6 +65,7 @@ function TrackPage({ track, slug }: { track: TrackSummary; slug?: string }) {
 export default function AlgoPractice() {
   const { topic, slug } = useParams();
   useEffect(() => { window.scrollTo(0, 0); }, [topic, slug]);
+  if (isRetiredDPTrack(topic)) return <Navigate replace to={replacementDPPath(slug)} />;
   if (topic) {
     const track = tracks.find(t => t.slug === topic);
     return track ? <TrackPage key={topic} track={track} slug={slug}/> : <div><h1>Practice track unavailable</h1><Link to={home} className={linkStyle}>All tracks</Link></div>;

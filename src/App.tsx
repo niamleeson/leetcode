@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useCallback, useEffect, useRef } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAppStore } from './store/useStore';
 import Sidebar from './components/Sidebar';
+import { isRetiredDPTrack } from './data/algo-practice/retired-dp';
 import { slugToTopic } from './utils/topic-routing';
 import { useParams } from 'react-router-dom';
 
@@ -25,7 +26,7 @@ const LogicPractice = lazy(() => import('./components/logic/LogicPractice'));
 
 export default function App() {
   const store = useAppStore();
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const isNeetCodePage = ['/neetcode', '/neetcode150', '/blind75'].includes(pathname.replace(/\/+$/, ''));
   const isLogicPage = pathname === '/practice' || pathname.startsWith('/practice/');
   const isSystemDesignArticle = pathname.startsWith('/system-design/');
@@ -89,6 +90,14 @@ export default function App() {
     document.addEventListener('mouseup', handleMouseUp);
     return () => document.removeEventListener('mouseup', handleMouseUp);
   }, []);
+
+  if (pathname.startsWith('/problem/') || pathname.startsWith('/practice/')) {
+    const params = new URLSearchParams(search);
+    if (isRetiredDPTrack(params.get('algo'))) {
+      params.delete('algo');
+      return <Navigate replace to={{ pathname, search: params.toString(), hash }} />;
+    }
+  }
 
   return (
     <div className="relative min-h-screen bg-gray-950 light:bg-white">

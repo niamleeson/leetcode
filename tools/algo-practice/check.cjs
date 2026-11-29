@@ -11,7 +11,7 @@ const sources = new Set();
 const numberList = [];
 const { problems } = require('../walkthroughs/load.cjs');
 const { solutionFiles } = require('../../src/data/solutions/manifest.ts');
-const excluded = new Set(['Tries', 'Math & Geometry', 'Bit Manipulation']);
+const excluded = new Set(['Tries', 'Math & Geometry', 'Bit Manipulation', '1-D Dynamic Programming', '2-D Dynamic Programming']);
 const included = problems.filter(problem => !excluded.has(problem.topic));
 const topicNames = [...new Set(included.map(problem => problem.topic))];
 assert.deepEqual(courses.map(course => course.title), ['Dynamic Programming', ...topicNames]);

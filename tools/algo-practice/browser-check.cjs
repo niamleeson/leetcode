@@ -27,6 +27,31 @@ async function openLesson(page, step) {
   await waitForLesson(page, step);
 }
 
+async function checkRemovedTrackBookmarks(page) {
+  const oneDimensional = '1-d-dynamic-programming';
+  const twoDimensional = '2-d-dynamic-programming';
+  const shared = steps.find(step => step.slug === 'stand-at-the-destination');
+  const redirects = [
+    ['#/algo-practice/' + oneDimensional + '?chapter=7', trackPath, 'Dynamic Programming'],
+    ['#/algo-practice/' + twoDimensional + '?chapter=8', trackPath, 'Dynamic Programming'],
+    ['#/algo-practice/' + twoDimensional + '/' + shared.slug, href(shared), shared.title],
+    ['#/algo-practice/' + oneDimensional + '/expand-one-palindrome-center', '#/problem/647', 'Palindromic Substrings'],
+    ['#/algo-practice/' + twoDimensional + '/leetcode-10', '#/problem/10', 'Regular Expression Matching'],
+    ['#/problem/70?algo=' + oneDimensional + '&from=bookmark', '#/problem/70?from=bookmark', 'Climbing Stairs'],
+    ['#/practice/10?draft=1&algo=' + twoDimensional, '#/practice/10?draft=1', 'Regular Expression Matching'],
+  ];
+  for (const [oldHash, expectedHash, title] of redirects) {
+    await page.goto(base + oldHash);
+    await page.waitForURL(url => url.hash === expectedHash);
+    await heading(page, title).waitFor();
+    if (expectedHash === trackPath) {
+      assert.equal(await page.getByRole('combobox', { name: 'Chapter' }).inputValue(), '1');
+    }
+  }
+  const guided = page.getByRole('link', { name: '← Guided practice', exact: true });
+  assert.equal(await guided.getAttribute('href'), '#/practice/10');
+}
+
 async function allChapterLinks(page) {
   const select = page.getByRole('combobox', { name: 'Chapter' });
   const actual = [];
@@ -90,6 +115,7 @@ async function run() {
       const hub = page.getByRole('list', { name: 'Algorithm practice tracks' });
       assert.deepEqual(await hub.getByRole('link').evaluateAll(links => links.map(el => el.getAttribute('href'))),
         tracks.map(track => '#/algo-practice/' + track.slug));
+      assert.equal(await hub.getByRole('link', { name: /[12]-D Dynamic Programming/i }).count(), 0);
       await hub.locator('a[href="' + trackPath + '"]').click();
       const select = page.getByRole('combobox', { name: 'Chapter' });
       await select.waitFor();
@@ -122,7 +148,8 @@ async function run() {
           await page.getByRole('region', { name: 'DFS and DP solutions', exact: true }).waitFor();
         }
       }
-      console.log(width + 'px: hub, ' + chapters.length + ' chapter lists, 268 unique lesson links, chapter-boundary navigation, 16 legacy URLs, JS/Python and clipboard passed.');
+      await checkRemovedTrackBookmarks(page);
+      console.log(width + 'px: hub, ' + chapters.length + ' chapter lists, 268 unique lesson links, chapter-boundary navigation, legacy and retired track bookmarks, JS/Python and clipboard passed.');
       await context.close();
     }
     assert.deepEqual(diagnostics, []);

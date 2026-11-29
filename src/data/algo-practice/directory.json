@@ -84,20 +84,6 @@
     "challenges": 10
   },
   {
-    "slug": "1-d-dynamic-programming",
-    "title": "1-D Dynamic Programming",
-    "focus": "Connect small recurrence exercises to the 17 one-dimensional DP problems in NeetCode 250.",
-    "lessons": 58,
-    "challenges": 17
-  },
-  {
-    "slug": "2-d-dynamic-programming",
-    "title": "2-D Dynamic Programming",
-    "focus": "Build states with two coordinates and use them on grids, strings, games and interval problems.",
-    "lessons": 63,
-    "challenges": 16
-  },
-  {
     "slug": "greedy",
     "title": "Greedy",
     "focus": "Test a single local choice, then identify which choices remain safe across the whole input.",
