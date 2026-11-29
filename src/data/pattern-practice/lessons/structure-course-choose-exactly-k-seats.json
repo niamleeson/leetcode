@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "nums is a sorted list of distinct seat numbers. Return all selections of exactly k seats in lexicographic order. k is nonnegative and may exceed the number of seats.\n\n**Examples**\n\n```text\nnums = [2, 4, 7]\nk = 2\nOutput = [[2, 4], [2, 7], [4, 7]]\n```\n\n```text\nnums = []\nk = 0\nOutput = [[]]\n```",
+  "solutions": [
+    {
+      "title": "Choose exactly k seats",
+      "intuition": "A candidate far enough to the right can leave too few seats for the remaining slots.",
+      "approach": "Stop exploring a start when the suffix has fewer seats than you still need.",
+      "hints": [
+        "Which is the final legal starting position when two seats are still needed?"
+      ],
+      "code": "function solve(nums, k) {\n    const answer = [];\n    const path = [];\n    function visit(start) {\n        if (path.length === k) {\n            answer.push(path.slice());\n            return;\n        }\n        const need = k - path.length;\n        for (let i = start; i <= nums.length - need; i++) {\n            path.push(nums[i]);\n            visit(i + 1);\n            path.pop();\n        }\n    }\n    visit(0);\n    return answer;\n}",
+      "pythonCode": "def solve(nums, k):\n    answer = []\n    path = []\n    def visit(start):\n        if len(path) == k:\n            answer.append(path.copy())\n            return\n        need = k - len(path)\n        for i in range(start, len(nums) - need + 1):\n            path.append(nums[i])\n            visit(i + 1)\n            path.pop()\n    visit(0)\n    return answer",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose exactly k seats\n    FUNCTION explore the next choices:\n        When the selection is full, save a copy and return\n        Determine how many more choices are required\n        Try each start leaving room to finish\n            Add one choice, explore later seats, then remove it\n    Start before the first seat and return all full selections",
+        "python": "FUNCTION choose exactly k seats\n    FUNCTION explore the next choices:\n        When the selection is full, save a copy and return\n        Determine how many more choices are required\n        Try each start leaving room to finish\n            Add one choice, explore later seats, then remove it\n    Start before the first seat and return all full selections"
+      },
+      "walkthrough": "For [2, 4, 7] and k = 2, begin with 2 and finish with 4 or 7. Begin with 4 and finish with 7. Starting with 7 cannot fill both slots. Return [[2, 4], [2, 7], [4, 7]].",
+      "pythonWalkthrough": "For [2, 4, 7] and k = 2, begin with 2 and finish with 4 or 7. Begin with 4 and finish with 7. Starting with 7 cannot fill both slots. Return [[2, 4], [2, 7], [4, 7]].",
+      "explanation": "Choices increase in position, so every selected group is generated in exactly one order.",
+      "timeComplexity": "O((N + 1) * 2^N)",
+      "spaceComplexity": "O(K + S)",
+      "variables": {
+        "N": "number of seats; the bound covers all subsets",
+        "K": "required number of seats",
+        "S": "total size of the returned selections"
+      },
+      "example": "nums = [2, 4, 7]\nk = 2\nOutput = [[2, 4], [2, 7], [4, 7]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          7
+        ],
+        2
+      ],
+      "want": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": [
+        []
+      ]
+    }
+  ]
+}

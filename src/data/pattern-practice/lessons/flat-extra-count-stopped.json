@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Carts on a straight track are marked L (left), R (right), or S (stationary). Moving carts have equal speed. Carts that hit another cart stop permanently and stay as obstacles. Return how many initially moving carts will stop.\n\n**Examples**\n\n```text\nroad = \"LRSLLR\"\nOutput = 3\n```\n\n```text\nroad = \"LLRR\"\nOutput = 0\n```\n\n```text\nroad = \"RL\"\nOutput = 2\n```",
+  "solutions": [
+    {
+      "title": "Count the moving carts that eventually stop",
+      "intuition": "Only leading left-moving carts and trailing right-moving carts can escape.",
+      "hints": [
+        "After trimming those two runs, count moving carts in the remaining interval."
+      ],
+      "approach": "Trim from both ends, then scan the middle and count its L and R signs.",
+      "explanation": "Outside the trimmed runs, every L has a stationary or right-moving cart somewhere to its left, and every R has a stationary or left-moving cart somewhere to its right. Any intervening collision leaves an obstacle. Every such moving cart stops once.",
+      "code": "function solve(road) {\n    let left = 0;\n    let end = road.length;\n    while (left < end && road[left] === \"L\") left++;\n    while (left < end && road[end - 1] === \"R\") end--;\n    let stopped = 0;\n    for (let i = left; i < end; i++) {\n        if (road[i] !== \"S\") stopped++;\n    }\n    return stopped;\n}",
+      "pythonCode": "def solve(road):\n    left = 0\n    end = len(road)\n    while left < end and road[left] == \"L\":\n        left += 1\n    while left < end and road[end - 1] == \"R\":\n        end -= 1\n    stopped = 0\n    for i in range(left, end):\n        if road[i] != \"S\":\n            stopped += 1\n    return stopped",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count the moving carts that eventually stop\n    Skip the leading left-moving carts.\n    Skip the trailing right-moving carts.\n    Start a stopped-cart count at zero.\n    For each cart between the boundaries:\n        If it started out moving, count it.\n    Return the count.",
+        "python": "FUNCTION count the moving carts that eventually stop\n    Skip the leading left-moving carts.\n    Skip the trailing right-moving carts.\n    Start a stopped-cart count at zero.\n    For each cart between the boundaries:\n        If it started out moving, count it.\n    Return the count."
+      },
+      "walkthrough": "On LRSLLR, the first L and last R escape. Scan R, S, L, L. Count the R (1), leave the count at 1 for S, then count each L (2 and 3). Return 3.",
+      "pythonWalkthrough": "On LRSLLR, the first L and last R escape. Scan R, S, L, L. Count the R (1), leave the count at 1 for S, then count each L (2 and 3). Return 3.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of carts"
+      },
+      "example": "road = \"LRSLLR\"\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "LRSLLR"
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "LLRR"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "RL"
+      ],
+      "want": 2
+    }
+  ]
+}

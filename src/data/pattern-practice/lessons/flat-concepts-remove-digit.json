@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "Return the number shown after removing the rightmost digit of a nonnegative integer below one million. A single digit leaves zero.\n\n**Examples**\n\n```text\nn = 307\nOutput = 30\n```\n\n```text\nn = 8\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Remove the units digit",
+      "intuition": "Each full group of ten contributes one to the number that remains.",
+      "hints": [
+        "After removing the last digit of 307, where did the zero go?"
+      ],
+      "approach": "Divide by ten and keep the whole-number quotient.",
+      "code": "function solve(n) {\n    return Math.floor(n / 10);\n}",
+      "pythonCode": "def solve(n):\n    return n // 10",
+      "walkthrough": "307 contains 30 full tens and 7 more units.\nThe 7 is the digit removed. Return 30.",
+      "pythonWalkthrough": "307 contains 30 full tens and 7 more units.\nThe 7 is the digit removed. Return 30.",
+      "explanation": "The tens place becomes the new units place, even when it contains zero.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION remove the units digit\n    Keep only complete groups of ten\n    Return the number of groups",
+        "python": "FUNCTION remove the units digit\n    Keep only complete groups of ten\n    Return the number of groups"
+      },
+      "example": "n = 307\nOutput = 30"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        307
+      ],
+      "want": 30
+    },
+    {
+      "args": [
+        8
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        100
+      ],
+      "want": 10
+    }
+  ]
+}

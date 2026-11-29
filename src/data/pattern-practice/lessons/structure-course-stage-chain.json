@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "owner[j] is the helper currently assigned to job j, or −1 if free. A new helper is waiting. A proposed list of distinct jobs is nonempty and ends at a free job; every preceding job is occupied. All proposed moves are acceptable to the helpers involved. Return the owners after assigning the waiting helper to the first job and moving each displaced helper to the next.\n\n**Examples**\n\n```text\nowner = [1, 2, -1]\nwaiting = 0\nchain = [0, 1, 2]\nOutput = [0, 1, 2]\n```\n\n```text\nowner = [-1]\nwaiting = 0\nchain = [0]\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Follow a proposed chain of job reassignments",
+      "intuition": "A reassignment chain moves every previous owner to a new job and ends at a previously free job.",
+      "hints": [
+        "What must you save before overwriting an owner?"
+      ],
+      "approach": "Pass the displaced helper along the supplied path until no helper remains displaced.",
+      "explanation": "The chain ends at a free job and does not repeat jobs. Therefore exactly one additional helper gets a job.",
+      "code": "function solve(owner, waiting, chain) {\n    const result = owner.slice();\n    for (const job of chain) {\n        const displaced = result[job];\n        result[job] = waiting;\n        waiting = displaced;\n    }\n    return result;\n}",
+      "pythonCode": "def solve(owner, waiting, chain):\n    result = owner[:]\n    for job in chain:\n        displaced = result[job]\n        result[job] = waiting\n        waiting = displaced\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION follow a proposed chain of job reassignments\n    Copy the starting job owners\n    For each job along the proposed chain:\n        Remember the helper currently there\n        Assign the waiting helper to this job\n        Carry the displaced helper forward\n    Return the assignments after reaching the free job",
+        "python": "FUNCTION follow a proposed chain of job reassignments\n    Copy the starting job owners\n    For each job along the proposed chain:\n        Remember the helper currently there\n        Assign the waiting helper to this job\n        Carry the displaced helper forward\n    Return the assignments after reaching the free job"
+      },
+      "walkthrough": "With owners [1,2,−1], new helper 0 takes job 0 and displaces 1. Helper 1 takes job 1 and displaces 2. Helper 2 takes the free job 2. Return [0,1,2].",
+      "pythonWalkthrough": "With owners [1,2,−1], new helper 0 takes job 0 and displaces 1. Helper 1 takes job 1 and displaces 2. Helper 2 takes the free job 2. Return [0,1,2].",
+      "timeComplexity": "O(J + L)",
+      "spaceComplexity": "O(J)",
+      "variables": {
+        "J": "number of jobs, including the copied output",
+        "L": "number of jobs in the proposed chain"
+      },
+      "example": "owner = [1, 2, -1]\nwaiting = 0\nchain = [0, 1, 2]\nOutput = [0, 1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          -1
+        ],
+        0,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          -1
+        ],
+        0,
+        [
+          0
+        ]
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

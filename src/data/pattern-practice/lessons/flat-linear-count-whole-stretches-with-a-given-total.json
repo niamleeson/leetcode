@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "Count all nonempty contiguous stretches of an integer row with sum equal to target. Numbers may be negative.\n\n**Examples**\n\n```text\nnums = [1, -1, 1]\ntarget = 1\nOutput = 3\n```\n\n```text\nnums = [0, 0]\ntarget = 0\nOutput = 3\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          -1,
+          1
+        ],
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ],
+        0
+      ],
+      "want": 3
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Count whole stretches with a given total",
+      "intuition": "Two running totals delimit a target stretch when their difference is target. Every earlier occurrence supplies a different start.",
+      "approach": "Count the empty prefix as one earlier zero total. Carry a running total and answer. For each new entry. Return the count.",
+      "hints": [
+        "Which earlier total represents a stretch starting at position zero?"
+      ],
+      "code": "function solve(nums, target) {\n    const counts = new Map([[0, 1]]);\n    let total = 0;\n    let answer = 0;\n    for (const value of nums) {\n        total += value;\n        answer += counts.get(total - target) ?? 0;\n        counts.set(total, (counts.get(total) ?? 0) + 1);\n    }\n    return answer;\n}",
+      "pythonCode": "def solve(nums, target):\n    counts = {0: 1}\n    total = 0\n    answer = 0\n    for value in nums:\n        total += value\n        answer += counts.get(total - target, 0)\n        counts[total] = counts.get(total, 0) + 1\n    return answer",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count whole stretches with a given total\n    Count the empty prefix as one earlier zero total\n    Carry a running total and answer\n    For each new entry:\n        Extend the total through this entry\n        Add the number of earlier totals that could start a target stretch\n        Record this total as a possible start for future endings\n    Return the count",
+        "python": "FUNCTION count whole stretches with a given total\n    Count the empty prefix as one earlier zero total\n    Carry a running total and answer\n    For each new entry:\n        Extend the total through this entry\n        Add the number of earlier totals that could start a target stretch\n        Record this total as a possible start for future endings\n    Return the count"
+      },
+      "walkthrough": "1. For [1,-1,1] with target 1, start with one empty prefix of total 0.\n2. After the first 1 the total is 1. One earlier zero makes one stretch.\n3. After -1 the total is 0. No earlier -1 exists. Record a second zero.\n4. After the last 1 both zeros make a stretch. Return 3.",
+      "pythonWalkthrough": "1. For [1,-1,1] with target 1, start with one empty prefix of total 0.\n2. After the first 1 the total is 1. One earlier zero makes one stretch.\n3. After -1 the total is 0. No earlier -1 exists. Record a second zero.\n4. After the last 1 both zeros make a stretch. Return 3.",
+      "explanation": "Recording the current prefix after checking prevents counting a zero-length stretch for target zero.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of entries; expected constant time per hash operation"
+      },
+      "example": "nums = [1, -1, 1]\ntarget = 1\nOutput = 3"
+    }
+  ]
+}

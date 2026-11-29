@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "n stations begin isolated. For each undirected link [a,b], return how many connected groups remain after adding it. IDs run from zero through n minus one. Repeated links are allowed.\n\n**Examples**\n\n```text\nn = 4\nlinks = [[0, 1], [1, 2], [0, 2]]\nOutput = [3, 2, 2]\n```\n\n```text\nn = 0\nlinks = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Count groups after every new link",
+      "intuition": "An edge merges two groups only when its endpoints have different representatives.",
+      "hints": [
+        "Should a repeated link change the total again?"
+      ],
+      "approach": "Start with one group per station. Record the count after each union attempt.",
+      "explanation": "Attaching roots preserves all older connections. Path shortening changes representatives’ routes without splitting a group.",
+      "code": "function solve(n, links) {\n    const parent = Array.from({length: n}, (_, i) => i);\n    function root(x) {\n        while (parent[x] !== x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n    let count = n;\n    const answer = [];\n    for (const [x, y] of links) {\n        const a = root(x), b = root(y);\n        if (a !== b) {\n            parent[b] = a;\n            count--;\n        }\n        answer.push(count);\n    }\n    return answer;\n}",
+      "pythonCode": "def solve(n, links):\n    parent = list(range(n))\n    def root(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    count = n\n    answer = []\n    for x, y in links:\n        a, b = root(x), root(y)\n        if a != b:\n            parent[b] = a\n            count -= 1\n        answer.append(count)\n    return answer",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count groups after every new link\n    Give each station its own group\n    FUNCTION find a representative:\n        Climb parent links, shortening the route as you go\n        Return the root reached\n    For each new link:\n        Find both representatives\n        When they differ, attach one root under the other and subtract one group\n        Record the current group count\n    Return the recorded counts",
+        "python": "FUNCTION count groups after every new link\n    Give each station its own group\n    FUNCTION find a representative:\n        Climb parent links, shortening the route as you go\n        Return the root reached\n    For each new link:\n        Find both representatives\n        When they differ, attach one root under the other and subtract one group\n        Record the current group count\n    Return the recorded counts"
+      },
+      "walkthrough": "Begin with four groups. Link 0–1 gives three groups. Link 1–2 gives two. Link 0–2 stays in the same group, so two remain. Return [3, 2, 2].",
+      "pythonWalkthrough": "Begin with four groups. Link 0–1 gives three groups. Link 1–2 gives two. Link 0–2 stays in the same group, so two remain. Return [3, 2, 2].",
+      "timeComplexity": "O(V + E * (V + 1))",
+      "spaceComplexity": "O(V + E)",
+      "variables": {
+        "V": "number of stations; one root lookup costs at most V steps",
+        "E": "number of added links and output counts"
+      },
+      "example": "n = 4\nlinks = [[0, 1], [1, 2], [0, 2]]\nOutput = [3, 2, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "want": [
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        0,
+        []
+      ],
+      "want": []
+    }
+  ]
+}

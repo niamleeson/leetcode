@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "For a row of n slots, return all distinct mirrored pairs of indices from the outside in. Exclude a center slot paired with itself.\n\n**Examples**\n\n```text\nn = 5\nOutput = [[0, 4], [1, 3]]\n```\n\n```text\nn = 2\nOutput = [[0, 1]]\n```",
+  "solutions": [
+    {
+      "title": "List the mirrored slot pairs",
+      "intuition": "After pairing the two ends, the problem becomes the same task on the remaining interior.",
+      "approach": "Place one pointer at each end. While the pointers name different slots in order. Return the recorded pairs.",
+      "hints": [
+        "When is there no distinct partner left?"
+      ],
+      "code": "function solve(n) {\n    const pairs = [];\n    let left = 0;\n    let right = n - 1;\n    while (left < right) {\n        pairs.push([left, right]);\n        left++;\n        right--;\n    }\n    return pairs;\n}",
+      "pythonCode": "def solve(n):\n    left, right = 0, n - 1\n    pairs = []\n    while left < right:\n        pairs.append([left, right])\n        left += 1\n        right -= 1\n    return pairs",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the mirrored slot pairs\n    Place one pointer at each end\n    While the pointers name different slots in order:\n        Record their positions and move both inward\n    Return the recorded pairs",
+        "python": "FUNCTION list the mirrored slot pairs\n    Place one pointer at each end\n    While the pointers name different slots in order:\n        Record their positions and move both inward\n    Return the recorded pairs"
+      },
+      "walkthrough": "1. For five slots, first pair 0 with 4.\n2. Next pair 1 with 3. Both pointers arrive at 2; stop.\n3. Return [[0, 4], [1, 3]].",
+      "pythonWalkthrough": "1. For five slots, first pair 0 with 4.\n2. Next pair 1 with 3. Both pointers arrive at 2; stop.\n3. Return [[0, 4], [1, 3]].",
+      "explanation": "Each step removes exactly one pair from further consideration.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of slots; space includes the output"
+      },
+      "example": "n = 5\nOutput = [[0, 4], [1, 3]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5
+      ],
+      "want": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        2
+      ],
+      "want": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": []
+    }
+  ]
+}

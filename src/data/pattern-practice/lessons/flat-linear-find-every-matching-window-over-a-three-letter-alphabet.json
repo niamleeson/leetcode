@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Text and the nonempty pattern use only a, b and c. Return every starting index whose window of pattern length contains equal counts of each letter. Maintain how many of the three counts match after each update.\n\n**Examples**\n\n```text\ntext = \"abca\"\npattern = \"ca\"\nOutput = [2]\n```\n\n```text\ntext = \"aaa\"\npattern = \"aa\"\nOutput = [0, 1]\n```",
+  "cases": [
+    {
+      "args": [
+        "abca",
+        "ca"
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        "aaa",
+        "aa"
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Find every matching window over a three-letter alphabet",
+      "intuition": "Removing or adding one letter only changes the equality status of that one counter. Maintaining the total equalities avoids comparing every counter at each start.",
+      "approach": "If the pattern does not fit, return no starts. Tally pattern letters and the first window, then count equal slots. Record the first start if all three slots match. For each new window. Return all recorded starts.",
+      "hints": [
+        "How do you update the match score if a counter crosses its target?"
+      ],
+      "code": "function solve(text, pattern) {\n    const width = pattern.length;\n    if (width > text.length) return [];\n    const need = [0, 0, 0];\n    const have = [0, 0, 0];\n    const slotOf = letter => letter.charCodeAt(0) - \"a\".charCodeAt(0);\n    for (let i = 0; i < width; i++) {\n        need[slotOf(pattern[i])]++;\n        have[slotOf(text[i])]++;\n    }\n    let matches = 0;\n    for (let i = 0; i < 3; i++) if (have[i] === need[i]) matches++;\n    const out = matches === 3 ? [0] : [];\n    for (let end = width; end < text.length; end++) {\n        for (const [letter, delta] of [[text[end - width], -1], [text[end], 1]]) {\n            const slot = slotOf(letter);\n            if (have[slot] === need[slot]) matches--;\n            have[slot] += delta;\n            if (have[slot] === need[slot]) matches++;\n        }\n        if (matches === 3) out.push(end - width + 1);\n    }\n    return out;\n}",
+      "pythonCode": "def solve(text, pattern):\n    width = len(pattern)\n    if width > len(text):\n        return []\n    need = [0, 0, 0]\n    have = [0, 0, 0]\n    for i in range(width):\n        need[ord(pattern[i]) - ord(\"a\")] += 1\n        have[ord(text[i]) - ord(\"a\")] += 1\n    matches = sum(have[i] == need[i] for i in range(3))\n    out = [0] if matches == 3 else []\n    for end in range(width, len(text)):\n        for letter, delta in [(text[end - width], -1), (text[end], 1)]:\n            slot = ord(letter) - ord(\"a\")\n            if have[slot] == need[slot]:\n                matches -= 1\n            have[slot] += delta\n            if have[slot] == need[slot]:\n                matches += 1\n        if matches == 3:\n            out.append(end - width + 1)\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find every matching window over a three-letter alphabet\n    If the pattern does not fit, return no starts\n    Tally pattern letters and the first window, then count equal slots\n    Record the first start if all three slots match\n    For each new window:\n        Remove the outgoing letter and add the incoming one, withdrawing each slot’s old match credit before its count changes and restoring credit if it now matches\n        Record the start if all slots match\n    Return all recorded starts",
+        "python": "FUNCTION find every matching window over a three-letter alphabet\n    If the pattern does not fit, return no starts\n    Tally pattern letters and the first window, then count equal slots\n    Record the first start if all three slots match\n    For each new window:\n        Remove the outgoing letter and add the incoming one, withdrawing each slot’s old match credit before its count changes and restoring credit if it now matches\n        Record the start if all slots match\n    Return all recorded starts"
+      },
+      "walkthrough": "1. For abca, seek ca. Target counts are [1,0,1]. The first window ab has [1,1,0], with one equal slot.\n2. Slide to bc: removing a loses the a match and adding c gains the c match. Only c agrees.\n3. Slide to ca: removing b gains the b match and adding a gains the a match. All three agree.\n4. Return [2].",
+      "pythonWalkthrough": "1. For abca, seek ca. Target counts are [1,0,1]. The first window ab has [1,1,0], with one equal slot.\n2. Slide to bc: removing a loses the a match and adding c gains the c match. Only c agrees.\n3. Slide to ca: removing b gains the b match and adding a gains the a match. All three agree.\n4. Return [2].",
+      "explanation": "Re-evaluating a slot before and after its change handles both losing and gaining equality. When the outgoing and incoming letters agree, the two adjustments cancel.",
+      "timeComplexity": "O(N + M)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "length of text including possible matching starts",
+        "M": "length of the pattern; counters use constant space"
+      },
+      "example": "text = \"abca\"\npattern = \"ca\"\nOutput = [2]"
+    }
+  ]
+}

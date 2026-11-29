@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "A rectangular grid contains 1 for land and 0 for water. Count land groups joined by up, down, left, or right moves. An empty map contains zero islands.\n\n**Examples**\n\n```text\ngrid = [[1, 1, 0], [0, 0, 1]]\nOutput = 2\n```\n\n```text\ngrid = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count islands on a small map",
+      "intuition": "One seed anywhere on an island can discover all its land.",
+      "approach": "Mark a whole component before looking for the next seed.",
+      "hints": [
+        "Should two land corners touching diagonally count as connected?"
+      ],
+      "code": "function solve(grid) {\n    const seen = new Set();\n    let islands = 0;\n    for (let r = 0; r < grid.length; r++) {\n        for (let c = 0; c < grid[r].length; c++) {\n            const id = r * grid[r].length + c;\n            if (!grid[r][c] || seen.has(id)) continue;\n            islands++;\n            seen.add(id);\n            const todo = [[r, c]];\n            while (todo.length) {\n                const [y, x] = todo.pop();\n                for (const [dy, dx] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n                    const i = y + dy, j = x + dx;\n                    if (i < 0 || i >= grid.length || j < 0 || j >= grid[r].length) continue;\n                    const next = i * grid[r].length + j;\n                    if (grid[i][j] && !seen.has(next)) {\n                        seen.add(next);\n                        todo.push([i, j]);\n                    }\n                }\n            }\n        }\n    }\n    return islands;\n}",
+      "pythonCode": "def solve(grid):\n    seen = set()\n    islands = 0\n    for r, row in enumerate(grid):\n        for c, land in enumerate(row):\n            if not land or (r, c) in seen:\n                continue\n            islands += 1\n            todo = [(r, c)]\n            seen.add((r, c))\n            while todo:\n                y, x = todo.pop()\n                for dy, dx in [(1, 0), (-1, 0), (0, 1), (0, -1)]:\n                    i, j = y + dy, x + dx\n                    if 0 <= i < len(grid) and 0 <= j < len(row):\n                        if grid[i][j] and (i, j) not in seen:\n                            seen.add((i, j))\n                            todo.append((i, j))\n    return islands",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count islands on a small map\n    Scan every map cell\n        At each unseen land cell, count one island\n        Mark the starting cell and explore its land neighbors\n            Skip water, off-map locations, and already visited land\n    Return the number of searches started",
+        "python": "FUNCTION count islands on a small map\n    Scan every map cell\n        At each unseen land cell, count one island\n        Mark the starting cell and explore its land neighbors\n            Skip water, off-map locations, and already visited land\n    Return the number of searches started"
+      },
+      "walkthrough": "In [[1, 1, 0], [0, 0, 1]], start at the top left and mark its right neighbor. The bottom-right cell is separate from both. It starts the second search. Return 2.",
+      "pythonWalkthrough": "In [[1, 1, 0], [0, 0, 1]], start at the top left and mark its right neighbor. The bottom-right cell is separate from both. It starts the second search. Return 2.",
+      "explanation": "A cell is added to pending work at most once. Water never links two land regions.",
+      "timeComplexity": "O(R * C + R)",
+      "spaceComplexity": "O(R * C)",
+      "variables": {
+        "R": "number of rows",
+        "C": "number of columns"
+      },
+      "example": "grid = [[1, 1, 0], [0, 0, 1]]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "A callback scheduled at first runs after wait time units of silence. A second call arrives at second, with second greater than first and wait positive. List the times when callbacks run. If a deadline equals the second arrival, the old callback runs first.\n\n**Examples**\n\n```text\nfirst = 1\nsecond = 3\nwait = 3\nOutput = [6]\n```\n\n```text\nfirst = 1\nsecond = 4\nwait = 3\nOutput = [4, 7]\n```",
+  "solutions": [
+    {
+      "title": "Decide which pending callback fires",
+      "intuition": "A call inside the silence period cancels the earlier deadline and starts a fresh one.",
+      "hints": [
+        "If the old deadline has already occurred, can the new call cancel it?"
+      ],
+      "approach": "Compare the second arrival with the first pending deadline before replacing it.",
+      "code": "function solve(first, second, wait) {\n    const firstDue = first + wait;\n    if (firstDue <= second) return [firstDue, second + wait];\n    return [second + wait];\n}",
+      "pythonCode": "def solve(first, second, wait):\n    first_due = first + wait\n    if first_due <= second:\n        return [first_due, second + wait]\n    return [second + wait]",
+      "walkthrough": "Call at 1 with wait 3 gives deadline 4. A call at 3 arrives before 4 and cancels it.\nSet the new deadline to 6. Return [6].",
+      "pythonWalkthrough": "Call at 1 with wait 3 gives deadline 4. A call at 3 arrives before 4 and cancels it.\nSet the new deadline to 6. Return [6].",
+      "explanation": "A call can cancel a pending callback only while it is still pending.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide which pending callback fires\n    Find when the first callback would run\n    If it fires before or at the second arrival, keep that first firing\n    Schedule the second call after its own silence period\n    Return the firings in time order",
+        "python": "FUNCTION decide which pending callback fires\n    Find when the first callback would run\n    If it fires before or at the second arrival, keep that first firing\n    Schedule the second call after its own silence period\n    Return the firings in time order"
+      },
+      "example": "first = 1\nsecond = 3\nwait = 3\nOutput = [6]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        3,
+        3
+      ],
+      "want": [
+        6
+      ]
+    },
+    {
+      "args": [
+        1,
+        4,
+        3
+      ],
+      "want": [
+        4,
+        7
+      ]
+    },
+    {
+      "args": [
+        2,
+        9,
+        2
+      ],
+      "want": [
+        4,
+        11
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "Given a nonempty word, its suffix starts in alphabetical order, and the common-prefix lengths of neighboring suffixes, return the shortest length of any substring occurring only once. Overlapping occurrences count.\n\n**Examples**\n\n```text\nword = \"ababa\"\nstarts = [4, 2, 0, 3, 1]\noverlaps = [1, 3, 0, 2]\nOutput = 3\n```\n\n```text\nword = \"aaaa\"\nstarts = [3, 2, 1, 0]\noverlaps = [1, 2, 3]\nOutput = 4\n```",
+  "cases": [
+    {
+      "args": [
+        "ababa",
+        [
+          4,
+          2,
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          0,
+          2
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "aaaa",
+        [
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "want": 4
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Find the shortest unique prefix among sorted suffixes",
+      "intuition": "All suffixes starting with the same prefix are consecutive. A prefix becomes unique once it exceeds the overlap on both sides.",
+      "approach": "Start with the whole word as the best known unique length. For every suffix in sorted order. Return the best length.",
+      "hints": [
+        "Why would exceeding only the shorter neighboring overlap still leave a duplicate?"
+      ],
+      "code": "function solve(word, starts, overlaps) {\n    let best = word.length;\n    for (let i = 0; i < starts.length; i++) {\n        let before = ((i > 0) ? overlaps[(i - 1)] : 0);\n        let after = ((i < overlaps.length) ? overlaps[i] : 0);\n        let needed = (Math.max(before, after) + 1);\n        if ((needed <= (word.length - starts[i]))) {\n            best = Math.min(best, needed);\n        }\n    }\n    return best;\n}",
+      "pythonCode": "def solve(word, starts, overlaps):\n    best = len(word)\n    for i in range(len(starts)):\n        before = overlaps[i - 1] if i > 0 else 0\n        after = overlaps[i] if i < len(overlaps) else 0\n        needed = max(before, after) + 1\n        if needed <= len(word) - starts[i]:\n            best = min(best, needed)\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the shortest unique prefix among sorted suffixes\n    Start with the whole word as the best known unique length\n    For every suffix in sorted order:\n        Read the overlap with each existing neighbor, using zero for a missing neighbor\n        Require one more letter than the larger overlap\n        If this suffix is long enough, use that length to improve the best answer\n    Return the best length",
+        "python": "FUNCTION find the shortest unique prefix among sorted suffixes\n    Start with the whole word as the best known unique length\n    For every suffix in sorted order:\n        Read the overlap with each existing neighbor, using zero for a missing neighbor\n        Require one more letter than the larger overlap\n        If this suffix is long enough, use that length to improve the best answer\n    Return the best length"
+      },
+      "walkthrough": "1. In ababa the sorted suffixes are a, aba, ababa, ba, baba. Neighbor overlap lengths are [1,3,0,2].\n2. The suffix a would need 2 letters and aba would need 4. Both are too short.\n3. The suffix ababa can supply 4. The suffix ba cannot supply 3. The last suffix baba can supply 3.\n4. Return 3; bab occurs only once.",
+      "pythonWalkthrough": "1. In ababa the sorted suffixes are a, aba, ababa, ba, baba. Neighbor overlap lengths are [1,3,0,2].\n2. The suffix a would need 2 letters and aba would need 4. Both are too short.\n3. The suffix ababa can supply 4. The suffix ba cannot supply 3. The last suffix baba can supply 3.\n4. Return 3; bab occurs only once.",
+      "explanation": "Each occurrence starts at a suffix. A prefix shared with any other suffix is shared with at least one immediate neighbor in sorted order.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of suffixes; input ordering and overlaps are supplied"
+      },
+      "example": "word = \"ababa\"\nstarts = [4, 2, 0, 3, 1]\noverlaps = [1, 3, 0, 2]\nOutput = 3"
+    }
+  ]
+}

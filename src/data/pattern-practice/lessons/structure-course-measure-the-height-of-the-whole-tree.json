@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "A binary tree is either null or [value, left subtree, right subtree]. Return height measured in nodes, assigning an empty tree height zero.\n\n**Examples**\n\n```text\ntree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = 3\n```\n\n```text\ntree = null\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Measure the height of the whole tree",
+      "intuition": "A deepest path follows only one child.",
+      "approach": "Add one level to the greater child height.",
+      "hints": [
+        "Should the two child heights be added or compared?"
+      ],
+      "code": "function solve(tree) {\n    if (tree === null) return 0;\n    const left = solve(tree[1]);\n    const right = solve(tree[2]);\n    return 1 + Math.max(left, right);\n}",
+      "pythonCode": "def solve(tree):\n    if tree is None:\n        return 0\n    left = solve(tree[1])\n    right = solve(tree[2])\n    return 1 + max(left, right)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure the height of the whole tree\n    If there is no node, return height zero\n    Find the answer for the left child\n    Find the answer for the right child\n    Count the parent above its deeper child",
+        "python": "FUNCTION measure the height of the whole tree\n    If there is no node, return height zero\n    Find the answer for the left child\n    Find the answer for the right child\n    Count the parent above its deeper child"
+      },
+      "walkthrough": "Nodes 3 and 7 each have height 1. Node 2 adds itself above 3 for height 2. Root 4 compares 2 with 1 and returns 3.",
+      "pythonWalkthrough": "Nodes 3 and 7 each have height 1. Node 2 adds itself above 3 for height 2. Root 4 compares 2 with 1 and returns 3.",
+      "explanation": "The deeper child supplies a path reaching the claimed depth, and the other side cannot reach farther.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "N": "number of nodes",
+        "H": "number of nodes on the longest root-to-leaf path"
+      },
+      "example": "tree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          [
+            2,
+            null,
+            [
+              3,
+              null,
+              null
+            ]
+          ],
+          [
+            7,
+            null,
+            null
+          ]
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        null
+      ],
+      "want": 0
+    }
+  ]
+}

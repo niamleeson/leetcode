@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given integer bids and positive k, return the kth-largest bid in a one-element list or [] if the stream is too short. Duplicate bids occupy separate ranks.\n\n**Examples**\n\n```text\nbids = [4, 1, 9, 7]\nk = 2\nOutput = [7]\n```\n\n```text\nbids = [2]\nk = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep the kth-largest bid through a whole stream",
+      "intuition": "Discarded bids cannot improve the cutoff later because it never decreases.",
+      "approach": "Maintain a min-heap capped at k winners, replacing its root only when an arriving bid exceeds it.",
+      "hints": [
+        "Until the winners fill k places, insert every bid."
+      ],
+      "code": "function solve(bids, k) {\n    function push(h, x) {\n        h.push(x);\n        let i = h.length - 1;\n        while (i > 0) {\n            const p = Math.floor((i - 1) / 2);\n            if (h[p] <= h[i]) break;\n            [h[p], h[i]] = [h[i], h[p]];\n            i = p;\n        }\n    }\n    function sink(h, i) {\n        while (2*i + 1 < h.length) {\n            let child = 2*i + 1;\n            if (child + 1 < h.length && h[child+1] < h[child]) child++;\n            if (h[i] <= h[child]) break;\n            [h[i], h[child]] = [h[child], h[i]];\n            i = child;\n        }\n    }\n    const winners = [];\n    for (const bid of bids) {\n        if (winners.length < k) push(winners, bid);\n        else if (bid > winners[0]) {\n            winners[0] = bid;\n            sink(winners, 0);\n        }\n    }\n    return winners.length < k ? [] : [winners[0]];\n}",
+      "pythonCode": "def solve(bids, k):\n    import heapq\n    winners = []\n    for bid in bids:\n        if len(winners) < k:\n            heapq.heappush(winners, bid)\n        elif bid > winners[0]:\n            heapq.heapreplace(winners, bid)\n    return [] if len(winners) < k else [winners[0]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the kth-largest bid through a whole stream\n    Until the winners fill k places, insert every bid.\n    For each later bid:\n        Replace the smallest winner only when this bid beats it.\n    Return the full winners’ cutoff or report too few bids.",
+        "python": "FUNCTION keep the kth-largest bid through a whole stream\n    Until the winners fill k places, insert every bid.\n    For each later bid:\n        Replace the smallest winner only when this bid beats it.\n    Return the full winners’ cutoff or report too few bids."
+      },
+      "walkthrough": "1. With [4, 1, 9, 7] and k = 2, keep 4 and 1.\n2. Bid 9 replaces 1. Bid 7 replaces 4. The two winners are 7 and 9. Return [7].",
+      "pythonWalkthrough": "1. With [4, 1, 9, 7] and k = 2, keep 4 and 1.\n2. Bid 9 replaces 1. Bid 7 replaces 4. The two winners are 7 and 9. Return [7].",
+      "explanation": "Equal bids are separate candidates, though exchanging equal values at the cutoff cannot change its numerical value.",
+      "timeComplexity": "O((N + 1) × log(K + 2))",
+      "spaceComplexity": "O(K)",
+      "variables": {
+        "N": "Number of bids.",
+        "K": "Number of winning positions."
+      },
+      "example": "bids = [4, 1, 9, 7]\nk = 2\nOutput = [7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          1,
+          9,
+          7
+        ],
+        2
+      ],
+      "want": [
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "want": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "An eight-bit mask marks which keys you hold. Return the mask after adding key slot, even if you already have it. Slot zero is the rightmost bit.\n\n**Examples**\n\n```text\nmask = 1\nslot = 2\nOutput = 5\n```\n\n```text\nmask = 5\nslot = 2\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Add one key to a mask",
+      "intuition": "Setting a bit leaves every other key unchanged and keeps an already owned key.",
+      "hints": [
+        "Would toggling an already owned key preserve your inventory?"
+      ],
+      "approach": "Use bitwise union to add the one-key mask.",
+      "code": "function solve(mask, slot) {\n    return mask | (1 << slot);\n}",
+      "pythonCode": "def solve(mask, slot):\n    return mask | (1 << slot)",
+      "walkthrough": "Mask 1 holds slot 0. Add slot 2 using mask 4.\nNow slots 0 and 2 are set. Return 5.",
+      "pythonWalkthrough": "Mask 1 holds slot 0. Add slot 2 using mask 4.\nNow slots 0 and 2 are set. Return 5.",
+      "explanation": "Union with a set containing an existing member does not remove the member.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION add one key to a mask\n    Build a mask for the single requested key\n    Set that position without clearing any previous key\n    Return the updated mask",
+        "python": "FUNCTION add one key to a mask\n    Build a mask for the single requested key\n    Set that position without clearing any previous key\n    Return the updated mask"
+      },
+      "example": "mask = 1\nslot = 2\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        5,
+        2
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        0,
+        7
+      ],
+      "want": 128
+    }
+  ]
+}

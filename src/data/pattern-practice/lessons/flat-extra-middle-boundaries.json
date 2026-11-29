@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Remove all leading L signs and trailing R signs from a road of L, R and S. Return the two boundaries of what remains as [first included index, first excluded index]. For an empty middle, return two equal boundaries. Remove the left run first.\n\n**Examples**\n\n```text\nroad = \"LSLRR\"\nOutput = [1, 3]\n```\n\n```text\nroad = \"LLRR\"\nOutput = [2, 2]\n```\n\n```text\nroad = \"\"\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Find the interval between the escape runs",
+      "intuition": "The right boundary can move independently once the left boundary is known.",
+      "hints": [
+        "Stop the right scan when the two boundaries meet."
+      ],
+      "approach": "Skip the left run forward, then skip the right run backward, without crossing the first boundary.",
+      "explanation": "All discarded signs are in one of the two boundary runs. The scans stop at the first signs that must stay or meet if there are none.",
+      "code": "function solve(road) {\n    let start = 0;\n    let end = road.length;\n    while (start < end && road[start] === \"L\") start++;\n    while (start < end && road[end - 1] === \"R\") end--;\n    return [start, end];\n}",
+      "pythonCode": "def solve(road):\n    start = 0\n    end = len(road)\n    while start < end and road[start] == \"L\":\n        start += 1\n    while start < end and road[end - 1] == \"R\":\n        end -= 1\n    return [start, end]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the interval between the escape runs\n    Place a boundary at each end of the road.\n    While the first included sign points left:\n        Move the start forward.\n    While the remaining last sign points right:\n        Move the end backward.\n    Return both boundaries.",
+        "python": "FUNCTION find the interval between the escape runs\n    Place a boundary at each end of the road.\n    While the first included sign points left:\n        Move the start forward.\n    While the remaining last sign points right:\n        Move the end backward.\n    Return both boundaries."
+      },
+      "walkthrough": "On LSLRR, start at [0, 5]. The outer L moves the start to 1. Two trailing R signs move the end to 4, then 3. Index 2 is L so it stays. Return [1, 3].",
+      "pythonWalkthrough": "On LSLRR, start at [0, 5]. The outer L moves the start to 1. Two trailing R signs move the end to 4, then 3. Index 2 is L so it stays. Return [1, 3].",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of signs"
+      },
+      "example": "road = \"LSLRR\"\nOutput = [1, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "LSLRR"
+      ],
+      "want": [
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        "LLRR"
+      ],
+      "want": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

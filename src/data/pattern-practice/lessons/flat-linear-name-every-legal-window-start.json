@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "Return the valid start positions of all width-sized windows in a row of n slots. Width is positive and may exceed n.\n\n**Examples**\n\n```text\nn = 6\nwidth = 4\nOutput = [0, 1, 2]\n```\n\n```text\nn = 2\nwidth = 3\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Name every legal window start",
+      "intuition": "A start is legal only if there is room for all remaining slots.",
+      "approach": "Start at position zero. Visit starts through the last one whose window fits. Return the visited positions.",
+      "hints": [
+        "What is the last start that still leaves exactly width entries?"
+      ],
+      "code": "function solve(n, width) {\n    const starts = [];\n    for (let left = 0; left < n - width + 1; left++) {\n        starts.push(left);\n    }\n    return starts;\n}",
+      "pythonCode": "def solve(n, width):\n    starts = []\n    for left in range(n - width + 1):\n        starts.append(left)\n    return starts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION name every legal window start\n    Start at position zero\n    Visit starts through the last one whose window fits\n    Return the visited positions",
+        "python": "FUNCTION name every legal window start\n    Start at position zero\n    Visit starts through the last one whose window fits\n    Return the visited positions"
+      },
+      "walkthrough": "1. For six slots and width 4, windows may begin at 0, 1 and 2.\n2. Starting at 3 would need a seventh slot.\n3. Return [0,1,2].",
+      "pythonWalkthrough": "1. For six slots and width 4, windows may begin at 0, 1 and 2.\n2. Starting at 3 would need a seventh slot.\n3. Return [0,1,2].",
+      "explanation": "A start equal to n minus width is legal because its final entry is the last slot.",
+      "timeComplexity": "O(W + 1)",
+      "spaceComplexity": "O(W)",
+      "variables": {
+        "W": "number of legal starts returned"
+      },
+      "example": "n = 6\nwidth = 4\nOutput = [0, 1, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        4
+      ],
+      "want": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

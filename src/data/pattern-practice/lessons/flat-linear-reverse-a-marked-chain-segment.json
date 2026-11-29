@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "The nonempty acyclic chain uses every node once. links stores successor IDs or -1. Reverse the nodes at inclusive zero-based traversal positions start through end. Return [new head, updated links]. Positions are valid.\n\n**Examples**\n\n```text\nlinks = [2, -1, 3, 1]\nhead = 0\nstart = 1\nend = 2\nOutput = [0, [3, -1, 1, 2]]\n```\n\n```text\nlinks = [-1]\nhead = 0\nstart = 0\nend = 0\nOutput = [0, [-1]]\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          -1,
+          3,
+          1
+        ],
+        0,
+        1,
+        2
+      ],
+      "want": [
+        0,
+        [
+          3,
+          -1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          -1
+        ],
+        0,
+        0,
+        0
+      ],
+      "want": [
+        0,
+        [
+          -1
+        ]
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Reverse a marked chain segment",
+      "intuition": "The local reversal changes which node enters the segment and which one leaves. Preserve the neighbors on both sides.",
+      "approach": "Walk to the start while remembering its predecessor. Remember the first segment node as the eventual tail. For each marked position. Connect the segment tail to the first unmarked successor. Connect the predecessor to the new segment head, or replace the chain head if there was no predecessor. Return the head and links.",
+      "hints": [
+        "Which old segment node becomes its tail?"
+      ],
+      "code": "function solve(links, head, start, end) {\n    let pred = -1;\n    let node = head;\n    for (let step = 0; step < start; step++) {\n        pred = node;\n        node = links[node];\n    }\n    let tail = node;\n    let prev = -1;\n    for (let step = 0; step < ((end - start) + 1); step++) {\n        let nxt = links[node];\n        links[node] = prev;\n        prev = node;\n        node = nxt;\n    }\n    links[tail] = node;\n    if ((pred === -1)) {\n        head = prev;\n    } else {\n        links[pred] = prev;\n    }\n    return [head, links];\n}",
+      "pythonCode": "def solve(links, head, start, end):\n    pred = -1\n    node = head\n    for step in range(start):\n        pred = node\n        node = links[node]\n    tail = node\n    prev = -1\n    for step in range(end - start + 1):\n        nxt = links[node]\n        links[node] = prev\n        prev = node\n        node = nxt\n    links[tail] = node\n    if pred == -1:\n        head = prev\n    else:\n        links[pred] = prev\n    return [head, links]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION reverse a marked chain segment\n    Walk to the start while remembering its predecessor\n    Remember the first segment node as the eventual tail\n    For each marked position:\n        Save its successor, reverse its arrow, and advance to the saved successor\n    Connect the segment tail to the first unmarked successor\n    Connect the predecessor to the new segment head, or replace the chain head if there was no predecessor\n    Return the head and links",
+        "python": "FUNCTION reverse a marked chain segment\n    Walk to the start while remembering its predecessor\n    Remember the first segment node as the eventual tail\n    For each marked position:\n        Save its successor, reverse its arrow, and advance to the saved successor\n    Connect the segment tail to the first unmarked successor\n    Connect the predecessor to the new segment head, or replace the chain head if there was no predecessor\n    Return the head and links"
+      },
+      "walkthrough": "1. For 0 → 2 → 3 → 1 reverse positions 1 and 2. The predecessor is 0 and the eventual tail is 2.\n2. Save 3 and reverse 2’s arrow. Save 1 and reverse 3’s arrow toward 2.\n3. Connect tail 2 to 1 and predecessor 0 to 3. The new chain is 0 → 3 → 2 → 1.\n4. Return [0,[3,-1,1,2]].",
+      "pythonWalkthrough": "1. For 0 → 2 → 3 → 1 reverse positions 1 and 2. The predecessor is 0 and the eventual tail is 2.\n2. Save 3 and reverse 2’s arrow. Save 1 and reverse 3’s arrow toward 2.\n3. Connect tail 2 to 1 and predecessor 0 to 3. The new chain is 0 → 3 → 2 → 1.\n4. Return [0,[3,-1,1,2]].",
+      "explanation": "Saving the original successor before each reversal retains the only route to the next unprocessed node.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of nodes"
+      },
+      "example": "links = [2, -1, 3, 1]\nhead = 0\nstart = 1\nend = 2\nOutput = [0, [3, -1, 1, 2]]"
+    }
+  ]
+}

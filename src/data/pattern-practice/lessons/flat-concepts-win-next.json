@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Each entry says whether the opponent can win after one particular legal move. Return whether the current player can force a win. A player with no legal moves loses.\n\n**Examples**\n\n```text\ncanWinAfterMove = [true, false]\nOutput = true\n```\n\n```text\ncanWinAfterMove = [true, true]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Can a move leave the opponent stuck?",
+      "intuition": "The current player chooses the move. One losing position for the opponent is enough.",
+      "hints": [
+        "If there are no moves to inspect, can you give the opponent a losing position?"
+      ],
+      "approach": "Look for a legal move whose resulting position is losing for the next player.",
+      "code": "function solve(canWinAfterMove) {\n    return canWinAfterMove.some(opponentWins => !opponentWins);\n}",
+      "pythonCode": "def solve(canWinAfterMove):\n    return any(not opponent_wins for opponent_wins in canWinAfterMove)",
+      "walkthrough": "The two possibilities are [true, false]. The first would give the opponent a win.\nThe second would give them a loss, so choose it and return true.",
+      "pythonWalkthrough": "The two possibilities are [true, false]. The first would give the opponent a win.\nThe second would give them a loss, so choose it and return true.",
+      "explanation": "Every move hands control to the opponent. When all options give them a win, the current position is losing.",
+      "timeComplexity": "O(M + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "M": "number of legal moves"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION can a move leave the opponent stuck?\n    Examine the opponent’s possible next positions\n        Return true as soon as one is losing for the opponent\n    Return false if no move can produce that position",
+        "python": "FUNCTION can a move leave the opponent stuck?\n    Examine the opponent’s possible next positions\n        Return true as soon as one is losing for the opponent\n    Return false if no move can produce that position"
+      },
+      "example": "canWinAfterMove = [true, false]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          true,
+          false
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          true,
+          true
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": false
+    }
+  ]
+}

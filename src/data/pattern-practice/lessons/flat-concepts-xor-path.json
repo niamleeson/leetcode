@@ -1,0 +1,108 @@
+{
+  "descriptionMarkdown": "A nonempty trie stores three-bit integers. Each row gives the child IDs for zero and one, with −1 for a missing branch. Starting at node zero, return the stored integer whose XOR with query is greatest. The query is between 0 and 7.\n\n**Examples**\n\n```text\nnodes = [[1, -1], [-1, 2], [3, 4], [-1, -1], [-1, -1]]\nquery = 5\nOutput = 2\n```\n\n```text\nnodes = [[-1, 1], [-1, 2], [-1, 3], [-1, -1]]\nquery = 7\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Choose a partner from a whole binary trie",
+      "intuition": "A mismatch in a higher bit is worth more than every possible mismatch in the lower bits combined.",
+      "hints": [
+        "If the preferred branch is missing, which bit must exist in a nonempty subtree?"
+      ],
+      "approach": "Apply the single-branch choice at each of the three levels and reconstruct the selected number.",
+      "code": "function solve(nodes, query) {\n    let node = 0;\n    let partner = 0;\n    for (let pos = 2; pos >= 0; pos--) {\n        const bit = (query >> pos) & 1;\n        let chosen = 1 - bit;\n        if (nodes[node][chosen] === -1) chosen = bit;\n        partner = partner * 2 + chosen;\n        node = nodes[node][chosen];\n    }\n    return partner;\n}",
+      "pythonCode": "def solve(nodes, query):\n    node = partner = 0\n    for pos in (2, 1, 0):\n        bit = (query >> pos) & 1\n        chosen = 1 - bit\n        if nodes[node][chosen] == -1:\n            chosen = bit\n        partner = partner * 2 + chosen\n        node = nodes[node][chosen]\n    return partner",
+      "walkthrough": "The table stores 010 and 011; query 101 is 5.\nAt the root pick 0 opposite 1. At node 1 pick 1 opposite 0. At node 2 pick 0 opposite 1.\nThe chosen partner is 010, or 2. Its XOR with 5 is 7.",
+      "pythonWalkthrough": "The table stores 010 and 011; query 101 is 5.\nAt the root pick 0 opposite 1. At node 1 pick 1 opposite 0. At node 2 pick 0 opposite 1.\nThe chosen partner is 010, or 2. Its XOR with 5 is 7.",
+      "explanation": "At every level there is a stored completion below the current node, so the reconstructed partner is present.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose a partner from a whole binary trie\n    Start at the root with an empty partner prefix\n    Read each query bit, most significant first:\n        Choose the opposite branch when possible, otherwise the matching one\n        Append the chosen bit to the partner and enter that child\n    Return the stored number spelled by the path",
+        "python": "FUNCTION choose a partner from a whole binary trie\n    Start at the root with an empty partner prefix\n    Read each query bit, most significant first:\n        Choose the opposite branch when possible, otherwise the matching one\n        Append the chosen bit to the partner and enter that child\n    Return the stored number spelled by the path"
+      },
+      "example": "nodes = [[1, -1], [-1, 2], [3, 4], [-1, -1], [-1, -1]]\nquery = 5\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        5
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            -1,
+            3
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        7
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        0
+      ],
+      "want": 3
+    }
+  ]
+}

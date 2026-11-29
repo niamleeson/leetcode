@@ -15,7 +15,7 @@ import FollowUpSolution from './FollowUpSolution';
 import SolutionComplexity from './SolutionComplexity';
 import PracticeNavigation from './PracticeNavigation';
 import ExecutionWalkthrough, { hasExecutionWalkthrough } from './walkthroughs/ExecutionWalkthrough';
-import { loadTrack, locateStep, tracks, type Track } from '../data/algo-practice';
+import { courseHome, loadTrack, locateStep, tracks, type Track } from '../data/algo-practice';
 
 const CatalogProblemContent = lazy(() => import('./CatalogProblemContent'));
 const DailyProblemContent = lazy(() => import('./DailyProblemContent'));
@@ -64,7 +64,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
 
   return (
     <div className={`space-y-6 ${dailyQuestion?.compareSolutions ? '' : 'max-w-3xl'}`}>
-      {track && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={position?.backUrl ?? '/algo-practice/' + track.slug}>← {track.title}</Link>}
+      {track && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={position?.backUrl ?? courseHome + '/' + track.slug}>← {track.title}</Link>}
       {/* Back + Header */}
       <div className="flex items-start gap-3">
         {!track && <button

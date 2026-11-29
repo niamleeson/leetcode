@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "Find two distinct indices whose ticket values add up to fare. Scan possible second positions from left to right. On a tie use the earliest first position. Return an empty list if no pair works.\n\n**Examples**\n\n```text\ntickets = [3, 3, 5]\nfare = 6\nOutput = [0, 1]\n```\n\n```text\ntickets = [2]\nfare = 4\nOutput = []\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          3,
+          5
+        ],
+        6
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        4
+      ],
+      "want": []
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Find both ticket positions for an exact fare",
+      "intuition": "An earlier ticket can complete the fare when its value equals the amount still missing.",
+      "approach": "Start with no earlier tickets. For each possible second ticket. Return an empty result if no pair fits.",
+      "hints": [
+        "When can the current ticket enter the lookup table without matching itself?"
+      ],
+      "code": "function solve(tickets, fare) {\n    const first = new Map();\n    for (let i = 0; i < tickets.length; i++) {\n        const price = tickets[i];\n        const missing = fare - price;\n        if (first.has(missing)) return [first.get(missing), i];\n        if (!first.has(price)) first.set(price, i);\n    }\n    return [];\n}",
+      "pythonCode": "def solve(tickets, fare):\n    first = {}\n    for i in range(len(tickets)):\n        price = tickets[i]\n        missing = fare - price\n        if missing in first:\n            return [first[missing], i]\n        if price not in first:\n            first[price] = i\n    return []",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find both ticket positions for an exact fare\n    Start with no earlier tickets\n    For each possible second ticket:\n        Check whether an earlier ticket supplies the missing amount\n        If so, return the two positions\n        Otherwise record the earliest position for this ticket value\n    Return an empty result if no pair fits",
+        "python": "FUNCTION find both ticket positions for an exact fare\n    Start with no earlier tickets\n    For each possible second ticket:\n        Check whether an earlier ticket supplies the missing amount\n        If so, return the two positions\n        Otherwise record the earliest position for this ticket value\n    Return an empty result if no pair fits"
+      },
+      "walkthrough": "1. In [3,3,5] the fare is 6. At index 0 the missing 3 has no earlier position. Save 3 at index 0.\n2. At index 1 the missing 3 is already at 0. Return [0,1].",
+      "pythonWalkthrough": "1. In [3,3,5] the fare is 6. At index 0 the missing 3 has no earlier position. Save 3 at index 0.\n2. At index 1 the missing 3 is already at 0. Return [0,1].",
+      "explanation": "Looking up the partner first guarantees two distinct indices. Saving the earliest occurrence preserves the tie rule.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of tickets; expected constant time per hash lookup"
+      },
+      "example": "tickets = [3, 3, 5]\nfare = 6\nOutput = [0, 1]"
+    }
+  ]
+}

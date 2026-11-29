@@ -10,8 +10,9 @@ const ENABLE_ASK_CLAUDE = false;
 const HackerRankReact = lazy(() => import('./components/HackerRankReact'));
 const TopicView = lazy(() => import('./components/TopicView'));
 const AllProblems = lazy(() => import('./components/AllProblems'));
-const AlgoPractice = lazy(() => import('./components/AlgoPractice'));
-const LegacyDPPractice = lazy(() => import('./components/AlgoPractice').then(module => ({ default: module.LegacyDPPractice })));
+const PatternPractice = lazy(() => import('./components/PatternPractice'));
+const NeetCodeAlgoPractice = lazy(() => import('./components/NeetCodeAlgoPractice'));
+const LegacyDPPractice = lazy(() => import('./components/NeetCodeAlgoPractice').then(module => ({ default: module.LegacyDPPractice })));
 const DailyQuestions = lazy(() => import('./components/DailyQuestions'));
 const ProblemPage = lazy(() => import('./components/ProblemPage'));
 const DSAReference = lazy(() => import('./components/DSAReference'));
@@ -23,6 +24,13 @@ const SDIVol1Reference = lazy(() => import('./components/SDIVol1Reference'));
 const AskClaudePanel = lazy(() => import('./components/AskClaudePanel'));
 const StudyMode = lazy(() => import('./components/study/StudyMode'));
 const LogicPractice = lazy(() => import('./components/logic/LogicPractice'));
+
+function PreviousPracticeUrl({ patterns = false }: { patterns?: boolean }) {
+  const { topic, slug } = useParams();
+  const { search, hash } = useLocation();
+  const path = patterns ? ['/algo-practice', topic && 'topic', topic] : ['/neetcode-algo-practice', topic, slug];
+  return <Navigate replace to={{ pathname: path.filter(Boolean).join('/'), search, hash }} />;
+}
 
 export default function App() {
   const store = useAppStore();
@@ -112,7 +120,11 @@ export default function App() {
               stats={store.stats}
             />
           } />
-          <Route path="/algo-practice/:topic?/:slug?" element={<AlgoPractice />} />
+          <Route path="/algo-practice" element={<PatternPractice />} />
+          <Route path="/algo-practice/topic/:topic" element={<PatternPractice />} />
+          <Route path="/neetcode-algo-practice/:topic?/:slug?" element={<NeetCodeAlgoPractice />} />
+          <Route path="/algo-practice/patterns/:topic?" element={<PreviousPracticeUrl patterns />} />
+          <Route path="/algo-practice/:topic/:slug?" element={<PreviousPracticeUrl />} />
           <Route path="/dp-practice/:slug?" element={<LegacyDPPractice />} />
           <Route path="/daily" element={<DailyQuestions />} />
           <Route path="/search" element={<Navigate to="/problems" replace />} />

@@ -1,0 +1,108 @@
+{
+  "descriptionMarkdown": "A rectangular map uses 1 for land and 0 for water. From the top-left square, count all land reachable by up, right, down or left steps. Return zero if the seed is absent or water.\n\n**Examples**\n\n```text\ngrid = [[1, 1, 0], [0, 1, 0]]\nOutput = 3\n```\n\n```text\ngrid = [[0]]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count one connected patch from its seed",
+      "intuition": "Mark each square when you discover it so that neighboring paths cannot schedule it twice.",
+      "approach": "Return zero if the seed is missing or water. Mark the seed as seen and put it on a worklist. While the worklist contains land: Take one square and inspect its four neighbors. Mark and enqueue each unseen land neighbor inside the grid. Return how many squares were seen.",
+      "hints": [
+        "Mark each square when you discover it so that neighboring paths cannot schedule it twice."
+      ],
+      "code": "function solve(grid) {\n    if (!grid.length || grid[0][0] !== 1) return 0;\n    const stack = [[0, 0]];\n    const seen = new Set([\"0,0\"]);\n    while (stack.length) {\n        const [r, c] = stack.pop();\n        for (const [dr, dc] of [[-1,0], [0,1], [1,0], [0,-1]]) {\n            const a = r + dr, b = c + dc;\n            const key = a + \",\" + b;\n            if (grid[a]?.[b] === 1 && !seen.has(key)) {\n                seen.add(key);\n                stack.push([a, b]);\n            }\n        }\n    }\n    return seen.size;\n}",
+      "pythonCode": "def solve(grid):\n    if not grid or not grid[0] or grid[0][0] != 1:\n        return 0\n    stack = [(0, 0)]\n    seen = {(0, 0)}\n    while stack:\n        r, c = stack.pop()\n        for dr, dc in [(-1, 0), (0, 1), (1, 0), (0, -1)]:\n            a, b = r + dr, c + dc\n            if 0 <= a < len(grid) and 0 <= b < len(grid[0]) and grid[a][b] == 1 and (a, b) not in seen:\n                seen.add((a, b))\n                stack.append((a, b))\n    return len(seen)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Count one connected patch from its seed\n    Return zero if the seed is missing or water.\n    Mark the seed as seen and put it on a worklist.\n    While the worklist contains land:\n        Take one square and inspect its four neighbors.\n        Mark and enqueue each unseen land neighbor inside the grid.\n    Return how many squares were seen.",
+        "python": "FUNCTION Count one connected patch from its seed\n    Return zero if the seed is missing or water.\n    Mark the seed as seen and put it on a worklist.\n    While the worklist contains land:\n        Take one square and inspect its four neighbors.\n        Mark and enqueue each unseen land neighbor inside the grid.\n    Return how many squares were seen."
+      },
+      "walkthrough": "1. Start at [0,0]. Its right neighbor [0,1] is land.\n2. From [0,1] discover [1,1]. The other neighbors are water, outside or visited.\n3. No new square is reachable. The patch contains 3 squares.",
+      "pythonWalkthrough": "1. Start at [0,0]. Its right neighbor [0,1] is land.\n2. From [0,1] discover [1,1]. The other neighbors are water, outside or visited.\n3. No new square is reachable. The patch contains 3 squares.",
+      "explanation": "The search crosses only shared edges between land squares. Any reachable square has a path through already reachable neighbors and will eventually be discovered.",
+      "timeComplexity": "O(R × C)",
+      "spaceComplexity": "O(R × C)",
+      "variables": {
+        "R": "number of rows",
+        "C": "number of columns"
+      },
+      "example": "grid = [[1, 1, 0], [0, 1, 0]]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "want": 5
+    }
+  ]
+}

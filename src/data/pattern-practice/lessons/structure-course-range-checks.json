@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given an integer list nums and valid inclusive intervals [left,right], return one sum per interval. Build the prefix table from the supplied readings.\n\n**Examples**\n\n```text\nnums = [3, -2, 5]\nranges = [[1, 2], [0, 0]]\nOutput = [3, 3]\n```\n\n```text\nnums = []\nranges = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Answer interval totals from the original readings",
+      "intuition": "A boundary table records what came before each position, including the boundary after the final reading.",
+      "hints": [
+        "Which boundary includes the rightmost requested reading?"
+      ],
+      "approach": "Create the prefix totals once, then use two boundary lookups per query.",
+      "explanation": "The common part before the range cancels, including when some readings are negative.",
+      "code": "function solve(nums, ranges) {\n    const prefix = [0];\n    for (const v of nums) prefix.push(prefix[prefix.length - 1] + v);\n    return ranges.map(([left, right]) => prefix[right + 1] - prefix[left]);\n}",
+      "pythonCode": "def solve(nums, ranges):\n    prefix = [0]\n    for value in nums:\n        prefix.append(prefix[-1] + value)\n    return [prefix[right + 1] - prefix[left] for left, right in ranges]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION answer interval totals from the original readings\n    Save zero before any reading\n    Scan the readings, saving the total after each one\n    For each inclusive interval:\n        Start with the total just past its right end\n        Remove the total before its left end\n    Return all interval totals",
+        "python": "FUNCTION answer interval totals from the original readings\n    Save zero before any reading\n    Scan the readings, saving the total after each one\n    For each inclusive interval:\n        Start with the total just past its right end\n        Remove the total before its left end\n    Return all interval totals"
+      },
+      "walkthrough": "For [3,−2,5], store [0,3,1,6]. For [1,2], remove 3 from 6 to get 3. For [0,0], remove 0 from 3 to get 3. Return [3,3].",
+      "pythonWalkthrough": "For [3,−2,5], store [0,3,1,6]. For [1,2], remove 3 from 6 to get 3. For [0,0], remove 0 from 3 to get 3. Return [3,3].",
+      "timeComplexity": "O(N + Q)",
+      "spaceComplexity": "O(N + Q)",
+      "variables": {
+        "N": "number of readings",
+        "Q": "number of range sums returned"
+      },
+      "example": "nums = [3, -2, 5]\nranges = [[1, 2], [0, 0]]\nOutput = [3, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          -2,
+          5
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "want": [
+        3,
+        3
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": []
+    }
+  ]
+}

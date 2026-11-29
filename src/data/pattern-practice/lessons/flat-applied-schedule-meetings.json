@@ -1,0 +1,93 @@
+{
+  "descriptionMarkdown": "Each request [start, end) needs one room for its entire positive duration. Meetings may touch. Return the maximum number a single room can host.\n\n**Examples**\n\n```text\nmeetings = [[1, 5], [2, 4], [1, 2]]\nOutput = 2\n```\n\n```text\nmeetings = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Keep the largest compatible meeting schedule",
+      "intuition": "A compatible request that finishes first leaves at least as much time for later requests.",
+      "approach": "Order requests by finishing time. Starting with a free room, inspect each request. If the room is free when it starts, accept it and reserve the room until its finish. Return the number accepted.",
+      "hints": [
+        "A compatible request that finishes first leaves at least as much time for later requests."
+      ],
+      "code": "function solve(meetings) {\n    const sorted = [...meetings].sort((a, b) => a[1] - b[1]);\n    let free = -Infinity;\n    let count = 0;\n    for (const [start, end] of sorted) {\n        if (start >= free) {\n            count++;\n            free = end;\n        }\n    }\n    return count;\n}",
+      "pythonCode": "def solve(meetings):\n    free = float(\"-inf\")\n    count = 0\n    for start, end in sorted(meetings, key=lambda meeting: meeting[1]):\n        if start >= free:\n            count += 1\n            free = end\n    return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Keep the largest compatible meeting schedule\n    Order requests by finishing time.\n    Starting with a free room, inspect each request.\n        If the room is free when it starts, accept it and reserve the room until its finish.\n    Return the number accepted.",
+        "python": "FUNCTION Keep the largest compatible meeting schedule\n    Order requests by finishing time.\n    Starting with a free room, inspect each request.\n        If the room is free when it starts, accept it and reserve the room until its finish.\n    Return the number accepted."
+      },
+      "walkthrough": "1. In finish order the requests are [1,2], [2,4], [1,5].\n2. Accept [1,2]. Its room is free at 2, so accept [2,4].\n3. The long meeting begins before 4. Skip it and return 2.",
+      "pythonWalkthrough": "1. In finish order the requests are [1,2], [2,4], [1,5].\n2. Accept [1,2]. Its room is free at 2, so accept [2,4].\n3. The long meeting begins before 4. Skip it and return 2.",
+      "explanation": "Exchange the first scheduled meeting for the earliest finisher. All later meetings in that schedule still fit. Repeat after every acceptance.",
+      "timeComplexity": "O(N log N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of requests"
+      },
+      "example": "meetings = [[1, 5], [2, 4], [1, 2]]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            6
+          ]
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "want": 2
+    }
+  ]
+}

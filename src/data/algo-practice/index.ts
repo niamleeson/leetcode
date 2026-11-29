@@ -24,6 +24,7 @@ export interface Track {
   chapters: Chapter[];
 }
 
+export const courseHome = '/neetcode-algo-practice';
 export const tracks: TrackSummary[] = directory;
 const trackFiles = import.meta.glob<{ default: Track }>('./tracks/*.json');
 
@@ -34,7 +35,7 @@ export async function loadTrack(slug: string) {
 }
 
 export function stepUrl(topic: string, step: LessonStep) {
-  return step.problemId ? '/problem/' + step.problemId + '?algo=' + topic : '/algo-practice/' + topic + '/' + step.slug;
+  return step.problemId ? '/problem/' + step.problemId + '?algo=' + topic : courseHome + '/' + topic + '/' + step.slug;
 }
 
 export function locateStep(course: Track, topic: string, key: string | number) {
@@ -46,7 +47,7 @@ export function locateStep(course: Track, topic: string, key: string | number) {
   const link = (step?: LessonStep) => step && { title: step.title, url: stepUrl(topic, step) };
   return {
     step: steps[index], chapter: course.chapters[chapterIndex].title,
-    backUrl: '/algo-practice/' + topic + '?chapter=' + (chapterIndex + 1),
+    backUrl: courseHome + '/' + topic + '?chapter=' + (chapterIndex + 1),
     previous: link(steps[index - 1]), next: link(steps[index + 1]),
   };
 }

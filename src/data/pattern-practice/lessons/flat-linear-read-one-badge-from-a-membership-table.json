@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "An array of Boolean flags records which nonnegative badge IDs have been seen. Given a valid badge ID, return whether it has been seen.\n\n**Examples**\n\n```text\npresent = [false, true, false]\nbadge = 1\nOutput = true\n```\n\n```text\npresent = [false]\nbadge = 0\nOutput = false\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          false,
+          true,
+          false
+        ],
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          false
+        ],
+        0
+      ],
+      "want": false
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Read one badge from a membership table",
+      "intuition": "A badge serves directly as the address of its flag.",
+      "approach": "Read the flag stored at the requested badge ID. Return whether that flag marks the badge present.",
+      "hints": [
+        "What does a false flag tell you?"
+      ],
+      "code": "function solve(present, badge) {\n    return present[badge];\n}",
+      "pythonCode": "def solve(present, badge):\n    return present[badge]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read one badge from a membership table\n    Read the flag stored at the requested badge ID\n    Return whether that flag marks the badge present",
+        "python": "FUNCTION read one badge from a membership table\n    Read the flag stored at the requested badge ID\n    Return whether that flag marks the badge present"
+      },
+      "walkthrough": "1. For flags [false,true,false] read badge 1.\n2. Its flag is true, so that badge is present.",
+      "pythonWalkthrough": "1. For flags [false,true,false] read badge 1.\n2. Its flag is true, so that badge is present.",
+      "explanation": "A flag belongs to one fixed ID. Neighboring flags describe other badges.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "present = [false, true, false]\nbadge = 1\nOutput = true"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A binary tree is either null or [value, left subtree, right subtree]. Return root-left-right preorder labels using an explicit stack.\n\n**Examples**\n\n```text\ntree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = [4, 2, 3, 7]\n```\n\n```text\ntree = null\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Visit left branches using a work stack",
+      "intuition": "A stack gives you the most recently added child first.",
+      "approach": "Pop one node, record it, and schedule its children in reverse visit order.",
+      "hints": [
+        "Which child should be pushed last to visit it next?"
+      ],
+      "code": "function solve(tree) {\n    const order = [];\n    const pending = tree === null ? [] : [tree];\n    while (pending.length) {\n        const [value, left, right] = pending.pop();\n        order.push(value);\n        if (right !== null) pending.push(right);\n        if (left !== null) pending.push(left);\n    }\n    return order;\n}",
+      "pythonCode": "def solve(tree):\n    order = []\n    pending = [] if tree is None else [tree]\n    while pending:\n        value, left, right = pending.pop()\n        order.append(value)\n        if right is not None:\n            pending.append(right)\n        if left is not None:\n            pending.append(left)\n    return order",
+      "englishPseudocode": {
+        "javascript": "FUNCTION visit left branches using a work stack\n    Put the root on the stack when present\n    While work remains:\n        Record the most recently scheduled node\n        Schedule its right child first, then its left child\n    Return all recorded labels",
+        "python": "FUNCTION visit left branches using a work stack\n    Put the root on the stack when present\n    While work remains:\n        Record the most recently scheduled node\n        Schedule its right child first, then its left child\n    Return all recorded labels"
+      },
+      "walkthrough": "Pop 4, record it, and push 7 then 2. Pop 2 and push 3. Pop 3, then 7. The list is [4, 2, 3, 7].",
+      "pythonWalkthrough": "Pop 4, record it, and push 7 then 2. Pop 2 and push 3. Pop 3, then 7. The list is [4, 2, 3, 7].",
+      "explanation": "When both children exist, the left subtree is completely processed before the right subtree becomes the top of the stack.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N + H)",
+      "variables": {
+        "N": "number of nodes",
+        "H": "number of nodes on the longest root-to-leaf path"
+      },
+      "example": "tree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = [4, 2, 3, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          [
+            2,
+            null,
+            [
+              3,
+              null,
+              null
+            ]
+          ],
+          [
+            7,
+            null,
+            null
+          ]
+        ]
+      ],
+      "want": [
+        4,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "want": []
+    }
+  ]
+}

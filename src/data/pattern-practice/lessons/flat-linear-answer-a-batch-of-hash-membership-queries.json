@@ -1,0 +1,76 @@
+{
+  "descriptionMarkdown": "Each nonnegative stored key is in the bucket selected by its remainder modulo the positive bucket count. Given nonnegative query keys, return one Boolean per query indicating presence.\n\n**Examples**\n\n```text\nbuckets = [[0, 4], [1]]\nqueries = [4, 2, 1]\nOutput = [true, false, true]\n```\n\n```text\nbuckets = [[]]\nqueries = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Answer a batch of hash membership queries",
+      "intuition": "A collision only requires searching the chosen bucket.",
+      "approach": "For each query key. Return the answers in query order.",
+      "hints": [
+        "May you mark a key as present just because its bucket is nonempty?"
+      ],
+      "code": "function solve(buckets, queries) {\n    return queries.map(key => buckets[key % buckets.length].includes(key));\n}",
+      "pythonCode": "def solve(buckets, queries):\n    return [key in buckets[key % len(buckets)] for key in queries]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION answer a batch of hash membership queries\n    For each query key:\n        Locate its bucket by remainder\n        Report whether that exact key occurs in the bucket\n    Return the answers in query order",
+        "python": "FUNCTION answer a batch of hash membership queries\n    For each query key:\n        Locate its bucket by remainder\n        Report whether that exact key occurs in the bucket\n    Return the answers in query order"
+      },
+      "walkthrough": "1. Buckets are [[0, 4], [1]]. Key 4 maps to bucket 0 and is present.\n2. Key 2 maps to bucket 0 but its contents are only 0 and 4. Key 1 is present in bucket 1.\n3. Return [true, false, true].",
+      "pythonWalkthrough": "1. Buckets are [[0, 4], [1]]. Key 4 maps to bucket 0 and is present.\n2. Key 2 maps to bucket 0 but its contents are only 0 and 4. Key 1 is present in bucket 1.\n3. Return [true, false, true].",
+      "explanation": "One bucket can support several keys; its full contents decide membership.",
+      "timeComplexity": "O(Q (B + 1))",
+      "spaceComplexity": "O(Q)",
+      "variables": {
+        "Q": "number of queries and output answers",
+        "B": "largest bucket size"
+      },
+      "example": "buckets = [[0, 4], [1]]\nqueries = [4, 2, 1]\nOutput = [true, false, true]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "want": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "args": [
+        [
+          []
+        ],
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          []
+        ],
+        [
+          3
+        ]
+      ],
+      "want": [
+        false
+      ]
+    }
+  ]
+}

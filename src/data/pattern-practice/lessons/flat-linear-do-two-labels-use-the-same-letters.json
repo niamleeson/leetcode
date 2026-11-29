@@ -1,0 +1,45 @@
+{
+  "descriptionMarkdown": "Return whether two lowercase ASCII labels use exactly the same letter counts, in any order.\n\n**Examples**\n\n```text\nleft = \"aba\"\nright = \"baa\"\nOutput = true\n```\n\n```text\nleft = \"aab\"\nright = \"abb\"\nOutput = false\n```",
+  "cases": [
+    {
+      "args": [
+        "aba",
+        "baa"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "aab",
+        "abb"
+      ],
+      "want": false
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Do two labels use the same letters",
+      "intuition": "Each letter can be paired against one unused copy from the other label.",
+      "approach": "If the lengths differ, report failure. Count every letter in the first label. For each letter in the second. Report success after all letters pair.",
+      "hints": [
+        "May two labels of different lengths use exactly the same counts?"
+      ],
+      "code": "function solve(left, right) {\n    if ((left.length !== right.length)) {\n        return false;\n    }\n    let counts = new Map();\n    for (const letter of left) {\n        counts.set(letter, ((counts.get(letter) ?? 0) + 1));\n    }\n    for (const letter of right) {\n        if (((counts.get(letter) ?? 0) === 0)) {\n            return false;\n        }\n        counts.set(letter, ((counts.get(letter) ?? 0) - 1));\n    }\n    return true;\n}",
+      "pythonCode": "def solve(left, right):\n    if len(left) != len(right):\n        return False\n    counts = {}\n    for letter in left:\n        counts[letter] = counts.get(letter, 0) + 1\n    for letter in right:\n        if counts.get(letter, 0) == 0:\n            return False\n        counts[letter] = counts.get(letter, 0) - 1\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION do two labels use the same letters\n    If the lengths differ, report failure\n    Count every letter in the first label\n    For each letter in the second:\n        If no unused copy is available, report failure\n        Use up one copy\n    Report success after all letters pair",
+        "python": "FUNCTION do two labels use the same letters\n    If the lengths differ, report failure\n    Count every letter in the first label\n    For each letter in the second:\n        If no unused copy is available, report failure\n        Use up one copy\n    Report success after all letters pair"
+      },
+      "walkthrough": "1. Compare aba with baa. Counting aba leaves two a and one b.\n2. Use one b, then one a, then the last a. Every letter pairs.\n3. Return true.",
+      "pythonWalkthrough": "1. Compare aba with baa. Counting aba leaves two a and one b.\n2. Use one b, then one a, then the last a. Every letter pairs.\n3. Return true.",
+      "explanation": "Equal lengths and a successful match for every occurrence guarantee that no unused letter remains.",
+      "timeComplexity": "O(N + M)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "length of the first label",
+        "M": "length of the second label; at most 26 counters are needed"
+      },
+      "example": "left = \"aba\"\nright = \"baa\"\nOutput = true"
+    }
+  ]
+}

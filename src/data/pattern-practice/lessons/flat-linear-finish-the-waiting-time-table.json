@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "For each daily temperature return how many days until the first strictly warmer day. Use zero when no later day qualifies.\n\n**Examples**\n\n```text\ntemps = [5, 3, 4, 6]\nOutput = [3, 1, 1, 0]\n```\n\n```text\ntemps = [5, 5]\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Finish the waiting-time table",
+      "intuition": "Only unresolved days need to wait on the stack. A strictly warmer arrival closes every cooler day currently on top.",
+      "approach": "Start with zero waits and an empty stack of day indices. For each arriving day. Return the waits.",
+      "hints": [
+        "Can an equal temperature resolve a waiting day?"
+      ],
+      "code": "function solve(temps) {\n    const waits = Array(temps.length).fill(0);\n    const pending = [];\n    for (let day = 0; day < temps.length; day++) {\n        while (pending.length && temps[pending.at(-1)] < temps[day]) {\n            const earlier = pending.pop();\n            waits[earlier] = day - earlier;\n        }\n        pending.push(day);\n    }\n    return waits;\n}",
+      "pythonCode": "def solve(temps):\n    waits = [0] * len(temps)\n    pending = []\n    for day in range(len(temps)):\n        while len(pending) > 0 and temps[pending[-1]] < temps[day]:\n            earlier = pending.pop()\n            waits[earlier] = day - earlier\n        pending.append(day)\n    return waits",
+      "englishPseudocode": {
+        "javascript": "FUNCTION finish the waiting-time table\n    Start with zero waits and an empty stack of day indices\n    For each arriving day:\n        While it is warmer than the day on top, pop that day and write the distance\n        Push the arriving day to await its own answer\n    Return the waits",
+        "python": "FUNCTION finish the waiting-time table\n    Start with zero waits and an empty stack of day indices\n    For each arriving day:\n        While it is warmer than the day on top, pop that day and write the distance\n        Push the arriving day to await its own answer\n    Return the waits"
+      },
+      "walkthrough": "1. In [5,3,4,6], days 0 and 1 wait. Day 2 at 4 resolves day 1 with a wait of 1.\n2. Day 3 at 6 resolves day 2 after 1 day and day 0 after 3 days.\n3. Day 3 has no later reading. Return [3,1,1,0].",
+      "pythonWalkthrough": "1. In [5,3,4,6], days 0 and 1 wait. Day 2 at 4 resolves day 1 with a wait of 1.\n2. Day 3 at 6 resolves day 2 after 1 day and day 0 after 3 days.\n3. Day 3 has no later reading. Return [3,1,1,0].",
+      "explanation": "A waiting day is popped by the first strictly higher temperature because it remains available until that comparison succeeds.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of days, including the stack and result"
+      },
+      "example": "temps = [5, 3, 4, 6]\nOutput = [3, 1, 1, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          3,
+          4,
+          6
+        ]
+      ],
+      "want": [
+        3,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          5
+        ]
+      ],
+      "want": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

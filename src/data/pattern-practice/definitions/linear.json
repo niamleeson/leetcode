@@ -16,6 +16,10 @@
         "title": "Membership and key lookup",
         "lessons": [
           {
+            "source": "flat-linear-read-one-badge-from-a-membership-table",
+            "title": "Read one badge from a membership table"
+          },
+          {
             "source": "arrays-hashing--mark-one-integer-as-present",
             "title": "Mark one integer as present"
           },
@@ -26,6 +30,10 @@
           {
             "source": "arrays-hashing--find-the-earlier-partner",
             "title": "Find the earlier partner"
+          },
+          {
+            "source": "flat-linear-find-both-ticket-positions-for-an-exact-fare",
+            "title": "Find both ticket positions for an exact fare"
           }
         ],
         "tags": [
@@ -39,6 +47,10 @@
         "slug": "count-occurrences",
         "title": "Count occurrences",
         "lessons": [
+          {
+            "source": "flat-linear-add-one-sighting-to-its-letter-tally",
+            "title": "Add one sighting to its letter tally"
+          },
           {
             "source": "arrays-hashing--count-three-letter-frequencies",
             "title": "Count three letter frequencies"
@@ -75,6 +87,14 @@
           {
             "source": "arrays-hashing--count-matching-earlier-totals",
             "title": "Count matching earlier totals"
+          },
+          {
+            "source": "arrays-hashing--count-a-zero-sum-ending-before-saving-its-prefix",
+            "title": "Count a zero-sum ending before saving its prefix"
+          },
+          {
+            "source": "flat-linear-count-whole-stretches-with-a-given-total",
+            "title": "Count whole stretches with a given total"
           }
         ],
         "tags": [
@@ -100,6 +120,10 @@
           {
             "source": "heap-priority-queue--check-a-route-from-its-stop-changes",
             "title": "Check a route from its stop changes"
+          },
+          {
+            "source": "flat-linear-count-riders-along-an-entire-route",
+            "title": "Count riders along an entire route"
           }
         ],
         "terms": [
@@ -110,6 +134,10 @@
         "slug": "build-key-indexed-storage",
         "title": "Build key-indexed storage",
         "lessons": [
+          {
+            "source": "flat-linear-read-one-badge-from-a-membership-table",
+            "title": "Read one badge from a membership table"
+          },
           {
             "source": "arrays-hashing--mark-one-integer-as-present",
             "title": "Mark one integer as present"
@@ -125,6 +153,14 @@
           {
             "source": "arrays-hashing--search-one-collision-bucket",
             "title": "Search one collision bucket"
+          },
+          {
+            "source": "flat-linear-insert-into-the-correct-hash-bucket",
+            "title": "Insert into the correct hash bucket"
+          },
+          {
+            "source": "flat-linear-answer-a-batch-of-hash-membership-queries",
+            "title": "Answer a batch of hash membership queries"
           }
         ],
         "terms": [
@@ -142,6 +178,10 @@
           {
             "source": "linear-keep-a-majority-candidate-after-cancellations",
             "title": "Keep a majority candidate after cancellations"
+          },
+          {
+            "source": "arrays-hashing--verify-a-surviving-majority-candidate",
+            "title": "Verify a surviving majority candidate"
           }
         ],
         "tags": [
@@ -207,6 +247,10 @@
             "title": "Write the next keeper"
           },
           {
+            "source": "flat-linear-deliver-one-value-to-its-named-slot",
+            "title": "Deliver one value to its named slot"
+          },
+          {
             "source": "intervals--give-each-request-a-return-address",
             "title": "Give each request a return address"
           },
@@ -230,6 +274,10 @@
           {
             "source": "linear-measure-one-run-of-equal-readings",
             "title": "Measure one run of equal readings"
+          },
+          {
+            "source": "flat-linear-pack-consecutive-equal-readings",
+            "title": "Pack consecutive equal readings"
           },
           {
             "source": "linear-expand-a-list-of-reading-runs",
@@ -266,8 +314,16 @@
         "title": "Count and compare letters",
         "lessons": [
           {
+            "source": "flat-linear-add-one-sighting-to-its-letter-tally",
+            "title": "Add one sighting to its letter tally"
+          },
+          {
             "source": "arrays-hashing--count-three-letter-frequencies",
             "title": "Count three letter frequencies"
+          },
+          {
+            "source": "flat-linear-do-two-labels-use-the-same-letters",
+            "title": "Do two labels use the same letters"
           },
           {
             "source": "sliding-window--shift-a-two-letter-frequency-window",
@@ -276,6 +332,14 @@
           {
             "source": "sliding-window--update-one-exactly-matched-count",
             "title": "Update one exactly matched count"
+          },
+          {
+            "source": "flat-linear-find-all-starts-with-the-same-two-letter-counts",
+            "title": "Find all starts with the same two-letter counts"
+          },
+          {
+            "source": "flat-linear-find-every-matching-window-over-a-three-letter-alphabet",
+            "title": "Find every matching window over a three-letter alphabet"
           }
         ],
         "terms": [
@@ -287,6 +351,10 @@
         "title": "Grow or test a palindrome",
         "lessons": [
           {
+            "source": "flat-linear-do-the-outer-letters-match",
+            "title": "Do the outer letters match?"
+          },
+          {
             "source": "dp-142",
             "title": "Check a one-letter or two-letter range"
           },
@@ -297,20 +365,27 @@
           {
             "source": "two-pointers--test-a-remaining-mirror-range",
             "title": "Test a remaining mirror range"
+          },
+          {
+            "source": "flat-linear-grow-a-palindrome-from-one-chosen-center",
+            "title": "Grow a palindrome from one chosen center"
           }
         ],
         "tags": [
-          "manacher",
-          "palindromic-tree"
+          "manacher"
         ],
         "terms": [
-          "\\bpalindrom(?:e|ic)\\b"
+          "\\b(?:check|test|determine|checking|testing) (?:if |whether )?(?:a |the |each )?(?:substring|word|string|range).{0,35}(?:is |forms? )(?:a )?palindrome\\b|\\bexpand(?:ing)? (?:outward |around |from )?(?:the |each |a )?cent(?:er|re)|\\bpalindrome check"
         ]
       },
       {
         "slug": "compare-string-prefixes",
         "title": "Compare string prefixes",
         "lessons": [
+          {
+            "source": "flat-linear-do-two-aligned-letters-disagree",
+            "title": "Do two aligned letters disagree"
+          },
           {
             "source": "arrays-hashing--compare-one-prefix-column",
             "title": "Compare one prefix column"
@@ -326,8 +401,12 @@
       },
       {
         "slug": "match-a-substring",
-        "title": "Match a substring",
+        "title": "Compare a label at candidate substring starts",
         "lessons": [
+          {
+            "source": "flat-linear-do-two-aligned-letters-disagree",
+            "title": "Do two aligned letters disagree"
+          },
           {
             "source": "linear-match-a-label-at-one-position",
             "title": "Match a label at one position"
@@ -337,14 +416,13 @@
             "title": "Find every matching label start"
           }
         ],
-        "tags": [
-          "string-matching",
-          "boyer-moore-string-search-algorithm",
-          "aho-corasick-algorithm"
-        ],
+        "tags": [],
         "terms": [
-          "\\bsubstring match(?:es|ing)?\\b"
-        ]
+          "\\bnaive (?:pattern|string|substring) match|\\b(?:test|check|try|verify)(?:ing)? (?:each|every) (?:possible |candidate )?(?:substring|start(?:ing)? (?:position|index))\\b"
+        ],
+        "codeTerms": {
+          "python": "\\.startswith\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)|\\b(?:text|haystack|s)\\[i\\s*:\\s*i\\s*\\+\\s*(?:len\\(\\w+\\)|m)\\]\\s*=="
+        }
       },
       {
         "slug": "reuse-a-prefix-after-a-mismatch",
@@ -361,6 +439,14 @@
           {
             "source": "linear-extend-one-prefix-table-entry",
             "title": "Extend one prefix table entry"
+          },
+          {
+            "source": "flat-linear-build-every-reusable-prefix-length",
+            "title": "Build every reusable prefix length"
+          },
+          {
+            "source": "flat-linear-find-a-label-using-its-prefix-table",
+            "title": "Find a label using its prefix table"
           }
         ],
         "tags": [
@@ -385,6 +471,10 @@
           {
             "source": "linear-carry-one-z-match-into-the-next-position",
             "title": "Carry one Z match into the next position"
+          },
+          {
+            "source": "flat-linear-build-a-whole-z-match-table",
+            "title": "Build a whole Z match table"
           }
         ],
         "tags": [
@@ -405,6 +495,10 @@
           {
             "source": "linear-roll-a-two-digit-fingerprint",
             "title": "Roll a two-digit fingerprint"
+          },
+          {
+            "source": "flat-linear-find-every-matching-two-digit-code-with-a-rolling-remainder",
+            "title": "Find every matching two-digit code with a rolling remainder"
           }
         ],
         "tags": [
@@ -416,7 +510,7 @@
       },
       {
         "slug": "index-substring-starts-with-suffixes",
-        "title": "Index substring starts with suffixes",
+        "title": "Sort suffix starts and compare their prefixes",
         "lessons": [
           {
             "source": "linear-list-the-suffixes-of-a-label",
@@ -425,15 +519,21 @@
           {
             "source": "linear-order-suffix-starting-positions",
             "title": "Order suffix starting positions"
+          },
+          {
+            "source": "flat-linear-measure-the-common-beginning-of-two-suffixes",
+            "title": "Measure the common beginning of two suffixes"
+          },
+          {
+            "source": "flat-linear-find-the-shortest-unique-prefix-among-sorted-suffixes",
+            "title": "Find the shortest unique prefix among sorted suffixes"
           }
         ],
         "tags": [
-          "suffix-array",
-          "suffix-tree",
-          "suffix-automaton"
+          "suffix-array"
         ],
         "terms": [
-          "\\bsuffix array\\b"
+          "\\b(?:lexicographic(?:al)?(?:ly)?(?: sorted)?|sorted) (?:order of (?:the )?)?suffix(?:es| array)|\\bsort(?:ed|ing)? (?:all |the )?suffix(?:es| starting positions)\\b|\\bsuffix array.{0,60}\\b(?:lexicographic|rank doubling|kasai)"
         ]
       },
       {
@@ -459,6 +559,10 @@
           {
             "source": "dp-119",
             "title": "Choose what to skip"
+          },
+          {
+            "source": "dp-120",
+            "title": "Longest common subsequence"
           }
         ],
         "tags": [
@@ -483,6 +587,14 @@
           {
             "source": "dp-135",
             "title": "Try every legal first word"
+          },
+          {
+            "source": "structure-cache-hit",
+            "title": "Look up one previously solved question"
+          },
+          {
+            "source": "dp-136",
+            "title": "Word Break"
           }
         ],
         "terms": [
@@ -557,6 +669,10 @@
         ],
         "lessons": [
           {
+            "source": "flat-linear-do-two-aligned-letters-disagree",
+            "title": "Do two aligned letters disagree"
+          },
+          {
             "source": "linear-count-mismatched-letter-positions",
             "title": "Count mismatched letter positions"
           },
@@ -581,8 +697,16 @@
         "title": "Walk inward from both ends",
         "lessons": [
           {
+            "source": "flat-linear-read-both-ends-of-a-marked-row",
+            "title": "Read both ends of a marked row"
+          },
+          {
             "source": "two-pointers--swap-the-two-ends",
             "title": "Swap the two ends"
+          },
+          {
+            "source": "flat-linear-list-the-mirrored-slot-pairs",
+            "title": "List the mirrored slot pairs"
           },
           {
             "source": "two-pointers--reverse-a-marked-interval",
@@ -606,6 +730,10 @@
             "title": "Move one sorted pair pointer"
           },
           {
+            "source": "flat-linear-does-a-sorted-row-contain-the-exact-fare",
+            "title": "Does a sorted row contain the exact fare?"
+          },
+          {
             "source": "two-pointers--move-past-a-pair-already-reported",
             "title": "Move past a pair already reported"
           },
@@ -615,7 +743,7 @@
           }
         ],
         "terms": [
-          "\\b(?:sorted (?:two.sum|pair)|two.sum on (?:a |the )?sorted|sorted array.{0,60}pair|pair sum|sum is (?:too (?:small|large)|less than the target))"
+          "\\b(?:sorted (?:two.sum|pair)|two.sum on (?:a |the )?sorted|sorted array.{0,60}pair|sum is (?:too (?:small|large)|less than the target))"
         ]
       },
       {
@@ -623,12 +751,12 @@
         "title": "Read and write at different speeds",
         "lessons": [
           {
-            "source": "linear-drop-the-zero-tickets",
-            "title": "Drop the zero tickets"
-          },
-          {
             "source": "arrays-hashing--write-the-next-keeper",
             "title": "Write the next keeper"
+          },
+          {
+            "source": "linear-drop-the-zero-tickets",
+            "title": "Drop the zero tickets"
           },
           {
             "source": "two-pointers--keep-one-copy-of-each-sorted-run",
@@ -662,6 +790,10 @@
           {
             "source": "two-pointers--write-one-merged-value-without-overwriting-input",
             "title": "Write one merged value without overwriting input"
+          },
+          {
+            "source": "flat-linear-merge-into-the-empty-slots-at-the-back",
+            "title": "Merge into the empty slots at the back"
           }
         ],
         "terms": [
@@ -712,6 +844,24 @@
         "terms": [
           "\\b(?:fast and slow|slow and fast|tortoise and hare|fast pointer|slow pointer)\\b"
         ]
+      },
+      {
+        "slug": "trim-boundary-runs",
+        "title": "Trim boundary runs before counting the interior",
+        "lessons": [
+          {
+            "source": "flat-extra-first-nonescaping",
+            "title": "Find where the leading escape run ends"
+          },
+          {
+            "source": "flat-extra-middle-boundaries",
+            "title": "Find the interval between the escape runs"
+          },
+          {
+            "source": "flat-extra-count-stopped",
+            "title": "Count the moving carts that eventually stop"
+          }
+        ]
       }
     ]
   },
@@ -731,8 +881,20 @@
             "title": "Mark the entries in one window"
           },
           {
+            "source": "flat-linear-name-every-legal-window-start",
+            "title": "Name every legal window start"
+          },
+          {
+            "source": "flat-linear-identify-the-item-entering-a-sliding-window",
+            "title": "Identify the item entering a sliding window"
+          },
+          {
             "source": "sliding-window--slide-a-window-sum-one-place",
             "title": "Slide a window sum one place"
+          },
+          {
+            "source": "flat-linear-return-the-total-of-every-fixed-window",
+            "title": "Return the total of every fixed window"
           },
           {
             "source": "linear-find-the-cheapest-plain-shift",
@@ -752,6 +914,10 @@
         "title": "Grow and shrink a variable-width window",
         "lessons": [
           {
+            "source": "flat-linear-add-one-sighting-to-its-letter-tally",
+            "title": "Add one sighting to its letter tally"
+          },
+          {
             "source": "arrays-hashing--count-three-letter-frequencies",
             "title": "Count three letter frequencies"
           },
@@ -770,6 +936,10 @@
           {
             "source": "sliding-window--shrink-a-qualifying-positive-sum",
             "title": "Shrink a qualifying positive sum"
+          },
+          {
+            "source": "flat-linear-find-the-shortest-qualifying-expense-streak",
+            "title": "Find the shortest qualifying expense streak"
           }
         ],
         "terms": [
@@ -781,8 +951,16 @@
         "title": "Maintain character counts while sliding",
         "lessons": [
           {
+            "source": "flat-linear-add-one-sighting-to-its-letter-tally",
+            "title": "Add one sighting to its letter tally"
+          },
+          {
             "source": "arrays-hashing--count-three-letter-frequencies",
             "title": "Count three letter frequencies"
+          },
+          {
+            "source": "flat-linear-do-two-labels-use-the-same-letters",
+            "title": "Do two labels use the same letters"
           },
           {
             "source": "sliding-window--shift-a-two-letter-frequency-window",
@@ -795,10 +973,14 @@
           {
             "source": "sliding-window--slide-the-exact-match-score-across-two-letters",
             "title": "Slide the exact-match score across two letters"
+          },
+          {
+            "source": "flat-linear-find-every-matching-window-over-a-three-letter-alphabet",
+            "title": "Find every matching window over a three-letter alphabet"
           }
         ],
         "terms": [
-          "\\b(?:character|letter) frequenc(?:y|ies)\\b|\\bfrequency (?:counter|map|table|array)\\b|\\bfrequency of (?:each|the) character"
+          "\\b(?:character|letter) frequenc(?:y|ies)\\b|\\bfrequency of (?:each|the) character|\\b(?:character|letter) (?:frequency |count )(?:counter|map|table|array)"
         ]
       },
       {
@@ -808,6 +990,10 @@
           {
             "title": "Mark the entries in one window",
             "source": "sliding-window--mark-the-entries-in-one-window"
+          },
+          {
+            "source": "flat-linear-read-the-maximum-in-each-window-by-hand",
+            "title": "Read the maximum in each window by hand"
           },
           {
             "source": "sliding-window--expire-a-maximum-candidate",
@@ -820,6 +1006,10 @@
           {
             "source": "sliding-window--update-both-ends-of-a-maximum-deque",
             "title": "Update both ends of a maximum deque"
+          },
+          {
+            "source": "flat-linear-report-maxima-with-a-queue-of-candidates",
+            "title": "Report maxima with a queue of candidates"
           }
         ],
         "tags": [
@@ -831,7 +1021,7 @@
       },
       {
         "slug": "find-a-window-by-binary-search",
-        "title": "Find a window by binary search",
+        "title": "Binary-search the start of a closest window",
         "lessons": [
           {
             "source": "binary-search--point-to-the-middle-slot",
@@ -856,10 +1046,15 @@
           {
             "source": "sliding-window--find-the-first-window-that-can-stay",
             "title": "Find the first window that can stay"
+          },
+          {
+            "source": "flat-linear-return-the-closest-sorted-window",
+            "title": "Return the closest sorted window"
           }
         ],
-        "tags": [
-          "binary-search"
+        "tags": [],
+        "terms": [
+          "\\bbinary search.{0,50}(?:left boundary|start(?:ing)? (?:position|index)) of (?:the |a )?(?:closest |best )?window\\b"
         ]
       }
     ]
@@ -878,6 +1073,10 @@
         "title": "Monotonic stack",
         "lessons": [
           {
+            "source": "flat-linear-read-the-top-card",
+            "title": "Read the top card"
+          },
+          {
             "source": "stack--write-a-wait-time-for-one-earlier-day",
             "title": "Write a wait time for one earlier day"
           },
@@ -886,8 +1085,16 @@
             "title": "Resolve the cooler days on top"
           },
           {
+            "source": "flat-linear-finish-the-waiting-time-table",
+            "title": "Finish the waiting-time table"
+          },
+          {
             "source": "stack--extend-a-price-span-by-one-block",
             "title": "Extend a price span by one block"
+          },
+          {
+            "source": "flat-linear-measure-every-price-span",
+            "title": "Measure every price span"
           }
         ],
         "tags": [
@@ -902,12 +1109,20 @@
         "title": "Match nested brackets",
         "lessons": [
           {
+            "source": "flat-linear-read-the-top-card",
+            "title": "Read the top card"
+          },
+          {
             "source": "stack--match-one-closing-bracket",
             "title": "Match one closing bracket"
           },
           {
             "source": "linear-check-a-nested-bracket-note",
             "title": "Check a nested bracket note"
+          },
+          {
+            "source": "flat-linear-locate-the-first-invalid-closing-mark",
+            "title": "Locate the first invalid closing mark"
           }
         ],
         "tags": [
@@ -922,6 +1137,14 @@
         "title": "Evaluate a stack of operands",
         "lessons": [
           {
+            "source": "flat-linear-read-the-top-card",
+            "title": "Read the top card"
+          },
+          {
+            "source": "flat-linear-read-the-operand-below-the-top",
+            "title": "Read the operand below the top"
+          },
+          {
             "source": "stack--undo-the-newest-score",
             "title": "Undo the newest score"
           },
@@ -932,6 +1155,14 @@
           {
             "source": "stack--apply-one-subtraction-token",
             "title": "Apply one subtraction token"
+          },
+          {
+            "source": "flat-linear-evaluate-an-addition-only-postfix-note",
+            "title": "Evaluate an addition-only postfix note"
+          },
+          {
+            "source": "flat-linear-evaluate-a-mixed-postfix-note",
+            "title": "Evaluate a mixed postfix note"
           }
         ],
         "terms": [
@@ -943,6 +1174,10 @@
         "title": "Keep unfinished work on a stack",
         "lessons": [
           {
+            "source": "flat-linear-read-the-top-card",
+            "title": "Read the top card"
+          },
+          {
             "source": "trees--read-the-children-of-one-node",
             "title": "Read the children of one node"
           },
@@ -953,19 +1188,25 @@
           {
             "source": "trees--schedule-children-for-left-first-visits",
             "title": "Schedule children for left-first visits"
+          },
+          {
+            "source": "flat-linear-visit-an-ordered-tree-using-an-explicit-stack",
+            "title": "Visit an ordered tree using an explicit stack"
           }
         ],
-        "tags": [
-          "depth-first-search"
-        ],
+        "tags": [],
         "terms": [
-          "\\bexplicit stack\\b|\\biterative (?:DFS|traversal)\\b"
+          "\\bexplicit stack\\b|\\biterative (?:DFS|(?:tree |graph )?traversal)\\b|\\bstack (?:for|to (?:simulate|perform)) (?:the )?(?:DFS|depth.first|preorder|postorder|inorder)\\b"
         ]
       },
       {
         "slug": "implement-a-queue-using-stacks",
         "title": "Implement a queue using stacks",
         "lessons": [
+          {
+            "source": "flat-linear-read-the-top-card",
+            "title": "Read the top card"
+          },
           {
             "source": "stack--undo-the-newest-score",
             "title": "Undo the newest score"
@@ -977,6 +1218,10 @@
           {
             "source": "stack--choose-when-a-queue-may-transfer-arrivals",
             "title": "Choose when a queue may transfer arrivals"
+          },
+          {
+            "source": "flat-linear-serve-first-arrivals-using-two-stacks",
+            "title": "Serve first arrivals using two stacks"
           }
         ],
         "terms": [
@@ -1012,13 +1257,20 @@
             "title": "Expand one BFS layer"
           },
           {
+            "source": "flat-linear-count-the-fewest-hops-from-the-first-stop",
+            "title": "Count the fewest hops from the first stop"
+          },
+          {
             "source": "graphs--spread-rot-for-exactly-one-minute",
             "title": "Spread rot for exactly one minute"
+          },
+          {
+            "source": "flat-linear-time-all-simultaneous-waves-along-a-row",
+            "title": "Time all simultaneous waves along a row"
           }
         ],
         "tags": [
-          "breadth-first-search",
-          "0-1-bfs"
+          "breadth-first-search"
         ]
       },
       {
@@ -1036,6 +1288,10 @@
           {
             "source": "linked-list--serve-the-next-waiting-customer",
             "title": "Serve the next waiting customer"
+          },
+          {
+            "source": "flat-linear-serve-two-complete-arrival-lines",
+            "title": "Serve two complete arrival lines"
           }
         ],
         "terms": [
@@ -1061,6 +1317,10 @@
           {
             "source": "linked-list--read-the-ends-after-reusing-a-queue-slot",
             "title": "Read the ends after reusing a queue slot"
+          },
+          {
+            "source": "flat-linear-serve-a-fixed-capacity-circular-line",
+            "title": "Serve a fixed-capacity circular line"
           }
         ],
         "terms": [
@@ -1076,6 +1336,10 @@
             "source": "sliding-window--mark-the-entries-in-one-window"
           },
           {
+            "source": "flat-linear-read-the-maximum-in-each-window-by-hand",
+            "title": "Read the maximum in each window by hand"
+          },
+          {
             "source": "sliding-window--expire-a-maximum-candidate",
             "title": "Expire a maximum candidate"
           },
@@ -1086,6 +1350,10 @@
           {
             "source": "sliding-window--update-both-ends-of-a-maximum-deque",
             "title": "Update both ends of a maximum deque"
+          },
+          {
+            "source": "flat-linear-report-maxima-with-a-queue-of-candidates",
+            "title": "Report maxima with a queue of candidates"
           }
         ],
         "tags": [
@@ -1142,6 +1410,10 @@
           {
             "source": "linked-list--reconnect-a-reversed-segment",
             "title": "Reconnect a reversed segment"
+          },
+          {
+            "source": "flat-linear-reverse-a-marked-chain-segment",
+            "title": "Reverse a marked chain segment"
           }
         ],
         "terms": [
@@ -1173,7 +1445,7 @@
           "floyds-cycle-finding-algorithm"
         ],
         "terms": [
-          "\\bcycle detection\\b|\\bdetect (?:a |the )?cycle\\b|\\bcycle entry\\b"
+          "\\b(?:Floyd|tortoise and hare|fast and slow|slow and fast)\\b"
         ]
       },
       {
@@ -1195,6 +1467,10 @@
           {
             "source": "linked-list--bypass-the-node-after-a-predecessor",
             "title": "Bypass the node after a predecessor"
+          },
+          {
+            "source": "flat-linear-delete-the-nth-live-node-from-the-end",
+            "title": "Delete the nth live node from the end"
           }
         ],
         "terms": [
@@ -1216,6 +1492,10 @@
           {
             "source": "linked-list--attach-a-node-beside-the-recent-sentinel",
             "title": "Attach a node beside the recent sentinel"
+          },
+          {
+            "source": "flat-linear-move-a-linked-cache-entry-to-the-front",
+            "title": "Move a linked cache entry to the front"
           },
           {
             "source": "linked-list--make-a-cache-key-most-recent",
@@ -1241,6 +1521,10 @@
           {
             "source": "linked-list--splice-the-first-winning-head",
             "title": "Splice the first winning head"
+          },
+          {
+            "source": "flat-linear-merge-two-complete-sorted-chains",
+            "title": "Merge two complete sorted chains"
           }
         ],
         "tags": [
@@ -1268,6 +1552,10 @@
           {
             "source": "linked-list--reconnect-a-reversed-segment",
             "title": "Reconnect a reversed segment"
+          },
+          {
+            "source": "flat-linear-reverse-a-marked-chain-segment",
+            "title": "Reverse a marked chain segment"
           }
         ]
       }
@@ -1324,12 +1612,20 @@
             "title": "Merge two short sorted rows"
           },
           {
+            "source": "flat-linear-double-the-sorted-run-width-until-the-row-is-sorted",
+            "title": "Double the sorted run width until the row is sorted"
+          },
+          {
             "source": "two-pointers--choose-the-next-value-from-the-back",
             "title": "Choose the next value from the back"
           },
           {
             "source": "two-pointers--write-one-merged-value-without-overwriting-input",
             "title": "Write one merged value without overwriting input"
+          },
+          {
+            "source": "flat-linear-merge-into-the-empty-slots-at-the-back",
+            "title": "Merge into the empty slots at the back"
           }
         ],
         "tags": [
@@ -1353,6 +1649,18 @@
             "title": "Rebuild sorted digits from bins"
           },
           {
+            "source": "flat-linear-sort-digits-by-counting-and-rebuilding",
+            "title": "Sort digits by counting and rebuilding"
+          },
+          {
+            "source": "flat-linear-add-one-sighting-to-its-letter-tally",
+            "title": "Add one sighting to its letter tally"
+          },
+          {
+            "source": "arrays-hashing--count-three-letter-frequencies",
+            "title": "Count three letter frequencies"
+          },
+          {
             "source": "arrays-hashing--collect-keys-in-a-frequency-bucket",
             "title": "Collect keys in a frequency bucket"
           }
@@ -1370,6 +1678,10 @@
         "title": "Partition around a pivot",
         "lessons": [
           {
+            "source": "flat-linear-classify-one-value-against-a-pivot",
+            "title": "Classify one value against a pivot"
+          },
+          {
             "source": "linear-place-values-around-a-pivot",
             "title": "Place values around a pivot"
           },
@@ -1380,6 +1692,10 @@
           {
             "source": "heap-priority-queue--choose-the-remaining-partition",
             "title": "Choose the remaining partition"
+          },
+          {
+            "source": "flat-linear-select-one-rank-by-repeated-partitioning",
+            "title": "Select one rank by repeated partitioning"
           }
         ],
         "tags": [
@@ -1392,11 +1708,15 @@
       },
       {
         "slug": "order-values-with-a-heap",
-        "title": "Order values with a heap",
+        "title": "Sort by repeatedly removing a heap maximum",
         "lessons": [
           {
             "source": "heap-priority-queue--read-the-smallest-heap-value",
             "title": "Read the smallest heap value"
+          },
+          {
+            "source": "flat-linear-read-the-largest-value-from-a-max-heap",
+            "title": "Read the largest value from a max heap"
           },
           {
             "source": "heap-priority-queue--find-a-heap-node-s-relatives",
@@ -1417,19 +1737,25 @@
           {
             "source": "arrays-hashing--seal-one-maximum-outside-the-active-heap",
             "title": "Seal one maximum outside the active heap"
+          },
+          {
+            "source": "flat-linear-sort-a-row-by-sealing-one-maximum-at-a-time",
+            "title": "Sort a row by sealing one maximum at a time"
           }
         ],
-        "tags": [
-          "heap-priority-queue"
-        ],
+        "tags": [],
         "terms": [
-          "\\bheap.?sort\\b"
+          "\\bheap[- ]?sort\\b"
         ]
       },
       {
         "slug": "settle-values-with-adjacent-swaps",
         "title": "Settle values with adjacent swaps",
         "lessons": [
+          {
+            "source": "flat-linear-order-one-neighboring-pair",
+            "title": "Order one neighboring pair"
+          },
           {
             "source": "linear-move-the-larger-neighbor-right",
             "title": "Move the larger neighbor right"
@@ -1502,12 +1828,16 @@
         ],
         "lessons": [
           {
+            "source": "linear-read-a-middle-ticket-after-sorting",
+            "title": "Read a middle ticket after sorting"
+          },
+          {
             "source": "heap-priority-queue--locate-a-descending-rank-in-ascending-order",
             "title": "Locate a descending rank in ascending order"
           },
           {
-            "source": "linear-read-a-middle-ticket-after-sorting",
-            "title": "Read a middle ticket after sorting"
+            "source": "flat-linear-read-a-requested-descending-rank-after-sorting",
+            "title": "Read a requested descending rank after sorting"
           }
         ]
       },
@@ -1522,9 +1852,27 @@
           {
             "source": "structure-stone-one-move",
             "title": "Decide if one stone move suffices"
+          },
+          {
+            "source": "flat-linear-find-the-fewest-and-most-three-stone-moves",
+            "title": "Find the fewest and most three-stone moves"
           }
         ],
         "terms": []
+      },
+      {
+        "slug": "count-pair-crossings",
+        "title": "Count binary inversions to price adjacent swaps",
+        "lessons": [
+          {
+            "source": "flat-extra-cross-next-zero",
+            "title": "Count the crossings made by one new zero"
+          },
+          {
+            "source": "flat-extra-all-zero-crossings",
+            "title": "Count every required neighboring swap"
+          }
+        ]
       }
     ]
   }

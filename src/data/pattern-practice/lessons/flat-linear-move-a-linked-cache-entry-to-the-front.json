@@ -1,0 +1,86 @@
+{
+  "descriptionMarkdown": "A doubly linked list has head sentinel 0 and a distinct tail sentinel. Every real node is present once. Move the given real node immediately after the head without changing other entries’ order. Return [prev, following], using -1 for absent links.\n\n**Examples**\n\n```text\nprev = [-1, 0, 1, 2]\nfollowing = [1, 2, 3, -1]\nnode = 2\nOutput = [[-1, 2, 0, 1], [2, 3, 1, -1]]\n```\n\n```text\nprev = [-1, 0, 1]\nfollowing = [1, 2, -1]\nnode = 1\nOutput = [[-1, 0, 1], [1, 2, -1]]\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          -1,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          -1
+        ],
+        2
+      ],
+      "want": [
+        [
+          -1,
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          -1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          -1
+        ],
+        1
+      ],
+      "want": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          -1
+        ]
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Move a linked cache entry to the front",
+      "intuition": "Detaching a node first opens up its old neighbors. Read the new front after detaching so an already-front node also works.",
+      "approach": "Find the accessed node’s two neighbors. Join those neighbors in both directions. Read the first node remaining after the head. Insert the accessed node between the head and that first node, updating both forward and backward links. Return both neighbor arrays.",
+      "hints": [
+        "What would happen if you saved the old first node before detaching and it was the accessed node itself?"
+      ],
+      "code": "function solve(prev, following, node) {\n    let left = prev[node];\n    let right = following[node];\n    following[left] = right;\n    prev[right] = left;\n    let first = following[0];\n    following[0] = node;\n    prev[node] = 0;\n    following[node] = first;\n    prev[first] = node;\n    return [prev, following];\n}",
+      "pythonCode": "def solve(prev, following, node):\n    left = prev[node]\n    right = following[node]\n    following[left] = right\n    prev[right] = left\n    first = following[0]\n    following[0] = node\n    prev[node] = 0\n    following[node] = first\n    prev[first] = node\n    return [prev, following]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION move a linked cache entry to the front\n    Find the accessed node’s two neighbors\n    Join those neighbors in both directions\n    Read the first node remaining after the head\n    Insert the accessed node between the head and that first node, updating both forward and backward links\n    Return both neighbor arrays",
+        "python": "FUNCTION move a linked cache entry to the front\n    Find the accessed node’s two neighbors\n    Join those neighbors in both directions\n    Read the first node remaining after the head\n    Insert the accessed node between the head and that first node, updating both forward and backward links\n    Return both neighbor arrays"
+      },
+      "walkthrough": "1. In 0 ↔ 1 ↔ 2 ↔ 3, move node 2 to the front. Join 1 and 3 in both directions.\n2. The remaining first node is 1. Link 0 to 2, then 2 to 1, in both directions.\n3. The new order is 0 ↔ 2 ↔ 1 ↔ 3. Return [[-1,2,0,1],[2,3,1,-1]].",
+      "pythonWalkthrough": "1. In 0 ↔ 1 ↔ 2 ↔ 3, move node 2 to the front. Join 1 and 3 in both directions.\n2. The remaining first node is 1. Link 0 to 2, then 2 to 1, in both directions.\n3. The new order is 0 ↔ 2 ↔ 1 ↔ 3. Return [[-1,2,0,1],[2,3,1,-1]].",
+      "explanation": "The two sentinels give every real node a neighbor on both sides, even when it was first or last.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "prev = [-1, 0, 1, 2]\nfollowing = [1, 2, 3, -1]\nnode = 2\nOutput = [[-1, 2, 0, 1], [2, 3, 1, -1]]"
+    }
+  ]
+}

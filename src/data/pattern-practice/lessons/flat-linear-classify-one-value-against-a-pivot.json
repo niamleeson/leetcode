@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Return \"lower\", \"equal\", or \"higher\" to name the group containing this integer relative to the pivot.\n\n**Examples**\n\n```text\nvalue = 4\npivot = 4\nOutput = \"equal\"\n```\n\n```text\nvalue = 2\npivot = 3\nOutput = \"lower\"\n```",
+  "cases": [
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": "equal"
+    },
+    {
+      "args": [
+        2,
+        3
+      ],
+      "want": "lower"
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Classify one value against a pivot",
+      "intuition": "Each value belongs to exactly one of three ordered groups.",
+      "approach": "If the value is smaller, choose the lower group. If it is larger, choose the higher group. Otherwise choose the equal group.",
+      "hints": [
+        "Where does a duplicate of the pivot belong?"
+      ],
+      "code": "function solve(value, pivot) {\n    if ((value < pivot)) {\n        return \"lower\";\n    }\n    if ((value > pivot)) {\n        return \"higher\";\n    }\n    return \"equal\";\n}",
+      "pythonCode": "def solve(value, pivot):\n    if value < pivot:\n        return \"lower\"\n    if value > pivot:\n        return \"higher\"\n    return \"equal\"",
+      "englishPseudocode": {
+        "javascript": "FUNCTION classify one value against a pivot\n    If the value is smaller, choose the lower group\n    If it is larger, choose the higher group\n    Otherwise choose the equal group",
+        "python": "FUNCTION classify one value against a pivot\n    If the value is smaller, choose the lower group\n    If it is larger, choose the higher group\n    Otherwise choose the equal group"
+      },
+      "walkthrough": "1. Compare 4 with pivot 4. It is neither smaller nor larger.\n2. Return equal.",
+      "pythonWalkthrough": "1. Compare 4 with pivot 4. It is neither smaller nor larger.\n2. Return equal.",
+      "explanation": "Keeping equality separate makes a whole group of duplicate values occupy consecutive ranks.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "value = 4\npivot = 4\nOutput = \"equal\""
+    }
+  ]
+}

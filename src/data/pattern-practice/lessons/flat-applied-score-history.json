@@ -1,0 +1,82 @@
+{
+  "descriptionMarkdown": "A numeric string records that integer score. C removes the most recent score and + records the sum of the two latest surviving scores. Commands always have enough scores available. Return the total of the surviving scores.\n\n**Examples**\n\n```text\ncommands = [\"2\", \"5\", \"+\", \"C\", \"-1\"]\nOutput = 6\n```\n\n```text\ncommands = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Replay a scorecard with undo and combine",
+      "intuition": "The top of the score stack holds exactly the history the next command may use.",
+      "approach": "Keep the surviving scores in recording order. For each command: On a cancellation remove the latest score. On a combination append the sum of the last two. Otherwise append the supplied number. Add the surviving scores and return their total.",
+      "hints": [
+        "The top of the score stack holds exactly the history the next command may use."
+      ],
+      "code": "function solve(commands) {\n    const scores = [];\n    for (const cmd of commands) {\n        if (cmd === \"C\") scores.pop();\n        else if (cmd === \"+\") scores.push(scores.at(-1) + scores.at(-2));\n        else scores.push(Number(cmd));\n    }\n    return scores.reduce((sum, score) => sum + score, 0);\n}",
+      "pythonCode": "def solve(commands):\n    scores = []\n    for cmd in commands:\n        if cmd == \"C\":\n            scores.pop()\n        elif cmd == \"+\":\n            scores.append(scores[-1] + scores[-2])\n        else:\n            scores.append(int(cmd))\n    return sum(scores)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Replay a scorecard with undo and combine\n    Keep the surviving scores in recording order.\n    For each command:\n        On a cancellation remove the latest score.\n        On a combination append the sum of the last two.\n        Otherwise append the supplied number.\n    Add the surviving scores and return their total.",
+        "python": "FUNCTION Replay a scorecard with undo and combine\n    Keep the surviving scores in recording order.\n    For each command:\n        On a cancellation remove the latest score.\n        On a combination append the sum of the last two.\n        Otherwise append the supplied number.\n    Add the surviving scores and return their total."
+      },
+      "walkthrough": "1. Recording 2 and 5 leaves [2,5]. Combining appends 7.\n2. Cancel the 7 and record −1. The surviving scores are [2,5,-1].\n3. Their sum is 6.",
+      "pythonWalkthrough": "1. Recording 2 and 5 leaves [2,5]. Combining appends 7.\n2. Cancel the 7 and record −1. The surviving scores are [2,5,-1].\n3. Their sum is 6.",
+      "explanation": "Undo removes the same score a later combine would have read. Keeping only the surviving scores makes the stack reflect the rule after each command.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of commands"
+      },
+      "example": "commands = [\"2\", \"5\", \"+\", \"C\", \"-1\"]\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "2",
+          "5",
+          "+",
+          "C",
+          "-1"
+        ]
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          "2",
+          "0",
+          "+",
+          "+",
+          "C",
+          "C",
+          "+",
+          "-2",
+          "C",
+          "+"
+        ]
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        [
+          "1",
+          "0",
+          "C",
+          "C",
+          "1",
+          "C",
+          "0",
+          "3",
+          "+",
+          "+"
+        ]
+      ],
+      "want": 12
+    }
+  ]
+}

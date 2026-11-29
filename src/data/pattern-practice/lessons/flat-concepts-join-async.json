@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Two independent tasks each complete with their own supplied number. Start both without waiting for the first result. Wait for both together and return their two values in input order.\n\n**Examples**\n\n```text\na = 7\nb = 2\nOutput = [7, 2]\n```\n\n```text\na = 0\nb = 0\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Collect the results of two asynchronous tasks",
+      "intuition": "The operation that waits for both tasks preserves the argument order in its returned results.",
+      "hints": [
+        "Which output position belongs to the second task?"
+      ],
+      "approach": "Join the two tasks through a single wait and return its ordered results.",
+      "code": "async function solve(a, b) {\n    const first = Promise.resolve(a);\n    const second = Promise.resolve(b);\n    return await Promise.all([first, second]);\n}",
+      "pythonCode": "import asyncio\n\nasync def solve(a, b):\n    async def read(value):\n        return value\n    first = asyncio.create_task(read(a))\n    second = asyncio.create_task(read(b))\n    return await asyncio.gather(first, second)",
+      "walkthrough": "The first task produces 7 and the second produces 2.\nWhen both are done, the first result occupies slot 0 and the second slot 1.\nReturn [7, 2].",
+      "pythonWalkthrough": "The first task produces 7 and the second produces 2.\nWhen both are done, the first result occupies slot 0 and the second slot 1.\nReturn [7, 2].",
+      "explanation": "The value list is ordered by the supplied tasks even when their completion order differs.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION collect the results of two asynchronous tasks\n    Start the first and the second tasks\n    Wait until both have produced their values\n    Return the values in the order the tasks were supplied",
+        "python": "FUNCTION collect the results of two asynchronous tasks\n    Start the first and the second tasks\n    Wait until both have produced their values\n    Return the values in the order the tasks were supplied"
+      },
+      "example": "a = 7\nb = 2\nOutput = [7, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7,
+        2
+      ],
+      "want": [
+        7,
+        2
+      ]
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        -3,
+        1
+      ],
+      "want": [
+        -3,
+        1
+      ]
+    }
+  ]
+}

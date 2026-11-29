@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A min-heap already contains the largest k bids seen so far, or all bids if fewer than k have arrived. Return the kth-largest value in a one-element list when available, otherwise []. k is positive.\n\n**Examples**\n\n```text\nwinners = [4, 8, 7]\nk = 3\nOutput = [4]\n```\n\n```text\nwinners = []\nk = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Read the cutoff once enough bids arrive",
+      "intuition": "The minimum among exactly k largest values is the kth largest overall.",
+      "approach": "Wait until exactly k winner slots are occupied before interpreting the root as the requested rank.",
+      "hints": [
+        "Check whether the winners fill every required position."
+      ],
+      "code": "function solve(winners, k) {\n    if (winners.length < k) return [];\n    return [winners[0]];\n}",
+      "pythonCode": "def solve(winners, k):\n    return [] if len(winners) < k else [winners[0]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read the cutoff once enough bids arrive\n    Check whether the winners fill every required position.\n    Only then read the smallest retained winner as the cutoff.",
+        "python": "FUNCTION read the cutoff once enough bids arrive\n    Check whether the winners fill every required position.\n    Only then read the smallest retained winner as the cutoff."
+      },
+      "walkthrough": "1. The retained min-heap [4, 8, 7] has three items.\n2. For k = 3 the root is the cutoff. Return [4].",
+      "pythonWalkthrough": "1. The retained min-heap [4, 8, 7] has three items.\n2. For k = 3 the root is the cutoff. Return [4].",
+      "explanation": "Returning a root from an underfilled heap would claim a rank which has not appeared yet.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "winners = [4, 8, 7]\nk = 3\nOutput = [4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          8,
+          7
+        ],
+        3
+      ],
+      "want": [
+        4
+      ]
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "want": []
+    }
+  ]
+}

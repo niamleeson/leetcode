@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "Return the maximum in every complete window of positive width. Maintain candidates in decreasing order of value. The implementation may retain earlier storage slots for simpler indexing.\n\n**Examples**\n\n```text\nnums = [2, 1, 4]\nwidth = 2\nOutput = [2, 4]\n```\n\n```text\nnums = [2, 2, 1]\nwidth = 2\nOutput = [2, 2]\n```",
+  "solutions": [
+    {
+      "title": "Report maxima with a queue of candidates",
+      "intuition": "A later value at least as large as an older one outlives it and prevents it from being a future winner.",
+      "approach": "For each arriving index. Return the recorded maxima.",
+      "hints": [
+        "Where does the largest nonexpired candidate sit?"
+      ],
+      "code": "function solve(nums, width) {\n    const q = [];\n    const out = [];\n    let head = 0;\n    for (let r = 0; r < nums.length; r++) {\n        while (head < q.length && q[head] <= r - width) {\n            head += 1;\n        }\n        while (q.length > head && nums[q.at(-1)] <= nums[r]) {\n            q.pop();\n        }\n        q.push(r);\n        if (r + 1 >= width) {\n            out.push(nums[q[head]]);\n        }\n    }\n    return out;\n}",
+      "pythonCode": "def solve(nums, width):\n    q, out = [], []\n    head = 0\n    for r in range(len(nums)):\n        while head < len(q) and q[head] <= r - width:\n            head += 1\n        while len(q) > head and nums[q[-1]] <= nums[r]:\n            q.pop()\n        q.append(r)\n        if r + 1 >= width:\n            out.append(nums[q[head]])\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION report maxima with a queue of candidates\n    For each arriving index:\n        Pass expired candidates at the front\n        Discard smaller or equal candidates at the back\n        Append the incoming index\n        When a full window exists, record the front value\n    Return the recorded maxima",
+        "python": "FUNCTION report maxima with a queue of candidates\n    For each arriving index:\n        Pass expired candidates at the front\n        Discard smaller or equal candidates at the back\n        Append the incoming index\n        When a full window exists, record the front value\n    Return the recorded maxima"
+      },
+      "walkthrough": "1. For [2,1,4] and width 2, retain indices 0 then 1, with 2 at the front. Record 2.\n2. At index 2, expire index 0. The incoming 4 dominates 1, so discard index 1 and append 2.\n3. The front now holds 4. Return [2,4].",
+      "pythonWalkthrough": "1. For [2,1,4] and width 2, retain indices 0 then 1, with 2 at the front. Record 2.\n2. At index 2, expire index 0. The incoming 4 dominates 1, so discard index 1 and append 2.\n3. The front now holds 4. Return [2,4].",
+      "explanation": "Each index joins once and passes the active boundary at most once. Old array slots before the head account for the linear storage bound.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of readings; space includes the queue storage and the output"
+      },
+      "example": "nums = [2, 1, 4]\nwidth = 2\nOutput = [2, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1,
+          4
+        ],
+        2
+      ],
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2,
+          1
+        ],
+        2
+      ],
+      "want": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "want": []
+    }
+  ]
+}

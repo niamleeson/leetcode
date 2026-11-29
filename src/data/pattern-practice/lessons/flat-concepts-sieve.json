@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Return the primes from 2 through n in ascending order. Use 0 through 100. Apply the one-prime crossing rule to each surviving label.\n\n**Examples**\n\n```text\nn = 7\nOutput = [2, 3, 5, 7]\n```\n\n```text\nn = 1\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Sieve the primes on a small strip",
+      "intuition": "The smallest prime factor of a composite is encountered before the composite itself.",
+      "hints": [
+        "Why can a label that was already crossed out be skipped?"
+      ],
+      "approach": "Use one flag per label and apply the crossing rule only for labels still standing.",
+      "code": "function solve(n) {\n    const crossed = Array(n + 1).fill(false);\n    const primes = [];\n    for (let p = 2; p <= n; p++) {\n        if (crossed[p]) continue;\n        primes.push(p);\n        for (let m = p + p; m <= n; m += p) crossed[m] = true;\n    }\n    return primes;\n}",
+      "pythonCode": "def solve(n):\n    crossed = [False] * (n + 1)\n    primes = []\n    for p in range(2, n + 1):\n        if crossed[p]:\n            continue\n        primes.append(p)\n        for m in range(p + p, n + 1, p):\n            crossed[m] = True\n    return primes",
+      "walkthrough": "For n = 7, keep 2 and cross out 4 and 6.\nKeep 3 and cross out 6 again. Skip 4. Keep 5. Skip 6. Keep 7.\nReturn [2, 3, 5, 7].",
+      "pythonWalkthrough": "For n = 7, keep 2 and cross out 4 and 6.\nKeep 3 and cross out 6 again. Skip 4. Keep 5. Skip 6. Keep 7.\nReturn [2, 3, 5, 7].",
+      "explanation": "A composite eventually gets marked by its smallest prime factor. A prime has no smaller factor that could mark it.",
+      "timeComplexity": "O(N log log N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "upper limit of the strip (asymptotic bound for large N)"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION sieve the primes on a small strip\n    Visit the strip from two upwards\n        Skip a label that was already crossed out\n        Otherwise keep it as prime and cross out its larger multiples\n    Return the primes in visit order",
+        "python": "FUNCTION sieve the primes on a small strip\n    Visit the strip from two upwards\n        Skip a label that was already crossed out\n        Otherwise keep it as prime and cross out its larger multiples\n    Return the primes in visit order"
+      },
+      "example": "n = 7\nOutput = [2, 3, 5, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        7
+      ],
+      "want": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        9
+      ],
+      "want": [
+        2,
+        3,
+        5,
+        7
+      ]
+    }
+  ]
+}

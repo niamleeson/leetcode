@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "The judge places a robot on an open tile of a one-dimensional corridor. Its move function tries one step left or right and reports success, leaving the robot in place on failure. Use only that interface to count reachable tiles and return the robot to its start. The local harness takes a string with o for open and # for walls and returns [count, final position].\n\n**Examples**\n\n```text\ntiles = \"#ooo#o\"\nstart = 2\nOutput = [3, 2]\n```\n\n```text\ntiles = \"o\"\nstart = 0\nOutput = [1, 0]\n```",
+  "solutions": [
+    {
+      "title": "Explore both sides of an unknown corridor",
+      "intuition": "Count successful outward moves and reverse them before exploring the other branch.",
+      "approach": "The local judge moves only onto an open neighboring tile. EXPLORE using the move callback. Count the starting tile. Try each of the two directions from that same start. Count successful outward steps until the first blocked move. Undo exactly the successful steps before trying the other side. Return the reachable count. Report the count and the judge’s final position.",
+      "hints": [
+        "Count successful outward moves and reverse them before exploring the other branch."
+      ],
+      "code": "function solve(tiles, start) {\n    let pos = start;\n    function move(step) {\n        if (tiles[pos + step] !== \"o\") return false;\n        pos += step;\n        return true;\n    }\n    function explore(tryMove) {\n        let count = 1;\n        for (const step of [-1, 1]) {\n            let distance = 0;\n            while (tryMove(step)) {\n                distance++;\n                count++;\n            }\n            while (distance > 0) {\n                tryMove(-step);\n                distance--;\n            }\n        }\n        return count;\n    }\n    return [explore(move), pos];\n}",
+      "pythonCode": "def solve(tiles, start):\n    pos = start\n    def move(step):\n        nonlocal pos\n        if not 0 <= pos + step < len(tiles) or tiles[pos + step] != \"o\":\n            return False\n        pos += step\n        return True\n    def explore(try_move):\n        count = 1\n        for step in (-1, 1):\n            distance = 0\n            while try_move(step):\n                distance += 1\n                count += 1\n            while distance:\n                try_move(-step)\n                distance -= 1\n        return count\n    return [explore(move), pos]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Explore both sides of an unknown corridor\n    The local judge moves only onto an open neighboring tile.\n    EXPLORE using the move callback.\n        Count the starting tile.\n        Try each of the two directions from that same start.\n            Count successful outward steps until the first blocked move.\n            Undo exactly the successful steps before trying the other side.\n        Return the reachable count.\n    Report the count and the judge’s final position.",
+        "python": "FUNCTION Explore both sides of an unknown corridor\n    The local judge moves only onto an open neighboring tile.\n    EXPLORE using the move callback.\n        Count the starting tile.\n        Try each of the two directions from that same start.\n            Count successful outward steps until the first blocked move.\n            Undo exactly the successful steps before trying the other side.\n        Return the reachable count.\n    Report the count and the judge’s final position."
+      },
+      "walkthrough": "1. In #ooo#o start at position 2. Move left to 1 and hit the wall at 0, then return to 2.\n2. Move right to 3 and hit the wall at 4, then return to 2.\n3. Three tiles were reachable. Report [3,2].",
+      "pythonWalkthrough": "1. In #ooo#o start at position 2. Move left to 1 and hit the wall at 0, then return to 2.\n2. Move right to 3 and hit the wall at 4, then return to 2.\n3. Three tiles were reachable. Report [3,2].",
+      "explanation": "The two sides of a corridor are disjoint except at the start. Retracing only successful moves lands the robot exactly at its starting tile.",
+      "timeComplexity": "O(K) moves",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "number of reachable tiles"
+      },
+      "example": "tiles = \"#ooo#o\"\nstart = 2\nOutput = [3, 2]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "#ooo#o",
+        2
+      ],
+      "want": [
+        3,
+        2
+      ]
+    },
+    {
+      "args": [
+        "o",
+        0
+      ],
+      "want": [
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        "o",
+        0
+      ],
+      "want": [
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        "#o",
+        1
+      ],
+      "want": [
+        1,
+        1
+      ]
+    }
+  ]
+}

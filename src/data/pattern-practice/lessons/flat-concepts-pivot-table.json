@@ -1,0 +1,88 @@
+{
+  "descriptionMarkdown": "Rows and columns are distinct known lowercase labels in their desired output order. Each cell [row, column, value] names at most one position, with integer values. Pivot these records to a rectangular table; use null for missing cells.\n\n**Examples**\n\n```text\nrows = [\"a\", \"b\"]\ncolumns = [\"hot\", \"cold\"]\ncells = [[\"b\", \"hot\", 3], [\"a\", \"cold\", 0]]\nOutput = [[null, 0], [3, null]]\n```\n\n```text\nrows = [\"a\"]\ncolumns = []\ncells = []\nOutput = [[]]\n```",
+  "solutions": [
+    {
+      "title": "Pivot named readings into a small table",
+      "intuition": "A pair of labels names exactly one result slot. Two index lookups turn a long record into a write to the wide table.",
+      "hints": [
+        "If two rows both have a red reading, what keeps the readings separate?"
+      ],
+      "approach": "Map each label to an index once, then place each cell by its two labels.",
+      "code": "function solve(rows, columns, cells) {\n    const ri = new Map(rows.map((r, i) => [r, i]));\n    const ci = new Map(columns.map((c, i) => [c, i]));\n    const table = rows.map(() => Array(columns.length).fill(null));\n    for (const [r, c, value] of cells) table[ri.get(r)][ci.get(c)] = value;\n    return table;\n}",
+      "pythonCode": "def solve(rows, columns, cells):\n    ri = {r: i for i, r in enumerate(rows)}\n    ci = {c: i for i, c in enumerate(columns)}\n    table = [[None] * len(columns) for _ in rows]\n    for r, c, value in cells:\n        table[ri[r]][ci[c]] = value\n    return table",
+      "walkthrough": "Rows [a, b] and columns [hot, cold] give two rows with two empty cells each.\nPut [b, hot, 3] at row 1, column 0. Put [a, cold, 0] at row 0, column 1.\nReturn [[null, 0], [3, null]].",
+      "pythonWalkthrough": "Rows [a, b] and columns [hot, cold] give two rows with two empty cells each.\nPut [b, hot, 3] at row 1, column 0. Put [a, cold, 0] at row 0, column 1.\nReturn [[null, 0], [3, null]].",
+      "explanation": "The row and column orders come from the schema and never depend on the order of the observations.",
+      "timeComplexity": "O(R + C + R × C + K)",
+      "spaceComplexity": "O(R + C + R × C)",
+      "variables": {
+        "R": "number of rows",
+        "C": "number of columns",
+        "K": "number of supplied cells"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION pivot named readings into a small table\n    Record the position of each row and column label\n    Create a rectangular table of missing values\n    For each named reading:\n        Write its value at the intersection of the named row and column\n    Return the filled table",
+        "python": "FUNCTION pivot named readings into a small table\n    Record the position of each row and column label\n    Create a rectangular table of missing values\n    For each named reading:\n        Write its value at the intersection of the named row and column\n    Return the filled table"
+      },
+      "example": "rows = [\"a\", \"b\"]\ncolumns = [\"hot\", \"cold\"]\ncells = [[\"b\", \"hot\", 3], [\"a\", \"cold\", 0]]\nOutput = [[null, 0], [3, null]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "hot",
+          "cold"
+        ],
+        [
+          [
+            "b",
+            "hot",
+            3
+          ],
+          [
+            "a",
+            "cold",
+            0
+          ]
+        ]
+      ],
+      "want": [
+        [
+          null,
+          0
+        ],
+        [
+          3,
+          null
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "a"
+        ],
+        [],
+        []
+      ],
+      "want": [
+        []
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          "x"
+        ],
+        []
+      ],
+      "want": []
+    }
+  ]
+}

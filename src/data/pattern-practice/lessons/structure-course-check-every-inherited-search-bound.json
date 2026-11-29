@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "A binary tree is either null or [value, left subtree, right subtree]. Return whether all keys strictly satisfy the binary-search-tree ordering throughout the tree. Empty trees qualify.\n\n**Examples**\n\n```text\ntree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = true\n```\n\n```text\ntree = null\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Check every inherited search bound",
+      "intuition": "Every ancestor constrains which keys may appear farther down a branch.",
+      "approach": "Pass the full permitted range into both child checks.",
+      "hints": [
+        "Could a node satisfy its parent’s comparison while breaking an earlier comparison?"
+      ],
+      "code": "function solve(tree) {\n    function fits(node, low, high) {\n        if (node === null) return true;\n        const [key, left, right] = node;\n        if (key <= low || key >= high) return false;\n        return fits(left, low, key) && fits(right, key, high);\n    }\n    return fits(tree, -Infinity, Infinity);\n}",
+      "pythonCode": "def solve(tree):\n    def fits(node, low, high):\n        if node is None:\n            return True\n        key, left, right = node\n        if not low < key < high:\n            return False\n        return fits(left, low, key) and fits(right, key, high)\n    return fits(tree, float(\"-inf\"), float(\"inf\"))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check every inherited search bound\n    FUNCTION test a branch between two strict limits:\n        An empty branch fits\n        Reject a key outside the limits or equal to either one\n        Narrow the upper limit on the left and the lower limit on the right\n        Require both branches to fit\n    Test the root with open-ended limits",
+        "python": "FUNCTION check every inherited search bound\n    FUNCTION test a branch between two strict limits:\n        An empty branch fits\n        Reject a key outside the limits or equal to either one\n        Narrow the upper limit on the left and the lower limit on the right\n        Require both branches to fit\n    Test the root with open-ended limits"
+      },
+      "walkthrough": "Key 4 fits without limits. Left key 2 is below 4; its right key 3 lies between 2 and 4. Right key 7 is above 4. All other branches are empty. Return true.",
+      "pythonWalkthrough": "Key 4 fits without limits. Left key 2 is below 4; its right key 3 lies between 2 and 4. Right key 7 is above 4. All other branches are empty. Return true.",
+      "explanation": "Each child inherits every range restriction from its ancestors.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(H)",
+      "variables": {
+        "N": "number of nodes",
+        "H": "number of nodes on the longest root-to-leaf path"
+      },
+      "example": "tree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          [
+            2,
+            null,
+            [
+              3,
+              null,
+              null
+            ]
+          ],
+          [
+            7,
+            null,
+            null
+          ]
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        null
+      ],
+      "want": true
+    }
+  ]
+}

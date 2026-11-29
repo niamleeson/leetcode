@@ -1,0 +1,154 @@
+{
+  "descriptionMarkdown": "A first-in, first-out line has positive capacity cap. A command [value] adds an integer only when space is available. A command [] removes and reports the oldest value or null if empty. Return the reported values. Use a fixed-size circular array.\n\n**Examples**\n\n```text\ncap = 2\ncommands = [[5], [7], [], [8], [], [], []]\nOutput = [5, 7, 8, null]\n```\n\n```text\ncap = 1\ncommands = [[2], [3], []]\nOutput = [2]\n```",
+  "solutions": [
+    {
+      "title": "Serve a line through repeated wraparound",
+      "intuition": "The size disambiguates a ring whose front and next insertion slot coincide.",
+      "approach": "Reserve a fixed row of slots and remember where the line begins and how many slots are occupied. On each arrival with room, put it immediately after the line, wrapping if needed. On service, report the front and advance it one slot around the ring. If the line is empty, report a missing value. Return the service results.",
+      "hints": [
+        "The size disambiguates a ring whose front and next insertion slot coincide."
+      ],
+      "code": "function solve(cap, commands) {\n    const slots = Array(cap);\n    let front = 0, size = 0;\n    const served = [];\n    for (const cmd of commands) {\n        if (cmd.length) {\n            if (size < cap) {\n                slots[(front + size) % cap] = cmd[0];\n                size++;\n            }\n        } else if (size) {\n            served.push(slots[front]);\n            front = (front + 1) % cap;\n            size--;\n        } else served.push(null);\n    }\n    return served;\n}",
+      "pythonCode": "def solve(cap, commands):\n    slots = [None] * cap\n    front = size = 0\n    served = []\n    for cmd in commands:\n        if cmd:\n            if size < cap:\n                slots[(front + size) % cap] = cmd[0]\n                size += 1\n        elif size:\n            served.append(slots[front])\n            front = (front + 1) % cap\n            size -= 1\n        else:\n            served.append(None)\n    return served",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Serve a line through repeated wraparound\n    Reserve a fixed row of slots and remember where the line begins and how many slots are occupied.\n    On each arrival with room, put it immediately after the line, wrapping if needed.\n    On service, report the front and advance it one slot around the ring.\n        If the line is empty, report a missing value.\n    Return the service results.",
+        "python": "FUNCTION Serve a line through repeated wraparound\n    Reserve a fixed row of slots and remember where the line begins and how many slots are occupied.\n    On each arrival with room, put it immediately after the line, wrapping if needed.\n    On service, report the front and advance it one slot around the ring.\n        If the line is empty, report a missing value.\n    Return the service results."
+      },
+      "walkthrough": "1. With two slots, add 5 and 7. Service takes 5 and advances the front.\n2. Add 8 in the reclaimed first slot.\n3. Services now take 7, then 8, then null.",
+      "pythonWalkthrough": "1. With two slots, add 5 and 7. Service takes 5 and advances the front.\n2. Add 8 in the reclaimed first slot.\n3. Services now take 7, then 8, then null.",
+      "explanation": "The occupied slots always form a consecutive run around the ring, beginning at front. Adding after that run and removing from its beginning preserves FIFO order.",
+      "timeComplexity": "O(N + C)",
+      "spaceComplexity": "O(N + C)",
+      "variables": {
+        "N": "number of commands",
+        "C": "queue capacity"
+      },
+      "example": "cap = 2\ncommands = [[5], [7], [], [8], [], [], []]\nOutput = [5, 7, 8, null]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        [
+          [
+            5
+          ],
+          [
+            7
+          ],
+          [],
+          [
+            8
+          ],
+          [],
+          [],
+          []
+        ]
+      ],
+      "want": [
+        5,
+        7,
+        8,
+        null
+      ]
+    },
+    {
+      "args": [
+        1,
+        [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          []
+        ]
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        2,
+        [
+          [],
+          [],
+          [
+            1
+          ],
+          [],
+          [],
+          [],
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ],
+          [],
+          [
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "want": [
+        null,
+        null,
+        1,
+        null,
+        null,
+        1
+      ]
+    },
+    {
+      "args": [
+        3,
+        [
+          [
+            4
+          ],
+          [],
+          [],
+          [],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "want": [
+        4,
+        null,
+        null,
+        0
+      ]
+    }
+  ]
+}

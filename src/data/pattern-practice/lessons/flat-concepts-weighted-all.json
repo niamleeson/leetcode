@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "A game ends in exactly one of the listed outcomes. probs and rewards have equal positive length; probabilities sum to one. Return the expected reward.\n\n**Examples**\n\n```text\nprobs = [0.25, 0.75]\nrewards = [8, 4]\nOutput = 5\n```\n\n```text\nprobs = [1]\nrewards = [0]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Combine the rewards of exclusive outcomes",
+      "intuition": "Each possible outcome contributes its own probability times its reward to the long-run average.",
+      "hints": [
+        "Do you add the weighted contributions or multiply the rewards together?"
+      ],
+      "approach": "Pair each outcome with its own payoff, weight it, then add the contributions.",
+      "code": "function solve(probs, rewards) {\n    let average = 0;\n    for (let i = 0; i < probs.length; i++) average += probs[i] * rewards[i];\n    return average;\n}",
+      "pythonCode": "def solve(probs, rewards):\n    return sum(p * reward for p, reward in zip(probs, rewards))",
+      "walkthrough": "With probabilities [0.25, 0.75] and rewards [8, 4], the first outcome contributes 2 and the second 3.\nThe expected reward is 5.",
+      "pythonWalkthrough": "With probabilities [0.25, 0.75] and rewards [8, 4], the first outcome contributes 2 and the second 3.\nThe expected reward is 5.",
+      "explanation": "An expected reward can lie between actual payouts. The same weighted sum combines conditional success probabilities when the rewards themselves are probabilities.",
+      "timeComplexity": "O(K)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "K": "number of mutually exclusive outcomes"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION combine the rewards of exclusive outcomes\n    Begin with zero expected points\n    For each mutually exclusive outcome:\n        Add its probability times its reward\n    Return the total expected reward",
+        "python": "FUNCTION combine the rewards of exclusive outcomes\n    Begin with zero expected points\n    For each mutually exclusive outcome:\n        Add its probability times its reward\n    Return the total expected reward"
+      },
+      "example": "probs = [0.25, 0.75]\nrewards = [8, 4]\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0.25,
+          0.75
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          0,
+          1
+        ],
+        [
+          20,
+          3
+        ]
+      ],
+      "want": 3
+    }
+  ]
+}

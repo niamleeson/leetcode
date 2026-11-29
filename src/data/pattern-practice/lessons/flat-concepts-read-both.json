@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Return [index, label] for every label equal to wanted, in input order. The first label has index zero.\n\n**Examples**\n\n```text\nlabels = [\"a\", \"b\", \"a\"]\nwanted = \"a\"\nOutput = [[0, \"a\"], [2, \"a\"]]\n```\n\n```text\nlabels = []\nwanted = \"z\"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Keep the index when reporting a match",
+      "intuition": "Looking up a matching label alone loses which copy of the label matched.",
+      "hints": [
+        "If the same label appears twice, how many positions belong in the result?"
+      ],
+      "approach": "Filter the index-and-value pairs using only the label for the decision.",
+      "code": "function solve(labels, wanted) {\n    const hits = [];\n    for (const [i, label] of labels.entries()) {\n        if (label === wanted) hits.push([i, label]);\n    }\n    return hits;\n}",
+      "pythonCode": "def solve(labels, wanted):\n    return [[i, label] for i, label in enumerate(labels) if label == wanted]",
+      "walkthrough": "For [a, b, a] seeking a, slot 0 matches, slot 1 does not and slot 2 matches.\nReturn [[0, a], [2, a]].",
+      "pythonWalkthrough": "For [a, b, a] seeking a, slot 0 matches, slot 1 does not and slot 2 matches.\nReturn [[0, a], [2, a]].",
+      "explanation": "Because every input position is visited, repeated values can appear at distinct output positions.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(K + 1)",
+      "variables": {
+        "N": "number of labels",
+        "K": "number of matching positions returned"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the index when reporting a match\n    Read each label together with its position\n        Save both values whenever the requested label matches\n    Return the saved pairs in input order",
+        "python": "FUNCTION keep the index when reporting a match\n    Read each label together with its position\n        Save both values whenever the requested label matches\n    Return the saved pairs in input order"
+      },
+      "example": "labels = [\"a\", \"b\", \"a\"]\nwanted = \"a\"\nOutput = [[0, \"a\"], [2, \"a\"]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "a"
+        ],
+        "a"
+      ],
+      "want": [
+        [
+          0,
+          "a"
+        ],
+        [
+          2,
+          "a"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        "z"
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          "x"
+        ],
+        "q"
+      ],
+      "want": []
+    }
+  ]
+}

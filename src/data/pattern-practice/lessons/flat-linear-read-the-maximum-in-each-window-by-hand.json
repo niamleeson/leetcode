@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "Return the largest value in each complete positive-width window, from left to right. Inspect every entry of each window for this exercise.\n\n**Examples**\n\n```text\nnums = [-3, -1, -2]\nwidth = 2\nOutput = [-1, -1]\n```\n\n```text\nnums = [4]\nwidth = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Read the maximum in each window by hand",
+      "intuition": "Rescanning each short window establishes which values the faster method must return.",
+      "approach": "For every start whose window fits. Return the saved readings.",
+      "hints": [
+        "Which entry should be the initial maximum if every value is negative?"
+      ],
+      "code": "function solve(nums, width) {\n    const out = [];\n    for (let left = 0; left < nums.length - width + 1; left++) {\n        let best = nums[left];\n        for (let j = left + 1; j < left + width; j++) {\n            best = Math.max(best, nums[j]);\n        }\n        out.push(best);\n    }\n    return out;\n}",
+      "pythonCode": "def solve(nums, width):\n    out = []\n    for left in range(len(nums) - width + 1):\n        best = nums[left]\n        for j in range(left + 1, left + width):\n            best = max(best, nums[j])\n        out.append(best)\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read the maximum in each window by hand\n    For every start whose window fits:\n        Use the first entry as the provisional maximum\n        Inspect each later entry and keep the larger reading\n        Save the maximum for that window\n    Return the saved readings",
+        "python": "FUNCTION read the maximum in each window by hand\n    For every start whose window fits:\n        Use the first entry as the provisional maximum\n        Inspect each later entry and keep the larger reading\n        Save the maximum for that window\n    Return the saved readings"
+      },
+      "walkthrough": "1. For [−3,−1,−2] and width 2, compare −3 with −1 and record −1.\n2. For the second window compare −1 with −2 and again record −1.\n3. Return [−1,−1].",
+      "pythonWalkthrough": "1. For [−3,−1,−2] and width 2, compare −3 with −1 and record −1.\n2. For the second window compare −1 with −2 and again record −1.\n3. Return [−1,−1].",
+      "explanation": "Repeating a comparison across overlapping windows costs time but provides an independent baseline.",
+      "timeComplexity": "O(W K + 1)",
+      "spaceComplexity": "O(W)",
+      "variables": {
+        "W": "number of complete windows",
+        "K": "window width"
+      },
+      "example": "nums = [-3, -1, -2]\nwidth = 2\nOutput = [-1, -1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          -3,
+          -1,
+          -2
+        ],
+        2
+      ],
+      "want": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        1
+      ],
+      "want": [
+        3
+      ]
+    }
+  ]
+}

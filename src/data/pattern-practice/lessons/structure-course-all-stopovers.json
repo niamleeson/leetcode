@@ -1,0 +1,82 @@
+{
+  "descriptionMarkdown": "fares is a small square table of direct nonnegative fares, with fare zero from a station to itself and a finite direct fare between every pair. Return the cheapest fare between every pair when any station can be a transfer.\n\n**Examples**\n\n```text\nfares = [[0, 2, 8], [9, 0, 1], [9, 9, 0]]\nOutput = [[0, 2, 3], [9, 0, 1], [9, 9, 0]]\n```\n\n```text\nfares = [[0]]\nOutput = [[0]]\n```",
+  "solutions": [
+    {
+      "title": "Test every permitted transfer station",
+      "intuition": "A new shortest path either avoids the newly allowed station or splits into two already solved shorter trips there.",
+      "hints": [
+        "Why does the loop over allowed transfer stations surround the two endpoint loops?"
+      ],
+      "approach": "Apply the same one-stop improvement to every pair, once for each possible transfer.",
+      "explanation": "After each round the table permits all processed transfer stations. Zero diagonal fares keep the current transfer row and column stable during the round.",
+      "code": "function solve(fares) {\n    const best = fares.map(row => row.slice());\n    for (let k = 0; k < best.length; k++) {\n        for (let a = 0; a < best.length; a++) {\n            for (let b = 0; b < best.length; b++) {\n                best[a][b] = Math.min(best[a][b], best[a][k] + best[k][b]);\n            }\n        }\n    }\n    return best;\n}",
+      "pythonCode": "def solve(fares):\n    best = [row[:] for row in fares]\n    for k in range(len(best)):\n        for a in range(len(best)):\n            for b in range(len(best)):\n                best[a][b] = min(best[a][b], best[a][k] + best[k][b])\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test every permitted transfer station\n    Copy the direct fares\n    For each station newly allowed as a transfer:\n        For each starting station and destination:\n            Compare their known fare with the route using this transfer\n            Retain the cheaper fare\n    Return the completed table",
+        "python": "FUNCTION test every permitted transfer station\n    Copy the direct fares\n    For each station newly allowed as a transfer:\n        For each starting station and destination:\n            Compare their known fare with the route using this transfer\n            Retain the cheaper fare\n    Return the completed table"
+      },
+      "walkthrough": "For [[0,2,8],[9,0,1],[9,9,0]], permitting station 0 improves nothing. Permitting 1 lowers 0→2 from 8 to 3. Permitting 2 improves nothing else. Return [[0,2,3],[9,0,1],[9,9,0]].",
+      "pythonWalkthrough": "For [[0,2,8],[9,0,1],[9,9,0]], permitting station 0 improves nothing. Permitting 1 lowers 0→2 from 8 to 3. Permitting 2 improves nothing else. Return [[0,2,3],[9,0,1],[9,9,0]].",
+      "timeComplexity": "O(V³)",
+      "spaceComplexity": "O(V²)",
+      "variables": {
+        "V": "number of stations"
+      },
+      "example": "fares = [[0, 2, 8], [9, 0, 1], [9, 9, 0]]\nOutput = [[0, 2, 3], [9, 0, 1], [9, 9, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            9,
+            0,
+            1
+          ],
+          [
+            9,
+            9,
+            0
+          ]
+        ]
+      ],
+      "want": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          9,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "want": [
+        [
+          0
+        ]
+      ]
+    }
+  ]
+}

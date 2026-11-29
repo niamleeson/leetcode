@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Digits arrive in linked-list visit order, least significant first. Return the digits of their sum in the same order. Each input is nonempty and has no redundant most-significant zero.\n\n**Examples**\n\n```text\na = [9, 9]\nb = [2]\nOutput = [1, 0, 1]\n```\n\n```text\na = [0]\nb = [0]\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Add two complete digit chains",
+      "intuition": "Each column fully settles one digit of the answer before moving to the next.",
+      "approach": "Sum matching low-order digits with the carry, recording one settled digit before advancing.",
+      "hints": [
+        "Visit matching digit positions, allowing zero for an exhausted chain."
+      ],
+      "code": "function solve(a, b) {\n    const out = [];\n    let carry = 0;\n    for (let i = 0; i < a.length || i < b.length || carry; i++) {\n        const total = (a[i] ?? 0) + (b[i] ?? 0) + carry;\n        out.push(total % 10);\n        carry = Math.floor(total / 10);\n    }\n    return out;\n}",
+      "pythonCode": "def solve(a, b):\n    out = []\n    i = carry = 0\n    while i < len(a) or i < len(b) or carry:\n        total = (a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0) + carry\n        carry, digit = divmod(total, 10)\n        out.append(digit)\n        i += 1\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add two complete digit chains\n    Visit matching digit positions, allowing zero for an exhausted chain.\n        Add both digits and the incoming carry.\n        Save the units digit and send the tens part ahead.\n    Emit a final carry if needed, then return the output digits.",
+        "python": "FUNCTION add two complete digit chains\n    Visit matching digit positions, allowing zero for an exhausted chain.\n        Add both digits and the incoming carry.\n        Save the units digit and send the tens part ahead.\n    Emit a final carry if needed, then return the output digits."
+      },
+      "walkthrough": "1. For [9, 9] and [2], the units total is 11. Save 1, carry 1.\n2. The tens total is 10. Save 0, carry 1. The remaining carry gives 1. Return [1, 0, 1].",
+      "pythonWalkthrough": "1. For [9, 9] and [2], the units total is 11. Save 1, carry 1.\n2. The tens total is 10. Save 0, carry 1. The remaining carry gives 1. Return [1, 0, 1].",
+      "explanation": "A carry can extend the output by one position even after both input chains have ended.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "Length of the longer input plus one possible carry digit."
+      },
+      "example": "a = [9, 9]\nb = [2]\nOutput = [1, 0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          9,
+          9
+        ],
+        [
+          2
+        ]
+      ],
+      "want": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

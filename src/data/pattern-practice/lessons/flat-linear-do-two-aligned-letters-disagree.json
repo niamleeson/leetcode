@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "Given two lowercase ASCII letters at the same position of two labels, return 1 if they differ and 0 if they agree.\n\n**Examples**\n\n```text\nleft = \"b\"\nright = \"a\"\nOutput = 1\n```\n\n```text\nleft = \"a\"\nright = \"a\"\nOutput = 0\n```",
+  "cases": [
+    {
+      "args": [
+        "b",
+        "a"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "a",
+        "a"
+      ],
+      "want": 0
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Do two aligned letters disagree",
+      "intuition": "A single position contributes either one mismatch or none.",
+      "approach": "If the paired letters differ, report one mismatch. Otherwise report zero mismatches.",
+      "hints": [
+        "Should two matching letters increase a mismatch count?"
+      ],
+      "code": "function solve(left, right) {\n    if ((left !== right)) {\n        return 1;\n    }\n    return 0;\n}",
+      "pythonCode": "def solve(left, right):\n    if left != right:\n        return 1\n    return 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION do two aligned letters disagree\n    If the paired letters differ, report one mismatch\n    Otherwise report zero mismatches",
+        "python": "FUNCTION do two aligned letters disagree\n    If the paired letters differ, report one mismatch\n    Otherwise report zero mismatches"
+      },
+      "walkthrough": "1. At the aligned letters b and a, the two values differ.\n2. This position contributes one mismatch. Return 1.",
+      "pythonWalkthrough": "1. At the aligned letters b and a, the two values differ.\n2. This position contributes one mismatch. Return 1.",
+      "explanation": "Summing these independent contributions gives the number of mismatching positions in two equal-length labels.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = \"b\"\nright = \"a\"\nOutput = 1"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Given a nonempty lowercase English word last and a sorted list of such words, return the first index with a legal move, or -1 if none exists. A legal word comes after last and starts with the same or immediately following letter.\n\n**Examples**\n\n```text\nlast = \"ab\"\npile = [\"a\", \"ab\", \"ba\"]\nOutput = 2\n```\n\n```text\nlast = \"b\"\npile = [\"a\", \"ab\"]\nOutput = -1\n```\n\n```text\nlast = \"a\"\npile = []\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Find the first legal word in one pile",
+      "intuition": "A rejected proposal leaves the last word unchanged.",
+      "hints": [
+        "Inspect the pile in order. Stop at the first success."
+      ],
+      "approach": "Test each candidate against the last word using the two-part legality rule. Return its index on success.",
+      "explanation": "Earlier candidates have already failed when the first legal one is found. Reaching the end proves that the pile contains no legal move.",
+      "code": "function solve(last, pile) {\n    function allowed(last, word) {\n        if (word[0] === last[0]) return word > last;\n        return word.charCodeAt(0) === last.charCodeAt(0) + 1;\n    }\n    for (let i = 0; i < pile.length; i++) {\n        if (allowed(last, pile[i])) return i;\n    }\n    return -1;\n}",
+      "pythonCode": "def solve(last, pile):\n    def allowed(last, word):\n        if word[0] == last[0]:\n            return word > last\n        return ord(word[0]) == ord(last[0]) + 1\n    for i, word in enumerate(pile):\n        if allowed(last, word):\n            return i\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the first legal word in one pile\n    To test a proposal:\n        For matching initials, require a later word.\n        Otherwise require the next initial.\n    For each position in pile order:\n        If that position contains a legal proposal, return its index.\n    Return no matching index.",
+        "python": "FUNCTION find the first legal word in one pile\n    To test a proposal:\n        For matching initials, require a later word.\n        Otherwise require the next initial.\n    For each position in pile order:\n        If that position contains a legal proposal, return its index.\n    Return no matching index."
+      },
+      "walkthrough": "After ab, inspect the ordered pile [a, ab, ba]. The first two fail. The word ba starts with the next letter, so return index 2.",
+      "pythonWalkthrough": "After ab, inspect the ordered pile [a, ab, ba]. The first two fail. The word ba starts with the next letter, so return index 2.",
+      "timeComplexity": "O(N × L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of words in the pile",
+        "L": "maximum word length"
+      },
+      "example": "last = \"ab\"\npile = [\"a\", \"ab\", \"ba\"]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ab",
+        [
+          "a",
+          "ab",
+          "ba"
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "b",
+        [
+          "a",
+          "ab"
+        ]
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        "a",
+        []
+      ],
+      "want": -1
+    }
+  ]
+}

@@ -80,33 +80,40 @@ assert.deepEqual([...sources].sort(), local.sort(), 'Each lesson file must be re
 const patternLessons = path.join(dir, '../pattern-practice/lessons');
 const files = [...sources].map(name => path.join(dir, 'lessons', name + '.json'))
   .concat(fs.readdirSync(patternLessons).filter(name => name.endsWith('.json')).map(name => path.join(patternLessons, name)));
-for (const file of files) {
-  const name = path.basename(file);
-  const doc = read(file);
-  assert.ok(doc.descriptionMarkdown.includes('**Examples**'), name);
-  assert.ok(doc.cases.length && doc.solutions.length, name);
-  for (const solution of doc.solutions) {
-    for (const key of ['intuition','approach','explanation','code','pythonCode','timeComplexity','spaceComplexity','walkthrough','pythonWalkthrough']) {
-      assert.ok(typeof solution[key] === 'string' && solution[key].trim(), name + ' ' + key);
-    }
-    const symbols = (solution.timeComplexity + ' ' + solution.spaceComplexity).match(/(?<![A-Za-z])[A-Z](?![A-Za-z])/g) || [];
-    for (const symbol of symbols) {
-      if (symbol !== 'O') assert.ok(solution.variables[symbol], name + ' undefined complexity symbol ' + symbol);
-    }
-    assert.ok(solution.hints.length && solution.hints.every(h => h.trim()), name);
-    for (const text of Object.values(solution.englishPseudocode)) assert.ok(text.includes('FUNCTION') && /\n +\S/.test(text), name);
-    for (const [i, { args, want }] of doc.cases.entries()) {
-      const printed = [];
-      try {
-        const returned = vm.runInNewContext(solution.code + '\nsolve(...args)', { args: structuredClone(args), console: { log: v => printed.push(v) } }, { timeout: 1500 });
-        const actual = doc.output === 'prints' ? printed : returned;
-        match(JSON.parse(JSON.stringify(actual)), want);
-      } catch (error) {
-        throw new Error(name + ' JavaScript example ' + (i + 1) + ': ' + error.message, { cause: error });
+async function checkLessonExamples() {
+  for (const file of files) {
+    const name = path.basename(file);
+    const doc = read(file);
+    assert.ok(doc.descriptionMarkdown.includes('**Examples**'), name);
+    assert.ok(doc.cases.length && doc.solutions.length, name);
+    for (const solution of doc.solutions) {
+      for (const key of ['intuition','approach','explanation','code','pythonCode','timeComplexity','spaceComplexity','walkthrough','pythonWalkthrough']) {
+        assert.ok(typeof solution[key] === 'string' && solution[key].trim(), name + ' ' + key);
       }
-      javascriptCases++;
+      const symbols = (solution.timeComplexity + ' ' + solution.spaceComplexity).match(/(?<![A-Za-z])[A-Z](?![A-Za-z])/g) || [];
+      for (const symbol of symbols) {
+        if (symbol !== 'O') assert.ok(solution.variables[symbol], name + ' undefined complexity symbol ' + symbol);
+      }
+      assert.ok(solution.hints.length && solution.hints.every(h => h.trim()), name);
+      for (const text of Object.values(solution.englishPseudocode)) assert.ok(text.includes('FUNCTION') && /\n +\S/.test(text), name);
+      for (const [i, { args, want }] of doc.cases.entries()) {
+        const printed = [];
+        try {
+          const returned = await vm.runInNewContext(solution.code + '\nsolve(...args)', { args: structuredClone(args), console: { log: v => printed.push(v) } }, { timeout: 1500 });
+          const actual = doc.output === 'prints' ? printed : returned;
+          match(JSON.parse(JSON.stringify(actual)), want);
+        } catch (error) {
+          throw new Error(name + ' JavaScript example ' + (i + 1) + ': ' + error.message, { cause: error });
+        }
+        javascriptCases++;
+      }
     }
   }
+  console.log(files.length + ' lesson files, '+javascriptCases+' JavaScript examples passed.');
+  execFileSync('python3', ['-B', path.join(__dirname, 'check-python.py')], { stdio: 'inherit' });
 }
-console.log(files.length + ' lesson files, '+javascriptCases+' JavaScript examples passed.');
-execFileSync('python3', ['-B', path.join(__dirname, 'check-python.py')], { stdio: 'inherit' });
+
+checkLessonExamples().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

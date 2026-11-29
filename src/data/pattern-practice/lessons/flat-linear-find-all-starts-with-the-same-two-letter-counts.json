@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "The lowercase word contains only a and b. Given nonnegative requested counts with positive sum, return all starts whose window contains exactly those counts.\n\n**Examples**\n\n```text\nword = \"aabb\"\ncopiesA = 1\ncopiesB = 1\nOutput = [1]\n```\n\n```text\nword = \"aaa\"\ncopiesA = 2\ncopiesB = 0\nOutput = [0, 1]\n```",
+  "solutions": [
+    {
+      "title": "Find all starts with the same two-letter counts",
+      "intuition": "With only two possible letters, the full window width and its count of a also determine its count of b.",
+      "approach": "Use the sum of the requested counts as the width. Move a window along the word, adjusting its count of a. For a full window with the requested count, record its start. Return all recorded starts.",
+      "hints": [
+        "If a width-four window has three a letters, how many b letters are left?"
+      ],
+      "code": "function solve(word, copiesA, copiesB) {\n    const width = copiesA + copiesB;\n    const out = [];\n    let count = 0;\n    for (let r = 0; r < word.length; r++) {\n        if (word[r] === \"a\") {\n            count += 1;\n        }\n        if (r >= width && word[r - width] === \"a\") {\n            count -= 1;\n        }\n        if (r + 1 >= width && count === copiesA) {\n            out.push(r - width + 1);\n        }\n    }\n    return out;\n}",
+      "pythonCode": "def solve(word, copiesA, copiesB):\n    width = copiesA + copiesB\n    out = []\n    count = 0\n    for r in range(len(word)):\n        if word[r] == \"a\":\n            count += 1\n        if r >= width and word[r - width] == \"a\":\n            count -= 1\n        if r + 1 >= width and count == copiesA:\n            out.append(r - width + 1)\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find all starts with the same two-letter counts\n    Use the sum of the requested counts as the width\n    Move a window along the word, adjusting its count of a\n    For a full window with the requested count, record its start\n    Return all recorded starts",
+        "python": "FUNCTION find all starts with the same two-letter counts\n    Use the sum of the requested counts as the width\n    Move a window along the word, adjusting its count of a\n    For a full window with the requested count, record its start\n    Return all recorded starts"
+      },
+      "walkthrough": "1. In \"aabb\" seek one a and one b. Width is two.\n2. The full windows aa, ab, bb have respectively two, one, and zero a letters.\n3. Only ab qualifies. Return [1].",
+      "pythonWalkthrough": "1. In \"aabb\" seek one a and one b. Width is two.\n2. The full windows aa, ab, bb have respectively two, one, and zero a letters.\n3. Only ab qualifies. Return [1].",
+      "explanation": "The fixed alphabet is essential: in a larger alphabet, a non-a letter need not be b.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(P)",
+      "variables": {
+        "N": "number of letters",
+        "P": "number of returned starts"
+      },
+      "example": "word = \"aabb\"\ncopiesA = 1\ncopiesB = 1\nOutput = [1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aabb",
+        1,
+        1
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        "aaa",
+        2,
+        0
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        "",
+        0,
+        1
+      ],
+      "want": []
+    }
+  ]
+}

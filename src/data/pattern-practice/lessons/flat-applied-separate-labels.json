@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "You have a copies of A and b copies of B. Use any subset to make a strip with no three consecutive equal labels. Return the greatest possible length. Both counts are nonnegative.\n\n**Examples**\n\n```text\na = 5\nb = 1\nOutput = 5\n```\n\n```text\na = 0\nb = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Make the longest two-label strip without triples",
+      "intuition": "A rare label is most valuable as a separator for the more plentiful label.",
+      "approach": "Remember the last label and the length of its current run. While labels remain: Prefer the more plentiful label. Switch to the other label if the preferred one would finish a triple. Stop if the only legal label is exhausted. Place the chosen label and update its count and run. Return the length placed.",
+      "hints": [
+        "A rare label is most valuable as a separator for the more plentiful label."
+      ],
+      "code": "function solve(a, b) {\n    const left = [a, b];\n    let last = -1, run = 0, length = 0;\n    while (left[0] + left[1] > 0) {\n        let next = left[0] >= left[1] ? 0 : 1;\n        if (next === last && run === 2) next = 1 - next;\n        if (left[next] === 0) break;\n        run = next === last ? run + 1 : 1;\n        last = next;\n        left[next]--;\n        length++;\n    }\n    return length;\n}",
+      "pythonCode": "def solve(a, b):\n    left = [a, b]\n    last, run, length = -1, 0, 0\n    while sum(left):\n        nxt = 0 if left[0] >= left[1] else 1\n        if nxt == last and run == 2:\n            nxt = 1 - nxt\n        if left[nxt] == 0:\n            break\n        run = run + 1 if nxt == last else 1\n        last = nxt\n        left[nxt] -= 1\n        length += 1\n    return length",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Make the longest two-label strip without triples\n    Remember the last label and the length of its current run.\n    While labels remain:\n        Prefer the more plentiful label.\n        Switch to the other label if the preferred one would finish a triple.\n        Stop if the only legal label is exhausted.\n        Place the chosen label and update its count and run.\n    Return the length placed.",
+        "python": "FUNCTION Make the longest two-label strip without triples\n    Remember the last label and the length of its current run.\n    While labels remain:\n        Prefer the more plentiful label.\n        Switch to the other label if the preferred one would finish a triple.\n        Stop if the only legal label is exhausted.\n        Place the chosen label and update its count and run.\n    Return the length placed."
+      },
+      "walkthrough": "1. With five A and one B, place A,A. Another A is forbidden.\n2. Place B, then A,A. The last A would create a triple and no B remains.\n3. The longest length is 5.",
+      "pythonWalkthrough": "1. With five A and one B, place A,A. Another A is forbidden.\n2. Place B, then A,A. The last A would create a triple and no B remains.\n3. The longest length is 5.",
+      "explanation": "If A is the majority and B has b copies, B can separate at most b+1 runs of two A labels. Taking the larger remaining count when legal consumes A before separators run out. When imbalance is smaller, all labels fit. The argument is symmetric for B.",
+      "timeComplexity": "O(A + B)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "A": "available copies of the first label",
+        "B": "available copies of the second label"
+      },
+      "example": "a = 5\nb = 1\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        1
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "want": 1
+    }
+  ]
+}

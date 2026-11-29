@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "For each price, return the number of consecutive days ending here whose prices are all at most today’s price. Include today.\n\n**Examples**\n\n```text\nprices = [5, 2, 4, 6]\nOutput = [1, 1, 2, 4]\n```\n\n```text\nprices = [3, 3]\nOutput = [1, 2]\n```",
+  "solutions": [
+    {
+      "title": "Measure every price span",
+      "intuition": "A previously saved block may be absorbed as a whole once its highest price is no larger than today’s.",
+      "approach": "For each price, begin its span at one. While the previous block is priced at most this high. Save the merged block and record its span. Return all spans.",
+      "hints": [
+        "Why does a popped block contribute more than one day?"
+      ],
+      "code": "function solve(prices) {\n    const blocks = [];\n    const out = [];\n    for (const price of prices) {\n        let span = 1;\n        while (blocks.length > 0 && blocks.at(-1)[0] <= price) {\n            span += blocks.pop()[1];\n        }\n        blocks.push([price, span]);\n        out.push(span);\n    }\n    return out;\n}",
+      "pythonCode": "def solve(prices):\n    blocks, out = [], []\n    for price in prices:\n        span = 1\n        while len(blocks) > 0 and blocks[-1][0] <= price:\n            span += blocks.pop()[1]\n        blocks.append([price, span])\n        out.append(span)\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure every price span\n    For each price, begin its span at one\n    While the previous block is priced at most this high:\n        Pop that block and add its length\n    Save the merged block and record its span\n    Return all spans",
+        "python": "FUNCTION measure every price span\n    For each price, begin its span at one\n    While the previous block is priced at most this high:\n        Pop that block and add its length\n    Save the merged block and record its span\n    Return all spans"
+      },
+      "walkthrough": "1. For [5,2,4,6], save separate one-day blocks for 5 and 2.\n2. The 4 absorbs the 2, giving span 2. The 6 absorbs that two-day block and the 5, giving span 4.\n3. Return [1,1,2,4].",
+      "pythonWalkthrough": "1. For [5,2,4,6], save separate one-day blocks for 5 and 2.\n2. The 4 absorbs the 2, giving span 2. The 6 absorbs that two-day block and the 5, giving span 4.\n3. Return [1,1,2,4].",
+      "explanation": "The stored span already includes every consecutive earlier day dominated by that block, so it must be added exactly once.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of days, including output and blocks"
+      },
+      "example": "prices = [5, 2, 4, 6]\nOutput = [1, 1, 2, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          4,
+          6
+        ]
+      ],
+      "want": [
+        1,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          3
+        ]
+      ],
+      "want": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ]
+}

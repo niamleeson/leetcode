@@ -1,0 +1,63 @@
+{
+  "descriptionMarkdown": "Given the emails already seen and a new row with an email field, return whether this row should be kept when only the first row for each email survives. Emails are exact strings.\n\n**Examples**\n\n```text\nseen = [\"x\", \"y\"]\nrow = {\"email\": \"y\", \"name\": \"New\"}\nOutput = false\n```\n\n```text\nseen = []\nrow = {\"email\": \"x\"}\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Remember one email address",
+      "intuition": "A duplicate is determined by the chosen key, so two different records can be duplicates for this operation.",
+      "hints": [
+        "Should a different name matter if the two email keys are identical?"
+      ],
+      "approach": "Read the chosen key and test membership before admitting the row.",
+      "code": "function solve(seen, row) {\n    return !seen.includes(row.email);\n}",
+      "pythonCode": "def solve(seen, row):\n    return row[\"email\"] not in seen",
+      "walkthrough": "The saved list contains x and y. The incoming row has email y and a new display name.\nThe key y was already seen, so return false.",
+      "pythonWalkthrough": "The saved list contains x and y. The incoming row has email y and a new display name.\nThe key y was already seen, so return false.",
+      "explanation": "Fields outside the key have no bearing on whether a row is a duplicate.",
+      "timeComplexity": "O(S + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "S": "number of saved email keys (string comparisons treated as single operations)"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION remember one email address\n    Read the email field from the row\n    Return whether that email has not appeared among the saved keys",
+        "python": "FUNCTION remember one email address\n    Read the email field from the row\n    Return whether that email has not appeared among the saved keys"
+      },
+      "example": "seen = [\"x\", \"y\"]\nrow = {\"email\": \"y\", \"name\": \"New\"}\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "x",
+          "y"
+        ],
+        {
+          "email": "y",
+          "name": "New"
+        }
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [],
+        {
+          "email": "x"
+        }
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          "x"
+        ],
+        {
+          "email": "z"
+        }
+      ],
+      "want": true
+    }
+  ]
+}

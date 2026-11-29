@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Find the value at zero-based ascending rank in a nonempty integer row. Use repeated three-way partitioning, without sorting. Repeated values occupy separate ranks.\n\n**Examples**\n\n```text\nnums = [4, 2, 2, 5, 3]\nrank = 3\nOutput = 4\n```\n\n```text\nnums = [8, 8, 8]\nrank = 1\nOutput = 8\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          2,
+          5,
+          3
+        ],
+        3
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        [
+          8,
+          8,
+          8
+        ],
+        1
+      ],
+      "want": 8
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Select one rank by repeated partitioning",
+      "intuition": "Once the smaller, equal and larger groups are known, only one group can contain the desired rank. Removing complete groups changes the rank inside the surviving group.",
+      "approach": "Start with all candidates. Choose a pivot and gather smaller and larger values, counting equal copies. If the desired rank is in the smaller group, repeat there. If it falls among the equal copies, return the pivot. Otherwise remove the smaller and equal ranks and repeat in the larger group.",
+      "hints": [
+        "If two smaller values and three equal values precede a larger candidate, how many ranks disappear?"
+      ],
+      "code": "function solve(nums, rank) {\n    while (true) {\n        let pivot = nums[Math.floor(nums.length / 2)];\n        let lower = [];\n        let higher = [];\n        let equal = 0;\n        for (const value of nums) {\n            if ((value < pivot)) {\n                lower.push(value);\n            } else {\n                if ((value > pivot)) {\n                    higher.push(value);\n                } else {\n                    equal += 1;\n                }\n            }\n        }\n        if ((rank < lower.length)) {\n            nums = lower;\n        } else {\n            if ((rank < (lower.length + equal))) {\n                return pivot;\n            } else {\n                rank -= (lower.length + equal);\n                nums = higher;\n            }\n        }\n    }\n}",
+      "pythonCode": "def solve(nums, rank):\n    while True:\n        pivot = nums[len(nums) // 2]\n        lower = []\n        higher = []\n        equal = 0\n        for value in nums:\n            if value < pivot:\n                lower.append(value)\n            elif value > pivot:\n                higher.append(value)\n            else:\n                equal += 1\n        if rank < len(lower):\n            nums = lower\n        elif rank < len(lower) + equal:\n            return pivot\n        else:\n            rank -= len(lower) + equal\n            nums = higher",
+      "englishPseudocode": {
+        "javascript": "FUNCTION select one rank by repeated partitioning\n    Start with all candidates\n    Choose a pivot and gather smaller and larger values, counting equal copies\n    If the desired rank is in the smaller group, repeat there\n    If it falls among the equal copies, return the pivot\n    Otherwise remove the smaller and equal ranks and repeat in the larger group",
+        "python": "FUNCTION select one rank by repeated partitioning\n    Start with all candidates\n    Choose a pivot and gather smaller and larger values, counting equal copies\n    If the desired rank is in the smaller group, repeat there\n    If it falls among the equal copies, return the pivot\n    Otherwise remove the smaller and equal ranks and repeat in the larger group"
+      },
+      "walkthrough": "1. In [4,2,2,5,3], find rank 3. The middle pivot 2 has zero smaller entries, two equal copies and larger entries [4,5,3].\n2. Rank 3 belongs in the larger group at local rank 1. Pivot 5 leaves [4,3] smaller; rank 1 stays there.\n3. Pivot 3 has one equal copy. Go to [4] at rank 0 and return 4.",
+      "pythonWalkthrough": "1. In [4,2,2,5,3], find rank 3. The middle pivot 2 has zero smaller entries, two equal copies and larger entries [4,5,3].\n2. Rank 3 belongs in the larger group at local rank 1. Pivot 5 leaves [4,3] smaller; rank 1 stays there.\n3. Pivot 3 has one equal copy. Go to [4] at rank 0 and return 4.",
+      "explanation": "The equal group removes at least the pivot on each iteration. A fixed middle-position pivot can still lead to quadratic time when partitions are repeatedly unbalanced.",
+      "timeComplexity": "O(N²)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of candidates; worst-case time and maximum live auxiliary storage"
+      },
+      "example": "nums = [4, 2, 2, 5, 3]\nrank = 3\nOutput = 4"
+    }
+  ]
+}

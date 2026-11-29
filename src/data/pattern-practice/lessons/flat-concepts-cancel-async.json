@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "A finite event trace contains \"done\" and \"cancel\", each appearing exactly once. Set up an asynchronous result before replaying the events. The first signal to settle the result wins. Await it and return the winning signal.\n\n**Examples**\n\n```text\nevents = [\"cancel\", \"done\"]\nOutput = \"cancel\"\n```\n\n```text\nevents = [\"done\", \"cancel\"]\nOutput = \"done\"\n```",
+  "solutions": [
+    {
+      "title": "Race a completion signal with a cancellation signal",
+      "intuition": "The two event sources share one observable outcome. Observers must be attached before either event is delivered.",
+      "hints": [
+        "When a cancelled operation eventually finishes, why should the caller still receive cancellation?"
+      ],
+      "approach": "Subscribe before replay. In JavaScript race the two promises; in Python settle one future from the first event.",
+      "code": "async function solve(events) {\n    let finish;\n    let cancel;\n    const work = new Promise(resolve => { finish = () => resolve(\"done\"); });\n    const stopped = new Promise(resolve => { cancel = () => resolve(\"cancel\"); });\n    const winner = Promise.race([work, stopped]);\n    for (const event of events) {\n        if (event === \"done\") finish();\n        else cancel();\n    }\n    return await winner;\n}",
+      "pythonCode": "import asyncio\n\nasync def solve(events):\n    winner = asyncio.get_running_loop().create_future()\n    def signal(event):\n        if not winner.done():\n            winner.set_result(event)\n    for event in events:\n        signal(event)\n    return await winner",
+      "walkthrough": "Connect both signals. For [cancel, done], cancel settles the observed result first.\nThe subsequent done signal cannot change the winner. Awaiting returns cancel.",
+      "pythonWalkthrough": "Connect both signals. For [cancel, done], cancel settles the observed result first.\nThe subsequent done signal cannot change the winner. Awaiting returns cancel.",
+      "explanation": "The race chooses the outcome visible to the caller. Stopping underlying work requires its own cancellation handling.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION race a completion signal with a cancellation signal\n    Create an observable task for the first terminal signal\n    Connect the completion and cancellation events before delivering either one\n    Replay the events in their input order\n    Return the winning signal from the awaited task",
+        "python": "FUNCTION race a completion signal with a cancellation signal\n    Create an observable task for the first terminal signal\n    Connect the completion and cancellation events before delivering either one\n    Replay the events in their input order\n    Return the winning signal from the awaited task"
+      },
+      "example": "events = [\"cancel\", \"done\"]\nOutput = \"cancel\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "cancel",
+          "done"
+        ]
+      ],
+      "want": "cancel"
+    },
+    {
+      "args": [
+        [
+          "done",
+          "cancel"
+        ]
+      ],
+      "want": "done"
+    }
+  ]
+}

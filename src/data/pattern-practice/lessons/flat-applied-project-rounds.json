@@ -1,0 +1,72 @@
+{
+  "descriptionMarkdown": "Each project is [capital required, nonnegative profit] and can be chosen once. Required capital is a threshold you keep. Starting with capital, choose at most rounds projects and return the maximum final capital.\n\n**Examples**\n\n```text\nprojects = [[1, 2], [3, 5], [0, 1]]\ncapital = 1\nrounds = 2\nOutput = 8\n```\n\n```text\nprojects = []\ncapital = 0\nrounds = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Fund several rounds of eligible projects",
+      "intuition": "Taking the largest available nonnegative profit leaves at least as many projects affordable next round as taking any smaller gain.",
+      "approach": "Sort projects by unlock cost and maintain a profit queue for all newly affordable projects on each round.",
+      "hints": [
+        "Sort projects by the capital needed to unlock them."
+      ],
+      "code": "function solve(projects, capital, rounds) {\n    function push(h, x) {\n        h.push(x);\n        let i = h.length - 1;\n        while (i > 0) {\n            const p = Math.floor((i - 1) / 2);\n            if (h[p] <= h[i]) break;\n            [h[p], h[i]] = [h[i], h[p]];\n            i = p;\n        }\n    }\n    function sink(h, i) {\n        while (2*i + 1 < h.length) {\n            let child = 2*i + 1;\n            if (child + 1 < h.length && h[child+1] < h[child]) child++;\n            if (h[i] <= h[child]) break;\n            [h[i], h[child]] = [h[child], h[i]];\n            i = child;\n        }\n    }\n    function pop(h) {\n        const first = h[0];\n        const last = h.pop();\n        if (h.length) {\n            h[0] = last;\n            sink(h, 0);\n        }\n        return first;\n    }\n    const byCost = projects.slice().sort((a,b) => a[0]-b[0]);\n    const ready = [];\n    let i = 0;\n    for (let r = 0; r < rounds; r++) {\n        while (i < byCost.length && byCost[i][0] <= capital) {\n            push(ready, -byCost[i][1]);\n            i++;\n        }\n        if (!ready.length) break;\n        capital -= pop(ready);\n    }\n    return capital;\n}",
+      "pythonCode": "def solve(projects, capital, rounds):\n    import heapq\n    by_cost = sorted(projects)\n    ready = []\n    i = 0\n    for _ in range(rounds):\n        while i < len(by_cost) and by_cost[i][0] <= capital:\n            heapq.heappush(ready, -by_cost[i][1])\n            i += 1\n        if not ready:\n            break\n        capital -= heapq.heappop(ready)\n    return capital",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fund several rounds of eligible projects\n    Sort projects by the capital needed to unlock them.\n    For each available round:\n        Add every newly affordable project to the profit queue.\n        Stop if the queue is empty. Otherwise claim its largest gain and increase capital.\n    Return the final capital.",
+        "python": "FUNCTION fund several rounds of eligible projects\n    Sort projects by the capital needed to unlock them.\n    For each available round:\n        Add every newly affordable project to the profit queue.\n        Stop if the queue is empty. Otherwise claim its largest gain and increase capital.\n    Return the final capital."
+      },
+      "walkthrough": "1. Capital 1 can fund [1, 2] and [0, 1], so claim profit 2 and reach 3.\n2. The project [3, 5] now enters the queue. Claim 5 in round two and return 8.",
+      "pythonWalkthrough": "1. Capital 1 can fund [1, 2] and [0, 1], so claim profit 2 and reach 3.\n2. The project [3, 5] now enters the queue. Claim 5 in round two and return 8.",
+      "explanation": "When choosing at most a fixed number of projects, the largest available gain keeps future capital at least as high as any alternative first choice.",
+      "timeComplexity": "O((N + 1) × log(N + 2))",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "Number of available projects."
+      },
+      "example": "projects = [[1, 2], [3, 5], [0, 1]]\ncapital = 1\nrounds = 2\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        1,
+        2
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        [],
+        0,
+        3
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            4
+          ]
+        ],
+        0,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

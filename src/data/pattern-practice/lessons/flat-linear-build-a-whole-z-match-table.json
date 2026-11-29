@@ -1,0 +1,47 @@
+{
+  "descriptionMarkdown": "For each position after the first, return how many letters match the beginning of this lowercase ASCII word. Use zero for the first position. Reuse the rightmost known matching interval.\n\n**Examples**\n\n```text\nword = \"aaab\"\nOutput = [0, 2, 1, 0]\n```\n\n```text\nword = \"\"\nOutput = []\n```",
+  "cases": [
+    {
+      "args": [
+        "aaab"
+      ],
+      "want": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": []
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Build a whole Z match table",
+      "intuition": "A position inside the current matching interval can borrow a prefix match, but agreement beyond the interval still needs testing.",
+      "approach": "Start with zero match lengths and an empty matching interval. For each position after the first. Return the match lengths.",
+      "hints": [
+        "Which boundary limits the length that can be borrowed safely?"
+      ],
+      "code": "function solve(word) {\n    const z = Array(word.length).fill(0);\n    let left = 0;\n    let end = 0;\n    for (let i = 1; i < word.length; i++) {\n        if (i < end) z[i] = Math.min(z[i - left], end - i);\n        while (i + z[i] < word.length && word[z[i]] === word[i + z[i]]) z[i]++;\n        if (i + z[i] > end) {\n            left = i;\n            end = i + z[i];\n        }\n    }\n    return z;\n}",
+      "pythonCode": "def solve(word):\n    z = [0] * len(word)\n    left = 0\n    end = 0\n    for i in range(1, len(word)):\n        if i < end:\n            z[i] = min(z[i - left], end - i)\n        while i + z[i] < len(word) and word[z[i]] == word[i + z[i]]:\n            z[i] += 1\n        if i + z[i] > end:\n            left = i\n            end = i + z[i]\n    return z",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build a whole z match table\n    Start with zero match lengths and an empty matching interval\n    For each position after the first:\n        If it is inside the interval, borrow the corresponding prefix match up to the interval end\n        Compare letters just beyond the known match until agreement stops\n        If the match reaches farther right, remember its interval\n    Return the match lengths",
+        "python": "FUNCTION build a whole z match table\n    Start with zero match lengths and an empty matching interval\n    For each position after the first:\n        If it is inside the interval, borrow the corresponding prefix match up to the interval end\n        Compare letters just beyond the known match until agreement stops\n        If the match reaches farther right, remember its interval\n    Return the match lengths"
+      },
+      "walkthrough": "1. For aaab, index 1 matches two a letters before b. Save length 2 and interval [1,3).\n2. Index 2 is inside: borrow one remaining a. The next comparison meets b, so keep length 1.\n3. At index 3 the first letter a disagrees with b. Return [0,2,1,0].",
+      "pythonWalkthrough": "1. For aaab, index 1 matches two a letters before b. Save length 2 and interval [1,3).\n2. Index 2 is inside: borrow one remaining a. The next comparison meets b, so keep length 1.\n3. At index 3 the first letter a disagrees with b. Return [0,2,1,0].",
+      "explanation": "Every fresh comparison extending the known right boundary pays for one new position. A comparison that stops a match occurs at most once per start.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of letters; space includes the table"
+      },
+      "example": "word = \"aaab\"\nOutput = [0, 2, 1, 0]"
+    }
+  ]
+}

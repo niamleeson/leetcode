@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "Return the first starting index of a nonempty lowercase ASCII label in text, or -1. The correct proper-prefix overlap table for label is supplied. Scan the text once, reusing overlaps after mismatches.\n\n**Examples**\n\n```text\ntext = \"aaab\"\nlabel = \"aab\"\ntable = [0, 1, 0]\nOutput = 1\n```\n\n```text\ntext = \"ba\"\nlabel = \"aa\"\ntable = [0, 1]\nOutput = -1\n```",
+  "cases": [
+    {
+      "args": [
+        "aaab",
+        "aab",
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "ba",
+        "aa",
+        [
+          0,
+          1
+        ]
+      ],
+      "want": -1
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Find a label using its prefix table",
+      "intuition": "The matched length describes the end of the already-read text. Shortening it keeps a valid overlap without moving the text cursor back.",
+      "approach": "Begin with no matched letters. Read each text letter in order. Report that the label was absent.",
+      "hints": [
+        "When the full label ends here, how far back did it begin?"
+      ],
+      "code": "function solve(text, label, table) {\n    let size = 0;\n    for (let i = 0; i < text.length; i++) {\n        while (((size > 0) && (label[size] !== text[i]))) {\n            size = table[(size - 1)];\n        }\n        if ((label[size] === text[i])) {\n            size += 1;\n        }\n        if ((size === label.length)) {\n            return ((i + 1) - size);\n        }\n    }\n    return -1;\n}",
+      "pythonCode": "def solve(text, label, table):\n    size = 0\n    for i in range(len(text)):\n        while size > 0 and label[size] != text[i]:\n            size = table[size - 1]\n        if label[size] == text[i]:\n            size += 1\n        if size == len(label):\n            return i + 1 - size\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a label using its prefix table\n    Begin with no matched letters\n    Read each text letter in order:\n        While it disagrees with the next label letter and an overlap remains, fall back to the next shorter overlap\n        If it matches the next label letter, extend the match\n        If the label is complete, return its starting position\n    Report that the label was absent",
+        "python": "FUNCTION find a label using its prefix table\n    Begin with no matched letters\n    Read each text letter in order:\n        While it disagrees with the next label letter and an overlap remains, fall back to the next shorter overlap\n        If it matches the next label letter, extend the match\n        If the label is complete, return its starting position\n    Report that the label was absent"
+      },
+      "walkthrough": "1. Find aab in aaab using [0,1,0]. The first two a letters extend the match to length 2.\n2. The third a disagrees with b. Fall back to length 1, then match a to regain length 2.\n3. The last b completes three letters at index 3. Return start 1.",
+      "pythonWalkthrough": "1. Find aab in aaab using [0,1,0]. The first two a letters extend the match to length 2.\n2. The third a disagrees with b. Fall back to length 1, then match a to regain length 2.\n3. The last b completes three letters at index 3. Return start 1.",
+      "explanation": "Every fallback preserves a valid suffix of the text just read. Completing the pattern on the earliest possible end yields the first start.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of text letters; the supplied table uses no additional space"
+      },
+      "example": "text = \"aaab\"\nlabel = \"aab\"\ntable = [0, 1, 0]\nOutput = 1"
+    }
+  ]
+}

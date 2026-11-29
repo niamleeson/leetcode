@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "The final choice is uniformly random from a list of distinct seat labels containing own. Return the probability that the chosen seat is own. There is at least one label.\n\n**Examples**\n\n```text\nseats = [\"A\", \"Z\"]\nown = \"Z\"\nOutput = 0.5\n```\n\n```text\nseats = [\"A\"]\nown = \"A\"\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count two equally likely final seats",
+      "intuition": "Exactly one of the equally likely final choices is the desired seat.",
+      "hints": [
+        "How many of the two or three possible choices are favorable?"
+      ],
+      "approach": "Count the single favorable choice among equally likely seats.",
+      "code": "function solve(seats, own) {\n    return 1 / seats.length;\n}",
+      "pythonCode": "def solve(seats, own):\n    return 1 / len(seats)",
+      "walkthrough": "With final choices A and Z, and own seat Z, there are two equally likely choices and one success. Return 0.5.",
+      "pythonWalkthrough": "With final choices A and Z, and own seat Z, there are two equally likely choices and one success. Return 0.5.",
+      "explanation": "Each available seat has the same chance of being picked.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION count two equally likely final seats\n    Count all equally likely final choices\n    Use one favorable choice for the passenger’s seat\n    Return its share of all choices",
+        "python": "FUNCTION count two equally likely final seats\n    Count all equally likely final choices\n    Use one favorable choice for the passenger’s seat\n    Return its share of all choices"
+      },
+      "example": "seats = [\"A\", \"Z\"]\nown = \"Z\"\nOutput = 0.5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "Z"
+        ],
+        "Z"
+      ],
+      "want": 0.5
+    },
+    {
+      "args": [
+        [
+          "A"
+        ],
+        "A"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "B"
+      ],
+      "want": 0.25
+    }
+  ]
+}

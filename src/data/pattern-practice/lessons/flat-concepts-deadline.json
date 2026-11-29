@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A task and its timeout start together. The task resolves after duration milliseconds; the timeout fires at limit milliseconds. Return \"value\" if the task finishes first or ties, otherwise \"timeout\". Both times are nonnegative.\n\n**Examples**\n\n```text\nduration = 6\nlimit = 4\nOutput = \"timeout\"\n```\n\n```text\nduration = 3\nlimit = 3\nOutput = \"value\"\n```",
+  "solutions": [
+    {
+      "title": "Which task finishes before its deadline?",
+      "intuition": "The earlier completion determines the result. This exercise defines which event wins a tie.",
+      "hints": [
+        "How is waiting for the first event different from waiting for both events?"
+      ],
+      "approach": "Select the earlier completion, using the stated tie convention.",
+      "code": "function solve(duration, limit) {\n    return duration <= limit ? \"value\" : \"timeout\";\n}",
+      "pythonCode": "def solve(duration, limit):\n    return \"value\" if duration <= limit else \"timeout\"",
+      "walkthrough": "A six-millisecond task faces a four-millisecond limit. At time 4 only the timeout is ready.\nReturn \"timeout\".",
+      "pythonWalkthrough": "A six-millisecond task faces a four-millisecond limit. At time 4 only the timeout is ready.\nReturn \"timeout\".",
+      "explanation": "Real timer APIs may order same-time events according to scheduling. The explicit tie rule keeps this small timing model deterministic.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION which task finishes before its deadline?\n    Compare the two completion times\n    Choose the value when it is ready before or at the limit\n    Otherwise report the timeout",
+        "python": "FUNCTION which task finishes before its deadline?\n    Compare the two completion times\n    Choose the value when it is ready before or at the limit\n    Otherwise report the timeout"
+      },
+      "example": "duration = 6\nlimit = 4\nOutput = \"timeout\""
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        4
+      ],
+      "want": "timeout"
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "want": "value"
+    },
+    {
+      "args": [
+        0,
+        5
+      ],
+      "want": "value"
+    }
+  ]
+}

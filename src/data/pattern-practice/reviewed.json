@@ -112,6 +112,9 @@
       2095,
       2130,
       2674
+    ],
+    "trim-boundary-runs": [
+      2211
     ]
   },
   "queue": {
@@ -250,6 +253,9 @@
       3306,
       3325,
       3329
+    ],
+    "find-a-window-by-binary-search": [
+      658
     ]
   },
   "linked-list": {
@@ -424,18 +430,18 @@
     ],
     "match-a-substring": [
       551,
+      796,
+      1668,
       1784,
       1967,
       2124,
       2264,
-      2546,
+      3407,
       3995
     ],
-    "index-substring-starts-with-suffixes": [
-      1163
-    ],
+    "index-substring-starts-with-suffixes": [],
     "grow-or-test-a-palindrome": [
-      3646
+      1332
     ]
   },
   "stack": {
@@ -458,7 +464,10 @@
       232
     ],
     "keep-unfinished-work-on-a-stack": [
-      331
+      144,
+      331,
+      388,
+      589
     ]
   },
   "sorting": {
@@ -476,6 +485,7 @@
       2070,
       2377,
       2545,
+      2724,
       3631
     ],
     "read-rank-positions-after-sorting": [
@@ -499,6 +509,12 @@
     ],
     "holes-in-an-ordered-span": [
       1033
+    ],
+    "order-values-with-a-heap": [
+      912
+    ],
+    "count-pair-crossings": [
+      2938
     ]
   },
   "binary-search": {
@@ -642,27 +658,14 @@
     ],
     "time": [
       2621,
-      2627,
-      2636,
-      2637,
-      2650,
-      2676,
-      2715,
       2721,
       2723,
-      2725,
       2795,
-      2805,
       2821
     ],
     "callbacks": [
-      2626,
-      2631,
       2634,
       2635,
-      2695,
-      2724,
-      2804,
       2823
     ],
     "nested": [
@@ -686,7 +689,8 @@
     ],
     "receiver": [
       2693,
-      2754
+      2754,
+      2804
     ],
     "arguments": [
       2693,
@@ -698,6 +702,34 @@
     ],
     "container-keys": [
       2727
+    ],
+    "debounce": [
+      2627
+    ],
+    "timeout": [
+      2637
+    ],
+    "reduce": [
+      2626,
+      2695
+    ],
+    "group-by": [
+      2631,
+      2822
+    ],
+    "cancel-timers": [
+      2715,
+      2725,
+      2805
+    ],
+    "cancel-async": [
+      2650
+    ],
+    "throttle": [
+      2676
+    ],
+    "adapt-callback": [
+      2776
     ]
   },
   "tables": {
@@ -765,6 +797,7 @@
       2734,
       2864,
       3723,
+      3752,
       4059
     ],
     "limited-gain": [
@@ -781,6 +814,8 @@
       2600,
       2918,
       3139,
+      3633,
+      3635,
       3724,
       3789,
       3800,
@@ -993,7 +1028,8 @@
       1154,
       1184,
       2409,
-      3911
+      3911,
+      3998
     ],
     "group-consecutive-equal-readings": [
       1121,
@@ -1034,13 +1070,8 @@
       4022
     ],
     "divisibility": [
-      1247,
-      1936,
-      2177,
       2413,
-      2541,
-      3012,
-      3190
+      3012
     ],
     "base-digits": [
       165,
@@ -1066,6 +1097,7 @@
       754,
       829,
       922,
+      1247,
       1276,
       1342,
       1374,
@@ -1113,6 +1145,7 @@
       1954,
       2110,
       2579,
+      3752,
       3857,
       3958
     ],
@@ -1127,6 +1160,7 @@
       1217,
       1806,
       1974,
+      2757,
       3379,
       3680,
       3802,
@@ -1169,6 +1203,11 @@
     ],
     "coin-remainders": [
       2979
+    ],
+    "test-divisibility": [
+      2177,
+      2541,
+      3190
     ]
   },
   "bits": {
@@ -1208,6 +1247,12 @@
       3595,
       3646,
       3670
+    ],
+    "low-ones-mask": [
+      3125
+    ],
+    "preserve-a-live-bit": [
+      2546
     ]
   },
   "geometry": {
@@ -1230,8 +1275,16 @@
     ]
   },
   "probability": {
-    "sample": [
-      478
+    "weighted-outcomes": [
+      808,
+      837,
+      1093
+    ],
+    "outcomes": [
+      1230
+    ],
+    "symmetric-choices": [
+      1227
     ]
   },
   "iteration": {
@@ -1367,6 +1420,9 @@
     ],
     "inverse-moves": [
       3609
+    ],
+    "alternating-ordered-choices": [
+      2868
     ]
   },
   "dynamic-programming": {
@@ -1411,7 +1467,16 @@
   },
   "prefix-trees": {
     "paths": [
+      208,
+      1804,
       4077
+    ],
+    "bit-trie": [
+      421,
+      1707,
+      2479,
+      2935,
+      3845
     ]
   },
   "range-queries": {

@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "cap[u][v] gives the nonnegative integer capacity from u to v. Zero means no pipe. In a small network of at least two vertices, send as much flow as possible from vertex zero to the last vertex. Return the maximum amount.\n\n**Examples**\n\n```text\ncap = [[0, 2, 1], [0, 0, 1], [0, 0, 0]]\nOutput = 2\n```\n\n```text\ncap = [[0, 0], [0, 0]]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Route as much water as the pipes allow",
+      "intuition": "Each successful search adds water along one route. Reverse room allows later routes to change earlier choices.",
+      "hints": [
+        "What does an unreachable sink mean after all possible reverse moves are included?"
+      ],
+      "approach": "Find a residual route with BFS, push its bottleneck, and retry from the updated network.",
+      "explanation": "When no route remains, all capacity crossing from the reachable side to the unreachable side is exhausted. No flow can exceed that cut, so the current flow is maximal.",
+      "code": "function solve(cap) {\n    const n = cap.length, sink = n - 1;\n    const room = cap.map(row => row.slice());\n    let total = 0;\n    while (true) {\n        const parent = Array(n).fill(-1), queue = [0];\n        parent[0] = 0;\n        for (let head = 0; head < queue.length && parent[sink] === -1; head++) {\n            const u = queue[head];\n            for (let v = 0; v < n; v++) {\n                if (parent[v] === -1 && room[u][v] > 0) {\n                    parent[v] = u;\n                    queue.push(v);\n                }\n            }\n        }\n        if (parent[sink] === -1) return total;\n        let extra = Infinity;\n        for (let v = sink; v !== 0; v = parent[v]) {\n            extra = Math.min(extra, room[parent[v]][v]);\n        }\n        for (let v = sink; v !== 0; v = parent[v]) {\n            const u = parent[v];\n            room[u][v] -= extra;\n            room[v][u] += extra;\n        }\n        total += extra;\n    }\n}",
+      "pythonCode": "def solve(cap):\n    n = len(cap)\n    sink = n - 1\n    room = [row[:] for row in cap]\n    total = 0\n    while True:\n        parent = [-1] * n\n        parent[0] = 0\n        queue = [0]\n        for u in queue:\n            if parent[sink] != -1:\n                break\n            for v in range(n):\n                if parent[v] == -1 and room[u][v] > 0:\n                    parent[v] = u\n                    queue.append(v)\n        if parent[sink] == -1:\n            return total\n        extra = float(\"inf\")\n        v = sink\n        while v != 0:\n            extra = min(extra, room[parent[v]][v])\n            v = parent[v]\n        v = sink\n        while v != 0:\n            u = parent[v]\n            room[u][v] -= extra\n            room[v][u] += extra\n            v = u\n        total += extra",
+      "englishPseudocode": {
+        "javascript": "FUNCTION route as much water as the pipes allow\n    Copy all capacities as the initial remaining room\n    Repeatedly search from the source along edges with positive room\n        Save a discovery parent for each reachable vertex\n        If no route reaches the sink, return the total\n        Follow the parents to find the least room on the route\n        Send that amount, reducing forward room and adding reverse room\n        Increase the total by the amount sent",
+        "python": "FUNCTION route as much water as the pipes allow\n    Copy all capacities as the initial remaining room\n    Repeatedly search from the source along edges with positive room\n        Save a discovery parent for each reachable vertex\n        If no route reaches the sink, return the total\n        Follow the parents to find the least room on the route\n        Send that amount, reducing forward room and adding reverse room\n        Increase the total by the amount sent"
+      },
+      "walkthrough": "For pipes 0→1 of capacity 2, 1→2 of capacity 1 and 0→2 of capacity 1, BFS first uses 0→2. Send 1. Next it finds 0→1→2 and sends 1, exhausting 1→2. A final search reaches 1 but cannot reach 2. Return 2.",
+      "pythonWalkthrough": "For pipes 0→1 of capacity 2, 1→2 of capacity 1 and 0→2 of capacity 1, BFS first uses 0→2. Send 1. Next it finds 0→1→2 and sends 1, exhausting 1→2. A final search reaches 1 but cannot reach 2. Return 2.",
+      "timeComplexity": "O((F + 1) * V²)",
+      "spaceComplexity": "O(V²)",
+      "variables": {
+        "F": "maximum integral flow; each successful search sends at least one unit",
+        "V": "number of vertices in the capacity matrix"
+      },
+      "example": "cap = [[0, 2, 1], [0, 0, 1], [0, 0, 0]]\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

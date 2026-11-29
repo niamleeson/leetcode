@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "The smaller bid has higher priority. Return the amount to serve first.\n\n**Examples**\n\n```text\na = 6\nb = 2\nOutput = 2\n```\n\n```text\na = 4\nb = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Pick the next value from two bids",
+      "intuition": "A min-priority queue makes the smallest pending value its next answer.",
+      "approach": "Compare the two bids and return the smaller amount.",
+      "hints": [
+        "Compare the two available bids."
+      ],
+      "code": "function solve(a, b) {\n    return Math.min(a, b);\n}",
+      "pythonCode": "def solve(a, b):\n    return min(a, b)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION pick the next value from two bids\n    Compare the two available bids.\n    Return the smaller amount.",
+        "python": "FUNCTION pick the next value from two bids\n    Compare the two available bids.\n    Return the smaller amount."
+      },
+      "walkthrough": "1. The pending bids are 6 and 2.\n2. The second bid is smaller. Return 2.",
+      "pythonWalkthrough": "1. The pending bids are 6 and 2.\n2. The second bid is smaller. Return 2.",
+      "explanation": "A tie changes no amount in the result.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 6\nb = 2\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 4
+    }
+  ]
+}

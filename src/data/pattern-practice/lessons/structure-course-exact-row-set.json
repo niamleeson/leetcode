@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Requirements are IDs zero through n minus one. Each row lists distinct valid requirement IDs. Return whether some subset of the nonempty rows covers every requirement exactly once. Use at most ten rows.\n\n**Examples**\n\n```text\nn = 3\nrows = [[0, 1], [0], [1, 2]]\nOutput = true\n```\n\n```text\nn = 2\nrows = [[0]]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Cover every badge requirement exactly once",
+      "intuition": "Every exact solution must contain one compatible row covering the first missing requirement.",
+      "hints": [
+        "What information needs restoring when a row cannot be extended?"
+      ],
+      "approach": "Branch on rows covering a single chosen missing requirement and reject intersecting rows.",
+      "explanation": "The first uncovered requirement forces progress; trying all its compatible rows preserves every possible exact solution.",
+      "code": "function solve(n, rows) {\n    const covered = new Set();\n    function search() {\n        if (covered.size === n) return true;\n        let first = 0;\n        while (covered.has(first)) first++;\n        for (const row of rows) {\n            if (!row.includes(first) || row.some(col => covered.has(col))) continue;\n            for (const col of row) covered.add(col);\n            if (search()) return true;\n            for (const col of row) covered.delete(col);\n        }\n        return false;\n    }\n    return search();\n}",
+      "pythonCode": "def solve(n, rows):\n    covered = set()\n    def search():\n        if len(covered) == n:\n            return True\n        first = next(i for i in range(n) if i not in covered)\n        for row in rows:\n            if first not in row or any(col in covered for col in row):\n                continue\n            covered.update(row)\n            if search():\n                return True\n            covered.difference_update(row)\n        return False\n    return search()",
+      "englishPseudocode": {
+        "javascript": "FUNCTION cover every badge requirement exactly once\n    If every requirement is covered, accept this selection\n    Choose the first uncovered requirement\n    Try each row that includes it and touches no covered requirement:\n        Mark this row’s requirements and search for the rest\n        If that search succeeds, accept; otherwise undo the marks\n    Reject when every possible row fails",
+        "python": "FUNCTION cover every badge requirement exactly once\n    If every requirement is covered, accept this selection\n    Choose the first uncovered requirement\n    Try each row that includes it and touches no covered requirement:\n        Mark this row’s requirements and search for the rest\n        If that search succeeds, accept; otherwise undo the marks\n    Reject when every possible row fails"
+      },
+      "walkthrough": "With requirements 0, 1, 2 and rows [[0,1],[0],[1,2]], try [0,1] first. No nonoverlapping row can supply 2, so undo it. Try [0], then [1,2]. Every requirement is covered once. Return true.",
+      "pythonWalkthrough": "With requirements 0, 1, 2 and rows [[0,1],[0],[1,2]], try [0,1] first. No nonoverlapping row can supply 2, so undo it. Try [0], then [1,2]. Every requirement is covered once. Return true.",
+      "timeComplexity": "O((N + S + 1) * 2^R)",
+      "spaceComplexity": "O(N + R)",
+      "variables": {
+        "N": "number of requirements",
+        "R": "number of rows",
+        "S": "total number of requirement IDs in all rows"
+      },
+      "example": "n = 3\nrows = [[0, 1], [0], [1, 2]]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        2,
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "want": false
+    }
+  ]
+}

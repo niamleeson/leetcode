@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "A binary tree is either null or [value, left subtree, right subtree]. All keys in a left branch are smaller than its root and all in a right branch are larger. Return whether target is present.\n\n**Examples**\n\n```text\ntree = [4, [2, null, [3, null, null]], [7, null, null]]\ntarget = 3\nOutput = true\n```\n\n```text\ntree = null\ntarget = 1\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Search a complete ordered tree",
+      "intuition": "The search-tree ordering excludes one complete branch at each comparison.",
+      "approach": "Follow the only branch whose permitted range contains the target.",
+      "hints": [
+        "Which branch could contain a key smaller than the current one?"
+      ],
+      "code": "function solve(tree, target) {\n    while (tree !== null) {\n        if (tree[0] === target) return true;\n        tree = target < tree[0] ? tree[1] : tree[2];\n    }\n    return false;\n}",
+      "pythonCode": "def solve(tree, target):\n    while tree is not None:\n        if tree[0] == target:\n            return True\n        tree = tree[1] if target < tree[0] else tree[2]\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION search a complete ordered tree\n    While the current node exists:\n        Return true for an exact match\n        Continue left for a smaller target, right for a larger one\n    An empty branch means the target is absent",
+        "python": "FUNCTION search a complete ordered tree\n    While the current node exists:\n        Return true for an exact match\n        Continue left for a smaller target, right for a larger one\n    An empty branch means the target is absent"
+      },
+      "walkthrough": "Looking for 3 at root 4, go left. At 2 go right. Reach 3 and return true.",
+      "pythonWalkthrough": "Looking for 3 at root 4, go left. At 2 go right. Reach 3 and return true.",
+      "explanation": "Disjoint key ranges keep a discarded branch from hiding the target.",
+      "timeComplexity": "O(H)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "H": "height of the search tree"
+      },
+      "example": "tree = [4, [2, null, [3, null, null]], [7, null, null]]\ntarget = 3\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          [
+            2,
+            null,
+            [
+              3,
+              null,
+              null
+            ]
+          ],
+          [
+            7,
+            null,
+            null
+          ]
+        ],
+        3
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        null,
+        1
+      ],
+      "want": false
+    }
+  ]
+}

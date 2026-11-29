@@ -5,6 +5,7 @@ import { useTheme } from '../hooks/useTheme';
 const navItems = [
   { path: '/practice', label: 'Practice logic' },
   { path: '/algo-practice', label: 'Algo Practice' },
+  { path: '/neetcode-algo-practice', label: 'NeetCode Algo Practice' },
   { path: '/problems', label: 'All Problems' },
   { path: '/daily', label: 'Daily Questions' },
   { path: '/dsa', label: 'DSA Reference' },
@@ -93,8 +94,9 @@ export default function Sidebar() {
             const isActive = location.pathname === item.path || (
               item.path === '/daily' && location.pathname.startsWith('/problem/') && new URLSearchParams(location.search).has('daily')
             ) || (
-              item.path === '/algo-practice' && (location.pathname.startsWith('/algo-practice/') || location.pathname.startsWith('/dp-practice') ||
-                inCourse)
+              item.path === '/algo-practice' && location.pathname.startsWith('/algo-practice/')
+            ) || (
+              item.path === '/neetcode-algo-practice' && (location.pathname.startsWith('/neetcode-algo-practice/') || location.pathname.startsWith('/dp-practice') || inCourse)
             ) || (
               item.path === '/practice' && !inCourse && location.pathname.startsWith('/practice/')
             ) || (

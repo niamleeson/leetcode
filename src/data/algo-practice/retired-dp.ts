@@ -29,7 +29,7 @@ const warmupProblems = new Map<string, number>([
 ]);
 
 export function replacementDPPath(slug?: string) {
-  const course = '/algo-practice/dynamic-programming';
+  const course = '/neetcode-algo-practice/dynamic-programming';
   if (!slug) return course;
   const problem = /^leetcode-(\d+)$/.exec(slug)?.[1] ?? warmupProblems.get(slug);
   return problem ? '/problem/' + problem : course + '/' + slug;

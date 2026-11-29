@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "Group nonempty lowercase labels by first letter. In each group keep input order and duplicates. Return an object mapping letters to lists. Use a callback to compute each label’s key.\n\n**Examples**\n\n```text\nlabels = [\"bo\", \"ada\", \"ben\"]\nOutput = {\"b\": [\"bo\", \"ben\"], \"a\": [\"ada\"]}\n```\n\n```text\nlabels = []\nOutput = {}\n```",
+  "solutions": [
+    {
+      "title": "Group labels by the key a callback returns",
+      "intuition": "Computing the key and appending to its group are separate decisions.",
+      "hints": [
+        "If two distinct labels produce the same key, where should the second one go?"
+      ],
+      "approach": "Keep one list per computed key and append each item to exactly one list.",
+      "code": "function solve(labels) {\n    const byFirstLetter = label => label[0];\n    const groups = {};\n    for (const label of labels) {\n        const key = byFirstLetter(label);\n        if (!Object.hasOwn(groups, key)) groups[key] = [];\n        groups[key].push(label);\n    }\n    return groups;\n}",
+      "pythonCode": "def solve(labels):\n    def by_first_letter(label):\n        return label[0]\n    groups = {}\n    for label in labels:\n        key = by_first_letter(label)\n        groups.setdefault(key, []).append(label)\n    return groups",
+      "walkthrough": "For [bo, ada, ben], bo starts group b. Ada starts group a. Ben joins the existing b group.\nThe result has b→[bo, ben] and a→[ada].",
+      "pythonWalkthrough": "For [bo, ada, ben], bo starts group b. Ada starts group a. Ben joins the existing b group.\nThe result has b→[bo, ben] and a→[ada].",
+      "explanation": "Replacing the list on a repeated key would discard earlier members. Appending preserves both membership and order.",
+      "timeComplexity": "O(N + 1)",
+      "spaceComplexity": "O(N + 1)",
+      "variables": {
+        "N": "number of input labels; reading a first letter takes constant time"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION group labels by the key a callback returns\n    For each label in input order:\n        Ask the callback for its group key\n        Create an empty group if this key is new\n        Append the label to that group\n    Return all groups",
+        "python": "FUNCTION group labels by the key a callback returns\n    For each label in input order:\n        Ask the callback for its group key\n        Create an empty group if this key is new\n        Append the label to that group\n    Return all groups"
+      },
+      "example": "labels = [\"bo\", \"ada\", \"ben\"]\nOutput = {\"b\": [\"bo\", \"ben\"], \"a\": [\"ada\"]}"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "bo",
+          "ada",
+          "ben"
+        ]
+      ],
+      "want": {
+        "b": [
+          "bo",
+          "ben"
+        ],
+        "a": [
+          "ada"
+        ]
+      }
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": {}
+    },
+    {
+      "args": [
+        [
+          "x",
+          "x"
+        ]
+      ],
+      "want": {
+        "x": [
+          "x",
+          "x"
+        ]
+      }
+    }
+  ]
+}

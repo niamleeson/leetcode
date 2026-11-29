@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "nums is a sorted list of integers with distinct values. Return all distinct selections in lexicographic order, including the empty one. Each position may be used at most once.\n\n**Examples**\n\n```text\nnums = [1, 3]\nOutput = [[], [1], [1, 3], [3]]\n```\n\n```text\nnums = []\nOutput = [[]]\n```",
+  "solutions": [
+    {
+      "title": "List every increasing selection",
+      "intuition": "Increasing positions prevent picking the same item twice. Each current prefix is also a complete valid selection.",
+      "approach": "Save the current prefix and explore one later position at a time.",
+      "hints": [
+        "Why should the next choice start after the position just picked?"
+      ],
+      "code": "function solve(nums) {\n    const answer = [];\n    const path = [];\n    function visit(start) {\n        answer.push(path.slice());\n        for (let i = start; i < nums.length; i++) {\n            path.push(nums[i]);\n            visit(i + 1);\n            path.pop();\n        }\n    }\n    visit(0);\n    return answer;\n}",
+      "pythonCode": "def solve(nums):\n    answer = []\n    path = []\n    def visit(start):\n        answer.append(path.copy())\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            visit(i + 1)\n            path.pop()\n    visit(0)\n    return answer",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list every increasing selection\n    FUNCTION explore the next choices:\n        Save a copy of the current selection\n        Try each available position in order\n            Append its value, explore later positions, then undo this choice\n    Begin with an empty selection and return the saved copies",
+        "python": "FUNCTION list every increasing selection\n    FUNCTION explore the next choices:\n        Save a copy of the current selection\n        Try each available position in order\n            Append its value, explore later positions, then undo this choice\n    Begin with an empty selection and return the saved copies"
+      },
+      "walkthrough": "For [1, 3], first save []. Choose 1 and save [1], then 3 and save [1, 3]. Undo both. Choose 3 as the first value, save [3], and finish.",
+      "pythonWalkthrough": "For [1, 3], first save []. Choose 1 and save [1], then 3 and save [1, 3]. Undo both. Choose 3 as the first value, save [3], and finish.",
+      "explanation": "A saved copy stays unchanged when the working selection is shortened for the next sibling.",
+      "timeComplexity": "O((N + 1) * 2^N)",
+      "spaceComplexity": "O(N + S)",
+      "variables": {
+        "N": "number of input positions",
+        "S": "total number of saved lists and elements in the output"
+      },
+      "example": "nums = [1, 3]\nOutput = [[], [1], [1, 3], [3]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3
+        ]
+      ],
+      "want": [
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": [
+        []
+      ]
+    }
+  ]
+}

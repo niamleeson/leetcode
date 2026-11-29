@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Given a valid nonempty min-heap, remove its root, fill the hole with its former last element, and sink it. Prefer left on ties. Return [removed value, remaining heap].\n\n**Examples**\n\n```text\nheap = [1, 4, 3, 8]\nOutput = [1, [3, 4, 8]]\n```\n\n```text\nheap = [1]\nOutput = [1, []]\n```",
+  "solutions": [
+    {
+      "title": "Remove the minimum and report the remaining heap",
+      "intuition": "Only one root-to-leaf path can be disturbed by moving the last leaf.",
+      "approach": "Save the original root, move the final leaf into its slot, and repair downward.",
+      "hints": [
+        "Save the root before removing the last occupied slot."
+      ],
+      "code": "function solve(heap) {\n    function sink(h, i) {\n        while (2*i + 1 < h.length) {\n            let child = 2*i + 1;\n            if (child + 1 < h.length && h[child+1] < h[child]) child++;\n            if (h[i] <= h[child]) break;\n            [h[i], h[child]] = [h[child], h[i]];\n            i = child;\n        }\n    }\n    function pop(h) {\n        const first = h[0];\n        const last = h.pop();\n        if (h.length) {\n            h[0] = last;\n            sink(h, 0);\n        }\n        return first;\n    }\n    const first = pop(heap);\n    return [first, heap];\n}",
+      "pythonCode": "def solve(heap):\n    first = heap[0]\n    last = heap.pop()\n    if heap:\n        heap[0] = last\n        i = 0\n        while 2*i + 1 < len(heap):\n            child = 2*i + 1\n            if child + 1 < len(heap) and heap[child+1] < heap[child]:\n                child += 1\n            if heap[i] <= heap[child]:\n                break\n            heap[i], heap[child] = heap[child], heap[i]\n            i = child\n    return [first, heap]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remove the minimum and report the remaining heap\n    Save the root before removing the last occupied slot.\n    If any nodes remain:\n        Place the saved last value at the root.\n        Exchange it with its smaller child until the order holds.\n    Return the saved minimum and repaired heap.",
+        "python": "FUNCTION remove the minimum and report the remaining heap\n    Save the root before removing the last occupied slot.\n    If any nodes remain:\n        Place the saved last value at the root.\n        Exchange it with its smaller child until the order holds.\n    Return the saved minimum and repaired heap."
+      },
+      "walkthrough": "1. Remove 1 from [1, 4, 3, 8]. Move 8 to the root.\n2. Choose the smaller child 3 and swap once. Return [1, [3, 4, 8]].",
+      "pythonWalkthrough": "1. Remove 1 from [1, 4, 3, 8]. Move 8 to the root.\n2. Choose the smaller child 3 and swap once. Return [1, [3, 4, 8]].",
+      "explanation": "Taking the sole entry leaves no new root to repair.",
+      "timeComplexity": "O(log(N + 1))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "Number of values in the heap."
+      },
+      "example": "heap = [1, 4, 3, 8]\nOutput = [1, [3, 4, 8]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          4,
+          3,
+          8
+        ]
+      ],
+      "want": [
+        1,
+        [
+          3,
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "want": [
+        1,
+        []
+      ]
+    }
+  ]
+}

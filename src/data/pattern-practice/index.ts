@@ -23,7 +23,7 @@ export interface PatternTopic {
 }
 
 export const patternOverview = overview;
-export const patternHome = '/algo-practice/patterns';
+export const patternHome = '/algo-practice';
 const topicFiles = import.meta.glob<{ default: PatternTopic }>('./generated/topics/*.json');
 
 export async function loadPatternTopic(slug: string) {
@@ -34,5 +34,5 @@ export function patternUrl(topic: string, pattern?: string, lesson?: string) {
   const params = new URLSearchParams();
   if (pattern) params.set('pattern', pattern);
   if (lesson) params.set('lesson', lesson);
-  return patternHome + '/' + topic + (params.size ? '?' + params : '');
+  return patternHome + '/topic/' + topic + (params.size ? '?' + params : '');
 }

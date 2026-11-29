@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "adj[u] lists [destination, cost] pairs, where every cost is either 0 or 1. Return the cheapest cost from start to each vertex, using −1 for unreachable vertices.\n\n**Examples**\n\n```text\nadj = [[[1, 1], [2, 0]], [], [[1, 0]]]\nstart = 0\nOutput = [0, 0, 0]\n```\n\n```text\nadj = [[]]\nstart = 0\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Find every distance with free and paid edges",
+      "intuition": "A zero-cost extension belongs to the current price level, even if it contains many edges.",
+      "approach": "Exhaust every free continuation before advancing to pending paid edges.",
+      "hints": [
+        "Why do you finalize when processing a group instead of when scheduling a paid edge?"
+      ],
+      "code": "function solve(adj, start) {\n    const distance = Array(adj.length).fill(-1);\n    let now = [start], cost = 0;\n    while (now.length) {\n        const later = [];\n        while (now.length) {\n            const u = now.pop();\n            if (distance[u] !== -1) continue;\n            distance[u] = cost;\n            for (const [v, price] of adj[u]) {\n                if (price === 0) now.push(v);\n                else later.push(v);\n            }\n        }\n        now = later;\n        cost++;\n    }\n    return distance;\n}",
+      "pythonCode": "def solve(adj, start):\n    distance = [-1] * len(adj)\n    now, cost = [start], 0\n    while now:\n        later = []\n        while now:\n            u = now.pop()\n            if distance[u] != -1:\n                continue\n            distance[u] = cost\n            for v, price in adj[u]:\n                if price == 0:\n                    now.append(v)\n                else:\n                    later.append(v)\n        now = later\n        cost += 1\n    return distance",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find every distance with free and paid edges\n    Begin with the start in the zero-cost group\n    While a cost group remains:\n        Process every vertex in it, skipping finalized vertices\n        Finalize its price; schedule free edges now and paid edges in the next price group\n        After all free continuations finish, advance one price level\n    Return the recorded prices",
+        "python": "FUNCTION find every distance with free and paid edges\n    Begin with the start in the zero-cost group\n    While a cost group remains:\n        Process every vertex in it, skipping finalized vertices\n        Finalize its price; schedule free edges now and paid edges in the next price group\n        After all free continuations finish, advance one price level\n    Return the recorded prices"
+      },
+      "walkthrough": "From 0 a paid edge offers 1 at cost 1, while a free edge reaches 2 at cost 0. The free edge 2→1 reaches 1 in the same cost-0 group. The later paid entry for 1 is skipped. Return [0, 0, 0].",
+      "pythonWalkthrough": "From 0 a paid edge offers 1 at cost 1, while a free edge reaches 2 at cost 0. The free edge 2→1 reaches 1 in the same cost-0 group. The later paid entry for 1 is skipped. Return [0, 0, 0].",
+      "explanation": "Every vertex first processed at a cost level has no cheaper route, because all cheaper levels have already finished.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V + E)",
+      "variables": {
+        "V": "number of vertices",
+        "E": "number of adjacency entries"
+      },
+      "example": "adj = [[[1, 1], [2, 0]], [], [[1, 0]]]\nstart = 0\nOutput = [0, 0, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          [],
+          [
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        0
+      ],
+      "want": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          []
+        ],
+        0
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

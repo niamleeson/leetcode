@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "A rectangular board contains lowercase single-character strings. Return whether word can be traced by orthogonal moves, using each square at most once. The empty word always qualifies.\n\n**Examples**\n\n```text\nboard = [[\"a\", \"b\"], [\"c\", \"d\"]]\nword = \"abd\"\nOutput = true\n```\n\n```text\nboard = [[\"a\"]]\nword = \"aa\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Trace a whole word without reusing a square",
+      "intuition": "A square is unavailable only on the current branch. A different route may need the same square.",
+      "approach": "Carry the next letter index and a set of positions used on the active path.",
+      "hints": [
+        "Would one global seen set let you try all legal starting choices?"
+      ],
+      "code": "function solve(board, word) {\n    if (!word.length) return true;\n    const used = new Set();\n    function visit(r, c, i) {\n        if (r < 0 || r >= board.length || c < 0 || c >= board[r].length) return false;\n        const key = r * board[r].length + c;\n        if (used.has(key) || board[r][c] !== word[i]) return false;\n        if (i + 1 === word.length) return true;\n        used.add(key);\n        for (const [dy, dx] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n            if (visit(r + dy, c + dx, i + 1)) {\n                used.delete(key);\n                return true;\n            }\n        }\n        used.delete(key);\n        return false;\n    }\n    for (let r = 0; r < board.length; r++) {\n        for (let c = 0; c < board[r].length; c++) {\n            if (visit(r, c, 0)) return true;\n        }\n    }\n    return false;\n}",
+      "pythonCode": "def solve(board, word):\n    if not word:\n        return True\n    used = set()\n    def visit(r, c, i):\n        if not (0 <= r < len(board) and 0 <= c < len(board[r])):\n            return False\n        if (r, c) in used or board[r][c] != word[i]:\n            return False\n        if i + 1 == len(word):\n            return True\n        used.add((r, c))\n        for dy, dx in [(1, 0), (-1, 0), (0, 1), (0, -1)]:\n            if visit(r + dy, c + dx, i + 1):\n                used.remove((r, c))\n                return True\n        used.remove((r, c))\n        return False\n    return any(visit(r, c, 0) for r, row in enumerate(board) for c in range(len(row)))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION trace a whole word without reusing a square\n    Accept an empty word\n    FUNCTION try a square for the current letter:\n        Reject an absent, used, or mismatched square\n        Accept when this square matches the final letter\n        Reserve the square and try each neighboring continuation\n        Release the square and report whether any continuation succeeded\n    Try every starting square until one route succeeds",
+        "python": "FUNCTION trace a whole word without reusing a square\n    Accept an empty word\n    FUNCTION try a square for the current letter:\n        Reject an absent, used, or mismatched square\n        Accept when this square matches the final letter\n        Reserve the square and try each neighboring continuation\n        Release the square and report whether any continuation succeeded\n    Try every starting square until one route succeeds"
+      },
+      "walkthrough": "On [[\"a\", \"b\"], [\"c\", \"d\"]], seek \"abd\". Start at a. Down gives c, which cannot supply b. The right neighbor b matches. From b move down to d, the last letter. Return true.",
+      "pythonWalkthrough": "On [[\"a\", \"b\"], [\"c\", \"d\"]], seek \"abd\". Start at a. Down gives c, which cannot supply b. The right neighbor b matches. From b move down to d, the last letter. Return true.",
+      "explanation": "Every accepted branch spells the complete word in legal order; every legal route survives its prefix checks.",
+      "timeComplexity": "O(R + R * C * 4^L)",
+      "spaceComplexity": "O(L + 1)",
+      "variables": {
+        "R": "number of rows",
+        "C": "number of columns",
+        "L": "number of letters in the word"
+      },
+      "example": "board = [[\"a\", \"b\"], [\"c\", \"d\"]]\nword = \"abd\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "abd"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          [
+            "a"
+          ]
+        ],
+        "aa"
+      ],
+      "want": false
+    }
+  ]
+}

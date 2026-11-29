@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "Positive integers are arrivals. A zero serves the oldest waiting ticket. Drop an arrival when the line is full and ignore service on an empty line. Use a ring of capacity slots, where capacity is positive. Return each served ticket in order.\n\n**Examples**\n\n```text\ncapacity = 2\nevents = [4, 5, 6, 0, 7, 0, 0]\nOutput = [4, 5, 7]\n```\n\n```text\ncapacity = 1\nevents = [0, 3, 4, 0]\nOutput = [3]\n```",
+  "cases": [
+    {
+      "args": [
+        2,
+        [
+          4,
+          5,
+          6,
+          0,
+          7,
+          0,
+          0
+        ]
+      ],
+      "want": [
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "args": [
+        1,
+        [
+          0,
+          3,
+          4,
+          0
+        ]
+      ],
+      "want": [
+        3
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Serve a fixed-capacity circular line",
+      "intuition": "A front index identifies the oldest arrival and a size distinguishes empty from full even when the next insertion wraps to the same slot.",
+      "approach": "Reserve the slots and start with an empty line. For each event. Return all served tickets.",
+      "hints": [
+        "Can a new arrival overwrite the front of a full line?"
+      ],
+      "code": "function solve(capacity, events) {\n    const slots = Array(capacity);\n    let front = 0;\n    let size = 0;\n    const served = [];\n    for (const ticket of events) {\n        if (ticket === 0) {\n            if (size > 0) {\n                served.push(slots[front]);\n                front = (front + 1) % capacity;\n                size--;\n            }\n        } else if (size < capacity) {\n            slots[(front + size) % capacity] = ticket;\n            size++;\n        }\n    }\n    return served;\n}",
+      "pythonCode": "def solve(capacity, events):\n    slots = [0] * capacity\n    front = 0\n    size = 0\n    served = []\n    for ticket in events:\n        if ticket == 0:\n            if size > 0:\n                served.append(slots[front])\n                front = (front + 1) % capacity\n                size -= 1\n        elif size < capacity:\n            slots[(front + size) % capacity] = ticket\n            size += 1\n    return served",
+      "englishPseudocode": {
+        "javascript": "FUNCTION serve a fixed-capacity circular line\n    Reserve the slots and start with an empty line\n    For each event:\n        On a service request with someone waiting, record the front ticket, advance the front around the ring and reduce the size\n        On an arrival with room, place it immediately after the waiting tickets and increase the size\n    Return all served tickets",
+        "python": "FUNCTION serve a fixed-capacity circular line\n    Reserve the slots and start with an empty line\n    For each event:\n        On a service request with someone waiting, record the front ticket, advance the front around the ring and reduce the size\n        On an arrival with room, place it immediately after the waiting tickets and increase the size\n    Return all served tickets"
+      },
+      "walkthrough": "1. Capacity is 2. Arrivals 4 and 5 fill slots 0 and 1. Arrival 6 is dropped.\n2. Serving returns 4 and moves the front to slot 1. Arrival 7 wraps around to free slot 0.\n3. Two service requests return 5 then 7. The served tickets are [4,5,7].",
+      "pythonWalkthrough": "1. Capacity is 2. Arrivals 4 and 5 fill slots 0 and 1. Arrival 6 is dropped.\n2. Serving returns 4 and moves the front to slot 1. Arrival 7 wraps around to free slot 0.\n3. Two service requests return 5 then 7. The served tickets are [4,5,7].",
+      "explanation": "The occupied slots are consecutive in ring order. The first free slot is exactly size positions beyond the front whenever room exists.",
+      "timeComplexity": "O(E + C)",
+      "spaceComplexity": "O(E + C)",
+      "variables": {
+        "E": "number of events including possible served tickets",
+        "C": "capacity"
+      },
+      "example": "capacity = 2\nevents = [4, 5, 6, 0, 7, 0, 0]\nOutput = [4, 5, 7]"
+    }
+  ]
+}

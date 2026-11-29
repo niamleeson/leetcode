@@ -1,0 +1,85 @@
+{
+  "descriptionMarkdown": "Two players take an end prize on each turn. shorter lists the best leads for all intervals of length size−1, from left to right. Return the best leads for every interval of length size. Use 2 ≤ size ≤ number of prizes and small integer prizes.\n\n**Examples**\n\n```text\nprizes = [1, 5, 2, 4]\nsize = 3\nshorter = [4, 3, 2]\nOutput = [-2, 3]\n```\n\n```text\nprizes = [3, 1]\nsize = 2\nshorter = [3, 1]\nOutput = [2]\n```",
+  "solutions": [
+    {
+      "title": "Fill one row of interval game leads",
+      "intuition": "Removing the left end or the right end leaves a known, one-prize-shorter interval. Its lead belongs to the opponent.",
+      "hints": [
+        "Which known interval remains after the left prize at position i is taken?"
+      ],
+      "approach": "Use two adjacent entries of the previous interval length for each current interval.",
+      "code": "function solve(prizes, size, shorter) {\n    const row = [];\n    for (let i = 0; i + size <= prizes.length; i++) {\n        const j = i + size - 1;\n        const left = prizes[i] - shorter[i + 1];\n        const right = prizes[j] - shorter[i];\n        row.push(Math.max(left, right));\n    }\n    return row;\n}",
+      "pythonCode": "def solve(prizes, size, shorter):\n    row = []\n    for i in range(len(prizes) - size + 1):\n        j = i + size - 1\n        left = prizes[i] - shorter[i + 1]\n        right = prizes[j] - shorter[i]\n        row.append(max(left, right))\n    return row",
+      "walkthrough": "For [1, 5, 2, 4], length-two leads are [4, 3, 2]. For [1, 5, 2] the choices give 1−3 or 2−4: save −2.\nFor [5, 2, 4], compare 5−2 and 4−3: save 3. Return [−2, 3].",
+      "pythonWalkthrough": "For [1, 5, 2, 4], length-two leads are [4, 3, 2]. For [1, 5, 2] the choices give 1−3 or 2−4: save −2.\nFor [5, 2, 4], compare 5−2 and 4−3: save 3. Return [−2, 3].",
+      "explanation": "All entries needed by a row were computed at the previous length. Repeating the operation builds the full game table.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of prize boxes, including the returned row’s upper bound"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill one row of interval game leads\n    Slide an interval of the requested size over the prizes\n        For each end, subtract the opponent’s saved lead after taking it\n        Save the better of the two leads\n    Return this row of leads",
+        "python": "FUNCTION fill one row of interval game leads\n    Slide an interval of the requested size over the prizes\n        For each end, subtract the opponent’s saved lead after taking it\n        Save the better of the two leads\n    Return this row of leads"
+      },
+      "example": "prizes = [1, 5, 2, 4]\nsize = 3\nshorter = [4, 3, 2]\nOutput = [-2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          5,
+          2,
+          4
+        ],
+        3,
+        [
+          4,
+          3,
+          2
+        ]
+      ],
+      "want": [
+        -2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          1
+        ],
+        2,
+        [
+          3,
+          1
+        ]
+      ],
+      "want": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          4,
+          4,
+          4
+        ],
+        2,
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "want": [
+        0,
+        0
+      ]
+    }
+  ]
+}

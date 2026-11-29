@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "adj[u] lists [v, cost] for nonnegative directed edges. Starting from start, return the cheapest price to reach goal or −1 if unreachable. A vertex may have more than one pending price.\n\n**Examples**\n\n```text\nadj = [[[1, 5], [2, 1]], [], [[1, 2]]]\nstart = 0\ngoal = 1\nOutput = 3\n```\n\n```text\nadj = [[], []]\nstart = 0\ngoal = 1\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Choose the cheapest pending journey",
+      "intuition": "A heap can retain a superseded offer. The distance table identifies which entries still represent the best known price.",
+      "hints": [
+        "Why is it safe to finish when removing the destination, and unsafe to finish on its first discovery?"
+      ],
+      "approach": "Extend only the cheapest current offer and record improvements separately from pending entries.",
+      "explanation": "With nonnegative prices, an unsettled route cannot improve a current entry cheaper than all unfinished routes.",
+      "code": "function solve(adj, start, goal) {\n    const heap = new MinHeap();\n    const best = Array(adj.length).fill(Infinity);\n    best[start] = 0;\n    heap.push([0, start]);\n    while (heap.size) {\n        const [price, u] = heap.pop();\n        if (price !== best[u]) continue;\n        if (u === goal) return price;\n        for (const [v, edge] of adj[u]) {\n            const offer = price + edge;\n            if (offer >= best[v]) continue;\n            best[v] = offer;\n            heap.push([offer, v]);\n        }\n    }\n    return -1;\n}\n\nclass MinHeap {\n  constructor() {\n    this.heap = [];\n  }\n\n  get size() {\n    return this.heap.length;\n  }\n\n  push(value) {\n    const heap = this.heap;\n    heap.push(value);\n\n    let i = heap.length - 1;\n\n    // Move up until the parent has a smaller or equal distance.\n    while (i > 0) {\n      const parent = Math.floor((i - 1) / 2);\n\n      if (heap[parent][0] <= heap[i][0]) break;\n\n      [heap[parent], heap[i]] = [heap[i], heap[parent]];\n      i = parent;\n    }\n  }\n\n  pop() {\n    const heap = this.heap;\n    if (heap.length === 0) return undefined;\n\n    const min = heap[0];\n    const last = heap.pop();\n\n    if (heap.length > 0) {\n      heap[0] = last;\n      let i = 0;\n\n      // Move down, swapping with the smaller child.\n      while (true) {\n        const left = 2 * i + 1;\n        const right = 2 * i + 2;\n        let smallest = i;\n\n        if (left < heap.length && heap[left][0] < heap[smallest][0]) {\n          smallest = left;\n        }\n\n        if (right < heap.length && heap[right][0] < heap[smallest][0]) {\n          smallest = right;\n        }\n\n        if (smallest === i) break;\n\n        [heap[i], heap[smallest]] = [heap[smallest], heap[i]];\n        i = smallest;\n      }\n    }\n\n    return min;\n  }\n}",
+      "pythonCode": "def solve(adj, start, goal):\n    from heapq import heappush, heappop\n    pending = [(0, start)]\n    best = [float(\"inf\")] * len(adj)\n    best[start] = 0\n    while pending:\n        price, u = heappop(pending)\n        if price != best[u]:\n            continue\n        if u == goal:\n            return price\n        for v, edge in adj[u]:\n            offer = price + edge\n            if offer < best[v]:\n                best[v] = offer\n                heappush(pending, (offer, v))\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose the cheapest pending journey\n    Begin with price zero at the starting point\n    Repeatedly remove the cheapest pending journey\n        Ignore the entry if a cheaper offer has replaced it\n        At the destination return its current price\n        For each outgoing edge, queue the new offer if it improves that neighbor’s price\n    If the heap empties, report that the goal is unreachable\n\nFUNCTION add to the minimum heap\n    Place the entry at the end\n    While its parent has a larger priority, swap them and continue upward\n\nFUNCTION remove the minimum\n    Save the current root, then move the last entry into its slot if present\n    While a child has a smaller priority, swap with the smaller child and continue downward\n    Return the saved root",
+        "python": "FUNCTION choose the cheapest pending journey\n    Begin with price zero at the starting point\n    Repeatedly remove the cheapest pending journey\n        Ignore the entry if a cheaper offer has replaced it\n        At the destination return its current price\n        For each outgoing edge, queue the new offer if it improves that neighbor’s price\n    If the heap empties, report that the goal is unreachable"
+      },
+      "walkthrough": "For edges 0→1 costing 5, 0→2 costing 1, and 2→1 costing 2, queue 5 for 1 and 1 for 2. Remove 2 at price 1 and offer 3 to 1. Remove 1 at price 3 and finish. The older price 5 was superseded.",
+      "pythonWalkthrough": "For edges 0→1 costing 5, 0→2 costing 1, and 2→1 costing 2, queue 5 for 1 and 1 for 2. Remove 2 at price 1 and offer 3 to 1. Remove 1 at price 3 and finish. The older price 5 was superseded.",
+      "timeComplexity": "O(V + (E + 1) log(E + 2))",
+      "spaceComplexity": "O(V + E)",
+      "variables": {
+        "V": "number of vertices",
+        "E": "number of adjacency entries"
+      },
+      "example": "adj = [[[1, 5], [2, 1]], [], [[1, 2]]]\nstart = 0\ngoal = 1\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [],
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        0,
+        1
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          [],
+          []
+        ],
+        0,
+        1
+      ],
+      "want": -1
+    }
+  ]
+}

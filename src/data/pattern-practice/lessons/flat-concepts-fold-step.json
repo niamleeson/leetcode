@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "A callback receives a running total and the current value. If rule is \"add\", add the value. If rule is \"larger\", keep the larger of the two. Return the new accumulator.\n\n**Examples**\n\n```text\ntotal = 5\nvalue = 2\nrule = \"larger\"\nOutput = 5\n```\n\n```text\ntotal = 5\nvalue = 2\nrule = \"add\"\nOutput = 7\n```",
+  "solutions": [
+    {
+      "title": "Update one value carried between callback calls",
+      "intuition": "A reduction callback answers what the next accumulator should be after just one item.",
+      "hints": [
+        "Does choosing the larger value need to remember the earlier items individually?"
+      ],
+      "approach": "Select the update function and apply it once.",
+      "code": "function solve(total, value, rule) {\n    const update = rule === \"add\" ? (a, b) => a + b : (a, b) => Math.max(a, b);\n    return update(total, value);\n}",
+      "pythonCode": "def solve(total, value, rule):\n    update = (lambda a, b: a + b) if rule == \"add\" else max\n    return update(total, value)",
+      "walkthrough": "With total 5, value 2 and rule larger, compare 5 and 2.\nThe previous 5 is still greater. Return 5.",
+      "pythonWalkthrough": "With total 5, value 2 and rule larger, compare 5 and 2.\nThe previous 5 is still greater. Return 5.",
+      "explanation": "An update can keep its old value; the accumulator does not have to grow on every call.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION update one value carried between callback calls\n    Choose the callback that implements the requested update\n    Call it with the previous accumulator and the new value\n    Return its new accumulator",
+        "python": "FUNCTION update one value carried between callback calls\n    Choose the callback that implements the requested update\n    Call it with the previous accumulator and the new value\n    Return its new accumulator"
+      },
+      "example": "total = 5\nvalue = 2\nrule = \"larger\"\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        2,
+        "larger"
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        5,
+        2,
+        "add"
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        -5,
+        -2,
+        "larger"
+      ],
+      "want": -2
+    }
+  ]
+}

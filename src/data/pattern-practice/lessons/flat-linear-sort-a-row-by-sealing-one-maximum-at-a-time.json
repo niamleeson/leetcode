@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Sort an integer row in place using a max heap and return the row. First repair subtrees from bottom to top. Then seal one maximum at the end of the shrinking active prefix each time.\n\n**Examples**\n\n```text\nnums = [2, 4, 1]\nOutput = [1, 2, 4]\n```\n\n```text\nnums = []\nOutput = []\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Sort a row by sealing one maximum at a time",
+      "intuition": "A max heap puts a largest value at its root. Swapping that root into the last active slot fixes it there permanently.",
+      "approach": "Define a repair for one root inside the active prefix. Repair every parent from the last parent back to the root. For each final slot from right to left. Return the sorted row.",
+      "hints": [
+        "Which indices must the repair helper ignore after a maximum has been sealed?"
+      ],
+      "code": "function solve(nums) {\n    function sink(root, end) {\n        while (2 * root + 1 < end) {\n            let child = 2 * root + 1;\n            if (child + 1 < end && nums[child + 1] > nums[child]) child++;\n            if (nums[root] >= nums[child]) break;\n            [nums[root], nums[child]] = [nums[child], nums[root]];\n            root = child;\n        }\n    }\n    for (let root = Math.floor(nums.length / 2) - 1; root >= 0; root--) sink(root, nums.length);\n    for (let end = nums.length - 1; end > 0; end--) {\n        [nums[0], nums[end]] = [nums[end], nums[0]];\n        sink(0, end);\n    }\n    return nums;\n}",
+      "pythonCode": "def solve(nums):\n    def sink(root, end):\n        while 2 * root + 1 < end:\n            child = 2 * root + 1\n            if child + 1 < end and nums[child + 1] > nums[child]:\n                child += 1\n            if nums[root] >= nums[child]:\n                break\n            nums[root], nums[child] = nums[child], nums[root]\n            root = child\n    for root in range(len(nums) // 2 - 1, -1, -1):\n        sink(root, len(nums))\n    for end in range(len(nums) - 1, 0, -1):\n        nums[0], nums[end] = nums[end], nums[0]\n        sink(0, end)\n    return nums",
+      "englishPseudocode": {
+        "javascript": "FUNCTION sort a row by sealing one maximum at a time\n    Define a repair for one root inside the active prefix:\n        While it has a child, choose the larger available child\n        Stop if the root already dominates that child\n        Otherwise swap them and continue at the child\n    Repair every parent from the last parent back to the root\n    For each final slot from right to left:\n        Move the root maximum into that slot and repair the shortened heap\n    Return the sorted row",
+        "python": "FUNCTION sort a row by sealing one maximum at a time\n    Define a repair for one root inside the active prefix:\n        While it has a child, choose the larger available child\n        Stop if the root already dominates that child\n        Otherwise swap them and continue at the child\n    Repair every parent from the last parent back to the root\n    For each final slot from right to left:\n        Move the root maximum into that slot and repair the shortened heap\n    Return the sorted row"
+      },
+      "walkthrough": "1. Starting with [2,4,1], repair parent 0 by exchanging 2 with larger child 4. The heap is [4,2,1].\n2. Move 4 to slot 2. In the active prefix [1,2], exchange 1 and 2. Now the row is [2,1,4].\n3. Move 2 to slot 1. The prefix of length one needs no repair. Return [1,2,4].",
+      "pythonWalkthrough": "1. Starting with [2,4,1], repair parent 0 by exchanging 2 with larger child 4. The heap is [4,2,1].\n2. Move 4 to slot 2. In the active prefix [1,2], exchange 1 and 2. Now the row is [2,1,4].\n3. Move 2 to slot 1. The prefix of length one needs no repair. Return [1,2,4].",
+      "explanation": "Bottom-up construction makes both child subtrees valid before their parent is repaired. The sorted suffix lies outside every subsequent repair.",
+      "timeComplexity": "O(N log(N + 1))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of values"
+      },
+      "example": "nums = [2, 4, 1]\nOutput = [1, 2, 4]"
+    }
+  ]
+}

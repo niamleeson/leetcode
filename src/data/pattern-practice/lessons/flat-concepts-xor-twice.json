@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Starting from an eight-bit mask, toggle all the switches in badge twice. Return the mask after the first and second toggles. Both integers are from 0 to 255.\n\n**Examples**\n\n```text\nmask = 5\nbadge = 3\nOutput = [6, 5]\n```\n\n```text\nmask = 0\nbadge = 0\nOutput = [0, 0]\n```",
+  "solutions": [
+    {
+      "title": "Undo two matching badge toggles",
+      "intuition": "A second toggle of the same set reverses every change in the first toggle.",
+      "hints": [
+        "Which bits could still differ from the starting mask after both passes?"
+      ],
+      "approach": "Apply the same exclusive-or operation to its own result.",
+      "code": "function solve(mask, badge) {\n    const once = mask ^ badge;\n    return [once, once ^ badge];\n}",
+      "pythonCode": "def solve(mask, badge):\n    once = mask ^ badge\n    return [once, once ^ badge]",
+      "walkthrough": "Start with 5 (101) and badge 3 (011). The first toggle gives 6 (110).\nToggling 011 again gives 5 (101). Return [6, 5].",
+      "pythonWalkthrough": "Start with 5 (101) and badge 3 (011). The first toggle gives 6 (110).\nToggling 011 again gives 5 (101). Return [6, 5].",
+      "explanation": "Equal badge masks cancel even when their matching occurrences are separated by other badges.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION undo two matching badge toggles\n    Flip the switches selected by the badge and record the resulting mask\n    Flip the same switches again\n    Return both recorded states",
+        "python": "FUNCTION undo two matching badge toggles\n    Flip the switches selected by the badge and record the resulting mask\n    Flip the same switches again\n    Return both recorded states"
+      },
+      "example": "mask = 5\nbadge = 3\nOutput = [6, 5]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        3
+      ],
+      "want": [
+        6,
+        5
+      ]
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "want": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        255,
+        255
+      ],
+      "want": [
+        0,
+        255
+      ]
+    }
+  ]
+}

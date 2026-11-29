@@ -54,6 +54,10 @@
         "title": "Explore in distance layers",
         "lessons": [
           {
+            "source": "linear-read-the-oldest-ticket",
+            "title": "Read the oldest ticket"
+          },
+          {
             "source": "graphs--list-the-outgoing-neighbors",
             "title": "List the outgoing neighbors"
           },
@@ -64,6 +68,10 @@
           {
             "source": "graphs--expand-one-bfs-layer",
             "title": "Expand one BFS layer"
+          },
+          {
+            "source": "structure-course-measure-every-unweighted-distance",
+            "title": "Measure every unweighted distance"
           }
         ],
         "tags": [
@@ -95,6 +103,10 @@
           {
             "source": "graphs--join-roots-without-growing-the-taller-tree",
             "title": "Join roots without growing the taller tree"
+          },
+          {
+            "source": "structure-course-components-after-links",
+            "title": "Count groups after every new link"
           }
         ],
         "tags": [
@@ -126,6 +138,10 @@
           {
             "source": "structure-after-course",
             "title": "Repeat the ready-course decision"
+          },
+          {
+            "source": "structure-course-can-every-task-finish",
+            "title": "Can every task finish?"
           }
         ],
         "tags": [
@@ -137,7 +153,7 @@
       },
       {
         "slug": "dag-counts",
-        "title": "Follow dependencies in a directed acyclic graph",
+        "title": "Follow a DAG in dependency order",
         "lessons": [
           {
             "source": "dp-180",
@@ -154,6 +170,10 @@
           {
             "source": "dp-184",
             "title": "Use a supplied order"
+          },
+          {
+            "source": "dp-183",
+            "title": "Count routes from every stop"
           }
         ],
         "tags": [
@@ -167,6 +187,10 @@
         "slug": "weighted-frontier",
         "title": "Relax weighted edges and finalize cheap routes",
         "lessons": [
+          {
+            "source": "dp-180",
+            "title": "Follow one arrow"
+          },
           {
             "source": "advanced-graphs--relax-one-weighted-edge",
             "title": "Relax one weighted edge"
@@ -182,6 +206,10 @@
           {
             "source": "advanced-graphs--discard-an-outdated-path-entry",
             "title": "Discard an outdated path entry"
+          },
+          {
+            "source": "structure-course-heap-distance",
+            "title": "Choose the cheapest pending journey"
           }
         ],
         "tags": [
@@ -206,6 +234,10 @@
           {
             "source": "advanced-graphs--allow-one-more-flight",
             "title": "Allow one more flight"
+          },
+          {
+            "source": "structure-course-find-the-cheapest-trip-within-a-leg-limit",
+            "title": "Find the cheapest trip within a leg limit"
           }
         ],
         "tags": [
@@ -217,7 +249,7 @@
       },
       {
         "slug": "all-pairs",
-        "title": "Improve trips through one intermediate station",
+        "title": "Allow transfer stations in all-pairs shortest paths",
         "lessons": [
           {
             "source": "structure-direct-hop",
@@ -226,6 +258,10 @@
           {
             "source": "structure-one-stop-table",
             "title": "Allow one stopover in every fare"
+          },
+          {
+            "source": "structure-course-all-stopovers",
+            "title": "Test every permitted transfer station"
           }
         ],
         "tags": [
@@ -240,6 +276,10 @@
         "title": "Meet a search from the other end",
         "lessons": [
           {
+            "source": "graphs--list-the-outgoing-neighbors",
+            "title": "List the outgoing neighbors"
+          },
+          {
             "source": "graphs--discover-neighbors-from-one-popped-vertex",
             "title": "Discover neighbors from one popped vertex"
           },
@@ -248,8 +288,16 @@
             "title": "Expand one BFS layer"
           },
           {
+            "source": "structure-course-measure-every-unweighted-distance",
+            "title": "Measure every unweighted distance"
+          },
+          {
             "source": "structure-join-searches",
             "title": "Recognize a meeting of two searches"
+          },
+          {
+            "source": "structure-course-meet-distance",
+            "title": "Measure a trip by searching from both ends"
           }
         ],
         "tags": [
@@ -270,6 +318,10 @@
           {
             "source": "structure-edge-cost-slot",
             "title": "Place a free move ahead of a paid move"
+          },
+          {
+            "source": "structure-course-find-every-distance-with-free-and-paid-edges",
+            "title": "Find every distance with free and paid edges"
           }
         ],
         "tags": [
@@ -284,12 +336,28 @@
         "title": "Prioritize routes using a distance estimate",
         "lessons": [
           {
+            "source": "applied-walk-grid-neighbors",
+            "title": "List the neighbors inside the board"
+          },
+          {
+            "source": "concept-taxi",
+            "title": "Count blocks on a grid"
+          },
+          {
             "source": "structure-ew-guess",
             "title": "Score one unfinished route"
           },
           {
             "source": "structure-best-guess",
             "title": "Choose the next route by its optimistic total"
+          },
+          {
+            "source": "structure-course-measure-every-unweighted-distance",
+            "title": "Measure every unweighted distance"
+          },
+          {
+            "source": "structure-course-astar-corridor",
+            "title": "Find a short grid route using a lower bound"
           }
         ],
         "tags": [
@@ -304,6 +372,10 @@
         "slug": "tree-edges",
         "title": "Build a minimum spanning tree",
         "lessons": [
+          {
+            "source": "graphs--store-a-two-way-connection",
+            "title": "Store a two-way connection"
+          },
           {
             "source": "graphs--follow-a-parent-chain",
             "title": "Follow a parent chain"
@@ -364,7 +436,7 @@
       },
       {
         "slug": "color",
-        "title": "Assign and check graph colors",
+        "title": "Graph-coloring constraints, starting with two colors",
         "lessons": [
           {
             "source": "structure-other-team",
@@ -373,6 +445,10 @@
           {
             "source": "structure-color-edges",
             "title": "Check a two-color assignment"
+          },
+          {
+            "source": "structure-course-paint-graph",
+            "title": "Color every connected neighborhood"
           }
         ],
         "tags": [
@@ -388,6 +464,10 @@
         "title": "Recognize strongly connected groups",
         "lessons": [
           {
+            "source": "graphs--list-the-outgoing-neighbors",
+            "title": "List the outgoing neighbors"
+          },
+          {
             "source": "structure-reverse-arrows",
             "title": "Reverse a list of arrows"
           },
@@ -402,6 +482,10 @@
           {
             "source": "structure-mutual-reach",
             "title": "Find the group that can make a round trip"
+          },
+          {
+            "source": "structure-course-shared-routes",
+            "title": "Find the round-trip stations from one start"
           }
         ],
         "tags": [
@@ -415,7 +499,7 @@
       },
       {
         "slug": "critical-edges",
-        "title": "Test whether an edge disconnects a graph",
+        "title": "Check whether a link is a bridge",
         "lessons": [
           {
             "source": "graphs--store-a-two-way-connection",
@@ -443,8 +527,7 @@
           }
         ],
         "tags": [
-          "bridge-graph",
-          "biconnected-component"
+          "bridge-graph"
         ],
         "terms": [
           "\\bbridge(?:s)? (?:in|of) (?:an? |the )?(?:undirected )?graph|critical connection"
@@ -452,7 +535,7 @@
       },
       {
         "slug": "flow",
-        "title": "Send and redirect flow through residual edges",
+        "title": "Find room and reroute flow in a network",
         "lessons": [
           {
             "source": "structure-free-pipe",
@@ -465,6 +548,22 @@
           {
             "source": "structure-residual-pair",
             "title": "Update a forward and reverse flow edge"
+          },
+          {
+            "source": "structure-course-one-residual-route",
+            "title": "Choose a route through positive pipe room"
+          },
+          {
+            "source": "structure-course-measure-every-unweighted-distance",
+            "title": "Measure every unweighted distance"
+          },
+          {
+            "source": "structure-course-recover-the-trip-from-discovery-parents",
+            "title": "Recover the trip from discovery parents"
+          },
+          {
+            "source": "structure-course-water-network",
+            "title": "Route as much water as the pipes allow"
           }
         ],
         "tags": [
@@ -484,7 +583,7 @@
       },
       {
         "slug": "matching",
-        "title": "Find a partner and reroute a match",
+        "title": "Match distinct partners, starting with unweighted assignments",
         "lessons": [
           {
             "source": "structure-available-partner",
@@ -493,6 +592,14 @@
           {
             "source": "structure-switch-partner",
             "title": "Make room with one reassignment"
+          },
+          {
+            "source": "structure-course-stage-chain",
+            "title": "Follow a proposed chain of job reassignments"
+          },
+          {
+            "source": "structure-course-staff-assign",
+            "title": "Assign the most helpers to distinct jobs"
           }
         ],
         "tags": [
@@ -525,6 +632,10 @@
         "title": "Visit children in depth-first order",
         "lessons": [
           {
+            "source": "structure-course-read-the-root-label",
+            "title": "Read the root label"
+          },
+          {
             "source": "trees--read-the-children-of-one-node",
             "title": "Read the children of one node"
           },
@@ -535,6 +646,10 @@
           {
             "source": "trees--schedule-children-for-left-first-visits",
             "title": "Schedule children for left-first visits"
+          },
+          {
+            "source": "structure-course-visit-left-branches-using-a-work-stack",
+            "title": "Visit left branches using a work stack"
           }
         ],
         "tags": [
@@ -566,6 +681,10 @@
           {
             "source": "trees--choose-the-visible-node-on-each-level",
             "title": "Choose the visible node on each level"
+          },
+          {
+            "source": "structure-course-list-the-labels-on-every-level",
+            "title": "List the labels on every level"
           }
         ],
         "tags": [
@@ -595,8 +714,28 @@
             "title": "Build height from two child heights"
           },
           {
+            "source": "structure-course-measure-the-height-of-the-whole-tree",
+            "title": "Measure the height of the whole tree"
+          },
+          {
             "source": "trees--measure-a-path-through-the-parent",
             "title": "Measure a path through the parent"
+          },
+          {
+            "source": "dp-193",
+            "title": "Return one extendable branch"
+          },
+          {
+            "source": "dp-194",
+            "title": "Join two branches"
+          },
+          {
+            "source": "dp-195",
+            "title": "Keep a path wholly inside a child"
+          },
+          {
+            "source": "dp-196",
+            "title": "Find a tree's diameter"
           }
         ],
         "tags": [
@@ -619,8 +758,16 @@
             "title": "Choose a BST branch"
           },
           {
+            "source": "structure-course-search-a-complete-ordered-tree",
+            "title": "Search a complete ordered tree"
+          },
+          {
             "source": "trees--respect-both-inherited-bounds",
             "title": "Respect both inherited bounds"
+          },
+          {
+            "source": "structure-course-check-every-inherited-search-bound",
+            "title": "Check every inherited search bound"
           }
         ],
         "tags": [
@@ -635,8 +782,20 @@
         "title": "Rebuild a tree from its traversals",
         "lessons": [
           {
+            "source": "trees--read-the-children-of-one-node",
+            "title": "Read the children of one node"
+          },
+          {
             "source": "trees--place-the-parent-in-traversal-order",
             "title": "Place the parent in traversal order"
+          },
+          {
+            "source": "structure-course-visit-every-label-in-preorder",
+            "title": "Visit every label in preorder"
+          },
+          {
+            "source": "structure-course-visit-every-label-in-inorder",
+            "title": "Visit every label in inorder"
           },
           {
             "source": "trees--split-an-inorder-traversal-at-its-root",
@@ -645,6 +804,10 @@
           {
             "source": "trees--find-the-next-root-after-building-the-left-subtree",
             "title": "Find the next root after building the left subtree"
+          },
+          {
+            "source": "structure-course-rebuild-the-complete-tree-from-two-visits",
+            "title": "Rebuild the complete tree from two visits"
           }
         ],
         "terms": [
@@ -656,12 +819,24 @@
         "title": "Build power-of-two ancestor jumps",
         "lessons": [
           {
+            "source": "structure-course-count-edges-to-the-root",
+            "title": "Count edges to the root"
+          },
+          {
             "source": "structure-one-grandparent",
             "title": "Follow two parent links"
           },
           {
             "source": "structure-double-jump",
             "title": "Double a table of ancestor jumps"
+          },
+          {
+            "source": "concept-bit",
+            "title": "Read one switch"
+          },
+          {
+            "source": "structure-course-climb-by-combining-saved-ancestor-jumps",
+            "title": "Climb by combining saved ancestor jumps"
           }
         ],
         "tags": [
@@ -700,6 +875,10 @@
         "title": "Record and recover a tree shape",
         "lessons": [
           {
+            "source": "trees--read-the-children-of-one-node",
+            "title": "Read the children of one node"
+          },
+          {
             "source": "trees--place-the-parent-in-traversal-order",
             "title": "Place the parent in traversal order"
           },
@@ -731,6 +910,10 @@
         "title": "Maintain a heap’s next extreme",
         "lessons": [
           {
+            "source": "structure-course-pick-the-next-value-from-two-bids",
+            "title": "Pick the next value from two bids"
+          },
+          {
             "source": "heap-priority-queue--read-the-smallest-heap-value",
             "title": "Read the smallest heap value"
           },
@@ -745,6 +928,14 @@
           {
             "source": "heap-priority-queue--sink-a-replacement-root",
             "title": "Sink a replacement root"
+          },
+          {
+            "source": "structure-course-remove-the-minimum-and-report-the-remaining-heap",
+            "title": "Remove the minimum and report the remaining heap"
+          },
+          {
+            "source": "structure-course-drain-a-priority-queue-in-order",
+            "title": "Drain a priority queue in order"
           }
         ],
         "terms": [
@@ -769,6 +960,14 @@
           {
             "source": "structure-keep-two",
             "title": "Keep the two largest readings so far"
+          },
+          {
+            "source": "structure-course-read-the-cutoff-once-enough-bids-arrive",
+            "title": "Read the cutoff once enough bids arrive"
+          },
+          {
+            "source": "structure-course-keep-the-kth-largest-bid-through-a-whole-stream",
+            "title": "Keep the kth-largest bid through a whole stream"
           }
         ],
         "terms": [
@@ -779,6 +978,10 @@
         "slug": "merge",
         "title": "Merge the active heads of sorted sources",
         "lessons": [
+          {
+            "source": "linked-list--follow-one-link",
+            "title": "Follow one link"
+          },
           {
             "source": "linked-list--choose-the-next-merge-node",
             "title": "Choose the next merge node"
@@ -794,6 +997,10 @@
           {
             "source": "linked-list--refill-a-merge-frontier-after-one-pop",
             "title": "Refill a merge frontier after one pop"
+          },
+          {
+            "source": "structure-course-merge-streams",
+            "title": "Merge complete sorted streams by their heads"
           }
         ],
         "terms": [
@@ -805,6 +1012,10 @@
         "title": "Keep the middle between two heaps",
         "lessons": [
           {
+            "source": "linear-read-a-middle-ticket-after-sorting",
+            "title": "Read a middle ticket after sorting"
+          },
+          {
             "source": "heap-priority-queue--read-a-median-at-two-boundaries",
             "title": "Read a median at two boundaries"
           },
@@ -815,6 +1026,10 @@
           {
             "source": "heap-priority-queue--repair-a-crossed-median-boundary",
             "title": "Repair a crossed median boundary"
+          },
+          {
+            "source": "structure-course-median-stream",
+            "title": "Report the median after every reading"
           }
         ],
         "terms": [
@@ -826,6 +1041,10 @@
         "title": "Choose the next cheapest pending path",
         "lessons": [
           {
+            "source": "heap-priority-queue--read-the-smallest-heap-value",
+            "title": "Read the smallest heap value"
+          },
+          {
             "source": "advanced-graphs--relax-one-weighted-edge",
             "title": "Relax one weighted edge"
           },
@@ -836,6 +1055,10 @@
           {
             "source": "advanced-graphs--discard-an-outdated-path-entry",
             "title": "Discard an outdated path entry"
+          },
+          {
+            "source": "structure-course-heap-distance",
+            "title": "Choose the cheapest pending journey"
           }
         ],
         "tags": [
@@ -847,7 +1070,7 @@
       },
       {
         "slug": "scheduling",
-        "title": "Schedule work as candidates become eligible",
+        "title": "Choose among candidates as they become eligible",
         "lessons": [
           {
             "source": "heap-priority-queue--advance-an-idle-clock",
@@ -864,6 +1087,14 @@
           {
             "source": "heap-priority-queue--choose-work-while-a-task-cools-down",
             "title": "Choose work while a task cools down"
+          },
+          {
+            "source": "heap-priority-queue--choose-the-best-project-you-can-afford",
+            "title": "Choose the best project you can afford"
+          },
+          {
+            "source": "structure-course-fund-several-rounds-of-eligible-projects",
+            "title": "Fund several rounds of eligible projects"
           }
         ],
         "terms": [
@@ -883,6 +1114,10 @@
         "slug": "first-or-last",
         "title": "Find the first or last qualifying position",
         "lessons": [
+          {
+            "source": "structure-course-count-inclusive-candidate-positions",
+            "title": "Count inclusive candidate positions"
+          },
           {
             "source": "binary-search--point-to-the-middle-slot",
             "title": "Point to the middle slot"
@@ -936,6 +1171,10 @@
             "title": "Count loads under one capacity"
           },
           {
+            "source": "structure-course-pick-the-legal-capacity-bounds",
+            "title": "Pick the legal capacity bounds"
+          },
+          {
             "source": "binary-search--reserve-a-bakery-oven",
             "title": "Reserve a bakery oven"
           }
@@ -957,6 +1196,10 @@
             "title": "Keep the half that could match"
           },
           {
+            "source": "structure-course-read-a-sorted-list-through-its-rotation",
+            "title": "Read a sorted list through its rotation"
+          },
+          {
             "source": "binary-search--identify-the-ordered-half",
             "title": "Identify the ordered half"
           },
@@ -971,6 +1214,10 @@
           {
             "source": "binary-search--drop-an-indistinguishable-endpoint",
             "title": "Drop an indistinguishable endpoint"
+          },
+          {
+            "source": "structure-course-find-the-minimum-of-a-rotated-shelf",
+            "title": "Find the minimum of a rotated shelf"
           }
         ],
         "terms": [
@@ -996,6 +1243,10 @@
           {
             "source": "binary-search--search-a-descending-slope",
             "title": "Search a descending slope"
+          },
+          {
+            "source": "structure-course-mountain-peak",
+            "title": "Find the peak of a complete mountain"
           }
         ],
         "terms": [
@@ -1050,6 +1301,10 @@
           {
             "source": "binary-search--read-the-median-after-a-valid-cut",
             "title": "Read the median after a valid cut"
+          },
+          {
+            "source": "structure-course-median-cuts",
+            "title": "Find the median by locating two compatible cuts"
           }
         ],
         "terms": [
@@ -1106,6 +1361,14 @@
           {
             "source": "dp-15",
             "title": "Save one missing count"
+          },
+          {
+            "source": "dp-11",
+            "title": "Combine two supplied counts"
+          },
+          {
+            "source": "structure-course-memo-stairs",
+            "title": "Count complete climbs with a saved-answer table"
           }
         ],
         "tags": [
@@ -1120,7 +1383,7 @@
       },
       {
         "slug": "capacity",
-        "title": "Take or skip under a capacity limit",
+        "title": "Make capacity-limited knapsack choices",
         "lessons": [
           {
             "source": "dp-43",
@@ -1145,6 +1408,10 @@
           {
             "source": "dp-53",
             "title": "Prevent the second purchase"
+          },
+          {
+            "source": "structure-course-pack-once",
+            "title": "Pack a tiny bag with single-use supplies"
           }
         ],
         "tags": [
@@ -1189,6 +1456,10 @@
           {
             "source": "dp-67",
             "title": "Give two offers different stock rules"
+          },
+          {
+            "source": "structure-course-pack-unlimited",
+            "title": "Pack a tiny bag with repeatable supplies"
           }
         ],
         "tags": [
@@ -1202,7 +1473,7 @@
       },
       {
         "slug": "grid",
-        "title": "Study dynamic programming on a matrix",
+        "title": "Build answers on a grid",
         "lessons": [
           {
             "source": "dp-87",
@@ -1387,7 +1658,7 @@
       },
       {
         "slug": "minimax",
-        "title": "Choose a move against optimal opposition",
+        "title": "Plan moves against an optimal opponent",
         "lessons": [
           {
             "source": "dp-197",
@@ -1412,7 +1683,6 @@
         ],
         "tags": [
           "minimax-algorithm",
-          "game-theory",
           "zero-sum-game"
         ],
         "terms": [
@@ -1442,6 +1712,14 @@
           {
             "source": "dp-e18",
             "title": "Carry the bound into the count"
+          },
+          {
+            "source": "dp-e19",
+            "title": "Recognize a leading zero"
+          },
+          {
+            "source": "dp-e20",
+            "title": "Count a digit property in a range"
           }
         ],
         "terms": [
@@ -1474,6 +1752,10 @@
           {
             "source": "dp-162",
             "title": "One more trading day"
+          },
+          {
+            "source": "dp-163",
+            "title": "Trade repeatedly"
           }
         ],
         "terms": [
@@ -1482,7 +1764,7 @@
       },
       {
         "slug": "prefix-accumulation",
-        "title": "Use prefix sums with a DP table",
+        "title": "Use prefix totals in a dynamic-programming problem",
         "lessons": [
           {
             "source": "structure-first-prefix",
@@ -1570,6 +1852,10 @@
           {
             "source": "structure-either-end-arrival",
             "title": "Merge two endpoint states into one arrival"
+          },
+          {
+            "source": "structure-course-elevator-pair",
+            "title": "Finish a sequence of two-door stops"
           }
         ],
         "terms": []
@@ -1613,6 +1899,18 @@
           {
             "source": "dp-9",
             "title": "Repeat the same move"
+          },
+          {
+            "source": "dp-10",
+            "title": "Find one new route by hand"
+          },
+          {
+            "source": "dp-11",
+            "title": "Combine two supplied counts"
+          },
+          {
+            "source": "dp-27",
+            "title": "Count the successful routes"
           }
         ],
         "tags": [
@@ -1641,6 +1939,10 @@
           {
             "source": "backtracking--list-selections-of-at-most-two-values",
             "title": "List selections of at most two values"
+          },
+          {
+            "source": "structure-course-list-every-increasing-selection",
+            "title": "List every increasing selection"
           }
         ],
         "terms": [
@@ -1662,6 +1964,10 @@
           {
             "source": "backtracking--choose-an-unused-copy-once",
             "title": "Choose an unused copy once"
+          },
+          {
+            "source": "structure-course-arrange-all-the-distinct-labels",
+            "title": "Arrange all the distinct labels"
           }
         ],
         "terms": [
@@ -1687,6 +1993,10 @@
           {
             "source": "backtracking--stop-a-sorted-menu-at-the-budget",
             "title": "Stop a sorted menu at the budget"
+          },
+          {
+            "source": "structure-course-choose-exactly-k-seats",
+            "title": "Choose exactly k seats"
           }
         ],
         "terms": [
@@ -1706,6 +2016,10 @@
             "title": "Choose the first piece"
           },
           {
+            "source": "two-pointers--test-a-remaining-mirror-range",
+            "title": "Test a remaining mirror range"
+          },
+          {
             "source": "backtracking--pick-a-palindromic-first-piece",
             "title": "Pick a palindromic first piece"
           },
@@ -1716,6 +2030,14 @@
           {
             "source": "backtracking--attach-a-word-to-finished-endings",
             "title": "Attach a word to finished endings"
+          },
+          {
+            "source": "dp-135",
+            "title": "Try every legal first word"
+          },
+          {
+            "source": "dp-138",
+            "title": "Count valid splits"
           }
         ],
         "terms": [
@@ -1733,6 +2055,10 @@
           {
             "source": "structure-exact-conflict",
             "title": "Remove conflicting exact-cover choices"
+          },
+          {
+            "source": "structure-course-exact-row-set",
+            "title": "Cover every badge requirement exactly once"
           }
         ],
         "tags": [
@@ -1758,6 +2084,10 @@
           {
             "source": "backtracking--skip-duplicate-sibling-choices",
             "title": "Skip duplicate sibling choices"
+          },
+          {
+            "source": "structure-course-list-each-distinct-selection-once",
+            "title": "List each distinct selection once"
           }
         ],
         "terms": [
@@ -1768,6 +2098,10 @@
         "slug": "grid-path",
         "title": "Mark and undo cells on a grid path",
         "lessons": [
+          {
+            "source": "applied-walk-grid-neighbors",
+            "title": "List the neighbors inside the board"
+          },
           {
             "source": "structure-restore-cell",
             "title": "Restore one grid choice before trying its sibling"
@@ -1783,6 +2117,10 @@
           {
             "source": "structure-walk-two-grid",
             "title": "Count two moves without reusing a cell"
+          },
+          {
+            "source": "structure-course-trace-a-whole-word-without-reusing-a-square",
+            "title": "Trace a whole word without reusing a square"
           }
         ],
         "terms": [
@@ -1814,6 +2152,14 @@
           {
             "source": "structure-repair-segment",
             "title": "Repair one path in a four-shelf tree"
+          },
+          {
+            "source": "structure-course-shelf-pieces",
+            "title": "Choose whole pairs inside one shelf query"
+          },
+          {
+            "source": "structure-course-shelf-events",
+            "title": "Update shelves and answer section totals"
           }
         ],
         "tags": [
@@ -1882,6 +2228,10 @@
         "title": "Combine overlapping minimum blocks",
         "lessons": [
           {
+            "source": "structure-course-pair-minima",
+            "title": "Save the smaller reading in each adjacent pair"
+          },
+          {
             "source": "structure-overlap-min",
             "title": "Take the smaller of overlapping range minima"
           },
@@ -1912,6 +2262,10 @@
           {
             "source": "arrays-hashing--subtract-two-prefix-totals",
             "title": "Subtract two prefix totals"
+          },
+          {
+            "source": "structure-course-range-checks",
+            "title": "Answer interval totals from the original readings"
           }
         ],
         "tags": [
@@ -1923,7 +2277,7 @@
       },
       {
         "slug": "ordered-set",
-        "title": "Find neighboring keys in an ordered set",
+        "title": "Find a boundary key in an ordered set",
         "lessons": [
           {
             "source": "binary-search--point-to-the-middle-slot",

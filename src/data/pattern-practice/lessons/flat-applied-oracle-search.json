@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "The test harness wraps secret in a comparison oracle. It replies higher, lower, or equal to each guess. The search helper can use only the oracle and the inclusive bounds lo and hi. Return the hidden integer, which is guaranteed to lie inside. This models a judge callback locally.\n\n**Examples**\n\n```text\nlo = 1\nhi = 7\nsecret = 6\nOutput = 6\n```\n\n```text\nlo = 4\nhi = 4\nsecret = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Identify a hidden number with ordered replies",
+      "intuition": "The implementation being trained sees replies and bounds, while the surrounding harness supplies the hidden state.",
+      "approach": "SEARCH with an interval and a way to ask the judge. While candidates remain, guess the middle integer. Return the guess if confirmed. A higher reply keeps only larger candidates. A lower reply keeps only smaller ones. For the local example, answer guesses against the supplied secret. Start the search with that judge.",
+      "hints": [
+        "The implementation being trained sees replies and bounds, while the surrounding harness supplies the hidden state."
+      ],
+      "code": "function solve(lo, hi, secret) {\n    function search(left, right, ask) {\n        while (left <= right) {\n            const guess = left + Math.floor((right - left) / 2);\n            const reply = ask(guess);\n            if (reply === \"equal\") return guess;\n            if (reply === \"higher\") left = guess + 1;\n            else right = guess - 1;\n        }\n    }\n    return search(lo, hi, guess => guess === secret ? \"equal\" : guess < secret ? \"higher\" : \"lower\");\n}",
+      "pythonCode": "def solve(lo, hi, secret):\n    def search(left, right, ask):\n        while left <= right:\n            guess = (left + right) // 2\n            reply = ask(guess)\n            if reply == \"equal\":\n                return guess\n            if reply == \"higher\":\n                left = guess + 1\n            else:\n                right = guess - 1\n    def ask(guess):\n        if guess == secret:\n            return \"equal\"\n        return \"higher\" if guess < secret else \"lower\"\n    return search(lo, hi, ask)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Identify a hidden number with ordered replies\n    SEARCH with an interval and a way to ask the judge.\n        While candidates remain, guess the middle integer.\n            Return the guess if confirmed.\n            A higher reply keeps only larger candidates. A lower reply keeps only smaller ones.\n    For the local example, answer guesses against the supplied secret. Start the search with that judge.",
+        "python": "FUNCTION Identify a hidden number with ordered replies\n    SEARCH with an interval and a way to ask the judge.\n        While candidates remain, guess the middle integer.\n            Return the guess if confirmed.\n            A higher reply keeps only larger candidates. A lower reply keeps only smaller ones.\n    For the local example, answer guesses against the supplied secret. Start the search with that judge."
+      },
+      "walkthrough": "1. In [1,7], guess 4. The judge replies higher, leaving [5,7].\n2. Guess 6. The judge confirms it. Return 6.",
+      "pythonWalkthrough": "1. In [1,7], guess 4. The judge replies higher, leaving [5,7].\n2. Guess 6. The judge confirms it. Return 6.",
+      "explanation": "Each reply either confirms the answer or removes the tested middle and the impossible half. A finite nonempty candidate interval eventually reveals the secret.",
+      "timeComplexity": "O(log N) oracle calls",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of candidate integers"
+      },
+      "example": "lo = 1\nhi = 7\nsecret = 6\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        7,
+        6
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        4,
+        4,
+        4
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        -2,
+        -2,
+        -2
+      ],
+      "want": -2
+    },
+    {
+      "args": [
+        -2,
+        -1,
+        -2
+      ],
+      "want": -2
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Preorder and inorder are valid traversals of the same binary tree with distinct labels. Return the tree in [value, left, right] form, with null for an empty child.\n\n**Examples**\n\n```text\npreorder = [4, 2, 3, 7]\ninorder = [2, 3, 4, 7]\nOutput = [4, [2, null, [3, null, null]], [7, null, null]]\n```\n\n```text\npreorder = []\ninorder = []\nOutput = null\n```",
+  "solutions": [
+    {
+      "title": "Rebuild the complete tree from two visits",
+      "intuition": "Preorder chooses each new root. Its position in inorder separates the two child groups.",
+      "approach": "Share one preorder cursor between recursive calls and use indexed inorder positions.",
+      "hints": [
+        "Which traversal supplies the next root after you finish building its left child?"
+      ],
+      "code": "function solve(preorder, inorder) {\n    const position = new Map(inorder.map((v, i) => [v, i]));\n    let next = 0;\n    function build(lo, hi) {\n        if (lo >= hi) return null;\n        const value = preorder[next++];\n        const middle = position.get(value);\n        const left = build(lo, middle);\n        const right = build(middle + 1, hi);\n        return [value, left, right];\n    }\n    return build(0, inorder.length);\n}",
+      "pythonCode": "def solve(preorder, inorder):\n    position = {value: i for i, value in enumerate(inorder)}\n    next_root = 0\n    def build(lo, hi):\n        nonlocal next_root\n        if lo >= hi:\n            return None\n        value = preorder[next_root]\n        next_root += 1\n        middle = position[value]\n        left = build(lo, middle)\n        right = build(middle + 1, hi)\n        return [value, left, right]\n    return build(0, len(inorder))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION rebuild the complete tree from two visits\n    Remember where each label appears in inorder\n    FUNCTION build within an inorder range:\n        An empty range is a missing child\n        Consume the next preorder root\n        Build its left and right children from the ranges on the two sides\n        Return the parent and those children\n    Build the whole inorder range",
+        "python": "FUNCTION rebuild the complete tree from two visits\n    Remember where each label appears in inorder\n    FUNCTION build within an inorder range:\n        An empty range is a missing child\n        Consume the next preorder root\n        Build its left and right children from the ranges on the two sides\n        Return the parent and those children\n    Build the whole inorder range"
+      },
+      "walkthrough": "Preorder starts with 4. In inorder [2, 3, 4, 7], its left range is [2, 3] and right range [7]. Consume 2 for the left root, then 3 for its right child. Consume 7 for the right root. All other child ranges are empty.",
+      "pythonWalkthrough": "Preorder starts with 4. In inorder [2, 3, 4, 7], its left range is [2, 3] and right range [7]. Consume 2 for the left root, then 3 for its right child. Consume 7 for the right root. All other child ranges are empty.",
+      "explanation": "Preorder lists the complete left subtree before any node on the right, so advancing one shared cursor is sufficient.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of nodes, each of which has a position entry"
+      },
+      "example": "preorder = [4, 2, 3, 7]\ninorder = [2, 3, 4, 7]\nOutput = [4, [2, null, [3, null, null]], [7, null, null]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          3,
+          4,
+          7
+        ]
+      ],
+      "want": [
+        4,
+        [
+          2,
+          null,
+          [
+            3,
+            null,
+            null
+          ]
+        ],
+        [
+          7,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "want": null
+    }
+  ]
+}

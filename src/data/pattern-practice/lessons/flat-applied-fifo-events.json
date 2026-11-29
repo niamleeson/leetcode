@@ -1,0 +1,121 @@
+{
+  "descriptionMarkdown": "Tickets arrive as commands [ID]. A command [] calls the earliest waiting ticket, or returns null when nobody waits. Return the service results in call order.\n\n**Examples**\n\n```text\ncommands = [[], [7], [3], [], [9], []]\nOutput = [null, 7, 3]\n```\n\n```text\ncommands = []\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Replay arrivals and calls for service",
+      "intuition": "Arrivals join behind every ticket that is still waiting.",
+      "approach": "Begin with an empty waiting line. On arrival put the new ticket at the back. On a service call, remove and report the oldest waiting ticket, or report an empty line. Return the service results.",
+      "hints": [
+        "Arrivals join behind every ticket that is still waiting."
+      ],
+      "code": "function solve(commands) {\n    const tickets = [];\n    const out = [];\n    let front = 0;\n    for (const cmd of commands) {\n        if (cmd.length) tickets.push(cmd[0]);\n        else out.push(front < tickets.length ? tickets[front++] : null);\n    }\n    return out;\n}",
+      "pythonCode": "def solve(commands):\n    from collections import deque\n    waiting = deque()\n    out = []\n    for cmd in commands:\n        if cmd:\n            waiting.append(cmd[0])\n        else:\n            out.append(waiting.popleft() if waiting else None)\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Replay arrivals and calls for service\n    Begin with an empty waiting line.\n    On arrival put the new ticket at the back.\n    On a service call, remove and report the oldest waiting ticket, or report an empty line.\n    Return the service results.",
+        "python": "FUNCTION Replay arrivals and calls for service\n    Begin with an empty waiting line.\n    On arrival put the new ticket at the back.\n    On a service call, remove and report the oldest waiting ticket, or report an empty line.\n    Return the service results."
+      },
+      "walkthrough": "1. The first call finds an empty queue.\n2. After 7 and 3 arrive, call 7. After 9 arrives, call 3.\n3. The service results are [null,7,3].",
+      "pythonWalkthrough": "1. The first call finds an empty queue.\n2. After 7 and 3 arrive, call 7. After 9 arrives, call 3.\n3. The service results are [null,7,3].",
+      "explanation": "Only a successful service removes a ticket. Keeping the front in arrival order ensures every service returns the earliest waiting ticket.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of commands"
+      },
+      "example": "commands = [[], [7], [3], [], [9], []]\nOutput = [null, 7, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [],
+          [
+            7
+          ],
+          [
+            3
+          ],
+          [],
+          [
+            9
+          ],
+          []
+        ]
+      ],
+      "want": [
+        null,
+        7,
+        3
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          [
+            4
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [],
+          [],
+          [
+            4
+          ],
+          [],
+          []
+        ]
+      ],
+      "want": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          [],
+          [],
+          [
+            0
+          ],
+          [
+            4
+          ],
+          [],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ],
+          []
+        ]
+      ],
+      "want": [
+        null,
+        null,
+        0,
+        4
+      ]
+    }
+  ]
+}

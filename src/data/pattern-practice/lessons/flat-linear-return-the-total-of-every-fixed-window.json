@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Return all consecutive sums of positive width, from left to right. Return an empty list if the width exceeds the row length.\n\n**Examples**\n\n```text\nnums = [4, -1, 2]\nwidth = 2\nOutput = [3, 1]\n```\n\n```text\nnums = [1]\nwidth = 2\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Return the total of every fixed window",
+      "intuition": "Once one complete sum is known, a slide uses only the incoming and outgoing values.",
+      "approach": "Add each newly encountered value. Once the window would be too long, remove its outgoing value. Whenever a full window exists, record its total. Return every recorded total.",
+      "hints": [
+        "When has the first complete window arrived?"
+      ],
+      "code": "function solve(nums, width) {\n    const out = [];\n    let total = 0;\n    for (let right = 0; right < nums.length; right++) {\n        total += nums[right];\n        if (right >= width) {\n            total -= nums[right - width];\n        }\n        if (right + 1 >= width) {\n            out.push(total);\n        }\n    }\n    return out;\n}",
+      "pythonCode": "def solve(nums, width):\n    out = []\n    total = 0\n    for right in range(len(nums)):\n        total += nums[right]\n        if right >= width:\n            total -= nums[right - width]\n        if right + 1 >= width:\n            out.append(total)\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION return the total of every fixed window\n    Add each newly encountered value\n    Once the window would be too long, remove its outgoing value\n    Whenever a full window exists, record its total\n    Return every recorded total",
+        "python": "FUNCTION return the total of every fixed window\n    Add each newly encountered value\n    Once the window would be too long, remove its outgoing value\n    Whenever a full window exists, record its total\n    Return every recorded total"
+      },
+      "walkthrough": "1. For [4,−1,2] and width 2, add 4 but record nothing yet.\n2. Add −1, so record 3. Add 2 and remove 4, so record 1.\n3. Return [3,1].",
+      "pythonWalkthrough": "1. For [4,−1,2] and width 2, add 4 but record nothing yet.\n2. Add −1, so record 3. Add 2 and remove 4, so record 1.\n3. Return [3,1].",
+      "explanation": "After any needed removal the running sum describes exactly the last width entries.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(W)",
+      "variables": {
+        "N": "number of input entries",
+        "W": "number of returned windows"
+      },
+      "example": "nums = [4, -1, 2]\nwidth = 2\nOutput = [3, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          -1,
+          2
+        ],
+        2
+      ],
+      "want": [
+        3,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "want": []
+    }
+  ]
+}

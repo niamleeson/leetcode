@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "A row has fields name and score. Return a one-element list containing its name if score reaches minimum, or an empty list otherwise.\n\n**Examples**\n\n```text\nrow = {\"name\": \"Bo\", \"score\": 4}\nminimum = 4\nOutput = [\"Bo\"]\n```\n\n```text\nrow = {\"name\": \"Ada\", \"score\": 2}\nminimum = 4\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Read a column from one qualifying row",
+      "intuition": "Filtering answers whether the row survives. Projection answers what the surviving row contributes.",
+      "hints": [
+        "Should a row exactly at the threshold survive?"
+      ],
+      "approach": "Apply the condition to one record before selecting its name.",
+      "code": "function solve(row, minimum) {\n    if (row.score >= minimum) return [row.name];\n    return [];\n}",
+      "pythonCode": "def solve(row, minimum):\n    if row[\"score\"] >= minimum:\n        return [row[\"name\"]]\n    return []",
+      "walkthrough": "Bo has score 4 and the threshold is 4. The equal score qualifies.\nRead the name and return [\"Bo\"].",
+      "pythonWalkthrough": "Bo has score 4 and the threshold is 4. The equal score qualifies.\nRead the name and return [\"Bo\"].",
+      "explanation": "Repeating this one-row operation in order filters and projects a whole table.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION read a column from one qualifying row\n    Check the score before reading the output field\n    Return the name in a list for a qualifying row\n    Otherwise return an empty list",
+        "python": "FUNCTION read a column from one qualifying row\n    Check the score before reading the output field\n    Return the name in a list for a qualifying row\n    Otherwise return an empty list"
+      },
+      "example": "row = {\"name\": \"Bo\", \"score\": 4}\nminimum = 4\nOutput = [\"Bo\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        {
+          "name": "Bo",
+          "score": 4
+        },
+        4
+      ],
+      "want": [
+        "Bo"
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "Ada",
+          "score": 2
+        },
+        4
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        {
+          "name": "Jo",
+          "score": 0
+        },
+        0
+      ],
+      "want": [
+        "Jo"
+      ]
+    }
+  ]
+}

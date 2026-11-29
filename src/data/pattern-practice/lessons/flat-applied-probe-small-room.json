@@ -1,0 +1,105 @@
+{
+  "descriptionMarkdown": "A local robot judge hides a rectangular map up to four rows by four columns. The robot begins on open floor, o. A move into a wall, #, or outside the map fails without moving. Explore through the move callback alone. Return [reachable square count, final position]. The robot must finish where it began. Coordinates inside the search are relative to its start.\n\n**Examples**\n\n```text\nboard = [\"oo\", \"o#\"]\nstart = [0, 0]\nOutput = [3, [0, 0]]\n```\n\n```text\nboard = [\"o\"]\nstart = [0, 0]\nOutput = [1, [0, 0]]\n```",
+  "solutions": [
+    {
+      "title": "Count a hidden room and return the robot",
+      "intuition": "A robot must physically undo a move before its search can try the next branch at the same square.",
+      "approach": "The local judge moves the robot one square only when its destination is open. EXPLORE with the move callback. Mark the robot’s starting position on a relative map. VISIT the current square. Try each direction leading to a position you have yet to visit. If the physical move succeeds, mark the new position and explore from there. On return, move in the opposite direction to restore the current position. Return the count of marked positions. Report that count and the robot’s final position.",
+      "hints": [
+        "A robot must physically undo a move before its search can try the next branch at the same square."
+      ],
+      "code": "function solve(board, start) {\n    const dirs = [[-1,0], [0,1], [1,0], [0,-1]];\n    let [row, col] = start;\n    function move(d) {\n        const r = row + dirs[d][0], c = col + dirs[d][1];\n        if (board[r]?.[c] !== \"o\") return false;\n        row = r;\n        col = c;\n        return true;\n    }\n    function explore(tryMove) {\n        const seen = new Set([\"0,0\"]);\n        function visit(r, c) {\n            for (let d = 0; d < 4; d++) {\n                const a = r + dirs[d][0], b = c + dirs[d][1];\n                const key = a + \",\" + b;\n                if (seen.has(key) || !tryMove(d)) continue;\n                seen.add(key);\n                visit(a, b);\n                tryMove((d + 2) % 4);\n            }\n        }\n        visit(0, 0);\n        return seen.size;\n    }\n    return [explore(move), [row, col]];\n}",
+      "pythonCode": "def solve(board, start):\n    dirs = [(-1, 0), (0, 1), (1, 0), (0, -1)]\n    row, col = start\n    def move(d):\n        nonlocal row, col\n        dr, dc = dirs[d]\n        a, b = row + dr, col + dc\n        if not (0 <= a < len(board) and 0 <= b < len(board[0]) and board[a][b] == \"o\"):\n            return False\n        row, col = a, b\n        return True\n    def explore(try_move):\n        seen = {(0, 0)}\n        def visit(r, c):\n            for d, (dr, dc) in enumerate(dirs):\n                a, b = r + dr, c + dc\n                if (a, b) in seen or not try_move(d):\n                    continue\n                seen.add((a, b))\n                visit(a, b)\n                try_move((d + 2) % 4)\n        visit(0, 0)\n        return len(seen)\n    return [explore(move), [row, col]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Count a hidden room and return the robot\n    The local judge moves the robot one square only when its destination is open.\n    EXPLORE with the move callback. Mark the robot’s starting position on a relative map.\n        VISIT the current square.\n            Try each direction leading to a position you have yet to visit.\n            If the physical move succeeds, mark the new position and explore from there.\n            On return, move in the opposite direction to restore the current position.\n        Return the count of marked positions.\n    Report that count and the robot’s final position.",
+        "python": "FUNCTION Count a hidden room and return the robot\n    The local judge moves the robot one square only when its destination is open.\n    EXPLORE with the move callback. Mark the robot’s starting position on a relative map.\n        VISIT the current square.\n            Try each direction leading to a position you have yet to visit.\n            If the physical move succeeds, mark the new position and explore from there.\n            On return, move in the opposite direction to restore the current position.\n        Return the count of marked positions.\n    Report that count and the robot’s final position."
+      },
+      "walkthrough": "1. From [0,0] probe up unsuccessfully, then right to [0,1]. Its unused neighbors are blocked. Return left.\n2. Probe down to [1,0]. Its unused neighbors are blocked. Return up.\n3. Left from the start fails. Three squares were seen and the robot is back at [0,0].",
+      "pythonWalkthrough": "1. From [0,0] probe up unsuccessfully, then right to [0,1]. Its unused neighbors are blocked. Return left.\n2. Probe down to [1,0]. Its unused neighbors are blocked. Return up.\n3. Left from the start fails. Three squares were seen and the robot is back at [0,0].",
+      "explanation": "Each relative position is visited once. After exploring a child, the opposite move succeeds along the same open edge. Induction over visits puts the robot back at the starting square when exploration ends.",
+      "timeComplexity": "O(V)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of reachable squares, each probing at most four neighbors"
+      },
+      "example": "board = [\"oo\", \"o#\"]\nstart = [0, 0]\nOutput = [3, [0, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "oo",
+          "o#"
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "want": [
+        3,
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "o"
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "want": [
+        1,
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "#",
+          "o"
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "want": [
+        1,
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "ooo",
+          "##o"
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "want": [
+        4,
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

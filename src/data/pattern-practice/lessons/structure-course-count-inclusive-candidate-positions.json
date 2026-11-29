@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "The integers lo through hi are candidate indices. A crossed interval is empty. Return the number of candidates.\n\n**Examples**\n\n```text\nlo = 4\nhi = 6\nOutput = 3\n```\n\n```text\nlo = 2\nhi = 2\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Count inclusive candidate positions",
+      "intuition": "One remaining candidate makes both bounds equal.",
+      "approach": "Measure the distance between the two inclusive ends and include the first position as well.",
+      "hints": [
+        "If the interval is crossed, count no candidates."
+      ],
+      "code": "function solve(lo, hi) {\n    return Math.max(0, hi - lo + 1);\n}",
+      "pythonCode": "def solve(lo, hi):\n    return max(0, hi - lo + 1)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count inclusive candidate positions\n    If the interval is crossed, count no candidates.\n    Otherwise count both endpoints and every position between.",
+        "python": "FUNCTION count inclusive candidate positions\n    If the interval is crossed, count no candidates.\n    Otherwise count both endpoints and every position between."
+      },
+      "walkthrough": "1. From 4 through 6, the candidates are 4, 5 and 6.\n2. Return 3.",
+      "pythonWalkthrough": "1. From 4 through 6, the candidates are 4, 5 and 6.\n2. Return 3.",
+      "explanation": "A crossed range contains zero candidates. Two identical ends enclose exactly one.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "lo = 4\nhi = 6\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        6
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": 0
+    }
+  ]
+}

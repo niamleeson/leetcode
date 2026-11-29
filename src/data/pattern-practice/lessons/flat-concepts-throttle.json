@@ -1,0 +1,169 @@
+{
+  "descriptionMarkdown": "Each call is [time, argument]. Times are strictly increasing nonnegative integers, and any JSON value is a valid argument. The first call when idle runs immediately. During a cooldown, keep the latest call. At the boundary, run the waiting call and begin a new cooldown, or go idle if nobody is waiting. Process a boundary before an arrival at the same time. Return [execution time, argument] for every execution, including a final waiting call. period is a positive integer.\n\n**Examples**\n\n```text\ncalls = [[0, 4], [1, 5], [2, null], [3, 0]]\nperiod = 3\nOutput = [[0, 4], [3, null], [6, 0]]\n```\n\n```text\ncalls = []\nperiod = 3\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Replay a leading and trailing throttle",
+      "intuition": "A throttle keeps a fixed boundary after a firing. A busy interval can produce at most one trailing callback.",
+      "hints": [
+        "If a saved argument fires just before an arrival, which cooldown does the arrival belong to?"
+      ],
+      "approach": "Keep the next boundary and the complete pending call. At each arrival, process any preceding boundary before deciding whether the new call runs or waits.",
+      "code": "function solve(calls, period) {\n    const fired = [];\n    let due = null;\n    let pending = null;\n    for (const call of calls) {\n        const [time, argument] = call;\n        if (due !== null && due <= time && pending !== null) {\n            fired.push([due, pending[1]]);\n            due += period;\n            pending = null;\n        }\n        if (due === null || due <= time) {\n            fired.push([time, argument]);\n            due = time + period;\n        } else {\n            pending = call;\n        }\n    }\n    if (pending !== null) fired.push([due, pending[1]]);\n    return fired;\n}",
+      "pythonCode": "def solve(calls, period):\n    fired = []\n    due = pending = None\n    for call in calls:\n        time, argument = call\n        if due is not None and due <= time and pending is not None:\n            fired.append([due, pending[1]])\n            due += period\n            pending = None\n        if due is None or due <= time:\n            fired.append([time, argument])\n            due = time + period\n        else:\n            pending = call\n    if pending is not None:\n        fired.append([due, pending[1]])\n    return fired",
+      "walkthrough": "1. At time 0, run the call with 4 immediately. The first cooldown ends at 3.\n2. At time 1, keep [1, 5]. At time 2, replace it with [2, null].\n3. At time 3, the boundary comes first. Run the waiting call with its null argument and begin a new cooldown ending at 6.\n4. The incoming call [3, 0] must now wait. At time 6 run it with 0. The executions are [[0, 4], [3, null], [6, 0]].",
+      "pythonWalkthrough": "1. At time 0, run the call with 4 immediately. The first cooldown ends at 3.\n2. At time 1, keep [1, 5]. At time 2, replace it with [2, null].\n3. At time 3, the boundary comes first. Run the waiting call with its null argument and begin a new cooldown ending at 6.\n4. The incoming call [3, 0] must now wait. At time 6 run it with 0. The executions are [[0, 4], [3, null], [6, 0]].",
+      "explanation": "At most one call is waiting. Saving its record distinguishes a pending call carrying null from an empty waiting slot. After the waiting call fires, an empty cooldown can expire without producing another execution.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N) including output, O(1) extra",
+      "variables": {
+        "N": "number of arriving calls"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION replay a leading and trailing throttle\n    For each arriving call:\n        If the cooldown has ended and a call was waiting, run that call at its boundary, open the next cooldown, and empty the waiting slot.\n        If the throttle is idle now, run the arriving call and schedule a new boundary.\n        Otherwise replace the waiting record with this entire call.\n    At the end, run any remaining waiting call at its boundary.\n    Return all executions in order.",
+        "python": "FUNCTION replay a leading and trailing throttle\n    For each arriving call:\n        If the cooldown has ended and a call was waiting, run that call at its boundary, open the next cooldown, and empty the waiting slot.\n        If the throttle is idle now, run the arriving call and schedule a new boundary.\n        Otherwise replace the waiting record with this entire call.\n    At the end, run any remaining waiting call at its boundary.\n    Return all executions in order."
+      },
+      "example": "calls = [[0, 4], [1, 5], [2, null], [3, 0]]\nperiod = 3\nOutput = [[0, 4], [3, null], [6, 0]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            null
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        3
+      ],
+      "want": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        3
+      ],
+      "want": [
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          null
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            null
+          ],
+          [
+            1,
+            false
+          ],
+          [
+            2,
+            []
+          ],
+          [
+            9,
+            {}
+          ]
+        ],
+        4
+      ],
+      "want": [
+        [
+          0,
+          null
+        ],
+        [
+          4,
+          []
+        ],
+        [
+          9,
+          {}
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        3
+      ],
+      "want": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    }
+  ]
+}

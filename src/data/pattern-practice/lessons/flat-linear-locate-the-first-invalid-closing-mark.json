@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A string contains only (, ), [ and ]. Return the index of the first closer that cannot match the most recent opener. If only unclosed openers remain, return the string length; return −1 if fully balanced.\n\n**Examples**\n\n```text\nmarks = \"([)]\"\nOutput = 2\n```\n\n```text\nmarks = \"(()\"\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Locate the first invalid closing mark",
+      "intuition": "Nested bracket types require remembering which opener must close next.",
+      "approach": "Push each opening mark. On a closing mark, return its position if the stack is empty or the top is the wrong type. Pop a matching opener. At the end, report any unfinished openers or successful balance.",
+      "hints": [
+        "Can a closing mark match an opener below the top?"
+      ],
+      "code": "function solve(marks) {\n    const pile = [];\n    for (let i = 0; i < marks.length; i++) {\n        const ch = marks[i];\n        if (ch === \"(\" || ch === \"[\") {\n            pile.push(ch);\n        } else {\n            const want = ch === \")\" ? \"(\" : \"[\";\n            if (pile.length === 0 || pile.at(-1) !== want) {\n                return i;\n            }\n            pile.pop();\n        }\n    }\n    if (pile.length > 0) {\n        return marks.length;\n    }\n    return -1;\n}",
+      "pythonCode": "def solve(marks):\n    pile = []\n    for i in range(len(marks)):\n        ch = marks[i]\n        if ch == \"(\" or ch == \"[\":\n            pile.append(ch)\n        else:\n            want = \"(\" if ch == \")\" else \"[\"\n            if len(pile) == 0 or pile[-1] != want:\n                return i\n            pile.pop()\n    if len(pile) > 0:\n        return len(marks)\n    return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION locate the first invalid closing mark\n    Push each opening mark\n    On a closing mark, return its position if the stack is empty or the top is the wrong type\n    Pop a matching opener\n    At the end, report any unfinished openers or successful balance",
+        "python": "FUNCTION locate the first invalid closing mark\n    Push each opening mark\n    On a closing mark, return its position if the stack is empty or the top is the wrong type\n    Pop a matching opener\n    At the end, report any unfinished openers or successful balance"
+      },
+      "walkthrough": "1. For \"([)]\", push ( at 0 and [ at 1.\n2. At 2 the ) needs (, but [ is on top. Return 2.",
+      "pythonWalkthrough": "1. For \"([)]\", push ( at 0 and [ at 1.\n2. At 2 the ) needs (, but [ is on top. Return 2.",
+      "explanation": "The earliest incompatible closer cannot be repaired by reading further text.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of bracket marks"
+      },
+      "example": "marks = \"([)]\"\nOutput = 2"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "([)]"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "(()"
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "[]()"
+      ],
+      "want": -1
+    }
+  ]
+}

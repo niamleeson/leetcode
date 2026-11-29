@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "One log of integer length length exceeds cap but is at most twice cap. Return the least product of two positive piece lengths, testing only cuts that let both pieces fit. Use cap from 1 to 20.\n\n**Examples**\n\n```text\nlength = 8\ncap = 5\nOutput = 15\n```\n\n```text\nlength = 2\ncap = 1\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Try the legal cuts before choosing the cheapest",
+      "intuition": "Trying every feasible cut makes it possible to see why using one extreme cut works.",
+      "hints": [
+        "When one piece fits, what still needs checking?"
+      ],
+      "approach": "Check both piece lengths before comparing their products.",
+      "code": "function solve(length, cap) {\n    let best = Infinity;\n    for (let left = 1; left < length; left++) {\n        const right = length - left;\n        if (left <= cap && right <= cap) best = Math.min(best, left * right);\n    }\n    return best;\n}",
+      "pythonCode": "def solve(length, cap):\n    best = float(\"inf\")\n    for left in range(1, length):\n        right = length - left\n        if left <= cap and right <= cap:\n            best = min(best, left * right)\n    return best",
+      "walkthrough": "For length 8 and cap 5, cuts with a piece longer than 5 fail. The feasible pairs are (3,5), (4,4), and (5,3).\nTheir costs are 15, 16, and 15. Return 15.",
+      "pythonWalkthrough": "For length 8 and cap 5, cuts with a piece longer than 5 fail. The feasible pairs are (3,5), (4,4), and (5,3).\nTheir costs are 15, 16, and 15. Return 15.",
+      "explanation": "As one piece grows toward the middle the product increases, so the minimum lies at a feasible extreme. The next exercise uses that observation directly.",
+      "timeComplexity": "O(L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "L": "total log length"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION try the legal cuts before choosing the cheapest\n    Try every cut between consecutive length units\n        Reject a cut if either piece exceeds the limit\n        Otherwise keep the smallest product seen\n    Return the best feasible cost",
+        "python": "FUNCTION try the legal cuts before choosing the cheapest\n    Try every cut between consecutive length units\n        Reject a cut if either piece exceeds the limit\n        Otherwise keep the smallest product seen\n    Return the best feasible cost"
+      },
+      "example": "length = 8\ncap = 5\nOutput = 15"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        8,
+        5
+      ],
+      "want": 15
+    },
+    {
+      "args": [
+        2,
+        1
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        7,
+        4
+      ],
+      "want": 12
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "descriptionMarkdown": "A nonempty lowercase ASCII word has a chosen center: left and right are the same valid index or two adjacent valid indices. Return the longest palindrome centered there. An unequal adjacent center gives an empty result.\n\n**Examples**\n\n```text\nword = \"abba\"\nleft = 1\nright = 2\nOutput = \"abba\"\n```\n\n```text\nword = \"ab\"\nleft = 0\nright = 1\nOutput = \"\"\n```",
+  "cases": [
+    {
+      "args": [
+        "abba",
+        1,
+        2
+      ],
+      "want": "abba"
+    },
+    {
+      "args": [
+        "ab",
+        0,
+        1
+      ],
+      "want": ""
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Grow a palindrome from one chosen center",
+      "intuition": "An extra mirrored pair extends a palindrome exactly when both letters exist and agree.",
+      "approach": "Keep the two center positions as the next pair to test. While both positions exist and agree. Return the letters strictly between the two stopping positions.",
+      "hints": [
+        "Which boundaries remain inside the last successful pair after the pointers stop?"
+      ],
+      "code": "function solve(word, left, right) {\n    while (((left >= 0) && (right < word.length) && (word[left] === word[right]))) {\n        left -= 1;\n        right += 1;\n    }\n    return word.slice((left + 1), right);\n}",
+      "pythonCode": "def solve(word, left, right):\n    while left >= 0 and right < len(word) and word[left] == word[right]:\n        left -= 1\n        right += 1\n    return word[left + 1:right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION grow a palindrome from one chosen center\n    Keep the two center positions as the next pair to test\n    While both positions exist and agree:\n        Include them and move outward\n    Return the letters strictly between the two stopping positions",
+        "python": "FUNCTION grow a palindrome from one chosen center\n    Keep the two center positions as the next pair to test\n    While both positions exist and agree:\n        Include them and move outward\n    Return the letters strictly between the two stopping positions"
+      },
+      "walkthrough": "1. For abba choose positions 1 and 2. The two b letters match; step out to 0 and 3.\n2. The two a letters match; step out to -1 and 4. The word ends on both sides.\n3. The last accepted slice is the entire word. Return abba.",
+      "pythonWalkthrough": "1. For abba choose positions 1 and 2. The two b letters match; step out to 0 and 3.\n2. The two a letters match; step out to -1 and 4. The word ends on both sides.\n3. The last accepted slice is the entire word. Return abba.",
+      "explanation": "After each expansion the interior is a palindrome. Unequal stopping letters cannot be included at this center.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of letters; space includes the returned text"
+      },
+      "example": "word = \"abba\"\nleft = 1\nright = 2\nOutput = \"abba\""
+    }
+  ]
+}

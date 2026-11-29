@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Each value in a nonempty list is the largest number of tiles you may advance from that position. Start at tile zero. Return whether the final tile is reachable.\n\n**Examples**\n\n```text\njumps = [2, 0, 1, 0]\nOutput = true\n```\n\n```text\njumps = [1, 0, 2]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Can jumps reach the last tile?",
+      "intuition": "A tile can extend the reachable stretch only if you can stand on it first.",
+      "approach": "Start with only the first tile known to be reachable. Visit tiles from left to right. If a tile lies beyond the reachable stretch, the final tile is cut off. Otherwise include every tile this jump can reach. Return success once every tile is covered.",
+      "hints": [
+        "A tile can extend the reachable stretch only if you can stand on it first."
+      ],
+      "code": "function solve(jumps) {\n    let edge = 0;\n    for (let i = 0; i < jumps.length; i++) {\n        if (i > edge) return false;\n        edge = Math.max(edge, i + jumps[i]);\n    }\n    return true;\n}",
+      "pythonCode": "def solve(jumps):\n    edge = 0\n    for i, jump in enumerate(jumps):\n        if i > edge:\n            return False\n        edge = max(edge, i + jump)\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Can jumps reach the last tile?\n    Start with only the first tile known to be reachable.\n    Visit tiles from left to right.\n        If a tile lies beyond the reachable stretch, the final tile is cut off.\n        Otherwise include every tile this jump can reach.\n    Return success once every tile is covered.",
+        "python": "FUNCTION Can jumps reach the last tile?\n    Start with only the first tile known to be reachable.\n    Visit tiles from left to right.\n        If a tile lies beyond the reachable stretch, the final tile is cut off.\n        Otherwise include every tile this jump can reach.\n    Return success once every tile is covered."
+      },
+      "walkthrough": "1. From tile 0, reach through tile 2.\n2. Tile 1 adds no distance. Tile 2 can reach tile 3.\n3. Tile 3 lies inside the stretch. Return true.",
+      "pythonWalkthrough": "1. From tile 0, reach through tile 2.\n2. Tile 1 adds no distance. Tile 2 can reach tile 3.\n3. Tile 3 lies inside the stretch. Return true.",
+      "explanation": "All shorter jumps are permitted, so reachable positions form a continuous prefix. The first gap can never be crossed by later tiles.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of tiles"
+      },
+      "example": "jumps = [2, 0, 1, 0]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "want": false
+    }
+  ]
+}

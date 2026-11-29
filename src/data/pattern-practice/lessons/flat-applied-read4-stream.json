@@ -1,0 +1,99 @@
+{
+  "descriptionMarkdown": "A local read4 callback returns the next four ASCII characters, or fewer at end of input. Implement consecutive read requests using this callback. Each request returns at most its requested nonnegative number of characters. Keep unused fetched characters for the next request. Return the list of deliveries.\n\n**Examples**\n\n```text\ntext = \"abcdef\"\nrequests = [2, 3, 4]\nOutput = [\"ab\", \"cde\", \"f\"]\n```\n\n```text\ntext = \"\"\nrequests = [0, 2]\nOutput = [\"\", \"\"]\n```",
+  "solutions": [
+    {
+      "title": "Refill a four-character buffer across calls",
+      "intuition": "Fetching a block and delivering a requested character are separate events.",
+      "approach": "Provide a local judge that gives the next four characters on each call. Keep one shared block and the next unread position. For each request: Until enough characters have been delivered: Refill only when the current block is exhausted. Stop if the source is empty. Deliver the next unread character and advance the position. Save the delivery, leaving any spare characters for later. Return all deliveries.",
+      "hints": [
+        "Fetching a block and delivering a requested character are separate events."
+      ],
+      "code": "function solve(text, requests) {\n    let source = 0;\n    function read4() {\n        const block = text.slice(source, source + 4);\n        source += block.length;\n        return block;\n    }\n    let block = \"\";\n    let pos = 0;\n    const out = [];\n    for (const count of requests) {\n        const chars = [];\n        while (chars.length < count) {\n            if (pos === block.length) {\n                block = read4();\n                pos = 0;\n                if (!block.length) break;\n            }\n            chars.push(block[pos++]);\n        }\n        out.push(chars.join(\"\"));\n    }\n    return out;\n}",
+      "pythonCode": "def solve(text, requests):\n    source = 0\n    def read4():\n        nonlocal source\n        block = text[source:source + 4]\n        source += len(block)\n        return block\n    block = \"\"\n    pos = 0\n    out = []\n    for count in requests:\n        chars = []\n        while len(chars) < count:\n            if pos == len(block):\n                block = read4()\n                pos = 0\n                if not block:\n                    break\n            chars.append(block[pos])\n            pos += 1\n        out.append(\"\".join(chars))\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Refill a four-character buffer across calls\n    Provide a local judge that gives the next four characters on each call.\n    Keep one shared block and the next unread position.\n    For each request:\n        Until enough characters have been delivered:\n            Refill only when the current block is exhausted. Stop if the source is empty.\n            Deliver the next unread character and advance the position.\n        Save the delivery, leaving any spare characters for later.\n    Return all deliveries.",
+        "python": "FUNCTION Refill a four-character buffer across calls\n    Provide a local judge that gives the next four characters on each call.\n    Keep one shared block and the next unread position.\n    For each request:\n        Until enough characters have been delivered:\n            Refill only when the current block is exhausted. Stop if the source is empty.\n            Deliver the next unread character and advance the position.\n        Save the delivery, leaving any spare characters for later.\n    Return all deliveries."
+      },
+      "walkthrough": "1. Request 2 fetches abcd and delivers ab. Keep cd.\n2. Request 3 delivers cd, fetches ef and delivers e. Keep f.\n3. Request 4 delivers f, then hits the end. Return [\"ab\",\"cde\",\"f\"].",
+      "pythonWalkthrough": "1. Request 2 fetches abcd and delivers ab. Keep cd.\n2. Request 3 delivers cd, fetches ef and delivers e. Keep f.\n3. Request 4 delivers f, then hits the end. Return [\"ab\",\"cde\",\"f\"].",
+      "explanation": "Only read4 advances the source and only delivery advances the position within the block. The two cursors together ensure every character is delivered once, in order.",
+      "timeComplexity": "O(C + R)",
+      "spaceComplexity": "O(C + R) including output",
+      "variables": {
+        "C": "number of characters delivered",
+        "R": "number of requests"
+      },
+      "example": "text = \"abcdef\"\nrequests = [2, 3, 4]\nOutput = [\"ab\", \"cde\", \"f\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "abcdef",
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "want": [
+        "ab",
+        "cde",
+        "f"
+      ]
+    },
+    {
+      "args": [
+        "",
+        [
+          0,
+          2
+        ]
+      ],
+      "want": [
+        "",
+        ""
+      ]
+    },
+    {
+      "args": [
+        "",
+        [
+          3,
+          4,
+          5,
+          0
+        ]
+      ],
+      "want": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "args": [
+        "a",
+        [
+          3,
+          4,
+          4,
+          2,
+          3,
+          4,
+          4
+        ]
+      ],
+      "want": [
+        "a",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ]
+}

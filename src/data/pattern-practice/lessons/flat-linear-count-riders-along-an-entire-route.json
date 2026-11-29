@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "There are stops numbered from zero. Each trip [first, last] adds one rider starting at first and leaving at last, with first < last. Return the occupancy immediately after activity at each stop.\n\n**Examples**\n\n```text\nstops = 4\ntrips = [[0, 2], [1, 3]]\nOutput = [1, 2, 1, 0]\n```\n\n```text\nstops = 0\ntrips = []\nOutput = []\n```",
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        0,
+        []
+      ],
+      "want": []
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Count riders along an entire route",
+      "intuition": "A trip contributes one entry and one exit. A running count keeps the rider aboard between them.",
+      "approach": "Give every stop a zero change. For each trip. Starting with an empty bus, visit every stop. Return the occupancy at each stop.",
+      "hints": [
+        "If two riders swap at a stop, what is the net change?"
+      ],
+      "code": "function solve(stops, trips) {\n    const changes = Array(stops).fill(0);\n    for (const [first, last] of trips) {\n        changes[first]++;\n        changes[last]--;\n    }\n    let active = 0;\n    return changes.map(change => {\n        active += change;\n        return active;\n    });\n}",
+      "pythonCode": "def solve(stops, trips):\n    changes = [0] * stops\n    for first, last in trips:\n        changes[first] += 1\n        changes[last] -= 1\n    active = 0\n    out = []\n    for change in changes:\n        active += change\n        out.append(active)\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count riders along an entire route\n    Give every stop a zero change\n    For each trip:\n        Record its arrival at the first stop and departure at the last stop\n    Starting with an empty bus, visit every stop:\n        Apply its total change and record the new occupancy\n    Return the occupancy at each stop",
+        "python": "FUNCTION count riders along an entire route\n    Give every stop a zero change\n    For each trip:\n        Record its arrival at the first stop and departure at the last stop\n    Starting with an empty bus, visit every stop:\n        Apply its total change and record the new occupancy\n    Return the occupancy at each stop"
+      },
+      "walkthrough": "1. For four stops and trips [0,2] and [1,3], the changes are [1,1,-1,-1].\n2. After stop 0 there is one rider. After stop 1 there are two.\n3. One rider exits at each remaining stop. Return [1,2,1,0].",
+      "pythonWalkthrough": "1. For four stops and trips [0,2] and [1,3], the changes are [1,1,-1,-1].\n2. After stop 0 there is one rider. After stop 1 there are two.\n3. One rider exits at each remaining stop. Return [1,2,1,0].",
+      "explanation": "Aggregating changes applies all starts and exits at the same stop before reporting the next segment’s occupancy.",
+      "timeComplexity": "O(S + T)",
+      "spaceComplexity": "O(S)",
+      "variables": {
+        "S": "number of stops",
+        "T": "number of trips"
+      },
+      "example": "stops = 4\ntrips = [[0, 2], [1, 3]]\nOutput = [1, 2, 1, 0]"
+    }
+  ]
+}

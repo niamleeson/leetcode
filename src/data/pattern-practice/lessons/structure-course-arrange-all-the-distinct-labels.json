@@ -1,0 +1,57 @@
+{
+  "descriptionMarkdown": "nums contains distinct integers in increasing order. Return every ordering of its entries, in lexicographic order. The empty list has one ordering: the empty ordering.\n\n**Examples**\n\n```text\nnums = [2, 4]\nOutput = [[2, 4], [4, 2]]\n```\n\n```text\nnums = []\nOutput = [[]]\n```",
+  "solutions": [
+    {
+      "title": "Arrange all the distinct labels",
+      "intuition": "Each slot can use any label absent from the current partial ordering.",
+      "approach": "Mark each chosen label only for the lifetime of the current branch.",
+      "hints": [
+        "When a branch returns, which two pieces of working state need restoring?"
+      ],
+      "code": "function solve(nums) {\n    const used = new Set();\n    const answer = [];\n    const path = [];\n    function visit() {\n        if (path.length === nums.length) {\n            answer.push(path.slice());\n            return;\n        }\n        for (const value of nums) {\n            if (used.has(value)) continue;\n            used.add(value);\n            path.push(value);\n            visit();\n            path.pop();\n            used.delete(value);\n        }\n    }\n    visit();\n    return answer;\n}",
+      "pythonCode": "def solve(nums):\n    used = set()\n    answer = []\n    path = []\n    def visit():\n        if len(path) == len(nums):\n            answer.append(path.copy())\n            return\n        for value in nums:\n            if value in used:\n                continue\n            used.add(value)\n            path.append(value)\n            visit()\n            path.pop()\n            used.remove(value)\n    visit()\n    return answer",
+      "englishPseudocode": {
+        "javascript": "FUNCTION arrange all the distinct labels\n    FUNCTION explore the next choices:\n        If all slots are filled, save a copy and return\n        For each unused label in sorted order:\n            Mark the label, append it and fill the remaining slots\n            Undo both changes before trying the next label\n    Explore the empty ordering and return all saved copies",
+        "python": "FUNCTION arrange all the distinct labels\n    FUNCTION explore the next choices:\n        If all slots are filled, save a copy and return\n        For each unused label in sorted order:\n            Mark the label, append it and fill the remaining slots\n            Undo both changes before trying the next label\n    Explore the empty ordering and return all saved copies"
+      },
+      "walkthrough": "For [2, 4], choose 2 for the first slot and 4 for the second, producing [2, 4]. Undo both choices. Choose 4 first and 2 second, producing [4, 2].",
+      "pythonWalkthrough": "For [2, 4], choose 2 for the first slot and 4 for the second, producing [2, 4]. Undo both choices. Choose 4 first and 2 second, producing [4, 2].",
+      "explanation": "Every permutation chooses a different first differing slot, so complete branches cannot duplicate each other.",
+      "timeComplexity": "O((N + 1) * N!)",
+      "spaceComplexity": "O(N + S)",
+      "variables": {
+        "N": "number of distinct labels",
+        "S": "total size of saved orderings"
+      },
+      "example": "nums = [2, 4]\nOutput = [[2, 4], [4, 2]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4
+        ]
+      ],
+      "want": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": [
+        []
+      ]
+    }
+  ]
+}

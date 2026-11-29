@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "A repeating timer is first due at first and then once every positive gap units. Return all firing times strictly before cancelAt. Cancellation wins ties. Use integer times between 0 and 100.\n\n**Examples**\n\n```text\nfirst = 1\ngap = 3\ncancelAt = 7\nOutput = [1, 4]\n```\n\n```text\nfirst = 5\ngap = 2\ncancelAt = 5\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "List repeated callbacks up to cancellation",
+      "intuition": "Each time you schedule another firing you still have to check it against the cancellation boundary.",
+      "hints": [
+        "When the first firing is already too late, what should the list contain?"
+      ],
+      "approach": "Advance one firing at a time and stop at the cancellation boundary.",
+      "code": "function solve(first, gap, cancelAt) {\n    const fired = [];\n    for (let due = first; due < cancelAt; due += gap) fired.push(due);\n    return fired;\n}",
+      "pythonCode": "def solve(first, gap, cancelAt):\n    return list(range(first, cancelAt, gap))",
+      "walkthrough": "For first 1, gap 3, and cancelAt 7, record 1 and 4.\nThe next firing would be 7. At the tie cancellation wins. Return [1, 4].",
+      "pythonWalkthrough": "For first 1, gap 3, and cancelAt 7, record 1 and 4.\nThe next firing would be 7. At the tie cancellation wins. Return [1, 4].",
+      "explanation": "The finite supplied time bound models cancellation without relying on real timers.",
+      "timeComplexity": "O(F + 1)",
+      "spaceComplexity": "O(F + 1)",
+      "variables": {
+        "F": "number of firings returned"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION list repeated callbacks up to cancellation\n    Begin with the first planned firing\n    While it is strictly before cancellation:\n        Record the firing and advance by one repeat interval\n    Return all recorded times",
+        "python": "FUNCTION list repeated callbacks up to cancellation\n    Begin with the first planned firing\n    While it is strictly before cancellation:\n        Record the firing and advance by one repeat interval\n    Return all recorded times"
+      },
+      "example": "first = 1\ngap = 3\ncancelAt = 7\nOutput = [1, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        3,
+        7
+      ],
+      "want": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        5,
+        2,
+        5
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        0,
+        1,
+        2
+      ],
+      "want": [
+        0,
+        1
+      ]
+    }
+  ]
+}

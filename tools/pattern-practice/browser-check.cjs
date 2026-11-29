@@ -8,7 +8,7 @@ const read = file => JSON.parse(fs.readFileSync(file));
 const dir = path.join(data, 'pattern-practice/generated');
 const index = read(path.join(dir, 'index.json'));
 const base = process.argv[2] || 'http://127.0.0.1:5275/leetcode/';
-const home = base + '#/algo-practice/patterns';
+const home = base + '#/algo-practice/topic';
 const route = (topic, pattern, source) => home + '/' + topic + '?pattern=' + pattern + '&lesson=' + source;
 const topics = index.topics.map(t => read(path.join(dir, 'topics', t.slug + '.json')));
 
@@ -23,10 +23,34 @@ function sourceDoc(source) {
 async function verifyIndex(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
   await page.goto(base + '#/algo-practice');
-  await page.getByRole('link', { name: /Patterns by topic/ }).click();
+  await page.getByRole('heading', { level: 1, name: 'Algo Practice', exact: true }).waitFor();
+  for (const text of ['How the counts work', 'Download the full lesson list', 'Choose a topic to see its most frequent patterns']) {
+    assert.equal(await page.getByText(text, { exact: false }).count(), 0);
+  }
   const directory = page.getByRole('list', { name: 'Pattern topics' });
   await directory.waitFor();
   assert.equal(await directory.getByRole('link').count(), topics.length);
+  assert.equal(await page.getByText(/LeetCode problems · \d+ patterns · \d+ distinct practice lessons/).count(), 0);
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('navigation', { name: 'Main navigation' });
+  await menu.getByRole('link', { name: 'NeetCode Algo Practice', exact: true }).click();
+  await page.getByRole('heading', { name: 'NeetCode Algo Practice', exact: true }).waitFor();
+  const courses = page.getByRole('list', { name: 'Algorithm practice tracks' });
+  assert.equal(await courses.getByRole('link').count(), 14);
+  await courses.getByRole('link', { name: /^Dynamic Programming/ }).click();
+  await page.getByRole('combobox', { name: 'Chapter' }).waitFor();
+  assert.equal(new URL(page.url()).hash, '#/neetcode-algo-practice/dynamic-programming');
+  await page.goto(base + '#/algo-practice/stack?chapter=2');
+  await page.waitForURL(u => u.hash === '#/neetcode-algo-practice/stack?chapter=2');
+  await page.goto(base + '#/algo-practice/patterns');
+  await directory.waitFor();
+  const oldTopic = topics.find(t => t.slug === 'two-pointers');
+  const oldPattern = oldTopic.patterns.find(p => p.slug === 'walk-inward-from-both-ends');
+  const original = oldPattern.lessons.find(l => l.source === 'two-pointers--swap-the-two-ends');
+  const query = '?pattern=' + oldPattern.slug + '&lesson=' + original.source;
+  await page.goto(base + '#/algo-practice/patterns/two-pointers' + query);
+  await page.getByRole('heading', { level: 1, name: original.title, exact: true }).waitFor();
+  assert.equal(new URL(page.url()).hash, '#/algo-practice/topic/two-pointers' + query);
   for (const topic of topics) {
     await page.goto(home + '/' + topic.slug);
     const list = page.getByRole('list', { name: 'Patterns ranked by frequency' });

@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "streams is a list of sorted integer lists. Return one sorted list containing every entry, including duplicates. Keep only the current head of each nonempty stream in the priority queue.\n\n**Examples**\n\n```text\nstreams = [[1, 4], [], [2, 3]]\nOutput = [1, 2, 3, 4]\n```\n\n```text\nstreams = [[], []]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Merge complete sorted streams by their heads",
+      "intuition": "Every value hidden behind a stream’s head is at least as large as that head.",
+      "hints": [
+        "Which stream needs to advance after one value is emitted?"
+      ],
+      "approach": "Keep one heap entry per active stream, remembering where its replacement will come from.",
+      "explanation": "The smallest visible head is the smallest unused value overall. Replacing it restores that invariant.",
+      "code": "function solve(streams) {\n    const heads = new MinHeap();\n    for (let s = 0; s < streams.length; s++) {\n        if (streams[s].length) heads.push([streams[s][0], s, 0]);\n    }\n    const result = [];\n    while (heads.size) {\n        const [value, s, i] = heads.pop();\n        result.push(value);\n        const next = i + 1;\n        if (next < streams[s].length) heads.push([streams[s][next], s, next]);\n    }\n    return result;\n}\n\nclass MinHeap {\n  constructor() {\n    this.heap = [];\n  }\n\n  get size() {\n    return this.heap.length;\n  }\n\n  push(value) {\n    const heap = this.heap;\n    heap.push(value);\n\n    let i = heap.length - 1;\n\n    // Move up until the parent has a smaller or equal distance.\n    while (i > 0) {\n      const parent = Math.floor((i - 1) / 2);\n\n      if (heap[parent][0] <= heap[i][0]) break;\n\n      [heap[parent], heap[i]] = [heap[i], heap[parent]];\n      i = parent;\n    }\n  }\n\n  pop() {\n    const heap = this.heap;\n    if (heap.length === 0) return undefined;\n\n    const min = heap[0];\n    const last = heap.pop();\n\n    if (heap.length > 0) {\n      heap[0] = last;\n      let i = 0;\n\n      // Move down, swapping with the smaller child.\n      while (true) {\n        const left = 2 * i + 1;\n        const right = 2 * i + 2;\n        let smallest = i;\n\n        if (left < heap.length && heap[left][0] < heap[smallest][0]) {\n          smallest = left;\n        }\n\n        if (right < heap.length && heap[right][0] < heap[smallest][0]) {\n          smallest = right;\n        }\n\n        if (smallest === i) break;\n\n        [heap[i], heap[smallest]] = [heap[smallest], heap[i]];\n        i = smallest;\n      }\n    }\n\n    return min;\n  }\n}",
+      "pythonCode": "def solve(streams):\n    from heapq import heappush, heappop\n    heads = []\n    for s, stream in enumerate(streams):\n        if stream:\n            heappush(heads, (stream[0], s, 0))\n    result = []\n    while heads:\n        value, s, i = heappop(heads)\n        result.append(value)\n        following = i + 1\n        if following < len(streams[s]):\n            heappush(heads, (streams[s][following], s, following))\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION merge complete sorted streams by their heads\n    Queue the first value and its position from every nonempty stream\n    While a head is waiting:\n        Emit the smallest waiting value\n        Advance only its own stream and queue the following value, if present\n    Return the merged values\n\nFUNCTION add to the minimum heap\n    Place the entry at the end\n    While its parent has a larger priority, swap them and continue upward\n\nFUNCTION remove the minimum\n    Save the current root, then move the last entry into its slot if present\n    While a child has a smaller priority, swap with the smaller child and continue downward\n    Return the saved root",
+        "python": "FUNCTION merge complete sorted streams by their heads\n    Queue the first value and its position from every nonempty stream\n    While a head is waiting:\n        Emit the smallest waiting value\n        Advance only its own stream and queue the following value, if present\n    Return the merged values"
+      },
+      "walkthrough": "For [[1,4],[],[2,3]], queue heads 1 and 2. Emit 1 and add 4. Emit 2 and add 3. Emit 3, then 4. Neither has a replacement. Return [1,2,3,4].",
+      "pythonWalkthrough": "For [[1,4],[],[2,3]], queue heads 1 and 2. Emit 1 and add 4. Emit 2 and add 3. Emit 3, then 4. Neither has a replacement. Return [1,2,3,4].",
+      "timeComplexity": "O(K + N log(K + 2))",
+      "spaceComplexity": "O(N + K)",
+      "variables": {
+        "K": "number of streams",
+        "N": "total number of output values"
+      },
+      "example": "streams = [[1, 4], [], [2, 3]]\nOutput = [1, 2, 3, 4]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            4
+          ],
+          [],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          [],
+          []
+        ]
+      ],
+      "want": []
+    }
+  ]
+}

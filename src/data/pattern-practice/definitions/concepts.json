@@ -22,6 +22,10 @@
             "title": "Read the last digit"
           },
           {
+            "source": "flat-concepts-remove-digit",
+            "title": "Remove the units digit"
+          },
+          {
             "source": "concept-digits",
             "title": "Add the digits on a locker"
           }
@@ -37,6 +41,10 @@
           {
             "source": "concept-remainder",
             "title": "Find the leftover ribbon"
+          },
+          {
+            "source": "flat-concepts-euclid-step",
+            "title": "Replace a ribbon pair with one smaller pair"
           },
           {
             "source": "concept-gcd",
@@ -85,12 +93,10 @@
         ],
         "tags": [
           "prime-factorization",
-          "sieve-theory",
-          "prime-number-sieve",
           "primality-test"
         ],
         "terms": [
-          "\\bprime factors?\\b|\\bprimality\\b|\\bsieve of eratosthenes\\b"
+          "\\bprime factors?\\b|\\bprimality\\b"
         ]
       },
       {
@@ -108,6 +114,10 @@
           {
             "source": "concept-double",
             "title": "Double a number and keep its remainder"
+          },
+          {
+            "source": "flat-concepts-grow-mod",
+            "title": "Keep a running remainder after every doubling"
           }
         ],
         "tags": [
@@ -130,6 +140,10 @@
           {
             "source": "concept-colcount",
             "title": "Count the costs of several choices"
+          },
+          {
+            "source": "flat-concepts-orders",
+            "title": "Count ordered choices of two different people"
           },
           {
             "source": "concept-pairs",
@@ -312,8 +326,16 @@
         "title": "Pair divisors and account for perfect squares",
         "lessons": [
           {
+            "source": "concept-divisor",
+            "title": "Can a candidate divide the whole row?"
+          },
+          {
             "source": "structure-factor-partner",
             "title": "Pair a factor with its partner"
+          },
+          {
+            "source": "flat-concepts-simulate-factors",
+            "title": "Toggle a light once for each divisor"
           },
           {
             "source": "structure-unpaired-squares",
@@ -378,6 +400,10 @@
             "title": "Price a single split"
           },
           {
+            "source": "flat-concepts-test-cuts",
+            "title": "Try the legal cuts before choosing the cheapest"
+          },
+          {
             "source": "structure-extreme-cut",
             "title": "Find the cheapest feasible split"
           }
@@ -389,8 +415,16 @@
         "title": "Find the last missing amount from coin remainder classes",
         "lessons": [
           {
+            "source": "concept-remainder",
+            "title": "Find the leftover ribbon"
+          },
+          {
             "source": "structure-coin-remainder",
             "title": "Find the first reachable amount with a remainder"
+          },
+          {
+            "source": "flat-concepts-coins-firsts",
+            "title": "List the smallest payable total in each remainder class"
           },
           {
             "source": "structure-last-miss-by-class",
@@ -403,6 +437,52 @@
         ],
         "terms": [
           "chicken mcnugget theorem|frobenius coin"
+        ]
+      },
+      {
+        "slug": "sieve",
+        "title": "Cross out multiples to sieve primes",
+        "tags": [
+          "sieve-theory",
+          "prime-number-sieve"
+        ],
+        "terms": [
+          "\\bsieve of eratosthenes\\b"
+        ],
+        "lessons": [
+          {
+            "source": "concept-divisor",
+            "title": "Can a candidate divide the whole row?"
+          },
+          {
+            "source": "flat-concepts-cross",
+            "title": "Cross out multiples of one prime"
+          },
+          {
+            "source": "flat-concepts-sieve",
+            "title": "Sieve the primes on a small strip"
+          }
+        ]
+      },
+      {
+        "slug": "test-divisibility",
+        "title": "Test divisibility and count exact fits",
+        "terms": [
+          "(?:check|test) (?:whether|if).{0,28}(?:divisible|a multiple)"
+        ],
+        "lessons": [
+          {
+            "source": "concept-remainder",
+            "title": "Find the leftover ribbon"
+          },
+          {
+            "source": "concept-divisor",
+            "title": "Can a candidate divide the whole row?"
+          },
+          {
+            "source": "flat-concepts-divisible-count",
+            "title": "Count boxes that fit into complete rows"
+          }
         ]
       }
     ]
@@ -445,6 +525,10 @@
             "title": "Toggle one switch"
           },
           {
+            "source": "flat-concepts-xor-twice",
+            "title": "Undo two matching badge toggles"
+          },
+          {
             "source": "concept-parity",
             "title": "Find the badge with no partner"
           }
@@ -466,6 +550,10 @@
             "title": "Read one switch"
           },
           {
+            "source": "flat-concepts-set-flag",
+            "title": "Add one key to a mask"
+          },
+          {
             "source": "dp-e2",
             "title": "Store the same answers as one number"
           },
@@ -476,6 +564,54 @@
         ],
         "tags": [
           "bitmask"
+        ]
+      },
+      {
+        "slug": "low-ones-mask",
+        "title": "Build a low-ones mask from the leading bit",
+        "lessons": [
+          {
+            "source": "concept-bit",
+            "title": "Read one switch"
+          },
+          {
+            "source": "flat-extra-highest-power",
+            "title": "Find the value of the highest set bit"
+          },
+          {
+            "source": "flat-extra-lower-ones",
+            "title": "Set every position below a single lit bit"
+          },
+          {
+            "source": "flat-extra-disjoint-successor",
+            "title": "Find the largest mask disjoint from its successor"
+          }
+        ]
+      },
+      {
+        "slug": "preserve-a-live-bit",
+        "title": "Compare the presence of a surviving bit under OR and XOR",
+        "lessons": [
+          {
+            "source": "flat-linear-update-one-ordered-pair-of-switches",
+            "title": "Update one ordered pair of switches"
+          },
+          {
+            "source": "flat-linear-find-a-helper-that-flips-only-one-chosen-switch",
+            "title": "Find a helper that flips only one chosen switch"
+          },
+          {
+            "source": "flat-linear-light-the-first-switch-required-by-the-target",
+            "title": "Light the first switch required by the target"
+          },
+          {
+            "source": "flat-linear-transform-a-whole-switch-row-with-one-permanent-helper",
+            "title": "Transform a whole switch row with one permanent helper"
+          },
+          {
+            "source": "flat-linear-can-these-binary-labels-be-made-equal",
+            "title": "Can these binary labels be made equal"
+          }
         ]
       }
     ]
@@ -509,6 +645,10 @@
           {
             "source": "concept-square",
             "title": "Measure a squared horizontal gap"
+          },
+          {
+            "source": "flat-concepts-square-hyp",
+            "title": "Combine the squared horizontal and vertical gaps"
           },
           {
             "source": "heap-priority-queue--rank-a-point-without-a-square-root",
@@ -546,7 +686,7 @@
           }
         ],
         "terms": [
-          "\\brectangles?\\b|overlap(?:ping)? (?:area|squares?)"
+          "(?:overlap|intersect|shared area).{0,65}(?:rectangles?|squares?)|(?:rectangles?|squares?).{0,65}(?:overlap|intersect|shared area)"
         ]
       },
       {
@@ -564,6 +704,10 @@
           {
             "source": "concept-color",
             "title": "Check the color of a grid square"
+          },
+          {
+            "source": "flat-concepts-diagonal",
+            "title": "Compare the colors of two board squares"
           }
         ],
         "terms": [
@@ -612,24 +756,32 @@
             "title": "Fill the one-coin row"
           },
           {
+            "source": "flat-concepts-both",
+            "title": "Find the chance of two heads"
+          },
+          {
             "source": "dp-e22",
             "title": "Add one more coin"
+          },
+          {
+            "source": "flat-concepts-distribution",
+            "title": "Update the head-count probabilities for one more coin"
           },
           {
             "source": "dp-e23",
             "title": "Count heads after several flips"
           }
         ],
-        "tags": [
-          "probability-and-statistics"
-        ],
         "terms": [
-          "\\bexpected (?:value|number)\\b"
-        ]
+          "(?:independent.{0,35}coins?|coins?.{0,35}independent|probabilit(?:y|ies) of heads)"
+        ],
+        "codeTerms": {
+          "python": "\\bprobabilityOfHeads\\b"
+        }
       },
       {
         "slug": "sample",
-        "title": "Select a uniform sample",
+        "title": "Keep one uniformly sampled stream item",
         "lessons": [
           {
             "source": "concept-ticket",
@@ -648,7 +800,73 @@
           "reservoir-sampling"
         ],
         "terms": [
-          "uniform(?:ly)? (?:random|select|sample)|\\bequal probability\\b"
+          "\\breservoir sampling\\b"
+        ],
+        "codeTerms": {
+          "python": "\\breservoir\\b"
+        }
+      },
+      {
+        "slug": "reject-and-retry",
+        "title": "Reject surplus outcomes and draw again",
+        "tags": [
+          "rejection-sampling"
+        ],
+        "lessons": [
+          {
+            "source": "concept-ticket",
+            "title": "Choose a ticket from an even draw"
+          },
+          {
+            "source": "flat-concepts-accepted",
+            "title": "Keep a fair die outcome or retry"
+          },
+          {
+            "source": "flat-concepts-retry",
+            "title": "Take the first accepted draw"
+          }
+        ]
+      },
+      {
+        "slug": "weighted-outcomes",
+        "title": "Weight and combine mutually exclusive outcomes",
+        "terms": [
+          "weighted (?:average|mean)|law of total probability|(?:calculate|compute|return) the expected (?:reward|score|payout|value)"
+        ],
+        "lessons": [
+          {
+            "source": "flat-concepts-weighted",
+            "title": "Weight one outcome by its chance"
+          },
+          {
+            "source": "flat-concepts-weighted-all",
+            "title": "Combine the rewards of exclusive outcomes"
+          }
+        ]
+      },
+      {
+        "slug": "symmetric-choices",
+        "title": "Reduce equal terminal choices by symmetry",
+        "lessons": [
+          {
+            "source": "flat-concepts-two-seats",
+            "title": "Count two equally likely final seats"
+          },
+          {
+            "source": "flat-concepts-weighted",
+            "title": "Weight one outcome by its chance"
+          },
+          {
+            "source": "flat-concepts-weighted-all",
+            "title": "Combine the rewards of exclusive outcomes"
+          },
+          {
+            "source": "flat-concepts-seat-symmetry",
+            "title": "Ignore neutral seats until a special seat is chosen"
+          }
+        ],
+        "terms": [
+          "\\bfirst (?:and|or) (?:the )?last (?:passenger|seat)"
         ]
       }
     ]
@@ -675,24 +893,31 @@
             "title": "Take the only prize"
           },
           {
-            "source": "dp-198",
-            "title": "Pick one of two ends"
-          },
-          {
             "source": "dp-199",
             "title": "Switch perspective once"
           },
           {
+            "source": "dp-198",
+            "title": "Pick one of two ends"
+          },
+          {
             "source": "dp-200",
             "title": "Play three end prizes"
+          },
+          {
+            "source": "flat-concepts-game-row",
+            "title": "Fill one row of interval game leads"
+          },
+          {
+            "source": "dp-201",
+            "title": "Predict the winner"
           }
         ],
         "tags": [
-          "minimax-algorithm",
           "zero-sum-game"
         ],
         "terms": [
-          "optimal (?:move|play|strategy)|\\bminimax\\b"
+          "\\bopponent.{0,50}(?:best|optimal)|(?:best|optimal).{0,50}\\bopponent|\\bminimax\\b.{0,80}\\b(?:player|game)\\b"
         ]
       },
       {
@@ -702,6 +927,10 @@
           {
             "source": "dp-203",
             "title": "Leave the opponent an empty pile"
+          },
+          {
+            "source": "flat-concepts-win-next",
+            "title": "Can a move leave the opponent stuck?"
           },
           {
             "source": "dp-204",
@@ -733,7 +962,7 @@
     "patterns": [
       {
         "slug": "paths",
-        "title": "Follow shared word prefixes",
+        "title": "Build and follow shared word prefixes",
         "lessons": [
           {
             "source": "concept-edge",
@@ -746,19 +975,32 @@
           {
             "source": "concept-word",
             "title": "Does the path end at a saved word?"
+          },
+          {
+            "source": "flat-concepts-branch",
+            "title": "Add one missing trie branch"
+          },
+          {
+            "source": "flat-concepts-dictionary",
+            "title": "Build a tiny dictionary and look up a word"
           }
         ],
         "terms": [
-          "\\bprefix(?:es)?\\b|\\btrie\\b"
-        ]
+          "\\b(?:word|character|string|letter)s?\\b.{0,85}\\btrie\\b|\\btrie\\b.{0,85}\\b(?:word|character|string|letter)s?\\b"
+        ],
+        "tags": []
       },
       {
         "slug": "bit-trie",
-        "title": "Choose branches in a binary trie",
+        "title": "Follow the best XOR branches in a binary trie",
         "lessons": [
           {
             "source": "concept-bit",
             "title": "Read one switch"
+          },
+          {
+            "source": "flat-concepts-bit-order",
+            "title": "Read the bits of a three-bit label from left to right"
           },
           {
             "source": "concept-xor",
@@ -769,12 +1011,24 @@
             "title": "Follow one labeled branch"
           },
           {
+            "source": "flat-concepts-branch",
+            "title": "Add one missing trie branch"
+          },
+          {
+            "source": "flat-concepts-binary-insert",
+            "title": "Store three-bit labels as trie paths"
+          },
+          {
             "source": "concept-opposite",
             "title": "Choose one bit to maximize a mismatch"
+          },
+          {
+            "source": "flat-concepts-xor-path",
+            "title": "Choose a partner from a whole binary trie"
           }
         ],
         "terms": [
-          "binary trie|\\bxor\\b|bitwise trie"
+          "(?:binary trie|0-1 trie|bitwise trie).{0,100}(?:maximum|maximize|largest)|(?:maximum|maximize|largest).{0,100}(?:binary trie|0-1 trie|bitwise trie)"
         ]
       }
     ]
@@ -789,6 +1043,10 @@
         "title": "Transform and filter collections",
         "lessons": [
           {
+            "source": "flat-concepts-apply-callback",
+            "title": "Apply one supplied score rule to every reading"
+          },
+          {
             "source": "concept-filter",
             "title": "Keep the passing scores"
           },
@@ -798,8 +1056,12 @@
           }
         ],
         "terms": [
-          "\\b(?:filter|map|reduce|callback|array elements)\\b"
-        ]
+          "\\b(?:array|collection).{0,45}(?:map|filter)|\\b(?:map|filter).{0,45}(?:element|array)"
+        ],
+        "codeTerms": {
+          "typescript": "\\.(?:map|filter)\\s*\\(",
+          "javascript": "\\.(?:map|filter)\\s*\\("
+        }
       },
       {
         "slug": "closure",
@@ -820,7 +1082,7 @@
       },
       {
         "slug": "time",
-        "title": "Model timer and promise completion",
+        "title": "Follow completion times and await task results",
         "lessons": [
           {
             "source": "concept-finish",
@@ -829,10 +1091,18 @@
           {
             "source": "concept-parallel",
             "title": "Wait for both timers"
+          },
+          {
+            "source": "flat-concepts-resolved",
+            "title": "Read the value of one completed task"
+          },
+          {
+            "source": "flat-concepts-join-async",
+            "title": "Collect the results of two asynchronous tasks"
           }
         ],
         "terms": [
-          "\\bpromise(?:s)?\\b|\\bsettimeout\\b|\\btimers?\\b"
+          "\\bPromise\\.all\\b|await (?:both|all)|asynchronous tasks? in parallel"
         ]
       },
       {
@@ -952,6 +1222,163 @@
             "title": "Decide whether a JSON container is empty"
           }
         ]
+      },
+      {
+        "slug": "debounce",
+        "title": "Replace a pending trailing debounce timer",
+        "terms": [
+          "\\bdebounc(?:e|ing)\\b"
+        ],
+        "lessons": [
+          {
+            "source": "concept-finish",
+            "title": "When does a timer finish?"
+          },
+          {
+            "source": "flat-concepts-one-expiry",
+            "title": "Decide which pending callback fires"
+          },
+          {
+            "source": "flat-concepts-debounce",
+            "title": "Find every trailing debounce time"
+          }
+        ]
+      },
+      {
+        "slug": "timeout",
+        "title": "Compare completion with a timeout",
+        "terms": [
+          "\\btime limit exceeded\\b|promise\\.race"
+        ],
+        "lessons": [
+          {
+            "source": "concept-finish",
+            "title": "When does a timer finish?"
+          },
+          {
+            "source": "flat-concepts-deadline",
+            "title": "Which task finishes before its deadline?"
+          },
+          {
+            "source": "flat-concepts-until-deadline",
+            "title": "Classify a batch of timed requests"
+          }
+        ]
+      },
+      {
+        "slug": "reduce",
+        "title": "Carry a callback result through a collection",
+        "lessons": [
+          {
+            "source": "flat-concepts-fold-step",
+            "title": "Update one value carried between callback calls"
+          },
+          {
+            "source": "flat-concepts-fold",
+            "title": "Reduce a row using the supplied rule"
+          }
+        ],
+        "codeTerms": {
+          "typescript": "\\breduce\\s*\\(|\\.reduce\\s*\\("
+        }
+      },
+      {
+        "slug": "group-by",
+        "title": "Group items by a computed key",
+        "lessons": [
+          {
+            "source": "flat-concepts-group-field",
+            "title": "Place one label into an existing key group"
+          },
+          {
+            "source": "flat-concepts-group-by",
+            "title": "Group labels by the key a callback returns"
+          }
+        ],
+        "terms": [
+          "\\bgroup by\\b|\\bgroupBy\\b"
+        ]
+      },
+      {
+        "slug": "cancel-timers",
+        "title": "Cancel pending and repeating timers",
+        "lessons": [
+          {
+            "source": "concept-finish",
+            "title": "When does a timer finish?"
+          },
+          {
+            "source": "flat-concepts-cancel",
+            "title": "Can a scheduled callback still fire?"
+          },
+          {
+            "source": "flat-concepts-cancel-repeat",
+            "title": "List repeated callbacks up to cancellation"
+          }
+        ],
+        "codeTerms": {
+          "typescript": "clear(?:Timeout|Interval)\\s*\\(",
+          "javascript": "clear(?:Timeout|Interval)\\s*\\("
+        }
+      },
+      {
+        "slug": "throttle",
+        "title": "Run a leading call and retain one trailing call",
+        "lessons": [
+          {
+            "source": "concept-finish",
+            "title": "When does a timer finish?"
+          },
+          {
+            "source": "flat-concepts-pending",
+            "title": "Keep only the latest call during a cooldown"
+          },
+          {
+            "source": "flat-concepts-throttle",
+            "title": "Replay a leading and trailing throttle"
+          }
+        ],
+        "terms": [
+          "\\bthrottl(?:e|ing)\\b"
+        ]
+      },
+      {
+        "slug": "adapt-callback",
+        "title": "Turn a completion callback into an awaitable",
+        "lessons": [
+          {
+            "source": "flat-concepts-resolved",
+            "title": "Read the value of one completed task"
+          },
+          {
+            "source": "flat-concepts-adapt",
+            "title": "Wrap a callback result in an awaitable"
+          }
+        ],
+        "terms": [
+          "\\bpromisif(?:y|ied|ication)|callback.based.{0,45}promise"
+        ]
+      },
+      {
+        "slug": "cancel-async",
+        "title": "Race an operation against a cancellation signal",
+        "lessons": [
+          {
+            "source": "flat-concepts-resolved",
+            "title": "Read the value of one completed task"
+          },
+          {
+            "source": "flat-concepts-cancel-first",
+            "title": "Keep the first terminal event"
+          },
+          {
+            "source": "flat-concepts-cancel-async",
+            "title": "Race a completion signal with a cancellation signal"
+          }
+        ],
+        "terms": [
+          "cancelPromise|\\bcancellation promise\\b"
+        ]
       }
     ],
     "catalogTopics": [
@@ -974,6 +1401,10 @@
           {
             "source": "concept-filter",
             "title": "Keep the passing scores"
+          },
+          {
+            "source": "flat-concepts-row-select",
+            "title": "Read a column from one qualifying row"
           },
           {
             "source": "concept-where",
@@ -1020,6 +1451,14 @@
           {
             "source": "concept-reshape",
             "title": "Turn a small table into cell records"
+          },
+          {
+            "source": "flat-concepts-pivot",
+            "title": "Rebuild a wide row from labeled cells"
+          },
+          {
+            "source": "flat-concepts-pivot-table",
+            "title": "Pivot named readings into a small table"
           }
         ],
         "terms": [
@@ -1028,7 +1467,7 @@
       },
       {
         "slug": "schema",
-        "title": "Construct and transform labeled rows",
+        "title": "Construct labeled rows and transform their fields",
         "lessons": [
           {
             "source": "concept-schema",
@@ -1041,6 +1480,18 @@
           {
             "source": "concept-field",
             "title": "Read one table column"
+          },
+          {
+            "source": "flat-concepts-rename",
+            "title": "Rename one field while keeping the other columns"
+          },
+          {
+            "source": "applied-label-one-row",
+            "title": "Label one order by its size"
+          },
+          {
+            "source": "applied-attach-order-labels",
+            "title": "Attach a computed column to every order"
           }
         ],
         "terms": [
@@ -1095,6 +1546,10 @@
           {
             "source": "arrays-hashing--find-the-first-repeated-integer",
             "title": "Find the first repeated integer"
+          },
+          {
+            "source": "flat-concepts-pick-row-key",
+            "title": "Remember one email address"
           },
           {
             "source": "linear-keep-the-first-row-for-each-email",
@@ -1174,6 +1629,10 @@
           {
             "source": "concept-locate",
             "title": "Find the first label above the limit"
+          },
+          {
+            "source": "flat-concepts-read-both",
+            "title": "Keep the index when reporting a match"
           }
         ],
         "signals": [

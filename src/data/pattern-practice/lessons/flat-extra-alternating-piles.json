@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "Two sorted lists contain unique nonempty lowercase English words. Alice has at least one word and opens with her first. Bob then moves. On a turn, discard words from the front of your own remaining pile until you can play one. A legal word is later in dictionary order and starts with the same or immediately following letter as the previous word. Play that first legal word, then change turns. Whoever cannot play loses. Return whether Alice wins.\n\n**Examples**\n\n```text\nalice = [\"ab\", \"bb\"]\nbob = [\"a\", \"ba\"]\nOutput = true\n```\n\n```text\nalice = [\"ab\"]\nbob = [\"ba\"]\nOutput = false\n```\n\n```text\nalice = [\"a\"]\nbob = []\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Play two word piles to the end",
+      "intuition": "Each player needs a separate cursor. A failed proposal consumes a word but leaves the same player on turn.",
+      "hints": [
+        "Move a cursor even when its proposal fails. Switch players only after a legal move."
+      ],
+      "approach": "Save the last played word, both next unread positions, and whose turn it is. Read from the active pile until it succeeds or is exhausted.",
+      "explanation": "The two cursors always point to the first unread proposals. A rejected one can be discarded under this game’s rule. Consuming one word per inspection guarantees that play terminates.",
+      "code": "function solve(alice, bob) {\n    function allowed(last, word) {\n        if (word[0] === last[0]) return word > last;\n        return word.charCodeAt(0) === last.charCodeAt(0) + 1;\n    }\n    const piles = [alice, bob];\n    const next = [1, 0];\n    let last = alice[0];\n    let turn = 1;\n    while (next[turn] < piles[turn].length) {\n        const word = piles[turn][next[turn]];\n        next[turn]++;\n        if (allowed(last, word)) {\n            last = word;\n            turn = 1 - turn;\n        }\n    }\n    return turn === 1;\n}",
+      "pythonCode": "def solve(alice, bob):\n    def allowed(last, word):\n        if word[0] == last[0]:\n            return word > last\n        return ord(word[0]) == ord(last[0]) + 1\n    piles = [alice, bob]\n    next_word = [1, 0]\n    last = alice[0]\n    turn = 1\n    while next_word[turn] < len(piles[turn]):\n        word = piles[turn][next_word[turn]]\n        next_word[turn] += 1\n        if allowed(last, word):\n            last = word\n            turn = 1 - turn\n    return turn == 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION play two word piles to the end\n    To test a proposal:\n        For matching initials, require a later word. Otherwise require the next initial.\n    Let Alice play her first word. Give Bob the turn.\n    Remember the next unread word for each player.\n    While the active player still has a word:\n        Read and consume that player’s next proposal.\n        If the proposal is legal:\n            Make it the last played word and change turns.\n    Return whether Bob is the player who ran out.",
+        "python": "FUNCTION play two word piles to the end\n    To test a proposal:\n        For matching initials, require a later word. Otherwise require the next initial.\n    Let Alice play her first word. Give Bob the turn.\n    Remember the next unread word for each player.\n    While the active player still has a word:\n        Read and consume that player’s next proposal.\n        If the proposal is legal:\n            Make it the last played word and change turns.\n    Return whether Bob is the player who ran out."
+      },
+      "walkthrough": "Alice opens with ab from [ab, bb]. Bob rejects a then plays ba from [a, ba]. Alice’s cursor is already at bb, a larger b word. She plays it. Bob has no unread words, so Alice wins.",
+      "pythonWalkthrough": "Alice opens with ab from [ab, bb]. Bob rejects a then plays ba from [a, ba]. Alice’s cursor is already at bb, a larger b word. She plays it. Bob has no unread words, so Alice wins.",
+      "timeComplexity": "O(N × L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "combined number of words in the two piles",
+        "L": "maximum length of a word"
+      },
+      "example": "alice = [\"ab\", \"bb\"]\nbob = [\"a\", \"ba\"]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "ab",
+          "bb"
+        ],
+        [
+          "a",
+          "ba"
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          "ab"
+        ],
+        [
+          "ba"
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          "a"
+        ],
+        []
+      ],
+      "want": true
+    }
+  ]
+}

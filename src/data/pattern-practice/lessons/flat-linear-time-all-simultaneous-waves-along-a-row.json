@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "In a row, zero means empty, one means fresh and two means rotten. Every minute, all rotten cells spread to adjacent fresh cells. Return the first minute when none remain fresh, or -1 if any are unreachable.\n\n**Examples**\n\n```text\ncells = [2, 1, 1, 1, 2]\nOutput = 2\n```\n\n```text\ncells = [2, 0, 1]\nOutput = -1\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "want": -1
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Time all simultaneous waves along a row",
+      "intuition": "All initially rotten cells start at time zero. The earliest wave to reach a fresh cell fixes its infection time.",
+      "approach": "Collect all initially rotten positions at minute zero and count fresh cells. While a wave position remains in the queue. If any fresh cells remain, report that the spread cannot finish. Otherwise return the last infection time, or zero when no spread was needed.",
+      "hints": [
+        "Why must every starting source enter the queue before minute one?"
+      ],
+      "code": "function solve(cells) {\n    let queue = [];\n    let fresh = 0;\n    for (let i = 0; i < cells.length; i++) {\n        if ((cells[i] === 2)) {\n            queue.push([i, 0]);\n        } else {\n            if ((cells[i] === 1)) {\n                fresh += 1;\n            }\n        }\n    }\n    let front = 0;\n    let last = 0;\n    while ((front < queue.length)) {\n        let [i, minute] = queue[front];\n        front += 1;\n        for (const j of [(i - 1), (i + 1)]) {\n            if (((0 <= j && j < cells.length) && (cells[j] === 1))) {\n                cells[j] = 2;\n                fresh -= 1;\n                last = (minute + 1);\n                queue.push([j, last]);\n            }\n        }\n    }\n    if (fresh) {\n        return -1;\n    }\n    return last;\n}",
+      "pythonCode": "def solve(cells):\n    queue = []\n    fresh = 0\n    for i in range(len(cells)):\n        if cells[i] == 2:\n            queue.append([i, 0])\n        elif cells[i] == 1:\n            fresh += 1\n    front = 0\n    last = 0\n    while front < len(queue):\n        i, minute = queue[front]\n        front += 1\n        for j in [i - 1, i + 1]:\n            if 0 <= j < len(cells) and cells[j] == 1:\n                cells[j] = 2\n                fresh -= 1\n                last = minute + 1\n                queue.append([j, last])\n    if fresh:\n        return -1\n    return last",
+      "englishPseudocode": {
+        "javascript": "FUNCTION time all simultaneous waves along a row\n    Collect all initially rotten positions at minute zero and count fresh cells\n    While a wave position remains in the queue:\n        Inspect both adjacent positions\n        For each fresh neighbor, mark it rotten, save the next minute and enqueue it\n    If any fresh cells remain, report that the spread cannot finish\n    Otherwise return the last infection time, or zero when no spread was needed",
+        "python": "FUNCTION time all simultaneous waves along a row\n    Collect all initially rotten positions at minute zero and count fresh cells\n    While a wave position remains in the queue:\n        Inspect both adjacent positions\n        For each fresh neighbor, mark it rotten, save the next minute and enqueue it\n    If any fresh cells remain, report that the spread cannot finish\n    Otherwise return the last infection time, or zero when no spread was needed"
+      },
+      "walkthrough": "1. For [2,1,1,1,2], enqueue both ends at minute zero; three cells are fresh.\n2. Processing the ends infects positions 1 and 3 at minute one. Each is marked before it enters the queue.\n3. Position 1 reaches position 2 at minute two. When 3 is processed the center is already infected.\n4. No fresh cells remain. Return 2.",
+      "pythonWalkthrough": "1. For [2,1,1,1,2], enqueue both ends at minute zero; three cells are fresh.\n2. Processing the ends infects positions 1 and 3 at minute one. Each is marked before it enters the queue.\n3. Position 1 reaches position 2 at minute two. When 3 is processed the center is already infected.\n4. No fresh cells remain. Return 2.",
+      "explanation": "First discovery gives the earliest possible wave time. Empty cells block propagation and any unvisited fresh cell makes completion impossible.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of cells"
+      },
+      "example": "cells = [2, 1, 1, 1, 2]\nOutput = 2"
+    }
+  ]
+}

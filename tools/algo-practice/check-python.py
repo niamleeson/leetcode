@@ -1,4 +1,6 @@
+import asyncio
 import contextlib
+import inspect
 import copy
 import io
 import json
@@ -33,6 +35,8 @@ for file in sorted(directory.glob('*.json')) + sorted(pattern_lessons.glob('*.js
             exec(compile(solution['pythonCode'], file.name, 'exec'), namespace)
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 result = namespace['solve'](*copy.deepcopy(example['args']))
+                if inspect.isawaitable(result):
+                    result = asyncio.run(result)
             if doc.get('output') == 'prints':
                 result = [json.loads(line) for line in output.getvalue().splitlines()]
             if not equivalent(result, example['want']):

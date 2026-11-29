@@ -7,13 +7,13 @@ const folder = path.join(__dirname, '../../src/data/algo-practice');
 const read = name => JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8'));
 const courses = read('directory.json').filter(t => t.challenges);
 const base = (process.argv[2] || 'http://127.0.0.1:5216/leetcode/').replace(/\/?$/, '/');
-const href = (track, step) => step.problemId ? '#/problem/' + step.problemId + '?algo=' + track : '#/algo-practice/' + track + '/' + step.slug;
+const href = (track, step) => step.problemId ? '#/problem/' + step.problemId + '?algo=' + track : '#/neetcode-algo-practice/' + track + '/' + step.slug;
 const sections = page => page.locator('.problem-solution-template').first();
 const nav = page => page.getByRole('navigation', { name: 'Adjacent practice lessons' });
 const rows = page => page.getByRole('list', { name: 'Practice problems in learning order' }).getByRole('link');
 
 async function audit(page, course) {
-  const track = '#/algo-practice/' + course.slug;
+  const track = '#/neetcode-algo-practice/' + course.slug;
   const { chapters } = read('tracks/' + course.slug + '.json');
   const all = chapters.flatMap(ch => ch.steps);
   await page.goto(base + track);

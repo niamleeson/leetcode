@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "A toy reader calls its completion callback exactly once. It passes either an integer result or the error string \"unavailable\". Wrap this interface as an awaitable. Return [true, value] for success or [false, \"unavailable\"] for failure.\n\n**Examples**\n\n```text\nvalue = 0\nfailed = false\nOutput = [true, 0]\n```\n\n```text\nvalue = 7\nfailed = true\nOutput = [false, \"unavailable\"]\n```",
+  "solutions": [
+    {
+      "title": "Wrap a callback result in an awaitable",
+      "intuition": "One callback carries two different outcomes. A promise or future must settle on the matching success or error branch.",
+      "hints": [
+        "When the result is zero, which separate signal tells you whether it failed?"
+      ],
+      "approach": "Route the callback’s two outcomes to task completion or failure before waiting for it.",
+      "code": "async function solve(value, failed) {\n    function read(done) {\n        if (failed) done(null, \"unavailable\");\n        else done(value, null);\n    }\n    const task = new Promise((resolve, reject) => {\n        read((number, error) => {\n            if (error !== null) reject(new Error(error));\n            else resolve(number);\n        });\n    });\n    try {\n        return [true, await task];\n    } catch (error) {\n        return [false, error.message];\n    }\n}",
+      "pythonCode": "import asyncio\n\nasync def solve(value, failed):\n    def read(done):\n        if failed:\n            done(None, \"unavailable\")\n        else:\n            done(value, None)\n    task = asyncio.get_running_loop().create_future()\n    def finish(number, error):\n        if error is not None:\n            task.set_exception(ValueError(error))\n        else:\n            task.set_result(number)\n    read(finish)\n    try:\n        return [True, await task]\n    except ValueError as error:\n        return [False, str(error)]",
+      "walkthrough": "The reader is given zero and failed is false. Its callback receives number 0 and no error.\nComplete the task successfully with 0. Await it and return [true, 0].",
+      "pythonWalkthrough": "The reader is given zero and failed is false. Its callback receives number 0 and no error.\nComplete the task successfully with 0. Await it and return [true, 0].",
+      "explanation": "Testing the error separately preserves a valid zero result. Both branches finish the task.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION wrap a callback result in an awaitable\n    Create a task that has not completed\n    Call the reader with a completion callback:\n        When an error arrives, fail the task with that error\n        Otherwise complete the task with the received number\n    Wait for the task and return its success result or its error",
+        "python": "FUNCTION wrap a callback result in an awaitable\n    Create a task that has not completed\n    Call the reader with a completion callback:\n        When an error arrives, fail the task with that error\n        Otherwise complete the task with the received number\n    Wait for the task and return its success result or its error"
+      },
+      "example": "value = 0\nfailed = false\nOutput = [true, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0,
+        false
+      ],
+      "want": [
+        true,
+        0
+      ]
+    },
+    {
+      "args": [
+        7,
+        true
+      ],
+      "want": [
+        false,
+        "unavailable"
+      ]
+    },
+    {
+      "args": [
+        -3,
+        false
+      ],
+      "want": [
+        true,
+        -3
+      ]
+    }
+  ]
+}

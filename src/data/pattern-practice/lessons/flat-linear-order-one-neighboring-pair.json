@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "Return the two neighboring integer values in ascending order, using at most one exchange.\n\n**Examples**\n\n```text\nleft = 7\nright = 3\nOutput = [3, 7]\n```\n\n```text\nleft = 2\nright = 2\nOutput = [2, 2]\n```",
+  "cases": [
+    {
+      "args": [
+        7,
+        3
+      ],
+      "want": [
+        3,
+        7
+      ]
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "want": [
+        2,
+        2
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Order one neighboring pair",
+      "intuition": "The larger value belongs at the right end of a sorted pair.",
+      "approach": "If the left value is larger, return the pair in reversed order. Otherwise return the pair in its original order.",
+      "hints": [
+        "Should an already ordered pair change?"
+      ],
+      "code": "function solve(left, right) {\n    if ((left > right)) {\n        return [right, left];\n    }\n    return [left, right];\n}",
+      "pythonCode": "def solve(left, right):\n    if left > right:\n        return [right, left]\n    return [left, right]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION order one neighboring pair\n    If the left value is larger, return the pair in reversed order\n    Otherwise return the pair in its original order",
+        "python": "FUNCTION order one neighboring pair\n    If the left value is larger, return the pair in reversed order\n    Otherwise return the pair in its original order"
+      },
+      "walkthrough": "1. For neighbors 7 and 3 the left value is larger.\n2. Exchange them and return [3,7].",
+      "pythonWalkthrough": "1. For neighbors 7 and 3 the left value is larger.\n2. Exchange them and return [3,7].",
+      "explanation": "Repeating this same comparison on consecutive neighbors moves a largest value to the end of a pass.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "left = 7\nright = 3\nOutput = [3, 7]"
+    }
+  ]
+}

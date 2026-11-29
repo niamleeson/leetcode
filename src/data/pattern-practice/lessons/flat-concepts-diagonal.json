@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "On a checkerboard [0, 0] is light. Squares a and b are pairs of nonnegative row and column integers. Return whether the two squares have the same color. They may be anywhere on the board.\n\n**Examples**\n\n```text\na = [2, 1]\nb = [4, 3]\nOutput = true\n```\n\n```text\na = [0, 0]\nb = [0, 1]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Compare the colors of two board squares",
+      "intuition": "The parity of the sum of the coordinates identifies the color regardless of the choice of origin.",
+      "hints": [
+        "How can the single-square color rule compare two squares without tracing a path?"
+      ],
+      "approach": "Apply the single-square parity calculation twice and compare.",
+      "code": "function solve(a, b) {\n    return (a[0] + a[1]) % 2 === (b[0] + b[1]) % 2;\n}",
+      "pythonCode": "def solve(a, b):\n    return (a[0] + a[1]) % 2 == (b[0] + b[1]) % 2",
+      "walkthrough": "Square [2,1] has sum 3, an odd color. Square [4,3] has sum 7, also odd.\nThey match. Return true.",
+      "pythonWalkthrough": "Square [2,1] has sum 3, an odd color. Square [4,3] has sum 7, also odd.\nThey match. Return true.",
+      "explanation": "Moving diagonally changes the coordinate sum by an even amount, which explains why such a move preserves color.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare the colors of two board squares\n    Determine the color parity for each square\n    Return whether the two parities match",
+        "python": "FUNCTION compare the colors of two board squares\n    Determine the color parity for each square\n    Return whether the two parities match"
+      },
+      "example": "a = [2, 1]\nb = [4, 3]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "want": true
+    }
+  ]
+}

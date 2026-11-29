@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "The three slots record counts for a, b and c, in that order. Increase the count for the one observed lowercase letter and return the updated counts.\n\n**Examples**\n\n```text\ncounts = [2, 0, 1]\nletter = \"b\"\nOutput = [2, 1, 1]\n```\n\n```text\ncounts = [0, 0, 0]\nletter = \"a\"\nOutput = [1, 0, 0]\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          1
+        ],
+        "b"
+      ],
+      "want": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        "a"
+      ],
+      "want": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Add one sighting to its letter tally",
+      "intuition": "One observed letter changes exactly one counter.",
+      "approach": "Find the slot assigned to the observed letter. Increase only that slot. Return the updated counts.",
+      "hints": [
+        "Which slot belongs to b?"
+      ],
+      "code": "function solve(counts, letter) {\n    const slot = \"abc\".indexOf(letter);\n    counts[slot]++;\n    return counts;\n}",
+      "pythonCode": "def solve(counts, letter):\n    slot = \"abc\".index(letter)\n    counts[slot] += 1\n    return counts",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add one sighting to its letter tally\n    Find the slot assigned to the observed letter\n    Increase only that slot\n    Return the updated counts",
+        "python": "FUNCTION add one sighting to its letter tally\n    Find the slot assigned to the observed letter\n    Increase only that slot\n    Return the updated counts"
+      },
+      "walkthrough": "1. Start at [2,0,1] and observe b.\n2. The middle slot belongs to b. Increase zero to one and return [2,1,1].",
+      "pythonWalkthrough": "1. Start at [2,0,1] and observe b.\n2. The middle slot belongs to b. Increase zero to one and return [2,1,1].",
+      "explanation": "Keeping the same letter-to-slot assignment ensures that later sightings update the same count.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "counts = [2, 0, 1]\nletter = \"b\"\nOutput = [2, 1, 1]"
+    }
+  ]
+}

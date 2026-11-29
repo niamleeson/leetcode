@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A binary tree is either null or [value, left subtree, right subtree]. Return the preorder list of node labels. At each node, use this order: record the parent label, visit the left subtree, visit the right subtree.\n\n**Examples**\n\n```text\ntree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = [4, 2, 3, 7]\n```\n\n```text\ntree = null\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Visit every label in preorder",
+      "intuition": "Each subtree follows the same three-part rule. The position at which you record the parent determines the traversal.",
+      "approach": "Build one shared output list while visiting each child in the required order.",
+      "hints": [
+        "When should the root appear relative to its two branches?"
+      ],
+      "code": "function solve(tree) {\n    const order = [];\n    function visit(node) {\n        if (node === null) return;\n        order.push(node[0]);\n        visit(node[1]);\n        visit(node[2]);\n    }\n    visit(tree);\n    return order;\n}",
+      "pythonCode": "def solve(tree):\n    order = []\n    def visit(node):\n        if node is None:\n            return\n        order.append(node[0])\n        visit(node[1])\n        visit(node[2])\n    visit(tree)\n    return order",
+      "englishPseudocode": {
+        "javascript": "FUNCTION visit every label in preorder\n    Prepare an empty visit log\n    FUNCTION visit one node:\n        For an empty node, finish this call\n        Record the parent label\n        Visit the left subtree\n        Visit the right subtree\n    Visit the root and return the log",
+        "python": "FUNCTION visit every label in preorder\n    Prepare an empty visit log\n    FUNCTION visit one node:\n        For an empty node, finish this call\n        Record the parent label\n        Visit the left subtree\n        Visit the right subtree\n    Visit the root and return the log"
+      },
+      "walkthrough": "Record 4 before entering its left child. Record 2, then its right child 3. Return to 4 and visit 7. The result is [4, 2, 3, 7].",
+      "pythonWalkthrough": "Record 4 before entering its left child. Record 2, then its right child 3. Return to 4 and visit 7. The result is [4, 2, 3, 7].",
+      "explanation": "A node is entered once and appends its own label once.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N + H)",
+      "variables": {
+        "N": "number of nodes",
+        "H": "number of nodes on the longest root-to-leaf path"
+      },
+      "example": "tree = [4, [2, null, [3, null, null]], [7, null, null]]\nOutput = [4, 2, 3, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          [
+            2,
+            null,
+            [
+              3,
+              null,
+              null
+            ]
+          ],
+          [
+            7,
+            null,
+            null
+          ]
+        ]
+      ],
+      "want": [
+        4,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "want": []
+    }
+  ]
+}

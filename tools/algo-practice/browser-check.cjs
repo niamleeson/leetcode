@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '../..');
 const data = path.join(root, 'src/data/algo-practice');
 const base = (process.argv[2] || 'http://127.0.0.1:5216/leetcode/').replace(/\/?$/, '/');
 const trackSlug = 'dynamic-programming';
-const trackPath = '#/algo-practice/' + trackSlug;
+const trackPath = '#/neetcode-algo-practice/' + trackSlug;
 const tracks = JSON.parse(fs.readFileSync(path.join(data, 'directory.json'), 'utf8'));
 const { chapters } = JSON.parse(fs.readFileSync(path.join(data, 'tracks', trackSlug + '.json'), 'utf8'));
 const steps = chapters.flatMap(chapter => chapter.steps);
@@ -110,11 +110,11 @@ async function run() {
           diagnostics.push(response.status() + ' ' + response.url());
         }
       });
-      await page.goto(base + '#/algo-practice');
-      await heading(page, 'Algo Practice').waitFor();
+      await page.goto(base + '#/neetcode-algo-practice');
+      await heading(page, 'NeetCode Algo Practice').waitFor();
       const hub = page.getByRole('list', { name: 'Algorithm practice tracks' });
       assert.deepEqual(await hub.getByRole('link').evaluateAll(links => links.map(el => el.getAttribute('href'))),
-        tracks.map(track => '#/algo-practice/' + track.slug));
+        tracks.map(track => '#/neetcode-algo-practice/' + track.slug));
       assert.equal(await hub.getByRole('link', { name: /[12]-D Dynamic Programming/i }).count(), 0);
       await hub.locator('a[href="' + trackPath + '"]').click();
       const select = page.getByRole('combobox', { name: 'Chapter' });

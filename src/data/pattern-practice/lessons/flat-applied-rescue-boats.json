@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "Each boat carries at most two riders with combined weight at most limit. Every rider fits alone. Return the fewest boats that carry everyone.\n\n**Examples**\n\n```text\nweights = [3, 2, 2, 1]\nlimit = 3\nOutput = 3\n```\n\n```text\nweights = []\nlimit = 3\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count boats for the whole dock",
+      "intuition": "If the lightest rider cannot share with the heaviest, nobody can.",
+      "approach": "Line the riders up from lightest to heaviest. While anyone is waiting: Give the heaviest rider a boat. If the lightest other rider fits, seat them together. Remove the seated riders and count the boat. Return the number of boats.",
+      "hints": [
+        "If the lightest rider cannot share with the heaviest, nobody can."
+      ],
+      "code": "function solve(weights, limit) {\n    const line = [...weights].sort((a, b) => a - b);\n    let left = 0;\n    let right = line.length - 1;\n    let boats = 0;\n    while (left <= right) {\n        if (left < right && line[left] + line[right] <= limit) left++;\n        right--;\n        boats++;\n    }\n    return boats;\n}",
+      "pythonCode": "def solve(weights, limit):\n    line = sorted(weights)\n    left, right = 0, len(line) - 1\n    boats = 0\n    while left <= right:\n        if left < right and line[left] + line[right] <= limit:\n            left += 1\n        right -= 1\n        boats += 1\n    return boats",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Count boats for the whole dock\n    Line the riders up from lightest to heaviest.\n    While anyone is waiting:\n        Give the heaviest rider a boat.\n        If the lightest other rider fits, seat them together.\n        Remove the seated riders and count the boat.\n    Return the number of boats.",
+        "python": "FUNCTION Count boats for the whole dock\n    Line the riders up from lightest to heaviest.\n    While anyone is waiting:\n        Give the heaviest rider a boat.\n        If the lightest other rider fits, seat them together.\n        Remove the seated riders and count the boat.\n    Return the number of boats."
+      },
+      "walkthrough": "1. Sort the dock into [1, 2, 2, 3].\n2. Give 3 a boat alone because even 1 would exceed 3.\n3. Pair 1 with 2. One 2 remains and takes the third boat.",
+      "pythonWalkthrough": "1. Sort the dock into [1, 2, 2, 3].\n2. Give 3 a boat alone because even 1 would exceed 3.\n3. Pair 1 with 2. One 2 remains and takes the third boat.",
+      "explanation": "When a pair fits, exchange partners in an optimal arrangement to put the lightest with the heaviest. The displaced rider fits wherever the heavier partner had sat. This preserves the boat count.",
+      "timeComplexity": "O(N log N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of riders"
+      },
+      "example": "weights = [3, 2, 2, 1]\nlimit = 3\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          2,
+          2,
+          1
+        ],
+        3
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          5,
+          1,
+          3
+        ],
+        5
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          5,
+          1,
+          2
+        ],
+        5
+      ],
+      "want": 2
+    }
+  ]
+}

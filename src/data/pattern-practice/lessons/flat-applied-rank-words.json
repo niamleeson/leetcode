@@ -1,0 +1,63 @@
+{
+  "descriptionMarkdown": "Model a shell frequency report using a string of lowercase words separated by whitespace. Return the distinct words ordered by descending count. Break ties alphabetically.\n\n**Examples**\n\n```text\nline = \"red blue red ant\"\nOutput = [\"red\", \"ant\", \"blue\"]\n```\n\n```text\nline = \"   \"\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Finish a word-frequency report",
+      "intuition": "Sorting the distinct words finishes the report once their counts are known.",
+      "approach": "Split the text wherever a gap separates words. Count one occurrence for each word you read. Order distinct words by decreasing count, then alphabetically within a tie. Return the ordered words.",
+      "hints": [
+        "Sorting the distinct words finishes the report once their counts are known."
+      ],
+      "code": "function solve(line) {\n    const counts = new Map();\n    for (const word of line.match(/[a-z]+/g) || []) counts.set(word, (counts.get(word) || 0) + 1);\n    return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || (a < b ? -1 : a > b ? 1 : 0));\n}",
+      "pythonCode": "def solve(line):\n    counts = {}\n    for word in line.split():\n        counts[word] = counts.get(word, 0) + 1\n    return sorted(counts, key=lambda word: (-counts[word], word))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION Finish a word-frequency report\n    Split the text wherever a gap separates words.\n    Count one occurrence for each word you read.\n    Order distinct words by decreasing count, then alphabetically within a tie.\n    Return the ordered words.",
+        "python": "FUNCTION Finish a word-frequency report\n    Split the text wherever a gap separates words.\n    Count one occurrence for each word you read.\n    Order distinct words by decreasing count, then alphabetically within a tie.\n    Return the ordered words."
+      },
+      "walkthrough": "1. Split into red, blue, red, ant.\n2. Red appears twice. Blue and ant each appear once.\n3. Put red first and break the tie alphabetically. Return [\"red\",\"ant\",\"blue\"].",
+      "pythonWalkthrough": "1. Split into red, blue, red, ant.\n2. Red appears twice. Blue and ant each appear once.\n3. Put red first and break the tie alphabetically. Return [\"red\",\"ant\",\"blue\"].",
+      "explanation": "Every occurrence belongs to one word. Sorting by its count and then by its spelling implements both ranking rules.",
+      "timeComplexity": "O(L + U log U × W)",
+      "spaceComplexity": "O(L)",
+      "variables": {
+        "L": "number of input characters",
+        "U": "number of distinct words",
+        "W": "maximum word length, affecting spelling comparisons"
+      },
+      "example": "line = \"red blue red ant\"\nOutput = [\"red\", \"ant\", \"blue\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "red blue red ant"
+      ],
+      "want": [
+        "red",
+        "ant",
+        "blue"
+      ]
+    },
+    {
+      "args": [
+        "   "
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        ""
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        "ab cat ab ab"
+      ],
+      "want": [
+        "ab",
+        "cat"
+      ]
+    }
+  ]
+}

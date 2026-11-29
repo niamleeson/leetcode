@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "In a directed graph, adj[u] lists the IDs reachable by one direct train from station u. Return in increasing order all stations reachable from start that can also reach start. Include start.\n\n**Examples**\n\n```text\nadj = [[1], [0, 2], []]\nstart = 0\nOutput = [0, 1]\n```\n\n```text\nadj = [[]]\nstart = 0\nOutput = [0]\n```",
+  "solutions": [
+    {
+      "title": "Find the round-trip stations from one start",
+      "intuition": "A reverse search from the start discovers exactly the stations that could originally return to it.",
+      "hints": [
+        "Why is an outward search alone insufficient?"
+      ],
+      "approach": "Intersect forward reachability with reverse reachability.",
+      "explanation": "For any two vertices in the intersection, the path through the start connects them in each direction.",
+      "code": "function solve(adj, start) {\n    const reverse = adj.map(() => []);\n    for (let u = 0; u < adj.length; u++) {\n        for (const v of adj[u]) reverse[v].push(u);\n    }\n    function reach(graph) {\n        const seen = new Set([start]), todo = [start];\n        while (todo.length) {\n            for (const v of graph[todo.pop()]) {\n                if (seen.has(v)) continue;\n                seen.add(v);\n                todo.push(v);\n            }\n        }\n        return seen;\n    }\n    const out = reach(adj), back = reach(reverse);\n    return adj.flatMap((_, u) => out.has(u) && back.has(u) ? [u] : []);\n}",
+      "pythonCode": "def solve(adj, start):\n    reverse = [[] for _ in adj]\n    for u, row in enumerate(adj):\n        for v in row:\n            reverse[v].append(u)\n    def reach(graph):\n        seen, todo = {start}, [start]\n        while todo:\n            for v in graph[todo.pop()]:\n                if v not in seen:\n                    seen.add(v)\n                    todo.append(v)\n        return seen\n    out, back = reach(adj), reach(reverse)\n    return [u for u in range(len(adj)) if u in out and u in back]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the round-trip stations from one start\n    Build a second graph with every arrow reversed\n    FUNCTION find reachable stations in one graph:\n        Schedule the start and explore all its unseen neighbors\n        Return the set of reached stations\n    Search once in each direction\n    Return station IDs that occur in both sets, in increasing order",
+        "python": "FUNCTION find the round-trip stations from one start\n    Build a second graph with every arrow reversed\n    FUNCTION find reachable stations in one graph:\n        Schedule the start and explore all its unseen neighbors\n        Return the set of reached stations\n    Search once in each direction\n    Return station IDs that occur in both sets, in increasing order"
+      },
+      "walkthrough": "For 0→1, 1→0, 1→2, start at 0. Forward search finds 0, 1 and 2. In the reversed graph only 0 and 1 are reachable. Return [0, 1].",
+      "pythonWalkthrough": "For 0→1, 1→0, 1→2, start at 0. Forward search finds 0, 1 and 2. In the reversed graph only 0 and 1 are reachable. Return [0, 1].",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V + E)",
+      "variables": {
+        "V": "number of vertices",
+        "E": "number of adjacency entries"
+      },
+      "example": "adj = [[1], [0, 2], []]\nstart = 0\nOutput = [0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          []
+        ],
+        0
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          []
+        ],
+        0
+      ],
+      "want": [
+        0
+      ]
+    }
+  ]
+}

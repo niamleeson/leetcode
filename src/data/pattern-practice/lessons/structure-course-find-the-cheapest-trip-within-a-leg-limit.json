@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "adj[u] lists [destination, price] for directed edges with nonnegative integer prices. Return the least price from start to goal using at most legs edges, or −1 if no such trip exists. A trip from a vertex to itself may use zero legs.\n\n**Examples**\n\n```text\nadj = [[[1, 2], [2, 9]], [[2, 2]], []]\nstart = 0\ngoal = 2\nlegs = 2\nOutput = 4\n```\n\n```text\nadj = [[]]\nstart = 0\ngoal = 0\nlegs = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Find the cheapest trip within a leg limit",
+      "intuition": "Reading the previous round makes it impossible to buy two new tickets in the same round.",
+      "approach": "Use a fresh price table for each possible extra leg.",
+      "hints": [
+        "What could go wrong if you read a price just written in the current round?"
+      ],
+      "code": "function solve(adj, start, goal, legs) {\n    let best = Array(adj.length).fill(Infinity);\n    best[start] = 0;\n    for (let step = 0; step < legs; step++) {\n        const next = best.slice();\n        for (let u = 0; u < adj.length; u++) {\n            for (const [v, price] of adj[u]) {\n                next[v] = Math.min(next[v], best[u] + price);\n            }\n        }\n        best = next;\n    }\n    return best[goal] === Infinity ? -1 : best[goal];\n}",
+      "pythonCode": "def solve(adj, start, goal, legs):\n    best = [float(\"inf\")] * len(adj)\n    best[start] = 0\n    for _ in range(legs):\n        following = best.copy()\n        for u, edges in enumerate(adj):\n            for v, price in edges:\n                following[v] = min(following[v], best[u] + price)\n        best = following\n    return -1 if best[goal] == float(\"inf\") else best[goal]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the cheapest trip within a leg limit\n    Start with only the zero-leg trip\n    For each additional allowed leg:\n        Carry over the previous prices\n        Try each ticket using only prices from the previous round\n        Save the new round\n    Return the goal price if reachable, otherwise return the missing marker",
+        "python": "FUNCTION find the cheapest trip within a leg limit\n    Start with only the zero-leg trip\n    For each additional allowed leg:\n        Carry over the previous prices\n        Try each ticket using only prices from the previous round\n        Save the new round\n    Return the goal price if reachable, otherwise return the missing marker"
+      },
+      "walkthrough": "With edges 0→1 costing 2, 1→2 costing 2, and 0→2 costing 9, start at 0. After one leg the prices are [0, 2, 9]. After two, the 1→2 edge improves 2 to 4. Return 4.",
+      "pythonWalkthrough": "With edges 0→1 costing 2, 1→2 costing 2, and 0→2 costing 9, start at 0. After one leg the prices are [0, 2, 9]. After two, the 1→2 edge improves 2 to 4. Return 4.",
+      "explanation": "Carrying the old prices also preserves optimal trips that end before the limit.",
+      "timeComplexity": "O(V + K * (V + E))",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of vertices",
+        "E": "number of adjacency entries",
+        "K": "maximum number of flight legs"
+      },
+      "example": "adj = [[[1, 2], [2, 9]], [[2, 2]], []]\nstart = 0\ngoal = 2\nlegs = 2\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              9
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ]
+          ],
+          []
+        ],
+        0,
+        2,
+        2
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        [
+          []
+        ],
+        0,
+        0,
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "group contains earlier labels for one key, in appearance order. Return a new group with label added last, leaving the input group unchanged. An unseen key starts with an empty group.\n\n**Examples**\n\n```text\ngroup = [\"Ada\", \"Ari\"]\nlabel = \"Ana\"\nOutput = [\"Ada\", \"Ari\", \"Ana\"]\n```\n\n```text\ngroup = []\nlabel = \"Bo\"\nOutput = [\"Bo\"]\n```",
+  "solutions": [
+    {
+      "title": "Place one label into an existing key group",
+      "intuition": "A group can receive more than one item, and the order inside it records arrival order.",
+      "hints": [
+        "Should appending a duplicate label replace an earlier copy?"
+      ],
+      "approach": "Extend the selected group by one element.",
+      "code": "function solve(group, label) {\n    return [...group, label];\n}",
+      "pythonCode": "def solve(group, label):\n    return [*group, label]",
+      "walkthrough": "Group [Ada, Ari] receives Ana.\nKeep both earlier labels and append Ana. Return [Ada, Ari, Ana].",
+      "pythonWalkthrough": "Group [Ada, Ari] receives Ana.\nKeep both earlier labels and append Ana. Return [Ada, Ari, Ana].",
+      "explanation": "Every occurrence gets an entry, even when the label repeats.",
+      "timeComplexity": "O(K + 1)",
+      "spaceComplexity": "O(K + 1)",
+      "variables": {
+        "K": "number of earlier group members"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION place one label into an existing key group\n    Copy the earlier group in order\n    Append the incoming label and return the new group",
+        "python": "FUNCTION place one label into an existing key group\n    Copy the earlier group in order\n    Append the incoming label and return the new group"
+      },
+      "example": "group = [\"Ada\", \"Ari\"]\nlabel = \"Ana\"\nOutput = [\"Ada\", \"Ari\", \"Ana\"]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "Ada",
+          "Ari"
+        ],
+        "Ana"
+      ],
+      "want": [
+        "Ada",
+        "Ari",
+        "Ana"
+      ]
+    },
+    {
+      "args": [
+        [],
+        "Bo"
+      ],
+      "want": [
+        "Bo"
+      ]
+    },
+    {
+      "args": [
+        [
+          "Jo"
+        ],
+        "Jo"
+      ],
+      "want": [
+        "Jo",
+        "Jo"
+      ]
+    }
+  ]
+}

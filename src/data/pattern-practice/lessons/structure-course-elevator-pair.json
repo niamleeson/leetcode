@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Start at floor start at time zero. Handle the stops in the given order. For each [left,right,opens], visiting either listed floor at or after opens completes that stop. Travel between floors takes their absolute difference in time; waiting is allowed. Return the earliest time all stops can be completed.\n\n**Examples**\n\n```text\nstart = 0\nstops = [[1, 5, 0], [5, 8, 3]]\nOutput = 5\n```\n\n```text\nstart = 4\nstops = []\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Finish a sequence of two-door stops",
+      "intuition": "Two different ending floors can both be worth keeping: a later arrival now may be closer to the next request.",
+      "hints": [
+        "Why must you calculate both new times before overwriting the previous times?"
+      ],
+      "approach": "For each door retain the earliest possible arrival there after all preceding stops.",
+      "explanation": "A later time at the same floor can always be reproduced by waiting, so the earliest time at each endpoint contains everything the next stop needs.",
+      "code": "function solve(start, stops) {\n    let left = start, right = start, a = 0, b = 0;\n    for (const [x, y, opens] of stops) {\n        const at = dest => Math.max(opens, Math.min(a + Math.abs(left - dest), b + Math.abs(right - dest)));\n        const nextA = at(x), nextB = at(y);\n        left = x;\n        right = y;\n        a = nextA;\n        b = nextB;\n    }\n    return Math.min(a, b);\n}",
+      "pythonCode": "def solve(start, stops):\n    left, right, a, b = start, start, 0, 0\n    for x, y, opens in stops:\n        def at(dest):\n            return max(opens, min(a + abs(left - dest), b + abs(right - dest)))\n        next_a, next_b = at(x), at(y)\n        left, right, a, b = x, y, next_a, next_b\n    return min(a, b)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION finish a sequence of two-door stops\n    Start with both possible endpoints at the starting floor and time zero\n    For each stop:\n        For each offered endpoint, compare arrival from both previous endpoints\n        Delay the better arrival until opening if needed\n        Keep both new times together for the next stop\n    Return the earlier final time",
+        "python": "FUNCTION finish a sequence of two-door stops\n    Start with both possible endpoints at the starting floor and time zero\n    For each stop:\n        For each offered endpoint, compare arrival from both previous endpoints\n        Delay the better arrival until opening if needed\n        Keep both new times together for the next stop\n    Return the earlier final time"
+      },
+      "walkthrough": "From floor 0, doors 1 and 5 opening at time 0 can be reached at times 1 and 5. The next stop offers floors 5 and 8 and opens at 3. Floor 5 is reached at min(1+4,5+0)=5. Floor 8 is reached at min(1+7,5+3)=8. Return 5.",
+      "pythonWalkthrough": "From floor 0, doors 1 and 5 opening at time 0 can be reached at times 1 and 5. The next stop offers floors 5 and 8 and opens at 3. Floor 5 is reached at min(1+4,5+0)=5. Floor 8 is reached at min(1+7,5+3)=8. Return 5.",
+      "timeComplexity": "O(S + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "S": "number of ordered stops"
+      },
+      "example": "start = 0\nstops = [[1, 5, 0], [5, 8, 3]]\nOutput = 5"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        0,
+        [
+          [
+            1,
+            5,
+            0
+          ],
+          [
+            5,
+            8,
+            3
+          ]
+        ]
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        4,
+        []
+      ],
+      "want": 0
+    }
+  ]
+}

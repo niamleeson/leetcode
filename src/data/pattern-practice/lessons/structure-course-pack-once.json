@@ -1,0 +1,54 @@
+{
+  "descriptionMarkdown": "Each supply is [weight, value] with positive integer weight and nonnegative integer value. Each supply can be taken at most once. Return the greatest total value that fits the nonnegative integer capacity.\n\n**Examples**\n\n```text\nsupplies = [[2, 3], [3, 4]]\ncapacity = 4\nOutput = 4\n```\n\n```text\nsupplies = []\ncapacity = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Pack a tiny bag with single-use supplies",
+      "intuition": "Loop direction controls whether a smaller capacity may already contain the current supply.",
+      "hints": [
+        "Should the leftover-space entry come from the old supply set or the newly updated one?"
+      ],
+      "approach": "For every supply update only the capacities in which its weight fits.",
+      "explanation": "Descending capacity reads the smaller entry before it has been updated with this supply.",
+      "code": "function solve(supplies, capacity) {\n    const best = Array(capacity + 1).fill(0);\n    for (const [weight, value] of supplies) {\n        for (let c = capacity; c >= weight; c--) {\n            best[c] = Math.max(best[c], value + best[c - weight]);\n        }\n    }\n    return best[capacity];\n}",
+      "pythonCode": "def solve(supplies, capacity):\n    best = [0] * (capacity + 1)\n    for weight, value in supplies:\n        for c in range(capacity, weight - 1, -1):\n            best[c] = max(best[c], value + best[c - weight])\n    return best[capacity]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION pack a tiny bag with single-use supplies\n    Start every capacity with value zero\n    For each available supply:\n        Visit smaller capacities after larger ones so an item is still unused when read\n        Where the supply fits, compare skipping it with taking it and filling the leftover space\n    Return the best value at the full capacity",
+        "python": "FUNCTION pack a tiny bag with single-use supplies\n    Start every capacity with value zero\n    For each available supply:\n        Visit smaller capacities after larger ones so an item is still unused when read\n        Where the supply fits, compare skipping it with taking it and filling the leftover space\n    Return the best value at the full capacity"
+      },
+      "walkthrough": "With [(2,3),(3,4)] and capacity 4, the first supply sets capacities 4, 3 and 2 to 3. The next supply improves capacity 4 to 4 using leftover capacity 1, then improves capacity 3 to 4. Return 4.",
+      "pythonWalkthrough": "With [(2,3),(3,4)] and capacity 4, the first supply sets capacities 4, 3 and 2 to 3. The next supply improves capacity 4 to 4 using leftover capacity 1, then improves capacity 3 to 4. Return 4.",
+      "timeComplexity": "O((N + 1) * (C + 1))",
+      "spaceComplexity": "O(C + 1)",
+      "variables": {
+        "N": "number of supply types",
+        "C": "bag capacity"
+      },
+      "example": "supplies = [[2, 3], [3, 4]]\ncapacity = 4\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        4
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

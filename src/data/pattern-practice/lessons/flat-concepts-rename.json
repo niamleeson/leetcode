@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "A table row uses simple lowercase field names. oldName exists and newName is unused. Return a fresh row with only that field renamed. Preserve every value, including null.\n\n**Examples**\n\n```text\nrow = {\"id\": 7, \"score\": 0}\noldName = \"id\"\nnewName = \"pupil\"\nOutput = {\"pupil\": 7, \"score\": 0}\n```\n\n```text\nrow = {\"x\": null}\noldName = \"x\"\nnewName = \"y\"\nOutput = {\"y\": null}\n```",
+  "solutions": [
+    {
+      "title": "Rename one field while keeping the other columns",
+      "intuition": "Changing a label moves its value to a new name. The other fields still describe the same row.",
+      "hints": [
+        "Does a missing value mean the original named field should be dropped?"
+      ],
+      "approach": "Copy each field once and change the output key of the selected field.",
+      "code": "function solve(row, oldName, newName) {\n    const fields = [];\n    for (const [key, value] of Object.entries(row)) {\n        const outputKey = key === oldName ? newName : key;\n        fields.push([outputKey, value]);\n    }\n    return Object.fromEntries(fields);\n}",
+      "pythonCode": "def solve(row, oldName, newName):\n    return {(newName if key == oldName else key): value for key, value in row.items()}",
+      "walkthrough": "With {id: 7, score: 0}, rename id to pupil.\nCopy value 7 under pupil, keep score under its same name, and return {pupil: 7, score: 0}.",
+      "pythonWalkthrough": "With {id: 7, score: 0}, rename id to pupil.\nCopy value 7 under pupil, keep score under its same name, and return {pupil: 7, score: 0}.",
+      "explanation": "All original values are preserved and the input row is untouched.",
+      "timeComplexity": "O(C)",
+      "spaceComplexity": "O(C)",
+      "variables": {
+        "C": "number of fields including the result"
+      },
+      "englishPseudocode": {
+        "javascript": "FUNCTION rename one field while keeping the other columns\n    Start a fresh row\n    For each field:\n        If it has the old name, use the replacement name\n        Copy the value under the chosen name\n    Return the completed row",
+        "python": "FUNCTION rename one field while keeping the other columns\n    Start a fresh row\n    For each field:\n        If it has the old name, use the replacement name\n        Copy the value under the chosen name\n    Return the completed row"
+      },
+      "example": "row = {\"id\": 7, \"score\": 0}\noldName = \"id\"\nnewName = \"pupil\"\nOutput = {\"pupil\": 7, \"score\": 0}"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        {
+          "id": 7,
+          "score": 0
+        },
+        "id",
+        "pupil"
+      ],
+      "want": {
+        "pupil": 7,
+        "score": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "x": null
+        },
+        "x",
+        "y"
+      ],
+      "want": {
+        "y": null
+      }
+    },
+    {
+      "args": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        "y",
+        "z"
+      ],
+      "want": {
+        "x": 1,
+        "z": 2
+      }
+    }
+  ]
+}

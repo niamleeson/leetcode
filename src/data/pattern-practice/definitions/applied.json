@@ -9,9 +9,6 @@
       {
         "slug": "sort-and-choose",
         "title": "Sort before making greedy choices",
-        "tags": [
-          "sorting"
-        ],
         "lessons": [
           {
             "source": "applied-choose-cheaper-offer",
@@ -25,14 +22,18 @@
             "source": "applied-buy-cheap-tickets",
             "title": "Admit as many people as the budget allows"
           }
-        ]
+        ],
+        "terms": [
+          "sort(?:ed|ing)? (?:the |all |these |each )?(?:array|list|items|prices|numbers|intervals|pairs|values|tasks|people|students|cookies|courses|players|points|jobs|workers|rewards|candidates)",
+          "(?:greedy.{0,20}sorting|sorting.{0,20}greedy)"
+        ],
+        "codeTerms": {
+          "python": "\\bsorted\\(|\\.sort\\("
+        }
       },
       {
         "slug": "priority-choice",
         "title": "Choose the best eligible option with a priority queue",
-        "tags": [
-          "heap-priority-queue"
-        ],
         "lessons": [
           {
             "source": "applied-take-affordable-project",
@@ -45,15 +46,23 @@
           {
             "source": "applied-choose-ready-heap",
             "title": "Take the best project already in the heap"
+          },
+          {
+            "source": "flat-applied-project-rounds",
+            "title": "Fund several rounds of eligible projects"
           }
-        ]
+        ],
+        "terms": [
+          "(?:priority queue|max[- ]heap|min[- ]heap).{0,85}(?:eligible|available project|afford|maximum profit|greatest profit)",
+          "(?:eligible|available project|afford|unlock).{0,85}(?:priority queue|max[- ]heap|min[- ]heap)"
+        ],
+        "codeTerms": {
+          "python": "findMaximizedCapital\\b.*?(?:heappop|PriorityQueue)|maxProfit\\b.{0,250}tasks.{0,550}SortedList"
+        }
       },
       {
         "slug": "two-ends",
         "title": "Make a greedy choice at two pointers",
-        "tags": [
-          "two-pointers"
-        ],
         "lessons": [
           {
             "source": "applied-fit-two-riders",
@@ -62,7 +71,15 @@
           {
             "source": "two-pointers--assign-the-heaviest-person-one-boat",
             "title": "Assign the heaviest person one boat"
+          },
+          {
+            "source": "flat-applied-rescue-boats",
+            "title": "Count boats for the whole dock"
           }
+        ],
+        "terms": [
+          "two pointers?.{0,100}(?:both ends|opposite ends|beginning and end|start and end|toward.{0,6}middle)",
+          "(?:left and right pointers?|pointers? (?:at|from) (?:the |both )?(?:two |opposite )?ends).{0,130}(?:move|advance|shift|inward)"
         ]
       },
       {
@@ -79,6 +96,10 @@
           {
             "source": "greedy--find-the-edge-after-one-more-jump",
             "title": "Find the edge after one more jump"
+          },
+          {
+            "source": "flat-applied-can-reach-last",
+            "title": "Can jumps reach the last tile?"
           }
         ]
       },
@@ -100,6 +121,10 @@
           {
             "source": "intervals--keep-the-earlier-finish",
             "title": "Keep the earlier finish"
+          },
+          {
+            "source": "flat-applied-schedule-meetings",
+            "title": "Keep the largest compatible meeting schedule"
           }
         ]
       },
@@ -203,12 +228,16 @@
         ],
         "lessons": [
           {
+            "source": "heap-priority-queue--prevent-a-run-of-three",
+            "title": "Prevent a run of three"
+          },
+          {
             "source": "heap-priority-queue--pick-the-most-frequent-allowed-label",
             "title": "Pick the most frequent allowed label"
           },
           {
-            "source": "heap-priority-queue--prevent-a-run-of-three",
-            "title": "Prevent a run of three"
+            "source": "flat-applied-separate-labels",
+            "title": "Make the longest two-label strip without triples"
           }
         ]
       },
@@ -216,7 +245,7 @@
         "slug": "maintain-balance",
         "title": "Track the running balance and restore feasibility",
         "terms": [
-          "gas station|remaining (?:tank|fuel)|circular route"
+          "restart.{0,40}(?:station|tank)|(?:tank|station).{0,40}(?:next station as|new starting|restart the)"
         ],
         "lessons": [
           {
@@ -230,6 +259,10 @@
           {
             "source": "greedy--restart-after-an-empty-tank",
             "title": "Restart after an empty tank"
+          },
+          {
+            "source": "flat-applied-circle-route",
+            "title": "Find a starting station for the whole loop"
           }
         ]
       },
@@ -261,6 +294,14 @@
           {
             "source": "structure-first-bit",
             "title": "Repair the first bit of a two-bit window"
+          },
+          {
+            "source": "flat-applied-repair-final-bit",
+            "title": "Repair the last bit and restore its neighbor"
+          },
+          {
+            "source": "flat-applied-repair-bit-strip",
+            "title": "Repair a full strip from its first mismatch"
           }
         ],
         "terms": []
@@ -303,6 +344,10 @@
           {
             "source": "applied-extend-overlap",
             "title": "Merge or keep two intervals separate"
+          },
+          {
+            "source": "flat-applied-merge-all",
+            "title": "Merge a whole list of closed intervals"
           }
         ]
       },
@@ -328,6 +373,10 @@
           {
             "source": "intervals--release-rooms-before-new-starts",
             "title": "Release rooms before new starts"
+          },
+          {
+            "source": "flat-applied-peak-rooms",
+            "title": "Find the busiest moment from endpoint events"
           }
         ]
       },
@@ -349,6 +398,26 @@
           {
             "source": "intervals--keep-the-earlier-finish",
             "title": "Keep the earlier finish"
+          },
+          {
+            "source": "flat-applied-schedule-meetings",
+            "title": "Keep the largest compatible meeting schedule"
+          },
+          {
+            "source": "dp-172",
+            "title": "Choose between two overlapping paid jobs"
+          },
+          {
+            "source": "dp-173",
+            "title": "Find the next compatible start"
+          },
+          {
+            "source": "dp-174",
+            "title": "Price taking one job against skipping it"
+          },
+          {
+            "source": "dp-175",
+            "title": "Build the highest-paying compatible schedule"
           }
         ]
       },
@@ -368,12 +437,20 @@
             "title": "Choose the shortest covering interval"
           },
           {
+            "source": "intervals--admit-intervals-as-a-query-advances",
+            "title": "Admit intervals as a query advances"
+          },
+          {
             "source": "intervals--discard-an-expired-candidate",
             "title": "Discard an expired candidate"
           },
           {
-            "source": "intervals--admit-intervals-as-a-query-advances",
-            "title": "Admit intervals as a query advances"
+            "source": "intervals--deliver-answers-to-their-original-slots",
+            "title": "Deliver answers to their original slots"
+          },
+          {
+            "source": "flat-applied-answer-active-queries",
+            "title": "Answer a row of interval queries"
           }
         ]
       }
@@ -406,6 +483,18 @@
           {
             "source": "applied-grow-a-land-frontier",
             "title": "Grow an island by one shared edge"
+          },
+          {
+            "source": "flat-applied-one-land-region",
+            "title": "Count one connected patch from its seed"
+          },
+          {
+            "source": "graphs--find-the-next-flood-fill-seed",
+            "title": "Find the next flood-fill seed"
+          },
+          {
+            "source": "flat-applied-count-islands",
+            "title": "Count islands on a small map"
           }
         ]
       },
@@ -442,6 +531,10 @@
         ],
         "lessons": [
           {
+            "source": "applied-read-a-cell",
+            "title": "Read one matrix cell"
+          },
+          {
             "source": "applied-read-column-strip",
             "title": "Subtract two prefix totals in one column"
           },
@@ -460,6 +553,10 @@
           {
             "source": "arrays-hashing--remove-overlap-from-a-rectangle-total",
             "title": "Remove overlap from a rectangle total"
+          },
+          {
+            "source": "flat-applied-rectangle-query-batch",
+            "title": "Build one prefix table and answer rectangle sums"
           }
         ]
       },
@@ -467,7 +564,8 @@
         "slug": "flat",
         "title": "Map between a flat position and a matrix cell",
         "terms": [
-          "flatten|row-major|one[- ]dimensional (?:index|array).{0,40}(?:matrix|grid)"
+          "(?:row[- ]major|one[- ]dimensional) (?:index|order|position).{0,60}(?:row and column|column count|matrix position)",
+          "(?:reshape|flatten) (?:the |a )?(?:matrix|grid).{0,55}(?:list|array|index)"
         ],
         "lessons": [
           {
@@ -492,7 +590,8 @@
         "slug": "grid-simulation",
         "title": "Apply movement commands to grid coordinates",
         "terms": [
-          "(?:move|step|turn|walk) (?:clockwise|counterclockwise|(?:one |to the )?(?:up|right|left|down)(?:ward)?\\b)|four directions|four cardinal"
+          "(?:simulate|follow|execute|process).{0,30}(?:the |each |all )?(?:movement commands?|move commands?|direction commands?)",
+          "(?:clockwise|counterclockwise) spiral|(?:movement|direction) commands?"
         ],
         "lessons": [
           {
@@ -506,6 +605,10 @@
           {
             "source": "applied-walk-grid-neighbors",
             "title": "List the neighbors inside the board"
+          },
+          {
+            "source": "flat-applied-bounded-walk",
+            "title": "Follow a route around blocked squares"
           }
         ]
       },
@@ -543,10 +646,7 @@
         "slug": "filter",
         "title": "Filter rows by a condition",
         "terms": [
-          "\\bwhere\\b.{0,20}(?:clause|condition)|\\bWHERE\\s+[A-Za-z_][\\w.]*\\s*(?:[<>=]|in\\b|is\\b|like\\b|between\\b)|conditional filtering|\\bfilter(?:ing)? (?:the |all )?(?:rows|records|orders|products)",
-          "\\b(?:retain|keep|filter(?: out)?) (?:only )?(?:those |the )?(?:rows|records|customers|employees|products)\\b",
-          "using (?:a |the )?\\$?(?:\\\\text(?:it|tt)\\{)?where\\b",
-          "\\b(?:users?|customers?|students?|products?|patients?) (?:with|whose|who (?:have|did|never))|\\b(?:invalid|valid) (?:address|tweet)|\\bfilter them\\b|\\bsubquery\\b.{0,35}(?:filter|exclude|select)"
+          "\\bwhere\\b.{0,15}(?:clause|condition)|conditional filtering|\\bfilter(?:ing)? (?:the |all )?(?:rows|records|orders|products)\\b"
         ],
         "lessons": [
           {
@@ -566,11 +666,14 @@
         "slug": "group",
         "title": "Group rows and aggregate each group",
         "terms": [
-          "group[ -]by|\\bgrouping\\b|group (?:rows |records )?by|aggregat(?:e|ion|ing) (?:by|per|each|function)",
-          "group(?:ed|ing)? (?:rows |records )?by|(?:count(?:ing)?|summing|summ?ed|average|mean|minimum|maximum).{0,35}\\bper (?:project|seller|user|customer|shop|employee|day|month|department|product|activit)",
-          "\\baggregat(?:ions?|ing|ed|e|es)\\b"
+          "\\bgroup(?:ed|ing)? (?:rows |records |sales |data )?by\\b|\\bgroup[ -]by\\b",
+          "(?:sum|count|minimum|maximum|average|total) (?:of .{0,30})?(?:per|for each) (?:user|shop|project|seller|customer|day|month|department|product)"
         ],
         "lessons": [
+          {
+            "source": "applied-total-order-column",
+            "title": "Add the amounts in one order column"
+          },
           {
             "source": "applied-total-one-group",
             "title": "Total the sales at one shop"
@@ -588,7 +691,7 @@
         "slug": "join",
         "title": "Match rows from related tables",
         "terms": [
-          "\\b(?:(?:left|right|outer|inner|cross|self)[ -])?join(?:s|ed|ing)?\\b"
+          "\\b(?:left|right|outer|inner|cross|self)[ -]join\\b|\\bjoin(?:ing)? (?:the |both |two )?(?:tables|rows)\\b"
         ],
         "lessons": [
           {
@@ -606,7 +709,7 @@
       },
       {
         "slug": "rank",
-        "title": "Assign ranks in an ordered window",
+        "title": "Assign ranks to ordered values with ties",
         "terms": [
           "dense[ _-]?rank|\\brank\\s*\\(|ranking (?:function|window)|window (?:function|rank).{0,60}rank"
         ],
@@ -628,7 +731,7 @@
         "slug": "ordered-window",
         "title": "Compute across ordered rows",
         "terms": [
-          "window (?:function|frame)|partition by|\\b(?:over|lag|lead)\\s*\\(|running (?:sum|total|score|balance)|rolling average|cumulative (?:sum|salary)|previous (?:row|month)"
+          "\\b(?:lag|lead)\\s*\\(|running (?:sum|total|score|balance)|rolling average|cumulative (?:sum|salary)|previous (?:row|month)|ordered window"
         ],
         "lessons": [
           {
@@ -768,6 +871,10 @@
           {
             "source": "applied-count-text-fields",
             "title": "Count occurrences of each word"
+          },
+          {
+            "source": "flat-applied-rank-words",
+            "title": "Finish a word-frequency report"
           }
         ]
       }
@@ -794,6 +901,10 @@
           {
             "source": "applied-handoff-one-turn",
             "title": "Pass the permit to the other worker"
+          },
+          {
+            "source": "flat-applied-blocking-turns",
+            "title": "Wake a waiting worker on permit handoff"
           }
         ]
       },
@@ -828,9 +939,6 @@
       {
         "slug": "keyed",
         "title": "Store and retrieve state by key",
-        "tags": [
-          "hash-table"
-        ],
         "lessons": [
           {
             "source": "arrays-hashing--mark-one-integer-as-present",
@@ -847,15 +955,22 @@
           {
             "source": "arrays-hashing--search-one-collision-bucket",
             "title": "Search one collision bucket"
+          },
+          {
+            "source": "flat-applied-key-values",
+            "title": "Remember and retrieve named values"
           }
-        ]
+        ],
+        "terms": [
+          "hash (?:table|map)|hashmap|dictionary.{0,55}(?:maps?|stor|key|value|lookup)|map from.{0,45}(?:key|value)"
+        ],
+        "codeTerms": {
+          "python": "self\\.\\w+\\s*(?::[^=]{1,50})?=\\s*(?:\\{\\}|dict\\(|defaultdict\\(|Counter\\()"
+        }
       },
       {
         "slug": "queue-storage",
         "title": "Maintain a queue across operations",
-        "tags": [
-          "queue"
-        ],
         "lessons": [
           {
             "source": "applied-front-of-line",
@@ -872,8 +987,18 @@
           {
             "source": "linked-list--read-the-ends-after-reusing-a-queue-slot",
             "title": "Read the ends after reusing a queue slot"
+          },
+          {
+            "source": "flat-applied-ring-replay",
+            "title": "Serve a line through repeated wraparound"
           }
-        ]
+        ],
+        "terms": [
+          "\\bFIFO\\b|first[- ]in[, ]+first[- ]out|circular (?:queue|buffer)|implement.{0,24}(?:a |the )?queue|two (?:stacks|queues).{0,35}(?:queue|FIFO)"
+        ],
+        "codeTerms": {
+          "python": "\\bself\\.\\w+\\.popleft\\("
+        }
       },
       {
         "slug": "recent-cache",
@@ -893,6 +1018,10 @@
           {
             "source": "linked-list--evict-one-key-from-both-cache-views",
             "title": "Evict one key from both cache views"
+          },
+          {
+            "source": "flat-applied-replay-recency",
+            "title": "Replay touches in a small LRU cache"
           }
         ]
       },
@@ -925,8 +1054,16 @@
             "title": "Read the smallest heap value"
           },
           {
+            "source": "flat-applied-read-cutoff",
+            "title": "Read the cutoff once enough bids arrive"
+          },
+          {
             "source": "heap-priority-queue--keep-only-values-that-can-enter-the-top-k",
             "title": "Keep only values that can enter the top k"
+          },
+          {
+            "source": "flat-applied-kth-bid",
+            "title": "Keep the kth-largest bid through a whole stream"
           }
         ],
         "codeTerms": {
@@ -983,9 +1120,6 @@
       {
         "slug": "history",
         "title": "Undo or combine the latest events with a stack",
-        "tags": [
-          "stack"
-        ],
         "lessons": [
           {
             "source": "stack--undo-the-newest-score",
@@ -994,15 +1128,23 @@
           {
             "source": "stack--build-a-score-from-the-top-two",
             "title": "Build a score from the top two"
+          },
+          {
+            "source": "flat-applied-score-history",
+            "title": "Replay a scorecard with undo and combine"
           }
-        ]
+        ],
+        "terms": [
+          "(?:undo|cancel|most recent|last recorded|previous score|remove the last).{0,85}(?:stack|latest|score)",
+          "stack.{0,80}(?:undo|cancel|most recent|last recorded|previous score)"
+        ],
+        "codeTerms": {
+          "python": "\\b(?:scores|left|path)\\.pop\\(|calPoints\\b.{0,1000}\\.pop\\("
+        }
       },
       {
         "slug": "choose-next",
         "title": "Select the next simulation event by priority",
-        "tags": [
-          "heap-priority-queue"
-        ],
         "lessons": [
           {
             "source": "applied-select-next-job",
@@ -1015,15 +1157,27 @@
           {
             "source": "heap-priority-queue--choose-an-eligible-cpu-job",
             "title": "Choose an eligible CPU job"
+          },
+          {
+            "source": "heap-priority-queue--advance-an-idle-clock",
+            "title": "Advance an idle clock"
+          },
+          {
+            "source": "flat-applied-dispatch-jobs",
+            "title": "Run a small single-processor schedule"
           }
-        ]
+        ],
+        "terms": [
+          "(?:heap|priority queue).{0,90}(?:earliest|next event|highest priority|shortest|idle server|finish time|available server)",
+          "(?:earliest|next event|highest priority|shortest job|free server|available server).{0,95}(?:heap|priority queue)"
+        ],
+        "codeTerms": {
+          "python": "heappop\\((?:busy|idle|wait_in_left|wait_in_right|buy|sell)\\)|heappush\\(\\w+,\\s*\\(tasks\\[i\\]\\[1\\],\\s*tasks\\[i\\]\\[2\\]"
+        }
       },
       {
         "slug": "queued-events",
         "title": "Process events in arrival order",
-        "tags": [
-          "queue"
-        ],
         "lessons": [
           {
             "source": "applied-front-of-line",
@@ -1036,8 +1190,18 @@
           {
             "source": "stack--choose-when-a-queue-may-transfer-arrivals",
             "title": "Choose when a queue may transfer arrivals"
+          },
+          {
+            "source": "flat-applied-fifo-events",
+            "title": "Replay arrivals and calls for service"
           }
-        ]
+        ],
+        "terms": [
+          "first[- ]in[, ]+first[- ]out|\\bFIFO\\b|arrival order|queue.{0,40}arrival order|(?:queue|queues) (?:for|of) (?:arriving|waiting)\\b"
+        ],
+        "codeTerms": {
+          "python": "\\b(?:enter|exit|entering|exiting|waiting|q|que|queue)\\s*\\[[^\\]]{1,12}\\]\\.popleft\\(|\\b(?:waiting|entering|exiting)\\.popleft\\("
+        }
       },
       {
         "slug": "resources",
@@ -1068,6 +1232,10 @@
             "title": "Read the next record and advance"
           },
           {
+            "source": "flat-applied-read-mapped-slot",
+            "title": "Read the source slot named by a mapping"
+          },
+          {
             "source": "applied-reorder-by-slots",
             "title": "Build a row from a list of source positions"
           }
@@ -1087,6 +1255,10 @@
           {
             "source": "linked-list--add-one-digit-column",
             "title": "Add one digit column"
+          },
+          {
+            "source": "flat-applied-digit-ribbons",
+            "title": "Add two complete digit chains"
           }
         ]
       },
@@ -1184,11 +1356,40 @@
           {
             "source": "structure-reverse-axis",
             "title": "Recover a forced move on the larger axis"
+          },
+          {
+            "source": "flat-applied-reverse-an-entire-route",
+            "title": "Trace forced moves back to a positive start"
           }
         ],
         "terms": []
+      },
+      {
+        "slug": "alternating-ordered-choices",
+        "title": "Advance separate cursors through alternating legal choices",
+        "lessons": [
+          {
+            "source": "flat-extra-next-word-rule",
+            "title": "Check one proposed word"
+          },
+          {
+            "source": "flat-extra-word-pile",
+            "title": "Find the first legal word in one pile"
+          },
+          {
+            "source": "applied-handoff-one-turn",
+            "title": "Pass the permit to the other worker"
+          },
+          {
+            "source": "flat-extra-alternating-piles",
+            "title": "Play two word piles to the end"
+          }
+        ]
       }
-    ]
+    ],
+    "codeTerms": {
+      "python": "heappop\\((?:busy|idle|wait_in_left|wait_in_right|buy|sell)\\)|heappush\\(\\w+,\\s*\\(tasks\\[i\\]\\[1\\],\\s*tasks\\[i\\]\\[2\\]"
+    }
   },
   {
     "slug": "interactive",
@@ -1200,9 +1401,6 @@
       {
         "slug": "oracle",
         "title": "Narrow candidates with an ordered oracle",
-        "tags": [
-          "binary-search"
-        ],
         "lessons": [
           {
             "source": "binary-search--point-to-the-middle-slot",
@@ -1215,8 +1413,18 @@
           {
             "source": "binary-search--keep-the-half-that-could-match",
             "title": "Keep the half that could match"
+          },
+          {
+            "source": "flat-applied-oracle-search",
+            "title": "Identify a hidden number with ordered replies"
           }
-        ]
+        ],
+        "terms": [
+          "\\b(?:isBadVersion|arrayreader|mountainarray|customfunction|compareSub)\\b|ordered oracle"
+        ],
+        "codeTerms": {
+          "python": "\\b(?:isBadVersion)\\(|(?:^|[\\s+-])guess\\((?:mid|x|m)\\)|\\b(?:reader|mountain_arr|mountainArr|customfunction|customFunction)\\.(?:get|f|compareSub)\\("
+        }
       },
       {
         "slug": "hidden-grid",
@@ -1236,6 +1444,14 @@
           {
             "source": "applied-undo-probe-route",
             "title": "Retrace a hidden-grid probe"
+          },
+          {
+            "source": "flat-applied-probe-corridor",
+            "title": "Explore both sides of an unknown corridor"
+          },
+          {
+            "source": "flat-applied-probe-small-room",
+            "title": "Count a hidden room and return the robot"
           }
         ],
         "codeTerms": {
@@ -1256,6 +1472,10 @@
           {
             "source": "applied-deliver-buffered-read",
             "title": "Serve two reads from one saved buffer"
+          },
+          {
+            "source": "flat-applied-read4-stream",
+            "title": "Refill a four-character buffer across calls"
           }
         ],
         "codeTerms": {

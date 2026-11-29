@@ -1,0 +1,50 @@
+{
+  "descriptionMarkdown": "Three distinct integer slots contain stones. A move places the leftmost or rightmost stone at an empty slot strictly between the current endpoints. Return [fewest moves, most moves] to reach three consecutive slots. Inputs may arrive out of order.\n\n**Examples**\n\n```text\na = 7\nb = 1\nc = 4\nOutput = [2, 4]\n```\n\n```text\na = 5\nb = 2\nc = 3\nOutput = [1, 1]\n```",
+  "cases": [
+    {
+      "args": [
+        7,
+        1,
+        4
+      ],
+      "want": [
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        5,
+        2,
+        3
+      ],
+      "want": [
+        1,
+        1
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Find the fewest and most three-stone moves",
+      "intuition": "An adjacent pair, or a pair with one vacancy, can become a consecutive triple in one move. Moving an endpoint one slot inward whenever possible spends each vacancy separately.",
+      "approach": "Sort the three positions and count empty slots in both gaps. If both gaps are empty, no move is needed. If either gap has at most one vacancy, one move finishes. Otherwise two moves suffice by placing both endpoints near the middle stone. For the longest route, count all initially empty slots between endpoints. Return the shortest and longest counts.",
+      "hints": [
+        "How many vacancies disappear on the slowest possible route?"
+      ],
+      "code": "function solve(a, b, c) {\n    const [left, middle, right] = [a, b, c].sort((x, y) => x - y);\n    const first = middle - left - 1;\n    const second = right - middle - 1;\n    const most = first + second;\n    let fewest;\n    if (most === 0) fewest = 0;\n    else if (Math.min(first, second) <= 1) fewest = 1;\n    else fewest = 2;\n    return [fewest, most];\n}",
+      "pythonCode": "def solve(a, b, c):\n    left, middle, right = sorted([a, b, c])\n    first = middle - left - 1\n    second = right - middle - 1\n    most = first + second\n    if most == 0:\n        fewest = 0\n    elif min(first, second) <= 1:\n        fewest = 1\n    else:\n        fewest = 2\n    return [fewest, most]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the fewest and most three-stone moves\n    Sort the three positions and count empty slots in both gaps\n    If both gaps are empty, no move is needed\n    If either gap has at most one vacancy, one move finishes\n    Otherwise two moves suffice by placing both endpoints near the middle stone\n    For the longest route, count all initially empty slots between endpoints\n    Return the shortest and longest counts",
+        "python": "FUNCTION find the fewest and most three-stone moves\n    Sort the three positions and count empty slots in both gaps\n    If both gaps are empty, no move is needed\n    If either gap has at most one vacancy, one move finishes\n    Otherwise two moves suffice by placing both endpoints near the middle stone\n    For the longest route, count all initially empty slots between endpoints\n    Return the shortest and longest counts"
+      },
+      "walkthrough": "1. Positions 7, 1, 4 sort to [1,4,7]. Each gap has two empty slots.\n2. For the shortest route move 1 to 3, then 7 to 5. The stones occupy 3,4,5.\n3. For the longest route move 1 to 2, then 2 to 3, then 7 to 6, then 6 to 5. Each move removes one vacancy.\n4. Return [2,4].",
+      "pythonWalkthrough": "1. Positions 7, 1, 4 sort to [1,4,7]. Each gap has two empty slots.\n2. For the shortest route move 1 to 3, then 7 to 5. The stones occupy 3,4,5.\n3. For the longest route move 1 to 2, then 2 to 3, then 7 to 6, then 6 to 5. Each move removes one vacancy.\n4. Return [2,4].",
+      "explanation": "Every move shortens the enclosing span by at least one. As long as a vacancy remains, one endpoint can be moved to shorten the span by exactly one.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "a = 7\nb = 1\nc = 4\nOutput = [2, 4]"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "descriptionMarkdown": "The destination is a valid index in slots. Replace the entry at that exact destination with value and return the updated row.\n\n**Examples**\n\n```text\nslots = [4, 0, 7]\ndestination = 1\nvalue = 8\nOutput = [4, 8, 7]\n```\n\n```text\nslots = [0]\ndestination = 0\nvalue = 2\nOutput = [2]\n```",
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          0,
+          7
+        ],
+        1,
+        8
+      ],
+      "want": [
+        4,
+        8,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0,
+        2
+      ],
+      "want": [
+        2
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Deliver one value to its named slot",
+      "intuition": "A destination can point anywhere, even when earlier slots are already filled.",
+      "approach": "Use the supplied destination to locate the correct slot. Put the value there. Return the updated row.",
+      "hints": [
+        "Does the destination depend on where the previous value went?"
+      ],
+      "code": "function solve(slots, destination, value) {\n    slots[destination] = value;\n    return slots;\n}",
+      "pythonCode": "def solve(slots, destination, value):\n    slots[destination] = value\n    return slots",
+      "englishPseudocode": {
+        "javascript": "FUNCTION deliver one value to its named slot\n    Use the supplied destination to locate the correct slot\n    Put the value there\n    Return the updated row",
+        "python": "FUNCTION deliver one value to its named slot\n    Use the supplied destination to locate the correct slot\n    Put the value there\n    Return the updated row"
+      },
+      "walkthrough": "1. Start with [4,0,7], destination 1 and value 8.\n2. Only the middle slot changes. Return [4,8,7].",
+      "pythonWalkthrough": "1. Start with [4,0,7], destination 1 and value 8.\n2. Only the middle slot changes. Return [4,8,7].",
+      "explanation": "Reading the destination directly also works for deliveries that arrive out of order.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "slots = [4, 0, 7]\ndestination = 1\nvalue = 8\nOutput = [4, 8, 7]"
+    }
+  ]
+}

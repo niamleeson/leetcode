@@ -1,0 +1,53 @@
+{
+  "descriptionMarkdown": "Vertices are numbered from zero. adj[u] lists the neighbors reachable in one move from u. An edge from u to v means u must finish before v. Return whether all tasks can finish.\n\n**Examples**\n\n```text\nadj = [[1], [2], [1]]\nOutput = false\n```\n\n```text\nadj = []\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Can every task finish?",
+      "intuition": "In a dependency cycle each member waits for another member indefinitely.",
+      "approach": "Simulate completing ready tasks and compare the schedule size with the number of tasks.",
+      "hints": [
+        "If tasks remain but none is ready, what prevents them from finishing?"
+      ],
+      "code": "function solve(adj) {\n    const need = Array(adj.length).fill(0);\n    for (const row of adj) for (const v of row) need[v]++;\n    const ready = need.flatMap((n, v) => n === 0 ? [v] : []);\n    for (let head = 0; head < ready.length; head++) {\n        for (const v of adj[ready[head]]) {\n            need[v]--;\n            if (need[v] === 0) ready.push(v);\n        }\n    }\n    return ready.length === adj.length;\n}",
+      "pythonCode": "def solve(adj):\n    need = [0] * len(adj)\n    for row in adj:\n        for v in row:\n            need[v] += 1\n    ready = [v for v, count in enumerate(need) if count == 0]\n    head = 0\n    while head < len(ready):\n        for v in adj[ready[head]]:\n            need[v] -= 1\n            if need[v] == 0:\n                ready.append(v)\n        head += 1\n    return len(ready) == len(adj)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION can every task finish?\n    Count unmet prerequisites for each task\n    Schedule all tasks with no prerequisites\n    For each scheduled task:\n        Remove its requirement from each dependent task\n        Schedule a dependent when its last requirement disappears\n    Return whether every task reached the schedule",
+        "python": "FUNCTION can every task finish?\n    Count unmet prerequisites for each task\n    Schedule all tasks with no prerequisites\n    For each scheduled task:\n        Remove its requirement from each dependent task\n        Schedule a dependent when its last requirement disappears\n    Return whether every task reached the schedule"
+      },
+      "walkthrough": "For [[1], [2], [1]], only 0 is ready. Finishing 0 leaves task 1 waiting for 2, and 2 still waits for 1. The schedule has one of three tasks. Return false.",
+      "pythonWalkthrough": "For [[1], [2], [1]], only 0 is ready. Finishing 0 leaves task 1 waiting for 2, and 2 still waits for 1. The schedule has one of three tasks. Return false.",
+      "explanation": "A finite acyclic graph always has a ready task until every task is removed.",
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "variables": {
+        "V": "number of vertices",
+        "E": "number of adjacency entries"
+      },
+      "example": "adj = [[1], [2], [1]]\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "want": true
+    }
+  ]
+}
