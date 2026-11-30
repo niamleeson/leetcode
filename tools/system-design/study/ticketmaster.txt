@@ -1,28 +1,28 @@
-12.1|Which operations should favor availability, and which should favor consistency?
-67.1-2|What concurrency controls does the booking transaction need to prevent double booking?
-83.1|When must the system create the inventory records for seats at a new event?
-88.1-2|What checkout failure motivates introducing a temporary reservation?
-91.2-3|How can a database row lock temporarily exclude other ticket buyers?
+12.1|Which operations should favor availability, and which should favor consistency?|Event browsing can prioritize availability. Booking needs strong consistency so two buyers cannot acquire the same ticket.
+67.1-2|What concurrency controls does the booking transaction need to prevent double booking?|Booking needs a transaction with appropriate isolation and row locking or optimistic concurrency to prevent two buyers from acquiring the same ticket.
+83.1|When must the system create the inventory records for seats at a new event?|Creating an event also creates a ticket record for each seat in the venue.
+88.1-2|What checkout failure motivates introducing a temporary reservation?|A temporary hold prevents another buyer from taking the seat while the first buyer is entering payment details.
+91.2-3|How can a database row lock temporarily exclude other ticket buyers?|A transaction can lock a ticket row with SELECT FOR UPDATE to give one buyer exclusive access while the lock is held.
 95.5-6|Why doesn't configuring a database lock timeout make long checkout transactions a good user experience?
-96.1-2|Which ticket states and extra field let a booking service represent temporary holds?
-102.2|How can a delayed cleanup job keep sellable tickets off the market?
-107.1|When may a reservation attempt treat an already reserved ticket as available?
-111.4|Why is it safe for the cleanup sweep to run late if reads check expiration?
+96.1-2|Which ticket states and extra field let a booking service represent temporary holds?|The ticket row can record whether a seat is available, reserved, or booked, plus the time its reservation expires.
+102.2|How can a delayed cleanup job keep sellable tickets off the market?|If a cleanup job releases expired reservations, a late run can leave a seat unavailable after its hold has expired.
+107.1|When may a reservation attempt treat an already reserved ticket as available?|A seat can be claimed when it is available or when its existing reservation has expired.
+111.4|Why is it safe for the cleanup sweep to run late if reads check expiration?|Checking expiration during reservation makes the seat available on time even if the cleanup job runs late.
 116.1|What should happen to the database row and Redis lock after a successful purchase?
-122.3-4|What if two payments race to book the same ticket after a lock expires?
-143.1-2|Why give venue details and ticket availability different cache lifetimes?
-148.1-2|What consistency problem does an event-page cache introduce?
-154.1-2|How can open seat maps update immediately after another buyer reserves a seat?
-158.2-3|How can Ticketmaster track a waiting shopper's queue position and send updates?
+122.3-4|What if two payments race to book the same ticket after a lock expires?|If payments race after a hold expires, optimistic concurrency allows only one booking to commit. The losing buyer receives a refund.
+143.1-2|Why give venue details and ticket availability different cache lifetimes?|Stable venue details can use a long cache lifetime, while rapidly changing seat availability needs a shorter one.
+148.1-2|What consistency problem does an event-page cache introduce?|An event-page cache can show stale details after the event database changes.
+154.1-2|How can open seat maps update immediately after another buyer reserves a seat?|Server-sent events can push seat reservations and bookings to an open seat map as they happen.
+158.2-3|How can Ticketmaster track a waiting shopper's queue position and send updates?|A Redis sorted set can order waiting shoppers by arrival time. An SSE or WebSocket connection can send each shopper updates.
 161.1-2|What information helps shoppers tolerate a slow-moving queue?
 164.2|Why can a wildcard keyword query become expensive even if the events table is indexed?
-168.1-3|How can the team investigate and reduce work in event search queries?
-171.1|What trade-off limits how many indexes should be added for search?
-172.1-2|How could the events database support full-text search before introducing a separate engine?
+168.1-3|How can the team investigate and reduce work in event search queries?|EXPLAIN exposes how the database runs an event search. Selecting only the needed columns can reduce unnecessary work.
+171.1|What trade-off limits how many indexes should be added for search?|Extra indexes can help some event searches, but their overall database cost limits how many are worth maintaining.
+172.1-2|How could the events database support full-text search before introducing a separate engine?|PostgreSQL can support event text searches with tsvector and a GIN index before a separate search engine is introduced.
 174.1|What maintenance work does a database full-text index add?
 175.2-3|Why is a separate search engine suitable for keyword search under heavy traffic?
 178.1|What new consistency obligation comes with a separate search engine?
-181.1-2|How can repeated searches avoid hitting the search backend?
+181.1-2|How can repeated searches avoid hitting the search backend?|Caching repeated event-search results lets Redis or Memcached serve them without another database or search-engine query.
 186.1-2|What can go wrong if cached search results outlive event updates?
-189.1-2|Why place cached search results at the edge?
+189.1-2|Why place cached search results at the edge?|Caching event-search results at CDN edge locations shortens the distance those results travel to users.
 190.1-2|When a new event is announced, what must happen to relevant edge-cached results?

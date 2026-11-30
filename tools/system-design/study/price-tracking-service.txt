@@ -1,18 +1,18 @@
 33.2|Why let a price-history request specify its granularity?
 55.2|What workload difference suggests separating the history service from the crawler?
-77.2|What are the latency and database costs of periodically scanning for price drops?
-93.2-3|How does a price crawler discover product pages while avoiding cycles?
-95.2-3|Why does a uniform scan of all products miss the update target?
+77.2|What are the latency and database costs of periodically scanning for price drops?|A periodic scan for price changes can make subscribers wait up to two hours while imposing expensive database scans.
+93.2-3|How does a price crawler discover product pages while avoiding cycles?|A frontier queue holds the next product URLs to fetch. A visited set keeps the crawler from cycling through the same pages.
+95.2-3|Why does a uniform scan of all products miss the update target?|At one request per second, visiting 500 million product pages once would take a single crawler more than 15 years.
 100.1|How can product demand determine the polling interval?
-103.1-2|Which products does prioritizing existing user interest tend to miss?
+103.1-2|Which products does prioritizing existing user interest tend to miss?|A crawler that prioritizes existing interest can miss new or trending products that have yet to attract many subscribers.
 106.1-2|How can a browser extension collect prices during ordinary visits?
-110.2|Why can user browsing reduce the need for scheduled crawls?
-116.2-3|What evidence can help verify a price reported by browser extensions?
+110.2|Why can user browsing reduce the need for scheduled crawls?|Browser extension reports capture price observations during real visits, reducing the number of prices the crawler must fetch itself.
+116.2-3|What evidence can help verify a price reported by browser extensions?|Counting distinct users who report the same price gives the service evidence that a reported price change is genuine.
 119.2-3|Why can waiting for consensus delay a legitimate niche-product alert?
-122.1|How can the service show a reported price quickly and still verify it?
+122.1|How can the service show a reported price quickly and still verify it?|The service can publish an extension-reported price immediately and prioritize that product for crawler verification.
 127.2|What external cost does prioritizing verification crawls create?
-136.2+139.1|What triggers notification processing in the event-driven design?
-141.3|Why aggregate old prices into buckets before returning a long-range chart?
+136.2+139.1|What triggers notification processing in the event-driven design?|Publishing an event when the stored price changes lets notifications respond to actual changes without scanning the whole price table.
+141.3|Why aggregate old prices into buckets before returning a long-range chart?|Daily or weekly price buckets give a two-year chart a manageable number of points.
 144.3|Which index supports fetching precomputed chart points by product and time scale?
-146.2-3|Why can historical price charts tolerate a lag in their aggregates?
-148.1+149.2-3|How can time bucketing serve arbitrary price chart ranges without a dedicated precomputation job?
+146.2-3|Why can historical price charts tolerate a lag in their aggregates?|Periodic aggregation can leave historical charts slightly stale, which is often acceptable for long-term price trends.
+148.1+149.2-3|How can time bucketing serve arbitrary price chart ranges without a dedicated precomputation job?|TimescaleDB can calculate price aggregates for a requested time range and granularity on demand, avoiding a separate set of scheduled aggregation jobs.

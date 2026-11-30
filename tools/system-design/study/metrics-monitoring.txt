@@ -1,26 +1,26 @@
-64.2-3|If each ingestion instance sustains 100,000 writes per second, how can ingestion reach five million?
-65.2-3|Why does adding ingestion instances leave the monitoring database overloaded?
+64.2-3|If each ingestion instance sustains 100,000 writes per second, how can ingestion reach five million?|At 100,000 writes per second per ingestion instance, five million writes per second requires 50 such instances for ingestion alone.
+65.2-3|Why does adding ingestion instances leave the monitoring database overloaded?|Fifty ingestion servers can still direct five million writes per second at the same database, moving the bottleneck downstream.
 66.2|How can a message queue decouple ingestion from database writes?
-71.2-3|What delivery behavior must the metrics consumer handle when a worker fails?
+71.2-3|What delivery behavior must the metrics consumer handle when a worker fails?|At-least-once delivery lets another consumer resume metrics processing after failure. The same input may arrive more than once.
 79.2-3|What new operational burden comes with installing collection agents on every server?
 83.1-2|What choice does a monitoring agent face when it cannot drain its backlog?
 91.3-4|What happens to raw relational queries and retention as the metrics history grows?
 93.1-2|Which characteristic of metric writes fits a time-series storage engine?
-102.2-3|Why isn't a specialized time-series store a general-purpose database replacement?
-105.3|How does the alert evaluator determine whether a rule has fired?
-112.3+113.2|What two kinds of alert noise do deduplication and grouping address?
-127.2-3|What work is required to summarize a month of raw samples for a dashboard?
+102.2-3|Why isn't a specialized time-series store a general-purpose database replacement?|A time-series database specializes in metrics and their access patterns, which limits its usefulness for unrelated workloads.
+105.3|How does the alert evaluator determine whether a rule has fired?|The alert evaluator periodically reads each rule and queries the time-series database to determine whether the condition holds.
+112.3+113.2|What two kinds of alert noise do deduplication and grouping address?|Deduplication stops one ongoing incident from paging the operator repeatedly. Grouping combines related alerts into one notification.
+127.2-3|What work is required to summarize a month of raw samples for a dashboard?|A dashboard built from raw metrics must scan the requested samples and compute each time bucket’s aggregate before returning it.
 133.1-2|How does the query engine select among precomputed rollup resolutions?
 136.2-3|Which questions can no longer be answered after raw samples are reduced to averages?
 146.1|When can a dashboard be served entirely from cache?
 150.2|How can periodic evaluation delay notification even when ingestion is immediate?
-151.2-3|How can periodic polling detect alert conditions sooner?
-152.3|Why can even 15-second polling miss the start of an incident by several seconds?
-155.1|What state can Flink keep to evaluate an alert as samples arrive?
+151.2-3|How can periodic polling detect alert conditions sooner?|Evaluating an alert every 15 or 30 seconds shortens the detection delay compared with checking once a minute.
+152.3|Why can even 15-second polling miss the start of an incident by several seconds?|An evaluator polling every 15 seconds can still take nearly a full interval to detect a new threshold breach.
+155.1|What state can Flink keep to evaluate an alert as samples arrive?|Flink can keep a rolling window of samples for each metric series and evaluate an alert as new measurements arrive.
 160.2-3|Why do user-editable alert rules complicate a Flink-based evaluator?
 167.4-5|What happens to alert delivery in a single-instance design during failures?
 174.3-4|How can buffered metrics and alerts continue after a consumer or provider fails?
 175.1-2|Which data can still disappear from a replicated Kafka pipeline?
-178.1|How can a collection agent ride out an ingestion outage?
+178.1|How can a collection agent ride out an ingestion outage?|A collection agent can buffer measurements locally and retry delivery when ingestion or the network recovers.
 186.2-3|What needs to monitor the health of the monitoring system itself?
 194.2-3|Where can the ingestion path enforce a cap on new time series?

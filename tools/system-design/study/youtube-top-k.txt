@@ -1,23 +1,23 @@
-66.2+68.2|How does indexing the view count trade faster rankings for more expensive writes?
-82.1-2|What can the top-K service cache to reduce repeated rankings queries?
-86.2|What does coalescing requests do when a ranking cache entry expires?
-87.2|How does precomputing a ranking change what happens on the read path?
-91.1-2|How can the service keep serving results when its precomputation job fails?
-112.2+113.2|How many candidates must each shard contribute to compute the global top K?
-121.1+122.1|What does hourly aggregation do to the volume and timing of counter writes?
-132.3|How can a monthly ranking query reuse smaller time buckets?
+66.2+68.2|How does indexing the view count trade faster rankings for more expensive writes?|Indexing view counts speeds up ranking queries, but every new count also requires an index update.
+82.1-2|What can the top-K service cache to reduce repeated rankings queries?|The top-K service can cache a ranked list for each time window and reuse it across requests.
+86.2|What does coalescing requests do when a ranking cache entry expires?|Coalescing requests lets one request per server rebuild a missing ranking while other callers wait for that result.
+87.2|How does precomputing a ranking change what happens on the read path?|Precomputing each ranking lets the read path serve it from cache without querying the database.
+91.1-2|How can the service keep serving results when its precomputation job fails?|Keeping the previous ranking in cache for a few hours lets the service return results if a precomputation job fails.
+112.2+113.2|How many candidates must each shard contribute to compute the global top K?|When each video belongs to one shard, the global top K can be found by merging the top K from every shard.
+121.1+122.1|What does hourly aggregation do to the volume and timing of counter writes?|Hourly aggregation combines views for the same video into fewer writes, but concentrates those writes at the end of the batch.
+132.3|How can a monthly ranking query reuse smaller time buckets?|A monthly ranking can sum daily view aggregates instead of processing every individual view again.
 136.2|Which work remains even after view counts are grouped by hour or day?
-138.1|When the supported time windows are fixed, what can the system pre-aggregate?
-145.2-3|Which database durability settings could reduce the cost of regenerable aggregates?
+138.1|When the supported time windows are fixed, what can the system pre-aggregate?|Fixed query windows let the system maintain a separate aggregate for each supported window.
+145.2-3|Which database durability settings could reduce the cost of regenerable aggregates?|For aggregates that can be rebuilt, unlogged tables or less frequent disk flushes can reduce write overhead.
 146.1-2|How could Flink maintain rankings without a separate store for every aggregate?
-174.2|What jobs do the two consumer groups perform for a sliding window?
-187.1|What state must the approximate design retain for each tumbling window?
-188.2-3|How can a view event update an approximate Redis leaderboard?
-190.2-3|What goes wrong if applying a view event and recording progress aren't coordinated?
+174.2|What jobs do the two consumer groups perform for a sliding window?|A sliding-window counter can use one consumer group to increment new views and another to decrement views as they leave the window.
+187.1|What state must the approximate design retain for each tumbling window?|Approximate rankings over tumbling windows need a separate sketch and ranked list for each window.
+188.2-3|How can a view event update an approximate Redis leaderboard?|A view event can increment a count-min sketch, read the video's estimated count, and use that count to update the ranking.
+190.2-3|What goes wrong if applying a view event and recording progress aren't coordinated?|A crash between updating a view-count sketch and updating its sorted ranking can leave them out of sync. Repairing the counts can require replaying Kafka events.
 192.1-2|Where could Flink maintain the sketch and sorted list for an approximate ranking?
-198.2-3|Under what condition can a count-min sketch handle removing expired views?
-205.1-2|How would a time-series database represent per-video view counts?
-208.2|Why might a database that handles individual video histories still struggle with top K?
-212.1+212.3|How can TimescaleDB precompute several time windows and serve ranked queries?
+198.2-3|Under what condition can a count-min sketch handle removing expired views?|A count-min sketch can decrement expired views when every decrement corresponds to a view that was previously counted.
+205.1-2|How would a time-series database represent per-video view counts?|A time-series design can ingest view counts from Kafka and store per-minute values keyed by time and video ID.
+208.2|Why might a database that handles individual video histories still struggle with top K?|A store optimized for one video’s history can still struggle to rank every video across every time series.
+212.1+212.3|How can TimescaleDB precompute several time windows and serve ranked queries?|TimescaleDB continuous aggregates can maintain hourly, daily, and monthly rollups. An index on each rollup’s view count supports a top-K lookup.
 214.1-2|Why would continuous pre-aggregation still need a cache for a strict read SLA?
 215.1-2|How can a real-time OLAP database serve rankings from Kafka view events?

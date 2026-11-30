@@ -1,17 +1,17 @@
 12.3|What does a mapping control when a document has extra fields?
 25.2|When can embedding reviews in a book document be a good choice?
-36.1|How can a writer avoid overwriting a concurrent change?
-39.1|How can a client change a few fields without fetching the whole document?
+36.1|How can a writer avoid overwriting a concurrent change?|A version check on an Elasticsearch update prevents a writer from overwriting a change made after it last read the document.
+39.1|How can a client change a few fields without fetching the whole document?|Elasticsearch’s update endpoint lets a client change selected fields without first fetching the entire document.
 65.2|How does the index narrow a geographic search in two dimensions?
-84.1-2|Why does deep offset pagination get expensive across shards?
-85.3|How does search_after avoid collecting earlier pages?
+84.1-2|Why does deep offset pagination get expensive across shards?|Deep offset pagination makes Elasticsearch retrieve and sort results from earlier pages again, even though the client only needs the next page.
+85.3|How does search_after avoid collecting earlier pages?|With search_after, Elasticsearch retrieves results beyond the last hit’s sort values, avoiding a scan through every earlier result page.
 108.1|What does a point in time add when the index changes between page requests?
 122.2|How many master-eligible nodes actively coordinate the cluster at once?
 126.1|When can an index answer a query without reading its source documents?
-129.1+131.2|How do primary shards and replica shards distribute the index?
+129.1+131.2|How do primary shards and replica shards distribute the index?|Shards split an Elasticsearch index across hosts. Replicas store additional copies of those shards.
 140.1-2|What happens to a deleted document inside an immutable segment?
 142.1|Why are updates more expensive than inserts in Lucene?
-158.1+159.1|How does an inverted index answer a keyword query without scanning the collection?
+158.1+159.1|How does an inverted index answer a keyword query without scanning the collection?|An inverted index maps a term to the documents containing it, so a keyword lookup can skip a full document scan.
 173.2|Why use statistics in the query planner?
-178.1+181.2|What consistency risk appears when Elasticsearch is a secondary store?
+178.1+181.2|What consistency risk appears when Elasticsearch is a secondary store?|When Elasticsearch indexes another database, search results can lag behind writes. Synchronization failures can cause lasting drift.
 186.2|Which index structure serves full-text lookup and which supports sorting and aggregation?

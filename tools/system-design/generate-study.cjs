@@ -44,7 +44,9 @@ if (require.main === module) {
     const answers = new Set();
     for (const line of plan.trim().split('\n')) {
       // Each editor-selected reference is block.sentence[-end], joined with + for multiple excerpts.
-      const [ref, question] = line.split('|');
+      // The excerpt doubles as the swipe statement unless it needs context to stand on its own.
+      const [ref, question, ...statementParts] = line.split('|');
+      const statement = statementParts.length ? statementParts.join('|') : undefined;
       if (!question?.endsWith('?') || questions.has(question)) throw Error(a.slug + ': invalid or duplicate question: ' + line);
       const pieces = ref.split('+').map(part => {
         const m = /^(\d+)\.(\d+)(?:-(\d+))?$/.exec(part);
@@ -57,12 +59,14 @@ if (require.main === module) {
         return { i, text: block.sentences.slice(first - 1, end).join(' ') };
       });
       const answer = pieces.map(p => p.text).join('\n\n');
+      const point = statement ?? answer;
+      if (!point.trim() || point.includes('?')) throw Error(a.slug + ': swipe points must be statements: ' + ref);
       if (answers.has(answer)) throw Error(a.slug + ': duplicate answer: ' + ref);
       questions.add(question);
       answers.add(answer);
       const passages = [...new Set(pieces.map(p => p.i))];
       const section = blocks[pieces[0].i].section.filter(s => s !== a.title && !/^(Approach|Challenges)$/i.test(s));
-      cards.push({ id: ref, question, answer, section: section.at(-1) || a.title, passage: passages[0], ...(passages.length > 1 ? { passages } : {}) });
+      cards.push({ id: ref, question, answer, ...(statement ? { statement } : {}), section: section.at(-1) || a.title, passage: passages[0], ...(passages.length > 1 ? { passages } : {}) });
     }
     const file = path.join(out, a.slug + '.json');
     const result = JSON.stringify({ revision: a.revision, cards }) + '\n';

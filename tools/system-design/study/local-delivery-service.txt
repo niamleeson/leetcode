@@ -1,15 +1,15 @@
-13.1|What concurrent-order outcome must inventory consistency prevent?
-34.1|What two operations must the service expose to cover discovery and checkout?
+13.1|What concurrent-order outcome must inventory consistency prevent?|Strongly consistent ordering prevents two customers from buying the last physical unit.
+34.1|What two operations must the service expose to cover discovery and checkout?|The service needs a location-based availability lookup and an operation to place an order.
 42.1|Why might the catalog and inventory have different storage needs?
-59.2|What must happen when two customers try to buy the same remaining stock?
-61.1-2|What storage flexibility does separating orders and inventory provide?
-64.2|How can two multi-item orders deadlock while acquiring inventory locks?
-66.2-3|How does the single-database design handle competing orders for the final item?
-68.1-2|What independent scaling option disappears if orders and inventory share a database?
-79.2-3|What kind of distance is a coordinate-based search actually estimating?
-82.1-2|Why can the set of distribution centers be kept in memory for travel-time estimates?
-84.1-2|Why is calling the travel-time service for every distribution center wasteful?
-85.2-3|How can a cheap geographic filter reduce calls to the travel-time service?
-93.2-3|How should the availability service handle a cache miss?
-95.1-2|Which write should invalidate cached availability results?
-97.2|Which inventory operations go to the leader, and which can go to replicas?
+59.2|What must happen when two customers try to buy the same remaining stock?|Locking available inventory prevents concurrent orders from claiming the same unit.
+61.1-2|What storage flexibility does separating orders and inventory provide?|Separate stores let the service choose a key-value store for inventory and a relational database for orders.
+64.2|How can two multi-item orders deadlock while acquiring inventory locks?|Two multi-item orders can deadlock if each holds a lock on an item the other still needs.
+66.2-3|How does the single-database design handle competing orders for the final item?|A serializable transaction can check and reserve the last unit atomically so only one competing order succeeds.
+68.1-2|What independent scaling option disappears if orders and inventory share a database?|Keeping inventory and orders in one database couples their scaling and limits the choice of storage engine for each.
+79.2-3|What kind of distance is a coordinate-based search actually estimating?|A geographic radius measures straight-line distance. Even the Haversine formula, which accounts for Earth’s curvature, does not measure driving time.
+82.1-2|Why can the set of distribution centers be kept in memory for travel-time estimates?|Distribution centers change location infrequently, so the service can keep their coordinates in memory and refresh them periodically.
+84.1-2|Why is calling the travel-time service for every distribution center wasteful?|Estimating travel time to every distribution center wastes calls on locations too far away to deliver within the time limit.
+85.2-3|How can a cheap geographic filter reduce calls to the travel-time service?|A radius filter can discard distant distribution centers before the service requests more expensive travel-time estimates.
+93.2-3|How should the availability service handle a cache miss?|On an availability cache miss, the service looks up inventory in the database and caches the result.
+95.1-2|Which write should invalidate cached availability results?|Updating inventory must invalidate affected availability entries, or shoppers may see stock that has already been sold.
+97.2|Which inventory operations go to the leader, and which can go to replicas?|Orders go to the PostgreSQL leader for strong consistency. Availability lookups can use read replicas.

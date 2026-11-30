@@ -1,14 +1,14 @@
-48.3+53.2|What goes wrong when each keystroke replaces the entire stored document?
-59.1|Why can applying a bare edit at the same numeric position give different results on two clients?
-63.1-2|How can a server apply an edit whose position was based on an older document?
+48.3+53.2|What goes wrong when each keystroke replaces the entire stored document?|Sending the whole document on every keystroke wastes bandwidth and lets the last write overwrite concurrent edits.
+59.1|Why can applying a bare edit at the same numeric position give different results on two clients?|An edit’s position is relative to the document version the author saw. Concurrent edits can change what that position means.
+63.1-2|How can a server apply an edit whose position was based on an older document?|Operational transformation adjusts an edit to account for intervening operations before applying it to the document.
 65.1-2|Why does the OT design use a central ordering service?
-83.1|How can concurrent character insertions converge even when they arrive in different orders?
-90.2-3|Why can the stored size of a CRDT document keep growing after text is deleted?
+83.1|How can concurrent character insertions converge even when they arrive in different orders?|A CRDT’s character positions give concurrent edits a common ordering even when replicas receive them in different orders.
+90.2-3|Why can the stored size of a CRDT document keep growing after text is deleted?|A CRDT can retain tombstones for deleted text, so the stored document may grow even when users remove characters.
 108.1|What convergence property does the design need from operational transformation?
-110.4+111.2|Why can a collaborator’s cursor position be stored and distributed differently from document edits?
+110.4+111.2|Why can a collaborator’s cursor position be stored and distributed differently from document edits?|Cursor positions are transient. The document service can hold them in memory and broadcast changes to collaborators.
 115.2|When several servers accept connections, what must be true for collaborators to exchange edits?
-127.1+129.2|What does consistent hashing limit during a rebalance, and what still needs to move?
-146.1-2|Why must an offline document snapshot coordinate with later operations?
-156.2|What database load does a background compactor introduce?
+127.1+129.2|What does consistent hashing limit during a rebalance, and what still needs to move?|Consistent hashing reduces how many sessions move when servers change. Affected users still need to reconnect and their document state must be available on the new host.
+146.1-2|Why must an offline document snapshot coordinate with later operations?|An offline compactor must coordinate its snapshot with edits to the live document, because compaction changes the basis for later operations.
+156.2|What database load does a background compactor introduce?|An offline document compactor can still generate substantial reads and writes against the same storage used by active documents.
 157.2-3|How does a document server’s exclusive ownership simplify compaction?
 163.1-2|What risk does running compaction on the active document server introduce?

@@ -1,14 +1,14 @@
-5.4+7.2|Why does scaling a running click counter require more than adding a consumer?
+5.4+7.2|Why does scaling a running click counter require more than adding a consumer?|A running click count depends on earlier events. Adding stream-processing workers requires distributing that accumulated state as well as new messages.
 34.1|How are sources, operators, sinks and streams related in a Flink job?
-51.1|What determines which records share a keyed tumbling window?
+51.1|What determines which records share a keyed tumbling window?|A keyed five-minute tumbling window groups records that share a key and fall in the same five-minute interval.
 73.2|Why register operator state with the Flink framework?
-79.2+80.1|What does an event-time watermark communicate to a window operator?
+79.2+80.1|What does an event-time watermark communicate to a window operator?|An event-time watermark signals how far a stream has progressed and helps Flink decide when to evaluate a window.
 86.2|How can a pipeline account for data that arrives later than its normal tolerance?
-94.2+96.2|How do keys and allowed lateness affect window processing?
-112.2|Why send one fraud-alert stream to two sinks?
+94.2+96.2|How do keys and allowed lateness affect window processing?|Flink maintains windows independently per key. Allowed lateness gives a closed window a grace period for late events.
+112.2|Why send one fraud-alert stream to two sinks?|One fraud-alert stream can feed Kafka for downstream actions and a search index for investigating alerts.
 118.3|How can job coordination survive the loss of the active Job Manager?
 140.2|When might a job accept a slower state backend?
 143.1-2|How does the Job Manager mark a consistent boundary for a checkpoint?
-149.1-2+150.1-2|What state and source position need to be restored together after a failure?
+149.1-2+150.1-2|What state and source position need to be restored together after a failure?|Recovery restores each operator’s state and rewinds its input source to the matching checkpoint position.
 154.1-2|Where does Flink’s internal exactly-once guarantee stop?
 157.2|When is an ordinary Kafka consumer enough for the job?

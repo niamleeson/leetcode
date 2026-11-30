@@ -1,24 +1,24 @@
-47.1+48.1|How can a cache prevent a read from returning an expired value?
-60.2+63.1+64.1|How does an LRU cache combine fast lookups with tracking recency?
-98.1|What kind of cache consistency requirement would justify synchronous replication?
+47.1+48.1|How can a cache prevent a read from returning an expired value?|The cache stores an expiration timestamp with every value and checks it on reads before serving the entry.
+60.2+63.1+64.1|How does an LRU cache combine fast lookups with tracking recency?|A hash table finds an LRU entry by key. A doubly linked list tracks access order so reads and updates take constant time.
+98.1|What kind of cache consistency requirement would justify synchronous replication?|Synchronous cache replication is useful when reads must reflect acknowledged writes across replicas.
 100.2-3|Why does waiting for all replicas affect both write latency and availability?
-102.1-2|When is a write acknowledged with asynchronous replication?
-105.3-4|How does a single primary simplify the order of replicated updates?
+102.1-2|When is a write acknowledged with asynchronous replication?|Asynchronous replication acknowledges a cache write after the primary applies it. Replicas receive the change later.
+105.3-4|How does a single primary simplify the order of replicated updates?|Sending all writes through one primary gives replicas one ordering of updates to follow.
 106.1-2|How do peers accept writes and propagate cache changes without a primary?
-109.2-3|What coordination work comes with accepting writes on several peers?
-120.2|How does the per-node memory budget translate into a storage-only node estimate?
-128.2|Why choose consistent hashing when the cluster may gain or lose nodes?
+109.2-3|What coordination work comes with accepting writes on several peers?|In peer-to-peer replication, each cache node maintains connections to peers and must handle conflicting updates.
+120.2|How does the per-node memory budget translate into a storage-only node estimate?|With 24 GB of usable memory per node, storing 1,024 GB of cached data requires about 43 nodes for storage alone.
+128.2|Why choose consistent hashing when the cluster may gain or lose nodes?|Consistent hashing limits the keys that must move when cache nodes join or leave the cluster.
 136.3|Why can a shard still overload even when keys are evenly distributed?
-143.1-2|Why is upgrading every cache node inefficient for a few hot keys?
-144.2-3|How would a dedicated hot-key tier handle a newly popular key?
+143.1-2|Why is upgrading every cache node inefficient for a few hot keys?|Upgrading every cache node spends capacity on cold shards while the traffic is concentrated on a few hot keys.
+144.2-3|How would a dedicated hot-key tier handle a newly popular key?|Monitoring can identify a hot key and promote it to a separate cache tier sized for heavy traffic.
 146.1-2|What operational work does a separate hot-key cache introduce?
-147.2-3|How can a cache spread hot reads over replicas?
-148.3-4|What does the team need to manage when it adds read replicas?
-149.1-2|How do selective hot-key copies differ from copying a whole node?
+147.2-3|How can a cache spread hot reads over replicas?|Replicating cached data on multiple nodes lets them share read traffic for the same entries.
+148.3-4|What does the team need to manage when it adds read replicas?|Adding cache replicas also adds copies to monitor, synchronize, and manage during failover.
+149.1-2|How do selective hot-key copies differ from copying a whole node?|Copying only the busiest keys can distribute hot reads without replicating an entire cache node.
 164.3-4|What consistency trade-off appears when a replicated hot value changes?
-169.2-3|How could batching combine many rapid writes to the same counter?
+169.2-3|How could batching combine many rapid writes to the same counter?|Batching increments over a short interval lets a hot counter receive one combined write for many updates.
 170.2-3|How does a longer write-batching interval affect freshness?
-172.1-2|How can suffixed keys spread writes to a hot counter?
-174.4-5|What trade-off guides the number of pieces for a sharded counter?
+172.1-2|How can suffixed keys spread writes to a hot counter?|Adding suffixes to a counter key can spread its writes across several shards.
+174.4-5|What trade-off guides the number of pieces for a sharded counter?|More counter shards spread writes more evenly, but reads must combine more pieces. Operations that need strict ordering are harder to split.
 177.2|How does batching reduce client-to-cache latency?
-179.3|How can a client avoid setting up a new connection on every cache operation?
+179.3|How can a client avoid setting up a new connection on every cache operation?|Persistent connection pools let clients reuse existing TCP connections for cache requests.

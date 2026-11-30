@@ -1,21 +1,21 @@
-39.2|What data can the problem-list endpoint omit that the problem-detail endpoint needs?
+39.2|What data can the problem-list endpoint omit that the problem-detail endpoint needs?|The problem list can return IDs, titles, difficulties, and tags. The detail page can fetch the full statement and code stub for a selected problem.
 54.3|Why does the article consider nesting test cases in a problem document?
 63.1-2|Why should submissions be isolated from the process serving the API?
-66.1-2|How can a virtual machine isolate a submitted program?
-67.1-2|Why is a new VM expensive for each execution?
+66.1-2|How can a virtual machine isolate a submitted program?|Running a submission inside a VM gives it an execution environment isolated from the API server.
+67.1-2|Why is a new VM expensive for each execution?|Starting a VM per submission costs memory and startup time.
 71.3|How do containers and VMs compare for running many submissions?
 73.1-2|What shared resource makes container configuration matter for isolation?
-75.3|What makes managed serverless execution attractive for unpredictable submission loads?
-77.1-2|Which serverless limits affect a code execution service?
-94.2|How does the client keep the contest leaderboard fresh with polling?
+75.3|What makes managed serverless execution attractive for unpredictable submission loads?|Managed serverless functions can scale with submission demand without requiring the team to size a worker pool.
+77.1-2|Which serverless limits affect a code execution service?|Cold starts add latency to serverless code execution, and resource limits constrain long-running or resource-intensive submissions.
+94.2|How does the client keep the contest leaderboard fresh with polling?|A contest client can refresh the leaderboard by polling about every five seconds.
 114.3-4|What database work does a leaderboard poll trigger in the simplest design?
-115.1-2|Why does leaderboard polling get costly during a contest?
+115.1-2|Why does leaderboard polling get costly during a contest?|Frequent contest leaderboard polls make the database repeat ranking queries for many clients, increasing load and latency.
 117.1-2|How can a periodically refreshed leaderboard reduce database work?
-118.1-2|What bounds the freshness of a periodically cached leaderboard?
+118.1-2|What bounds the freshness of a periodically cached leaderboard?|With a leaderboard cache refreshed every 30 seconds, polling more often can still return the same snapshot.
 120.1-2|What Redis structure keeps contestants ordered by score?
-132.1-2|Why is permanently sizing one host for peak contest submissions wasteful?
-133.1-2|How can execution capacity scale separately by language?
+132.1-2|Why is permanently sizing one host for peak contest submissions wasteful?|Sizing a single execution host for peak contest demand leaves expensive capacity idle between contests.
+133.1-2|How can execution capacity scale separately by language?|Separate container pools let the service add execution capacity for the programming language receiving more submissions.
 134.2-3|What can overscaling language-specific pools cost?
-135.1-2|How can a queue absorb a burst of submissions?
-143.1-2|What advantage can a submission queue offer even at moderate traffic?
-153.1|How can several language-specific test harnesses run the same tree or list test case?
+135.1-2|How can a queue absorb a burst of submissions?|A queue between the API and execution containers buffers a burst of submissions until workers can run them.
+143.1-2|What advantage can a submission queue offer even at moderate traffic?|A submission queue also allows a job to be retried if its execution container crashes.
+153.1|How can several language-specific test harnesses run the same tree or list test case?|A common serialization format lets each language’s test harness decode the same input structures and check the resulting output.

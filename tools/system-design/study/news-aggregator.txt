@@ -1,34 +1,34 @@
 9.1|Why does the news feed favor availability over strong consistency?
 74.2|Where is the full story served when a reader selects a feed entry?
-80.2|How does offset pagination behave when new stories arrive between page requests?
-84.1|Which index keeps a timestamp-based news cursor efficient?
-85.1-2|What ambiguity appears if a page ends on a timestamp shared by several articles?
-88.3|What composite index supports a stable tie-breaker during feed pagination?
-90.3|What extra query complexity comes with a composite cursor?
-92.2-3|Which IDs can function as a time-ordered cursor?
-104.1-2|How does a TTL trade freshness for less database traffic on a regional feed?
-107.1-2|Why can the feed still be slow on a cache miss?
-112.1-2|Without a TTL, how can a continuously updated regional feed stay bounded?
-114.1-2|What operational costs come with keeping feeds fresh using change data capture?
-125.1|Which HTTP validators can prevent processing an unchanged RSS feed?
+80.2|How does offset pagination behave when new stories arrive between page requests?|Inserting stories between offset-based page requests can shift page boundaries and make readers see duplicates or miss stories.
+84.1|Which index keeps a timestamp-based news cursor efficient?|An index on publication time makes it efficient to load stories older than a timestamp cursor.
+85.1-2|What ambiguity appears if a page ends on a timestamp shared by several articles?|A timestamp alone cannot distinguish stories published at the same instant, so a page boundary can skip stories or repeat them.
+88.3|What composite index supports a stable tie-breaker during feed pagination?|A composite index on publication time and article ID makes ties distinguishable during feed pagination.
+90.3|What extra query complexity comes with a composite cursor?|A cursor combining publication time and article ID requires comparing both values when fetching the next page.
+92.2-3|Which IDs can function as a time-ordered cursor?|Time-ordered identifiers such as ULIDs can serve as pagination cursors, as can increasing IDs when they reflect the intended order.
+104.1-2|How does a TTL trade freshness for less database traffic on a regional feed?|A 30-minute cache lifetime reduces database work on regional news feeds at the cost of serving older results between refreshes.
+107.1-2|Why can the feed still be slow on a cache miss?|Even a high cache hit rate leaves some readers waiting for an expensive feed query on a miss.
+112.1-2|Without a TTL, how can a continuously updated regional feed stay bounded?|A continuously updated regional feed can cap its cache at the most recent 1,000 to 2,000 articles.
+114.1-2|What operational costs come with keeping feeds fresh using change data capture?|Using change data capture to refresh feeds improves freshness but adds infrastructure and more steps to the feed generation pipeline.
+125.1|Which HTTP validators can prevent processing an unchanged RSS feed?|RSS workers can use Last-Modified and ETag headers to avoid reprocessing an unchanged feed.
 126.2-3|What is the cost of polling thousands of publishers more frequently?
 133.1|How should the scraper prioritize publishers?
-136.1-2|When does the design fall back to scraping instead of RSS?
-139.3|Why authenticate incoming publisher webhooks?
-147.2|Why keep a local copy of publisher images?
-149.1-2|Where would the database-blob design keep news thumbnails?
-151.2-3|Why can thumbnail bytes make databases and backups expensive?
-153.1-2|What does the database keep when thumbnail files move to S3?
+136.1-2|When does the design fall back to scraping instead of RSS?|Scraping provides a fallback for publishers that offer no RSS feed.
+139.3|Why authenticate incoming publisher webhooks?|Shared secrets or API keys let the aggregator authenticate publisher webhooks before accepting updates.
+147.2|Why keep a local copy of publisher images?|Keeping copies of publisher images protects the feed from slow image servers, changed URLs, and removed files.
+149.1-2|Where would the database-blob design keep news thumbnails?|Storing thumbnails as database blobs keeps image bytes alongside article metadata.
+151.2-3|Why can thumbnail bytes make databases and backups expensive?|Storing thumbnails in the database makes backups larger and can consume memory that queries need.
+153.1-2|What does the database keep when thumbnail files move to S3?|Storing thumbnail bytes in S3 lets the article database keep just their URLs.
 156.1-2|Why is serving all news thumbnails straight from S3 costly for a global audience?
 157.1|How can the service move thumbnail delivery closer to readers?
 161.2|How can CDN caching reduce storage-origin costs for thumbnail traffic?
-178.3|Why can the regional architecture avoid further data sharding within each region?
+178.3|Why can the regional architecture avoid further data sharding within each region?|At roughly 2,000 recent stories per region, one regional primary can fit its dataset without further sharding.
 192.5|Which index supports filtering recent stories by region and category?
-193.3|Why might the indexed category query still saturate the database?
-195.2|How can Redis avoid filtering an entire regional feed on each category request?
+193.3|Why might the indexed category query still saturate the database?|Even indexed category queries compete for database resources when many readers request feeds concurrently.
+195.2|How can Redis avoid filtering an entire regional feed on each category request?|A separate Redis sorted set for each region and category can serve a sports feed without filtering every story in the region.
 199.1-2|What must change when an article belongs to several precomputed category feeds?
 205.3|When can a regional cache answer a category request without a dedicated feed?
-211.2|Which user signals can the service use for recommendation scores?
+211.2|Which user signals can the service use for recommendation scores?|Reading history, preferred topics, and other behavior give the recommendation service signals for scoring articles.
 213.1-2|What prevents ranking all articles separately on every feed request?
 216.1-2|How can the system treat active and infrequent readers differently when precomputing feeds?
 217.3|What freshness problem arises when an individual user's interests change?

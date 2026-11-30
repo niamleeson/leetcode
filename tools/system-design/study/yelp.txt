@@ -1,20 +1,20 @@
-62.2|Which two considerations guide the decision to split the business and review services?
+62.2|Which two considerations guide the decision to split the business and review services?|Service boundaries depend on how closely related the operations are and whether their read and write workloads need to scale independently.
 70.4|How do review writes compare with traffic to business listings?
-80.2|What failure should isolating reviews keep away from search?
-86.1|How could Yelp calculate a business's current average without storing a running average?
-94.1|How does joining and averaging reviews on every search affect other readers?
-96.1-2|How could Yelp move average-rating computation off the search path?
+80.2|What failure should isolating reviews keep away from search?|Isolating reviews lets customers keep searching and viewing businesses during a review database outage.
+86.1|How could Yelp calculate a business's current average without storing a running average?|Joining businesses to reviews and averaging the matching ratings computes a fresh score at query time.
+94.1|How does joining and averaging reviews on every search affect other readers?|Calculating average ratings on every search can slow other database reads.
+96.1-2|How could Yelp move average-rating computation off the search path?|A scheduled job can compute and store average business ratings ahead of search requests.
 99.3-4|Why might someone see an unchanged average right after leaving a review?
-101.1-2|Which extra field lets Yelp update its average rating after one review?
-114.1-2|How should a reviewer’s write proceed when a concurrent review changed the count?
-120.1|How would an application-level uniqueness check decide whether to accept a review?
+101.1-2|Which extra field lets Yelp update its average rating after one review?|Storing the review count alongside the average lets one new rating update the average without rereading the earlier reviews.
+114.1-2|How should a reviewer’s write proceed when a concurrent review changed the count?|If a concurrent review changes the count, an optimistic update fails. The writer rereads the count and recalculates the average before retrying.
+120.1|How would an application-level uniqueness check decide whether to accept a review?|An application-level check looks for an existing review by the same user for the same business before accepting a new one.
 124.2|Why can a check-before-insert still let one user review a business twice?
-125.2|Which two fields together enforce at most one review per user per business?
-127.1-2|What should the API do when the unique review constraint rejects an insert?
-130.1|Why is an ordinary latitude and longitude lookup a problem as listings grow?
-132.1-2|What might a conventional latitude-and-longitude index help a bounding-box search do?
+125.2|Which two fields together enforce at most one review per user per business?|A unique constraint on the user ID and business ID allows each user to review a business only once.
+127.1-2|What should the API do when the unique review constraint rejects an insert?|When the database rejects a duplicate review, the API can report that conflict to the client.
+130.1|Why is an ordinary latitude and longitude lookup a problem as listings grow?|Looking up nearby businesses by latitude and longitude becomes expensive as the dataset grows without a suitable index.
+132.1-2|What might a conventional latitude-and-longitude index help a bounding-box search do?|A B-tree on latitude and longitude is one way to narrow a search to a bounding box.
 139.1-2|Which types of index target multidimensional location queries?
 146.1-2|What combination of Yelp search features can a single search engine support?
-150.3-4|Why keep primary business records outside the search index?
-159.1|How can PostgreSQL support both nearby and text searches without a separate search service?
-185.1|When can the system compute which named areas contain a business?
+150.3-4|Why keep primary business records outside the search index?|Elasticsearch serves searches and aggregations. Keeping the primary business records elsewhere avoids relying on the search cluster alone for durable storage.
+159.1|How can PostgreSQL support both nearby and text searches without a separate search service?|PostgreSQL extensions can index coordinates for nearby searches and index business names and descriptions for text searches in the same database.
+185.1|When can the system compute which named areas contain a business?|Storing a business’s location identifiers at creation time avoids repeating the same geographic containment checks on every search.

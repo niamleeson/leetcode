@@ -1,19 +1,19 @@
-64.1-2|Why does keyword search without an index get slower as the post collection grows?
+64.1-2|Why does keyword search without an index get slower as the post collection grows?|A keyword search without an index must examine every post for the term, so the work grows with the post collection.
 68.1-2|What does an inverted-index lookup return for a keyword?
-72.1-2|How does the number of keywords in a post affect the write path?
-78.5|How can the search service order a small result set by recency on demand?
-80.4|Why shouldn't the service sort millions of matches before returning a page?
+72.1-2|How does the number of keywords in a post affect the write path?|Indexing a post requires updates under each of its keywords. A single post can produce many index writes.
+78.5|How can the search service order a small result set by recency on demand?|The search service can fetch timestamps for matching posts and sort a small result set by recency at request time.
+80.4|Why shouldn't the service sort millions of matches before returning a page?|Sorting millions of matching posts on every search adds latency before the first page can be returned.
 83.2|How can a per-keyword index return pre-ranked matches?
 87.2-3|How can one new like cause writes to several ranking indexes?
-92.1|What indexing delay can the post ingestion pipeline tolerate?
-95.1-2|Which searches are good candidates for a result cache?
+92.1|What indexing delay can the post ingestion pipeline tolerate?|A one-minute freshness allowance gives the ingestion pipeline up to a minute to make a new post searchable.
+95.1-2|Which searches are good candidates for a result cache?|A distributed result cache can serve repeated searches without querying the keyword index again.
 98.1-2|What does edge caching add to an in-service search cache?
-105.1|Why must the service still inspect a post after intersecting the words “Taylor” and “Swift”?
+105.1|Why must the service still inspect a post after intersecting the words “Taylor” and “Swift”?|Intersecting the postings for two words finds documents containing both. Checking their text distinguishes the phrase “Taylor Swift” from two separate mentions.
 108.1|When can intersecting two keyword postings lists be expensive but yield few phrase matches?
 118.2|How does a bigram entry change the lookup for a two-word phrase?
-120.1-2|How can the index limit the storage cost of supporting phrase matches?
+120.1-2|How can the index limit the storage cost of supporting phrase matches?|Indexing only likely bigrams reduces index size while letting other phrase queries fall back to intersecting and checking the individual terms.
 125.2|How can ingestion workers share the stream of newly created posts?
-130.2-3|How can the ingestion path collapse several likes on the same post into one update?
+130.2-3|How can the ingestion path collapse several likes on the same post into one update?|Batching likes for the same post lets the index apply one combined change per interval.
 133.2-3|When does a short batching window do little to reduce like writes?
-134.1-2|How can like-count milestones reduce updates to the search index?
-143.2+144.4|How does the design trade search latency for lower storage costs on rarely used keywords?
+134.1-2|How can like-count milestones reduce updates to the search index?|Updating the search index at like-count milestones reduces write traffic while making its ranking score approximate.
+143.2+144.4|How does the design trade search latency for lower storage costs on rarely used keywords?|Rarely searched keywords can move to cheaper blob storage. A search for one of those terms then pays extra lookup latency.

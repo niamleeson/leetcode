@@ -1,16 +1,16 @@
 23.2|What access pattern does a sort key enable within a partition?
-26.1-2|Which keys would let a chat client efficiently retrieve a specific conversation’s messages?
+26.1-2|Which keys would let a chat client efficiently retrieve a specific conversation’s messages?|A chat table can use chat ID as its partition key and message ID as its sort key to retrieve messages for one conversation.
 36.1|How do hash-based routing and the sort-key tree cooperate on a composite-key query?
-40.1-2+42.1-2|How do local and global secondary indexes differ in which keys they can change?
-72.2+73.2|Why is a key-based query usually cheaper than a table scan?
+40.1-2+42.1-2|How do local and global secondary indexes differ in which keys they can change?|A local secondary index keeps the table’s partition key and changes its sort key. A global secondary index can use a different partition key.
+72.2+73.2|Why is a key-based query usually cheaper than a table scan?|A DynamoDB scan examines every item in the table or index. A key-based query reads the items matching its key condition.
 85.2|Does selecting only a subset of attributes reduce DynamoDB’s underlying read work?
-90.1+91.1|How does the choice of read consistency change what a caller may observe?
+90.1+91.1|How does the choice of read consistency change what a caller may observe?|DynamoDB reads are eventually consistent by default. A strongly consistent read reflects successful writes completed before the read.
 93.2|Can an access pattern that requires the latest write rely on a global secondary index?
 105.1-2|What triggers a DynamoDB partition split?
-109.2|Which failure boundary does in-region replication address?
+109.2|Which failure boundary does in-region replication address?|DynamoDB replicates data across availability zones so a single-zone failure need not make the table unavailable.
 111.4|How can an eventually consistent read trade freshness for latency?
-114.1|How can an application reach DynamoDB privately from its VPC?
+114.1|How can an application reach DynamoDB privately from its VPC?|A VPC endpoint provides a private network path from the application’s VPC to DynamoDB.
 117.2-3|What kind of demand favors on-demand capacity over provisioned capacity?
 119.2|What write rate does one write capacity unit cover?
 126.4|What does DAX do with a strongly consistent read?
-129.1+131.1|How can a table change drive search indexing or downstream application work?
+129.1+131.1|How can a table change drive search indexing or downstream application work?|DynamoDB Streams can drive search index updates or invoke Lambda functions in response to table changes.

@@ -1,25 +1,25 @@
-24.2-4|Why does redirect traffic deserve more attention than link creation?
+24.2-4|Why does redirect traffic deserve more attention than link creation?|A short link might be opened 1,000 times for every link created. Redirect lookups carry most of the traffic.
 42.1|Which optional choices must the create-link API support?
-55.2-4|What do we give up if we always return the same code for an identical long URL?
+55.2-4|What do we give up if we always return the same code for an identical long URL?|Reusing one code for identical long URLs saves storage. Issuing separate codes lets users choose different aliases and track their links independently.
 58.1-2|How can user-chosen aliases coexist with generated codes without a future collision?
 66.1-2|What should the redirect service do with a valid code versus an expired one?
 70.1-2|How can a permanent redirect cause later visits to bypass the shortener?
-77.1+78.1|Why choose a temporary redirect for a link that can change or expire?
-88.2|Why is taking the first several characters of the original URL unsafe?
-91.2-4|What property of pure hashing helps deduplication and complicates issuing distinct links for one URL?
-92.1-2|How does the length of a truncated Base62 hash affect its code space?
+77.1+78.1|Why choose a temporary redirect for a link that can change or expire?|A 302 temporary redirect keeps the shortener in control when a link’s destination changes or the link expires.
+88.2|Why is taking the first several characters of the original URL unsafe?|Using the first few characters of a URL as its short code makes any two URLs with the same prefix collide.
+91.2-4|What property of pure hashing helps deduplication and complicates issuing distinct links for one URL?|A pure hash always maps the same URL to the same code. That helps deduplication but makes it hard to issue independent codes for the same destination.
+92.1-2|How does the length of a truncated Base62 hash affect its code space?|Eight Base62 characters give a shortener 62⁸ possible codes, about 218 trillion. Keeping fewer characters shrinks that space.
 97.2-3|How does the risk of the next code colliding change as more codes are issued?
 98.1-3|What are the costs of lengthening codes or resolving collisions during insertion?
 100.1-2|How can a counter provide distinct codes while keeping their representation short?
-105.1-3|What information can sequential codes reveal, and how could the design obscure it?
-122.1|Why might indexing alone still leave the database overloaded?
-123.3-5|How does the redirect path differ on a cache hit and a cache miss?
-133.2-4|What happens when cached links change, the cache is cold, or memory runs short?
-135.1|What work can an edge node save on a popular short link?
+105.1-3|What information can sequential codes reveal, and how could the design obscure it?|Sequential short codes are predictable. A reversible transformation can obscure the sequence while preserving uniqueness.
+122.1|Why might indexing alone still leave the database overloaded?|An index speeds up each redirect lookup, but a single database can still be overwhelmed by the number of lookups.
+123.3-5|How does the redirect path differ on a cache hit and a cache miss?|A cache hit supplies the destination URL immediately. On a miss, the redirect service reads the database and caches the result.
+133.2-4|What happens when cached links change, the cache is cold, or memory runs short?|A redirect cache needs time to warm up, a way to remove outdated links, and an eviction policy for when memory fills.
+135.1|What work can an edge node save on a popular short link?|A CDN can serve a popular redirect near the user and spare the origin server a request.
 136.2|Why is changing a link harder once its redirect is cached across a CDN?
-140.3+141.1-2|At the article's estimated row size, does one billion mappings force storage sharding?
-151.1-3|How does separating redirects from link creation help the system scale?
+140.3+141.1-2|At the article's estimated row size, does one billion mappings force storage sharding?|At 500 bytes per mapping, one billion short links take about 500 GB. The data can fit on a modern SSD.
+151.1-3|How does separating redirects from link creation help the system scale?|Separating redirects from link creation lets the much busier redirect service scale independently.
 154.2-3|Why can independent write servers no longer rely on their own local counters?
-158.1+159.1+160.1|How can writers reserve distinct counter values without contacting Redis for every link?
+158.1+159.1+160.1|How can writers reserve distinct counter values without contacting Redis for every link?|Redis can atomically reserve 1,000 counter values for a writer. The writer then issues 1,000 distinct short codes without another counter request.
 163.1|Which Redis deployment choices does the article suggest for counter availability?
-164.1|How can separate regions issue codes without coordinating on every write?
+164.1|How can separate regions issue codes without coordinating on every write?|Assigning each region its own non-overlapping counter range lets regions issue globally unique codes without coordinating each write.

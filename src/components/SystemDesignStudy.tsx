@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 type Mode = 'flashcards' | 'swipe';
-type Card = { id: string; question: string; answer: string; section: string; passage: number; passages?: number[] };
+type Card = { id: string; question: string; answer: string; statement?: string; section: string; passage: number; passages?: number[] };
 type Deck = { revision: string; cards: Card[] };
 type StudyProps = { slug: string; title: string; mode: Mode };
 type SessionProps = { slug: string; deck: Deck; storageKey: string };
@@ -25,18 +25,15 @@ function save(key: string, value: unknown) {
   catch { /* Continue the session in memory if browser storage is unavailable. */ }
 }
 
-function Answer({ card, slug, linkTabIndex }: { card: Card; slug: string; linkTabIndex?: number }) {
+function SourceLinks({ card, slug, linkTabIndex }: { card: Card; slug: string; linkTabIndex?: number }) {
   const passages = card.passages ?? [card.passage];
-  return <div className="space-y-4">
-    <p className="whitespace-pre-line break-words text-base leading-relaxed text-gray-200 light:text-gray-800">{card.answer}</p>
-    <div className="flex flex-wrap items-center gap-x-4">
-      {passages.map((passage, i) => <Link key={passage} tabIndex={linkTabIndex}
-        to={`/system-design/${slug}?view=full&passage=${passage}`}
-        aria-label={i ? `Read source passage ${i + 1}` : undefined}
-        className="inline-block py-1 text-sm font-medium text-blue-400 underline decoration-blue-400/50 underline-offset-4 hover:decoration-current light:text-blue-700">
-        {i ? `Passage ${i + 1}` : 'Read source passage'}
-      </Link>)}
-    </div>
+  return <div className="flex flex-wrap items-center gap-x-4">
+    {passages.map((passage, i) => <Link key={passage} tabIndex={linkTabIndex}
+      to={`/system-design/${slug}?view=full&passage=${passage}`}
+      aria-label={i ? `Read source passage ${i + 1}` : undefined}
+      className="inline-block py-1 text-sm font-medium text-blue-400 underline decoration-blue-400/50 underline-offset-4 hover:decoration-current light:text-blue-700">
+      {i ? `Passage ${i + 1}` : 'Read source passage'}
+    </Link>)}
   </div>;
 }
 
@@ -97,7 +94,10 @@ function Flashcards({ slug, deck, storageKey }: SessionProps) {
   return <section aria-label="Flashcards" className={panel + ' flex min-h-72 flex-col gap-5 p-5 sm:p-8'}>
     <p role="status" className={muted}>{review.queue.length} to review · {review.ids.length} cards</p>
     <h3 tabIndex={-1} ref={question} className={heading}>{card.question}</h3>
-    {review.revealed && <div ref={answer} tabIndex={-1} role="group" aria-label="Answer"><Answer slug={slug} card={card} /></div>}
+    {review.revealed && <div ref={answer} tabIndex={-1} role="group" aria-label="Answer" className="space-y-4">
+      <p className="whitespace-pre-line break-words text-base leading-relaxed text-gray-200 light:text-gray-800">{card.answer}</p>
+      <SourceLinks slug={slug} card={card} />
+    </div>}
     <div className="mt-auto flex gap-3 pt-3">
       {review.revealed ? <>
         <button type="button" className={secondary} onClick={() => grade(true)}>Again</button>
@@ -174,8 +174,8 @@ function SwipeReview({ slug, deck, storageKey }: SessionProps) {
       className="relative mt-3 min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto overscroll-y-contain outline-offset-[-2px] focus-visible:outline-blue-400 sm:h-[clamp(14rem,50svh,30rem)] sm:flex-none">
       {deck.cards.map((card, i) => <article key={card.id} ref={element => { pages.current[i] = element; }}
         aria-label={`Point ${i + 1}`} className="min-h-full snap-start snap-always space-y-4 px-5 py-3 sm:px-8">
-        <h3 className={heading}>{card.question}</h3>
-        <Answer slug={slug} card={card} linkTabIndex={i === index ? 0 : -1} />
+        <p className="whitespace-pre-line break-words text-xl leading-relaxed text-white sm:text-2xl light:text-gray-900">{card.statement ?? card.answer}</p>
+        <SourceLinks slug={slug} card={card} linkTabIndex={i === index ? 0 : -1} />
       </article>)}
     </div>
     <div className="flex shrink-0 gap-3 border-t border-gray-800 p-4 sm:px-8 light:border-gray-200">

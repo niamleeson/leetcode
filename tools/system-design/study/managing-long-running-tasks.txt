@@ -1,15 +1,15 @@
 6.6|How can a slow synchronous operation generate duplicate work?
-11.6+13.4|How does asynchronous execution let the API and workers scale separately?
+11.6+13.4|How does asynchronous execution let the API and workers scale separately?|A queued job lets its HTTP request finish promptly. Extra workers can drain the queue without scaling the web servers.
 25.1|What additional operational signals does a worker queue require?
 32.4|What job-durability risk comes with an in-memory Redis queue?
-35.2|When is a retained append-only log useful for background processing?
-40.6|What constraints matter before using serverless functions for long jobs?
-74.3+75.2|How does the worker timeout affect recovery after a crash?
+35.2|When is a retained append-only log useful for background processing?|Kafka’s append-only log supports replay and lets multiple consumer groups process the same retained jobs independently.
+40.6|What constraints matter before using serverless functions for long jobs?|Serverless workers have provider-specific limits on execution time and local storage, and a cold start adds latency.
+74.3+75.2|How does the worker timeout affect recovery after a crash?|A missed worker check-in lets the queue retry a job. A longer timeout delays recovery from a real crash.
 79.2|What should happen to a job that repeatedly fails?
-84.5-6|How can a submission retry return the same job to the caller?
+84.5-6|How can a submission retry return the same job to the caller?|Checking an idempotency key when a job is submitted lets a retry return the existing job ID.
 86.2|What property must a job have when a worker can die halfway through?
 90.3|What can the API do when workers cannot drain the backlog?
-91.5-6|Why can worker CPU be a late signal for scaling?
-94.5|How could a large fan-out job share worker capacity without monopolizing it?
-96.2|How can fast and slow queues handle jobs whose duration is unknown?
-100.1|When a simple chain advances, in what order should the worker enqueue the successor and mark itself done?
+91.5-6|Why can worker CPU be a late signal for scaling?|Queue depth can reveal that jobs are piling up before worker CPU usage triggers an alarm.
+94.5|How could a large fan-out job share worker capacity without monopolizing it?|Breaking a large fan-out job into smaller batches lets those batches share the queue with other work.
+96.2|How can fast and slow queues handle jobs whose duration is unknown?|When job duration is unknown, a worker can start a job in the fast queue and move it to a slow queue if it exceeds a time limit.
+100.1|When a simple chain advances, in what order should the worker enqueue the successor and mark itself done?|In a simple dependency chain, each worker can enqueue the next job before marking its own work complete.

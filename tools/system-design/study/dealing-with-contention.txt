@@ -1,17 +1,17 @@
 34.6|Why keep external payment calls out of a locked database transaction?
-37.2+38.4|What does an optimistic update do when another writer gets there first?
-41.6|What must hold before a business value can double as a version counter?
-42.2|When are retries more expensive than acquiring a lock up front?
-50.1|What does repeatable read guarantee within a transaction?
+37.2+38.4|What does an optimistic update do when another writer gets there first?|Optimistic concurrency checks at write time whether the row still matches the earlier read. A failed comparison tells the writer to retry.
+41.6|What must hold before a business value can double as a version counter?|A business value can serve as a version marker only if it cannot return to an earlier value. An ever-increasing bid is one example.
+42.2|When are retries more expensive than acquiring a lock up front?|When many writes conflict, acquiring a lock up front can cost less than repeatedly retrying optimistic updates.
+50.1|What does repeatable read guarantee within a transaction?|Under repeatable read, rereading the same data in a transaction returns a consistent view.
 56.2|How can a shared team record protect a rule that spans several rows?
-57.1|Why can’t a normal database lock survive the end of its transaction?
+57.1|Why can’t a normal database lock survive the end of its transaction?|A database row lock ends with its transaction, so it cannot by itself hold a reservation open across separate transactions.
 60.2|How does Redis both claim an unowned lock and ensure it will expire?
 68.6|What coordination problem goes beyond a distributed lock?
-73.2|What should the writer compare when saving data based on an earlier read?
+73.2|What should the writer compare when saving data based on an earlier read?|A conditional write can compare the current version with the version originally read to detect intervening changes.
 74.1|Why can two individually safe updates still violate a cross-row invariant?
 85.2|Why put an expiration time on a held seat?
-102.2|How should transactions choose the order in which they acquire multiple locks?
-104.5|What is the database deadlock detector’s role if the application orders its locks?
+102.2|How should transactions choose the order in which they acquire multiple locks?|Acquiring all required locks in the same deterministic order prevents transactions from waiting on each other in a cycle.
+104.5|What is the database deadlock detector’s role if the application orders its locks?|Acquiring locks in a consistent order helps prevent deadlocks. The database’s detector handles any that still occur.
 107.2|Why use a separate version counter when a business value might change and then change back?
 109.1|What is a fallback if the table cannot gain a version column?
 112.3|How can relaxing consistency reduce contention for social interactions?

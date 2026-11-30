@@ -1,22 +1,22 @@
-45.2|What lets a merchant learn about payment status changes without repeatedly polling?
-62.3+64.1|How does asynchronous payment processing affect the state the system must keep?
+45.2|What lets a merchant learn about payment status changes without repeatedly polling?|A merchant can register a webhook URL to receive payment status changes as they happen.
+62.3+64.1|How does asynchronous payment processing affect the state the system must keep?|Payment networks can finish work asynchronously, so the platform needs to persist each payment’s status and keep the merchant informed.
 100.2|What credential does a payment platform issue when a merchant joins?
-104.1|Why is an unmanaged merchant API key a liability?
-115.1|What should a gateway verify about a request nonce?
+104.1|Why is an unmanaged merchant API key a liability?|Hardcoded merchant API keys can leak through client applications or configuration files.
+115.1|What should a gateway verify about a request nonce?|The gateway can reject a replayed request by checking whether its nonce has already been used within the valid time window.
 118.1-2|What data-handling responsibility does a merchant assume by collecting card details on its own server?
 120.1-2|Why does processing card data on every merchant server increase risk?
 123.1|What browser property keeps card fields inside a payment iframe private from the merchant page?
-126.3-4|What exposure remains when card details are protected only in transit?
-128.1-2|Where does client-side card encryption take place?
-133.1|Why is a record of only the latest transaction status insufficient for auditing?
+126.3-4|What exposure remains when card details are protected only in transit?|HTTPS protects card details in transit. Once transmission ends, plaintext card data can still be exposed.
+128.1-2|Where does client-side card encryption take place?|The payment provider’s SDK encrypts the card details inside its iframe as soon as the customer enters them.
+133.1|Why is a record of only the latest transaction status insufficient for auditing?|Auditing a payment requires the sequence of events that produced its current state.
 138.2-3|Which payment queries does a current-state-only database serve well?
-142.1-2|What information would an auditor be missing in a table of current statuses?
-144.1|How can payment history be retained alongside mutable payment records?
-149.1-2|Why separate long-lived audit data from high-volume operational writes?
-170.1|How does change data capture separate the scaling of the transaction and audit paths?
+142.1-2|What information would an auditor be missing in a table of current statuses?|Keeping only a payment’s latest status erases the changes an auditor would need to reconstruct its history.
+144.1|How can payment history be retained alongside mutable payment records?|A separate audit table can preserve past payment transitions while the operational record tracks the latest state.
+149.1-2|Why separate long-lived audit data from high-volume operational writes?|Keeping years of audit history in the operational database makes that database carry both historical storage and high-volume payment traffic.
+170.1|How does change data capture separate the scaling of the transaction and audit paths?|Change data capture lets the operational database handle payments and a separate store handle long-lived audit data, so they can scale independently.
 174.4|Why can’t a timeout alone establish that a payment failed?
-182.1+183.1+184.1+186.1+187.1|How can treating a timeout as a failed charge result in billing the customer twice?
+182.1+183.1+184.1+186.1+187.1|How can treating a timeout as a failed charge result in billing the customer twice?|A bank can approve a $200 charge even when its reply times out. Treating the timeout as failure and retrying can charge the customer another $200.
 191.1-2|How can a database constraint prevent a retried payment from creating a second charge?
-193.1-2|What operational weakness remains when payment reconciliation is manual?
+193.1-2|What operational weakness remains when payment reconciliation is manual?|Treating reconciliation as an occasional manual exception leaves the payment system dependent on people to resolve uncertain outcomes.
 214.1|Why can a payment completion event be missing even with CDC?
 224.1|Which payment data can move to cold storage?

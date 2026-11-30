@@ -1,16 +1,16 @@
-34.2|Why use PUT for the follow operation?
-49.2|How can the follow table support looking up followers in the reverse direction?
-62.3|Which part of a feed is most valuable to cache?
-74.1|How can the post index support cursor-based pagination?
-91.1|Where does fan-out on write move the bottleneck for a celebrity post?
-93.1|What freedom does the feed’s freshness requirement give the write path?
-94.1|Where does the simplest fan-out-on-write design do the work for every follower?
-96.2-3|Why can a single celebrity post overload one otherwise stateless Post Service host?
-98.1-2|Which delivery guarantee should a feed-update queue provide?
+34.2|Why use PUT for the follow operation?|An idempotent follow operation lets a user press Follow twice without creating a second relationship.
+49.2|How can the follow table support looking up followers in the reverse direction?|A reverse index keyed by the account being followed lets the feed service list that account’s followers.
+62.3|Which part of a feed is most valuable to cache?|Readers often stop after the first few feed items, so caching recent posts covers much of the demand.
+74.1|How can the post index support cursor-based pagination?|A creation-time index lets the feed request only posts older than the pagination cursor.
+91.1|Where does fan-out on write move the bottleneck for a celebrity post?|Precomputing feeds makes reads cheap, but a celebrity post can trigger millions of writes to followers’ feeds.
+93.1|What freedom does the feed’s freshness requirement give the write path?|A freshness allowance of less than a minute gives workers time to distribute a post after it is published.
+94.1|Where does the simplest fan-out-on-write design do the work for every follower?|Synchronous fan-out makes the post service issue all follower feed writes as soon as a post is created.
+96.2-3|Why can a single celebrity post overload one otherwise stateless Post Service host?|Synchronous fan-out can leave one post server updating millions of feeds for a celebrity while other servers do little work.
+98.1-2|Which delivery guarantee should a feed-update queue provide?|Feed-update workers need a scalable queue that supports at-least-once delivery.
 101.1-2|What determines the throughput needed from feed workers?
 106.1-2|How can the feed avoid writing directly to every follower of a celebrity?
 109.1-2|Where does the work move when the system defers celebrity fan-out?
 113.3-4|When can a sharded post cache absorb most traffic to the posts table?
-117.1-2|Why can adding an ordinary post cache simply move the hot-key problem?
-122.1|How does replicating a hot post on every cache node change its read capacity?
-124.1-2|What does duplicating posts across the cache cost?
+117.1-2|Why can adding an ordinary post cache simply move the hot-key problem?|A sharded cache can concentrate reads for a viral post on one node, just as a sharded posts table can.
+122.1|How does replicating a hot post on every cache node change its read capacity?|Replicating a hot post across N cache nodes can provide N times the read capacity for that post.
+124.1-2|What does duplicating posts across the cache cost?|Duplicating posts across cache nodes leaves room for fewer distinct posts.

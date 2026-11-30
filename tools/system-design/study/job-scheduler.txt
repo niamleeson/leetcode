@@ -1,19 +1,19 @@
-66.1+68.1|Why round scheduled times down to an hour for the execution table’s partition key?
-86.1+87.1|What does the user-oriented secondary index make cheaper, and what does it cost?
-101.2+104.1|How does delayed delivery preserve scheduling precision with infrequent database polling?
-105.3|How can workers select due jobs from a Redis sorted set?
+66.1+68.1|Why round scheduled times down to an hour for the execution table’s partition key?|Using the scheduled hour as a partition key lets the scheduler find upcoming executions by reading one or two time buckets.
+86.1+87.1|What does the user-oriented secondary index make cheaper, and what does it cost?|A secondary index by user makes job histories sortable and pageable. Maintaining it adds work to the write path.
+101.2+104.1|How does delayed delivery preserve scheduling precision with infrequent database polling?|A scheduler can poll the database every five minutes and enqueue upcoming jobs with delays so workers receive them near their scheduled times.
+105.3|How can workers select due jobs from a Redis sorted set?|A Redis sorted set can use scheduled timestamps as scores, letting workers fetch the jobs whose execution time has arrived.
 106.1-2|What trade-offs come with using Redis for scheduled job delivery?
-107.3|How can a producer confirm that RabbitMQ accepted a job?
+107.3|How can a producer confirm that RabbitMQ accepted a job?|RabbitMQ’s publisher confirms let a producer verify that the broker accepted a job.
 108.3-4|What can happen to queued jobs if a RabbitMQ node fails without quorum queues?
-112.2|How precise is a scheduled SQS delay?
+112.2|How precise is a scheduled SQS delay?|An SQS delay sets the earliest time a message can become available. Workers still have to poll and pick it up.
 125.3|How can the creation queue absorb spikes without losing submitted jobs?
 157.1|Which SQS features help retry a failed job and identify repeated failures?
 159.3|What should a health monitor do after a worker repeatedly misses checks?
 160.1-2|Why can polling worker health create unnecessary job retries?
 161.1-2|How does job leasing record which worker owns a job?
-164.1-2|How can clock skew make two workers both think they own a job?
-165.2-4|How does SQS make a job available again after its worker crashes?
-172.3-4|Why can't a worker safely increment a counter every time a job is delivered?
+164.1-2|How can clock skew make two workers both think they own a job?|If worker clocks disagree, a second worker can believe a lease expired while the original worker still believes it owns the job.
+165.2-4|How does SQS make a job available again after its worker crashes?|SQS hides a received job from other workers. A successful worker deletes it, while a crash lets the visibility timeout make it available again.
+172.3-4|Why can't a worker safely increment a counter every time a job is delivered?|Delivering an increment job twice can increase a counter twice even though only one update was intended.
 173.1-2|How does a deduplication table distinguish a retry from a new execution?
 174.2-3|What storage cost and race come with tracking completed execution IDs?
-175.3-4|How does the welcome-email example make a repeated job safe?
+175.3-4|How does the welcome-email example make a repeated job safe?|A welcome-email job can check the user’s existing sent flag before sending another welcome email on a retry.

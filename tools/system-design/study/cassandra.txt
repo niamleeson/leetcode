@@ -1,14 +1,14 @@
-14.1+15.1|How do the partition key and clustering key divide responsibility?
-26.1|How does the hash ring choose a position for a partition?
+14.1+15.1|How do the partition key and clustering key divide responsibility?|In Cassandra, the partition key determines where rows are grouped. Clustering columns determine their order within a partition.
+26.1|How does the hash ring choose a position for a partition?|Cassandra hashes a partition key to a position on a ring to determine where its data belongs.
 32.1|How does Cassandra locate replica nodes on the ring?
-35.3|Why account for physical separation when placing replicas?
+35.3|Why account for physical separation when placing replicas?|Placing Cassandra replicas in separate physical locations reduces the chance that one outage disables several copies.
 42.3|Why do quorum reads and writes overlap?
 45.4|How can a coordinator locate data even when it does not hold the partition?
-57.1+61.2|How does a new write survive a crash before the memtable is flushed?
+57.1+61.2|How does a new write survive a crash before the memtable is flushed?|Cassandra’s commit log protects writes that exist only in memory. Later, the memtable is flushed to an immutable SSTable.
 64.1|What prevents immutable SSTables from accumulating obsolete entries forever?
 71.2|When does Cassandra stop routing work to an unresponsive node?
-77.4+79.1|What should guide table design, and what risk should be checked for each partition?
+77.4+79.1|What should guide table design, and what risk should be checked for each partition?|Cassandra tables should reflect the queries they must serve and bound how large the busiest partition can grow.
 88.2|Why use a channel ID in the Discord messages partition key?
-90.4-5|What happens to the access pattern when messages are bucketed by time?
+90.4-5|What happens to the access pattern when messages are bucketed by time?|Time buckets keep a channel’s message partition from growing forever. Recent messages usually share the current bucket.
 105.2|Why put sections of the same event in separate partitions?
-108.2|When does denormalization help a Cassandra read path?
+108.2|When does denormalization help a Cassandra read path?|Denormalizing around a Cassandra read path can eliminate cross-partition lookups and query-time aggregation.

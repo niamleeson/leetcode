@@ -1,22 +1,22 @@
 34.2-3|What work can an in-process rate limiter do without a network call?
-36.1-2|Why does adding application servers weaken independent in-memory limits?
+36.1-2|Why does adding application servers weaken independent in-memory limits?|An in-process limiter sees only the requests sent to its own server. Independent counters on several servers cannot enforce one shared allowance.
 40.2|What context can the application provide to a dedicated rate-limit service?
-43.2-3|What latency does a dedicated limiter add to every request?
+43.2-3|What latency does a dedicated limiter add to every request?|A dedicated rate-limit service adds a network round trip to every request that needs an admission decision.
 47.2-3|At what point can an API gateway reject a request before it consumes backend resources?
-55.1-2|What client information is available when the limiter runs at the gateway?
-69.2|What happens to a user’s count at a fixed-window boundary?
-80.3|What traffic assumption makes a weighted sliding-window counter an approximation?
-83.1-2|Which token-bucket settings separately govern sustained rate and bursts?
+55.1-2|What client information is available when the limiter runs at the gateway?|A gateway limiter can make decisions from information available in the HTTP request.
+69.2|What happens to a user’s count at a fixed-window boundary?|A fixed-window limiter keeps a counter for each user and resets it at the start of each new window.
+80.3|What traffic assumption makes a weighted sliding-window counter an approximation?|A weighted sliding-window counter estimates the previous window’s contribution by assuming traffic was spread evenly through it.
+83.1-2|Which token-bucket settings separately govern sustained rate and bursts?|A token bucket’s refill rate controls sustained throughput. Its capacity controls how large a burst it can absorb.
 98.3|What race occurs if two gateways independently read and decrement the same token bucket?
-99.4|How can a Redis script make a rate-limit decision atomic?
-114.1+118.1|How should the gateway tell a rejected client when it can retry?
-128.3|What routing invariant must hold when sharding rate-limit counters?
-136.1-2|What happens to otherwise valid traffic when a limiter fails closed?
-138.2-3|When might rejecting traffic during a limiter outage be preferable?
-139.1-2|What changes in request handling when a limiter fails open?
-140.3|How can failing open during overload cause a cascade?
-148.2+150.2|Which two optimizations reduce the cost of contacting Redis on the request path?
+99.4|How can a Redis script make a rate-limit decision atomic?|One Redis Lua script can read, refill, and decrement a token bucket atomically, preventing two gateways from spending the same token.
+114.1+118.1|How should the gateway tell a rejected client when it can retry?|HTTP 429 reports that a client exceeded the limit. A Retry-After header can tell it how long to wait.
+128.3|What routing invariant must hold when sharding rate-limit counters?|All requests for a given client must reach the Redis shard that owns its counter.
+136.1-2|What happens to otherwise valid traffic when a limiter fails closed?|A fail-closed limiter rejects requests if it cannot reach Redis, even when a client might still have capacity.
+138.2-3|When might rejecting traffic during a limiter outage be preferable?|A payment system may choose to reject requests during a limiter outage when unrestricted processing would be riskier.
+139.1-2|What changes in request handling when a limiter fails open?|A fail-open limiter allows requests through during a Redis outage, temporarily suspending enforcement.
+140.3|How can failing open during overload cause a cascade?|Failing open during overload can send the entire traffic surge to already stressed downstream services.
+148.2+150.2|Which two optimizations reduce the cost of contacting Redis on the request path?|Connection pooling avoids opening a Redis connection per check. Pipelining or a Lua script reduces the number of round trips.
 167.1-2|How can gateways retrieve limit changes without a new deployment?
-168.1-3|Why can a polling configuration service be too slow in an emergency?
-169.1+169.3|How can a newly changed limit reach all connected gateways promptly?
-172.2-3|What failure cases need handling when configuration is pushed?
+168.1-3|Why can a polling configuration service be too slow in an emergency?|A gateway that polls for rules may keep enforcing an old limit until the next poll, even during an emergency change.
+169.1+169.3|How can a newly changed limit reach all connected gateways promptly?|A configuration service such as ZooKeeper can push rule-change notifications to connected gateways as soon as a limit changes.
+172.2-3|What failure cases need handling when configuration is pushed?|Pushing new rules requires tracking whether gateways received them and handling disconnected gateways that miss an update.

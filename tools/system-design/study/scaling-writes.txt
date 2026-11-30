@@ -1,14 +1,14 @@
 12.2|What resource limits should you look for before adding write shards?
-43.1|What distribution should a write partition key produce?
-46.3+52.1|How can vertical partitioning isolate different write workloads?
+43.1|What distribution should a write partition key produce?|A good write partition key keeps write rates reasonably even across shards.
+46.3+52.1|How can vertical partitioning isolate different write workloads?|Separating data by how it is used lets tables with different write workloads move to independently sized database instances.
 58.1|What does provisioning for a fourfold traffic spike imply about off-peak utilization?
 62.1|What has actually succeeded when an asynchronous write enters a queue?
 72.3|What might a click analytics service discard first during overload?
-75.2|What overhead does batching amortize?
+75.2|What overhead does batching amortize?|Batching spreads the overhead of a write operation across several changes.
 78.2|What durability risk does acknowledging an in-memory batch introduce?
 81.2|How can a one-minute aggregation window change the writes for 100 likes?
-89.4|How can broadcast nodes reduce the work of a single producer?
+89.4|How can broadcast nodes reduce the work of a single producer?|Broadcast nodes can fan out updates to their own viewers, reducing how many destinations the original producer must contact.
 93.2|How does hierarchical aggregation reduce work at the root processor?
-109.2|During a shard migration, where can reads and writes go?
-112.3|How can a single viral tweet’s like counter span several shards?
+109.2|During a shard migration, where can reads and writes go?|During shard migration, the application can write to both old and new shards while giving the new shard priority for reads.
+112.3|How can a single viral tweet’s like counter span several shards?|Splitting a viral post’s like count across several shards distributes writes that would otherwise hit one counter.
 122.2|Why must the read path know when writers start splitting a hot key?

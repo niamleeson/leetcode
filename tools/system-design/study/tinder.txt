@@ -1,24 +1,24 @@
-36.1|Why can the profile feed request omit most preference filters?
+36.1|Why can the profile feed request omit most preference filters?|The server can load stored age and interest preferences instead of requiring them with every profile-feed request.
 75.4-5|Why scale swipe storage separately from profile storage?
-78.2-3|How can the service check a swipe between two specific users with a single-partition lookup?
-86.3|How does the second right swipe trigger an immediate match?
+78.2-3|How can the service check a swipe between two specific users with a single-partition lookup?|Partitioning by the person who swiped lets a lookup for their swipe on a particular profile go to one partition.
+86.3|How does the second right swipe trigger an immediate match?|On a right swipe, Tinder can check whether the other person already liked the swiper and immediately show a match if both did.
 106.1|Why do reciprocal swipes require consistent reads?
-107.1-2|How would database polling detect a mutual swipe?
-108.3|Why not poll very frequently for reciprocal swipes?
+107.1-2|How would database polling detect a mutual swipe?|Periodically checking the database for reciprocal likes can detect matches, with a delay until the next poll.
+108.3|Why not poll very frequently for reciprocal swipes?|Polling more frequently for mutual swipes increases the load on the database.
 110.1-2|Which transaction primitive can coordinate a conditional update in Cassandra?
-111.3|Why can't lightweight transactions check a pair of swipes in arbitrary partitions?
+111.3|Why can't lightweight transactions check a pair of swipes in arbitrary partitions?|A reciprocal-swipe check that spans Cassandra partitions cannot use a single lightweight transaction.
 118.2-3|What must the partition key keep together to detect a match atomically?
-119.4|What work prevents a long-lived swipe partition from growing without bound?
+119.4|What work prevents a long-lived swipe partition from growing without bound?|Archiving or deleting old swipes prevents swipe partitions from growing indefinitely.
 125.1-2|How can Redis record a swipe and check for a match as one operation?
 127.2-3|What failure conditions still need attention with Redis-based matching?
 134.3|How can the feed search for eligible users in a specific area?
-138.1-2|What happens when the search index lags behind the profile database?
+138.1-2|What happens when the search index lags behind the profile database?|A separate search index can return stale profiles until updates propagate from the primary database.
 141.2|When can the service compute candidate feeds to reduce load?
-144.1|What latency does precomputation hide only until the cached stack runs out?
-146.2|What does a user receive immediately on opening the app in the hybrid design?
-164.2|Which partition key makes an individual user's swipe history cheap to locate?
+144.1|What latency does precomputation hide only until the cached stack runs out?|A user who exhausts a precomputed stack of profiles may have to wait for the expensive query that replenishes it.
+146.2|What does a user receive immediately on opening the app in the hybrid design?|Serving a precomputed profile stack from cache lets a user start swiping as soon as the app opens.
+164.2|Which partition key makes an individual user's swipe history cheap to locate?|A swipe-history lookup can go directly to the partition identified by the user who made the swipes.
 167.1|Why doesn't locating the right partition make a long swipe history cheap to filter?
-174.1-2|Under what device assumption can previously seen profiles be filtered on the client?
-176.1|Which cost remains when caching a large swipe history?
+174.1-2|Under what device assumption can previously seen profiles be filtered on the client?|When a user swipes on only one device, the client can help filter profiles already seen on that device.
+176.1|Which cost remains when caching a large swipe history?|Caching swipe history still leaves a growing list of profile IDs to check for frequent users.
 179.1-2|What does a Bloom filter false positive mean for an otherwise eligible profile?
 181.3|What recovery cost does keeping swipe Bloom filters in memory introduce?

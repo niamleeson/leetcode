@@ -1,15 +1,15 @@
-28.1+31.1|How do persistent and ephemeral znodes behave when the creating session ends?
+28.1+31.1|How do persistent and ephemeral znodes behave when the creating session ends?|Persistent znodes exist until explicitly deleted. Ephemeral znodes disappear when their creating session ends.
 34.1|What does ZooKeeper add when it creates a sequential znode?
-40.2|How can a chat system use ZooKeeper without registering a znode for every user?
+40.2|How can a chat system use ZooKeeper without registering a znode for every user?|A chat service can register its servers in ZooKeeper and map users to them with consistent hashing, avoiding a znode for every user.
 46.2|When can the ensemble continue after losing a server?
-50.2+52.1|What repeated lookup does a watch avoid for chat routing?
-88.1+89.1+90.1|How can an uploader find transcoders and keep its list current?
-94.1+95.1+96.1+97.1|How do sequential ephemeral nodes elect a leader and transfer leadership on failure?
-107.1+108.1+109.1|Which contender gets the lock next, and what wakes it?
+50.2+52.1|What repeated lookup does a watch avoid for chat routing?|A ZooKeeper watch notifies a chat server of routing changes so it need not look up the recipient’s location before every message.
+88.1+89.1+90.1|How can an uploader find transcoders and keep its list current?|An uploader can read the transcoder registry, connect to an available instance, and watch the registry for membership changes.
+94.1+95.1+96.1+97.1|How do sequential ephemeral nodes elect a leader and transfer leadership on failure?|In a ZooKeeper election, the participant with the lowest ephemeral sequence number leads. Each waiting participant watches its predecessor so leadership can pass on failure.
+107.1+108.1+109.1|Which contender gets the lock next, and what wakes it?|The lowest-numbered lock contender holds the lock. Its successor watches that node and wakes when release or session failure removes it.
 113.1|When is ZooKeeper a poor fit for locking?
 122.3|When may the ensemble acknowledge a write?
 135.3|What can a reader do when it needs its server to catch up before a read?
 146.2|What evidence causes ZooKeeper to consider a client session dead?
-153.2|How does write-ahead logging protect acknowledged updates?
-178.2|How does the in-memory data model limit what belongs in znodes?
-183.3+184.3|How can a gateway coordinate routing when a popular room outgrows its servers?
+153.2|How does write-ahead logging protect acknowledged updates?|ZooKeeper logs updates durably so a server crash after acknowledgement does not erase an acknowledged change.
+178.2|How does the in-memory data model limit what belongs in znodes?|ZooKeeper keeps its dataset in memory. The article recommends keeping each znode under 1 MB and sizing the dataset to fit in RAM.
+183.3+184.3|How can a gateway coordinate routing when a popular room outgrows its servers?|A gateway can use ZooKeeper’s room-to-server mapping to route traffic and coordinate adding capacity for a popular room.

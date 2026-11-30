@@ -1,21 +1,21 @@
-34.1+35.2|Where does connection setup add latency, and how can HTTP clients avoid repeating it?
-64.3+72.2|How does the polling interval affect the time before a user sees an update?
-81.2+80.5|What does a long-polling server do when no message is available?
+34.1+35.2|Where does connection setup add latency, and how can HTTP clients avoid repeating it?|Establishing a connection adds round trips before application data can flow. HTTP keep-alive lets later requests reuse the connection.
+64.3+72.2|How does the polling interval affect the time before a user sees an update?|An update just after a poll may stay invisible for the entire polling interval plus the time to process the next request.
+81.2+80.5|What does a long-polling server do when no message is available?|A long-polling server holds an empty request open until a message arrives or the wait times out. After an empty response, the client can poll again.
 101.1|What browser limit matters if several tabs open long-polling connections?
-107.2+118.1|For what traffic direction does SSE work well, and what overhead does it remove?
+107.2+118.1|For what traffic direction does SSE work well, and what overhead does it remove?|Server-sent events deliver a stream of one-way updates over one connection, avoiding repeated long-poll setup and teardown.
 113.1|What browser interface can consume an SSE stream?
 132.1|How does a WebSocket connection start out as an HTTP connection?
 144.1|Why terminate WebSockets in a dedicated service?
 152.1|What makes scaling WebSockets harder than scaling stateless requests?
-160.2+171.1|How can WebRTC peers establish a direct path?
+160.2+171.1|How can WebRTC peers establish a direct path?|Once WebRTC peers exchange connection information, they can try a direct connection and use STUN or TURN when needed.
 176.2|When can peer-to-peer communication reduce server traffic?
-212.1|When is server-side polling especially wasteful?
-240.1+241.1|How does deterministic ownership get a message to the server holding the recipient’s connection?
-243.1|How does consistent hashing reduce disruption when servers change?
-265.2+266.1|How does pub/sub let clients connect to any endpoint server?
-280.1|What information about client presence does pub/sub leave out?
+212.1|When is server-side polling especially wasteful?|Frequent polling for infrequent updates sends repeated reads to the database even when nothing has changed.
+240.1+241.1|How does deterministic ownership get a message to the server holding the recipient’s connection?|Mapping a user to one connection-owning server gives senders a destination that can look up the user’s socket and deliver the message.
+243.1|How does consistent hashing reduce disruption when servers change?|Consistent hashing reduces how many persistent connections need to move when a host joins or leaves.
+265.2+266.1|How does pub/sub let clients connect to any endpoint server?|Pub/sub lets clients connect to any endpoint server. That server subscribes to the relevant topics and forwards updates to its connected clients.
+280.1|What information about client presence does pub/sub leave out?|Publishing an update to a topic does not tell the publisher which clients are currently connected to an endpoint server.
 292.2|Why does collaborative editing need more than a low-latency connection?
 299.2-3|How can a server detect a silent WebSocket disconnection?
 300.1-3|How does a reconnecting client recover messages it missed?
-302.2|How can the system distribute one update to millions of followers without writing millions of feeds?
+302.2|How can the system distribute one update to millions of followers without writing millions of feeds?|A popular update can be cached once and distributed through layers instead of being written separately to millions of feeds.
 306.1-2|What can a design trade for a strict order of related messages across servers?

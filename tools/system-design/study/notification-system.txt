@@ -1,21 +1,21 @@
-68.1|How does the notification service obtain and refresh a phone’s push token?
+68.1|How does the notification service obtain and refresh a phone’s push token?|The mobile app sends its push token when the user logs in and whenever the token changes.
 76.1|What does the service persist when a send is scheduled for later?
-89.3|What failure window exists between persisting a notification and contacting the provider?
+89.3|What failure window exists between persisting a notification and contacting the provider?|An inline send can be lost if the service crashes after creating the notification row but before contacting the provider.
 90.2|Why should verification codes and marketing campaigns have different delivery queues?
-95.2|What record should be kept when a policy check suppresses a send?
-103.2|What happens to the caller when provider retries run within the original request?
-109.4|Why can a polling dispatcher resume after crashing?
+95.2|What record should be kept when a policy check suppresses a send?|When a delivery policy suppresses a notification, recording the SUPPRESSED status and its reason explains later why the recipient received nothing.
+103.2|What happens to the caller when provider retries run within the original request?|Retrying a failed provider call inside the HTTP request makes the caller wait through backoff and retries.
+109.4|Why can a polling dispatcher resume after crashing?|Persisting a pending notification before dispatch gives a replacement dispatcher a record it can pick up after a crash.
 114.2|Why does a notification history table become a difficult queue to poll?
-117.1-2|When can the service acknowledge a send in the queue-first design?
+117.1-2|When can the service acknowledge a send in the queue-first design?|In the queue-first design, the API returns HTTP 202 after the durable queue acknowledges the notification.
 132.3|Which Kafka feature helps recover notification processing after a mistake?
-136.2|Why can delivery lag behind a campaign even when enqueueing is fast?
-138.3|What backlog signal can drive worker autoscaling?
+136.2|Why can delivery lag behind a campaign even when enqueueing is fast?|A million messages can enter a queue almost immediately, but a provider limit of 5,000 sends per second still controls how quickly they reach users.
+138.3|What backlog signal can drive worker autoscaling?|A growing delivery backlog can trigger more workers, but the workers still depend on provider capacity.
 140.2-3|What limits how quickly a service can respond just by adding workers?
 141.1-2|How can verification codes avoid queuing behind marketing campaigns?
 146.2-3|Why can a shared worker pool still leave urgent messages waiting?
 154.1-2|Why deliberately keep some high-priority worker capacity idle?
-161.3|How could the client react to an outage of a particular delivery channel?
-168.2|Why should a campaign creation retry reuse its idempotency key?
+161.3|How could the client react to an outage of a particular delivery channel?|During an SMS outage, the client can offer email as the available delivery channel.
+168.2|Why should a campaign creation retry reuse its idempotency key?|A campaign creation retry needs the same idempotency key so one campaign does not generate a second set of messages with fresh IDs.
 179.1-2|How can claiming a send ID too early suppress a message that never went out?
-183.1|How can workers cheaply check recently sent IDs while keeping a durable record?
+183.1|How can workers cheaply check recently sent IDs while keeping a durable record?|Redis can cache recently sent IDs for fast duplicate checks while the database retains the authoritative record.
 187.1-2|What duplicate-send window remains after checking an ID before sending?

@@ -1,12 +1,12 @@
 17.1|What should a gateway validate before forwarding a request?
-41.1|Which pieces of a request can determine its backend destination?
-42.1+43.1|How can the client and backend use different network protocols?
-44.1-2|Why transform the response on its way back to the client?
+41.1|Which pieces of a request can determine its backend destination?|An API gateway can select a backend using the request’s path, HTTP method, query parameters, and headers.
+42.1+43.1|How can the client and backend use different network protocols?|A gateway can accept HTTP from a client and translate the request into gRPC for a backend service.
+44.1-2|Why transform the response on its way back to the client?|Response transformation lets internal services choose their own formats while the client receives a consistent API.
 47.1-2|When can a gateway serve a response without calling the backend again?
-49.1+50.1|When would you cache part of a response instead of the whole thing?
-51.1+52.1|How can a gateway expire cached data, and where can it keep that data?
+49.1+50.1|When would you cache part of a response instead of the whole thing?|A gateway can cache an entire frequently requested response or only the portions that change infrequently.
+51.1+52.1|How can a gateway expire cached data, and where can it keep that data?|Gateway cache entries can expire by TTL or be invalidated by events. The entries can live in memory or in a shared store such as Redis.
 54.2-3|What property makes it straightforward to add gateway instances?
-56.1+57.1|Which two different legs of a request may need load balancing?
-60.1+61.1|How can users reach a nearby regional gateway?
-62.1|What must gateways in several regions keep synchronized?
-102.2|How does a gateway change a client’s dependency on service topology?
+56.1+57.1|Which two different legs of a request may need load balancing?|A front-end load balancer distributes clients across gateways. Each gateway can then distribute requests across instances of the chosen backend.
+60.1+61.1|How can users reach a nearby regional gateway?|Deploying gateways in several regions and routing with GeoDNS can send users to a nearby gateway.
+62.1|What must gateways in several regions keep synchronized?|Gateways in different regions need consistent routing rules and policies.
+102.2|How does a gateway change a client’s dependency on service topology?|A gateway gives clients one entry point without requiring them to track and contact each internal service separately.

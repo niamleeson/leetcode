@@ -1,13 +1,13 @@
-58.2+61.4|How does splitting fetching from extraction help with failures and parser upgrades?
-65.1-2|Why might a failed URL never be retried if its retry timer lives only in memory?
+58.2+61.4|How does splitting fetching from extraction help with failures and parser upgrades?|Separating fetch from extraction lets workers retry a failed stage or rerun an updated extractor without downloading the page again.
+65.1-2|Why might a failed URL never be retried if its retry timer lives only in memory?|A crawler that stores retry timers only in memory loses the scheduled retry when its process dies.
 66.4|How does a Kafka consumer know when to attempt a delayed fetch?
-68.2|How does an undeleted SQS message become available to another crawler?
-97.2|Why must claiming permission to crawl a domain be atomic across workers?
-110.2+111.3|Why add jitter to per-domain retries?
+68.2|How does an undeleted SQS message become available to another crawler?|An SQS visibility timeout returns an undeleted crawl job to the queue so another worker can pick it up.
+97.2|Why must claiming permission to crawl a domain be atomic across workers?|An atomic per-domain lock with a TTL can prevent two workers from crawling the same domain before its delay expires.
+110.2+111.3|Why add jitter to per-domain retries?|Adding random jitter spreads crawler retries over time when a domain’s rate limit resets.
 120.3|How can the crawler achieve high total throughput and still be polite to individual sites?
-133.1|Where can a worker reject an already visited URL before scheduling another fetch?
-135.1-2|How can the crawler recognize identical page contents at different URLs?
+133.1|Where can a worker reject an already visited URL before scheduling another fetch?|Checking URL metadata before enqueueing a link avoids scheduling a previously crawled URL.
+135.1-2|How can the crawler recognize identical page contents at different URLs?|Storing a page-content hash lets the crawler recognize duplicate content even when it appears at a different URL.
 136.3|What write overhead comes with indexing page hashes?
 138.3|Which options can store a Bloom filter if RedisBloom is unavailable?
-139.1-3|What could a Bloom filter false positive cause the crawler to skip?
-149.2|How can the crawler avoid downloading a large file it plans to discard?
+139.1-3|What could a Bloom filter false positive cause the crawler to skip?|A Bloom filter false positive can make a new page look already visited, causing the crawler to skip it.
+149.2|How can the crawler avoid downloading a large file it plans to discard?|A HEAD request can reveal the Content-Length before download, letting the crawler skip files above its size limit.

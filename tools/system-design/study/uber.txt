@@ -1,25 +1,25 @@
-36.3|Why does requesting a fare estimate use POST in this design?
+36.3|Why does requesting a fare estimate use POST in this design?|Requesting a fare estimate uses POST because the service creates a fare record.
 86.1|How does the first eligible driver receive an offer after ranking?
-99.3-4|Why do direct location writes and proximity queries strain the primary database?
+99.3-4|Why do direct location writes and proximity queries strain the primary database?|Writing every driver location directly to the primary database puts frequent updates and nearby-driver searches on the same store.
 103.1|How can PostgreSQL support geographic lookups for nearby drivers?
 104.1-2|What accuracy cost comes with batching driver location writes?
 107.1-2|Which in-memory operations update a driver's location and find nearby drivers?
 111.2|What role does Redis Sentinel play if the location-store primary fails?
-115.1-2|When should the app change the frequency of GPS updates?
-120.1|What should be mutually exclusive while offering a ride?
-125.1-2|Why store a driver’s reservation state in the database instead of in one matcher?
-126.4-5|How can the service release a database reservation after an unanswered offer?
-127.1-2|How could an unanswered driver offer expire without a database cleanup scan?
-128.1-2|What extra dependency does using a TTL lock add to matchmaking?
-130.3|Which matching failure can leave a rider waiting even if drivers are available?
-131.1-2|How are incoming rides handled if matching runs synchronously with no queue?
-133.1-2|What can happen to an in-flight ride when a matcher fails without durable queuing?
-135.1-2|How can a queued ride request survive a matcher crash?
-136.2-3|What availability requirements move onto the ride request queue?
+115.1-2|When should the app change the frequency of GPS updates?|Adaptive location updates let the driver app change its reporting interval as conditions change, reducing unnecessary pings.
+120.1|What should be mutually exclusive while offering a ride?|A driver needs an exclusive hold while an offer is outstanding so competing matchers cannot offer the same driver to two riders.
+125.1-2|Why store a driver’s reservation state in the database instead of in one matcher?|Recording a driver’s reservation in the database lets several matching servers coordinate on the same state.
+126.4-5|How can the service release a database reservation after an unanswered offer?|A periodic database sweep can release a driver whose offer expired without a response.
+127.1-2|How could an unanswered driver offer expire without a database cleanup scan?|A distributed lock with a TTL releases the driver automatically when an unanswered offer expires.
+128.1-2|What extra dependency does using a TTL lock add to matchmaking?|Using an external lock store makes matching depend on that store’s availability and response time.
+130.3|Which matching failure can leave a rider waiting even if drivers are available?|A matcher crash can drop an in-flight ride request and leave the rider waiting.
+131.1-2|How are incoming rides handled if matching runs synchronously with no queue?|Without a queue, the service tries to match each ride as the request arrives.
+133.1-2|What can happen to an in-flight ride when a matcher fails without durable queuing?|Without a durable handoff, ride requests being processed on a failed matcher can be lost.
+135.1-2|How can a queued ride request survive a matcher crash?|A matcher can commit its Kafka offset after processing a ride, allowing another worker to retry unfinished requests after a crash.
+136.2-3|What availability requirements move onto the ride request queue?|A ride request queue must remain available during failures and scale with demand because it sits on the matching path.
 139.3|What should the matching workflow do if an offered driver never responds?
-141.1-2|How can a delayed message trigger the next driver offer?
+141.1-2|How can a delayed message trigger the next driver offer?|A delayed message can trigger an offer to the next driver when the current driver does not respond in time.
 144.2|What race can occur between acceptance and an already scheduled retry?
 147.2|How can a workflow engine resume an interrupted driver-matching attempt?
 158.4-5|What problems persist if Uber only scales its machines vertically?
-159.4-5|Why shard rides geographically?
-160.2-3|What must be handled when geographic regions create uneven load?
+159.4-5|Why shard rides geographically?|Geographic sharding can locate ride data closer to its users, reducing the distance that requests travel.
+160.2-3|What must be handled when geographic regions create uneven load?|Geographic shards need a plan for uneven traffic, rebalancing, and failover. Replication keeps shard data on more than one server.

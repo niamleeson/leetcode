@@ -1,24 +1,24 @@
 18.2|What should happen to a game if its authoritative server becomes unreachable?
-74.1|Why persist a move before broadcasting it?
+74.1|Why persist a move before broadcasting it?|Saving an accepted move before broadcasting it prevents a server crash from erasing a move both players have already seen.
 75.1|Why must the game server track time even when neither player sends a move?
 82.3|Why can the leaderboard return its first 50 players without sorting the whole table?
-90.2+91.2|What race must the matchmaking transaction prevent?
+90.2+91.2|What race must the matchmaking transaction prevent?|A matchmaking transaction must claim an opponent before another transaction does. A row lock keeps competing matchers from changing that request mid-claim.
 116.2|What breaks if two opponents are routed to different game servers?
 117.3-4|How could two WebSocket handshakes for the same game reach the same host?
 119.1-2|Why does simple modulo routing disrupt active games when a server is added?
-121.1-2|How does consistent hashing choose which game host owns a board?
+121.1-2|How does consistent hashing choose which game host owns a board?|Consistent hashing maps both game IDs and servers onto a ring to choose a host for each game.
 125.1-2|Why is consistent hashing alone insufficient to move an ongoing game?
-130.1-2|Where are accepted moves and clock updates committed in the shared-state design?
-135.1-2|Which routing and recovery obligations remain with one server owning a game?
-140.4|Why would measuring think time on the player's device eliminate network delay from the clock?
+130.1-2|Where are accepted moves and clock updates committed in the shared-state design?|Persisting each accepted chess move with its clock update in one PostgreSQL transaction keeps the two consistent.
+135.1-2|Which routing and recovery obligations remain with one server owning a game?|When one server owns a chess game, both players must reach that server and the game must be recoverable if it fails.
+140.4|Why would measuring think time on the player's device eliminate network delay from the clock?|A clock measured on the player’s device can exclude network transit from thinking time.
 141.1-2|Why can't competitive games trust client clock values?
-142.1-2|When does an authoritative server switch the running clock?
-144.1-2|Who loses time when only the server measures arrivals and there is no lag compensation?
-145.1|How can the server compensate for estimated network transit while keeping authority?
-150.4|Why cap lag compensation?
-151.4|Why is finding a player’s exact rank more expensive than listing the leaders with a B-tree?
-153.1-2|How could rating buckets make estimating a player's rank cheaper?
-155.1-2|Why is a rank derived from rating buckets only approximate?
+142.1-2|When does an authoritative server switch the running clock?|An authoritative game server stops the mover’s clock when the move arrives and starts the opponent’s clock.
+144.1-2|Who loses time when only the server measures arrivals and there is no lag compensation?|Server-side timing without lag compensation charges a high-latency player for more network time on each move.
+145.1|How can the server compensate for estimated network transit while keeping authority?|A server can keep control of the clock and credit players for estimated network transit time.
+150.4|Why cap lag compensation?|A cap on lag compensation limits the extra time a dishonest client could claim, at a cost to honest players with high latency.
+151.4|Why is finding a player’s exact rank more expensive than listing the leaders with a B-tree?|A B-tree keeps ratings ordered but does not store a player’s rank. Calculating it can require counting every player above that rating.
+153.1-2|How could rating buckets make estimating a player's rank cheaper?|Keeping a count per rating range makes it cheap to estimate how many players rank above a given player.
+155.1-2|Why is a rank derived from rating buckets only approximate?|Bucket counts yield an approximate rank because they omit players ahead of the target within the same rating bucket.
 156.1-2|How can the service look up an exact leaderboard rank without counting every higher-rated player?
 162.2-3|What happens to the rating and leaderboard if updating Redis fails?
 168.2|Why does searching by board position need more than a move log?

@@ -1,14 +1,14 @@
 7.3|Why can metadata and object storage disagree after a direct upload?
-10.1|Why issue temporary scoped credentials for a large upload?
-19.1+20.1|Which upload constraints can keep a profile-image endpoint within its storage budget?
+10.1|Why issue temporary scoped credentials for a large upload?|Temporary, scoped credentials let clients upload large files straight to blob storage and keep the bytes off application servers.
+19.1+20.1|Which upload constraints can keep a profile-image endpoint within its storage budget?|An upload policy can bound file size and restrict content type so a profile-image endpoint accepts appropriately sized images.
 24.4|When does routing downloads through a CDN justify the added cost?
 30.3|How can an edge server authorize a private download without contacting the origin?
-33.2+34.5|What makes retrying a multipart transfer cheaper than restarting a single upload?
-37.1|What must a client submit before storage assembles the final object?
+33.2+34.5|What makes retrying a multipart transfer cheaper than restarting a single upload?|Object storage tracks multipart progress under an upload session. A client recovering from a failure only needs to resend missing parts.
+37.1|What must a client submit before storage assembles the final object?|Completing a multipart upload requires the part numbers and checksums so storage can assemble the final object.
 52.1|What deals with upload completions that the event-driven metadata path missed?
-67.2|How can a reconnecting client discover the parts that already arrived?
-68.4|Why set a lifecycle policy on incomplete multipart uploads?
-71.1-2|At what point should an uploaded file be marked available?
+67.2|How can a reconnecting client discover the parts that already arrived?|A reconnecting client can query the resumable session for parts already uploaded. S3 provides ListParts for this lookup.
+68.4|Why set a lifecycle policy on incomplete multipart uploads?|Incomplete multipart uploads incur storage charges. A lifecycle rule can remove abandoned parts after a day or two.
+71.1-2|At what point should an uploaded file be marked available?|A file can stay in a staging location while content checks run. Passing those checks lets the service move it to its final location and mark it available.
 78.4|Why keep queryable file metadata outside the object store?
-79.2-3|How can a storage event identify the corresponding metadata row?
+79.2-3|How can a storage event identify the corresponding metadata row?|Including an identifier in an object key lets a storage event point back to the exact metadata record to update.
 82.2|How does an edge cache handle the first and later downloads in the same region?
