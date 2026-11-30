@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "Return the indices of two distinct input positions whose values sum to target. Exactly one valid pair exists.\n\n**Examples**\n\n```text\nnums = [2, 7, 11, 15]\ntarget = 9\nOutput = [0, 1]\n```\n\n```text\nnums = [3, 3]\ntarget = 6\nOutput = [0, 1]\n```",
+  "solutions": [
+    {
+      "title": "Look up the missing value before recording this position",
+      "intuition": "The current value determines the missing value. A map of earlier positions tells you exactly where to find its partner.",
+      "hints": [
+        "For [3, 3] with target 6, why must the first lookup fail and the second succeed?"
+      ],
+      "approach": "At each position, look up the needed complement among earlier prices. If absent, save this value and its index for later positions.",
+      "code": "var twoSum = function(nums, target) {\n    const positions = new Map();\n    for (let i = 0; i < nums.length; i++) {\n        const needed = target - nums[i];\n        if (positions.has(needed)) {\n            return [positions.get(needed), i];\n        }\n        positions.set(nums[i], i);\n    }\n};",
+      "pythonCode": "class Solution:\n    def twoSum(self, nums, target):\n        positions = {}\n        for i, num in enumerate(nums):\n            needed = target - num\n            if needed in positions:\n                return [positions[needed], i]\n            positions[num] = i",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find two positions with the target sum\n    Start with no earlier positions\n    For each value and its position:\n        Work out which other value would complete the target\n        If that value was seen earlier:\n            Return its saved position and this position\n        Save the current position under the current value",
+        "python": "FUNCTION find two positions with the target sum\n    Start with no earlier positions\n    For each value and its position:\n        Work out which other value would complete the target\n        If that value was seen earlier:\n            Return its saved position and this position\n        Save the current position under the current value"
+      },
+      "walkthrough": "For nums [2, 7, 11, 15] and target 9:\ni = 0, value 2: need 7; no earlier values. Save 2 → 0.\ni = 1, value 7: need 2; it was at position 0. Return [0, 1]. The solution is complete, so 11 and 15 are never read.",
+      "pythonWalkthrough": "For nums [2, 7, 11, 15] and target 9:\ni = 0, value 2: need 7; no earlier values. Save 2 → 0.\ni = 1, value 7: need 2; it was at position 0. Return [0, 1]. The solution is complete, so 11 and 15 are never read.",
+      "explanation": "Only earlier positions enter the map. A returned pair therefore has distinct indices, even when its two values are equal. The problem guarantees a pair will be found. Time is expected linear.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of input values"
+      },
+      "example": "nums = [2, 7, 11, 15]\ntarget = 9\nOutput = [0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        9
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          3
+        ],
+        6
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          2,
+          4
+        ],
+        6
+      ],
+      "want": [
+        1,
+        2
+      ]
+    }
+  ],
+  "entryPoint": "twoSum"
+}

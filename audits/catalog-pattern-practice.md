@@ -1,5 +1,7 @@
 # Pattern practice progression audit
 
+The subsequent [concept-by-concept prerequisite audit](pattern-prerequisites/README.md) examines the transition from each practice sequence to real LeetCode questions and records the repairs.
+
 ## November 29, 2026
 
 Algo Practice opens directly to the 33 catalog topics. The 14 chapter-based courses, including the 268-lesson dynamic programming course, have their own NeetCode Algo Practice page.

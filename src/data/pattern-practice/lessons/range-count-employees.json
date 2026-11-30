@@ -1,0 +1,67 @@
+{
+  "descriptionMarkdown": "Given the hours of each employee, count how many employees worked at least target hours.\n\n**Examples**\n\n```text\nhours = [0, 1, 2, 3, 4]\ntarget = 2\nOutput = 3\n```\n\n```text\nhours = [5, 1, 4, 2, 2]\ntarget = 6\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count each qualifying employee",
+      "intuition": "Start with no employees counted and repeat the one-shift update for every employee.",
+      "hints": [
+        "Which two different employees count if both worked exactly the target number of hours?"
+      ],
+      "approach": "Visit each hour value once, incrementing for every qualifying shift.",
+      "code": "var numberOfEmployeesWhoMetTarget = function(hours, target) {\n    let count = 0;\n    for (const h of hours) {\n        if (h >= target) {\n            count += 1;\n        }\n    }\n    return count;\n};",
+      "pythonCode": "class Solution:\n    def numberOfEmployeesWhoMetTarget(self, hours, target):\n        count = 0\n        for h in hours:\n            if h >= target:\n                count += 1\n        return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count employees who meet the target\n    Start a count at zero\n    For each employee’s hours:\n        If the hours reach the target:\n            Count that employee\n    Return the final count",
+        "python": "FUNCTION count employees who meet the target\n    Start a count at zero\n    For each employee’s hours:\n        If the hours reach the target:\n            Count that employee\n    Return the final count"
+      },
+      "walkthrough": "For hours [0, 1, 2, 3, 4] with target 2:\n0 falls short, count 0.\n1 falls short, count 0.\n2 meets the goal, count 1.\n3 exceeds it, count 2.\n4 exceeds it, count 3. Return 3.",
+      "pythonWalkthrough": "For hours [0, 1, 2, 3, 4] with target 2:\n0 falls short, count 0.\n1 falls short, count 0.\n2 meets the goal, count 1.\n3 exceeds it, count 2.\n4 exceeds it, count 3. Return 3.",
+      "explanation": "Every employee is visited once; two employees with the same hours are counted separately.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of employees"
+      },
+      "example": "hours = [0, 1, 2, 3, 4]\ntarget = 2\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          5,
+          1,
+          4,
+          2,
+          2
+        ],
+        6
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          5,
+          5
+        ],
+        5
+      ],
+      "want": 2
+    }
+  ],
+  "entryPoint": "numberOfEmployeesWhoMetTarget"
+}

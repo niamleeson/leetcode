@@ -8,8 +8,8 @@
       "hints": [
         "Which information would be lost if you copied only the values?"
       ],
-      "code": "function solve(row) {\n    return row.map((value, col) => [col, value]);\n}",
-      "pythonCode": "def solve(row):\n    return [[col, value] for col, value in enumerate(row)]",
+      "code": "function solve(row) {\n    const cells = [];\n    for (let col = 0; col < row.length; col++) {\n        cells.push([col, row[col]]);\n    }\n    return cells;\n}",
+      "pythonCode": "def solve(row):\n    cells = []\n    for col in range(len(row)):\n        cells.append([col, row[col]])\n    return cells",
       "englishPseudocode": {
         "javascript": "FUNCTION read the cells of one row\n    Visit the cell positions from left to right\n    Pair each cell with its column number\n    Return the pairs in that order",
         "python": "FUNCTION read the cells of one row\n    Visit the cell positions from left to right\n    Pair each cell with its column number\n    Return the pairs in that order"

@@ -1,0 +1,82 @@
+{
+  "descriptionMarkdown": "The input holds two halves of length n. Return their entries interleaved, taking one from the first half and then one from the second.\n\n**Examples**\n\n```text\nnums = [2, 5, 1, 3, 4, 7]\nn = 3\nOutput = [2, 3, 5, 4, 1, 7]\n```\n\n```text\nnums = [8, 9]\nn = 1\nOutput = [8, 9]\n```",
+  "solutions": [
+    {
+      "title": "Interleave corresponding positions",
+      "intuition": "The last two exercises give you one complete iteration: find a pair and append it in order. There are n pairs.",
+      "hints": [
+        "If the input has six entries, why are there only three iterations?"
+      ],
+      "approach": "Visit each position within the first half. Read its pair and append the first-half value followed by the second-half value.",
+      "code": "var shuffle = function(nums, n) {\n    const out = [];\n    for (let i = 0; i < n; i++) {\n        out.push(nums[i]);\n        out.push(nums[n + i]);\n    }\n    return out;\n};",
+      "pythonCode": "class Solution:\n    def shuffle(self, nums, n):\n        out = []\n        for i in range(n):\n            out.append(nums[i])\n            out.append(nums[n + i])\n        return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION shuffle the array\n    Start an empty result\n    For each position in the first half:\n        Append its value\n        Append its partner from the second half\n    Return the interleaved values",
+        "python": "FUNCTION shuffle the array\n    Start an empty result\n    For each position in the first half:\n        Append its value\n        Append its partner from the second half\n    Return the interleaved values"
+      },
+      "walkthrough": "nums = [2, 5, 1 | 3, 4, 7], n = 3.\ni = 0: read slots 0 and 3; append 2 and 3 → [2, 3].\ni = 1: read slots 1 and 4; append 5 and 4 → [2, 3, 5, 4].\ni = 2: read slots 2 and 5; append 1 and 7 → [2, 3, 5, 4, 1, 7]. All pairs are present. Return the result.",
+      "pythonWalkthrough": "nums = [2, 5, 1 | 3, 4, 7], n = 3.\ni = 0: read slots 0 and 3; append 2 and 3 → [2, 3].\ni = 1: read slots 1 and 4; append 5 and 4 → [2, 3, 5, 4].\ni = 2: read slots 2 and 5; append 1 and 7 → [2, 3, 5, 4, 1, 7]. All pairs are present. Return the result.",
+      "explanation": "Increasing the first-half position visits every pair once. Appending the partner immediately keeps the two values adjacent.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of pairs, or half the length of the input"
+      },
+      "example": "nums = [2, 5, 1, 3, 4, 7]\nn = 3\nOutput = [2, 3, 5, 4, 1, 7]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          1,
+          3,
+          4,
+          7
+        ],
+        3
+      ],
+      "want": [
+        2,
+        3,
+        5,
+        4,
+        1,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          8,
+          9
+        ],
+        1
+      ],
+      "want": [
+        8,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2
+        ],
+        2
+      ],
+      "want": [
+        1,
+        2,
+        1,
+        2
+      ]
+    }
+  ],
+  "entryPoint": "shuffle"
+}

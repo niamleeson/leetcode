@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given a row and an interior position i, return true only if its value is strictly greater than both immediate neighbors.\n\n**Examples**\n\n```text\nrow = [2, 5, 3]\ni = 1\nOutput = true\n```\n\n```text\nrow = [2, 5, 5]\ni = 1\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Is one interior slot a peak?",
+      "intuition": "Being higher than one neighbor is not enough. A tie on either side also rules out a peak.",
+      "hints": [
+        "What happens at the first 5 in [2, 5, 5]?"
+      ],
+      "approach": "Compare the chosen value with the slot one step left and with the slot one step right.",
+      "code": "function solve(row, i) {\n    return row[i] > row[i - 1] && row[i] > row[i + 1];\n}",
+      "pythonCode": "def solve(row, i):\n    return row[i] > row[i - 1] and row[i] > row[i + 1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check one interior position\n    Return whether its value strictly exceeds the value on each side",
+        "python": "FUNCTION check one interior position\n    Return whether its value strictly exceeds the value on each side"
+      },
+      "walkthrough": "For [2, 5, 3] at i = 1, compare 5 with 2 on its left: larger. Compare 5 with 3 on its right: larger. Both are true, so return true.",
+      "pythonWalkthrough": "For [2, 5, 3] at i = 1, compare 5 with 2 on its left: larger. Compare 5 with 3 on its right: larger. Both are true, so return true.",
+      "explanation": "Only the three local values determine the result. The supplied position is interior, so both reads exist.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "row = [2, 5, 3]\ni = 1\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          3
+        ],
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          2,
+          5,
+          5
+        ],
+        1
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          7,
+          4,
+          1
+        ],
+        1
+      ],
+      "want": false
+    }
+  ]
+}

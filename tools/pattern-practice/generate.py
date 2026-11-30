@@ -144,10 +144,14 @@ def build():
             require(len(refs) == len(set(refs)) and len(refs) >= 2, f'Need distinct graduated lessons for {slug}/{route}')
             for lesson in lessons:
                 require(SLUG.fullmatch(lesson['source'].replace('--', '-')) and lesson['title'].strip(), f'Bad lesson in {route}')
+                if 'problemId' in lesson:
+                    real = questions.get(lesson['problemId'])
+                    require(real and lesson['title'] == real[0], f"Incorrect LeetCode checkpoint in {route}: {lesson}")
                 require(lesson['source'] in new_lessons | old_lessons, f"Missing lesson {lesson['source']}")
             used.update(refs)
             all_placements += len(lessons)
-            ranked.append(dict(slug=route, title=pattern['title'], lessons=lessons, matches=evidence))
+            ranked.append(dict(slug=route, title=pattern['title'], lessons=lessons, matches=evidence,
+                               **({'introduction': pattern['introduction']} if pattern.get('introduction') else {})))
         ranked.sort(key=lambda p: (-len(p['matches']), p['title']))
         all_members.update(members)
         all_matched.update(classified)

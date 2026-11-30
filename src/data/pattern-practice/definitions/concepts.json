@@ -1585,13 +1585,36 @@
             "title": "Total the prices in order"
           },
           {
+            "source": "range-record-total",
+            "title": "Record the total after one more price"
+          },
+          {
+            "source": "range-running-sum",
+            "title": "Running Sum of 1d Array",
+            "problemId": 1480
+          },
+          {
+            "source": "range-meet-one-target",
+            "title": "Does one shift meet the target?"
+          },
+          {
             "source": "concept-filter",
             "title": "Keep the passing scores"
+          },
+          {
+            "source": "range-count-one-target",
+            "title": "Update the count for one shift"
+          },
+          {
+            "source": "range-count-employees",
+            "title": "Number of Employees Who Met the Target",
+            "problemId": 2798
           }
         ],
         "signals": [
           "iterate-items"
-        ]
+        ],
+        "introduction": "Read one value at a time. First record running totals, then decide which values pass a threshold and count the ones that do."
       },
       {
         "slug": "indices",
@@ -1606,13 +1629,44 @@
             "title": "List the seats from start to stop"
           },
           {
+            "source": "range-read-a-slot",
+            "title": "Read the value at a given position"
+          },
+          {
             "source": "concept-flatten",
             "title": "Read the cells of one row"
+          },
+          {
+            "source": "arrays-hashing--place-a-value-in-both-halves",
+            "title": "Place a value in both halves"
+          },
+          {
+            "source": "range-write-one-twin",
+            "title": "Fill both copies of one slot"
+          },
+          {
+            "source": "range-concatenation",
+            "title": "Concatenation of Array",
+            "problemId": 1929
+          },
+          {
+            "source": "range-read-aligned-pair",
+            "title": "Read one pair from two packed halves"
+          },
+          {
+            "source": "range-append-a-pair",
+            "title": "Append one pair in order"
+          },
+          {
+            "source": "range-shuffle",
+            "title": "Shuffle the Array",
+            "problemId": 1470
           }
         ],
         "signals": [
           "visit-index-range"
-        ]
+        ],
+        "introduction": "Choose which positions a loop visits. First use a position to read a value. Then use the length of one half to find its partner in the other half."
       },
       {
         "slug": "positions-and-values",
@@ -1621,6 +1675,10 @@
           {
             "source": "concept-positions",
             "title": "List the occupied shelf numbers"
+          },
+          {
+            "source": "range-read-a-slot",
+            "title": "Read the value at a given position"
           },
           {
             "source": "concept-flatten",
@@ -1633,11 +1691,34 @@
           {
             "source": "flat-concepts-read-both",
             "title": "Keep the index when reporting a match"
+          },
+          {
+            "source": "range-letter-in-one-word",
+            "title": "Does this word contain the letter?"
+          },
+          {
+            "source": "range-word-indices",
+            "title": "Find Words Containing Character",
+            "problemId": 2942
+          },
+          {
+            "source": "range-interior-indices",
+            "title": "Which slots have two neighbors?"
+          },
+          {
+            "source": "range-peak-at-index",
+            "title": "Is one interior slot a peak?"
+          },
+          {
+            "source": "range-find-peaks",
+            "title": "Find the Peaks",
+            "problemId": 2951
           }
         ],
         "signals": [
           "index-and-value"
-        ]
+        ],
+        "introduction": "Keep a value and its position separate. Use the value to make a decision and return the position when it qualifies."
       },
       {
         "slug": "condition",
@@ -1652,13 +1733,44 @@
             "title": "Stop when the remaining tokens cannot pay"
           },
           {
+            "source": "range-count-purchases",
+            "title": "Count each purchase as it happens"
+          },
+          {
+            "source": "range-one-reduction",
+            "title": "Choose the next number"
+          },
+          {
+            "source": "range-reduce-to-zero",
+            "title": "Number of Steps to Reduce a Number to Zero",
+            "problemId": 1342
+          },
+          {
+            "source": "concept-digit",
+            "title": "Read the last digit"
+          },
+          {
+            "source": "flat-concepts-remove-digit",
+            "title": "Remove the units digit"
+          },
+          {
             "source": "concept-digits",
             "title": "Add the digits on a locker"
+          },
+          {
+            "source": "range-digit-product",
+            "title": "Multiply the digits of a positive number"
+          },
+          {
+            "source": "range-digit-difference",
+            "title": "Subtract the Product and Sum of Digits of an Integer",
+            "problemId": 1281
           }
         ],
         "signals": [
           "repeat-while"
-        ]
+        ],
+        "introduction": "Choose an update, repeat while work remains, and count the updates. Then reuse that stopping rule to process one decimal digit at a time."
       }
     ]
   }

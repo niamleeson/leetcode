@@ -1,0 +1,10 @@
+# Concurrency
+
+[Audit scope and results](README.md)
+
+Each row follows one pattern from the last exercise in the November 29 baseline to its first catalog link. The difficulty counts cover all of that pattern’s catalog references. The finding describes the saved solution or the variant named in the finding.
+
+| Pattern and former last exercise | First catalog link | All references (Easy / Medium / Hard) | What the handoff requires |
+| --- | --- | --- | --- |
+| [Coordinate turns with permits](https://niamleeson.github.io/leetcode/#/algo-practice/topic/concurrency?pattern=permits)<br>[Wake a waiting worker on permit handoff](https://niamleeson.github.io/leetcode/#/algo-practice/topic/concurrency?pattern=permits&lesson=flat-applied-blocking-turns) | [#1114 Print in Order](https://niamleeson.github.io/leetcode/#/problem/1114) · Easy · [saved implementation](https://github.com/niamleeson/leetcode/blob/7e4c0e4d9426b3f1a4db568746624924cd518907/public/solutions/1114-830e41e7db6dccd1.json) | 1 / 5 / 0 | Print in Order's Python solution uses two distinct events and waits at two boundaries. A single permit handoff does not provide both dependencies. Let third arrive first and show which event releases it. |
+| [Allow only one owner of shared state](https://niamleeson.github.io/leetcode/#/algo-practice/topic/concurrency?pattern=exclusion)<br>[Replay entries and exits at one locked room](https://niamleeson.github.io/leetcode/#/algo-practice/topic/concurrency?pattern=exclusion&lesson=applied-replay-exclusive-lock) | [#1226 The Dining Philosophers](https://niamleeson.github.io/leetcode/#/problem/1226) · Medium · [saved implementation](https://github.com/niamleeson/leetcode/blob/7e4c0e4d9426b3f1a4db568746624924cd518907/public/solutions/1226-51a080a06e575653.json) | 1 / 2 / 0 | Dining Philosophers takes two locks per worker and also limits admission to prevent circular waiting. Protecting one room never encounters deadlock. Trace two workers holding one resource each before adding an ordering or admission limit. |

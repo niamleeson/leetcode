@@ -12,7 +12,7 @@ function Matches({ topic, pattern }: { topic: PatternTopic; pattern: RankedPatte
   const [open, setOpen] = useState(false);
   const [limit, setLimit] = useState(15);
   return <details className={muted} onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary className="cursor-pointer">Matched catalog problems ({fmt(pattern.matches.length)})</summary>
+    <summary className="cursor-pointer">{pattern.title} ({fmt(pattern.matches.length)})</summary>
     {open && <><ul className="mt-2 space-y-2">
       {pattern.matches.slice(0, limit).map(([id, flags]) => <li key={id}>
         <Link className={link} to={'/problem/' + id}>#{id} {topic.problems[id]}</Link>
@@ -26,10 +26,17 @@ function Topic({ data }: { data: PatternTopic }) {
   const [params] = useSearchParams();
   const selected = params.get('pattern');
   const source = params.get('lesson');
+  const references = params.has('references');
   useEffect(() => {
     if (!source && selected) document.getElementById('practice-' + selected)?.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [source, selected]);
+  }, [source, selected, references]);
+  if (references) return <div className="mx-auto max-w-3xl space-y-5">
+    <Link className={link} to={patternUrl(data.slug)}>← {data.title} lessons</Link>
+    <h1 className="text-2xl font-bold">{data.title} catalog references</h1>
+    <p className={muted}>These matches show where a technique appears. A problem can require several other techniques.</p>
+    {data.patterns.map(p => <Matches key={p.slug} topic={data} pattern={p}/>)}
+  </div>;
   if (source) {
     const pattern = data.patterns.find(p => p.slug === selected);
     const index = pattern?.lessons.findIndex(l => l.source === source) ?? -1;
@@ -55,11 +62,12 @@ function Topic({ data }: { data: PatternTopic }) {
           <h2 className="font-semibold"><span className="mr-2 text-gray-500">#{rank}</span>{p.title}</h2>
           <span className={muted}>{fmt(count)} of {fmt(data.count)} · {Number((count * 100 / data.count).toFixed(1))}%</span>
         </div>
+        {p.introduction && <p className={muted}>{p.introduction}</p>}
         <ol aria-label={p.title + ' lessons in learning order'} className="list-decimal space-y-1 pl-6 text-gray-500">{p.lessons.map(l =>
-          <li key={l.source}><Link className={link + ' inline-block py-1'} to={patternUrl(data.slug, p.slug, l.source)}>{l.title}</Link></li>)}</ol>
-        <Matches topic={data} pattern={p}/>
+          <li key={l.source}><Link className={link + ' inline-block py-1'} to={patternUrl(data.slug, p.slug, l.source)}>{l.problemId && <span className="mr-1 text-gray-500">#{l.problemId}</span>}{l.title}</Link></li>)}</ol>
       </li>;
     })}</ol>
+    <Link className={link} to={patternUrl(data.slug) + '?references=1'}>Catalog references</Link>
     {data.official.length > 0 && <details className={muted}><summary className="cursor-pointer">Official tags on these problems</summary>
       <ul className="mt-2 grid gap-x-4 sm:grid-cols-2">{data.official.map(([name, n]) => <li key={name}>{name} · {fmt(n)}</li>)}</ul></details>}
   </div>;

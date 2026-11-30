@@ -99,7 +99,9 @@ async function checkLessonExamples() {
       for (const [i, { args, want }] of doc.cases.entries()) {
         const printed = [];
         try {
-          const returned = await vm.runInNewContext(solution.code + '\nsolve(...args)', { args: structuredClone(args), console: { log: v => printed.push(v) } }, { timeout: 1500 });
+          const entry = doc.entryPoint || 'solve';
+          assert.match(entry, /^[a-zA-Z_$][a-zA-Z0-9_$]*$/);
+          const returned = await vm.runInNewContext(solution.code + '\n' + entry + '(...args)', { args: structuredClone(args), console: { log: v => printed.push(v) } }, { timeout: 1500 });
           const actual = doc.output === 'prints' ? printed : returned;
           match(JSON.parse(JSON.stringify(actual)), want);
         } catch (error) {

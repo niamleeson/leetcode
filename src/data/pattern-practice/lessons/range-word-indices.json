@@ -1,0 +1,69 @@
+{
+  "descriptionMarkdown": "Return the indices of the words containing x. Emit each qualifying word index once.\n\n**Examples**\n\n```text\nwords = [\"leet\", \"code\"]\nx = \"e\"\nOutput = [0, 1]\n```\n\n```text\nwords = [\"abc\", \"bcd\", \"aaaa\", \"cbc\"]\nx = \"a\"\nOutput = [0, 2]\n```",
+  "solutions": [
+    {
+      "title": "Keep the position of each qualifying word",
+      "intuition": "The membership check decides whether to keep a word. Its position supplies the answer you record.",
+      "hints": [
+        "If a word contains three copies of x, how many positions in the input list does that word occupy?"
+      ],
+      "approach": "Visit the word positions in order. Append the current index whenever the word contains the requested character.",
+      "code": "var findWordsContaining = function(words, x) {\n    const result = [];\n    for (let i = 0; i < words.length; i++) {\n        if (words[i].includes(x)) {\n            result.push(i);\n        }\n    }\n    return result;\n};",
+      "pythonCode": "class Solution:\n    def findWordsContaining(self, words, x):\n        result = []\n        for i, word in enumerate(words):\n            if x in word:\n                result.append(i)\n        return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the positions of qualifying words\n    Start an empty answer\n    Visit each word together with its position\n        If the word contains the requested character:\n            Record its position once\n    Return the recorded positions",
+        "python": "FUNCTION find the positions of qualifying words\n    Start an empty answer\n    Visit each word together with its position\n        If the word contains the requested character:\n            Record its position once\n    Return the recorded positions"
+      },
+      "walkthrough": "For words [leet, code] and x = e:\nPosition 0: leet contains e, so record 0 once → [0].\nPosition 1: code contains e, so record 1 → [0, 1].\nReturn [0, 1].",
+      "pythonWalkthrough": "For words [leet, code] and x = e:\nPosition 0: leet contains e, so record 0 once → [0].\nPosition 1: code contains e, so record 1 → [0, 1].\nReturn [0, 1].",
+      "explanation": "Every input word receives one membership check. A successful check appends the index, so repeated characters cannot duplicate that index.",
+      "timeComplexity": "O(C)",
+      "spaceComplexity": "O(K + 1)",
+      "variables": {
+        "C": "total characters across the nonempty input words",
+        "K": "number of matching words in the returned list"
+      },
+      "example": "words = [\"leet\", \"code\"]\nx = \"e\"\nOutput = [0, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "leet",
+          "code"
+        ],
+        "e"
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          "abc",
+          "bcd",
+          "aaaa",
+          "cbc"
+        ],
+        "a"
+      ],
+      "want": [
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          "abc"
+        ],
+        "z"
+      ],
+      "want": []
+    }
+  ],
+  "entryPoint": "findWordsContaining"
+}

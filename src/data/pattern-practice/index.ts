@@ -1,9 +1,10 @@
 import overview from './generated/index.json';
 
-export interface PatternLesson { title: string; source: string }
+export interface PatternLesson { title: string; source: string; problemId?: number }
 export interface RankedPattern {
   slug: string;
   title: string;
+  introduction?: string;
   lessons: PatternLesson[];
   matches: [number, number][];
 }

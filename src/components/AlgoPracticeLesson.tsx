@@ -32,10 +32,12 @@ export default function AlgoPracticeLesson({ step, chapter, backUrl, backLabel, 
       <span className="text-xs text-gray-400 light:text-gray-600">{chapter} · {step.number}</span>
     </div>
     <header><h1 className="text-2xl font-bold text-white light:text-gray-900">{step.title}</h1>
+      {step.problemId && <Link className={linkStyle} to={'/problem/' + step.problemId}>LeetCode #{step.problemId} · Open problem page</Link>}
       {original && <Link to={original} className={linkStyle}>Open original problem</Link>}</header>
+    {step.problemId && <CatalogProblemContent id={step.problemId} descriptionOnly />}
     {old?.daily && <CatalogProblemContent id={old.daily.id} descriptionOnly />}
     {lesson ? <>
-      {lesson.descriptionMarkdown && <section aria-label="Problem description" className="problem-template-description space-y-3">
+      {!step.problemId && lesson.descriptionMarkdown && <section aria-label="Problem description" className="problem-template-description space-y-3">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500">Problem</h2><RichText text={lesson.descriptionMarkdown}/></section>}
       {lesson.compareSolutions ? <SolutionComparison solutions={lesson.solutions.slice(0, 2)} memoizedDfs={lesson.solutions[2]} /> :
         lesson.solutions.map((s, i) => <StudySolution key={s.title} label="Solution" solution={s} index={i}/>)}

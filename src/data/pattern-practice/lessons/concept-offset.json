@@ -9,7 +9,7 @@
         "Which seat number belongs to the next group?"
       ],
       "code": "function solve(start, stop) {\n    const seats = [];\n    for (let i = start; i < stop; i++) {\n        seats.push(i);\n    }\n    return seats;\n}",
-      "pythonCode": "def solve(start, stop):\n    return list(range(start, stop))",
+      "pythonCode": "def solve(start, stop):\n    seats = []\n    for i in range(start, stop):\n        seats.append(i)\n    return seats",
       "englishPseudocode": {
         "javascript": "FUNCTION list the seats from start to stop\n    Start at the first included seat\n    Visit consecutive seats until reaching the excluded boundary\n    Return the seats you visited",
         "python": "FUNCTION list the seats from start to stop\n    Start at the first included seat\n    Visit consecutive seats until reaching the excluded boundary\n    Return the seats you visited"

@@ -1,0 +1,10 @@
+# Tries
+
+[Audit scope and results](README.md)
+
+Each row follows one pattern from the last exercise in the November 29 baseline to its first catalog link. The difficulty counts cover all of that pattern’s catalog references. The finding describes the saved solution or the variant named in the finding.
+
+| Pattern and former last exercise | First catalog link | All references (Easy / Medium / Hard) | What the handoff requires |
+| --- | --- | --- | --- |
+| [Build and follow shared word prefixes](https://niamleeson.github.io/leetcode/#/algo-practice/topic/prefix-trees?pattern=paths)<br>[Build a tiny dictionary and look up a word](https://niamleeson.github.io/leetcode/#/algo-practice/topic/prefix-trees?pattern=paths&lesson=flat-concepts-dictionary) | [#140 Word Break II](https://niamleeson.github.io/leetcode/#/problem/140) · Hard · [saved implementation](https://github.com/niamleeson/leetcode/blob/7e4c0e4d9426b3f1a4db568746624924cd518907/public/solutions/140-d720f4cf971d6736.json) | 0 / 10 / 12 | Word Break II enumerates every segmentation and memoizes suffix results in its displayed solution. Trie membership alone cannot construct sentences. Insert Implement Trie as the dictionary checkpoint before any segmentation problem. |
+| [Follow the best XOR branches in a binary trie](https://niamleeson.github.io/leetcode/#/algo-practice/topic/prefix-trees?pattern=bit-trie)<br>[Choose a partner from a whole binary trie](https://niamleeson.github.io/leetcode/#/algo-practice/topic/prefix-trees?pattern=bit-trie&lesson=flat-concepts-xor-path) | [#421 Maximum XOR of Two Numbers in an Array](https://niamleeson.github.io/leetcode/#/problem/421) · Medium · [saved implementation](https://github.com/niamleeson/leetcode/blob/7e4c0e4d9426b3f1a4db568746624924cd518907/public/solutions/421-c8bc28c66d81d6be.json) | 0 / 1 / 4 | #421 repeats the best-partner query for each input and retains the global XOR maximum. Compute it for one chosen value, then for all values, including duplicate numbers and a zero. |

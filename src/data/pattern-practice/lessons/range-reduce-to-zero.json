@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Count the steps until num is zero. Each positive even value is halved and each odd value is reduced by one.\n\n**Examples**\n\n```text\nnum = 14\nOutput = 6\n```\n\n```text\nnum = 0\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count one operation per visit",
+      "intuition": "You already know how to choose one update and how to count updates until a condition stops the loop.",
+      "hints": [
+        "Should a starting value of zero count as a step?"
+      ],
+      "approach": "While the number is positive, perform its prescribed update and count one step.",
+      "code": "var numberOfSteps = function(num) {\n    let steps = 0;\n    while (num > 0) {\n        if (num % 2 === 0) {\n            num = num / 2;\n        } else {\n            num -= 1;\n        }\n        steps += 1;\n    }\n    return steps;\n};",
+      "pythonCode": "class Solution:\n    def numberOfSteps(self, num):\n        steps = 0\n        while num > 0:\n            if num % 2 == 0:\n                num //= 2\n            else:\n                num -= 1\n            steps += 1\n        return steps",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count reductions to zero\n    Start a step count at zero\n    While a positive number remains:\n        If it is even, halve it\n        Otherwise subtract one\n        Count the operation just completed\n    Return the count",
+        "python": "FUNCTION count reductions to zero\n    Start a step count at zero\n    While a positive number remains:\n        If it is even, halve it\n        Otherwise subtract one\n        Count the operation just completed\n    Return the count"
+      },
+      "walkthrough": "Start at 14 with 0 steps.\n14 is even → 7 (step 1).\n7 is odd → 6 (step 2).\n6 is even → 3 (step 3).\n3 is odd → 2 (step 4).\n2 is even → 1 (step 5).\n1 is odd → 0 (step 6). Stop and return 6.",
+      "pythonWalkthrough": "Start at 14 with 0 steps.\n14 is even → 7 (step 1).\n7 is odd → 6 (step 2).\n6 is even → 3 (step 3).\n3 is odd → 2 (step 4).\n2 is even → 1 (step 5).\n1 is odd → 0 (step 6). Stop and return 6.",
+      "explanation": "Each odd number above one becomes even after one subtraction. Each subsequent halving removes one binary digit. Zero runs no loop iterations.",
+      "timeComplexity": "O(1 + log(N + 1))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "initial number"
+      },
+      "example": "num = 14\nOutput = 6"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        14
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        0
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        8
+      ],
+      "want": 4
+    }
+  ],
+  "entryPoint": "numberOfSteps"
+}

@@ -1,0 +1,62 @@
+{
+  "descriptionMarkdown": "Return true if at least one value occurs twice in nums, otherwise return false.\n\n**Examples**\n\n```text\nnums = [1, 2, 3, 1]\nOutput = true\n```\n\n```text\nnums = [1, 2, 3, 4]\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Look for an earlier occurrence",
+      "intuition": "The first repeated value is enough to settle the question. This time the caller wants a yes/no answer.",
+      "hints": [
+        "What should a one-element list return?"
+      ],
+      "approach": "Check each value against the set of strictly earlier values. Stop at the first match; otherwise remember the value for later.",
+      "code": "var containsDuplicate = function(nums) {\n    const seen = new Set();\n    for (const num of nums) {\n        if (seen.has(num)) return true;\n        seen.add(num);\n    }\n    return false;\n};",
+      "pythonCode": "class Solution:\n    def containsDuplicate(self, nums):\n        seen = set()\n        for num in nums:\n            if num in seen:\n                return True\n            seen.add(num)\n        return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION detect a duplicate\n    Start with no earlier values\n    For each value in input order:\n        If it was seen earlier, return true\n        Remember it for later positions\n    Return false after all values are distinct",
+        "python": "FUNCTION detect a duplicate\n    Start with no earlier values\n    For each value in input order:\n        If it was seen earlier, return true\n        Remember it for later positions\n    Return false after all values are distinct"
+      },
+      "walkthrough": "Visit [1, 2, 3, 1].\n1 is new → remember {1}.\n2 is new → {1, 2}.\n3 is new → {1, 2, 3}.\n1 is present before this visit → return true.",
+      "pythonWalkthrough": "Visit [1, 2, 3, 1].\n1 is new → remember {1}.\n2 is new → {1, 2}.\n3 is new → {1, 2, 3}.\n1 is present before this visit → return true.",
+      "explanation": "Checking before insertion ensures the current occurrence never matches itself. Set operations take expected constant time per value.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of values in nums"
+      },
+      "example": "nums = [1, 2, 3, 1]\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          -1,
+          -1
+        ]
+      ],
+      "want": true
+    }
+  ],
+  "entryPoint": "containsDuplicate"
+}

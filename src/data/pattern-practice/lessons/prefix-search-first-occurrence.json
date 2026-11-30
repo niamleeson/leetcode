@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Find the first starting position of needle in haystack or return −1. Both inputs are nonempty lowercase strings.\n\n**Examples**\n\n```text\nhaystack = \"aaab\"\nneedle = \"aab\"\nOutput = 1\n```\n\n```text\nhaystack = \"leetcode\"\nneedle = \"leeto\"\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Build and search with a prefix table",
+      "intuition": "You have built a prefix table and used a supplied table during a search. This application connects the two: build the table for the needle, then scan the haystack.",
+      "hints": [
+        "After a match ending at index 3 with three matched letters, at which index did it begin?"
+      ],
+      "approach": "Build the needle’s table. Match each text letter, falling back without skipping that letter. As soon as the whole needle matches, return its starting position.",
+      "code": "function prefixLengths(word) {\n    const table = Array(word.length).fill(0);\n    let matched = 0;\n    for (let i = 1; i < word.length; i++) {\n        while (matched > 0 && word[i] !== word[matched]) {\n            matched = table[matched - 1];\n        }\n        if (word[i] === word[matched]) matched += 1;\n        table[i] = matched;\n    }\n    return table;\n}\n\nvar strStr = function(haystack, needle) {\n    const table = prefixLengths(needle);\n    let matched = 0;\n    for (let i = 0; i < haystack.length; i++) {\n        while (matched > 0 && haystack[i] !== needle[matched]) {\n            matched = table[matched - 1];\n        }\n        if (haystack[i] === needle[matched]) matched += 1;\n        if (matched === needle.length) return i - matched + 1;\n    }\n    return -1;\n};",
+      "pythonCode": "def prefix_lengths(word):\n    table = [0] * len(word)\n    matched = 0\n    for i in range(1, len(word)):\n        while matched > 0 and word[i] != word[matched]:\n            matched = table[matched - 1]\n        if word[i] == word[matched]:\n            matched += 1\n        table[i] = matched\n    return table\n\nclass Solution:\n    def strStr(self, haystack, needle):\n        table = prefix_lengths(needle)\n        matched = 0\n        for i, letter in enumerate(haystack):\n            while matched > 0 and letter != needle[matched]:\n                matched = table[matched - 1]\n            if letter == needle[matched]:\n                matched += 1\n            if matched == len(needle):\n                return i - matched + 1\n        return -1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build prefix lengths\n    Begin with no reusable ending at the first letter\n    For each later letter:\n        Fall back through shorter endings until the new letter can extend one or the length is zero\n        Count the new letter if it extends the candidate\n        Save the resulting length for this position\n    Return the table\n\nFUNCTION find the first occurrence\n    Build the prefix table for the needle\n    Match text letters in order, starting with no matched prefix\n        Retry the current letter against shorter candidates after a mismatch\n        Extend the surviving candidate if the letter agrees\n        If the whole needle just matched, return where it started\n    Return minus one if the text ends without a match",
+        "python": "FUNCTION build prefix lengths\n    Begin with no reusable ending at the first letter\n    For each later letter:\n        Fall back through shorter endings until the new letter can extend one or the length is zero\n        Count the new letter if it extends the candidate\n        Save the resulting length for this position\n    Return the table\n\nFUNCTION find the first occurrence\n    Build the prefix table for the needle\n    Match text letters in order, starting with no matched prefix\n        Retry the current letter against shorter candidates after a mismatch\n        Extend the surviving candidate if the letter agrees\n        If the whole needle just matched, return where it started\n    Return minus one if the text ends without a match"
+      },
+      "walkthrough": "Needle aab: the first a has border 0. The second a extends the border to 1. At b, fall from length 1 to 0, and b still differs from a; store 0. Table [0, 1, 0].\nHaystack aaab: index 0 a → matched 1. Index 1 a → 2. Index 2 a disagrees with b: fall back to length 1, retry a, reach 2 again. Index 3 b → 3. Three letters ending at 3 began at 1. Return 1.",
+      "pythonWalkthrough": "Needle aab: the first a has border 0. The second a extends the border to 1. At b, fall from length 1 to 0, and b still differs from a; store 0. Table [0, 1, 0].\nHaystack aaab: index 0 a → matched 1. Index 1 a → 2. Index 2 a disagrees with b: fall back to length 1, retry a, reach 2 again. Index 3 b → 3. Three letters ending at 3 began at 1. Return 1.",
+      "explanation": "The table retains the longest prefix that is also a suffix of the portion matched so far. Each successful extension can pay for a later fallback, so the two scans together take linear time.",
+      "timeComplexity": "O(N + M)",
+      "spaceComplexity": "O(M)",
+      "variables": {
+        "N": "haystack length",
+        "M": "needle length"
+      },
+      "example": "haystack = \"aaab\"\nneedle = \"aab\"\nOutput = 1"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "aaab",
+        "aab"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        "leetcode",
+        "leeto"
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        "sadbutsad",
+        "sad"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "a",
+        "aa"
+      ],
+      "want": -1
+    }
+  ],
+  "entryPoint": "strStr"
+}

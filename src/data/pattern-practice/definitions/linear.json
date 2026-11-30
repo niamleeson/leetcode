@@ -24,16 +24,34 @@
             "title": "Mark one integer as present"
           },
           {
+            "source": "membership-set",
+            "title": "Ask a set about one value"
+          },
+          {
             "source": "arrays-hashing--find-the-first-repeated-integer",
             "title": "Find the first repeated integer"
+          },
+          {
+            "source": "membership-duplicate",
+            "title": "Contains Duplicate",
+            "problemId": 217
           },
           {
             "source": "arrays-hashing--find-the-earlier-partner",
             "title": "Find the earlier partner"
           },
           {
+            "source": "membership-position",
+            "title": "Remember where one earlier value occurred"
+          },
+          {
             "source": "flat-linear-find-both-ticket-positions-for-an-exact-fare",
             "title": "Find both ticket positions for an exact fare"
+          },
+          {
+            "source": "membership-two-sum",
+            "title": "Two Sum",
+            "problemId": 1
           }
         ],
         "tags": [
@@ -41,7 +59,8 @@
         ],
         "terms": [
           "\\bhash set\\b"
-        ]
+        ],
+        "introduction": "First ask whether a value has appeared. Then remember its position so that a second value can find a partner."
       },
       {
         "slug": "count-occurrences",
@@ -445,8 +464,34 @@
             "title": "Build every reusable prefix length"
           },
           {
+            "source": "prefix-search-retry-letter",
+            "title": "Keep the text letter while the prefix gets shorter"
+          },
+          {
             "source": "flat-linear-find-a-label-using-its-prefix-table",
             "title": "Find a label using its prefix table"
+          },
+          {
+            "source": "prefix-search-first-occurrence",
+            "title": "Find the Index of the First Occurrence in a String",
+            "problemId": 28
+          },
+          {
+            "source": "prefix-search-shift",
+            "title": "Find the shift described by a border"
+          },
+          {
+            "source": "prefix-search-tile",
+            "title": "Can this shift tile the entire word?"
+          },
+          {
+            "source": "prefix-search-shorter-border",
+            "title": "Try the next shorter overlap"
+          },
+          {
+            "source": "prefix-search-repeated",
+            "title": "Repeated Substring Pattern",
+            "problemId": 459
           }
         ],
         "tags": [
@@ -454,7 +499,8 @@
         ],
         "terms": [
           "\\bKMP\\b|\\bprefix function\\b"
-        ]
+        ],
+        "introduction": "Learn which ending can be reused after a mismatch. Build that information once, use it to search text, then use the last overlap to test whole-word repetition."
       },
       {
         "slug": "reuse-a-z-prefix-match-box",

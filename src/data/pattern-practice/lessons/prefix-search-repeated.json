@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Decide whether a nonempty string consists of multiple copies of one shorter string.\n\n**Examples**\n\n```text\ns = \"abab\"\nOutput = true\n```\n\n```text\ns = \"aba\"\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Test the block width supplied by each overlap",
+      "intuition": "A repeated block leaves an overlap between the beginning and ending of the word. The prefix table lets you try every such overlap, longest first.",
+      "hints": [
+        "Can a positive last border alone rule out a partial final block?"
+      ],
+      "approach": "Build the prefix table. For each positive final border, test whether the corresponding width divides the word length. If a partial block remains, follow the table link to the next shorter border. Return false if none works.",
+      "code": "function prefixLengths(word) {\n    const table = Array(word.length).fill(0);\n    let matched = 0;\n    for (let i = 1; i < word.length; i++) {\n        while (matched > 0 && word[i] !== word[matched]) {\n            matched = table[matched - 1];\n        }\n        if (word[i] === word[matched]) matched += 1;\n        table[i] = matched;\n    }\n    return table;\n}\n\nvar repeatedSubstringPattern = function(s) {\n    const table = prefixLengths(s);\n    const n = s.length;\n    let border = table[n - 1];\n    while (border > 0) {\n        const width = n - border;\n        if (n % width === 0) return true;\n        border = table[border - 1];\n    }\n    return false;\n};",
+      "pythonCode": "def prefix_lengths(word):\n    table = [0] * len(word)\n    matched = 0\n    for i in range(1, len(word)):\n        while matched > 0 and word[i] != word[matched]:\n            matched = table[matched - 1]\n        if word[i] == word[matched]:\n            matched += 1\n        table[i] = matched\n    return table\n\nclass Solution:\n    def repeatedSubstringPattern(self, s):\n        table = prefix_lengths(s)\n        n = len(s)\n        border = table[-1]\n        while border > 0:\n            width = n - border\n            if n % width == 0:\n                return True\n            border = table[border - 1]\n        return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION build prefix lengths\n    Begin with no reusable ending at the first letter\n    For each later letter:\n        Fall back through shorter endings until the new letter can extend one or the length is zero\n        Count the new letter if it extends the candidate\n        Save the resulting length for this position\n    Return the table\n\nFUNCTION test for a repeating substring\n    Build the word’s prefix table\n    Begin with the longest matching prefix and suffix\n    While a positive overlap remains:\n        Work out the block width that would produce that overlap\n        If whole blocks fill the word, return true\n        Retry with the next shorter overlap from the table\n    Return false after all possible overlaps fail",
+        "python": "FUNCTION build prefix lengths\n    Begin with no reusable ending at the first letter\n    For each later letter:\n        Fall back through shorter endings until the new letter can extend one or the length is zero\n        Count the new letter if it extends the candidate\n        Save the resulting length for this position\n    Return the table\n\nFUNCTION test for a repeating substring\n    Build the word’s prefix table\n    Begin with the longest matching prefix and suffix\n    While a positive overlap remains:\n        Work out the block width that would produce that overlap\n        If whole blocks fill the word, return true\n        Retry with the next shorter overlap from the table\n    Return false after all possible overlaps fail"
+      },
+      "walkthrough": "For abab, begin with entry 0. The next b differs from a → 0. The next a matches → 1. The last b extends that match → 2. The table is [0, 0, 1, 2]. The last border is 2, giving width 4 − 2 = 2. Two complete ab blocks fill the word, so return true.\nFor ababa the table is [0, 0, 1, 2, 3]. Border 3 gives width 2 with one letter left over. The next border is table[2] = 1; width 4 also leaves one letter. The next border is table[0] = 0. No candidates remain, so return false.",
+      "pythonWalkthrough": "For abab, begin with entry 0. The next b differs from a → 0. The next a matches → 1. The last b extends that match → 2. The table is [0, 0, 1, 2]. The last border is 2, giving width 4 − 2 = 2. Two complete ab blocks fill the word, so return true.\nFor ababa the table is [0, 0, 1, 2, 3]. Border 3 gives width 2 with one letter left over. The next border is table[2] = 1; width 4 also leaves one letter. The next border is table[0] = 0. No candidates remain, so return false.",
+      "explanation": "If copies of a shorter block fill a word, shifting by one block makes the nonempty overlap agree, so the corresponding border must appear on the table chain. Conversely, a positive border means letters one block-width apart agree everywhere they overlap. If that width divides the length, each block therefore equals the first one. Each failed test moves to a strictly shorter border.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of letters in the input word"
+      },
+      "example": "s = \"abab\"\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "abab"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "aba"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "abcabcabcabc"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "ababa"
+      ],
+      "want": false
+    }
+  ],
+  "entryPoint": "repeatedSubstringPattern"
+}

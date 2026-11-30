@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "Return true if a shift of hours hours meets a goal of at least target hours; otherwise return false. Equality counts.\n\n**Examples**\n\n```text\nhours = 5\ntarget = 5\nOutput = true\n```\n\n```text\nhours = 4\ntarget = 5\nOutput = false\n```",
+  "solutions": [
+    {
+      "title": "Does one shift meet the target?",
+      "intuition": "At least includes the exact threshold.",
+      "hints": [
+        "Does a five-hour shift meet a five-hour goal?"
+      ],
+      "approach": "Compare the shift with the inclusive threshold.",
+      "code": "function solve(hours, target) {\n    return hours >= target;\n}",
+      "pythonCode": "def solve(hours, target):\n    return hours >= target",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a shift\n    Return whether the shift reached or exceeded the goal",
+        "python": "FUNCTION check a shift\n    Return whether the shift reached or exceeded the goal"
+      },
+      "walkthrough": "Compare 5 hours with a target of 5. The two are equal, so this employee qualifies. Return true.",
+      "pythonWalkthrough": "Compare 5 hours with a target of 5. The two are equal, so this employee qualifies. Return true.",
+      "explanation": "The same test covers both strictly more hours and equality.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "hours = 5\ntarget = 5\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        5
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        4,
+        5
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        6,
+        5
+      ],
+      "want": true
+    }
+  ]
+}

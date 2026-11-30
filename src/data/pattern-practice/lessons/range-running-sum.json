@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "Given nums, return the total up to and including each element, in the original order.\n\n**Examples**\n\n```text\nnums = [1, 2, 3, 4]\nOutput = [1, 3, 6, 10]\n```\n\n```text\nnums = [3, -3, 2]\nOutput = [3, 0, 2]\n```",
+  "solutions": [
+    {
+      "title": "Record the total after each value",
+      "intuition": "The previous exercise saved one running total. Apply the same update once per input value.",
+      "hints": [
+        "If the next number is negative, does the total still belong in the output?"
+      ],
+      "approach": "Begin with a total of zero. Add each number and append the updated total before proceeding.",
+      "code": "var runningSum = function(nums) {\n    let total = 0;\n    const out = [];\n    for (const num of nums) {\n        total += num;\n        out.push(total);\n    }\n    return out;\n};",
+      "pythonCode": "class Solution:\n    def runningSum(self, nums):\n        total = 0\n        out = []\n        for num in nums:\n            total += num\n            out.append(total)\n        return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION record running sums\n    Start with zero and an empty history\n    For each number in order:\n        Add the number to the current total\n        Record that total as the next answer\n    Return the history",
+        "python": "FUNCTION record running sums\n    Start with zero and an empty history\n    For each number in order:\n        Add the number to the current total\n        Record that total as the next answer\n    Return the history"
+      },
+      "walkthrough": "Read [1, 2, 3, 4].\nStart with total 0 and history [].\nRead 1: total 1, history [1].\nRead 2: total 3, history [1, 3].\nRead 3: total 6, history [1, 3, 6].\nRead 4: total 10, history [1, 3, 6, 10]. Return the history.",
+      "pythonWalkthrough": "Read [1, 2, 3, 4].\nStart with total 0 and history [].\nRead 1: total 1, history [1].\nRead 2: total 3, history [1, 3].\nRead 3: total 6, history [1, 3, 6].\nRead 4: total 10, history [1, 3, 6, 10]. Return the history.",
+      "explanation": "After each visit, the total includes every number read so far and the history has one entry for every visited position.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of input values"
+      },
+      "example": "nums = [1, 2, 3, 4]\nOutput = [1, 3, 6, 10]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "want": [
+        1,
+        3,
+        6,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          -3,
+          2
+        ]
+      ],
+      "want": [
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "want": [
+        0
+      ]
+    }
+  ],
+  "entryPoint": "runningSum"
+}

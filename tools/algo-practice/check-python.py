@@ -34,7 +34,8 @@ for file in sorted(directory.glob('*.json')) + sorted(pattern_lessons.glob('*.js
             namespace = {}
             exec(compile(solution['pythonCode'], file.name, 'exec'), namespace)
             with contextlib.redirect_stdout(io.StringIO()) as output:
-                result = namespace['solve'](*copy.deepcopy(example['args']))
+                run = getattr(namespace['Solution'](), doc['entryPoint']) if 'entryPoint' in doc else namespace['solve']
+                result = run(*copy.deepcopy(example['args']))
                 if inspect.isawaitable(result):
                     result = asyncio.run(result)
             if doc.get('output') == 'prints':

@@ -1,6 +1,6 @@
 # LeetCode patterns by topic
 
-4,101 distinct numbered problems in the 2026-11-07 catalog snapshot. 259 ranked pattern sequences, 803 distinct practice problems. 4,101 catalog problems have evidence for at least one of these sequences.
+4,101 distinct numbered problems in the 2026-11-07 catalog snapshot. 259 ranked pattern sequences, 835 distinct practice problems. 4,101 catalog problems have evidence for at least one of these sequences.
 
 Each count is the number of distinct problems in that topic whose official tags, saved approach text, catalog metadata, implementation, or individual review support that pattern. A problem can appear in several rows. Counts measure evidence in this snapshot. Alternative solutions may use additional patterns. Lessons within each row are listed in prerequisite order.
 
@@ -12,26 +12,51 @@ Each count is the number of distinct problems in that topic whose official tags,
 
 1. [List the occupied shelf numbers](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=concept-positions)
 2. [List the seats from start to stop](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=concept-offset)
-3. [Read the cells of one row](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=concept-flatten)
+3. [Read the value at a given position](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=range-read-a-slot)
+4. [Read the cells of one row](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=concept-flatten)
+5. [Place a value in both halves](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=arrays-hashing--place-a-value-in-both-halves)
+6. [Fill both copies of one slot](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=range-write-one-twin)
+7. [Concatenation of Array](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=range-concatenation)
+8. [Read one pair from two packed halves](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=range-read-aligned-pair)
+9. [Append one pair in order](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=range-append-a-pair)
+10. [Shuffle the Array](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=indices&lesson=range-shuffle)
 
 ### Visit collection items in order (1,231)
 
 1. [Read the first price](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=concept-first)
 2. [Total the prices in order](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=concept-total)
-3. [Keep the passing scores](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=concept-filter)
+3. [Record the total after one more price](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=range-record-total)
+4. [Running Sum of 1d Array](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=range-running-sum)
+5. [Does one shift meet the target?](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=range-meet-one-target)
+6. [Keep the passing scores](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=concept-filter)
+7. [Update the count for one shift](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=range-count-one-target)
+8. [Number of Employees Who Met the Target](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=values&lesson=range-count-employees)
 
 ### Repeat while a condition holds (930)
 
 1. [Drain a small counter](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=concept-countdown)
 2. [Stop when the remaining tokens cannot pay](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=concept-consume)
-3. [Add the digits on a locker](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=concept-digits)
+3. [Count each purchase as it happens](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=range-count-purchases)
+4. [Choose the next number](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=range-one-reduction)
+5. [Number of Steps to Reduce a Number to Zero](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=range-reduce-to-zero)
+6. [Read the last digit](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=concept-digit)
+7. [Remove the units digit](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=flat-concepts-remove-digit)
+8. [Add the digits on a locker](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=concept-digits)
+9. [Multiply the digits of a positive number](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=range-digit-product)
+10. [Subtract the Product and Sum of Digits of an Integer](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=condition&lesson=range-digit-difference)
 
 ### Carry the position alongside each value (737)
 
 1. [List the occupied shelf numbers](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=concept-positions)
-2. [Read the cells of one row](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=concept-flatten)
-3. [Find the first label above the limit](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=concept-locate)
-4. [Keep the index when reporting a match](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=flat-concepts-read-both)
+2. [Read the value at a given position](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=range-read-a-slot)
+3. [Read the cells of one row](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=concept-flatten)
+4. [Find the first label above the limit](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=concept-locate)
+5. [Keep the index when reporting a match](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=flat-concepts-read-both)
+6. [Does this word contain the letter?](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=range-letter-in-one-word)
+7. [Find Words Containing Character](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=range-word-indices)
+8. [Which slots have two neighbors?](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=range-interior-indices)
+9. [Is one interior slot a peak?](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=range-peak-at-index)
+10. [Find the Peaks](https://niamleeson.github.io/leetcode/#/algo-practice/topic/iteration?pattern=positions-and-values&lesson=range-find-peaks)
 
 ## Arrays & Hashing
 
@@ -41,9 +66,13 @@ Each count is the number of distinct problems in that topic whose official tags,
 
 1. [Read one badge from a membership table](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=flat-linear-read-one-badge-from-a-membership-table)
 2. [Mark one integer as present](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=arrays-hashing--mark-one-integer-as-present)
-3. [Find the first repeated integer](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=arrays-hashing--find-the-first-repeated-integer)
-4. [Find the earlier partner](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=arrays-hashing--find-the-earlier-partner)
-5. [Find both ticket positions for an exact fare](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=flat-linear-find-both-ticket-positions-for-an-exact-fare)
+3. [Ask a set about one value](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=membership-set)
+4. [Find the first repeated integer](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=arrays-hashing--find-the-first-repeated-integer)
+5. [Contains Duplicate](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=membership-duplicate)
+6. [Find the earlier partner](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=arrays-hashing--find-the-earlier-partner)
+7. [Remember where one earlier value occurred](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=membership-position)
+8. [Find both ticket positions for an exact fare](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=flat-linear-find-both-ticket-positions-for-an-exact-fare)
+9. [Two Sum](https://niamleeson.github.io/leetcode/#/algo-practice/topic/arrays-hashing?pattern=membership-and-key-lookup&lesson=membership-two-sum)
 
 ### Prefix totals and range sums (282)
 
@@ -151,7 +180,13 @@ Each count is the number of distinct problems in that topic whose official tags,
 2. [Find the overlap a label can reuse](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=linear-find-the-overlap-a-label-can-reuse)
 3. [Extend one prefix table entry](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=linear-extend-one-prefix-table-entry)
 4. [Build every reusable prefix length](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=flat-linear-build-every-reusable-prefix-length)
-5. [Find a label using its prefix table](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=flat-linear-find-a-label-using-its-prefix-table)
+5. [Keep the text letter while the prefix gets shorter](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=prefix-search-retry-letter)
+6. [Find a label using its prefix table](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=flat-linear-find-a-label-using-its-prefix-table)
+7. [Find the Index of the First Occurrence in a String](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=prefix-search-first-occurrence)
+8. [Find the shift described by a border](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=prefix-search-shift)
+9. [Can this shift tile the entire word?](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=prefix-search-tile)
+10. [Try the next shorter overlap](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=prefix-search-shorter-border)
+11. [Repeated Substring Pattern](https://niamleeson.github.io/leetcode/#/algo-practice/topic/strings?pattern=reuse-a-prefix-after-a-mismatch&lesson=prefix-search-repeated)
 
 ### Compare string prefixes (13)
 

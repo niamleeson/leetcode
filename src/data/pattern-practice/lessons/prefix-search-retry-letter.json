@@ -1,0 +1,75 @@
+{
+  "descriptionMarkdown": "A search has matched the first matched letters of pattern. For the next text letter, return how many letters match after processing this one letter. The correct prefix table is supplied and 0 ≤ matched < len(pattern).\n\n**Examples**\n\n```text\npattern = \"ababac\"\ntable = [0, 0, 1, 2, 3, 0]\nmatched = 5\nletter = \"b\"\nOutput = 4\n```\n\n```text\npattern = \"ababac\"\ntable = [0, 0, 1, 2, 3, 0]\nmatched = 5\nletter = \"x\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Keep the text letter while the prefix gets shorter",
+      "intuition": "When a longer prefix fails, its ending may already match a shorter prefix. The next comparison still concerns the same text letter.",
+      "hints": [
+        "After a mismatch at length five, why is the fallback stored at table[4]?"
+      ],
+      "approach": "Replace the matched length with its longest shorter border until the letter fits or there is no border left. If it fits, extend once.",
+      "code": "function solve(pattern, table, matched, letter) {\n    while (matched > 0 && pattern[matched] !== letter) {\n        matched = table[matched - 1];\n    }\n    if (pattern[matched] === letter) matched += 1;\n    return matched;\n}",
+      "pythonCode": "def solve(pattern, table, matched, letter):\n    while matched > 0 and pattern[matched] != letter:\n        matched = table[matched - 1]\n    if pattern[matched] == letter:\n        matched += 1\n    return matched",
+      "englishPseudocode": {
+        "javascript": "FUNCTION absorb one text letter\n    While the current candidate disagrees and has a shorter fallback:\n        Keep its longest reusable ending and retry the same letter\n    If the letter extends the remaining candidate, count it\n    Return the new matched length",
+        "python": "FUNCTION absorb one text letter\n    While the current candidate disagrees and has a shorter fallback:\n        Keep its longest reusable ending and retry the same letter\n    If the letter extends the remaining candidate, count it\n    Return the new matched length"
+      },
+      "walkthrough": "Pattern ababac, matched prefix ababa, incoming b. The next expected letter c disagrees. The table at position 4 gives length 3, meaning the ending aba already matches the beginning. The next expected letter at position 3 is b; it matches. Return 4. No new text letter was read during fallback.",
+      "pythonWalkthrough": "Pattern ababac, matched prefix ababa, incoming b. The next expected letter c disagrees. The table at position 4 gives length 3, meaning the ending aba already matches the beginning. The next expected letter at position 3 is b; it matches. Return 4. No new text letter was read during fallback.",
+      "explanation": "Each fallback strictly decreases the candidate length. Scanning an entire text amortizes this work, but a single incoming letter can cause several fallbacks.",
+      "timeComplexity": "O(M)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "M": "number of letters in the pattern"
+      },
+      "example": "pattern = \"ababac\"\ntable = [0, 0, 1, 2, 3, 0]\nmatched = 5\nletter = \"b\"\nOutput = 4"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "ababac",
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        5,
+        "b"
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        "ababac",
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        5,
+        "x"
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        "aaa",
+        [
+          0,
+          1,
+          2
+        ],
+        2,
+        "a"
+      ],
+      "want": 3
+    }
+  ]
+}

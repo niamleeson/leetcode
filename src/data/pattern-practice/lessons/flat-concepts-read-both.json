@@ -9,7 +9,7 @@
       ],
       "approach": "Filter the index-and-value pairs using only the label for the decision.",
       "code": "function solve(labels, wanted) {\n    const hits = [];\n    for (const [i, label] of labels.entries()) {\n        if (label === wanted) hits.push([i, label]);\n    }\n    return hits;\n}",
-      "pythonCode": "def solve(labels, wanted):\n    return [[i, label] for i, label in enumerate(labels) if label == wanted]",
+      "pythonCode": "def solve(labels, wanted):\n    hits = []\n    for i, label in enumerate(labels):\n        if label == wanted:\n            hits.append([i, label])\n    return hits",
       "walkthrough": "For [a, b, a] seeking a, slot 0 matches, slot 1 does not and slot 2 matches.\nReturn [[0, a], [2, a]].",
       "pythonWalkthrough": "For [a, b, a] seeking a, slot 0 matches, slot 1 does not and slot 2 matches.\nReturn [[0, a], [2, a]].",
       "explanation": "Because every input position is visited, repeated values can appear at distinct output positions.",

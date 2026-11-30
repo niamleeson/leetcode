@@ -1,0 +1,66 @@
+{
+  "descriptionMarkdown": "A register has a running total and a list of totals from earlier sales. Add one new price to the running total, append that updated total to history, and return history. You may modify history.\n\n**Examples**\n\n```text\nhistory = [4, 7]\ntotal = 7\nprice = 2\nOutput = [4, 7, 9]\n```\n\n```text\nhistory = []\ntotal = 0\nprice = 5\nOutput = [5]\n```",
+  "solutions": [
+    {
+      "title": "Record the total after one more price",
+      "intuition": "Recording just the final total loses the earlier totals. Each sale produces one new entry.",
+      "hints": [
+        "For a price of 2 and a previous total of 7, should the new entry be 2, 7, or 9?"
+      ],
+      "approach": "Apply the familiar total update once, then save the value after the update.",
+      "code": "function solve(history, total, price) {\n    total += price;\n    history.push(total);\n    return history;\n}",
+      "pythonCode": "def solve(history, total, price):\n    total += price\n    history.append(total)\n    return history",
+      "englishPseudocode": {
+        "javascript": "FUNCTION record one total\n    Add the new price to the amount already spent\n    Append that updated amount to the earlier totals\n    Return the history",
+        "python": "FUNCTION record one total\n    Add the new price to the amount already spent\n    Append that updated amount to the earlier totals\n    Return the history"
+      },
+      "walkthrough": "The register shows 7 after totals [4, 7]. The next price is 2. The new total is 9, so the history becomes [4, 7, 9].",
+      "pythonWalkthrough": "The register shows 7 after totals [4, 7]. The next price is 2. The new total is 9, so the history becomes [4, 7, 9].",
+      "explanation": "Each entry records the total immediately after one purchase. A price of zero produces the same total as the previous entry.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "history = [4, 7]\ntotal = 7\nprice = 2\nOutput = [4, 7, 9]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          7
+        ],
+        7,
+        2
+      ],
+      "want": [
+        4,
+        7,
+        9
+      ]
+    },
+    {
+      "args": [
+        [],
+        0,
+        5
+      ],
+      "want": [
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        3,
+        0
+      ],
+      "want": [
+        3,
+        3
+      ]
+    }
+  ]
+}

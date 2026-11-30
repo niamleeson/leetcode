@@ -1,0 +1,55 @@
+{
+  "descriptionMarkdown": "Return the product of the digits of a positive integer minus the sum of those digits.\n\n**Examples**\n\n```text\nn = 234\nOutput = 15\n```\n\n```text\nn = 4421\nOutput = 21\n```",
+  "solutions": [
+    {
+      "title": "Use each digit in both totals",
+      "intuition": "One loop has already computed the sum, and another has computed the product. They read the same digit in the same order.",
+      "hints": [
+        "Which value must be subtracted from which?"
+      ],
+      "approach": "For each rightmost digit, update the sum and product before deleting the digit. Return their signed difference.",
+      "code": "var subtractProductAndSum = function(n) {\n    let sum = 0;\n    let product = 1;\n    while (n > 0) {\n        const digit = n % 10;\n        sum += digit;\n        product *= digit;\n        n = Math.floor(n / 10);\n    }\n    return product - sum;\n};",
+      "pythonCode": "class Solution:\n    def subtractProductAndSum(self, n):\n        total = 0\n        product = 1\n        while n > 0:\n            digit = n % 10\n            total += digit\n            product *= digit\n            n //= 10\n        return product - total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION subtract digit sum from digit product\n    Start the sum at zero and the product at one\n    While digits remain:\n        Read the rightmost digit\n        Add it to the sum and multiply it into the product\n        Discard the digit just used\n    Return the product minus the sum",
+        "python": "FUNCTION subtract digit sum from digit product\n    Start the sum at zero and the product at one\n    While digits remain:\n        Read the rightmost digit\n        Add it to the sum and multiply it into the product\n        Discard the digit just used\n    Return the product minus the sum"
+      },
+      "walkthrough": "For 234, begin with sum 0 and product 1.\nRead 4: sum 4, product 4; remaining 23.\nRead 3: sum 7, product 12; remaining 2.\nRead 2: sum 9, product 24; remaining 0. Return 24 − 9 = 15.",
+      "pythonWalkthrough": "For 234, begin with sum 0 and product 1.\nRead 4: sum 4, product 4; remaining 23.\nRead 3: sum 7, product 12; remaining 2.\nRead 2: sum 9, product 24; remaining 0. Return 24 − 9 = 15.",
+      "explanation": "Both accumulators describe precisely the discarded digits. When none remain, subtracting the totals gives the requested result.",
+      "timeComplexity": "O(D)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "D": "number of decimal digits in n"
+      },
+      "example": "n = 234\nOutput = 15"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        234
+      ],
+      "want": 15
+    },
+    {
+      "args": [
+        4421
+      ],
+      "want": 21
+    },
+    {
+      "args": [
+        105
+      ],
+      "want": -6
+    },
+    {
+      "args": [
+        8
+      ],
+      "want": 0
+    }
+  ],
+  "entryPoint": "subtractProductAndSum"
+}

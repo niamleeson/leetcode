@@ -58,7 +58,9 @@ async function verifyIndex(browser, width) {
     const links = await list.locator('ol a').evaluateAll(nodes => nodes.map(node => node.hash));
     const expected = topic.patterns.flatMap(p => p.lessons.map(l => new URL(route(topic.slug, p.slug, l.source)).hash));
     assert.deepEqual(links, expected, topic.title);
-    const first = list.locator(':scope > li').first();
+    assert.equal(await list.locator('a[href^="#/problem/"]').count(), 0);
+    await page.getByRole('link', { name: 'Catalog references', exact: true }).click();
+    const first = page.locator('main details').first();
     await first.locator('summary').click();
     const id = topic.patterns[0].matches[0][0];
     await first.locator('a[href="#/problem/' + id + '"]').waitFor();
@@ -66,6 +68,40 @@ async function verifyIndex(browser, width) {
   }
   await page.close();
   console.log(width + 'px: topical ranks, all lesson links and optional evidence verified.');
+}
+
+async function verifyCourseNavigation(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  let sequences = 0;
+  let applications = 0;
+  for (const topic of topics) for (const pattern of topic.patterns) {
+    if (!pattern.lessons.some(l => l.problemId)) continue;
+    const topicUrl = home + '/' + topic.slug + '?pattern=' + pattern.slug;
+    await page.goto(topicUrl);
+    const card = page.locator('#practice-' + pattern.slug);
+    await card.locator('ol a').first().click();
+    for (const [i, lesson] of pattern.lessons.entries()) {
+      await page.getByRole('heading', { level: 1, name: lesson.title, exact: true }).waitFor();
+      const navigation = page.getByRole('navigation', { name: 'Adjacent practice lessons' });
+      if (lesson.problemId) {
+        await page.getByRole('region', { name: 'Problem description' }).waitFor();
+        assert.equal(await page.getByRole('region', { name: 'Problem description' }).count(), 1);
+        if (i > 0) {
+          await navigation.getByRole('link').first().click();
+          await page.getByRole('heading', { level: 1, name: pattern.lessons[i - 1].title, exact: true }).waitFor();
+          await navigation.getByRole('link').last().click();
+          await page.getByRole('heading', { level: 1, name: lesson.title, exact: true }).waitFor();
+        }
+        applications++;
+      }
+      await navigation.getByRole('link').last().click();
+    }
+    await card.waitFor();
+    assert.equal(new URL(page.url()).hash, new URL(topicUrl).hash);
+    sequences++;
+  }
+  await page.close();
+  console.log(sequences + ' full sequences navigated in order, including previous/next on ' + applications + ' real problems.');
 }
 
 async function verifyLessons(browser, sample) {
@@ -77,8 +113,11 @@ async function verifyLessons(browser, sample) {
       if (sample) break;
     }
   }
+  for (const topic of topics) for (const p of topic.patterns) {
+    p.lessons.forEach((l, i) => { if (l.problemId) tasks.set(l.source, { topic, p, i, l }); });
+  }
   const queue = [...tasks.values()];
-  const results = await Promise.allSettled(Array.from({ length: 4 }, async () => {
+  const results = await Promise.allSettled(Array.from({ length: process.argv.includes('--serial') ? 1 : 4 }, async () => {
     const page = await browser.newPage();
     page.setDefaultTimeout(16000);
     const errors = [];
@@ -89,6 +128,10 @@ async function verifyLessons(browser, sample) {
       try {
         await page.goto(url);
         await page.getByRole('heading', { level: 1, name: l.title, exact: true }).waitFor();
+        if (l.problemId) {
+          await page.getByRole('link', { name: 'LeetCode #' + l.problemId + ' · Open problem page' }).waitFor();
+          await page.getByRole('region', { name: 'Problem description' }).waitFor();
+        }
         const solution = sourceDoc(l.source).solutions[0];
         const template = page.locator('.problem-solution-template').first();
         for (const section of ['intuition','approach','hints','pseudocode','explanation','complexity']) {
@@ -101,6 +144,9 @@ async function verifyLessons(browser, sample) {
           await template.getByRole('heading', { name: 'Step-by-Step Walkthrough', exact: true }).waitFor();
         }
         const nav = page.getByRole('navigation', { name: 'Adjacent practice lessons' });
+        const previous = p.lessons[i - 1];
+        if (previous) assert.equal(await nav.getByRole('link').first().getAttribute('href'),
+          new URL(route(topic.slug, p.slug, previous.source)).hash);
         const next = p.lessons[i + 1];
         const nextUrl = next ? route(topic.slug, p.slug, next.source) : home + '/' + topic.slug + '?pattern=' + p.slug;
         assert.equal(await nav.getByRole('link').last().getAttribute('href'), new URL(nextUrl).hash);
@@ -118,6 +164,7 @@ async function verifyLessons(browser, sample) {
   try {
     await verifyIndex(browser, 390);
     await verifyIndex(browser, 1280);
+    await verifyCourseNavigation(browser);
     await verifyLessons(browser, process.argv.includes('--sample'));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

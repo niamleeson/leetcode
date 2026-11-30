@@ -9,7 +9,7 @@
         "What is the last valid position when there is only one slot?"
       ],
       "code": "function solve(n) {\n    const slots = [];\n    for (let i = 0; i < n; i++) {\n        slots.push(i);\n    }\n    return slots;\n}",
-      "pythonCode": "def solve(n):\n    return list(range(n))",
+      "pythonCode": "def solve(n):\n    slots = []\n    for i in range(n):\n        slots.append(i)\n    return slots",
       "englishPseudocode": {
         "javascript": "FUNCTION list the occupied shelf numbers\n    Begin with an empty list of shelf numbers\n    Visit the positions starting at zero, stopping after the requested number of slots\n    Return the visited positions",
         "python": "FUNCTION list the occupied shelf numbers\n    Begin with an empty list of shelf numbers\n    Visit the positions starting at zero, stopping after the requested number of slots\n    Return the visited positions"

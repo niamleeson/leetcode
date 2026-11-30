@@ -1,0 +1,73 @@
+{
+  "descriptionMarkdown": "Given nums, return two consecutive copies of nums. Keep the order within each copy.\n\n**Examples**\n\n```text\nnums = [1, 2, 1]\nOutput = [1, 2, 1, 1, 2, 1]\n```\n\n```text\nnums = [7]\nOutput = [7, 7]\n```",
+  "solutions": [
+    {
+      "title": "Copy each position into both halves",
+      "intuition": "You already filled both copies of one position. Visit each input position and repeat exactly those two writes.",
+      "hints": [
+        "Which two output slots get the value read from the last input position?"
+      ],
+      "approach": "Reserve space for both copies. For every original position, read its value and write it at the corresponding position in each half.",
+      "code": "var getConcatenation = function(nums) {\n    const n = nums.length;\n    const out = new Array(2 * n);\n    for (let i = 0; i < n; i++) {\n        out[i] = nums[i];\n        out[n + i] = nums[i];\n    }\n    return out;\n};",
+      "pythonCode": "class Solution:\n    def getConcatenation(self, nums):\n        n = len(nums)\n        out = [0] * (2 * n)\n        for i in range(n):\n            out[i] = nums[i]\n            out[n + i] = nums[i]\n        return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION concatenate an array\n    Reserve room for two copies\n    For each original position, from first to last:\n        Copy its value into the corresponding slot of the first half\n        Copy the same value into the corresponding slot of the second half\n    Return the completed row",
+        "python": "FUNCTION concatenate an array\n    Reserve room for two copies\n    For each original position, from first to last:\n        Copy its value into the corresponding slot of the first half\n        Copy the same value into the corresponding slot of the second half\n    Return the completed row"
+      },
+      "walkthrough": "nums = [1, 2, 1]. Reserve six slots.\ni = 0: write 1 at 0 and 3 → [1, _, _, 1, _, _].\ni = 1: write 2 at 1 and 4 → [1, 2, _, 1, 2, _].\ni = 2: write 1 at 2 and 5 → [1, 2, 1, 1, 2, 1]. All three input positions have been visited. Return the row.",
+      "pythonWalkthrough": "nums = [1, 2, 1]. Reserve six slots.\ni = 0: write 1 at 0 and 3 → [1, _, _, 1, _, _].\ni = 1: write 2 at 1 and 4 → [1, 2, _, 1, 2, _].\ni = 2: write 1 at 2 and 5 → [1, 2, 1, 1, 2, 1]. All three input positions have been visited. Return the row.",
+      "explanation": "Each original position writes to a different slot in each half. Every output slot is filled exactly once.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of input values"
+      },
+      "example": "nums = [1, 2, 1]\nOutput = [1, 2, 1, 1, 2, 1]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "want": [
+        7,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          8,
+          3
+        ]
+      ],
+      "want": [
+        8,
+        3,
+        8,
+        3
+      ]
+    }
+  ],
+  "entryPoint": "getConcatenation"
+}
