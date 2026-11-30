@@ -1,0 +1,74 @@
+{
+  "descriptionMarkdown": "For each endpoint in a short word, you are given the three latest positions up to that endpoint. Return the total number of slices containing all three letters. A missing position is -1.\n\n**Examples**\n\n```text\nrows = [[0, -1, -1], [0, 1, -1], [0, 1, 2], [3, 1, 2]]\nOutput = 3\n```\n\n```text\nrows = [[0, -1, -1], [0, 1, -1]]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Add the contributions of successive endpoints",
+      "intuition": "Each slice has exactly one right endpoint. Add the counts for separate endpoints without removing earlier contributions.",
+      "approach": "Compute the number of valid starts for each supplied triple and accumulate the counts as the right endpoint advances.",
+      "hints": [
+        "Could a slice ending yesterday also end today?"
+      ],
+      "code": "function solve(rows) {\n    let total = 0;\n    for (const [a, b, c] of rows) {\n        total += Math.min(a, b, c) + 1;\n    }\n    return total;\n}",
+      "pythonCode": "def solve(rows):\n    total = 0\n    for a, b, c in rows:\n        total += min(a, b, c) + 1\n    return total",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add the contributions of successive endpoints\n    Start with zero complete slices\n    For each endpoint’s three latest positions\n        Count the starts that include all three letters\n        Add those starts to the total for all endpoints\n    Return the total",
+        "python": "FUNCTION add the contributions of successive endpoints\n    Start with zero complete slices\n    For each endpoint’s three latest positions\n        Count the starts that include all three letters\n        Add those starts to the total for all endpoints\n    Return the total"
+      },
+      "explanation": "Two slices that have different right endpoints are different even when their text is equal. Adding endpoint counts preserves both occurrences.",
+      "walkthrough": "For the word abca, the supplied rows are [0,-1,-1], [0,1,-1], [0,1,2], [3,1,2]. They contribute 0,0,1,2 starts respectively. Return 3.",
+      "pythonWalkthrough": "For the word abca, the supplied rows are [0,-1,-1], [0,1,-1], [0,1,2], [3,1,2]. They contribute 0,0,1,2 starts respectively. Return 3.",
+      "example": "rows = [[0, -1, -1], [0, 1, -1], [0, 1, 2], [3, 1, 2]]\nOutput = 3",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of endpoint rows"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ]
+      ],
+      "want": 0
+    }
+  ]
+}

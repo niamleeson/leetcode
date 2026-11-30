@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "Count the items whose field named by ruleKey equals ruleValue. Each row gives type, color and name in that order.\n\n**Examples**\n\n```text\nitems = [[\"pen\", \"blue\", \"ink\"], [\"cap\", \"red\", \"sun\"]]\nruleKey = \"color\"\nruleValue = \"blue\"\nOutput = 1\n```\n\n```text\nitems = [[\"pen\", \"blue\", \"ink\"]]\nruleKey = \"name\"\nruleValue = \"pen\"\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count matching fields across rows",
+      "intuition": "The key stays fixed across the scan. Only the value in that column changes from row to row.",
+      "approach": "Look up the column once. Count rows whose value in that column equals the requested value.",
+      "hints": [
+        "Can the column lookup be done before the loop?"
+      ],
+      "code": "function countMatches(items, ruleKey, ruleValue) {\n    const slots = { type: 0, color: 1, name: 2 };\n    const i = slots[ruleKey];\n    let count = 0;\n    for (const row of items) {\n        if (row[i] === ruleValue) count++;\n    }\n    return count;\n}",
+      "pythonCode": "class Solution:\n    def countMatches(self, items, ruleKey, ruleValue):\n        slots = {\"type\": 0, \"color\": 1, \"name\": 2}\n        i = slots[ruleKey]\n        count = 0\n        for row in items:\n            if row[i] == ruleValue:\n                count += 1\n        return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count matching fields across rows\n    Find the column selected by the rule\n    Start a match count at zero\n    For each item\n        Read that column and count the item if it matches the requested value\n    Return the match count",
+        "python": "FUNCTION count matching fields across rows\n    Find the column selected by the rule\n    Start a match count at zero\n    For each item\n        Read that column and count the item if it matches the requested value\n    Return the match count"
+      },
+      "explanation": "A word appearing in another column cannot make the row qualify. Each row gets one comparison in the chosen column.",
+      "walkthrough": "Use color, slot 1. The first row has blue, so count becomes 1. The second has red, so count stays 1. Return 1.",
+      "pythonWalkthrough": "Use color, slot 1. The first row has blue, so count becomes 1. The second has red, so count stays 1. Return 1.",
+      "example": "items = [[\"pen\", \"blue\", \"ink\"], [\"cap\", \"red\", \"sun\"]]\nruleKey = \"color\"\nruleValue = \"blue\"\nOutput = 1",
+      "timeComplexity": "O(N × L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of items",
+        "L": "maximum length of a compared field"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "pen",
+            "blue",
+            "ink"
+          ],
+          [
+            "cap",
+            "red",
+            "sun"
+          ]
+        ],
+        "color",
+        "blue"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          [
+            "pen",
+            "blue",
+            "ink"
+          ]
+        ],
+        "name",
+        "pen"
+      ],
+      "want": 0
+    }
+  ],
+  "entryPoint": "countMatches"
+}

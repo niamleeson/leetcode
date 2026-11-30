@@ -25,6 +25,63 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def chapter_tracks(catalog, buckets, topic_names, titles):
+    directory, files, applications = [], {}, {}
+    authored = {p.stem: read(p) for p in (INPUT / 'tracks').glob('*.json')}
+    local_lessons = {p.stem: read(p) for p in (DATA / 'most-solved/lessons').glob('*.json')}
+    used_local = set()
+    assert authored.keys() <= buckets.keys()
+    for slug in TOPICS:
+        if slug not in buckets:
+            continue
+        ids = set(buckets[slug]['units'])
+        item = dict(slug=slug, title=topic_names[slug], challenges=len(ids), chapters=0, lessons=0, focus='')
+        directory.append(item)
+        if slug not in authored:
+            continue
+        spec = authored[slug]
+        chapters, used, used_ids = [], set(), set()
+        solutions = spec.get('courseSolutions', {})
+        assert {int(i) for i in solutions} <= ids
+        for group in spec['chapters']:
+            steps = []
+            assert group['bridge'] and isinstance(group['steps'][0], str) and isinstance(group['steps'][-1], int)
+            for ref in group['steps']:
+                if isinstance(ref, int):
+                    assert ref in ids and ref not in used_ids, ref
+                    used_ids.add(ref)
+                    step = dict(slug=f'leetcode-{ref}', title=catalog[ref]['title'].strip(), number=f'#{ref}', problemId=ref)
+                    source = solutions.get(str(ref))
+                    if source:
+                        if source in local_lessons:
+                            used_local.add(source)
+                            doc = local_lessons[source]
+                        else:
+                            doc = read(DATA / 'pattern-practice/lessons' / (source + '.json'))
+                        assert doc['entryPoint'] and doc['solutions'][0]['pythonCode'], ref
+                        step['source'] = source
+                    applications[ref] = dict(topic=slug, chapter=len(chapters) + 1)
+                else:
+                    assert ref not in used, (slug, ref)
+                    used.add(ref)
+                    if ref in local_lessons:
+                        used_local.add(ref)
+                        title = local_lessons[ref]['solutions'][0]['title']
+                    else:
+                        title = titles[ref]
+                    step = dict(slug=ref, title=title, number=str(len(used)), source=ref)
+                steps.append(step)
+            chapters.append(dict(title=group['title'], bridge=group['bridge'], steps=steps))
+        assert used_ids == ids, (slug, 'missing ranked problems', ids - used_ids)
+        item.update(chapters=len(chapters), lessons=len(used), focus=spec['focus'])
+        files[OUT / 'tracks' / (slug + '.json')] = dict(chapters=chapters)
+    assert used_local == local_lessons.keys(), 'Unreachable ranked lesson'
+    assert sum(t['challenges'] for t in directory) == 1000
+    files[OUT / 'directory.json'] = directory
+    files[OUT / 'chapter-locations.json'] = applications
+    return files
+
+
 def build():
     ranking = read(INPUT / 'accepted-snapshot.json')
     counts = ranking['counts']
@@ -123,6 +180,7 @@ def build():
     artifacts.update({OUT / 'topics' / (t + '.json'): data for t, data in chapters.items()})
     print(f'{len(units):,} distinct ranked problems, {len(prompts):,} individual decisions, {len(taught)} coding lessons, '
           f'{len(skill_counts)} concepts and {len(chapters)} primary topics.')
+    artifacts.update(chapter_tracks(catalog, chapters, topic_names, titles))
     return artifacts
 
 

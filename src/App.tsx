@@ -11,8 +11,7 @@ const HackerRankReact = lazy(() => import('./components/HackerRankReact'));
 const TopicView = lazy(() => import('./components/TopicView'));
 const AllProblems = lazy(() => import('./components/AllProblems'));
 const MostSolvedPractice = lazy(() => import('./components/MostSolvedPractice'));
-const PatternPractice = lazy(() => import('./components/PatternPractice'));
-const PatternLessonList = lazy(() => import('./components/PatternLessonList'));
+const RankedAlgoPractice = lazy(() => import('./components/RankedAlgoPractice'));
 const NeetCodeAlgoPractice = lazy(() => import('./components/NeetCodeAlgoPractice'));
 const LegacyDPPractice = lazy(() => import('./components/NeetCodeAlgoPractice').then(module => ({ default: module.LegacyDPPractice })));
 const DailyQuestions = lazy(() => import('./components/DailyQuestions'));
@@ -122,10 +121,10 @@ export default function App() {
               stats={store.stats}
             />
           } />
-          <Route path="/algo-practice" element={<PatternPractice />} />
+          <Route path="/algo-practice" element={<RankedAlgoPractice />} />
           <Route path="/algo-practice/top-1000/:target?/:source?" element={<MostSolvedPractice />} />
-          <Route path="/algo-practice/lesson-list" element={<PatternLessonList />} />
-          <Route path="/algo-practice/topic/:topic" element={<PatternPractice />} />
+          <Route path="/algo-practice/lesson-list" element={<Navigate replace to="/algo-practice/top-1000" />} />
+          <Route path="/algo-practice/topic/:topic/:slug?" element={<RankedAlgoPractice />} />
           <Route path="/neetcode-algo-practice/:topic?/:slug?" element={<NeetCodeAlgoPractice />} />
           <Route path="/algo-practice/patterns/:topic?" element={<PreviousPracticeUrl patterns />} />
           <Route path="/algo-practice/:topic/:slug?" element={<PreviousPracticeUrl />} />

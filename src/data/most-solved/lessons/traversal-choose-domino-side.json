@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Every domino contains target. Return the smaller cost of making all tops equal to target or making all bottoms equal to it.\n\n**Examples**\n\n```text\ntops = [2, 4, 3]\nbottoms = [2, 2, 2]\ntarget = 2\nOutput = 0\n```\n\n```text\ntops = [3, 2]\nbottoms = [2, 1]\ntarget = 2\nOutput = 1\n```",
+  "solutions": [
+    {
+      "title": "Choose which row to make equal",
+      "intuition": "Choose one row for the whole board. Mixing the cheaper side of each individual domino would describe a different goal.",
+      "approach": "Count mismatches in the top row and bottom row separately. Return the smaller total under the guarantee that every tile contains the target.",
+      "hints": [
+        "Can one double-target domino increase either cost?"
+      ],
+      "code": "function solve(tops, bottoms, target) {\n    let topFlips = 0;\n    let bottomFlips = 0;\n    for (let i = 0; i < tops.length; i++) {\n        if (tops[i] !== target) topFlips++;\n        if (bottoms[i] !== target) bottomFlips++;\n    }\n    return Math.min(topFlips, bottomFlips);\n}",
+      "pythonCode": "def solve(tops, bottoms, target):\n    top_flips = bottom_flips = 0\n    for top, bottom in zip(tops, bottoms):\n        if top != target:\n            top_flips += 1\n        if bottom != target:\n            bottom_flips += 1\n    return min(top_flips, bottom_flips)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose which row to make equal\n    Keep separate costs for choosing the top row and the bottom row\n    Visit each aligned pair\n        Count a top-row flip if its top misses\n        Count a bottom-row flip if its bottom misses\n    Return the cheaper complete-row plan",
+        "python": "FUNCTION choose which row to make equal\n    Keep separate costs for choosing the top row and the bottom row\n    Visit each aligned pair\n        Count a top-row flip if its top misses\n        Count a bottom-row flip if its bottom misses\n    Return the cheaper complete-row plan"
+      },
+      "explanation": "A tile showing the target on both sides costs zero in either plan. The smaller total corresponds to a single consistent choice of row.",
+      "walkthrough": "With tops=[2,4,3], bottoms=[2,2,2], target=2, both totals start at 0. The first tile adds nothing. The next two each add one top flip. Compare 2 with 0 and return 0.",
+      "pythonWalkthrough": "With tops=[2,4,3], bottoms=[2,2,2], target=2, both totals start at 0. The first tile adds nothing. The next two each add one top flip. Compare 2 with 0 and return 0.",
+      "example": "tops = [2, 4, 3]\nbottoms = [2, 2, 2]\ntarget = 2\nOutput = 0",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of dominoes"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        2
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        2
+      ],
+      "want": 1
+    }
+  ]
+}

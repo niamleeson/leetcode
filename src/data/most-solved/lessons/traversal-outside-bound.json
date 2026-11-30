@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Read x at index i. Return the newest index seen outside the inclusive range low through high. bad is the previous such index, or -1.\n\n**Examples**\n\n```text\nbad = 1\ni = 4\nx = 6\nlow = 2\nhigh = 5\nOutput = 4\n```\n\n```text\nbad = -1\ni = 0\nx = 2\nlow = 2\nhigh = 5\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Remember the last disallowed position",
+      "intuition": "Only strict violations make a new barrier. Every later valid slice must start after it.",
+      "approach": "Compare the new value with both ends of the allowed range. Move the saved barrier only for a strict violation.",
+      "hints": [
+        "Is a value exactly equal to the lower or upper limit forbidden?"
+      ],
+      "code": "function solve(bad, i, x, low, high) {\n    if (x < low || x > high) return i;\n    return bad;\n}",
+      "pythonCode": "def solve(bad, i, x, low, high):\n    if x < low or x > high:\n        return i\n    return bad",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remember the last disallowed position\n    If the new value falls outside either bound, record its position\n    Otherwise keep the earlier forbidden position",
+        "python": "FUNCTION remember the last disallowed position\n    If the new value falls outside either bound, record its position\n    Otherwise keep the earlier forbidden position"
+      },
+      "explanation": "Any slice that begins on or before this new barrier and ends here contains a forbidden value. Touching either bound is allowed.",
+      "walkthrough": "With bad=1, i=4, x=6 and range [2,5], 6 exceeds 5. The newest forbidden index becomes 4.",
+      "pythonWalkthrough": "With bad=1, i=4, x=6 and range [2,5], 6 exceeds 5. The newest forbidden index becomes 4.",
+      "example": "bad = 1\ni = 4\nx = 6\nlow = 2\nhigh = 5\nOutput = 4",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        1,
+        4,
+        6,
+        2,
+        5
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        -1,
+        0,
+        2,
+        2,
+        5
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        1,
+        4,
+        1,
+        2,
+        5
+      ],
+      "want": 4
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Given words and a target word, return the last matching zero-based index. Return -1 if it never appears.\n\n**Examples**\n\n```text\nwords = [\"red\", \"blue\", \"red\"]\ntarget = \"red\"\nOutput = 2\n```\n\n```text\nwords = [\"blue\"]\ntarget = \"red\"\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Remember the latest matching position",
+      "intuition": "A newer occurrence replaces the old position. The initial marker must differ from every valid index, including zero.",
+      "approach": "Initialize the saved index to minus one. Replace it on every match during a left-to-right scan.",
+      "hints": [
+        "Should the first occurrence survive a later match?"
+      ],
+      "code": "function solve(words, target) {\n    let last = -1;\n    for (let i = 0; i < words.length; i++) {\n        if (words[i] === target) last = i;\n    }\n    return last;\n}",
+      "pythonCode": "def solve(words, target):\n    last = -1\n    for i, word in enumerate(words):\n        if word == target:\n            last = i\n    return last",
+      "englishPseudocode": {
+        "javascript": "FUNCTION remember the latest matching position\n    Begin with a marker for no match\n    Visit each word and its index\n        On a match, replace the marker with this newer index\n    Return the last recorded position",
+        "python": "FUNCTION remember the latest matching position\n    Begin with a marker for no match\n    Visit each word and its index\n        On a match, replace the marker with this newer index\n    Return the last recorded position"
+      },
+      "explanation": "The saved index always refers to the rightmost match in the prefix already read. An absent word leaves its marker untouched.",
+      "walkthrough": "For [red,blue,red] seek red. At index 0 save 0. At index 1 keep 0. At index 2 replace it with 2. Return 2.",
+      "pythonWalkthrough": "For [red,blue,red] seek red. At index 0 save 0. At index 1 keep 0. At index 2 replace it with 2. Return 2.",
+      "example": "words = [\"red\", \"blue\", \"red\"]\ntarget = \"red\"\nOutput = 2",
+      "timeComplexity": "O(N × L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of words",
+        "L": "maximum length of a compared word"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "red",
+          "blue",
+          "red"
+        ],
+        "red"
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          "blue"
+        ],
+        "red"
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        [
+          "red"
+        ],
+        "red"
+      ],
+      "want": 0
+    }
+  ]
+}

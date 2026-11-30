@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Given a sorted array nums, return the larger of its positive and negative counts.\n\n**Examples**\n\n```text\nnums = [-2, 0, 3, 4]\nOutput = 2\n```\n\n```text\nnums = [0, 0]\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Keep the larger sign count",
+      "intuition": "A pair of running counts captures every contribution in one scan.",
+      "approach": "Scan the row once and tally strictly negative and strictly positive values separately. Return the greater tally.",
+      "hints": [
+        "Does zero pass either strict comparison?"
+      ],
+      "code": "function maximumCount(nums) {\n    let neg = 0;\n    let pos = 0;\n    for (const x of nums) {\n        if (x < 0) neg++;\n        if (x > 0) pos++;\n    }\n    return Math.max(neg, pos);\n}",
+      "pythonCode": "class Solution:\n    def maximumCount(self, nums):\n        neg = pos = 0\n        for x in nums:\n            if x < 0:\n                neg += 1\n            if x > 0:\n                pos += 1\n        return max(neg, pos)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the larger sign count\n    Start both sign counts at zero\n    Visit every value\n        If it is negative, increase the negative count\n        If it is positive, increase the positive count\n    Return the larger count",
+        "python": "FUNCTION keep the larger sign count\n    Start both sign counts at zero\n    Visit every value\n        If it is negative, increase the negative count\n        If it is positive, increase the positive count\n    Return the larger count"
+      },
+      "explanation": "Every nonzero value contributes exactly once. The two counts also work when the entire row consists of zeros.",
+      "walkthrough": "For [-2,0,3,4], start at [0,0]. The -2 gives [1,0]. Zero leaves [1,0]. The 3 gives [1,1], and the 4 gives [1,2]. The larger count is 2.",
+      "pythonWalkthrough": "For [-2,0,3,4], start at [0,0]. The -2 gives [1,0]. Zero leaves [1,0]. The 3 gives [1,1], and the 4 gives [1,2]. The larger count is 2.",
+      "example": "nums = [-2, 0, 3, 4]\nOutput = 2",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of values"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          -2,
+          0,
+          3,
+          4
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ]
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          -3,
+          -2,
+          -1
+        ]
+      ],
+      "want": 3
+    }
+  ],
+  "entryPoint": "maximumCount"
+}

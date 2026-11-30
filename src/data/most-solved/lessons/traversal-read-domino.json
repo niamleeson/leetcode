@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "tops and bottoms describe matching positions in two rows. Return the two faces of the domino at i.\n\n**Examples**\n\n```text\ntops = [2, 6]\nbottoms = [5, 3]\ni = 1\nOutput = [6, 3]\n```\n\n```text\ntops = [1]\nbottoms = [2]\ni = 0\nOutput = [1, 2]\n```",
+  "solutions": [
+    {
+      "title": "Read the two faces of one domino",
+      "intuition": "A single index identifies the same physical domino in both rows.",
+      "approach": "Read both arrays at index i and return the top value followed by the bottom value.",
+      "hints": [
+        "Do the two faces use different indices?"
+      ],
+      "code": "function solve(tops, bottoms, i) {\n    return [tops[i], bottoms[i]];\n}",
+      "pythonCode": "def solve(tops, bottoms, i):\n    return [tops[i], bottoms[i]]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read the two faces of one domino\n    Read the top at the chosen index\n    Read the bottom at the same index\n    Return the two faces together",
+        "python": "FUNCTION read the two faces of one domino\n    Read the top at the chosen index\n    Read the bottom at the same index\n    Return the two faces together"
+      },
+      "explanation": "Moving between arrays at the same index selects the other face. Changing the index selects a different tile.",
+      "walkthrough": "For tops=[2,6], bottoms=[5,3], index 1 selects 6 above and 3 below. Return [6,3].",
+      "pythonWalkthrough": "For tops=[2,6], bottoms=[5,3], index 1 selects 6 above and 3 below. Return [6,3].",
+      "example": "tops = [2, 6]\nbottoms = [5, 3]\ni = 1\nOutput = [6, 3]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        1
+      ],
+      "want": [
+        6,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        0
+      ],
+      "want": [
+        1,
+        2
+      ]
+    }
+  ]
+}

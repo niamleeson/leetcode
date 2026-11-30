@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "seen holds the latest positions for a, b and c, in that order. Return their updated positions after reading ch at i. ch is one of those three letters.\n\n**Examples**\n\n```text\nseen = [0, 1, 2]\nch = \"a\"\ni = 3\nOutput = [3, 1, 2]\n```\n\n```text\nseen = [-1, -1, -1]\nch = \"b\"\ni = 0\nOutput = [-1, 0, -1]\n```",
+  "solutions": [
+    {
+      "title": "Replace one letter’s last position",
+      "intuition": "A new occurrence makes the old hit of this letter obsolete. The other letters still need their own latest hits.",
+      "approach": "Find the entry for the current letter in the three-position table and replace that entry with the new index.",
+      "hints": [
+        "Which two positions must survive unchanged?"
+      ],
+      "code": "function solve(seen, ch, i) {\n    const slot = { a: 0, b: 1, c: 2 };\n    const out = [...seen];\n    out[slot[ch]] = i;\n    return out;\n}",
+      "pythonCode": "def solve(seen, ch, i):\n    slot = {\"a\": 0, \"b\": 1, \"c\": 2}\n    out = seen.copy()\n    out[slot[ch]] = i\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION replace one letter’s last position\n    Copy the three last positions\n    Find the slot for the letter just read\n    Replace only that slot with the current index\n    Return the updated positions",
+        "python": "FUNCTION replace one letter’s last position\n    Copy the three last positions\n    Find the slot for the letter just read\n    Replace only that slot with the current index\n    Return the updated positions"
+      },
+      "explanation": "Other letters keep their latest observed positions. A minus-one entry shows which required letter still has no occurrence.",
+      "walkthrough": "Begin with a=0, b=1, c=2. Reading a at index 3 updates only the first slot, giving [3,1,2].",
+      "pythonWalkthrough": "Begin with a=0, b=1, c=2. Reading a at index 3 updates only the first slot, giving [3,1,2].",
+      "example": "seen = [0, 1, 2]\nch = \"a\"\ni = 3\nOutput = [3, 1, 2]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          1,
+          2
+        ],
+        "a",
+        3
+      ],
+      "want": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        "b",
+        0
+      ],
+      "want": [
+        -1,
+        0,
+        -1
+      ]
+    }
+  ]
+}

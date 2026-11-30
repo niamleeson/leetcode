@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "While both nonnegative numbers are positive, subtract the smaller from the larger. Return the number of operations.\n\n**Examples**\n\n```text\nnum1 = 3\nnum2 = 2\nOutput = 3\n```\n\n```text\nnum1 = 0\nnum2 = 5\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Count reductions until either number is zero",
+      "intuition": "Checking both values before each operation handles an initially zero value and prevents a subtraction that makes no progress.",
+      "approach": "Repeat one subtraction while both numbers are positive and count each completed subtraction.",
+      "hints": [
+        "How many operations run when a number is already zero?"
+      ],
+      "code": "function countOperations(num1, num2) {\n    let count = 0;\n    while (num1 > 0 && num2 > 0) {\n        if (num1 >= num2) num1 -= num2;\n        else num2 -= num1;\n        count++;\n    }\n    return count;\n}",
+      "pythonCode": "class Solution:\n    def countOperations(self, num1, num2):\n        count = 0\n        while num1 > 0 and num2 > 0:\n            if num1 >= num2:\n                num1 -= num2\n            else:\n                num2 -= num1\n            count += 1\n        return count",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count reductions until either number is zero\n    Start the step count at zero\n    While both numbers are positive\n        Subtract the smaller from the larger, choosing the first on a tie\n        Count one operation\n    Return the count when either number is zero",
+        "python": "FUNCTION count reductions until either number is zero\n    Start the step count at zero\n    While both numbers are positive\n        Subtract the smaller from the larger, choosing the first on a tie\n        Count one operation\n    Return the count when either number is zero"
+      },
+      "explanation": "At each step the sum of the two nonnegative numbers decreases. The process ends when one number reaches zero, including when it was zero initially.",
+      "walkthrough": "(3,2) becomes (1,2) after one subtraction, then (1,1) after two, then (0,1) after three. Stop and return 3.",
+      "pythonWalkthrough": "(3,2) becomes (1,2) after one subtraction, then (1,1) after two, then (0,1) after three. Stop and return 3.",
+      "example": "num1 = 3\nnum2 = 2\nOutput = 3",
+      "timeComplexity": "O(A + B)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "A": "initial first number",
+        "B": "initial second number"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        0,
+        5
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        5,
+        0
+      ],
+      "want": 0
+    }
+  ],
+  "entryPoint": "countOperations"
+}

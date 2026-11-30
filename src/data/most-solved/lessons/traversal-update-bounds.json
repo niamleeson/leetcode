@@ -1,0 +1,70 @@
+{
+  "descriptionMarkdown": "Given the previous latest positions of low and high, update them after reading x at index i. Either marker may initially be -1.\n\n**Examples**\n\n```text\nlastLow = -1\nlastHigh = -1\ni = 2\nx = 3\nlow = 3\nhigh = 3\nOutput = [2, 2]\n```\n\n```text\nlastLow = 1\nlastHigh = 2\ni = 4\nx = 5\nlow = 1\nhigh = 5\nOutput = [1, 4]\n```",
+  "solutions": [
+    {
+      "title": "Update both bound positions on one reading",
+      "intuition": "A reading can satisfy both requirements. Two independent checks preserve that case.",
+      "approach": "Test the value against each required bound separately and keep each most recent matching position.",
+      "hints": [
+        "What if low and high are the same number?"
+      ],
+      "code": "function solve(lastLow, lastHigh, i, x, low, high) {\n    if (x === low) lastLow = i;\n    if (x === high) lastHigh = i;\n    return [lastLow, lastHigh];\n}",
+      "pythonCode": "def solve(lastLow, lastHigh, i, x, low, high):\n    if x == low:\n        lastLow = i\n    if x == high:\n        lastHigh = i\n    return [lastLow, lastHigh]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION update both bound positions on one reading\n    If the value equals the lower bound, record the new lower-bound position\n    Independently, if it equals the upper bound, record the new upper-bound position\n    Return both positions",
+        "python": "FUNCTION update both bound positions on one reading\n    If the value equals the lower bound, record the new lower-bound position\n    Independently, if it equals the upper bound, record the new upper-bound position\n    Return both positions"
+      },
+      "explanation": "If both bounds equal the current value both markers must advance. Leaving either marker stale would discard valid slices.",
+      "walkthrough": "Both bounds equal 3, neither has appeared, and index 2 holds 3. The first check records 2 for low. The second also records 2 for high. Return [2,2].",
+      "pythonWalkthrough": "Both bounds equal 3, neither has appeared, and index 2 holds 3. The first check records 2 for low. The second also records 2 for high. Return [2,2].",
+      "example": "lastLow = -1\nlastHigh = -1\ni = 2\nx = 3\nlow = 3\nhigh = 3\nOutput = [2, 2]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        -1,
+        -1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "want": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        1,
+        2,
+        4,
+        5,
+        1,
+        5
+      ],
+      "want": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        1,
+        2,
+        4,
+        3,
+        1,
+        5
+      ],
+      "want": [
+        1,
+        2
+      ]
+    }
+  ]
+}

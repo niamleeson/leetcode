@@ -1,0 +1,42 @@
+{
+  "descriptionMarkdown": "A value x passed a position test. Add its square to score and return the new score.\n\n**Examples**\n\n```text\nscore = 5\nx = 3\nOutput = 14\n```\n\n```text\nscore = 0\nx = -2\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Add a square to a running score",
+      "intuition": "A position decides whether a value qualifies. The value itself determines how much to add.",
+      "approach": "Multiply the accepted value by itself and add the result to the running score.",
+      "hints": [
+        "Do you square the value or its position?"
+      ],
+      "code": "function solve(score, x) {\n    return score + x * x;\n}",
+      "pythonCode": "def solve(score, x):\n    return score + x * x",
+      "englishPseudocode": {
+        "javascript": "FUNCTION add a square to a running score\n    Square the qualifying value\n    Add that contribution to the score and return the total",
+        "python": "FUNCTION add a square to a running score\n    Square the qualifying value\n    Add that contribution to the score and return the total"
+      },
+      "explanation": "Squaring uses the value even when the selection rule used its position. The score already earned remains part of the new total.",
+      "walkthrough": "A score of 5 and value 3 give a contribution of 9. The new score is 14.",
+      "pythonWalkthrough": "A score of 5 and value 3 give a contribution of 9. The new score is 14.",
+      "example": "score = 5\nx = 3\nOutput = 14",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        3
+      ],
+      "want": 14
+    },
+    {
+      "args": [
+        0,
+        -2
+      ],
+      "want": 4
+    }
+  ]
+}

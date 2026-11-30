@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "A counter starts at value. A change can be positive, zero or negative. Return the reading after applying it once.\n\n**Examples**\n\n```text\nvalue = 5\nchange = -2\nOutput = 3\n```\n\n```text\nvalue = 0\nchange = 4\nOutput = 4\n```",
+  "solutions": [
+    {
+      "title": "Apply one change to a reading",
+      "intuition": "A signed change tells you how far to move from the starting reading.",
+      "approach": "Start with the current reading and add the supplied change once.",
+      "hints": [
+        "Which direction does a negative change move the reading?"
+      ],
+      "code": "function solve(value, change) {\n    return value + change;\n}",
+      "pythonCode": "def solve(value, change):\n    return value + change",
+      "englishPseudocode": {
+        "javascript": "FUNCTION apply one change to a reading\n    Return the old reading plus the signed change",
+        "python": "FUNCTION apply one change to a reading\n    Return the old reading plus the signed change"
+      },
+      "explanation": "A negative change moves the reading down by its magnitude. A zero change leaves the original reading as the answer.",
+      "walkthrough": "Start at 5. A change of −2 moves left two places, from 5 to 4 to 3. Return 3.",
+      "pythonWalkthrough": "Start at 5. A change of −2 moves left two places, from 5 to 4 to 3. Return 3.",
+      "example": "value = 5\nchange = -2\nOutput = 3",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        5,
+        -2
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        0,
+        4
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        -3,
+        0
+      ],
+      "want": -3
+    }
+  ]
+}

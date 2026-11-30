@@ -1,0 +1,48 @@
+{
+  "descriptionMarkdown": "A sequence of already measured distances arrives in order. Return the smallest distance. Assume the sequence is nonempty.\n\n**Examples**\n\n```text\ngaps = [4, 2, 3]\nOutput = 2\n```\n\n```text\ngaps = [5]\nOutput = 5\n```",
+  "solutions": [
+    {
+      "title": "Keep the closest completed pair",
+      "intuition": "The latest measurement and the best measurement answer different questions. Save the best separately.",
+      "approach": "Use the first distance as the initial answer. Compare every later distance with it and retain the smallest.",
+      "hints": [
+        "After seeing a distance of one, can a later larger gap undo it?"
+      ],
+      "code": "function solve(gaps) {\n    let best = gaps[0];\n    for (const gap of gaps) {\n        if (gap < best) best = gap;\n    }\n    return best;\n}",
+      "pythonCode": "def solve(gaps):\n    best = gaps[0]\n    for gap in gaps:\n        if gap < best:\n            best = gap\n    return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION keep the closest completed pair\n    Keep the first distance as the best so far\n    For every distance\n        Replace the best when the new distance is smaller\n    Return the smallest saved distance",
+        "python": "FUNCTION keep the closest completed pair\n    Keep the first distance as the best so far\n    For every distance\n        Replace the best when the new distance is smaller\n    Return the smallest saved distance"
+      },
+      "explanation": "Once a close pair has been found, a later, farther pair cannot invalidate it. Only an improvement changes the answer.",
+      "walkthrough": "For [4,2,3], begin at 4. Reading 4 changes nothing. Reading 2 replaces the best with 2. Reading 3 leaves it at 2.",
+      "pythonWalkthrough": "For [4,2,3], begin at 4. Reading 4 changes nothing. Reading 2 replaces the best with 2. Reading 3 leaves it at 2.",
+      "example": "gaps = [4, 2, 3]\nOutput = 2",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of measured gaps"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          3
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "want": 5
+    }
+  ]
+}

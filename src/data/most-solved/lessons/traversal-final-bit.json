@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Walk a bit array ending in 0. Return whether its last character uses only the last bit.\n\n**Examples**\n\n```text\nbits = [0, 1, 0]\nOutput = false\n```\n\n```text\nbits = [1, 0, 0]\nOutput = true\n```",
+  "solutions": [
+    {
+      "title": "Decide where the final character begins",
+      "intuition": "Ending on the last bit leaves it as a one-bit character. Jumping over it means a two-bit character consumed it.",
+      "approach": "Decode whole characters while the cursor is before the final slot, then compare the resulting cursor with that slot.",
+      "hints": [
+        "What does jumping past the final index tell you about that final zero?"
+      ],
+      "code": "function isOneBitCharacter(bits) {\n    let i = 0;\n    const last = bits.length - 1;\n    while (i < last) {\n        if (bits[i] === 0) i++;\n        else i += 2;\n    }\n    return i === last;\n}",
+      "pythonCode": "class Solution:\n    def isOneBitCharacter(self, bits):\n        i = 0\n        last = len(bits) - 1\n        while i < last:\n            if bits[i] == 0:\n                i += 1\n            else:\n                i += 2\n        return i == last",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide where the final character begins\n    Begin at the first character boundary\n    While that boundary is before the last bit\n        Advance one slot for a zero leader and two for a one leader\n    Return whether the cursor landed exactly on the last bit",
+        "python": "FUNCTION decide where the final character begins\n    Begin at the first character boundary\n    While that boundary is before the last bit\n        Advance one slot for a zero leader and two for a one leader\n    Return whether the cursor landed exactly on the last bit"
+      },
+      "explanation": "The last zero has two possible roles. Landing on it makes it a leader. Jumping past it makes it the second bit of the preceding character.",
+      "walkthrough": "For [0,1,0], start at 0 and step one to 1. The 1 at index 1 consumes indices 1 and 2, landing at 3. The last index was 2, so return false.",
+      "pythonWalkthrough": "For [0,1,0], start at 0 and step one to 1. The 1 at index 1 consumes indices 1 and 2, landing at 3. The last index was 2, so return false.",
+      "example": "bits = [0, 1, 0]\nOutput = false",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of bits"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "want": true
+    }
+  ],
+  "entryPoint": "isOneBitCharacter"
+}

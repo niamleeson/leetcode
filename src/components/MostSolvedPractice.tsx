@@ -1,7 +1,8 @@
 import { lazy, useEffect, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { coursePath, drillUrl, listUrl, loadChapter, problems, problemUrl, skills, snapshotDate,
   startUrl, targetLabel, topicOf, topics, unitUrl, type Chapter, type Target } from '../data/most-solved';
+import { rankedChapter } from '../data/most-solved/chapter-routing';
 import PracticeNavigation from './PracticeNavigation';
 
 const AlgoPracticeLesson = lazy(() => import('./AlgoPracticeLesson'));
@@ -111,7 +112,8 @@ function Preparation({ p, chapter, source }: { p: Target; chapter: Chapter; sour
 export default function MostSolvedPractice() {
   const { target, source } = useParams();
   const p = problems.find(item => String(item.id) === target);
-  const topic = p && topicOf(p);
+  const published = p && rankedChapter(p.id);
+  const topic = p && !published ? topicOf(p) : undefined;
   const [loaded, setLoaded] = useState<{ topic: string; chapter: Chapter }>();
   const [failed, setFailed] = useState('');
   const [attempt, retry] = useState(0);
@@ -125,6 +127,7 @@ export default function MostSolvedPractice() {
     return () => { active = false; };
   }, [topic, attempt]);
   if (!target) return <Directory/>;
+  if (published) return <Navigate replace to={source ? published.url + '&lesson=' + encodeURIComponent(source) : published.problem}/>;
   if (!p || !topic) return <p>Problem outside this study path. <Link to={coursePath} className={link}>All 1,000 problems</Link></p>;
   if (failed === topic) return <p role="alert">Preparation could not load. <button type="button" className={link} onClick={() => retry(n => n + 1)}>Retry</button></p>;
   if (loaded?.topic !== topic) return <p role="status">Loading preparation…</p>;

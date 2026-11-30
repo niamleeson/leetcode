@@ -17,7 +17,7 @@ async function verify() {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base + '#/algo-practice');
-    await page.getByRole('link', { name: /Top 1,000 LeetCode study path/ }).click();
+    await page.getByRole('link', { name: /Search all 1,000 problems/ }).click();
     const items = page.locator('[id^=study-target-]');
     await items.first().waitFor();
     assert.deepEqual(await items.evaluateAll(nodes => nodes.map(n => Number(n.id.slice('study-target-'.length)))), rows.map(p => p.id));
@@ -39,7 +39,7 @@ async function verify() {
     assert.equal(new URL(page.url()).hash, '#' + course + '/2331');
 
     // Follow each newly introduced exercise, the decision and the real solution through normal controls.
-    for (const p of [rows[0], get(1), get(84), get(185)]) {
+    for (const p of [get(1), get(84), get(185)]) {
       const data = chapter(p);
       const unit = data.units[p.id];
       await page.goto(base + '#' + start(p));
@@ -65,7 +65,8 @@ async function verify() {
     const skill = get(84).skills[0];
     const wanted = rows.filter(p => p.skills.includes(skill));
     await page.goto(base + '#/algo-practice/lesson-list?steps=problems');
-    await page.getByRole('link', { name: wanted.length + ' ranked problems using ' + index.skillNames[skill], exact: true }).click();
+    await page.getByRole('heading', { name: 'Top 1,000 LeetCode study path' }).waitFor();
+    await page.goto(base + '#' + course + '?pattern=' + skill);
     await items.first().waitFor();
     assert.deepEqual(await items.evaluateAll(nodes => nodes.map(n => Number(n.id.slice('study-target-'.length)))), wanted.map(p => p.id));
     const p = get(85);

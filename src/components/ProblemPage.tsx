@@ -15,9 +15,11 @@ import FollowUpSolution from './FollowUpSolution';
 import SolutionComplexity from './SolutionComplexity';
 import PracticeNavigation from './PracticeNavigation';
 import ExecutionWalkthrough, { hasExecutionWalkthrough } from './walkthroughs/ExecutionWalkthrough';
-import { courseHome, loadTrack, locateStep, tracks, type Track } from '../data/algo-practice';
+import { rankedChapter } from '../data/most-solved/chapter-routing';
+import { trackUrl, loadTrack, locateStep, findPracticeTrack, type Track } from '../data/algo-practice';
 
 const CatalogProblemContent = lazy(() => import('./CatalogProblemContent'));
+const PracticeLessonContents = lazy(() => import('./PracticeLessonContents'));
 const MostSolvedProblemNav = lazy(() => import('./MostSolvedProblemNav'));
 const DailyProblemContent = lazy(() => import('./DailyProblemContent'));
 
@@ -42,20 +44,27 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
   const problemId = Number(id);
   const mostSolved = searchParams.get('course') === 'top-1000';
   const topic = searchParams.get('algo');
-  const track = tracks.find(t => t.slug === topic);
+  const track = findPracticeTrack(topic);
+  const published = rankedChapter(problemId);
+  const [trackFailed, setTrackFailed] = useState(false);
+  const [trackAttempt, retryTrack] = useState(0);
   const [context, setContext] = useState<{ slug: string; course: Track }>();
   useEffect(() => {
     if (!track) return;
     let active = true;
+    setTrackFailed(false);
     loadTrack(track.slug).then(course => { if (active) setContext({ slug: track.slug, course }); })
-      .catch(() => { if (active) setContext(undefined); });
+      .catch(() => { if (active) setTrackFailed(true); });
     return () => { active = false; };
-  }, [track]);
+  }, [track, trackAttempt]);
   useEffect(() => { if (topic || mostSolved) window.scrollTo(0, 0); }, [topic, mostSolved, problemId]);
   const position = context && context.slug === topic ? locateStep(context.course, topic, problemId) : undefined;
+  const waitingForChapter = published && published.key === topic && context?.slug !== topic;
   const dailyQuestion = findDailyQuestion(problemId, searchParams.get('daily'));
-  const { solution, error, retry } = useProblemSolution(dailyQuestion ? undefined : problemId);
+  const { solution, error, retry } = useProblemSolution(dailyQuestion || waitingForChapter || position?.step.source ? undefined : problemId);
   const problem = uniqueProblems.find(p => p.id === problemId);
+  if (mostSolved && published) return <Navigate replace to={published.problem}/>;
+  if (waitingForChapter) return trackFailed ? <p role="alert">The chapter could not load. <button className="text-blue-400 hover:underline" onClick={() => retryTrack(n => n + 1)}>Retry</button></p> : <p role="status">Loading chapter…</p>;
   if (!problem) return <Navigate to="/problems" replace />;
 
   const progress = getProgress(problem.id);
@@ -66,7 +75,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
 
   return (
     <div className={`space-y-6 ${dailyQuestion?.compareSolutions ? '' : 'max-w-3xl'}`}>
-      {track && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={position?.backUrl ?? courseHome + '/' + track.slug}>← {track.title}</Link>}
+      {track && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={position?.backUrl ?? trackUrl(track.slug)}>← {track.title}</Link>}
       {mostSolved && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={'/algo-practice/top-1000/' + problemId}>← Lessons for #{problemId}</Link>}
       {/* Back + Header */}
       <div className="flex items-start gap-3">
@@ -101,6 +110,10 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
       {dailyQuestion ? (
         <Suspense fallback={<p role="status" className="text-sm text-gray-400 light:text-gray-600">Loading daily question…</p>}>
           <DailyProblemContent key={dailyQuestion.date} id={problem.id} date={dailyQuestion.date} compareSolutions={dailyQuestion.compareSolutions} />
+        </Suspense>
+      ) : position?.step.source ? (
+        <Suspense fallback={<p role="status">Loading chapter solution…</p>}>
+          <PracticeLessonContents key={position.step.slug} step={position.step}/>
         </Suspense>
       ) : solution ? (
         <>

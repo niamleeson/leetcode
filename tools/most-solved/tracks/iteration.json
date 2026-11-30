@@ -1,0 +1,56 @@
+{
+  "focus": "Learn to scan values, use positions as addresses, and count valid ranges by their endpoints.",
+  "chapters": [
+    {
+      "title": "Read a value and build a running total",
+      "bridge": "Apply one change to a number. Then carry the result into the next addition and save the total at each position.",
+      "steps": ["traversal-add-change", 2235, "concept-first", "concept-total", "range-record-total", 1480]
+    },
+    {
+      "title": "Count values and records that match",
+      "bridge": "Count a shift when it reaches a target. Extend that decision to two separate counters, then choose which field to test inside a record.",
+      "steps": ["range-meet-one-target", "range-count-one-target", 2798, "traversal-sign-tallies", 2529, "traversal-field-slot", 1773]
+    },
+    {
+      "title": "Use the position as well as the value",
+      "bridge": "Find the slot where a match occurred. Next, convert a slot to a one-based position and use the position to decide whether its value contributes.",
+      "steps": ["concept-positions", "range-read-a-slot", "concept-locate", "range-letter-in-one-word", "flat-concepts-read-both", 2942, "concept-remainder", "concept-divisor", "traversal-position-number", "traversal-square-total", 2778]
+    },
+    {
+      "title": "Follow an index and work with two halves",
+      "bridge": "Use one lookup to tell you where to read next. Then move a whole row length to find a copy, and a half length to find a partner.",
+      "steps": ["traversal-follow-slot", 1920, "arrays-hashing--place-a-value-in-both-halves", "range-write-one-twin", 1929, "range-read-aligned-pair", "range-append-a-pair", 1470]
+    },
+    {
+      "title": "Choose how far the next step moves",
+      "bridge": "Count operations until a value reaches zero. Then let the current value determine whether a cursor advances one or two positions.",
+      "steps": ["concept-countdown", "concept-odd", "range-one-reduction", "range-count-purchases", 1342, "traversal-subtract-pair", 2169, "traversal-token-width", 717]
+    },
+    {
+      "title": "Remember the latest matching positions",
+      "bridge": "Save where a word last appeared. Once both words have appeared, measure their distance and keep the smallest distance seen anywhere.",
+      "steps": ["traversal-last-match", "traversal-word-gap", "traversal-best-gap", 243]
+    },
+    {
+      "title": "Compare two aligned rows",
+      "bridge": "Read both faces of one domino. Work out the cost for a fixed number and row before choosing the better row and testing the two possible numbers.",
+      "steps": ["traversal-read-domino", "traversal-one-rotation", "traversal-fixed-domino-row", "traversal-choose-domino-side", "traversal-domino-candidates", 1007]
+    },
+    {
+      "title": "Count all valid starts for one ending",
+      "bridge": "Hold the end of a substring still. Find which starts include one required letter, then three. Sum those counts as the end moves.",
+      "steps": ["traversal-ending-slices", "traversal-starts-one", "traversal-remember-three", "traversal-starts-three", "traversal-add-ending-counts", 1358]
+    },
+    {
+      "title": "Count starts after a forbidden value",
+      "bridge": "Reuse the endpoint count. Now a value outside the allowed range rules out old starts, while two required values limit how late the start can be.",
+      "steps": ["traversal-outside-bound", "traversal-update-bounds", "traversal-starts-after-barrier", 2444]
+    }
+  ],
+  "courseSolutions": {
+    "1480": "range-running-sum", "2798": "range-count-employees", "2529": "traversal-max-sign", "1773": "traversal-match-items",
+    "2942": "range-word-indices", "2778": "traversal-special-squares", "1920": "traversal-through-permutation", "1929": "range-concatenation",
+    "1470": "range-shuffle", "1342": "range-reduce-to-zero", "2169": "traversal-until-zero", "717": "traversal-final-bit",
+    "243": "traversal-word-distance", "2444": "traversal-fixed-bounds"
+  }
+}

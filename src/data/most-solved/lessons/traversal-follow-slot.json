@@ -1,0 +1,59 @@
+{
+  "descriptionMarkdown": "Each entry of slots is a valid index in that same array. Begin at i, read the stored index, then return the value stored at that second index.\n\n**Examples**\n\n```text\nslots = [2, 0, 1]\ni = 0\nOutput = 1\n```\n\n```text\nslots = [2, 0, 1]\ni = 2\nOutput = 0\n```",
+  "solutions": [
+    {
+      "title": "Use one value as the next index",
+      "intuition": "The first read tells you where to look. Only the second read gives the requested answer.",
+      "approach": "Read the index stored at the starting slot, then use it to read the destination value.",
+      "hints": [
+        "What do you know after just the first lookup?"
+      ],
+      "code": "function solve(slots, i) {\n    const next = slots[i];\n    return slots[next];\n}",
+      "pythonCode": "def solve(slots, i):\n    nxt = slots[i]\n    return slots[nxt]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION use one value as the next index\n    Read the destination written in the starting slot\n    Read and return the value at that destination",
+        "python": "FUNCTION use one value as the next index\n    Read the destination written in the starting slot\n    Read and return the value at that destination"
+      },
+      "explanation": "The two reads can lead to different numbers. The first identifies a location and the second supplies its contents.",
+      "walkthrough": "In [2,0,1] start at slot 0. Slot 0 gives index 2. Slot 2 contains 1. Return 1.",
+      "pythonWalkthrough": "In [2,0,1] start at slot 0. Slot 0 gives index 2. Slot 2 contains 1. Return 1.",
+      "example": "slots = [2, 0, 1]\ni = 0\nOutput = 1",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          1
+        ],
+        0
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          2,
+          0,
+          1
+        ],
+        2
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0
+      ],
+      "want": 0
+    }
+  ]
+}

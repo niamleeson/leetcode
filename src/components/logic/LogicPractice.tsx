@@ -7,7 +7,7 @@ import { useProgrammingLanguage } from '../../hooks/useProgrammingLanguage';
 import { orderedLogicProblems } from '../../data/logic/order';
 import ProblemNavigation from './ProblemNavigation';
 import PracticeNavigation from '../PracticeNavigation';
-import { loadTrack, locateStep, tracks } from '../../data/algo-practice';
+import { loadTrack, locateStep, findPracticeTrack } from '../../data/algo-practice';
 const LogicEditor = lazy(() => import('./LogicEditor'));
 import './logicPractice.css';
 
@@ -25,7 +25,7 @@ export default function LogicPractice() {
     setQuery(next, { replace: true });
   }, [requested, query, setLanguage, setQuery]);
   function changeLanguage(value: 'python' | 'javascript') { setLanguage(value); }
-  const track = tracks.find(track => track.slug === query.get('algo'));
+  const track = findPracticeTrack(query.get('algo'));
   return id ? <ProblemLoader track={track?.slug} key={id} id={Number(id)} language={language} onLanguageChange={changeLanguage} draft={query.get('draft') === '1'}/> : <PracticeLibrary language={language} onLanguageChange={changeLanguage}/>;
 }
 

@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "A row has n slots numbered from zero internally. Return the one-based position of slot i and whether that position divides n evenly. Assume 0 ≤ i < n.\n\n**Examples**\n\n```text\nn = 6\ni = 2\nOutput = [3, true]\n```\n\n```text\nn = 6\ni = 3\nOutput = [4, false]\n```",
+  "solutions": [
+    {
+      "title": "Convert a slot to its position number",
+      "intuition": "The problem asks about positions counted from one. Convert the index before using it as a divisor.",
+      "approach": "Add one to the slot number. Divide the length by this position and check whether anything is left over.",
+      "hints": [
+        "Which position number belongs to slot zero?"
+      ],
+      "code": "function solve(n, i) {\n    const pos = i + 1;\n    return [pos, n % pos === 0];\n}",
+      "pythonCode": "def solve(n, i):\n    pos = i + 1\n    return [pos, n % pos == 0]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION convert a slot to its position number\n    Count the given slot starting from one\n    Test whether the row length divides evenly into groups of that size\n    Return the position number and the test result",
+        "python": "FUNCTION convert a slot to its position number\n    Count the given slot starting from one\n    Test whether the row length divides evenly into groups of that size\n    Return the position number and the test result"
+      },
+      "explanation": "Counting positions from one makes the first position a valid divisor. Using the raw zero-based slot would test a different number and could attempt division by zero.",
+      "walkthrough": "With six slots and i=2, the position is 3. Six divides into two complete groups of three, so return [3,true].",
+      "pythonWalkthrough": "With six slots and i=2, the position is 3. Six divides into two complete groups of three, so return [3,true].",
+      "example": "n = 6\ni = 2\nOutput = [3, true]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        6,
+        2
+      ],
+      "want": [
+        3,
+        true
+      ]
+    },
+    {
+      "args": [
+        6,
+        3
+      ],
+      "want": [
+        4,
+        false
+      ]
+    },
+    {
+      "args": [
+        1,
+        0
+      ],
+      "want": [
+        1,
+        true
+      ]
+    }
+  ]
+}

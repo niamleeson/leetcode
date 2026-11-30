@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Return the shortest index distance between word1 and word2 in wordsDict. Both distinct words occur.\n\n**Examples**\n\n```text\nwordsDict = [\"a\", \"x\", \"b\", \"a\"]\nword1 = \"a\"\nword2 = \"b\"\nOutput = 1\n```\n\n```text\nwordsDict = [\"b\", \"x\", \"x\", \"a\"]\nword1 = \"a\"\nword2 = \"b\"\nOutput = 3\n```",
+  "solutions": [
+    {
+      "title": "Find the smallest gap between the two words",
+      "intuition": "Only the latest occurrence of the other word can make the closest pair ending here. Every earlier occurrence is farther away.",
+      "approach": "Track the most recent slot for each word and compare the two slots after each update. Save the smallest completed gap.",
+      "hints": [
+        "For the word just encountered, which earlier occurrence of the other word is closest?"
+      ],
+      "code": "function shortestDistance(wordsDict, word1, word2) {\n    let a = -1;\n    let b = -1;\n    let best = wordsDict.length;\n    for (let i = 0; i < wordsDict.length; i++) {\n        if (wordsDict[i] === word1) a = i;\n        if (wordsDict[i] === word2) b = i;\n        if (a !== -1 && b !== -1) best = Math.min(best, Math.abs(a - b));\n    }\n    return best;\n}",
+      "pythonCode": "class Solution:\n    def shortestDistance(self, wordsDict, word1, word2):\n        a = b = -1\n        best = len(wordsDict)\n        for i, word in enumerate(wordsDict):\n            if word == word1:\n                a = i\n            if word == word2:\n                b = i\n            if a != -1 and b != -1:\n                best = min(best, abs(a - b))\n        return best",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the smallest gap between the two words\n    Mark both words unseen and start with a distance as large as the row\n    Visit each word and its position\n        Update the corresponding latest position on a match\n        Once both words have appeared, keep the closer of this pair and the saved best\n    Return the smallest distance",
+        "python": "FUNCTION find the smallest gap between the two words\n    Mark both words unseen and start with a distance as large as the row\n    Visit each word and its position\n        Update the corresponding latest position on a match\n        Once both words have appeared, keep the closer of this pair and the saved best\n    Return the smallest distance"
+      },
+      "explanation": "For any right endpoint, the nearest earlier occurrence of the other word gives the best pair ending there. Comparing these pairs covers the global minimum.",
+      "walkthrough": "For [a,x,b,a], seek a and b. Index 0 saves a=0. Index 1 changes nothing. Index 2 saves b=2 and gives gap 2. Index 3 saves a=3 and gives gap 1. Return 1.",
+      "pythonWalkthrough": "For [a,x,b,a], seek a and b. Index 0 saves a=0. Index 1 changes nothing. Index 2 saves b=2 and gives gap 2. Index 3 saves a=3 and gives gap 1. Return 1.",
+      "example": "wordsDict = [\"a\", \"x\", \"b\", \"a\"]\nword1 = \"a\"\nword2 = \"b\"\nOutput = 1",
+      "timeComplexity": "O(N × L)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of input words",
+        "L": "maximum length of a compared word"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          "a",
+          "x",
+          "b",
+          "a"
+        ],
+        "a",
+        "b"
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          "b",
+          "x",
+          "x",
+          "a"
+        ],
+        "a",
+        "b"
+      ],
+      "want": 3
+    }
+  ],
+  "entryPoint": "shortestDistance"
+}

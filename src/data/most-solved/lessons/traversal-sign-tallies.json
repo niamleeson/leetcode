@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "You have already counted neg negative and pos positive readings. Return the updated pair after reading x. A zero belongs to neither group.\n\n**Examples**\n\n```text\nneg = 2\npos = 1\nx = 0\nOutput = [2, 1]\n```\n\n```text\nneg = 2\npos = 1\nx = -5\nOutput = [3, 1]\n```",
+  "solutions": [
+    {
+      "title": "Update two sign counts",
+      "intuition": "Each reading belongs to at most one of the two groups.",
+      "approach": "Compare the reading with zero. Increase the matching counter and return both counters.",
+      "hints": [
+        "Which count changes when the reading is zero?"
+      ],
+      "code": "function solve(neg, pos, x) {\n    if (x < 0) neg++;\n    if (x > 0) pos++;\n    return [neg, pos];\n}",
+      "pythonCode": "def solve(neg, pos, x):\n    if x < 0:\n        neg += 1\n    if x > 0:\n        pos += 1\n    return [neg, pos]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION update two sign counts\n    If the reading is negative, count one more negative\n    If the reading is positive, count one more positive\n    Return the two tallies",
+        "python": "FUNCTION update two sign counts\n    If the reading is negative, count one more negative\n    If the reading is positive, count one more positive\n    Return the two tallies"
+      },
+      "explanation": "Separate comparisons preserve both counts when the reading is zero. The output order always puts the negative count first.",
+      "walkthrough": "Start with two negatives and one positive. Reading zero satisfies neither test. Both totals stay the same, so return [2,1].",
+      "pythonWalkthrough": "Start with two negatives and one positive. Reading zero satisfies neither test. Both totals stay the same, so return [2,1].",
+      "example": "neg = 2\npos = 1\nx = 0\nOutput = [2, 1]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        2,
+        1,
+        0
+      ],
+      "want": [
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        2,
+        1,
+        -5
+      ],
+      "want": [
+        3,
+        1
+      ]
+    },
+    {
+      "args": [
+        0,
+        2,
+        4
+      ],
+      "want": [
+        0,
+        3
+      ]
+    }
+  ]
+}

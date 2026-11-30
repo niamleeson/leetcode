@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Both a and b are positive. Perform exactly one step: subtract the smaller from the larger. On a tie subtract b from a. Return both new values.\n\n**Examples**\n\n```text\na = 3\nb = 8\nOutput = [3, 5]\n```\n\n```text\na = 5\nb = 5\nOutput = [0, 5]\n```",
+  "solutions": [
+    {
+      "title": "Update the larger of two numbers",
+      "intuition": "Only the larger number changes. A tie makes one side zero in a single operation.",
+      "approach": "Compare the two values, change the larger one, then return the pair in its original order.",
+      "hints": [
+        "What should happen to the other number during a step?"
+      ],
+      "code": "function solve(a, b) {\n    if (a >= b) a -= b;\n    else b -= a;\n    return [a, b];\n}",
+      "pythonCode": "def solve(a, b):\n    if a >= b:\n        a -= b\n    else:\n        b -= a\n    return [a, b]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION update the larger of two numbers\n    If the first value is at least as large, reduce it by the second\n    Otherwise reduce the second value by the first\n    Return the updated pair",
+        "python": "FUNCTION update the larger of two numbers\n    If the first value is at least as large, reduce it by the second\n    Otherwise reduce the second value by the first\n    Return the updated pair"
+      },
+      "explanation": "The smaller value still participates in the next step. When the values tie, subtracting the second from the first leaves zero in the first slot.",
+      "walkthrough": "Start at (3,8). Since 8 is larger, subtract 3 from 8 and keep the first 3. Return [3,5].",
+      "pythonWalkthrough": "Start at (3,8). Since 8 is larger, subtract 3 from 8 and keep the first 3. Return [3,5].",
+      "example": "a = 3\nb = 8\nOutput = [3, 5]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        3,
+        8
+      ],
+      "want": [
+        3,
+        5
+      ]
+    },
+    {
+      "args": [
+        5,
+        5
+      ],
+      "want": [
+        0,
+        5
+      ]
+    },
+    {
+      "args": [
+        8,
+        2
+      ],
+      "want": [
+        6,
+        2
+      ]
+    }
+  ]
+}

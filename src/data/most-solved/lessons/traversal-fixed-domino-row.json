@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Return the minimum flips to make every top equal to target, or -1 if a single domino makes it impossible.\n\n**Examples**\n\n```text\ntops = [2, 5, 4]\nbottoms = [1, 2, 2]\ntarget = 2\nOutput = 2\n```\n\n```text\ntops = [2, 4]\nbottoms = [5, 3]\ntarget = 2\nOutput = -1\n```",
+  "solutions": [
+    {
+      "title": "Make the top row equal to one given number",
+      "intuition": "Once the target and upward row are fixed, every required flip is forced.",
+      "approach": "Walk the columns. Count a flip whenever only the bottom face matches, and stop if neither face matches.",
+      "hints": [
+        "Can success on a later domino repair an earlier domino with no matching face?"
+      ],
+      "code": "function solve(tops, bottoms, target) {\n    let flips = 0;\n    for (let i = 0; i < tops.length; i++) {\n        if (tops[i] === target) continue;\n        if (bottoms[i] !== target) return -1;\n        flips++;\n    }\n    return flips;\n}",
+      "pythonCode": "def solve(tops, bottoms, target):\n    flips = 0\n    for top, bottom in zip(tops, bottoms):\n        if top == target:\n            continue\n        if bottom != target:\n            return -1\n        flips += 1\n    return flips",
+      "englishPseudocode": {
+        "javascript": "FUNCTION make the top row equal to one given number\n    Begin with zero flips\n    Visit both faces of each domino\n        If the top already matches, move on\n        If both faces miss, report that the whole row is impossible\n        Otherwise count the required flip\n    Return the total flips",
+        "python": "FUNCTION make the top row equal to one given number\n    Begin with zero flips\n    Visit both faces of each domino\n        If the top already matches, move on\n        If both faces miss, report that the whole row is impossible\n        Otherwise count the required flip\n    Return the total flips"
+      },
+      "explanation": "Every counted rotation is necessary for the particular top row you chose. If every column can be satisfied, these forced choices are also sufficient.",
+      "walkthrough": "For tops=[2,5,4], bottoms=[1,2,2], target=2, the first top already fits. The next two need their bottom faces. Count 0, then 1, then 2 flips.",
+      "pythonWalkthrough": "For tops=[2,5,4], bottoms=[1,2,2], target=2, the first top already fits. The next two need their bottom faces. Count 0, then 1, then 2 flips.",
+      "example": "tops = [2, 5, 4]\nbottoms = [1, 2, 2]\ntarget = 2\nOutput = 2",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "N": "number of dominoes"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          4
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        2
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        2
+      ],
+      "want": -1
+    }
+  ]
+}
