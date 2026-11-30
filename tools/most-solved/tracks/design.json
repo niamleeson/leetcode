@@ -1,0 +1,33 @@
+{
+  "focus": "Choose which operations need fast access, then update all related state consistently.",
+  "chapters": [
+    {
+      "title": "Remember the latest event for a key",
+      "bridge": "Associate a key with a timestamp or value. Pair a check-in with its check-out, then retrieve the most recent version at or before a query time.",
+      "applications": [
+        359,
+        535,
+        1396,
+        981
+      ]
+    },
+    {
+      "title": "Cache information beside a stack or iterator",
+      "bridge": "Keep one unconsumed item for peek. Save an extra minimum per depth or defer an increment until a boundary is popped.",
+      "applications": [
+        284,
+        155,
+        1381
+      ]
+    },
+    {
+      "title": "Evict by recency or frequency",
+      "bridge": "Update a key's position when accessed. Add a frequency group and break ties by recency before adapting the idea to a frequency stack.",
+      "applications": [
+        146,
+        460,
+        895
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "For a nonzero integer displacement dx,dy, return the reduced direction [dx,dy]. Opposite signs on both components describe the same undirected line. Make the first nonzero component positive.\n\n**Examples**\n\n~~~text\ndx = -4\ndy = 6\nOutput = [2, -3]\n~~~\n\n~~~text\ndx = 0\ndy = -5\nOutput = [0, 1]\n~~~",
+  "cases": [
+    {
+      "args": [
+        -4,
+        6
+      ],
+      "want": [
+        2,
+        -3
+      ]
+    },
+    {
+      "args": [
+        0,
+        -5
+      ],
+      "want": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        3,
+        0
+      ],
+      "want": [
+        1,
+        0
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Give collinear displacements the same key",
+      "intuition": "A slope key must disregard both the distance traveled and the direction in which the same line was traversed.",
+      "approach": "Find the greatest common divisor of the component magnitudes\nReduce both components by it\nIf the first nonzero component is negative, flip both signs\nReturn the normalized pair",
+      "hints": [
+        "Why should (-4,6) and (2,-3) share a key?"
+      ],
+      "code": "function solve(dx, dy) {\n    let a = Math.abs(dx), b = Math.abs(dy);\n    while (b !== 0) [a, b] = [b, a % b];\n    const sign = dx < 0 || (dx === 0 && dy < 0) ? -1 : 1;\n    return [sign * dx / a || 0, sign * dy / a || 0];\n}",
+      "pythonCode": "def solve(dx, dy):\n    from math import gcd\n    scale = gcd(dx, dy)\n    sign = -1 if dx < 0 or (dx == 0 and dy < 0) else 1\n    return [sign * dx // scale, sign * dy // scale]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION give collinear displacements the same key\n    Find the greatest common divisor of the component magnitudes\n    Reduce both components by it\n    If the first nonzero component is negative, flip both signs\n    Return the normalized pair",
+        "python": "FUNCTION give collinear displacements the same key\n    Find the greatest common divisor of the component magnitudes\n    Reduce both components by it\n    If the first nonzero component is negative, flip both signs\n    Return the normalized pair"
+      },
+      "walkthrough": "For minus four and six, the common divisor is two. Reducing gives minus two and three. Flip both signs so the first component is positive, giving [2,-3].",
+      "pythonWalkthrough": "For minus four and six, the common divisor is two. Reducing gives minus two and three. Flip both signs so the first component is positive, giving [2,-3].",
+      "explanation": "A slope key must disregard both the distance traveled and the direction in which the same line was traversed. For minus four and six, the common divisor is two. Reducing gives minus two and three. Flip both signs so the first component is positive, giving [2,-3].",
+      "example": "dx = -4\ndy = 6\nOutput = [2, -3]",
+      "timeComplexity": "O(log M)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "M": "larger magnitude of the two displacement components"
+      }
+    }
+  ]
+}

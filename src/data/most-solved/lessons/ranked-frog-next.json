@@ -1,0 +1,72 @@
+{
+  "descriptionMarkdown": "The frog stands at position pos after a jump of length k. Return the existing stone positions it could land on next, in increasing order. stones is a list of distinct positions.\n\n**Examples**\n\n~~~text\npos = 3\nk = 2\nstones = [0, 1, 3, 5, 6]\nOutput = [5, 6]\n~~~\n\n~~~text\npos = 1\nk = 1\nstones = [0, 1, 3]\nOutput = [3]\n~~~",
+  "cases": [
+    {
+      "args": [
+        3,
+        2,
+        [
+          0,
+          1,
+          3,
+          5,
+          6
+        ]
+      ],
+      "want": [
+        5,
+        6
+      ]
+    },
+    {
+      "args": [
+        1,
+        1,
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "want": [
+        3
+      ]
+    },
+    {
+      "args": [
+        0,
+        0,
+        [
+          0,
+          2
+        ]
+      ],
+      "want": []
+    }
+  ],
+  "solutions": [
+    {
+      "title": "List the next reachable stones after one jump",
+      "intuition": "A legal step changes the previous jump length by at most one and must still move forward onto a stone.",
+      "approach": "Index the stone positions\nTry the previous jump shortened by one, unchanged and lengthened by one\n    Keep the landing only if the jump is positive and a stone exists\nReturn the legal landings",
+      "hints": [
+        "Starting with length one, is a zero-length move allowed?"
+      ],
+      "code": "function solve(pos, k, stones) {\n    const land = new Set(stones);\n    const out = [];\n    for (const jump of [k - 1, k, k + 1]) {\n        if (jump > 0 && land.has(pos + jump)) out.push(pos + jump);\n    }\n    return out;\n}",
+      "pythonCode": "def solve(pos, k, stones):\n    land = set(stones)\n    return [pos + jump for jump in (k - 1, k, k + 1) if jump > 0 and pos + jump in land]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION list the next reachable stones after one jump\n    Index the stone positions\n    Try the previous jump shortened by one, unchanged and lengthened by one\n        Keep the landing only if the jump is positive and a stone exists\n    Return the legal landings",
+        "python": "FUNCTION list the next reachable stones after one jump\n    Index the stone positions\n    Try the previous jump shortened by one, unchanged and lengthened by one\n        Keep the landing only if the jump is positive and a stone exists\n    Return the legal landings"
+      },
+      "walkthrough": "At three after a jump of two, try jumps of one, two and three. Four has no stone. Five and six both have stones. Return [5,6].",
+      "pythonWalkthrough": "At three after a jump of two, try jumps of one, two and three. Four has no stone. Five and six both have stones. Return [5,6].",
+      "explanation": "A legal step changes the previous jump length by at most one and must still move forward onto a stone. At three after a jump of two, try jumps of one, two and three. Four has no stone. Five and six both have stones. Return [5,6].",
+      "example": "pos = 3\nk = 2\nstones = [0, 1, 3, 5, 6]\nOutput = [5, 6]",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "number of stone positions"
+      }
+    }
+  ]
+}

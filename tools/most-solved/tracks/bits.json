@@ -1,0 +1,68 @@
+{
+  "focus": "Read and change a single bit, then use masks and XOR to store information across many positions.",
+  "chapters": [
+    {
+      "title": "Read a bit and count set positions",
+      "bridge": "Read low bits, remove one set bit and test when only one remains. Use the count as a sorting key or reuse an earlier count.",
+      "applications": [
+        191,
+        231,
+        342,
+        338,
+        1356,
+        762,
+        401
+      ]
+    },
+    {
+      "title": "Read adjacent bits and finite widths",
+      "bridge": "Compare adjacent positions, reverse a fixed width and construct a mask that covers only the significant bits.",
+      "applications": [
+        693,
+        190,
+        476,
+        1009
+      ]
+    },
+    {
+      "title": "Cancel equal values with XOR",
+      "bridge": "Trace one bit through XOR. Cancel pairs to isolate a missing value, then partition by a differing bit to separate two singletons.",
+      "applications": [
+        1486,
+        136,
+        389,
+        268,
+        260
+      ]
+    },
+    {
+      "title": "Represent differences and sets of flags",
+      "bridge": "Count positions where two bit patterns differ. Use one bit per letter, one parity flag per digit, or one diagonal choice per output position.",
+      "applications": [
+        461,
+        2220,
+        318,
+        1980,
+        1457
+      ]
+    },
+    {
+      "title": "Compute with powers of two",
+      "bridge": "Find the common binary prefix, double a contribution, or separate addition into sum and carry bits.",
+      "applications": [
+        201,
+        50,
+        29,
+        371
+      ]
+    },
+    {
+      "title": "Encode repeated states and neighboring codes",
+      "bridge": "Track counts modulo three using two bit states. Trace a reflected ordering in which exactly one bit changes per step.",
+      "applications": [
+        137,
+        89
+      ]
+    }
+  ]
+}

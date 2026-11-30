@@ -1,3 +1,7 @@
+import ProblemSolutionTemplate from './ProblemSolutionTemplate';
+import ProgrammingLanguageToggle from './ProgrammingLanguageToggle';
+import type { LessonStep } from '../data/algo-practice';
+import { loadCatalogGuide, type CatalogGuide } from '../data/most-solved/catalog-guide';
 import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -85,11 +89,19 @@ function CatalogAttribution({ document }: { document: CatalogDocument }) {
   </details>;
 }
 
-export default function CatalogProblemContent({ id, descriptionOnly = false }: { id: number; descriptionOnly?: boolean }) {
-  return <DocumentContent key={id} id={id} descriptionOnly={descriptionOnly}/>;
+interface CatalogProps {
+  id: number;
+  descriptionOnly?: boolean;
+  ranked?: { topic: string; preparation: NonNullable<LessonStep['preparation']> };
 }
 
-function DocumentContent({ id, descriptionOnly }: { id: number; descriptionOnly: boolean }) {
+export default function CatalogProblemContent(props: CatalogProps) {
+  return <DocumentContent key={props.id + '/' + (props.ranked?.topic ?? '')} {...props}/>;
+}
+
+function DocumentContent({ id, descriptionOnly = false, ranked }: CatalogProps) {
+  const [guide, setGuide] = useState<CatalogGuide>();
+  const rankedTopic = ranked?.topic;
   const [language, setLanguage] = useProgrammingLanguage();
   const [document, setDocument] = useState<CatalogDocument>();
   const [error, setError] = useState<string>();
@@ -101,31 +113,38 @@ function DocumentContent({ id, descriptionOnly }: { id: number; descriptionOnly:
   useEffect(() => {
     let active = true;
     setError(undefined);
-    loadDocument(id).then(data => {
-      if (active) setDocument(data);
+    Promise.all([loadDocument(id), rankedTopic ? loadCatalogGuide(rankedTopic, id) : undefined]).then(([data, study]) => {
+      if (active) {
+        setDocument(data);
+        setGuide(study);
+      }
     }).catch(reason => {
       if (active) setError(reason instanceof Error ? reason.message : 'The problem could not load.');
     });
     return () => { active = false; };
-  }, [id, attempt]);
+  }, [id, rankedTopic, attempt]);
 
   if (!document) return <div className="catalog-loading" role={error ? 'alert' : 'status'}>
     <p>{error ?? 'Loading problem and solution…'}</p>
     {error && <button type="button" onClick={() => setAttempt(value => value + 1)}>Retry</button>}
   </div>;
 
-  const description = <section aria-label="Problem description" className={descriptionOnly ? 'problem-template-description space-y-3' : undefined}>
-    <h2 className={descriptionOnly ? 'text-xs font-semibold text-gray-500 light:text-gray-500 uppercase tracking-wider' : 'catalog-section-title'}>Problem</h2>
-    <RichText text={document.descriptionHtml} problemTemplate={descriptionOnly}/>
+  const templated = descriptionOnly || !!ranked;
+  const description = <section aria-label="Problem description" className={templated ? 'problem-template-description space-y-3' : undefined}>
+    <h2 className={templated ? 'text-xs font-semibold text-gray-500 light:text-gray-500 uppercase tracking-wider' : 'catalog-section-title'}>Problem</h2>
+    <RichText text={document.descriptionHtml} problemTemplate={templated}/>
   </section>;
   if (descriptionOnly) return <div className="space-y-4">{description}<CatalogAttribution document={document}/></div>;
 
-  const preferredIndex = document.solutions.findIndex(item => item.language === language);
+  // The bank editorial includes a deposit schedule in a shell-formatted block.
+  const originals = guide && id === 1716 ? document.solutions.filter(s => s.language !== 'bash') : document.solutions;
+  const solutions = guide?.javascript ? [...originals, guide.javascript] : originals;
+  const preferredIndex = solutions.findIndex(item => item.language === language);
   const selected = selection?.preference === language
     ? selection.index
     : Math.max(0, preferredIndex);
-  const solution = document.solutions[selected] ?? document.solutions[0];
-  const options = document.solutions.map((item, index) => ({ item, index }));
+  const solution = solutions[selected] ?? solutions[0];
+  const options = solutions.map((item, index) => ({ item, index }));
   const pythonIndex = options.findIndex(({ item }) => item.language === 'python');
   const javascriptIndex = options.findIndex(({ item }) => item.language === 'javascript');
   if (pythonIndex >= 0 && javascriptIndex > pythonIndex) {
@@ -134,11 +153,48 @@ function DocumentContent({ id, descriptionOnly }: { id: number; descriptionOnly:
   }
 
   function selectSolution(index: number) {
-    const item = document!.solutions[index];
+    const item = solutions[index];
     if (!item) return;
     const binaryLanguage = item.language === 'python' || item.language === 'javascript' ? item.language : null;
     setSelection({ index, preference: binaryLanguage ?? language });
     if (binaryLanguage) setLanguage(binaryLanguage);
+  }
+  const controls = solutions.length > 1 && <label className="text-xs text-gray-400 light:text-gray-600">
+          Language
+          <select aria-label="Solution language" value={selected} onChange={event => selectSolution(Number(event.target.value))}
+            className="ml-2 rounded border border-gray-700 bg-gray-900 p-2 text-gray-200 light:border-gray-300 light:bg-white light:text-gray-800">
+            {options.map(({ item, index }) => <option key={index} value={index}>{item.label}</option>)}
+          </select>
+        </label>;
+  if (ranked && guide) {
+    const paragraphs = document.explanationMarkdown.trim().split(/\n\s*\n/);
+    const thinking = paragraphs[0]?.startsWith('>') ? paragraphs.shift()!.replace(/^> ?/gm, '').replace(/^\*\*Thinking\*\*\s*/i, '').trim() : '';
+    const costs = paragraphs.filter(p => /^(?:The )?(time complexity|space complexity|time and space complexit)/i.test(p));
+    const method = paragraphs.filter(p => !costs.includes(p));
+    const approach = method.shift() || thinking || document.approachTitle;
+    const explanation = method.join('\n\n');
+    const title = document.approachTitle?.replace(/^Solution \d+[:\s]*/i, '').trim();
+    const decision = ranked.preparation;
+    const hasToggle = pythonIndex >= 0 && javascriptIndex >= 0 && (solution.language === 'javascript' || solution.language === 'python');
+    const rankedControls = <div className="flex flex-wrap items-center gap-2">
+      {hasToggle && <ProgrammingLanguageToggle language={language} setLanguage={lang => selectSolution(solutions.findIndex(s => s.language === lang))}/>}
+      {(!hasToggle || options.length > 2) && controls}
+    </div>;
+    return <div className="space-y-6">
+      {description}
+      <ProblemSolutionTemplate key={id + '/' + solution.language}
+        intuition={approach !== thinking && thinking ? <RichText text={thinking}/> : undefined}
+        approach={<RichText text={approach}/>}
+        explanation={explanation ? <RichText text={explanation}/> : undefined}
+        hints={[]} code={solution.code} language={solution.language}
+        languageLabel={solution.label} languageControls={rankedControls} solutionTitle={title}
+        pseudocode={guide.pseudocode[solution.language] ?? (solution.language === 'typescript' ? guide.pseudocode.javascript : undefined)}
+        walkthroughLabel="Worked decision" walkthroughHeading="Worked decision" walkthroughText={decision.question + '\n\n' + decision.answer}
+        complexity={costs.length ? <><h2 className="catalog-section-title">Complexity</h2><RichText text={costs.join('\n\n')}/></> : undefined}
+        codeNotice={solution === guide.javascript && <p className="mt-2 text-xs text-gray-400">JavaScript adapted from the credited {guide.adaptedFrom} implementation.</p>}
+      />
+      <CatalogAttribution document={document}/>
+    </div>;
   }
   return <div className="space-y-6">
     {description}
@@ -150,13 +206,7 @@ function DocumentContent({ id, descriptionOnly }: { id: number; descriptionOnly:
     <section aria-label="Solution implementation">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="catalog-section-title !mb-0">Solution · {solution.label}</h2>
-        {document.solutions.length > 1 && <label className="text-xs text-gray-400 light:text-gray-600">
-          Language
-          <select aria-label="Solution language" value={selected} onChange={event => selectSolution(Number(event.target.value))}
-            className="ml-2 rounded border border-gray-700 bg-gray-900 p-2 text-gray-200 light:border-gray-300 light:bg-white light:text-gray-800">
-            {options.map(({ item, index }) => <option key={index} value={index}>{item.label}</option>)}
-          </select>
-        </label>}
+        {controls}
       </div>
       {document.implementationRelationship === 'alternative' && <p className="mb-3 text-xs leading-relaxed text-gray-400 light:text-gray-600">
         This implementation is an alternative approach from {document.sources.find(source => source.id === solution.sourceId)?.name ?? 'the credited source'}. The explanation above presents the approach credited below.

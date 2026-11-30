@@ -1,0 +1,139 @@
+{
+  "focus": "Model vertices and edges first. Choose the traversal order from the question about reachability, distance or dependency.",
+  "chapters": [
+    {
+      "title": "Reach and count a component",
+      "bridge": "Follow one edge, mark each vertex once and collect a component's size or members. Copy nodes using a map from originals to clones.",
+      "applications": [
+        1971,
+        841,
+        690,
+        323,
+        133
+      ]
+    },
+    {
+      "title": "Trace information along edges",
+      "bridge": "Carry an accumulated duration, count an edge pointing the wrong way or multiply ratios. Count the possible edges before calling a component complete.",
+      "applications": [
+        1376,
+        1466,
+        399,
+        2685
+      ]
+    },
+    {
+      "title": "Merge connected components",
+      "bridge": "Find representatives and merge two sets. Detect a redundant edge, measure missing connections and group records linked by shared identifiers.",
+      "applications": [
+        547,
+        684,
+        261,
+        1319,
+        721,
+        947
+      ]
+    },
+    {
+      "title": "Color vertices and enumerate paths",
+      "bridge": "Assign opposite colors across an edge. In a directed acyclic graph, follow each outgoing edge and restore the path after returning.",
+      "applications": [
+        785,
+        886,
+        797
+      ]
+    },
+    {
+      "title": "Process prerequisites",
+      "bridge": "Count incoming edges. Remove ready vertices, produce an order, unlock recipes and infer constraints from neighboring words.",
+      "applications": [
+        997,
+        1557,
+        207,
+        802,
+        210,
+        2115,
+        269,
+        310
+      ]
+    },
+    {
+      "title": "Search by distance layers",
+      "bridge": "Represent a move as one edge. Visit positions, grid cells or encoded states in layers so the first arrival uses the fewest moves.",
+      "applications": [
+        1306,
+        1926,
+        1091,
+        433,
+        752,
+        909,
+        286
+      ]
+    },
+    {
+      "title": "Handle large or stateful frontiers",
+      "bridge": "Group equivalent jumps or transfers, keep the remaining obstacle budget in the state and collect all parents when multiple shortest word paths exist.",
+      "applications": [
+        127,
+        1345,
+        815,
+        1293,
+        126
+      ]
+    },
+    {
+      "title": "Prioritize weighted paths",
+      "bridge": "Relax a weighted edge from the best pending route. Change the accumulated measure from time to probability, maximum effort or water level.",
+      "applications": [
+        743,
+        1514,
+        1631,
+        778
+      ]
+    },
+    {
+      "title": "Count or constrain weighted routes",
+      "bridge": "Count equal-distance arrivals. Keep rounds separate for a flight limit, then consider each intermediate city for all pairs of endpoints.",
+      "applications": [
+        1976,
+        787,
+        1334
+      ]
+    },
+    {
+      "title": "Connect all points at minimum cost",
+      "bridge": "Compare the cheapest edge that joins two separate components. Repeat until every point is connected.",
+      "applications": [
+        1584
+      ]
+    },
+    {
+      "title": "Find edges with no detour",
+      "bridge": "Trace discovery times in a DFS tree and carry the earliest reachable ancestor back to each parent. A child with no detour across its parent edge exposes a bridge.",
+      "applications": [
+        1192
+      ]
+    },
+    {
+      "title": "Use each directed ticket once",
+      "bridge": "Spend one outgoing ticket at a time. Record a stop only after its outgoing tickets are exhausted and read the finished route in reverse.",
+      "applications": [
+        332
+      ]
+    }
+  ],
+  "before": {
+    "1293": [
+      "ranked-grid-budget"
+    ],
+    "126": [
+      "ranked-shortest-parents"
+    ]
+  },
+  "introduce": {
+    "126": [
+      "graphs--hide-one-letter-position",
+      "graphs--look-up-a-word-pattern-bucket"
+    ]
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "focus": "Start with tiny recursive decisions. Name the state, find a repeated call and build its answer from smaller states before applying the recurrence on LeetCode.",
+  "chapters": [
+    {
+      "title": "Build one result from earlier results",
+      "bridge": "Evaluate the base cases, trace repeated calls and cache them. Translate a two-term recurrence to a table before introducing a third term or a cost.",
+      "applications": [
+        509,
+        70,
+        1137,
+        746
+      ]
+    },
+    {
+      "title": "Extend or restart a contiguous run",
+      "bridge": "Decide whether the current value continues a run. Save its length or sum, then count the arithmetic runs that end at this position.",
+      "applications": [
+        674,
+        3105,
+        1800,
+        413
+      ]
+    },
+    {
+      "title": "Skip an incompatible neighbor",
+      "bridge": "Compare skipping with taking and jumping to the next legal choice. Handle a circular street, grouped values, longer jumps and ticket coverage.",
+      "applications": [
+        198,
+        213,
+        740,
+        2140,
+        983
+      ]
+    },
+    {
+      "title": "Count ways through a grid",
+      "bridge": "Fill one row from the preceding row, preserve old values when reusing storage, then block individual cells and count paths that leave the grid.",
+      "applications": [
+        118,
+        119,
+        62,
+        63,
+        576
+      ]
+    },
+    {
+      "title": "Choose an ending position or partition",
+      "bridge": "Extend a sum only when it helps. Track both product extremes and handle wraparound. For partitions, try each legal length of the final block.",
+      "applications": [
+        53,
+        152,
+        918,
+        1043,
+        1335
+      ]
+    },
+    {
+      "title": "Reuse or spend one candidate",
+      "bridge": "Try all possible last coins, then distinguish combinations from ordered sums. Update capacities backward for a one-use item and track two resources when needed.",
+      "applications": [
+        322,
+        279,
+        518,
+        377,
+        416,
+        474
+      ]
+    },
+    {
+      "title": "Count assignments with a remaining target",
+      "bridge": "Choose a sign or die face, update the remaining sum and count the branches that reach the target after exactly the required number of choices.",
+      "applications": [
+        494,
+        1155
+      ]
+    },
+    {
+      "title": "Remember a phase or a restricted move",
+      "bridge": "Track the last color, a balance of letter types, or a trading state. Add a cooldown, a fee, then a count of transactions as separate restrictions.",
+      "applications": [
+        256,
+        1653,
+        309,
+        714,
+        123,
+        188
+      ]
+    },
+    {
+      "title": "Choose what a state must remember",
+      "bridge": "Compare legal one- and two-digit decodings. For copying, jumping or tiling, record the extra information necessary to decide the next move.",
+      "applications": [
+        91,
+        650,
+        403,
+        790
+      ]
+    },
+    {
+      "title": "Build a subsequence ending here",
+      "bridge": "Choose an earlier compatible endpoint. Carry direction, a predecessor or a count when the output needs more than a single length.",
+      "applications": [
+        334,
+        376,
+        368,
+        1048,
+        673
+      ]
+    },
+    {
+      "title": "Compare two prefixes",
+      "bridge": "Decide which prefix shrinks after a match or mismatch. Distinguish a common substring from a subsequence; change the objective to deletion cost or edit distance.",
+      "applications": [
+        1143,
+        718,
+        583,
+        712,
+        72
+      ]
+    },
+    {
+      "title": "Reconstruct or count alignments",
+      "bridge": "Recover an actual supersequence, choose which source supplies the next character or count all alignments that form a target.",
+      "applications": [
+        1092,
+        97,
+        115
+      ]
+    },
+    {
+      "title": "Match literal characters and wildcards",
+      "bridge": "Work out empty-prefix cases and a single character match first. Trace when a wildcard can disappear or consume a character, then distinguish repeating the preceding token.",
+      "applications": [
+        44,
+        10
+      ]
+    },
+    {
+      "title": "Shrink a palindrome interval",
+      "bridge": "Handle zero and one remaining character. Compare both ends, then relate a longest retained palindrome to the fewest insertions.",
+      "applications": [
+        516,
+        1312
+      ]
+    },
+    {
+      "title": "Split an interval at its final decision",
+      "bridge": "Choose a root, an operator, a final cut or the last balloon. Combine the two independent subintervals and test both orientations for a scramble.",
+      "applications": [
+        96,
+        241,
+        1547,
+        312,
+        87
+      ]
+    },
+    {
+      "title": "Choose a move against an optimal opponent",
+      "bridge": "Compare the score advantage after an opponent moves and introduce a changing take limit only after the fixed choices are familiar.",
+      "applications": [
+        486,
+        877,
+        1140
+      ]
+    },
+    {
+      "title": "Choose compatible states in a tree",
+      "bridge": "Compute what each child can earn with its root taken or skipped. Combine only the states compatible with the choice at their parent.",
+      "applications": [
+        337
+      ]
+    }
+  ],
+  "before": {
+    "44": [
+      "ranked-wildcard-empty",
+      "ranked-wildcard-cell"
+    ],
+    "10": [
+      "ranked-regex-repeat"
+    ],
+    "403": [
+      "ranked-frog-next"
+    ]
+  },
+  "introduce": {
+    "509": [
+      "dp-1",
+      "dp-2",
+      "dp-5",
+      "dp-7",
+      "dp-8",
+      "dp-9",
+      "dp-10",
+      "dp-13"
+    ],
+    "70": [
+      "dp-17",
+      "dp-19"
+    ],
+    "1137": [
+      "dp-11"
+    ],
+    "118": [
+      "dp-88",
+      "dp-89"
+    ],
+    "416": [
+      "dp-43",
+      "dp-49",
+      "dp-50",
+      "dp-51",
+      "dp-52",
+      "dp-53",
+      "dp-55",
+      "dp-59",
+      "dp-60"
+    ]
+  }
+}

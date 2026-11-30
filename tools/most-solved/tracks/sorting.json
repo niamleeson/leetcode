@@ -1,0 +1,106 @@
+{
+  "focus": "Choose an ordering that makes the answer visible in a position, a neighboring pair or a merge.",
+  "chapters": [
+    {
+      "title": "Read a rank from sorted values",
+      "bridge": "Read the cheapest pair or opposite extremes, then translate sorted positions back into ranks with ties.",
+      "applications": [
+        2706,
+        1913,
+        561,
+        628,
+        2089,
+        1365,
+        1331,
+        506
+      ]
+    },
+    {
+      "title": "Compare neighbors and aligned lists",
+      "bridge": "Locate the smallest gap or a run with fixed spacing. Align two sorted lists, then measure a range of adjacent candidates.",
+      "applications": [
+        1051,
+        1200,
+        1502,
+        2037,
+        976,
+        1984,
+        2966
+      ]
+    },
+    {
+      "title": "Repair or select a sorted range",
+      "bridge": "Use a median, trim a few extremes or increase a colliding value. Identify exactly where an unsorted run must expand.",
+      "applications": [
+        462,
+        1509,
+        945,
+        581,
+        3075
+      ]
+    },
+    {
+      "title": "Sort records by an explicit key",
+      "bridge": "Carry the original record with its key, add a tie-break and choose which positions participate in the sort.",
+      "applications": [
+        2418,
+        1337,
+        1122,
+        937,
+        2785,
+        1233
+      ]
+    },
+    {
+      "title": "Order records to enable a later choice",
+      "bridge": "Sort by a difference, an offered reward or a boundary. Decide when equal keys must run in reverse order or when two concatenations should switch.",
+      "applications": [
+        1029,
+        826,
+        853,
+        406,
+        179,
+        354
+      ]
+    },
+    {
+      "title": "Partition around a pivot",
+      "bridge": "Separate smaller, equal and larger groups. Maintain the partition in place and use it to select a rank.",
+      "applications": [
+        2161,
+        75,
+        215
+      ]
+    },
+    {
+      "title": "Count buckets and maintain a heap",
+      "bridge": "Place a value in a bucket and read the counts back. Use bucket gaps for spacing or a heap to produce the entire order.",
+      "applications": [
+        274,
+        347,
+        164,
+        912
+      ]
+    },
+    {
+      "title": "Count cross-pairs during a merge",
+      "bridge": "Start with two sorted halves. Count how many values on the opposite side satisfy each comparison before merging the halves.",
+      "applications": [
+        315,
+        493
+      ]
+    }
+  ],
+  "before": {
+    "354": [
+      "ranked-envelope-ties"
+    ]
+  },
+  "introduce": {
+    "354": [
+      "dp-108",
+      "dp-109",
+      "dp-110"
+    ]
+  }
+}

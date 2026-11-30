@@ -1,0 +1,12 @@
+{
+  "focus": "Give a small table an explicit column order and check how input rows become records.",
+  "chapters": [
+    {
+      "title": "Build a table from rows",
+      "bridge": "Read one two-field row, attach stable column labels and preserve the schema for an empty collection.",
+      "applications": [
+        2877
+      ]
+    }
+  ]
+}

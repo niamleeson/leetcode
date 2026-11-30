@@ -1,0 +1,68 @@
+1757|Inspect each product~    Keep its ID only if it is both low fat and recyclable~Return the selected IDs
+595|Inspect each country~    Keep countries that reach either the area threshold or the population threshold~Return their names, populations and areas
+1683|Count characters in each tweet~    If the count exceeds fifteen, keep its ID~Return the invalid tweet IDs
+1148|Keep views in which the viewer is also the author~Keep each matching author once~Return the IDs in ascending order
+620|Keep movies with an odd ID and a description other than boring~Sort the survivors by descending rating~Return their rows
+1527|Inspect each patient's condition list~    Look for DIAB1 at the beginning of a condition token~Return the matching patient rows
+1517|Require an initial letter and only permitted characters before the at sign~Require the exact lowercase leetcode.com domain through the end~Return users whose addresses pass both checks
+584|Treat a missing referee as a value other than two~Discard customers referred by customer two~Return the remaining names
+627|For each salary record~    Replace its stored sex with the other permitted value~Apply both directions in one update
+610|For each triple of side lengths~    Test whether every pair sums to more than the remaining side~Return the sides and their Yes or No classification
+1667|For each user~    Capitalize the first letter and lowercase the remainder~Return user IDs and normalized names in ID order
+1873|For each employee~    Pay zero bonus for an even ID or a name beginning with M~    Otherwise use the salary as the bonus~Order the result by employee ID
+608|For each tree node~    Label a node without a parent as Root~    Otherwise label it Inner if any row names it as parent and Leaf if none does
+626|Pair each odd seat with its following even seat~Look up the student from the partner seat~Keep the original student if the final seat has no partner~Return rows in seat order
+1907|Create a row for each of the three salary categories~Assign every income to its category and count the accounts~Attach counts to all three categories, filling an absent count with zero
+596|Group enrollments by class~Count the rows in each group~Return the classes with at least five
+182|Group people by email address~Count rows in each group~Return addresses with more than one occurrence
+619|Group equal numbers and discard groups larger than one~Return the largest remaining number, or a missing value if none remains
+1633|Count all registered users once~For each contest, divide its registration count by that total and convert to a percentage~Round to two decimals, order highest first and break ties by contest ID
+511|Group activity records by player~Find the earliest event date in each group~Return one first login per player
+1729|Group follower rows by the user being followed~Count the followers in each group~Return counts in user ID order
+1050|Group credits by the pair of actor and director~Count how many credits belong to each pair~Return pairs with at least three
+1741|For each attendance interval, subtract arrival time from departure time~Group by employee and day~Add the durations within each group
+1661|Group events by machine~    Count each start timestamp negatively and each end timestamp positively~    Double their average because each process contributes two events~Round the mean duration to three decimals
+1141|Keep activity in the thirty days ending July twenty-seventh, 2019~Group by day and count each active user once on that day~Return days with activity
+1211|Group records with a query name by that name~Average rating divided by position for quality~Compute the percentage of ratings below three~Round both measures to two decimals
+2356|Group assignments by teacher~Count distinct subjects across all departments for that teacher~Return one count per teacher
+586|Group orders by customer and count each group~Order customers by decreasing order count~Return the first customer
+1484|Group sales by date~Count distinct products and collect distinct product names for each date~Return one row per date in chronological order
+1789|Keep each employee's explicitly marked primary department~Also keep the sole department of each employee with only one assignment~Combine the results and remove duplicate rows
+1327|Join each order to its product~Keep orders from February 2020~Sum units per product and return products reaching one hundred
+1084|Join each sale to the product it describes~For each product, compare all sales with sales in the requested quarter~Return products for which every sale falls in the quarter
+1693|Group records by day and manufacturer~Count distinct leads and distinct partners separately~Return both counts for every group
+175|Begin with every person~Attach an address when its person ID matches~Return names and address fields, leaving missing addresses empty
+1068|Match each sale to the product with the same ID~Return the product name with that sale's year and price
+1378|Keep every employee~Attach the unique identifier when one exists~Return that identifier and the employee name
+183|Collect customer IDs that occur in orders~Keep customers whose ID is absent from that collection~Return their names
+181|Match each employee to their own manager~Compare the two salaries~Return employee names only when the employee earns more
+577|Keep every employee and attach a bonus when available~Treat no bonus as zero when applying the threshold~Return qualifying names with their original bonus values
+607|Begin with every salesperson and attach orders and company names~Count orders for RED per salesperson, including zero for no orders~Return people whose count is zero
+1978|Look up the manager row for each employee~Keep employees below the salary limit who name a manager but have no matching manager row~Return IDs in ascending order
+1581|Collect visits that have a transaction~Keep only visits outside that collection~Count the remaining visits per customer
+1280|Form every combination of student and subject~Attach matching exam rows, preserving combinations with none~Count actual exams per pair~Return pairs in student and subject order
+1075|Match each project assignment to its employee~Average experience within each project~Round each result to two decimals
+1251|Match sales to the price interval covering the purchase date~For each product, total both revenue and units~Divide revenue by units, or use zero for a product without sales~Round to two decimals
+1731|Match each direct report to its manager~Group the matched reports by manager~Count them and round their average age~Order by manager ID
+1407|Keep every user and attach all of their rides~Sum ride distance per user, using zero for a user without rides~Order by distance descending and name ascending
+196|Group people by email and keep the smallest ID in each group~Delete every row whose ID is outside this retained set
+180|Match three rows with consecutive IDs~Require the same value in all three~Return each qualifying value once
+1164|Collect every product ID~Find the latest price change on or before the target date per product~Attach that price and use ten where no applicable change exists
+1934|Keep all signed-up users and attach their confirmation requests~Divide confirmed requests by total requests for each user~Use zero when there are no requests and round to two decimals
+262|Attach both the client and driver to each trip~Keep trips within the requested dates only when neither participant is banned~For each day, average the cancellation indicator and round to two decimals
+176|List distinct salaries from highest to lowest~Skip the first salary and take the next~Return a missing value if there is no second distinct salary
+177|List distinct salaries from highest to lowest~Skip one fewer salary than the requested rank~Return the next salary, or a missing value if the rank is absent
+602|Count each friendship once from each participant's perspective~Group by person and count their friends~Return the person with the largest total
+570|Count employees grouped by their manager ID~Keep managers with at least five direct reports~Look up and return their names
+184|Find the maximum salary separately for every department~Match employees whose salary equals their own department's maximum~Return department and employee names, including every tie
+1193|Group transactions by month and country~Count all transactions and all approvals~Sum all amounts and separately sum only approved amounts
+1045|Count all available products~Count the distinct products purchased per customer~Return customers whose count reaches the catalog total
+550|Find the first login date for each player~Look for that player's activity exactly one day later, retaining those with no return~Average the return indicator and round to two decimals
+1174|Find each customer's first order date~Keep those orders and test whether the requested delivery date equals the order date~Convert the fraction of immediate orders to a rounded percentage
+1070|Find the first sales year for each product~Keep all sales matching the product and that first year~Return year, quantity and price
+585|Count how many policies share each prior insured value and each location~Keep rows whose prior value repeats and whose location is unique~Sum the current insured values and round to two decimals
+1341|Count reviews per user and select the most prolific, breaking ties by name~Average February 2020 ratings per movie and select the highest, breaking ties by title~Return the selected user followed by the movie
+1204|For each queue position, collect everyone at or before that turn~Sum their weights and keep positions within the weight limit~Return the last eligible person's name
+1321|Sum all payments separately for each day~For each day, add its total to the six preceding daily totals~Discard incomplete initial windows and return each full sum and seven-day average
+178|Read scores from highest to lowest~Give equal scores one rank and increase rank only for the next distinct score~Return a rank with every original score
+185|Match each employee to their department~    Count distinct higher salaries inside that same department~    Keep the employee when fewer than three distinct salaries are higher~Return every qualifying employee, including ties

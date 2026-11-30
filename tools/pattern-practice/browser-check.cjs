@@ -22,9 +22,9 @@ async function check() {
     assert.equal(directory.reduce((n,t) => n + t.challenges, 0), 1000);
     const math = directory.find(t => t.slug === 'math');
     await page.getByRole('link', { name: new RegExp(math.title) }).click();
-    await page.getByRole('searchbox').waitFor();
-    assert.equal(await page.getByRole('combobox', { name: 'Primary topic' }).inputValue(), 'math');
-    assert.equal(await page.locator('[id^=study-target-]').count(), math.challenges);
+    await page.getByRole('heading', { name: math.title, level: 1, exact: true }).waitFor();
+    await page.getByLabel('Chapter', { exact: true }).waitFor();
+    assert.equal(await page.getByLabel('Chapter', { exact: true }).locator('option').count(), math.chapters);
     await page.goto(base + h(home));
     await page.getByRole('link', { name: /Traversal & Indexing/ }).click();
     const selector = page.getByLabel('Chapter', { exact: true });

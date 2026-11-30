@@ -1,0 +1,12 @@
+{
+  "focus": "Use completion signals to enforce callback order across independently scheduled calls.",
+  "chapters": [
+    {
+      "title": "Hand off the right to run",
+      "bridge": "Trace one blocked callback and one released permit. Chain two separate handoffs so each stage runs only after its predecessor.",
+      "applications": [
+        1114
+      ]
+    }
+  ]
+}

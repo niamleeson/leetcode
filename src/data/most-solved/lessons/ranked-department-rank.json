@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "Rows already arrive by department and descending salary. Given previous department, salary and rank plus the current department and salary, return the current dense rank. A null previous department marks the first row.\n\n**Examples**\n\n~~~text\nprevDept = \"A\"\nprevSalary = 90\nprevRank = 2\ndept = \"A\"\nsalary = 90\nOutput = 2\n~~~\n\n~~~text\nprevDept = \"A\"\nprevSalary = 90\nprevRank = 2\ndept = \"A\"\nsalary = 80\nOutput = 3\n~~~",
+  "cases": [
+    {
+      "args": [
+        "A",
+        90,
+        2,
+        "A",
+        90
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        "A",
+        90,
+        2,
+        "A",
+        80
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        "A",
+        80,
+        3,
+        "B",
+        70
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        null,
+        null,
+        0,
+        "A",
+        90
+      ],
+      "want": 1
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Advance a salary rank within one department",
+      "intuition": "Start counting again for each department. Equal salaries share one rank and the next different salary advances by exactly one.",
+      "approach": "If the department changed, start at rank one\nIf the salary ties, retain the previous rank\nOtherwise advance one distinct salary rank",
+      "hints": [
+        "Should rank two or three follow two tied first-place salaries?"
+      ],
+      "code": "function solve(prevDept, prevSalary, prevRank, dept, salary) {\n    if (dept !== prevDept) return 1;\n    if (salary === prevSalary) return prevRank;\n    return prevRank + 1;\n}",
+      "pythonCode": "def solve(prevDept, prevSalary, prevRank, dept, salary):\n    if dept != prevDept:\n        return 1\n    if salary == prevSalary:\n        return prevRank\n    return prevRank + 1",
+      "englishPseudocode": {
+        "javascript": "FUNCTION advance a salary rank within one department\n    If the department changed, start at rank one\n    If the salary ties, retain the previous rank\n    Otherwise advance one distinct salary rank",
+        "python": "FUNCTION advance a salary rank within one department\n    If the department changed, start at rank one\n    If the salary ties, retain the previous rank\n    Otherwise advance one distinct salary rank"
+      },
+      "walkthrough": "Both rows belong to A. The prior salary of ninety had rank two; the current salary is also ninety. Keep rank two, so both people qualify for the same distinct-salary cutoff.",
+      "pythonWalkthrough": "Both rows belong to A. The prior salary of ninety had rank two; the current salary is also ninety. Keep rank two, so both people qualify for the same distinct-salary cutoff.",
+      "explanation": "Start counting again for each department. Equal salaries share one rank and the next different salary advances by exactly one. Both rows belong to A. The prior salary of ninety had rank two; the current salary is also ninety. Keep rank two, so both people qualify for the same distinct-salary cutoff.",
+      "example": "prevDept = \"A\"\nprevSalary = 90\nprevRank = 2\ndept = \"A\"\nsalary = 90\nOutput = 2",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

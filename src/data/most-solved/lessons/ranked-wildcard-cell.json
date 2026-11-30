@@ -1,0 +1,68 @@
+{
+  "descriptionMarkdown": "You are matching a nonempty text prefix. Given its final letter, the pattern's final token, and three shorter-prefix results, return whether these prefixes match. Diagonal omits both final symbols. Left omits the token. Above omits the letter.\n\n**Examples**\n\n~~~text\nletter = \"b\"\ntoken = \"*\"\ndiagonal = false\nleft = false\nabove = true\nOutput = true\n~~~\n\n~~~text\nletter = \"b\"\ntoken = \"a\"\ndiagonal = true\nleft = true\nabove = true\nOutput = false\n~~~",
+  "cases": [
+    {
+      "args": [
+        "b",
+        "*",
+        false,
+        false,
+        true
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "b",
+        "a",
+        true,
+        true,
+        true
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "b",
+        "?",
+        true,
+        false,
+        false
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "a",
+        "*",
+        true,
+        false,
+        false
+      ],
+      "want": false
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Fill one wildcard match cell",
+      "intuition": "A literal consumes one letter. A star either disappears or keeps matching after consuming one more letter.",
+      "approach": "If the token is a star\n    Accept either skipping it or letting it eat one more letter\nOtherwise require the preceding prefixes to match and the token to accept this letter",
+      "hints": [
+        "Which neighbor keeps the star available?"
+      ],
+      "code": "function solve(letter, token, diagonal, left, above) {\n    if (token === '*') return left || above;\n    return diagonal && (token === '?' || token === letter);\n}",
+      "pythonCode": "def solve(letter, token, diagonal, left, above):\n    if token == '*':\n        return left or above\n    return diagonal and (token == '?' or token == letter)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION fill one wildcard match cell\n    If the token is a star\n        Accept either skipping it or letting it eat one more letter\n    Otherwise require the preceding prefixes to match and the token to accept this letter",
+        "python": "FUNCTION fill one wildcard match cell\n    If the token is a star\n        Accept either skipping it or letting it eat one more letter\n    Otherwise require the preceding prefixes to match and the token to accept this letter"
+      },
+      "walkthrough": "For letter b and a star, skipping the star fails. The shorter text already matched with the star present, so the star can consume b. Return true.",
+      "pythonWalkthrough": "For letter b and a star, skipping the star fails. The shorter text already matched with the star present, so the star can consume b. Return true.",
+      "explanation": "A literal consumes one letter. A star either disappears or keeps matching after consuming one more letter. For letter b and a star, skipping the star fails. The shorter text already matched with the star present, so the star can consume b. Return true.",
+      "example": "letter = \"b\"\ntoken = \"*\"\ndiagonal = false\nleft = false\nabove = true\nOutput = true",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

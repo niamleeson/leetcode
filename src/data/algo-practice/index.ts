@@ -15,6 +15,12 @@ export interface LessonStep {
   source?: string;
   legacy?: string;
   problemId?: number;
+  preparation?: {
+    question: string;
+    answer: string;
+    warmups: string[];
+    earlier: { id: number; title: string; topic: string }[];
+  };
 }
 export interface Chapter {
   title: string;

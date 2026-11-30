@@ -1,0 +1,51 @@
+{
+  "descriptionMarkdown": "A word has been split into prefix and suffix. Return the exact partner that can be placed before the word by mirroring the suffix around a palindromic prefix. Return null if this split cannot be used. Inputs contain lowercase English letters.\n\n**Examples**\n\n~~~text\nprefix = \"aba\"\nsuffix = \"xy\"\nOutput = \"yx\"\n~~~\n\n~~~text\nprefix = \"ab\"\nsuffix = \"xy\"\nOutput = null\n~~~",
+  "cases": [
+    {
+      "args": [
+        "aba",
+        "xy"
+      ],
+      "want": "yx"
+    },
+    {
+      "args": [
+        "ab",
+        "xy"
+      ],
+      "want": null
+    },
+    {
+      "args": [
+        "",
+        "abc"
+      ],
+      "want": "cba"
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Find a word that can precede this split",
+      "intuition": "Once the outside letters mirror the suffix, the unmatched middle must read the same in both directions.",
+      "approach": "Check whether the prefix is a palindrome\n    If it fails, return no partner\nReverse the suffix and return it as the required partner",
+      "hints": [
+        "Which fragment will lie in the middle after the partner is attached?"
+      ],
+      "code": "function solve(prefix, suffix) {\n    if (prefix !== [...prefix].reverse().join('')) return null;\n    return [...suffix].reverse().join('');\n}",
+      "pythonCode": "def solve(prefix, suffix):\n    if prefix != prefix[::-1]:\n        return None\n    return suffix[::-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a word that can precede this split\n    Check whether the prefix is a palindrome\n        If it fails, return no partner\n    Reverse the suffix and return it as the required partner",
+        "python": "FUNCTION find a word that can precede this split\n    Check whether the prefix is a palindrome\n        If it fails, return no partner\n    Reverse the suffix and return it as the required partner"
+      },
+      "walkthrough": "The prefix aba reads the same from either end. Reverse xy to get yx. Joining yx, aba and xy gives yxabaxy, a palindrome.",
+      "pythonWalkthrough": "The prefix aba reads the same from either end. Reverse xy to get yx. Joining yx, aba and xy gives yxabaxy, a palindrome.",
+      "explanation": "Once the outside letters mirror the suffix, the unmatched middle must read the same in both directions. The prefix aba reads the same from either end. Reverse xy to get yx. Joining yx, aba and xy gives yxabaxy, a palindrome.",
+      "example": "prefix = \"aba\"\nsuffix = \"xy\"\nOutput = \"yx\"",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N)",
+      "variables": {
+        "N": "total number of letters in the two fragments"
+      }
+    }
+  ]
+}

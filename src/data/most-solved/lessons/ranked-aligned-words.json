@@ -1,0 +1,60 @@
+{
+  "descriptionMarkdown": "Given a string, a positive word width and a start offset, split the remaining text into complete nonoverlapping words of that width. Ignore an incomplete tail.\n\n**Examples**\n\n~~~text\ntext = \"xbarfooz\"\nwidth = 3\nstart = 1\nOutput = [\"bar\", \"foo\"]\n~~~\n\n~~~text\ntext = \"abcd\"\nwidth = 3\nstart = 2\nOutput = []\n~~~",
+  "cases": [
+    {
+      "args": [
+        "xbarfooz",
+        3,
+        1
+      ],
+      "want": [
+        "bar",
+        "foo"
+      ]
+    },
+    {
+      "args": [
+        "abcd",
+        3,
+        2
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        "aaaa",
+        2,
+        0
+      ],
+      "want": [
+        "aa",
+        "aa"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Read complete words from one alignment",
+      "intuition": "A concatenation consists of whole equal-width words. Moving by a whole word keeps every later comparison on the same alignment.",
+      "approach": "Begin at the supplied offset\nWhile a full word fits\n    Save its letters and advance by the word width\nReturn all complete words from this alignment",
+      "hints": [
+        "Where does the next word begin after consuming the current word?"
+      ],
+      "code": "function solve(text, width, start) {\n    const out = [];\n    for (let i = start; i + width <= text.length; i += width) {\n        out.push(text.slice(i, i + width));\n    }\n    return out;\n}",
+      "pythonCode": "def solve(text, width, start):\n    out = []\n    for i in range(start, len(text) - width + 1, width):\n        out.append(text[i:i + width])\n    return out",
+      "englishPseudocode": {
+        "javascript": "FUNCTION read complete words from one alignment\n    Begin at the supplied offset\n    While a full word fits\n        Save its letters and advance by the word width\n    Return all complete words from this alignment",
+        "python": "FUNCTION read complete words from one alignment\n    Begin at the supplied offset\n    While a full word fits\n        Save its letters and advance by the word width\n    Return all complete words from this alignment"
+      },
+      "walkthrough": "Start after x at position one. Read bar, then advance three and read foo. Only z is left, so stop and return both full words.",
+      "pythonWalkthrough": "Start after x at position one. Read bar, then advance three and read foo. Only z is left, so stop and return both full words.",
+      "explanation": "A concatenation consists of whole equal-width words. Moving by a whole word keeps every later comparison on the same alignment. Start after x at position one. Read bar, then advance three and read foo. Only z is left, so stop and return both full words.",
+      "example": "text = \"xbarfooz\"\nwidth = 3\nstart = 1\nOutput = [\"bar\", \"foo\"]",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(N) including output",
+      "variables": {
+        "N": "length of the input string"
+      }
+    }
+  ]
+}

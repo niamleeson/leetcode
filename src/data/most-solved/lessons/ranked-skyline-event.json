@@ -1,0 +1,65 @@
+{
+  "descriptionMarkdown": "All starts and ends at coordinate x have been processed. Given the previous skyline height and heights of buildings still active, return the key point [x,new height] only if the visible height changed. Otherwise return an empty list.\n\n**Examples**\n\n~~~text\nx = 4\nprevious = 7\nactive = [3, 7]\nOutput = []\n~~~\n\n~~~text\nx = 6\nprevious = 7\nactive = [3]\nOutput = [6, 3]\n~~~",
+  "cases": [
+    {
+      "args": [
+        4,
+        7,
+        [
+          3,
+          7
+        ]
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        6,
+        7,
+        [
+          3
+        ]
+      ],
+      "want": [
+        6,
+        3
+      ]
+    },
+    {
+      "args": [
+        9,
+        3,
+        []
+      ],
+      "want": [
+        9,
+        0
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Decide whether a roofline changes at one coordinate",
+      "intuition": "Only the highest active roof is visible. Looking once after simultaneous events avoids an artificial drop and rise at the same coordinate.",
+      "approach": "Find the greatest active roof height, using zero for empty ground\nIf it equals the previous height, return no point\nOtherwise return this coordinate and the new height",
+      "hints": [
+        "What height remains when every building has ended?"
+      ],
+      "code": "function solve(x, previous, active) {\n    let height = 0;\n    for (const roof of active) height = Math.max(height, roof);\n    if (height === previous) return [];\n    return [x, height];\n}",
+      "pythonCode": "def solve(x, previous, active):\n    height = max(active, default=0)\n    if height == previous:\n        return []\n    return [x, height]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide whether a roofline changes at one coordinate\n    Find the greatest active roof height, using zero for empty ground\n    If it equals the previous height, return no point\n    Otherwise return this coordinate and the new height",
+        "python": "FUNCTION decide whether a roofline changes at one coordinate\n    Find the greatest active roof height, using zero for empty ground\n    If it equals the previous height, return no point\n    Otherwise return this coordinate and the new height"
+      },
+      "walkthrough": "At four one tall roof ends but another roof of height seven is active. The highest of three and seven is seven. The previous height was already seven, so emit no point.",
+      "pythonWalkthrough": "At four one tall roof ends but another roof of height seven is active. The highest of three and seven is seven. The previous height was already seven, so emit no point.",
+      "explanation": "Only the highest active roof is visible. Looking once after simultaneous events avoids an artificial drop and rise at the same coordinate. At four one tall roof ends but another roof of height seven is active. The highest of three and seven is seven. The previous height was already seven, so emit no point.",
+      "example": "x = 4\nprevious = 7\nactive = [3, 7]\nOutput = []",
+      "timeComplexity": "O(A)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "A": "number of active buildings"
+      }
+    }
+  ]
+}

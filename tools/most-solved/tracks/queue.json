@@ -1,0 +1,32 @@
+{
+  "focus": "Trace which entry arrives first, when it expires and what is allowed to leave the front.",
+  "chapters": [
+    {
+      "title": "Serve and recycle arrivals",
+      "bridge": "Pop the oldest request, return an unfinished customer to the back and trace how reordering a queue can implement another service rule.",
+      "applications": [
+        2073,
+        225,
+        950,
+        649
+      ]
+    },
+    {
+      "title": "Expire old entries and reuse storage",
+      "bridge": "Evict timestamps outside an interval. Combine consecutive events for a hit counter, then track head and size when fixed storage wraps.",
+      "applications": [
+        933,
+        362,
+        622
+      ]
+    },
+    {
+      "title": "Advance a frontier or retain maximum candidates",
+      "bridge": "Process all entries at one distance before advancing time. In a moving window, discard expired indices at the front and dominated values at the back.",
+      "applications": [
+        994,
+        239
+      ]
+    }
+  ]
+}

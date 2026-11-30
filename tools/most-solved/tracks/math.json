@@ -1,0 +1,142 @@
+{
+  "focus": "Use the meaning of a digit, remainder or count to replace a long simulation with a short calculation.",
+  "chapters": [
+    {
+      "title": "Compute one change or divisibility test",
+      "bridge": "Convert a measurement, test one remainder, then use that test to select or sum a range of integers.",
+      "applications": [
+        2469,
+        412,
+        2652,
+        2894,
+        3190
+      ]
+    },
+    {
+      "title": "Use parity to track a property",
+      "bridge": "Start with alternating even and odd values. Track a sign, construct opposite pairs, then decide what a neighboring sign flip preserves.",
+      "applications": [
+        1523,
+        1822,
+        1304,
+        2413,
+        3875,
+        1903,
+        1975
+      ]
+    },
+    {
+      "title": "Take a number apart one digit at a time",
+      "bridge": "Peel off the last digit, count it or save it. Preserve the original number when the test uses both the number and its digits.",
+      "applications": [
+        1281,
+        1295,
+        2553,
+        2520,
+        728,
+        2535,
+        1945
+      ]
+    },
+    {
+      "title": "Rebuild and compare decimal digits",
+      "bridge": "Build the digits in reverse, handle overflow, then decide which single swap most improves the result.",
+      "applications": [
+        9,
+        7,
+        670,
+        1689
+      ]
+    },
+    {
+      "title": "Generate numbers in digit order",
+      "bridge": "Extend a prefix by a digit, decide when to back up, then compare prefixes or group values by a digit signature.",
+      "applications": [
+        1291,
+        386,
+        3043,
+        2342
+      ]
+    },
+    {
+      "title": "Read and write other numeral systems",
+      "bridge": "Accumulate a value from left to right. Reverse that conversion for spreadsheet labels, hexadecimal digits and spoken groups of three.",
+      "applications": [
+        171,
+        168,
+        405,
+        273
+      ]
+    },
+    {
+      "title": "Count pairs and triples",
+      "bridge": "Test one pair, then a third position. Count the possible partners on each side of a fixed middle position.",
+      "applications": [
+        2006,
+        2176,
+        1534,
+        1395
+      ]
+    },
+    {
+      "title": "Pair factors and find primes",
+      "bridge": "Start with a single divisor. Pair it with its quotient, handle a square root once, then mark multiples and count prime factors.",
+      "applications": [
+        326,
+        263,
+        507,
+        1492,
+        319,
+        204,
+        172
+      ]
+    },
+    {
+      "title": "Sum regular groups",
+      "bridge": "Count a complete group and the leftover pieces. Apply triangular sums to rows, weeks, consecutive values and decimal thresholds.",
+      "applications": [
+        1688,
+        1716,
+        441,
+        2485,
+        3658,
+        3870,
+        1608
+      ]
+    },
+    {
+      "title": "Measure positions on a circle",
+      "bridge": "Compute an angular difference, compare both ways around midnight, then carry a wrapped position forward through a sequence.",
+      "applications": [
+        1344,
+        539,
+        1652,
+        1823
+      ]
+    },
+    {
+      "title": "Group equal remainders and repeated states",
+      "bridge": "Reduce a number, find a complementary remainder and normalize a sequence of differences. In long division, a repeated remainder identifies the repeating digits.",
+      "applications": [
+        258,
+        1010,
+        249,
+        1071,
+        166
+      ]
+    },
+    {
+      "title": "Count choices without listing every outcome",
+      "bridge": "Count the ranges containing one position, multiply independent choices, and skip whole factorial-sized blocks to select a permutation.",
+      "applications": [
+        1588,
+        343,
+        1922,
+        60
+      ]
+    }
+  ],
+  "courseSolutions": {
+    "1281": "range-digit-difference"
+  }
+}

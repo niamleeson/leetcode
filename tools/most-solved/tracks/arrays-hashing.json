@@ -1,0 +1,265 @@
+{
+  "focus": "Choose what information to save about each value, position or prefix so the next lookup answers a specific question.",
+  "chapters": [
+    {
+      "title": "Remember which values have appeared",
+      "bridge": "Insert one value, test membership, then compare two collections and count how many distinct choices remain.",
+      "applications": [
+        217,
+        771,
+        349,
+        2215,
+        575,
+        961,
+        1832
+      ]
+    },
+    {
+      "title": "Test membership inside a word or range",
+      "bridge": "Choose the allowed set, inspect each candidate and stop on the first disallowed value. Track what is missing or still reachable.",
+      "applications": [
+        1684,
+        1935,
+        500,
+        2154,
+        3731
+      ]
+    },
+    {
+      "title": "Look up the missing partner",
+      "bridge": "Derive a partner from the current value. Use an index when the answer needs a position, or a set when only existence matters.",
+      "applications": [
+        1,
+        1346,
+        2441,
+        1791,
+        1436,
+        599,
+        1570
+      ]
+    },
+    {
+      "title": "Maintain a consistent mapping",
+      "bridge": "Assign one value to one group or partner. Check both directions of a mapping, close full groups and extend runs from their starts.",
+      "applications": [
+        205,
+        290,
+        1282,
+        128
+      ]
+    },
+    {
+      "title": "Count occurrences and consume inventory",
+      "bridge": "Increase a frequency, spend one copy, and compare the counts from two collections.",
+      "applications": [
+        383,
+        350,
+        1460,
+        2206,
+        1700,
+        884
+      ]
+    },
+    {
+      "title": "Read counts in the original order",
+      "bridge": "Separate counting from choosing. Read a value's frequency to identify singletons, repeats, ties and the first qualifying item.",
+      "applications": [
+        387,
+        1748,
+        2053,
+        3289,
+        1394,
+        3005,
+        1207,
+        645,
+        2965
+      ]
+    },
+    {
+      "title": "Count partners as values arrive",
+      "bridge": "Each earlier equal or complementary value can complete a pair. Track both prefix membership and the number of usable partners.",
+      "applications": [
+        1512,
+        594,
+        532,
+        1679,
+        2657,
+        454
+      ]
+    },
+    {
+      "title": "Order values by frequency",
+      "bridge": "Attach frequencies to values before sorting. Decide how to break a tie or how many groups must be removed.",
+      "applications": [
+        1636,
+        451,
+        791,
+        2225,
+        1481,
+        1338,
+        3016,
+        692
+      ]
+    },
+    {
+      "title": "Spend counts under extra constraints",
+      "bridge": "Consume groups in order, reserve the middle of a palindrome, or leave gaps between equal tasks. Split on values that cannot occur in a valid substring.",
+      "applications": [
+        1647,
+        2131,
+        846,
+        621,
+        395
+      ]
+    },
+    {
+      "title": "Save extremes while scanning",
+      "bridge": "Start with one extreme. Keep two or three candidates, exclude the endpoints from an average and carry the greatest value back from the right.",
+      "applications": [
+        1431,
+        1464,
+        747,
+        414,
+        1491,
+        1979,
+        1299,
+        1762
+      ]
+    },
+    {
+      "title": "Compare with the best earlier value",
+      "bridge": "Keep the cheapest earlier purchase, the minimum to equalize against or the furthest boundary a chunk needs.",
+      "applications": [
+        121,
+        2016,
+        453,
+        769
+      ]
+    },
+    {
+      "title": "Compare adjacent entries",
+      "bridge": "Read one pair at a time. Use the direction, parity or size of the gap to recognize a monotone region or an allowed break.",
+      "applications": [
+        3110,
+        3151,
+        896,
+        941,
+        1752,
+        163,
+        13
+      ]
+    },
+    {
+      "title": "Make local changes and revisit neighbors",
+      "bridge": "Decide which neighbors constrain a placement, edit or transaction. Combine the requirements from both directions when one pass is insufficient.",
+      "applications": [
+        605,
+        2460,
+        665,
+        849,
+        122,
+        2221,
+        135
+      ]
+    },
+    {
+      "title": "Measure a run",
+      "bridge": "Extend a run while a condition holds. Reset it at a boundary, emit it, or count the subarrays that end inside it.",
+      "applications": [
+        485,
+        1550,
+        1957,
+        1313,
+        228,
+        1287,
+        551,
+        2348
+      ]
+    },
+    {
+      "title": "Combine adjacent runs or intervals",
+      "bridge": "Compare two consecutive run lengths, keep the best item in a run or extend a partition until its last required position.",
+      "applications": [
+        696,
+        1578,
+        2419,
+        697,
+        2405,
+        763,
+        1930
+      ]
+    },
+    {
+      "title": "Use a value as a destination",
+      "bridge": "Write to a supplied position. Separate positive and negative destinations, then mark present values or swap them to their home positions.",
+      "applications": [
+        1528,
+        1389,
+        2149,
+        448,
+        442,
+        41
+      ]
+    },
+    {
+      "title": "Store and replace keyed entries",
+      "bridge": "Build a set and a map, then combine a map with a packed list to support deletion and random selection.",
+      "applications": [
+        705,
+        706,
+        380
+      ]
+    },
+    {
+      "title": "Cancel competing candidates",
+      "bridge": "Cancel one unmatched candidate at a time. Track two candidates when the frequency threshold drops below one half.",
+      "applications": [
+        169,
+        229
+      ]
+    },
+    {
+      "title": "Save and subtract running totals",
+      "bridge": "Record a prefix once. Read a range, compare left and right totals and select a split or threshold.",
+      "applications": [
+        1732,
+        303,
+        724,
+        2574,
+        1413,
+        1422,
+        2270,
+        2483,
+        528
+      ]
+    },
+    {
+      "title": "Accumulate contributions from both sides",
+      "bridge": "Carry a product or a movement cost from each direction. Reset a prefix product at zero; record capacity changes at trip endpoints.",
+      "applications": [
+        238,
+        1769,
+        1352,
+        1094
+      ]
+    },
+    {
+      "title": "Count earlier prefixes that fit",
+      "bridge": "Convert a subarray condition into a request for an earlier sum, remainder or balance. On a tree, remove a prefix when leaving its branch.",
+      "applications": [
+        560,
+        930,
+        1524,
+        523,
+        974,
+        1590,
+        525,
+        437
+      ]
+    }
+  ],
+  "courseSolutions": {
+    "217": "membership-duplicate",
+    "1": "membership-two-sum"
+  }
+}

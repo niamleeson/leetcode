@@ -1,0 +1,58 @@
+{
+  "focus": "Give every endpoint a meaning, then decide whether the next interval overlaps, fits or changes the active set.",
+  "chapters": [
+    {
+      "title": "Detect and measure an overlap",
+      "bridge": "Compare one start with the preceding end. Count only newly covered time and locate the neighbors of a proposed booking.",
+      "applications": [
+        495,
+        252,
+        729
+      ]
+    },
+    {
+      "title": "Merge or insert ranges",
+      "bridge": "Extend the current end when intervals overlap. Split insertion into ranges before, touching and after the new interval.",
+      "applications": [
+        56,
+        57,
+        1288
+      ]
+    },
+    {
+      "title": "Intersect two interval lists",
+      "bridge": "Take the later start and earlier end for one pair. Advance the interval that cannot intersect anything later.",
+      "applications": [
+        986
+      ]
+    },
+    {
+      "title": "Schedule jobs with different profits",
+      "bridge": "Look up the last compatible job before comparing the profit from taking or skipping the current job.",
+      "applications": [
+        1235
+      ]
+    },
+    {
+      "title": "Track the tallest active building",
+      "bridge": "At one coordinate, process all building starts and ends before reading the tallest remaining building. Emit a point only when that height changes.",
+      "applications": [
+        218
+      ]
+    }
+  ],
+  "before": {
+    "218": [
+      "ranked-skyline-event"
+    ]
+  },
+  "introduce": {
+    "1235": [
+      "dp-171",
+      "dp-172",
+      "dp-173",
+      "dp-174",
+      "dp-175"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "focus": "Maintain exactly the information that changes when one element enters or leaves a contiguous window.",
+  "chapters": [
+    {
+      "title": "Slide a fixed-width total",
+      "bridge": "Add the incoming value and remove the outgoing value. Apply it to averages, binary marks and counts above a threshold.",
+      "applications": [
+        643,
+        346,
+        2379,
+        1343,
+        1456
+      ]
+    },
+    {
+      "title": "Choose the best fixed segment",
+      "bridge": "Compute what one selected interval gains. For cards taken from both ends, measure the interval left behind.",
+      "applications": [
+        1052,
+        1423
+      ]
+    },
+    {
+      "title": "Track distinct values inside a fixed window",
+      "bridge": "Distinguish removing one copy from removing the last copy. Use counts to recognize unique windows or repeated fixed-length sequences.",
+      "applications": [
+        219,
+        1876,
+        2461,
+        187,
+        1461
+      ]
+    },
+    {
+      "title": "Shrink a positive window",
+      "bridge": "Move the left boundary while a sum or product crosses its threshold. Count all valid starts, then use the segment left behind to model removals.",
+      "applications": [
+        209,
+        713,
+        1658
+      ]
+    },
+    {
+      "title": "Budget for exceptions inside a window",
+      "bridge": "Count allowable zeroes or repetitions. Shrink only as far as necessary and account for a mandatory deletion or replacement.",
+      "applications": [
+        1004,
+        1493,
+        3,
+        1695,
+        424
+      ]
+    },
+    {
+      "title": "Limit the number or frequency of keys",
+      "bridge": "Track when a key enters or leaves the frequency map. Generalize two allowed types to K types or a separate cap on each frequency.",
+      "applications": [
+        159,
+        904,
+        340,
+        2958
+      ]
+    },
+    {
+      "title": "Count windows with an exact property",
+      "bridge": "For one right endpoint, count eligible starts. Relate exact counts to neighboring thresholds and track occurrences of the global maximum.",
+      "applications": [
+        1248,
+        992,
+        2962
+      ]
+    },
+    {
+      "title": "Cover a required multiset",
+      "bridge": "Track which required counts are met. Find exact rearrangements, shrink a covering window and slide in word-sized steps for concatenations.",
+      "applications": [
+        567,
+        438,
+        76,
+        30
+      ]
+    },
+    {
+      "title": "Search ordered windows and maintain extremes",
+      "bridge": "Compare the edges of candidate sorted windows. Maintain a cost to make values equal, then track both extremes or nearby values as the window moves.",
+      "applications": [
+        658,
+        1838,
+        1438,
+        220
+      ]
+    }
+  ],
+  "before": {
+    "992": [
+      "ranked-exact-by-subtraction"
+    ],
+    "220": [
+      "ranked-nearby-bucket"
+    ],
+    "30": [
+      "ranked-aligned-words"
+    ]
+  }
+}

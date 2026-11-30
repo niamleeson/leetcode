@@ -1,0 +1,52 @@
+{
+  "focus": "Work out what a function receives, returns and remembers before combining functions or waiting for a result.",
+  "chapters": [
+    {
+      "title": "Receive arguments and return a function",
+      "bridge": "Count the arguments supplied in one call. Distinguish returning a value from returning a function that will produce it later.",
+      "applications": [
+        2703,
+        2667
+      ]
+    },
+    {
+      "title": "Keep state across calls",
+      "bridge": "Capture a counter in a closure. Add reset and decrement, then return methods that share a captured comparison value.",
+      "applications": [
+        2620,
+        2665,
+        2704
+      ]
+    },
+    {
+      "title": "Transform or keep one input element",
+      "bridge": "Pass the value and index to a callback. Collect its result for map or keep the original value only when the filter predicate passes.",
+      "applications": [
+        2635,
+        2634
+      ]
+    },
+    {
+      "title": "Thread a value through callbacks",
+      "bridge": "Carry an accumulator from call to call, then pass one function's output into the next in reverse composition order.",
+      "applications": [
+        2626,
+        2629
+      ]
+    },
+    {
+      "title": "Read the receiving array",
+      "bridge": "Call a shared method on different arrays, identify the receiver for each call and handle its empty case.",
+      "applications": [
+        2619
+      ]
+    },
+    {
+      "title": "Resolve after a delay",
+      "bridge": "Create a pending promise, schedule a callback and trace when resolving it allows the waiting caller to continue.",
+      "applications": [
+        2621
+      ]
+    }
+  ]
+}

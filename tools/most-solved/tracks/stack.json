@@ -1,0 +1,127 @@
+{
+  "focus": "Decide what unfinished work belongs on the stack and what event can finish its top entry.",
+  "chapters": [
+    {
+      "title": "Push, undo and cancel",
+      "bridge": "Undo the most recent score or character. Repeatedly cancel an adjacent pair and let newly adjacent characters meet.",
+      "applications": [
+        682,
+        3174,
+        844,
+        1047,
+        1544,
+        2696,
+        2390,
+        445
+      ]
+    },
+    {
+      "title": "Model a history of operations",
+      "bridge": "Track depth or a path, reproduce push/pop events and use two stacks to reverse service order.",
+      "applications": [
+        1598,
+        1441,
+        946,
+        232
+      ]
+    },
+    {
+      "title": "Match openings and closings",
+      "bridge": "Track one nesting level, then opening types and positions. Measure depth, remove outer pairs and count or remove unmatched brackets.",
+      "applications": [
+        1614,
+        20,
+        1021,
+        921,
+        1249,
+        71
+      ]
+    },
+    {
+      "title": "Score and constrain bracket sequences",
+      "bridge": "Combine the scores inside a pair, keep the possible range of open counts or remember where an invalid region ends.",
+      "applications": [
+        856,
+        1963,
+        678,
+        32
+      ]
+    },
+    {
+      "title": "Reduce repeated groups and collisions",
+      "bridge": "Store a run count or one survivor. Resolve collisions repeatedly, then choose which removable pair should have priority.",
+      "applications": [
+        1209,
+        735,
+        1717
+      ]
+    },
+    {
+      "title": "Suspend work inside a nested expression",
+      "bridge": "Save the enclosing context, resume on a close and track where an interrupted call left off. Apply the same idea to nested iterators.",
+      "applications": [
+        394,
+        1190,
+        636,
+        341
+      ]
+    },
+    {
+      "title": "Evaluate operands and precedence",
+      "bridge": "Pop arguments in operand order. Resolve multiplication before addition, then save a sign and subtotal across parentheses.",
+      "applications": [
+        150,
+        227,
+        224
+      ]
+    },
+    {
+      "title": "Resolve a pending value with its next neighbor",
+      "bridge": "Keep unresolved indices on the stack. A later value supplies the next greater value, smaller discount or waiting time.",
+      "applications": [
+        496,
+        1475,
+        739,
+        1019
+      ]
+    },
+    {
+      "title": "Extend a monotone scan",
+      "bridge": "Scan a circular input twice, aggregate spans across entries or remove earlier choices to keep a better subsequence.",
+      "applications": [
+        503,
+        901,
+        2487,
+        402,
+        316,
+        456
+      ]
+    },
+    {
+      "title": "Find boundaries and count contributions",
+      "bridge": "Locate both boundaries for a bar or a minimum. Combine heights into rectangles, then reduce a binary matrix to successive histograms.",
+      "applications": [
+        84,
+        85,
+        907,
+        2104
+      ]
+    }
+  ],
+  "before": {
+    "85": [
+      "ranked-histogram-row"
+    ],
+    "32": [
+      "ranked-bracket-base"
+    ]
+  },
+  "introduce": {
+    "682": [
+      "flat-linear-read-the-top-card"
+    ],
+    "224": [
+      "stack--match-one-closing-bracket"
+    ]
+  }
+}

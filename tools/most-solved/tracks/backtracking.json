@@ -1,0 +1,97 @@
+{
+  "focus": "Make one choice, recurse on what remains, and restore exactly what that choice changed.",
+  "chapters": [
+    {
+      "title": "Choose or skip one item",
+      "bridge": "Draw the two branches for one element. Save a subset or accumulate its XOR or OR, then constrain which combinations can be accepted.",
+      "applications": [
+        78,
+        1863,
+        2044,
+        77
+      ]
+    },
+    {
+      "title": "Extend one partial answer",
+      "bridge": "Choose one character or one unused item for the next position. Repeat an item only when the problem allows it.",
+      "applications": [
+        784,
+        17,
+        46,
+        39,
+        216,
+        1239
+      ]
+    },
+    {
+      "title": "Avoid equivalent branches",
+      "bridge": "Sort or count repeated items. Skip a duplicate only at the same decision level and distinguish identical tiles from separate positions.",
+      "applications": [
+        90,
+        40,
+        47,
+        1079
+      ]
+    },
+    {
+      "title": "Use a recursive description to locate one result",
+      "bridge": "Follow a nested list, locate an index in one half of a generated sequence and count how many completions lie under a prefix.",
+      "applications": [
+        339,
+        779,
+        1545,
+        1415
+      ]
+    },
+    {
+      "title": "Prune an impossible partial choice",
+      "bridge": "Maintain the balance of a parenthesis prefix. Reject impossible bucket placements and avoid duplicate ways to repair invalid parentheses.",
+      "applications": [
+        22,
+        698,
+        301
+      ]
+    },
+    {
+      "title": "Walk a grid and restore visited cells",
+      "bridge": "Mark a cell along one candidate path. Restore it on return, maximize collected value or require every open cell before finishing.",
+      "applications": [
+        79,
+        1219,
+        980
+      ]
+    },
+    {
+      "title": "Choose the next substring or operator",
+      "bridge": "Choose one valid prefix and recurse on its suffix. Apply length limits, dictionary membership and multiplication precedence as separate constraints.",
+      "applications": [
+        131,
+        93,
+        140,
+        282
+      ]
+    },
+    {
+      "title": "Fill a board under several constraints",
+      "bridge": "Place a queen in one row, track occupied columns and diagonals, then replace those checks with row, column and box availability for Sudoku.",
+      "applications": [
+        51,
+        52,
+        37
+      ]
+    }
+  ],
+  "before": {
+    "282": [
+      "ranked-replace-product"
+    ],
+    "37": [
+      "ranked-sudoku-options"
+    ]
+  },
+  "introduce": {
+    "37": [
+      "arrays-hashing--locate-the-sudoku-box"
+    ]
+  }
+}

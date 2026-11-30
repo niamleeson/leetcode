@@ -1,0 +1,37 @@
+{
+  "focus": "State which outcomes should be equally likely and trace how one random choice preserves that property.",
+  "chapters": [
+    {
+      "title": "Choose uniformly among matching positions",
+      "bridge": "List the eligible positions, then update a single retained position as matches arrive. On the kth match, give the new position one chance in k to replace the sample.",
+      "applications": [
+        398
+      ]
+    },
+    {
+      "title": "Shuffle without favoring a permutation",
+      "bridge": "Fix one remaining position at a time and include the current position among the possible swap partners.",
+      "applications": [
+        384
+      ]
+    },
+    {
+      "title": "Sample from a stream of unknown length",
+      "bridge": "After the kth item arrives, replace the retained sample with probability one over k. Trace the chance that an earlier item survives.",
+      "applications": [
+        382
+      ]
+    }
+  ],
+  "before": {
+    "398": [
+      "ranked-keep-one-sample"
+    ],
+    "382": [
+      "ranked-keep-one-sample"
+    ],
+    "384": [
+      "ranked-shuffle-position"
+    ]
+  }
+}

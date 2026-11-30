@@ -1,0 +1,25 @@
+{
+  "focus": "Evaluate whose turn it is and whether any legal move leaves a losing position for the opponent.",
+  "chapters": [
+    {
+      "title": "Find a losing remainder",
+      "bridge": "Work backward from a pile with no move. Test moves that remove one, two or three stones and identify the repeating losing state.",
+      "applications": [
+        292
+      ]
+    },
+    {
+      "title": "Reason about parity after a move",
+      "bridge": "List the legal divisors for small numbers and trace the opponent's turn. Use the parity of both the starting and resulting position.",
+      "applications": [
+        1025
+      ]
+    }
+  ],
+  "introduce": {
+    "292": [
+      "dp-203",
+      "dp-204"
+    ]
+  }
+}

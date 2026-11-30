@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "An expression has value total and its last signed term is last. Append multiplication by factor. Return the new total and the new signed term without reevaluating earlier terms.\n\n**Examples**\n\n~~~text\ntotal = 5\nlast = 3\nfactor = 4\nOutput = [14, 12]\n~~~\n\n~~~text\ntotal = 3\nlast = -2\nfactor = 3\nOutput = [-1, -6]\n~~~",
+  "cases": [
+    {
+      "args": [
+        5,
+        3,
+        4
+      ],
+      "want": [
+        14,
+        12
+      ]
+    },
+    {
+      "args": [
+        3,
+        -2,
+        3
+      ],
+      "want": [
+        -1,
+        -6
+      ]
+    },
+    {
+      "args": [
+        7,
+        2,
+        0
+      ],
+      "want": [
+        5,
+        0
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Extend the most recent term by multiplication",
+      "intuition": "Multiplication changes only the most recent signed term, which has already been included in the total once.",
+      "approach": "Remove the old last term from the total\nMultiply that signed term by the new factor\nPut the replacement in the total and retain it as the new last term",
+      "hints": [
+        "Which contribution must be taken out before the longer product is added?"
+      ],
+      "code": "function solve(total, last, factor) {\n    const product = last * factor;\n    return [total - last + product, product];\n}",
+      "pythonCode": "def solve(total, last, factor):\n    product = last * factor\n    return [total - last + product, product]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION extend the most recent term by multiplication\n    Remove the old last term from the total\n    Multiply that signed term by the new factor\n    Put the replacement in the total and retain it as the new last term",
+        "python": "FUNCTION extend the most recent term by multiplication\n    Remove the old last term from the total\n    Multiply that signed term by the new factor\n    Put the replacement in the total and retain it as the new last term"
+      },
+      "walkthrough": "For 2+3 the total is five and the last term is three. Appending times four replaces three with twelve. The unchanged prefix contributes two, so return [14,12].",
+      "pythonWalkthrough": "For 2+3 the total is five and the last term is three. Appending times four replaces three with twelve. The unchanged prefix contributes two, so return [14,12].",
+      "explanation": "Multiplication changes only the most recent signed term, which has already been included in the total once. For 2+3 the total is five and the last term is three. Appending times four replaces three with twelve. The unchanged prefix contributes two, so return [14,12].",
+      "example": "total = 5\nlast = 3\nfactor = 4\nOutput = [14, 12]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

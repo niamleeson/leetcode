@@ -1,0 +1,166 @@
+{
+  "focus": "Determine what one output row represents before filtering, joining, aggregating or ranking rows.",
+  "chapters": [
+    {
+      "title": "Select rows with a predicate",
+      "bridge": "Test one row with comparisons, combine conditions and distinguish NULL from an ordinary unequal value.",
+      "applications": [
+        1757,
+        595,
+        1683,
+        1148,
+        620,
+        584
+      ]
+    },
+    {
+      "title": "Filter and transform text",
+      "bridge": "Normalize a name, test the boundary of a diagnosis token and match a complete email pattern.",
+      "applications": [
+        1667,
+        1527,
+        1517
+      ]
+    },
+    {
+      "title": "Compute a field from one row",
+      "bridge": "Evaluate conditions for one output cell. Apply them to a triangle, a bonus or a category, then identify related nodes or seat positions.",
+      "applications": [
+        610,
+        1873,
+        627,
+        608,
+        626
+      ]
+    },
+    {
+      "title": "Aggregate one group",
+      "bridge": "Choose a grouping key and count, sum or find the earliest row. Distinguish a distinct count from a row count.",
+      "applications": [
+        1729,
+        511,
+        1741,
+        2356,
+        1693,
+        1141
+      ]
+    },
+    {
+      "title": "Filter or order completed groups",
+      "bridge": "Count duplicates or qualifying groups, select an extreme and handle ties or the absence of a qualifying group.",
+      "applications": [
+        596,
+        182,
+        1050,
+        619,
+        586,
+        1789
+      ]
+    },
+    {
+      "title": "Limit the rows that feed a group",
+      "bridge": "Filter by date or condition, aggregate within the group and decide whether the condition must hold for every row in it.",
+      "applications": [
+        1327,
+        1084,
+        1193,
+        1484,
+        1211,
+        1045
+      ]
+    },
+    {
+      "title": "Look up a matching row",
+      "bridge": "Link a foreign key to its record. Preserve unmatched rows when the answer requires them and choose defaults for the missing match.",
+      "applications": [
+        1068,
+        175,
+        1378,
+        577,
+        183,
+        1581,
+        607
+      ]
+    },
+    {
+      "title": "Join a table to itself",
+      "bridge": "Match an employee with a manager, compare consecutive dates or retain the earliest duplicate. Check three adjacent rows for consecutive values.",
+      "applications": [
+        181,
+        1978,
+        197,
+        196,
+        180
+      ]
+    },
+    {
+      "title": "Build the right numerator and denominator",
+      "bridge": "Trace what each joined row contributes to an average or rate. Include users with zero qualifying events and weigh values by the right units.",
+      "applications": [
+        1075,
+        1251,
+        1633,
+        1934,
+        1661,
+        1174,
+        550,
+        262
+      ]
+    },
+    {
+      "title": "Create and summarize complete groups",
+      "bridge": "Seed categories or all required student-subject combinations, sum trips or reports, then combine both endpoints of a friendship.",
+      "applications": [
+        1907,
+        1280,
+        1407,
+        1731,
+        570,
+        602
+      ]
+    },
+    {
+      "title": "Return the row associated with an extreme",
+      "bridge": "Find the first year or last applicable price, then recover the matching record. Preserve ties for department leaders and break ranking ties as requested.",
+      "applications": [
+        1070,
+        1164,
+        184,
+        585,
+        1341
+      ]
+    },
+    {
+      "title": "Select distinct ranks within a group",
+      "bridge": "Order distinct salaries, request a rank that might be absent and restart a dense ranking within each department.",
+      "applications": [
+        176,
+        177,
+        178,
+        185
+      ]
+    },
+    {
+      "title": "Compute an ordered running window",
+      "bridge": "Accumulate weights through the current queue position. Aggregate by calendar day before sliding a seven-day sum and average.",
+      "applications": [
+        1204,
+        1321
+      ]
+    }
+  ],
+  "before": {
+    "262": [
+      "ranked-trip-eligibility"
+    ],
+    "185": [
+      "ranked-department-rank"
+    ]
+  },
+  "introduce": {
+    "185": [
+      "applied-next-dense-rank",
+      "applied-rank-sorted-scores"
+    ]
+  }
+}

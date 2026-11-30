@@ -1,0 +1,74 @@
+{
+  "descriptionMarkdown": "Four neighbors of one water cell carry island labels. Zero means water. sizes gives each label's island area at the matching index. Return the area created by turning this cell into land.\n\n**Examples**\n\n~~~text\nneighbors = [2, 2, 3, 0]\nsizes = [0, 0, 4, 2]\nOutput = 7\n~~~\n\n~~~text\nneighbors = [0, 0, 0, 0]\nsizes = [0]\nOutput = 1\n~~~",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          2
+        ]
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "want": 9
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Join distinct islands across one flipped cell",
+      "intuition": "The same island can touch the water from several directions. Each different neighboring island contributes its full area once.",
+      "approach": "Start with one square for the flipped cell\nFor each distinct neighboring label\n    Add the size only if it denotes land\nReturn the combined area",
+      "hints": [
+        "What if the north and east neighbors have the same label?"
+      ],
+      "code": "function solve(neighbors, sizes) {\n    let area = 1;\n    for (const id of new Set(neighbors)) {\n        if (id !== 0) area += sizes[id];\n    }\n    return area;\n}",
+      "pythonCode": "def solve(neighbors, sizes):\n    area = 1\n    for label in set(neighbors):\n        if label != 0:\n            area += sizes[label]\n    return area",
+      "englishPseudocode": {
+        "javascript": "FUNCTION join distinct islands across one flipped cell\n    Start with one square for the flipped cell\n    For each distinct neighboring label\n        Add the size only if it denotes land\n    Return the combined area",
+        "python": "FUNCTION join distinct islands across one flipped cell\n    Start with one square for the flipped cell\n    For each distinct neighboring label\n        Add the size only if it denotes land\n    Return the combined area"
+      },
+      "walkthrough": "The new cell counts as one. Label two contributes four, its second appearance contributes nothing, label three adds two and water adds nothing. Return seven.",
+      "pythonWalkthrough": "The new cell counts as one. Label two contributes four, its second appearance contributes nothing, label three adds two and water adds nothing. Return seven.",
+      "explanation": "The same island can touch the water from several directions. Each different neighboring island contributes its full area once. The new cell counts as one. Label two contributes four, its second appearance contributes nothing, label three adds two and water adds nothing. Return seven.",
+      "example": "neighbors = [2, 2, 3, 0]\nsizes = [0, 0, 4, 2]\nOutput = 7",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

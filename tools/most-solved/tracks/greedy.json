@@ -1,0 +1,53 @@
+{
+  "focus": "Identify the local choice and the property it preserves before repeating it.",
+  "chapters": [
+    {
+      "title": "Improve the earliest useful position",
+      "bridge": "Select the most valuable digit change, reserve the last odd digit, or consume the largest legal Roman numeral unit.",
+      "applications": [
+        1323,
+        2864,
+        12
+      ]
+    },
+    {
+      "title": "Sort offers and spend a limited resource",
+      "bridge": "Satisfy the smallest demand first, buy the cheapest item, or prioritize the largest gain per available slot.",
+      "applications": [
+        455,
+        1833,
+        1710,
+        2144
+      ]
+    },
+    {
+      "title": "Track balance and reachability",
+      "bridge": "Close a balanced prefix, track the farthest reachable position and count jumps by layers. Reset a candidate starting station after its fuel balance fails.",
+      "applications": [
+        1221,
+        55,
+        45,
+        134
+      ]
+    },
+    {
+      "title": "Commit to the earliest finishing interval",
+      "bridge": "Trace two overlapping choices and keep the finish that leaves room for more. Apply it to chains, removals and shared arrow positions.",
+      "applications": [
+        646,
+        435,
+        452
+      ]
+    },
+    {
+      "title": "Pair extremes or select an affordable project",
+      "bridge": "Pair a constrained heavy item with a light one, trade score for power at opposite ends, then keep a heap of projects whose capital requirement is satisfied.",
+      "applications": [
+        881,
+        1877,
+        948,
+        502
+      ]
+    }
+  ]
+}

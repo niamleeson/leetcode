@@ -1,0 +1,89 @@
+{
+  "focus": "Give each pointer a job and decide which one can safely move after a comparison.",
+  "chapters": [
+    {
+      "title": "Reverse a whole range or just part of it",
+      "bridge": "Swap the outside values, stop when the pointers meet and repeat on a selected word, prefix or block.",
+      "applications": [
+        344,
+        2000,
+        557,
+        541,
+        832
+      ]
+    },
+    {
+      "title": "Skip positions while walking inward",
+      "bridge": "Choose which characters participate in a swap. Ignore punctuation when comparing a palindrome or move a misplaced value across a partition.",
+      "applications": [
+        345,
+        917,
+        125,
+        905
+      ]
+    },
+    {
+      "title": "Compact values with a write pointer",
+      "bridge": "Keep a read position and the next accepted slot. Skip unwanted values, limit duplicate copies or expand backward to protect unread data.",
+      "applications": [
+        27,
+        26,
+        283,
+        80,
+        1089,
+        922
+      ]
+    },
+    {
+      "title": "Advance through two ordered inputs",
+      "bridge": "Alternate two streams, compare their heads and merge from the available end. Extend the same selection rule to several advancing sequences.",
+      "applications": [
+        1768,
+        2540,
+        977,
+        88,
+        264
+      ]
+    },
+    {
+      "title": "Match a subsequence without going backward",
+      "bridge": "Consume the next required character only when it matches. Track the unmatched suffix, use both scan directions or share progress across waiting words.",
+      "applications": [
+        392,
+        2486,
+        821,
+        792
+      ]
+    },
+    {
+      "title": "Move one end to search for a pair",
+      "bridge": "A sum tells you which end to move. Fix an outer value to search for triples and then quadruples while dealing with duplicate results.",
+      "applications": [
+        167,
+        633,
+        15,
+        16,
+        18
+      ]
+    },
+    {
+      "title": "Count families of pairs and choose a boundary",
+      "bridge": "When one comparison validates many shorter choices, count the whole group. Use the shorter wall or known exterior maximum to decide which end is settled.",
+      "applications": [
+        611,
+        1498,
+        11,
+        42
+      ]
+    },
+    {
+      "title": "Follow cycles and rearrange ranges",
+      "bridge": "Detect a cycle in a deterministic sequence. Use reversals for rotation and preserve the smallest possible suffix after choosing a permutation pivot.",
+      "applications": [
+        202,
+        189,
+        31
+      ]
+    }
+  ]
+}

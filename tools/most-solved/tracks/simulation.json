@@ -1,0 +1,52 @@
+{
+  "focus": "Represent the current state explicitly and change only what one event affects.",
+  "chapters": [
+    {
+      "title": "Process commands and spend resources",
+      "bridge": "Apply one command to a counter. Track separate capacities, then model exchanges and decide which change to hand back.",
+      "applications": [
+        2011,
+        1603,
+        1518,
+        860
+      ]
+    },
+    {
+      "title": "Track a position and direction",
+      "bridge": "Change one coordinate per move. Introduce turns, repeated instructions, obstacles and rows that reverse direction.",
+      "applications": [
+        657,
+        2769,
+        1041,
+        874,
+        6
+      ]
+    },
+    {
+      "title": "Carry into the next column",
+      "bridge": "Start with one increment. Add whole columns in decimal and binary, then reuse column addition for multiplication and repeated reduction.",
+      "applications": [
+        66,
+        415,
+        989,
+        67,
+        43,
+        1404
+      ]
+    },
+    {
+      "title": "Keep a cursor in history",
+      "bridge": "Visit a page, move the current position back and forward, then discard future entries when a new visit branches from the past.",
+      "applications": [
+        1472
+      ]
+    },
+    {
+      "title": "Resolve changes arriving from two directions",
+      "bridge": "Track the arrival time of each push, then test the result when the two forces reach an upright domino at the same instant.",
+      "applications": [
+        838
+      ]
+    }
+  ]
+}

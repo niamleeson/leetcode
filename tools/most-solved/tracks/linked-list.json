@@ -1,0 +1,96 @@
+{
+  "focus": "Trace which node each reference names before moving a pointer or changing a link.",
+  "chapters": [
+    {
+      "title": "Walk a chain without changing it",
+      "bridge": "Read one node at a time, carry a numeric value or compare adjacent nodes. Identify a shared tail by reference.",
+      "applications": [
+        1290,
+        2058
+      ]
+    },
+    {
+      "title": "Splice a node into or out of a chain",
+      "bridge": "Keep the predecessor when deleting an entry, preserve the successor when inserting, and distinguish copying a value from unlinking a node.",
+      "applications": [
+        83,
+        203,
+        237,
+        2807,
+        3217,
+        1669
+      ]
+    },
+    {
+      "title": "Find a middle, a gap or a cycle",
+      "bridge": "Advance one walker faster, or give one a fixed head start. Use the resulting offset to find middles, cycle entries or nodes counted from the end.",
+      "applications": [
+        876,
+        160,
+        141,
+        142,
+        2095,
+        19,
+        1721,
+        287
+      ]
+    },
+    {
+      "title": "Reverse a chain or just one stretch",
+      "bridge": "Save the next node before reversing a link. Reconnect an interior section, swap one pair, then reverse complete groups.",
+      "applications": [
+        206,
+        24,
+        92,
+        25
+      ]
+    },
+    {
+      "title": "Combine a midpoint with reversal",
+      "bridge": "Split a chain, reverse one half and compare or interleave the halves. Reuse a midpoint to divide a sorted chain into a balanced tree.",
+      "applications": [
+        234,
+        2130,
+        143,
+        109
+      ]
+    },
+    {
+      "title": "Merge, insert and sort ordered chains",
+      "bridge": "Select the smaller head, locate an insertion point and split a list into runs. Handle the wraparound edge of a circular sorted list.",
+      "applications": [
+        21,
+        147,
+        148,
+        708
+      ]
+    },
+    {
+      "title": "Build separate chains and join sections",
+      "bridge": "Collect nodes by position or value. Close each output chain, skip a whole duplicate run, then reconnect or resize contiguous parts.",
+      "applications": [
+        328,
+        86,
+        82,
+        2181,
+        725,
+        61
+      ]
+    },
+    {
+      "title": "Carry information across linked structures",
+      "bridge": "Add one digit column with carry, map original nodes to copies, and reconnect nested or doubly linked structures while retaining their successors.",
+      "applications": [
+        2,
+        707,
+        138,
+        430
+      ]
+    }
+  ],
+  "introduce": {
+    "1290": [
+      "linked-list--follow-one-link"
+    ]
+  }
+}

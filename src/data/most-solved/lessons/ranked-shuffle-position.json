@@ -1,0 +1,52 @@
+{
+  "descriptionMarkdown": "The first open position is i in an array of length n. A supplied draw is uniform from zero inclusive to one exclusive. Return the index to swap with i.\n\n**Examples**\n\n~~~text\nn = 5\ni = 2\ndraw = 0\nOutput = 2\n~~~\n\n~~~text\nn = 5\ni = 2\ndraw = 0.9\nOutput = 4\n~~~",
+  "cases": [
+    {
+      "args": [
+        5,
+        2,
+        0
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        5,
+        2,
+        0.9
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        5,
+        4,
+        0.8
+      ],
+      "want": 4
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Choose a shuffle partner without bias",
+      "intuition": "A value already at the first open position must have the same chance to stay there as each later value has to move there.",
+      "approach": "Count the remaining positions\nUse the draw to select a zero-based offset in that group\nMove forward from the first open position by that offset",
+      "hints": [
+        "How many positions are still open, including i itself?"
+      ],
+      "code": "function solve(n, i, draw) {\n    const choices = n - i;\n    return i + Math.floor(draw * choices);\n}",
+      "pythonCode": "def solve(n, i, draw):\n    choices = n - i\n    return i + int(draw * choices)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose a shuffle partner without bias\n    Count the remaining positions\n    Use the draw to select a zero-based offset in that group\n    Move forward from the first open position by that offset",
+        "python": "FUNCTION choose a shuffle partner without bias\n    Count the remaining positions\n    Use the draw to select a zero-based offset in that group\n    Move forward from the first open position by that offset"
+      },
+      "walkthrough": "For five positions with i equal to two, the open indices are two, three and four. A draw of zero selects offset zero. Return two, allowing the existing value to stay.",
+      "pythonWalkthrough": "For five positions with i equal to two, the open indices are two, three and four. A draw of zero selects offset zero. Return two, allowing the existing value to stay.",
+      "explanation": "A value already at the first open position must have the same chance to stay there as each later value has to move there. For five positions with i equal to two, the open indices are two, three and four. A draw of zero selects offset zero. Return two, allowing the existing value to stay.",
+      "example": "n = 5\ni = 2\ndraw = 0\nOutput = 2",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

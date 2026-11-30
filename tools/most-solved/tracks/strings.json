@@ -1,0 +1,161 @@
+{
+  "focus": "Read and compare small pieces of text before combining them into word, substring and parsing algorithms.",
+  "chapters": [
+    {
+      "title": "Transform and reassemble characters",
+      "bridge": "Replace one character, join transformed pieces, then preserve position when regrouping text.",
+      "applications": [
+        709,
+        1108,
+        804,
+        1662,
+        482
+      ]
+    },
+    {
+      "title": "Find word and token boundaries",
+      "bridge": "Locate the final word, count runs of nonspaces and stop at a word boundary. Then let the next token determine how far the cursor advances.",
+      "applications": [
+        58,
+        434,
+        2114,
+        1816,
+        1678,
+        2678
+      ]
+    },
+    {
+      "title": "Normalize and rearrange words",
+      "bridge": "Extract a token, normalize its spelling and decide where it belongs. Work up to parsing a line and distributing spaces across its gaps.",
+      "applications": [
+        824,
+        929,
+        1859,
+        819,
+        151,
+        811,
+        68
+      ]
+    },
+    {
+      "title": "Count and compare letters",
+      "bridge": "Count one letter or letter class, compare two inventories, then combine the minimum or maximum counts required by several words.",
+      "applications": [
+        520,
+        1704,
+        242,
+        1189,
+        1160,
+        1002,
+        1347,
+        916
+      ]
+    },
+    {
+      "title": "Use counts as a signature",
+      "bridge": "Track unmatched pairs, distinguish exact matches from misplaced matches and group words whose signatures agree.",
+      "applications": [
+        409,
+        266,
+        299,
+        1657,
+        49
+      ]
+    },
+    {
+      "title": "Compare aligned positions and prefixes",
+      "bridge": "Identify a prefix or first mismatch before deciding where order breaks. Try the two mismatched positions in a possible swap.",
+      "applications": [
+        2185,
+        1455,
+        14,
+        944,
+        953,
+        1790,
+        859
+      ]
+    },
+    {
+      "title": "Account for edits and alternating targets",
+      "bridge": "Compare against a required pattern or pair. At the first differing position, decide whether one side should advance alone.",
+      "applications": [
+        1758,
+        2914,
+        161
+      ]
+    },
+    {
+      "title": "Describe a run and compress it",
+      "bridge": "Find equal neighbors, measure their run and write one description before reading the next run.",
+      "applications": [
+        2264,
+        1446,
+        38,
+        443
+      ]
+    },
+    {
+      "title": "Match, repeat and remove substrings",
+      "bridge": "Test a candidate start, wrap one string around itself, or keep enough of a built prefix to remove a match as it forms.",
+      "applications": [
+        1967,
+        1408,
+        796,
+        686,
+        1910
+      ]
+    },
+    {
+      "title": "Reuse the prefix after a mismatch",
+      "bridge": "Trace a failed partial match and keep its longest usable border. Apply the same border table to repetition and palindromes.",
+      "applications": [
+        28,
+        459
+      ]
+    },
+    {
+      "title": "Recognize and extend palindromes",
+      "bridge": "Check inward from two ends, try a single omission, then grow from a center and combine palindromic pieces.",
+      "applications": [
+        2108,
+        680,
+        5,
+        647,
+        214,
+        336
+      ]
+    },
+    {
+      "title": "Parse fields with a moving cursor",
+      "bridge": "Consume a whole numeric field, compare version components, then enforce the rules for skips, lengths, signs and exponents.",
+      "applications": [
+        408,
+        165,
+        271,
+        8,
+        65
+      ]
+    },
+    {
+      "title": "Build a word from complete dictionary pieces",
+      "bridge": "Mark one reachable boundary. Extend from earlier boundaries and require multiple pieces when the whole word is itself in the dictionary.",
+      "applications": [
+        139,
+        472,
+        132
+      ]
+    }
+  ],
+  "before": {
+    "336": [
+      "ranked-palindrome-partner"
+    ],
+    "68": [
+      "ranked-justify-gaps"
+    ]
+  },
+  "courseSolutions": {
+    "28": "prefix-search-first-occurrence",
+    "459": "prefix-search-repeated"
+  }
+}

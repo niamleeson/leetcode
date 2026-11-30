@@ -1,0 +1,61 @@
+{
+  "focus": "Explain what the heap root represents and when a pushed or removed item changes the answer.",
+  "chapters": [
+    {
+      "title": "Pop one extreme and put a candidate back",
+      "bridge": "Remove large stones, restore previously removed integers or set aside the most recent character before selecting another.",
+      "applications": [
+        1046,
+        767
+      ]
+    },
+    {
+      "title": "Keep only the best K candidates",
+      "bridge": "Bound the heap size so its root is the weakest retained candidate. Use it for stream ranks, distances and choosing which climbs get ladders.",
+      "applications": [
+        703,
+        2336,
+        973,
+        1642
+      ]
+    },
+    {
+      "title": "Merge ordered streams",
+      "bridge": "Expose one head per stream, then advance only the stream that won. Extend to pair sums, a news feed and a range covering all lists.",
+      "applications": [
+        23,
+        373,
+        355,
+        632
+      ]
+    },
+    {
+      "title": "Schedule arrivals and releases",
+      "bridge": "Release a room when it becomes available. Choose by soonest expiration, then coordinate available and occupied rooms with deterministic tie-breaks.",
+      "applications": [
+        253,
+        1353,
+        2402
+      ]
+    },
+    {
+      "title": "Balance the two halves of a stream",
+      "bridge": "Put smaller values in one heap and larger values in another. Rebalance their sizes and read the median from the two boundaries.",
+      "applications": [
+        295
+      ]
+    },
+    {
+      "title": "Grow a boundary from its lowest point",
+      "bridge": "Start with the perimeter, pop its lowest effective wall and trace exactly how much water a newly reached cell can hold.",
+      "applications": [
+        407
+      ]
+    }
+  ],
+  "before": {
+    "407": [
+      "ranked-flood-wall"
+    ]
+  }
+}

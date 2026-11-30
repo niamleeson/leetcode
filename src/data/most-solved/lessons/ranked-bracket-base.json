@@ -1,0 +1,49 @@
+{
+  "descriptionMarkdown": "At position i a close matches the last opening. The stack after popping still contains an index boundary: either the most recent unmatched position or the sentinel -1. Return the length of the valid suffix ending at i.\n\n**Examples**\n\n~~~text\ni = 3\nboundary = -1\nOutput = 4\n~~~\n\n~~~text\ni = 5\nboundary = 1\nOutput = 4\n~~~",
+  "cases": [
+    {
+      "args": [
+        3,
+        -1
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        5,
+        1
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        7,
+        3
+      ],
+      "want": 4
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Measure a valid suffix after closing a pair",
+      "intuition": "The valid characters begin immediately after the last unmatched index. The boundary itself is excluded.",
+      "approach": "Start the suffix immediately after the unmatched boundary\nCount all positions from that start through the current closing bracket",
+      "hints": [
+        "If there is no unmatched character, which position does a boundary of minus one place first?"
+      ],
+      "code": "function solve(i, boundary) {\n    return i - boundary;\n}",
+      "pythonCode": "def solve(i, boundary):\n    return i - boundary",
+      "englishPseudocode": {
+        "javascript": "FUNCTION measure a valid suffix after closing a pair\n    Start the suffix immediately after the unmatched boundary\n    Count all positions from that start through the current closing bracket",
+        "python": "FUNCTION measure a valid suffix after closing a pair\n    Start the suffix immediately after the unmatched boundary\n    Count all positions from that start through the current closing bracket"
+      },
+      "walkthrough": "For (()) the last close is at three. After matching its opening the only boundary is minus one. Count positions zero, one, two and three. Return four.",
+      "pythonWalkthrough": "For (()) the last close is at three. After matching its opening the only boundary is minus one. Count positions zero, one, two and three. Return four.",
+      "explanation": "The valid characters begin immediately after the last unmatched index. The boundary itself is excluded. For (()) the last close is at three. After matching its opening the only boundary is minus one. Count positions zero, one, two and three. Return four.",
+      "example": "i = 3\nboundary = -1\nOutput = 4",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

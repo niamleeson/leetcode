@@ -1,0 +1,24 @@
+{
+  "focus": "Choose the summary a range needs, then repair only the parts affected by an update.",
+  "chapters": [
+    {
+      "title": "Update and sum a range",
+      "bridge": "Combine two child totals, follow the ancestors of a changed position and split a query at a range boundary.",
+      "applications": [
+        307
+      ]
+    },
+    {
+      "title": "Keep a moving median",
+      "bridge": "Rank duplicates separately. Remove an expired occurrence, insert its replacement and read the middle rank or the two middle ranks.",
+      "applications": [
+        480
+      ]
+    }
+  ],
+  "before": {
+    "480": [
+      "ranked-slide-median"
+    ]
+  }
+}

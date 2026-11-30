@@ -1,3 +1,4 @@
+import PracticeDecision from './PracticeDecision';
 import CopyableBlock from './CopyableBlock';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams, Navigate } from 'react-router-dom';
@@ -91,7 +92,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
         <div className="flex-1">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-gray-500 light:text-gray-500 text-sm font-mono">#{problem.id}</span>
-            <h1 className="text-2xl font-bold text-white light:text-gray-900">{problem.title}</h1>
+            <h1 className="text-2xl font-bold text-white light:text-gray-900">{position?.step.title ?? problem.title}</h1>
             <span className={`text-xs px-2 py-0.5 rounded border ${difficultyColors[problem.difficulty]}`}>
               {problem.difficulty}
             </span>
@@ -104,6 +105,8 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
         </div>
       </div>
 
+      {position?.step.preparation && context && track && <PracticeDecision key={problemId}
+        reviewOnly={!position.step.source && !hasSolution(problemId)} preparation={position.step.preparation} course={context.course} topic={track.slug} />}
       {hasLogicProblem(problem.id) && <Link to={`/practice/${problem.id}${track ? "?algo=" + track.slug : ""}`}
         className="inline-flex items-center min-h-11 px-4 py-2 rounded-lg bg-cyan-600 text-white font-medium text-sm">Practice the approach and implementation</Link>}
 
@@ -152,7 +155,8 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
         </div>
       ) : (
         <Suspense fallback={<p role="status" className="text-sm text-gray-400 light:text-gray-600">Loading problem…</p>}>
-          <CatalogProblemContent key={problem.id} id={problem.id}/>
+          <CatalogProblemContent key={problem.id} id={problem.id} ranked={published?.key === topic && position?.step.preparation
+            ? { topic: published.key.slice('ranked-'.length), preparation: position.step.preparation } : undefined}/>
         </Suspense>
       )}
 

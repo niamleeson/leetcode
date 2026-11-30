@@ -1,0 +1,28 @@
+{
+  "focus": "Follow one edge per symbol. Decide whether a path, a complete word or a preferred bit branch answers the query.",
+  "chapters": [
+    {
+      "title": "Store a word and recognize a prefix",
+      "bridge": "Insert characters one edge at a time and mark the final node. Use the earliest word-ending node to replace a longer word.",
+      "applications": [
+        208,
+        648
+      ]
+    },
+    {
+      "title": "Search several possible continuations",
+      "bridge": "Branch over child nodes for a wildcard. On a grid, extend only dictionary prefixes and restore a cell after exploring it.",
+      "applications": [
+        211,
+        212
+      ]
+    },
+    {
+      "title": "Choose a binary branch for XOR",
+      "bridge": "Read bits from most to least significant. Prefer the opposite bit when its subtree exists, then finish the remaining positions.",
+      "applications": [
+        421
+      ]
+    }
+  ]
+}

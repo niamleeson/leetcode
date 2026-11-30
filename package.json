@@ -7,7 +7,7 @@
     "dev": "ollama serve & node server.mjs & vite",
     "dev:vite": "vite",
     "dev:server": "node server.mjs",
-    "algo:check": "python3 -B tools/most-solved/generate.py --check && python3 -B tools/most-solved/check-traversal.py && python3 -B tools/pattern-practice/generate.py --check && node tools/algo-practice/check.cjs && python3 -B tools/pattern-practice/check-checkpoints.py",
+    "algo:check": "python3 -B tools/most-solved/generate.py --check && node tools/most-solved/catalog-guides.cjs --check && node tools/most-solved/check-adaptations.cjs && python3 -B tools/most-solved/check-traversal.py && python3 -B tools/pattern-practice/generate.py --check && node tools/algo-practice/check.cjs && python3 -B tools/pattern-practice/check-checkpoints.py",
     "build": "npm run algo:check && npm run daily:check && node tools/walkthroughs/check-artifacts.cjs && node tools/walkthroughs/check-python-artifacts.cjs && node tools/solutions/generate.cjs && node tools/catalog/check-catalog.cjs && node tools/logic/generate.cjs --check && node tools/logic/generate-javascript-adapter.cjs --check && node tools/logic/generate-guided.cjs --check-artifacts && node tools/logic/check-guided-coverage.cjs && tsc -b && vite build",
     "preview": "vite preview",
     "hackerrank:test": "vitest run --config vitest.hackerrank.config.ts",

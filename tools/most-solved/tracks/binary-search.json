@@ -1,0 +1,87 @@
+{
+  "focus": "Write down the question each comparison answers before updating either search boundary.",
+  "chapters": [
+    {
+      "title": "Locate a value or the first valid position",
+      "bridge": "Start with exact search. Return an insertion point on a miss, find the first true predicate and distinguish strictly greater from greater or equal.",
+      "applications": [
+        704,
+        35,
+        278,
+        744,
+        34
+      ]
+    },
+    {
+      "title": "Search a count or a partner",
+      "bridge": "Count missing positions or qualifying values to decide which half survives. Use a boundary to count an entire group of partners.",
+      "applications": [
+        1539,
+        275,
+        1385,
+        2824,
+        2300,
+        2563
+      ]
+    },
+    {
+      "title": "Use row order and local slopes",
+      "bridge": "Translate a flat midpoint into a matrix cell, discard a row or column from a corner, then compare a midpoint to its neighbor to find a peak or unpaired value.",
+      "applications": [
+        74,
+        1351,
+        240,
+        852,
+        162,
+        540
+      ]
+    },
+    {
+      "title": "Keep the ordered half after rotation",
+      "bridge": "Locate the minimum or search the half whose endpoints are ordered. Trace what happens when duplicate endpoints hide the sorted half.",
+      "applications": [
+        153,
+        33,
+        154,
+        81
+      ]
+    },
+    {
+      "title": "Turn a candidate answer into a yes or no",
+      "bridge": "Check a square using multiplication. Replace that test with hours, rounded quotients or total load to find the smallest feasible answer.",
+      "applications": [
+        69,
+        367,
+        875,
+        1283,
+        1011
+      ]
+    },
+    {
+      "title": "Count feasible groups under a limit",
+      "bridge": "Scan for adjacent flowers, separated placements or consecutive shipments. For a matrix, count entries no larger than the candidate.",
+      "applications": [
+        1482,
+        1552,
+        410,
+        378
+      ]
+    },
+    {
+      "title": "Search a changing summary",
+      "bridge": "Find the first tail to replace, the range of matching prefixes or the last snapshot before a requested version.",
+      "applications": [
+        300,
+        1268,
+        1146
+      ]
+    },
+    {
+      "title": "Match two cuts",
+      "bridge": "Choose how many elements come from each input, check the inner boundary values, and handle a cut at either end before reading the median.",
+      "applications": [
+        4
+      ]
+    }
+  ]
+}

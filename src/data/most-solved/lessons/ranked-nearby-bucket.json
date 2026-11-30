@@ -1,0 +1,58 @@
+{
+  "descriptionMarkdown": "Each bucket of width limit plus one holds at most one earlier value from the current window. Given x and possible entries in its own, left and right buckets (null for absent), decide whether any is within limit of x.\n\n**Examples**\n\n~~~text\nx = 4\nlimit = 2\nown = null\nleft = 2\nright = 8\nOutput = true\n~~~\n\n~~~text\nx = 5\nlimit = 2\nown = null\nleft = 0\nright = 8\nOutput = false\n~~~",
+  "cases": [
+    {
+      "args": [
+        4,
+        2,
+        null,
+        2,
+        8
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        5,
+        2,
+        null,
+        0,
+        8
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        -2,
+        2,
+        -3,
+        null,
+        null
+      ],
+      "want": true
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Check nearby value buckets",
+      "intuition": "Values in one bucket are always close enough. In neighboring buckets the actual difference decides, and more distant buckets cannot fit.",
+      "approach": "If the same bucket is occupied, report a match\nCheck each occupied neighbor's actual distance\nIf neither neighbor fits, report no match",
+      "hints": [
+        "Are two values in adjacent buckets necessarily close enough?"
+      ],
+      "code": "function solve(x, limit, own, left, right) {\n    if (own !== null) return true;\n    return [left, right].some(v => v !== null && Math.abs(x - v) <= limit);\n}",
+      "pythonCode": "def solve(x, limit, own, left, right):\n    if own is not None:\n        return True\n    return any(v is not None and abs(x - v) <= limit for v in (left, right))",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check nearby value buckets\n    If the same bucket is occupied, report a match\n    Check each occupied neighbor's actual distance\n    If neither neighbor fits, report no match",
+        "python": "FUNCTION check nearby value buckets\n    If the same bucket is occupied, report a match\n    Check each occupied neighbor's actual distance\n    If neither neighbor fits, report no match"
+      },
+      "walkthrough": "Width three places four in the bucket containing three through five. That bucket is empty. The left bucket holds two, exactly two away from four, so a match exists.",
+      "pythonWalkthrough": "Width three places four in the bucket containing three through five. That bucket is empty. The left bucket holds two, exactly two away from four, so a match exists.",
+      "explanation": "Values in one bucket are always close enough. In neighboring buckets the actual difference decides, and more distant buckets cannot fit. Width three places four in the bucket containing three through five. That bucket is empty. The left bucket holds two, exactly two away from four, so a match exists.",
+      "example": "x = 4\nlimit = 2\nown = null\nleft = 2\nright = 8\nOutput = true",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

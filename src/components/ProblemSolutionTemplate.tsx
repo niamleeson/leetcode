@@ -7,26 +7,29 @@ import GlossaryHighlighter from './GlossaryHighlighter';
 import ProgrammingLanguageToggle from './ProgrammingLanguageToggle';
 
 interface ProblemSolutionTemplateProps {
-  intuition?: string;
+  intuition?: ReactNode;
   approach: ReactNode;
   hints: string[];
   code: string;
-  language: ProgrammingLanguage;
+  language: string;
+  languageLabel?: string;
+  languageControls?: ReactNode;
   preferredLanguage?: ProgrammingLanguage;
   setLanguage?: (language: ProgrammingLanguage) => void;
   solutionTitle?: string;
   walkthroughText?: string;
   walkthroughLabel?: string;
+  walkthroughHeading?: string;
   pseudocode?: string;
-  explanation: ReactNode;
-  complexity: ReactNode;
+  explanation?: ReactNode;
+  complexity?: ReactNode;
   codeNotice?: ReactNode;
   codeWalkthrough?: ReactNode;
 }
 
 export default function ProblemSolutionTemplate({
-  intuition, approach, hints, code, language, preferredLanguage = language,
-  setLanguage, solutionTitle, walkthroughText, walkthroughLabel,
+  intuition, approach, hints, code, language, preferredLanguage = language === 'javascript' ? 'javascript' : 'python', languageLabel, languageControls,
+  setLanguage, solutionTitle, walkthroughText, walkthroughLabel, walkthroughHeading,
   pseudocode, explanation, complexity, codeNotice, codeWalkthrough,
 }: ProblemSolutionTemplateProps) {
   const [revealedHints, setRevealedHints] = useState(0);
@@ -35,7 +38,7 @@ export default function ProblemSolutionTemplate({
     {intuition && <section data-solution-section="intuition">
       <h2 className="text-xs font-semibold text-cyan-400 light:text-cyan-700 uppercase tracking-wider mb-2">Intuition</h2>
       <div className="text-sm text-gray-300 light:text-gray-700 leading-relaxed whitespace-pre-line bg-cyan-950/20 light:bg-cyan-50 border border-cyan-900/30 light:border-cyan-200 rounded-md p-4">
-        <GlossaryHighlighter text={intuition} />
+        {typeof intuition === 'string' ? <GlossaryHighlighter text={intuition} /> : intuition}
       </div>
     </section>}
 
@@ -62,8 +65,9 @@ export default function ProblemSolutionTemplate({
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h2 className="text-xs font-semibold text-emerald-400 light:text-emerald-700 uppercase tracking-wider">
           {solutionTitle && `${solutionTitle} · `}
-          {language === 'javascript' ? 'JavaScript' : 'Python'} Solution
+          {languageLabel ?? (language === 'javascript' ? 'JavaScript' : 'Python')} Solution
         </h2>
+        {languageControls}
         {setLanguage && <ProgrammingLanguageToggle language={preferredLanguage} setLanguage={setLanguage} />}
       </div>
       {codeWalkthrough ?? <CodeBlock code={code} language={language} />}
@@ -72,18 +76,18 @@ export default function ProblemSolutionTemplate({
         aria-label={walkthroughLabel ?? 'Step-by-step walkthrough'}
         className="mt-3 bg-gray-950 light:bg-sky-50 border border-sky-900/30 light:border-sky-200 rounded-md p-4 text-sm leading-relaxed"
       >
-        <h3 className="text-xs font-semibold text-sky-400 light:text-sky-700 uppercase tracking-wider mb-3">Step-by-Step Walkthrough</h3>
+        <h3 className="text-xs font-semibold text-sky-400 light:text-sky-700 uppercase tracking-wider mb-3">{walkthroughHeading ?? 'Step-by-Step Walkthrough'}</h3>
         <CopyableBlock text={walkthroughText}><pre className="text-sky-200/90 light:text-sky-700 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed">{walkthroughText}</pre></CopyableBlock>
       </section>}
     </section>
 
     {pseudocode && <EnglishPseudocode text={pseudocode} />}
 
-    <section data-solution-section="explanation">
+    {explanation && <section data-solution-section="explanation">
       <h2 className="text-xs font-semibold text-yellow-400 light:text-yellow-700 uppercase tracking-wider mb-2">Explanation</h2>
       {explanation}
-    </section>
+    </section>}
 
-    <section data-solution-section="complexity">{complexity}</section>
+    {complexity && <section data-solution-section="complexity">{complexity}</section>}
   </div>;
 }

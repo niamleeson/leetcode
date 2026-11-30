@@ -1,0 +1,64 @@
+{
+  "descriptionMarkdown": "A regex prefix ends in an atom followed by a star. A dot atom accepts any single letter. Given whether skipping the whole pair matches and whether the shorter text matches this same pattern, decide whether the final letter can be matched.\n\n**Examples**\n\n~~~text\nletter = \"b\"\natom = \"a\"\nskipPair = false\nshorterText = true\nOutput = false\n~~~\n\n~~~text\nletter = \"b\"\natom = \"a\"\nskipPair = true\nshorterText = false\nOutput = true\n~~~",
+  "cases": [
+    {
+      "args": [
+        "b",
+        "a",
+        false,
+        true
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "b",
+        "a",
+        true,
+        false
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "b",
+        ".",
+        false,
+        true
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "a",
+        "a",
+        false,
+        false
+      ],
+      "want": false
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Choose zero copies or one more copy",
+      "intuition": "The star repeats its preceding atom. Skipping the pair needs no matching letter; using it requires both a matching final letter and a matching shorter prefix.",
+      "approach": "If skipping the pair already succeeds, return true\nCheck whether the atom accepts the final letter\nUse another copy only if the shorter text matched with the pair still available",
+      "hints": [
+        "Which two symbols disappear when zero copies are used?"
+      ],
+      "code": "function solve(letter, atom, skipPair, shorterText) {\n    if (skipPair) return true;\n    const fits = atom === '.' || atom === letter;\n    return fits && shorterText;\n}",
+      "pythonCode": "def solve(letter, atom, skipPair, shorterText):\n    if skipPair:\n        return True\n    fits = atom == '.' or atom == letter\n    return fits and shorterText",
+      "englishPseudocode": {
+        "javascript": "FUNCTION choose zero copies or one more copy\n    If skipping the pair already succeeds, return true\n    Check whether the atom accepts the final letter\n    Use another copy only if the shorter text matched with the pair still available",
+        "python": "FUNCTION choose zero copies or one more copy\n    If skipping the pair already succeeds, return true\n    Check whether the atom accepts the final letter\n    Use another copy only if the shorter text matched with the pair still available"
+      },
+      "walkthrough": "For b and a*, skipping the pair fails. The atom a cannot consume b. Even though the shorter text matched, there is no way to use one more a. Return false.",
+      "pythonWalkthrough": "For b and a*, skipping the pair fails. The atom a cannot consume b. Even though the shorter text matched, there is no way to use one more a. Return false.",
+      "explanation": "The star repeats its preceding atom. Skipping the pair needs no matching letter; using it requires both a matching final letter and a matching shorter prefix. For b and a*, skipping the pair fails. The atom a cannot consume b. Even though the shorter text matched, there is no way to use one more a. Return false.",
+      "example": "letter = \"b\"\natom = \"a\"\nskipPair = false\nshorterText = true\nOutput = false",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

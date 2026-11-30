@@ -1,0 +1,38 @@
+{
+  "focus": "Translate a geometric condition into coordinate differences, shared intervals or a normalized direction.",
+  "chapters": [
+    {
+      "title": "Take one step and compare two directions",
+      "bridge": "Work out diagonal and straight travel between points. Compare two displacement vectors without dividing by a vertical slope.",
+      "applications": [
+        1266,
+        1232
+      ]
+    },
+    {
+      "title": "Intersect projections on both axes",
+      "bridge": "Find the overlap of two one-dimensional intervals. Require positive overlap on both axes, then subtract the shared area once.",
+      "applications": [
+        836,
+        223
+      ]
+    },
+    {
+      "title": "Group equal slopes around an anchor",
+      "bridge": "Reduce signed coordinate differences to a common direction, normalize vertical lines and count points sharing that direction from each anchor.",
+      "applications": [
+        149
+      ]
+    }
+  ],
+  "before": {
+    "149": [
+      "ranked-normalize-direction"
+    ]
+  },
+  "introduce": {
+    "1266": [
+      "concept-axis"
+    ]
+  }
+}

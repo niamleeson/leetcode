@@ -1,0 +1,61 @@
+{
+  "descriptionMarkdown": "Both client and driver records exist. Given their ban flags and a trip status of completed, cancelled_by_client or cancelled_by_driver, return [eligible trips, eligible cancellations] for this row.\n\n**Examples**\n\n~~~text\nclientBanned = false\ndriverBanned = true\nstatus = \"cancelled_by_client\"\nOutput = [0, 0]\n~~~\n\n~~~text\nclientBanned = false\ndriverBanned = false\nstatus = \"cancelled_by_driver\"\nOutput = [1, 1]\n~~~",
+  "cases": [
+    {
+      "args": [
+        false,
+        true,
+        "cancelled_by_client"
+      ],
+      "want": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        false,
+        false,
+        "cancelled_by_driver"
+      ],
+      "want": [
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        false,
+        false,
+        "completed"
+      ],
+      "want": [
+        1,
+        0
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Decide what one trip contributes to the daily rate",
+      "intuition": "The same eligibility rule applies to numerator and denominator. A cancelled trip with a banned participant counts in neither.",
+      "approach": "If either participant is banned, contribute zero to both totals\nOtherwise count one eligible trip\nCount one cancellation only when this eligible trip was cancelled",
+      "hints": [
+        "When should the trip be discarded before reading its status?"
+      ],
+      "code": "function solve(clientBanned, driverBanned, status) {\n    if (clientBanned || driverBanned) return [0, 0];\n    return [1, status === 'completed' ? 0 : 1];\n}",
+      "pythonCode": "def solve(clientBanned, driverBanned, status):\n    if clientBanned or driverBanned:\n        return [0, 0]\n    return [1, int(status != 'completed')]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION decide what one trip contributes to the daily rate\n    If either participant is banned, contribute zero to both totals\n    Otherwise count one eligible trip\n    Count one cancellation only when this eligible trip was cancelled",
+        "python": "FUNCTION decide what one trip contributes to the daily rate\n    If either participant is banned, contribute zero to both totals\n    Otherwise count one eligible trip\n    Count one cancellation only when this eligible trip was cancelled"
+      },
+      "walkthrough": "The client is allowed, but the driver is banned. The row is ineligible, so its cancellation adds neither a trip nor a cancellation to that day's rate.",
+      "pythonWalkthrough": "The client is allowed, but the driver is banned. The row is ineligible, so its cancellation adds neither a trip nor a cancellation to that day's rate.",
+      "explanation": "The same eligibility rule applies to numerator and denominator. A cancelled trip with a banned participant counts in neither. The client is allowed, but the driver is banned. The row is ineligible, so its cancellation adds neither a trip nor a cancellation to that day's rate.",
+      "example": "clientBanned = false\ndriverBanned = true\nstatus = \"cancelled_by_client\"\nOutput = [0, 0]",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {}
+    }
+  ]
+}

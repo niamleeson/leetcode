@@ -1,0 +1,1 @@
+{"2877":{"pseudocode":{"python":"FUNCTION build the student table\n    Use student ID and age as the two column names in that order\n    Treat each input pair as one row beneath those columns\n    Return the table, preserving the same column names when there are no rows"}}}

@@ -1,0 +1,214 @@
+{
+  "focus": "Give each traversal a precise contract: what arrives at a node, what returns to its parent and what gets recorded.",
+  "chapters": [
+    {
+      "title": "Read a node and visit its children",
+      "bridge": "Test one node, visit both children and change when the visit occurs. Extend the same traversal order to a list of children.",
+      "applications": [
+        2236,
+        965,
+        144,
+        94,
+        145,
+        589,
+        590
+      ]
+    },
+    {
+      "title": "Compare or transform two trees",
+      "bridge": "Align a pair of nodes before recursing. Check equality, reflect the pairing, merge values or allow the pairing to flip.",
+      "applications": [
+        100,
+        226,
+        101,
+        617,
+        1379,
+        572,
+        951
+      ]
+    },
+    {
+      "title": "Collect leaf values and root-to-leaf paths",
+      "bridge": "Recognize a leaf, carry a running sum or digit prefix, then save and restore a full path when returning from a child.",
+      "applications": [
+        404,
+        872,
+        104,
+        112,
+        257,
+        1022,
+        129,
+        113
+      ]
+    },
+    {
+      "title": "Track information from ancestors",
+      "bridge": "Carry the best or worst ancestor value down a branch. Use it to count a good node or measure a difference to an ancestor.",
+      "applications": [
+        1448,
+        1026
+      ]
+    },
+    {
+      "title": "Return one summary per subtree",
+      "bridge": "Return a height or boolean to the parent. Combine two heights for balance and diameter, or return sums and counts for tilt and averages.",
+      "applications": [
+        559,
+        2331,
+        110,
+        543,
+        563,
+        2265
+      ]
+    },
+    {
+      "title": "Prune completed subtrees",
+      "bridge": "Decide whether a leaf survives after processing its children. Return a replacement root or collect the roots of the resulting forest.",
+      "applications": [
+        814,
+        1325,
+        366,
+        1110
+      ]
+    },
+    {
+      "title": "Propagate a path or balance upward",
+      "bridge": "Distinguish the path that can extend to the parent from the path completed here. Carry excess coins, a subtree sum, or the ancestor of equally deep leaves.",
+      "applications": [
+        687,
+        1372,
+        979,
+        1339,
+        236,
+        865,
+        1123,
+        124
+      ]
+    },
+    {
+      "title": "Read a level at a time",
+      "bridge": "Save the current queue size. Record complete levels, find the first leaf and summarize one level before processing the next.",
+      "applications": [
+        102,
+        111,
+        107,
+        429,
+        637,
+        515,
+        1161
+      ]
+    },
+    {
+      "title": "Use the ends and positions of a level",
+      "bridge": "Read the first or last visible node, alternate the output direction, and retain parent or slot information to compare positions.",
+      "applications": [
+        513,
+        199,
+        1302,
+        103,
+        993,
+        958,
+        662,
+        222
+      ]
+    },
+    {
+      "title": "Link neighbors and record coordinates",
+      "bridge": "Pair adjacent nodes at one level, extend to missing children, insert a row, then use columns and tie-breaks to order visits.",
+      "applications": [
+        116,
+        117,
+        623,
+        314,
+        987
+      ]
+    },
+    {
+      "title": "Search an ordered tree",
+      "bridge": "Discard one side based on the key. Track a closest value, an ancestor separating two keys or the next larger ancestor.",
+      "applications": [
+        700,
+        938,
+        270,
+        235,
+        285,
+        671
+      ]
+    },
+    {
+      "title": "Use inorder traversal as a sorted stream",
+      "bridge": "Read neighboring values, count equal keys or select a rank. Pause the ordered stream, combine two streams and detect swapped values.",
+      "applications": [
+        530,
+        783,
+        501,
+        230,
+        653,
+        173,
+        1305,
+        98,
+        99
+      ]
+    },
+    {
+      "title": "Modify an ordered tree",
+      "bridge": "Preserve key bounds on insertion and deletion. Trim a range, validate the full ancestor bounds and accumulate greater keys in reverse order.",
+      "applications": [
+        701,
+        669,
+        450,
+        538,
+        1038
+      ]
+    },
+    {
+      "title": "Build or relink nodes in order",
+      "bridge": "Choose a midpoint for balance. Relink visited nodes into a chain or circular list, then construct a tree from ordered input with bounds.",
+      "applications": [
+        108,
+        1382,
+        897,
+        114,
+        426,
+        1008
+      ]
+    },
+    {
+      "title": "Reconstruct a tree from its description",
+      "bridge": "Connect one described edge, identify a root in a traversal and split the other traversal into child ranges. Enumerate different roots to build all shapes.",
+      "applications": [
+        2196,
+        654,
+        105,
+        106,
+        95
+      ]
+    },
+    {
+      "title": "Meet at an ancestor and follow a route",
+      "bridge": "Identify the first shared node using child results or parent links. Trace the path between two nodes or expand out to a given distance.",
+      "applications": [
+        1650,
+        2096,
+        863
+      ]
+    },
+    {
+      "title": "Encode and recognize a subtree",
+      "bridge": "Write delimiters for structure and missing children. Rebuild from a stream, exploit BST ordering or intern equal subtree descriptions.",
+      "applications": [
+        606,
+        297,
+        449,
+        652
+      ]
+    }
+  ],
+  "introduce": {
+    "124": [
+      "dp-193",
+      "dp-194",
+      "dp-195"
+    ]
+  }
+}

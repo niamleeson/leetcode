@@ -27,56 +27,76 @@ def read(path):
 
 def chapter_tracks(catalog, buckets, topic_names, titles):
     directory, files, applications = [], {}, {}
-    authored = {p.stem: read(p) for p in (INPUT / 'tracks').glob('*.json')}
-    local_lessons = {p.stem: read(p) for p in (DATA / 'most-solved/lessons').glob('*.json')}
+    specs = {p.stem: read(p) for p in (INPUT / 'tracks').glob('*.json')}
+    local = {p.stem: read(p) for p in (DATA / 'most-solved/lessons').glob('*.json')}
+    by_problem = {i: slug for slug, bucket in buckets.items() for i in bucket['units']}
     used_local = set()
-    assert authored.keys() <= buckets.keys()
+    assert specs.keys() == buckets.keys(), 'Every ranked topic needs a chapter plan'
     for slug in TOPICS:
-        if slug not in buckets:
+        if slug not in specs:
             continue
-        ids = set(buckets[slug]['units'])
-        item = dict(slug=slug, title=topic_names[slug], challenges=len(ids), chapters=0, lessons=0, focus='')
-        directory.append(item)
-        if slug not in authored:
-            continue
-        spec = authored[slug]
-        chapters, used, used_ids = [], set(), set()
+        spec, units = specs[slug], buckets[slug]['units']
+        chapters, taught, placed = [], set(), set()
         solutions = spec.get('courseSolutions', {})
-        assert {int(i) for i in solutions} <= ids
+        extras = spec.get('before', {})
+        assert all(int(i) in units for i in [*solutions, *extras, *spec.get('introduce', {})])
+        count = 0
         for group in spec['chapters']:
             steps = []
-            assert group['bridge'] and isinstance(group['steps'][0], str) and isinstance(group['steps'][-1], int)
-            for ref in group['steps']:
-                if isinstance(ref, int):
-                    assert ref in ids and ref not in used_ids, ref
-                    used_ids.add(ref)
-                    step = dict(slug=f'leetcode-{ref}', title=catalog[ref]['title'].strip(), number=f'#{ref}', problemId=ref)
-                    source = solutions.get(str(ref))
-                    if source:
-                        if source in local_lessons:
-                            used_local.add(source)
-                            doc = local_lessons[source]
-                        else:
-                            doc = read(DATA / 'pattern-practice/lessons' / (source + '.json'))
-                        assert doc['entryPoint'] and doc['solutions'][0]['pythonCode'], ref
-                        step['source'] = source
-                    applications[ref] = dict(topic=slug, chapter=len(chapters) + 1)
+
+            def add_lesson(ref, review_for=None):
+                nonlocal count
+                assert ref in titles or ref in local, (slug, ref)
+                assert (ref in taught) == bool(review_for), (slug, ref)
+                taught.add(ref)
+                count += 1
+                if ref in local:
+                    used_local.add(ref)
+                    title = local[ref]['solutions'][0]['title']
                 else:
-                    assert ref not in used, (slug, ref)
-                    used.add(ref)
-                    if ref in local_lessons:
-                        used_local.add(ref)
-                        title = local_lessons[ref]['solutions'][0]['title']
+                    title = titles[ref]
+                steps.append(dict(slug=f'revisit-{review_for}-{ref}' if review_for else ref,
+                                  title=title, number=str(count), source=ref))
+
+            for ref in group.get('applications', group.get('steps', [])):
+                if isinstance(ref, str):
+                    add_lesson(ref)
+                    continue
+                assert ref in units and ref not in placed, (slug, ref)
+                unit = units[ref]
+                step = dict(slug=f'leetcode-{ref}', title=catalog[ref]['title'].strip(), number=f'#{ref}', problemId=ref)
+                if 'applications' in group:
+                    warmups = list(dict.fromkeys([*spec.get('introduce', {}).get(str(ref), []), *unit['warmups'], *extras.get(str(ref), [])]))
+                    for source in warmups:
+                        if source not in taught:
+                            add_lesson(source)
+                    if not steps:
+                        # Open a new chapter with its most specific previously taught exercise.
+                        add_lesson(warmups[-1], review_for=ref)
+                    step['preparation'] = dict(question=unit['question'], answer=unit['answer'],
+                                               warmups=warmups, earlier=[dict(id=p, title=catalog[p]['title'].strip(), topic=by_problem[p])
+                                                                        for p in unit['earlier']])
+                assert not (set(unit['earlier']) & (units.keys() - placed)), (slug, ref, 'prerequisite out of order')
+                placed.add(ref)
+                source = solutions.get(str(ref))
+                if source:
+                    if source in local:
+                        used_local.add(source)
+                        doc = local[source]
                     else:
-                        title = titles[ref]
-                    step = dict(slug=ref, title=title, number=str(len(used)), source=ref)
+                        doc = read(DATA / 'pattern-practice/lessons' / (source + '.json'))
+                    assert doc['entryPoint'] and doc['solutions'][0]['pythonCode'], ref
+                    step['source'] = source
+                applications[ref] = dict(topic=slug, chapter=len(chapters) + 1)
                 steps.append(step)
+            assert group['bridge'] and steps[0].get('source') and not steps[0].get('problemId') and steps[-1].get('problemId')
             chapters.append(dict(title=group['title'], bridge=group['bridge'], steps=steps))
-        assert used_ids == ids, (slug, 'missing ranked problems', ids - used_ids)
-        item.update(chapters=len(chapters), lessons=len(used), focus=spec['focus'])
+        assert placed == units.keys(), (slug, 'missing ranked problems', units.keys() - placed)
+        directory.append(dict(slug=slug, title=topic_names[slug], challenges=len(placed),
+                              chapters=len(chapters), lessons=count, focus=spec['focus']))
         files[OUT / 'tracks' / (slug + '.json')] = dict(chapters=chapters)
-    assert used_local == local_lessons.keys(), 'Unreachable ranked lesson'
-    assert sum(t['challenges'] for t in directory) == 1000
+    assert used_local == local.keys(), ('Unreachable ranked lessons', local.keys() - used_local)
+    assert len(applications) == 1000
     files[OUT / 'directory.json'] = directory
     files[OUT / 'chapter-locations.json'] = applications
     return files

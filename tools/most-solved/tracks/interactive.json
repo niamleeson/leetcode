@@ -1,0 +1,19 @@
+{
+  "focus": "Interpret a single oracle answer before deciding which candidates a query can eliminate.",
+  "chapters": [
+    {
+      "title": "Use one comparison to discard half",
+      "bridge": "Ask about one guess, interpret the response from the hidden number's perspective and keep the surviving inclusive interval.",
+      "applications": [
+        374
+      ]
+    },
+    {
+      "title": "Eliminate and then verify a candidate",
+      "bridge": "Use a directed acquaintance query to rule out one of two people. Check both required directions for the last candidate.",
+      "applications": [
+        277
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "focus": "Choose coordinates, neighbors and traversal order before combining information from multiple cells.",
+  "chapters": [
+    {
+      "title": "Scan rows, columns and diagonals",
+      "bridge": "Sum one row, read a diagonal, compare neighboring diagonals and exchange row and column coordinates.",
+      "applications": [
+        1672,
+        1572,
+        766,
+        867,
+        1380
+      ]
+    },
+    {
+      "title": "Count features shared across axes",
+      "bridge": "Record row and column counts before classifying a cell. Compare whole lines, identify the start of a ship or check three independent Sudoku constraints.",
+      "applications": [
+        1582,
+        1267,
+        2125,
+        419,
+        2352,
+        36,
+        348
+      ]
+    },
+    {
+      "title": "Convert between flat and grid positions",
+      "bridge": "Turn a flat position into a row and column. Change the width or wrap the flat position before converting back.",
+      "applications": [
+        2022,
+        566,
+        1260
+      ]
+    },
+    {
+      "title": "Walk or rotate a grid in a chosen order",
+      "bridge": "Trace the next cell on a diagonal or perimeter, narrow the remaining boundaries, then move values during a turn.",
+      "applications": [
+        498,
+        54,
+        59,
+        48
+      ]
+    },
+    {
+      "title": "Preserve the previous generation",
+      "bridge": "Record which rows and columns must change, or keep old cell states while computing new ones. Combine a rotation with gravity only after tracing each transformation.",
+      "applications": [
+        73,
+        289,
+        1861,
+        799
+      ]
+    },
+    {
+      "title": "Visit one connected component",
+      "bridge": "List a cell's legal neighbors. Color a region, count its exposed sides, then count and measure entire components.",
+      "applications": [
+        733,
+        463,
+        200,
+        695
+      ]
+    },
+    {
+      "title": "Use a boundary to classify components",
+      "bridge": "Start from the outside or test whether a component reaches it. Reverse a flow to discover all cells that can reach each coast.",
+      "applications": [
+        1020,
+        1254,
+        130,
+        417
+      ]
+    },
+    {
+      "title": "Grow distance layers and connect components",
+      "bridge": "Measure distance from several starts at once. Label one island before growing a bridge, then combine distinct neighboring island labels.",
+      "applications": [
+        542,
+        934,
+        827
+      ]
+    },
+    {
+      "title": "Combine costs from earlier rows or cells",
+      "bridge": "Start with a one-step path choice, then accumulate the least path cost as predecessors change shape. Work backward when a future cost constrains the current state.",
+      "applications": [
+        64,
+        120,
+        931,
+        174
+      ]
+    },
+    {
+      "title": "Count rectangles and squares",
+      "bridge": "Use a padded prefix table to cancel areas. For an all-ones square, use its three neighbors to find the largest square ending at each cell.",
+      "applications": [
+        304,
+        221,
+        1277
+      ]
+    },
+    {
+      "title": "Cache dependent paths and paired positions",
+      "bridge": "Memoize the best path from one cell with increasing moves. Track two column positions together when two travelers collect rewards.",
+      "applications": [
+        329,
+        1463
+      ]
+    }
+  ],
+  "before": {
+    "48": [
+      "ranked-turn-coordinate"
+    ],
+    "174": [
+      "ranked-dungeon-entry"
+    ],
+    "827": [
+      "ranked-join-islands"
+    ]
+  },
+  "introduce": {
+    "1672": [
+      "applied-read-a-cell"
+    ]
+  }
+}
