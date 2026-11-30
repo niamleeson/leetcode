@@ -113,6 +113,7 @@ def build():
         return evidence
 
     md_topics = {}
+    lesson_outline = {}
     for topic in topics:
         slug = topic['slug']
         require(SLUG.fullmatch(slug), slug)
@@ -163,17 +164,24 @@ def build():
                       problems={i: q[0] for i, q in sorted(members.items())},
                       official=sorted([[names[tag], n] for tag, n in official.items()], key=lambda pair: (-pair[1], pair[0])))
         outputs[OUT / 'topics' / f'{slug}.json'] = compact(detail)
+        lesson_outline[slug] = dict(slug=slug, title=topic['title'], patterns=[
+            dict(slug=p['slug'], title=p['title'], lessons=p['lessons']) for p in ranked
+        ])
         directory.append(dict(slug=slug, title=topic['title'], count=len(members), patterns=len(ranked)))
         lines = [f"## {topic['title']}", '', f"{len(members):,} problems in this topic. {len(classified):,} match at least one teaching pattern.", '']
         for p in ranked:
-            lines += [f"### {p['title']} ({len(p['matches']):,})", '']
+            warmups = sum('problemId' not in lesson for lesson in p['lessons'])
+            problem_count = len({lesson['problemId'] for lesson in p['lessons'] if 'problemId' in lesson})
+            lines += [f"### {p['title']}", '', f"Warm-ups: {warmups} · LeetCode problems in the sequence: {problem_count} · Catalog matches: {len(p['matches']):,}", '']
             for j, l in enumerate(p['lessons'], 1):
-                lines.append(f"{j}. [{l['title']}]({BASE}/{slug}?pattern={p['slug']}&lesson={l['source']})")
+                label = f"#{l['problemId']} " if 'problemId' in l else ''
+                lines.append(f"{j}. [{label}{l['title']}]({BASE}/{slug}?pattern={p['slug']}&lesson={l['source']})")
             lines.append('')
         md_topics[slug] = '\n'.join(lines)
     require(set(reviewed) <= {t['slug'] for t in topics}, 'Unknown reviewed topic')
     require(new_lessons <= used, 'Unreachable lessons: ' + str(sorted(new_lessons - used)))
     directory.sort(key=lambda t: (-t['count'], t['title']))
+    outputs[OUT / 'lesson-list.json'] = compact([lesson_outline[t['slug']] for t in directory])
     result = dict(date=snapshot['fetchedAt'][:10], total=len(questions), tagged=official_count,
                   topics=directory, patterns=sum(t['patterns'] for t in directory), lessons=len(used),
                   newLessons=len(new_lessons), placements=all_placements, inTopics=len(all_members), matched=len(all_matched))
@@ -187,7 +195,8 @@ def build():
     intro = (f"# LeetCode patterns by topic\n\n{len(questions):,} distinct numbered problems in the "
              f"{result['date']} catalog snapshot. {result['patterns']} ranked pattern sequences, {len(used)} distinct practice problems. "
              f"{len(all_matched):,} catalog problems have evidence for at least one of these sequences.\n\n"
-             "Each count is the number of distinct problems in that topic whose official tags, saved approach text, "
+             "Numbered LeetCode problems appear at their place in each sequence. The warm-up count covers the remaining steps. "
+             "Each catalog-match count is the number of distinct problems in that topic whose official tags, saved approach text, "
              "catalog metadata, implementation, or individual review support that pattern. A problem can appear in several rows. "
              "Counts measure evidence in this snapshot. Alternative solutions may use additional patterns. "
              "Lessons within each row are listed in prerequisite order.\n\n")

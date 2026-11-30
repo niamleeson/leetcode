@@ -20,6 +20,48 @@ function sourceDoc(source) {
   throw Error('Unknown lesson ' + source);
 }
 
+async function verifyLessonList(page) {
+  await page.getByRole('link', { name: /View the complete pattern and lesson list/ }).click();
+  const toggle = page.getByRole('checkbox', { name: 'Show every warm-up' });
+  await toggle.waitFor();
+  assert.equal(await toggle.isChecked(), true);
+  const tables = page.getByRole('table');
+  assert.deepEqual(await tables.evaluateAll(nodes => nodes.map(t => document.getElementById(t.getAttribute('aria-labelledby')).textContent)), topics.map(t => t.title));
+  for (const expanded of [true, false]) {
+    if (!expanded) {
+      await toggle.click();
+      await page.waitForURL(url => url.hash.endsWith('/lesson-list?steps=problems'));
+      await page.waitForFunction(() => !document.querySelector('main input[type=checkbox]').checked);
+      await page.reload();
+      await toggle.waitFor();
+      assert.equal(await toggle.isChecked(), false);
+    }
+    const expected = topics.flatMap(t => t.patterns.map(p => {
+      const real = p.lessons.filter(l => l.problemId);
+      return {
+        title: p.title, pattern: new URL(home + '/' + t.slug + '?pattern=' + p.slug).hash,
+        warmups: String(p.lessons.length - real.length), real: String(new Set(real.map(l => l.problemId)).size),
+        lessons: p.lessons.flatMap((l, i) => expanded || l.problemId ? [[i + 1, new URL(route(t.slug, p.slug, l.source)).hash,
+          (l.problemId ? '#' + l.problemId + ' ' : '') + l.title]] : []),
+      };
+    }));
+    const actual = await page.locator('main tbody tr').evaluateAll(rows => rows.map(row => {
+      const first = row.cells[0].querySelector('a');
+      return {
+        title: first.textContent, pattern: first.hash,
+        warmups: row.cells[1].textContent, real: row.cells[2].textContent,
+        lessons: [...row.querySelectorAll('li a')].map(a => [a.parentElement.value, a.hash, a.textContent]),
+      };
+    }));
+    assert.deepEqual(actual, expected);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  const lastTopic = topics[topics.length - 1];
+  await page.getByRole('combobox', { name: 'Jump to topic' }).selectOption('list-' + lastTopic.slug);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'list-' + lastTopic.slug);
+  await page.getByRole('link', { name: '← Algo Practice', exact: true }).click();
+}
+
 async function verifyIndex(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
   await page.goto(base + '#/algo-practice');
@@ -30,6 +72,7 @@ async function verifyIndex(browser, width) {
   const directory = page.getByRole('list', { name: 'Pattern topics' });
   await directory.waitFor();
   assert.equal(await directory.getByRole('link').count(), topics.length);
+  await verifyLessonList(page);
   assert.equal(await page.getByText(/LeetCode problems · \d+ patterns · \d+ distinct practice lessons/).count(), 0);
   await page.getByRole('button', { name: 'Open menu' }).click();
   const menu = page.getByRole('navigation', { name: 'Main navigation' });

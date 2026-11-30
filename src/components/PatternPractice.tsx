@@ -96,6 +96,7 @@ export default function PatternPractice() {
   }
   return <div className="mx-auto max-w-3xl space-y-5">
     <h1 className="text-2xl font-bold">Algo Practice</h1>
+    <Link className={link + ' inline-block'} to={patternHome + '/lesson-list'}>View the complete pattern and lesson list →</Link>
     <ul className="grid gap-3 sm:grid-cols-2" aria-label="Pattern topics">{overview.topics.map(t => <li key={t.slug}>
       <Link className={panel + ' block h-full p-4 hover:border-blue-500'} to={patternUrl(t.slug)}>
         <h2 className="font-semibold">{t.title}</h2><span className={muted}>{fmt(t.count)} catalog problems · {t.patterns} patterns</span>
