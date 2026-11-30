@@ -2,6 +2,9 @@ import { lazy, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { loadPatternTopic, patternHome, patternOverview as overview, patternUrl, type PatternTopic, type RankedPattern } from '../data/pattern-practice';
 
+import counts from '../data/most-solved/generated/pattern-counts.json';
+const targetCounts: Record<string, number> = counts;
+
 const AlgoPracticeLesson = lazy(() => import('./AlgoPracticeLesson'));
 const link = 'text-sm text-blue-400 hover:underline light:text-blue-700';
 const muted = 'text-sm text-gray-400 light:text-gray-600';
@@ -62,6 +65,7 @@ function Topic({ data }: { data: PatternTopic }) {
           <h2 className="font-semibold"><span className="mr-2 text-gray-500">#{rank}</span>{p.title}</h2>
           <span className={muted}>{fmt(count)} of {fmt(data.count)} · {Number((count * 100 / data.count).toFixed(1))}%</span>
         </div>
+        {targetCounts[data.slug + '/' + p.slug] > 0 && <Link className={link} to={patternHome + '/top-1000?pattern=' + data.slug + '/' + p.slug}>{targetCounts[data.slug + '/' + p.slug]} Top 1,000 problems using this concept →</Link>}
         {p.introduction && <p className={muted}>{p.introduction}</p>}
         <ol aria-label={p.title + ' lessons in learning order'} className="list-decimal space-y-1 pl-6 text-gray-500">{p.lessons.map(l =>
           <li key={l.source}><Link className={link + ' inline-block py-1'} to={patternUrl(data.slug, p.slug, l.source)}>{l.problemId && <span className="mr-1 text-gray-500">#{l.problemId}</span>}{l.title}</Link></li>)}</ol>
@@ -96,6 +100,10 @@ export default function PatternPractice() {
   }
   return <div className="mx-auto max-w-3xl space-y-5">
     <h1 className="text-2xl font-bold">Algo Practice</h1>
+    <Link className={panel + ' block space-y-1 p-4 hover:border-blue-500'} to={patternHome + '/top-1000'}>
+      <h2 className="font-semibold">Top 1,000 LeetCode study path →</h2>
+      <p className={muted}>Practice the concepts first, then solve each ranked problem.</p>
+    </Link>
     <Link className={link + ' inline-block'} to={patternHome + '/lesson-list'}>View the complete pattern and lesson list →</Link>
     <ul className="grid gap-3 sm:grid-cols-2" aria-label="Pattern topics">{overview.topics.map(t => <li key={t.slug}>
       <Link className={panel + ' block h-full p-4 hover:border-blue-500'} to={patternUrl(t.slug)}>

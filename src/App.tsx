@@ -10,6 +10,7 @@ const ENABLE_ASK_CLAUDE = false;
 const HackerRankReact = lazy(() => import('./components/HackerRankReact'));
 const TopicView = lazy(() => import('./components/TopicView'));
 const AllProblems = lazy(() => import('./components/AllProblems'));
+const MostSolvedPractice = lazy(() => import('./components/MostSolvedPractice'));
 const PatternPractice = lazy(() => import('./components/PatternPractice'));
 const PatternLessonList = lazy(() => import('./components/PatternLessonList'));
 const NeetCodeAlgoPractice = lazy(() => import('./components/NeetCodeAlgoPractice'));
@@ -122,6 +123,7 @@ export default function App() {
             />
           } />
           <Route path="/algo-practice" element={<PatternPractice />} />
+          <Route path="/algo-practice/top-1000/:target?/:source?" element={<MostSolvedPractice />} />
           <Route path="/algo-practice/lesson-list" element={<PatternLessonList />} />
           <Route path="/algo-practice/topic/:topic" element={<PatternPractice />} />
           <Route path="/neetcode-algo-practice/:topic?/:slug?" element={<NeetCodeAlgoPractice />} />

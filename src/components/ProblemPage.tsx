@@ -18,6 +18,7 @@ import ExecutionWalkthrough, { hasExecutionWalkthrough } from './walkthroughs/Ex
 import { courseHome, loadTrack, locateStep, tracks, type Track } from '../data/algo-practice';
 
 const CatalogProblemContent = lazy(() => import('./CatalogProblemContent'));
+const MostSolvedProblemNav = lazy(() => import('./MostSolvedProblemNav'));
 const DailyProblemContent = lazy(() => import('./DailyProblemContent'));
 
 interface ProblemPageProps {
@@ -39,6 +40,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
   const [language, setLanguage] = useProgrammingLanguage();
 
   const problemId = Number(id);
+  const mostSolved = searchParams.get('course') === 'top-1000';
   const topic = searchParams.get('algo');
   const track = tracks.find(t => t.slug === topic);
   const [context, setContext] = useState<{ slug: string; course: Track }>();
@@ -49,7 +51,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
       .catch(() => { if (active) setContext(undefined); });
     return () => { active = false; };
   }, [track]);
-  useEffect(() => { if (topic) window.scrollTo(0, 0); }, [topic, problemId]);
+  useEffect(() => { if (topic || mostSolved) window.scrollTo(0, 0); }, [topic, mostSolved, problemId]);
   const position = context && context.slug === topic ? locateStep(context.course, topic, problemId) : undefined;
   const dailyQuestion = findDailyQuestion(problemId, searchParams.get('daily'));
   const { solution, error, retry } = useProblemSolution(dailyQuestion ? undefined : problemId);
@@ -59,15 +61,16 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
   const progress = getProgress(problem.id);
   const codeLanguage = language === 'javascript' && solution?.jsCode ? 'javascript' : 'python';
   const code = codeLanguage === 'javascript' ? solution?.jsCode : solution?.code;
-  const showTrace = !!track && hasExecutionWalkthrough(problem.id, undefined, codeLanguage);
+  const showTrace = (!!track || mostSolved) && hasExecutionWalkthrough(problem.id, undefined, codeLanguage);
   const prose = solutionProse(solution, codeLanguage);
 
   return (
     <div className={`space-y-6 ${dailyQuestion?.compareSolutions ? '' : 'max-w-3xl'}`}>
       {track && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={position?.backUrl ?? courseHome + '/' + track.slug}>← {track.title}</Link>}
+      {mostSolved && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={'/algo-practice/top-1000/' + problemId}>← Lessons for #{problemId}</Link>}
       {/* Back + Header */}
       <div className="flex items-start gap-3">
-        {!track && <button
+        {!track && !mostSolved && <button
           aria-label="Go back"
           onClick={() => window.history.back()}
           className="text-gray-400 light:text-gray-600 hover:text-white light:hover:text-gray-900 transition-colors mt-1"
@@ -159,6 +162,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
           </button>
         )}
       </div>
+      {mostSolved && <Suspense fallback={null}><MostSolvedProblemNav id={problemId}/></Suspense>}
       {position && <PracticeNavigation {...position} />}
     </div>
   );
