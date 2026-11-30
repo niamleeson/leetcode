@@ -1,0 +1,13 @@
+12.1+13.1+14.1+15.1+16.1+17.2|Editors should see updates within 100 milliseconds and eventually converge on a durable document. Limiting each document to 100 concurrent editors makes a single ordering server per document practical.
+34.1-5+38.2-3|Creating a document stores its metadata and returns an ID. Editors open a WebSocket for that ID to send and receive editing operations.
+54.1-2+55.1+56.1-2+58.1-3|Sending an insert or delete saves bandwidth, yet positions still depend on context. An insertion before another editor’s intended deletion moves the target character.
+70.1-3|A text CRDT can assign a stable position ID between two existing IDs. Later insertions leave the neighbors’ identifiers intact.
+87.1-3+88.1-4+92.1-2|CRDT replicas can converge without a central ordering server, making them an option for peer-to-peer editing. Concurrent insertions may still interleave in ways neither editor intended.
+91.1-2+94.1-2+96.1-5|The central document service transforms edits, appends them to a log partitioned by document ID and acknowledges each edit only after storage succeeds.
+100.1-3+102.1-2|On connection, the server sends existing operations so a new editor can construct the document. Later successful edits are pushed to connected collaborators.
+103.1-2+104.1-3+105.1-3|Local edits appear immediately, before the server can order them. Clients therefore also transform incoming concurrent edits against operations already applied locally.
+119.1-2+120.1-4+122.1+123.1-2+124.1-2+126.1|Route collaborators by document ID. A contacted server consults the hash ring and redirects to the owner before upgrading to a WebSocket, keeping one document’s live sessions together.
+132.1+133.1+134.1+137.1+140.1|Changing the hash ring can require consulting old and new assignments. Clients need to reconnect after an owner fails, and operators need to watch for overloaded document servers.
+141.1-4+142.1-2+143.1-2|An ever-growing edit log consumes disk space, slows document reconstruction and increases memory required for active documents. Periodic compaction shortens that history.
+147.1-2+150.1+151.1+152.1+153.1+154.1|An external compactor writes a shortened operation log under a new document version ID and requests a pointer switch. A server already editing the document can defer the switch.
+158.1+159.1+160.1+161.1|After the last editor leaves, the owning server can compact in a lower-priority process, write a new version and switch the metadata pointer.

@@ -1,0 +1,19 @@
+9.1+10.1+11.1|Live comments target broadcast latency below 200 milliseconds at high concurrency. Availability takes priority over immediately consistent views across viewers.
+29.1+30.1-2+31.1-6|Posting a comment identifies the video in the URL. The server derives the author from the authenticated session or token.
+40.1-3+41.1-2+45.1|The comment service persists posts before distributing them. Simple, independent comment records fit DynamoDB without complex relationships or transactions.
+57.1+58.1-2+67.1|Fetching history and catching up on new comments use opposite directions. Scrolling backward requests older comments using the last comment as a cursor.
+80.2-3|Proxies can buffer SSE responses and delay live comments. Browser limits on concurrent connections per domain also matter when someone watches multiple streams.
+89.2-4|One listening port can host many simultaneous viewers because a TCP connection is identified by both endpoints’ addresses and ports.
+94.1-2+95.1-3|Dedicated messaging servers hold viewer connections. Each tracks the connections for every live video its viewers are watching.
+100.1-2+101.1-2|Hashing the video ID into a fixed number of pub/sub channels bounds channel count. Messaging servers subscribe to channels needed by their viewers.
+102.2|Round-robin routing can scatter each video’s viewers across many servers. Each server may then need almost every channel, erasing much of the benefit of partitioned subscriptions.
+107.2-3+109.1|Registration and heartbeats maintain the dispatcher’s map from videos to servers. Multiple dispatchers can consult shared coordination data while forwarding comments.
+112.2-5|Redis pub/sub accommodates frequently changing subscriptions. Persisted comment history lets a disconnected viewer recover messages that the live channel missed.
+115.2-4|At 5,000 comments per second, a display showing 20 comments gives each one about four milliseconds on screen. Delivering every comment would overwhelm the viewer.
+119.2|Sampling can favor comments from people the viewer follows, comments with reactions or verified accounts.
+122.2-4|For a mega-stream, periodically snapshot a ring buffer of recent comments and cache that snapshot at CDN edges.
+123.3-4|A client receiving periodic comment snapshots can release their new comments gradually, using event timestamps to preserve a sense of live pacing.
+125.1-2+126.1-3+128.1-2|A very busy stream can switch from SSE to CDN snapshots at the cost of roughly one or two seconds of latency. Separate switch-back thresholds prevent repeated mode changes near the cutoff.
+127.2-3|The client can immediately insert the author’s comment into their local feed while other viewers wait for the next CDN snapshot.
+134.1-4|A reconnecting browser sends the last SSE event ID. The server uses that comment ID to replay missed comments before resuming the live stream.
+137.1-3+138.1-2|A shared recent-comment cache allows replay even after reconnecting to a different server. Bounding replay time avoids flooding a returning viewer after a long absence.

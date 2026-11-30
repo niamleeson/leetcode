@@ -1,0 +1,19 @@
+2.1-5+3.1-5+5.1-4+6.1-4|Passing a large file through the application server consumes bandwidth on both legs. Keeping metadata in the application and sending the bytes directly to object storage removes that transfer from the API path.
+14.1-4+15.1-3+17.1-3|The application signs the method, object path and expiry locally. The storage service later validates the signature when the client presents the URL.
+18.1-2+21.1-2|Possession of a signed upload URL grants its scoped access. Including size or type restrictions in the signed conditions lets storage reject transfers outside the intended limits.
+26.1-3+28.1+29.1-2|For direct access the storage service verifies the signed URL. For private CDN delivery the edge validates a CDN-signed URL or cookie before serving cached content.
+34.1-5+36.1-3+38.1-2|Completed multipart transfers expose progress part by part. After finalization the parts become one ordinary downloadable object.
+44.1-4+45.1+47.1|Trusting a client’s completion message can mark an upload ready before the file exists. Storage-side confirmation ties availability to an actual object.
+46.1+48.1|A client can crash after uploading or lose its completion callback. The bytes then exist even though the metadata still shows an unfinished transfer.
+49.1-4+51.1-4|Storage creation events let a worker update the matching metadata row. Events can also be missed, so the design needs a way to find objects and records that disagree.
+56.1-4+57.1-3|Object creation can start transcoding, thumbnail generation or metadata extraction after the transfer. These jobs can run without holding the upload request open.
+59.1-3|A media message can carry a reference while object storage serves the file itself. Recipients receive time-limited download links for the media.
+61.1-4+62.1-4+63.1-4|Direct uploads add little for small payloads and can bypass required inspection. Proxying the bytes makes sense when validation must happen before storage accepts them.
+68.1-4|Persisting the multipart upload identifier lets a client resume the same session after an application restart.
+70.1-3+71.1-2|Place newly uploaded files in quarantine. Verification and scanning must finish before the application marks them available to download.
+76.1-5|Creating a pending metadata row when issuing the upload URL records the intended storage key before any file arrives.
+80.1-4|When metadata must accompany the file, a signed upload can require specific metadata headers. A client that omits them cannot complete that upload.
+83.1-4+85.1-4|HTTP range requests let a client keep completed byte ranges and fetch only missing ones after a download breaks. The signed URL and CDN must permit the required headers.
+86.1-4|Parallel range downloads can help when throughput is limited per connection. They add reassembly work and offer little when the user’s total bandwidth is the bottleneck.
+12.1+90.2|The temporary upload credential has a different name across cloud providers. S3 uses a presigned URL, Google Cloud Storage uses a signed URL, and Azure can use a shared access signature.
+49.1+90.4|The storage-event pipeline has equivalents across clouds. S3 can notify Lambda, SQS or SNS, Google Cloud Storage can publish to Pub/Sub, and Azure Blob Storage can publish through Event Grid.

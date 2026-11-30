@@ -1,0 +1,9 @@
+36.1|Availability and checkout both take the customer's location. Checkout must confirm that the inventory is close enough to deliver to that address.
+38.1-5+41.1-3+54.1+55.1|Availability is a two-stage query. Find distribution centers that can deliver within an hour, then sum the requested inventory across those centers.
+60.1-2+63.1-3|With separate order and inventory databases, a crash after creating an order can leave its stock available to another buyer. The service needs to detect and reverse such failures.
+72.1-7+74.1-3|The leader handles a multi-item order in one transaction. If even one requested item is unavailable, the entire order fails so the customer does not receive an incomplete bundle.
+77.1-2|Both availability and checkout call the same nearby-centers service, so both paths can look up which centers can deliver to the customer.
+78.1+81.1-2|A center across a river can be close in straight-line distance yet too far by road. Traffic and road conditions matter to the one-hour delivery promise.
+89.1-3+90.1|At ten million daily orders, ten pages per shopper and a five percent purchase rate, the estimate is around 20,000 availability queries per second.
+96.1-3|Partitioning inventory by geographic region keeps a customer's nearby distribution centers together, so a search usually touches only one or two partitions.
+99.1-2|Read replicas must be sized for traffic, and regional partitions must be balanced to avoid uneven load.

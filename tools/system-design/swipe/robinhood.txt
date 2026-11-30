@@ -1,0 +1,13 @@
+4.1-2+5.1-2+8.1+9.1-2|A market order requests immediate execution at the market price. A limit order specifies a price constraint. Order submission and cancellation are synchronous exchange operations, while fills arrive on a separate trade feed.
+20.1+22.1+23.1-2|A brokerage needs current order status and fast price and order updates while keeping the number of external exchange clients small.
+50.1-3|Account and order endpoints use the authenticated session or token to identify the user whose orders are being accessed.
+54.1-4+58.1+59.1-2|A symbol price processor can listen to the exchange once and update an internal cache. Clients watching the same stock then share the cost of obtaining its latest price.
+64.1-4+65.3-4|A client subscribes to selected symbols over a long-lived price stream. Reconnection and routing the right symbols to the right connection become part of the design.
+70.2-3|If every client trades directly with the exchange, the client also inherits order-status tracking and would need to query the exchange or process its trade feed.
+78.1-3+80.1-3+81.1|Dispatching directly from the order service through the outbound gateway removes queue waiting time. The service must now manage concurrent requests and exchange responses itself.
+85.1-3+86.1|An order records local details and the exchange’s order identifier. A trade processor listens for later executions and updates the stored order as fills arrive.
+96.1-2+97.1-3+98.1-3+99.1-2|A symbol server tracks its own viewers by stock, subscribes to the corresponding Redis channels and forwards price changes only to interested connections. It can unsubscribe when its last viewer leaves.
+102.3+103.1-2|Mapping an external order ID to the internal order ID and user ID lets a trade processor locate the right user shard without scanning every order.
+108.1-3+109.1-2+110.1+111.1|Persist a pending order before submitting it to the exchange. After acknowledgment, store the external ID mapping and update local status before replying.
+113.1+114.1+115.1-2|A failed initial write stops the order. A submission failure can be recorded locally, while an uncertain post-submission write needs reconciliation against the exchange using the client order ID.
+117.1-2+118.1+119.1|Persist a pending-cancel state before calling the exchange. Record cancellation after the exchange confirms so interrupted requests can be reconciled.

@@ -1,0 +1,15 @@
+53.1+54.1+55.1+56.1|The gateway routes optional search filters to the Business Service. The service queries matching listings and returns them through the gateway.
+63.1+67.1|The same service can serve search and business details because both read business records. A detail request also retrieves the business's reviews.
+79.1-3|At about a terabyte of reviews, the design can keep businesses and reviews in one database and fetch related records without joining across services.
+100.1-2+103.1-3|Saving a review and changing the business's running average introduces a race when two reviewers read the same old count.
+113.2-4|The review count can act as an optimistic-lock version. A write succeeds only if the count still matches the one the writer read.
+115.2-3+116.2-3|At an estimated 1,000 reads per write, review submissions average about one per second. A separate queue and consumer to maintain ratings would add complexity for a small write workload.
+136.1-2+138.1-2|A conventional B-tree orders latitude and longitude as separate values. A geographic rectangle needs ranges on both, and the index does not capture spatial proximity.
+141.1+142.1+143.1|Yelp's filters have different index needs. Location needs a spatial index, business names need an inverted text index, and categories can use a B-tree.
+151.1-2+152.1-2|Change data capture keeps the search index in sync by streaming primary database changes to a consumer that updates Elasticsearch.
+160.1+161.1|The estimated data fits in PostgreSQL. A separate search engine can still be attractive at very large scale for full-text queries.
+163.3|A quadtree fits an uneven geographic distribution because businesses cluster in cities and their locations change infrequently.
+164.1-4+165.1-4|Use geography to narrow the candidate set first. Check exact distances with the Haversine formula, then apply the other filters to the smaller set.
+169.1-3+170.1-3|A fixed-radius circle does not describe an irregular neighborhood. A polygon represents its boundary as a sequence of coordinates.
+174.1-3+176.1+178.1|An indexed locations table maps each city or neighborhood name to a polygon for geographic queries.
+187.1+188.1|Precomputed area names can be stored on each business document. An inverted index on those names turns neighborhood searches into keyword lookups.

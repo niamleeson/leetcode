@@ -1,0 +1,15 @@
+54.1+56.1+57.1-2|Starting a run or ride creates an activity. Pause, resume and completion update that same activity's state.
+65.2+72.1|The client collects GPS samples at regular intervals. The service records each coordinate and the time it was measured so it can reconstruct the route.
+77.1+81.1-2|A completed-activity list can return summaries filtered to the athlete or their friends. Selecting an activity triggers a separate request for its full details.
+100.1+108.1|Buffer timestamped GPS samples on the phone and periodically save them to local storage. With ten-second saves, a sudden shutdown risks about ten seconds of unsaved samples.
+105.1-2+107.1|Once online, upload the accumulated activity, using chunks for a very long route. Clear the local buffer only after the server confirms the data was saved.
+106.1-2+108.2|Background sync can upload samples whenever connectivity returns. GPS sampling and local persistence frequency also affect battery life.
+117.1-4+118.1|A 30-minute route sampled every three seconds produces about 600 points, roughly 15 KB. At the article's scale, route samples dominate annual storage.
+122.1+123.1+124.1|Recent activities stay in fast storage, less recent ones can move to a cheaper tier, and activities over a year old can be archived.
+129.1-2|The Activity Service can scale horizontally when CPU, memory or networking becomes limiting. Its modest read and write throughput gives little reason to split it into independent services.
+133.1-2|Live sharing makes the athlete's device send updates every two to five seconds, even though it still computes the athlete's own display locally.
+137.1-2+138.1-2|Friends can poll for a live route because GPS samples arrive at predictable intervals and a slight display delay is acceptable.
+141.1-7|Delaying a friend's view by one or two GPS updates lets the client animate smoothly between known positions instead of jumping when the next sample arrives.
+156.1+157.1+158.1|A country leaderboard can use its own sorted set. A finished activity updates both that country's rankings and the global ranking.
+163.1+164.1+166.1+167.1+168.1+169.1|For a date-range leaderboard, select activity IDs by timestamp, retrieve each athlete and distance, sum distances per athlete and rank the totals.
+172.2+173.4|Frequently requested rankings can be cached in Redis with a short TTL. Computing rarer rankings on demand limits memory use.

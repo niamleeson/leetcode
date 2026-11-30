@@ -1,0 +1,17 @@
+8.1-4+9.1-3+15.1-5|Accept a slow operation as a job and immediately return its ID. The client can show that work was accepted while a worker produces the result.
+20.1-2+21.1-3|A failing video job can be retried independently of the API. Workers can also use GPU, memory or compute capacity chosen for the type of work they perform.
+23.1-2+24.1-2|Job acceptance and completion are separate states. Persisting them gives the client a way to check progress while background work is unfinished.
+31.1-4+33.1-4|A job queue needs to survive failures and let workers claim work concurrently. Managed queues reduce operational work, while payload limits encourage sending a job ID instead of a large input.
+34.1-4|RabbitMQ’s routing options suit jobs that need more complex delivery rules. Running it also means maintaining the cluster, upgrades and disk capacity.
+38.1-5+40.1-6+41.1-4|A fixed worker pool is straightforward to operate at steady load. Serverless functions suit jobs within their runtime limits, while containers allow a fleet of longer-lived workers to be scaled independently.
+43.1+44.1+45.1|On submission, create a pending record, put its ID on the queue and return that ID to the client. The durable record holds the job details.
+46.1+47.1+48.1+49.1+50.1|A worker loads the record, marks it processing and performs the job. It stores file results in object storage, records metadata in the database and exposes a final completed or failed state.
+52.1-4|A queue outage can leave accepted jobs pending in the database. Worker failures and database failures need separate recovery paths because each component can fail independently.
+66.1-2+67.1-2|A video upload can fan out into several transcoding jobs. A photo upload can create resizing and metadata-extraction tasks that also run outside the original request.
+74.1-3+76.1-6|A queue needs a way to recognize an abandoned claim. Visibility timeouts or worker heartbeats allow another worker to resume processing after the original one disappears.
+78.1-3+80.1-4|Monitor the dead-letter queue as well as moving repeatedly failing jobs there. A growing queue of such jobs can reveal an application bug.
+84.1-6+86.1-3|Deduplicating job submissions protects the API. A worker also needs repeat-safe effects, such as checking whether an email was already sent before a retried job sends it again.
+89.1-5+91.1-6|A growing backlog signals that accepted jobs are arriving faster than workers finish them. Scaling on queue depth can add workers before CPU alarms reveal the delay.
+93.1-4+94.1-5|Separate quick tasks from long exports to avoid head-of-line blocking. Different queues can have different worker counts and machine sizes.
+100.1-2+101.1|A chained job can carry the workflow ID, completed steps and references to intermediate data so the next worker can resume with the right context.
+102.1-3|For dependencies that branch or run in parallel, a workflow orchestrator can track each step, retry failures and show where execution stopped.

@@ -1,0 +1,23 @@
+4.1+5.1+6.1|A real-time update has two routing problems. The backend must first reach the server holding the client’s connection, and that server must deliver the update to the device.
+14.1-3+15.1-3|TCP supplies an ordered, reliable byte stream. UDP sends independent datagrams, so an application using it has to decide how to handle missing or out-of-order data.
+20.1+22.1+23.1+24.1|A new HTTP connection can pay for DNS resolution and the TCP handshake before the application sends its first request.
+41.1-3+44.1+46.1+48.1-3|A layer-4 load balancer routes by IP and port. Once a TCP connection is assigned, traffic for that connection continues to the same backend.
+49.1-2+52.1+53.1+54.1|A layer-7 load balancer can terminate the client connection and choose a backend by URL, headers or cookies. Inspecting the request costs CPU but enables content-based routing.
+75.1+76.1-2+78.1-5|Polling fits occasional updates with a tolerable delay. Keeping the HTTP connection alive longer than the polling interval avoids repeatedly setting up TCP.
+82.1+83.1+85.1+91.1|A long poll ends when an update arrives or a timeout expires. A second update that arrives before the client opens its next poll incurs an additional wait.
+122.1-2+127.1-3|A buffering proxy can make an SSE stream appear stuck. The origin may be sending events while the intermediary waits for the response to finish.
+130.1-4|An SSE client can reconnect with its last event ID. A server that can replay subsequent events can fill the gap before resuming live delivery.
+134.1-3+137.1+138.1|A WebSocket keeps a channel open so either endpoint can send messages as they occur. Frequent traffic in both directions benefits from avoiding separate HTTP requests.
+142.1-4+143.1-3|Existing WebSockets stay attached to their assigned hosts. Draining a host during deployment requires a reconnect path that can handle missed updates.
+161.1-2+163.1-2+164.1|WebRTC peers can discover reachable addresses using STUN. When a direct path cannot be established, TURN relays the traffic through a server.
+169.1+170.1+172.1|WebRTC peers first use signaling to discover one another and exchange connection information. Once connected, the peers can exchange media or application data.
+203.1-4+205.1-2|A pull-based chat backend can read messages newer than the client’s cursor from storage. The next poll determines when a stored message gets delivered.
+251.1+252.1+253.1+254.1|Deterministic connection ownership depends on servers agreeing on a membership view. If an owner fails, connection-local state on that host is lost.
+255.1-4+256.1-3|Keeping a collaborative document on one owner avoids repeatedly loading the document, applying pending edits and synchronizing collaborators on several hosts.
+259.1-2+260.1+261.1+262.1|During a hash-ring change, record old and new owners, move clients gradually and send updates to both owners during the handoff. Publish the final assignments when migration finishes.
+269.1+270.1+273.1+274.1+275.1|With pub/sub, an endpoint subscribes on behalf of its connected client. A producer publishes once and the broker forwards the update to the subscribed endpoints.
+281.1+282.1+283.1|A broker adds a network hop and becomes a dependency for real-time delivery. Many subscriptions also create many connections between brokers and endpoint servers.
+287.1-3|Least-connections load balancing can distribute long-lived client connections across lightweight endpoint servers.
+291.1-3+302.1-4|High-fan-out live comments can be batched and distributed through an aggregation hierarchy, so one origin does not need to deliver an update separately to every viewer.
+304.1-2+305.1-2|Logical timestamps can carry ordering relationships between messages created on different servers when arrival order varies across clients.
+166.1-2+181.1+182.1+183.1+184.1|WebRTC still needs a signaling service to introduce peers and exchange connection information. NAT traversal adds setup latency even when the resulting media traffic goes directly between peers.

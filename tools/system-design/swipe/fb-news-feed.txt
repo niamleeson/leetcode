@@ -1,0 +1,12 @@
+42.3-4+43.1|A post-creation request can reach any stateless Post Service instance because the database stores the post. More instances can share the write workload behind the load balancer.
+47.1-4+48.1-4|Direct follow relationships fit a key-value table. A graph database becomes more useful for multi-hop queries, such as finding friends of friends.
+49.1+51.1-2+52.1-2|The follow table is partitioned by follower and sorted by followed user. Supplying both keys tests one relationship. Supplying just the partition key lists the accounts that user follows.
+61.1-2+65.1-4|The Feed Service has a read-heavy workload. To build a basic feed, it loads followed users, fetches their posts through the author index, and sorts by timestamp.
+85.1+87.2|Store a short reverse-chronological list of post IDs per viewer. If a reader scrolls past that list, fall back to querying the underlying follow and post tables.
+89.2-4|Two hundred 10-byte post IDs use about 2 KB per viewer, or about 4 TB of feed entries for two billion viewers.
+99.1-2|A new post enqueues the post and author IDs. A worker looks up that author's followers and prepends the new post to each follower's feed.
+102.1-3|Queue messages can represent very different amounts of work. Updating a million followers' feeds may require splitting a single fan-out task into smaller tasks.
+107.1|The Feed Service merges the viewer's precomputed list with recent posts from followed accounts whose posts were left out of fan-out.
+110.2-3+111.2-4|Most posts attract reads for only a few days, but a viral post can dominate traffic within hours. A table with enough aggregate capacity can still have an overloaded partition.
+113.2|Because posts rarely change, a post cache can use long expiration times and evict least-recently-used entries.
+120.1-2+121.1|Replicated post caches let a load balancer send requests for one viral post to different nodes. Each node may miss once while warming its own copy.

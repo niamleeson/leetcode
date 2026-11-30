@@ -1,0 +1,20 @@
+55.1+56.1+57.1|The event page needs a single event ID. The gateway forwards it to the Event Service, which retrieves the event, venue and performer together.
+64.1+65.1|The gateway authenticates and rate-limits the request before handing filters to the Search Service, which queries the events database.
+77.1+79.1+80.1+81.1|The booking service handles the selected tickets in one transaction. It checks availability, marks the tickets booked and creates the booking record.
+111.1-3|Computing availability from reservation status and expiry makes reads more complex. A compound index or materialized view can help the seat query.
+115.1-2+117.1-2|A Redis hold uses the ticket ID as its key and has a time limit. An abandoned checkout releases the seat automatically when the key expires.
+119.1-3|A single Redis set-if-absent with expiry admits one buyer per seat. When acquiring several seat locks sequentially, release earlier locks if any seat fails.
+119.4|If all seats for a group booking map to the same Redis node, a Lua script can acquire their locks atomically.
+120.2-4|A plain set of reserved seats leaves ghost holds after individual locks expire. A sorted set scored by expiry lets the seat map show only holds whose deadlines are still ahead.
+129.1+131.1|The service creates an in-progress booking for a held seat. If the buyer leaves checkout, the lock expires after ten minutes and the seat becomes available again.
+132.1-4|The browser tokenizes the card details. The backend uses the payment token and booking ID to initiate payment, and Stripe reports completion through a webhook.
+133.1-4|The payment webhook retrieves the booking ID and marks the ticket sold and the booking confirmed in one database transaction.
+133.5-6|Stripe can retry a webhook. Using the booking ID as an idempotency key and checking the current status prevents repeating the booking update.
+139.1+140.1-2+142.1|Event objects can be cached by ID. A miss reads the database and fills the cache, while an event change can trigger invalidation.
+147.1-2|The Event Service is stateless, so extra instances behind a load balancer can absorb spikes in event-page requests.
+156.1-2+157.1-4|During an exceptionally popular sale, live seat updates alone still leave shoppers watching seats disappear. A waiting queue limits how many shoppers enter seat selection at once.
+159.1-2+160.1-2|As shoppers leave the queue, they receive an admission notification. The Booking Service verifies admission in Redis before accepting a reservation.
+175.4+176.1-2|Search uses an inverted index to find records containing each word. Change data capture propagates event changes from SQL into Elasticsearch.
+182.1
+188.3|Elasticsearch's shard-level query cache can reuse filter results, while its request cache can reuse full search responses.
+189.3|Shared edge caches are appropriate for searches whose identical parameters return the same results for all users.

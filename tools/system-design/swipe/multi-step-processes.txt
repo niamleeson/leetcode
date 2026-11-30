@@ -1,0 +1,16 @@
+13.1-2+14.1-4+15.1-3|A payment callback can arrive after the original server has crashed or on a different host. Persisting order progress lets another worker identify the order and continue it.
+25.1-5+26.1-5|A long-running order cannot hold locks across a payment gateway and fulfillment. A saga commits each local step, tolerates the interval between steps and compensates completed work after a later failure.
+26.1-5|If shipping fails after payment and inventory reservation, compensating the order releases the stock and refunds the charge.
+34.1-3+36.1-3|In choreography, a durable event log records what happened and drives the next worker. Using a log for coordination does not require making it the system of record for all application state.
+37.1-5|An order-placed event triggers payment. The payment outcome determines whether inventory should be reserved, and a later failure can trigger a compensating action through another event.
+41.1-3+42.1|A worker commits its log position after processing. A replacement can repeat the last event after a failure, and useful consumer parallelism is limited by the number of partitions.
+43.1+44.1-2+46.1-5|A new subscriber can react to existing events independently. Inserting a step into an existing chain changes neighboring event contracts, and diagnosing a stalled order requires correlating its events.
+55.1-3+56.1-6|In durable execution, workflow code chooses the next step and must replay deterministically. Network calls and other external effects belong in activities.
+67.1+68.1-3+70.1-5|Workflow workers make decisions from recorded history. The engine queues an activity for an activity worker and records its result so replay can reuse it.
+76.1+77.1-2|Declarative state machines expose the order of steps in a diagram and persist progress for recovery. Complex business logic can require custom code outside the state-machine definition.
+94.1-2+95.1-2+96.1-2|A queue can handle one background action such as resizing an image. Durable orchestration adds engine round trips and history writes that pay off when several asynchronous steps must coordinate.
+103.1-3+105.1-2+106.1-2|Versioning keeps existing workflows on the original code and starts new ones on the new version. This is a poor fit when a change must take effect immediately for in-flight work.
+107.1+109.1-4|A deterministic migration patch lets older histories replay their original branch while executions reaching the patched point for the first time can take the new branch.
+113.1-5|Continue-as-New starts a fresh run with the current workflow state. Carrying that state forward bounds the amount of event history a worker must replay.
+115.1-2+117.1-4|A webhook can signal the engine with the workflow’s ID. The engine wakes the correct waiting execution even if the original worker no longer exists.
+118.1-3|An external action can succeed and lose its acknowledgment before the engine records completion. Retrying that activity can otherwise issue a second refund or send a duplicate email.

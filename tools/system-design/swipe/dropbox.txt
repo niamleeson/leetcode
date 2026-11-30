@@ -1,0 +1,25 @@
+41.1
+42.1-2|The file service identifies the current user from a validated session token or JWT and checks that user's access to the file. A client-supplied user ID can be forged.
+46.1+46.3+127.1|File metadata is loosely structured and commonly fetched by user. These access patterns suit DynamoDB while the actual file bytes live in blob storage.
+57.1+57.4|The client sends file bytes directly to blob storage. Storage notifies the backend after the upload so the backend can save metadata.
+95.1-2|Making the share table the source for a user's shared files removes the need to synchronize a second share list in file metadata.
+103.1+104.1+105.1|A sync agent watches local filesystem events, queues changed files and sends their contents and updated metadata through the upload API.
+106.1|If two devices edit the same file, the design resolves the conflict by keeping the most recent edit.
+112.1-3|Polling for files changed since the last sync is simple, but empty polls waste bandwidth and changes wait for the next poll.
+116.1-2+117.1-4|Live notifications deliver changes immediately to connected clients. Periodic polling picks up changes missed while a connection was down.
+128.3
+134.2+135.2+136.2|A single 50 GB request can exceed timeouts or request-size limits. If the connection drops, the entire upload has to restart.
+138.1|Splitting a large file into parts lets the client upload parts separately or in parallel.
+139.2+140.2-4|Recording per-chunk progress in file metadata supports both an upload progress indicator and recovery of interrupted uploads.
+152.1-3|The client reports each part's ETag for immediate progress feedback. The backend checks uploaded parts against S3 before marking the file complete.
+155.3+156.3|A content fingerprint identifies duplicate or unfinished uploads. A separate file ID distinguishes file records even when their contents match.
+160.2|A matching fingerprint with an uploading status lets a client resume by retrieving the existing chunk statuses.
+161.2+162.1|To start a multipart upload, the backend obtains an upload ID from S3 and signs a URL for each part. Each URL identifies the upload and part number.
+163.1+163.3|After all parts arrive, the backend sends their numbers and ETags to S3 for assembly. It marks the file uploaded only after S3 confirms completion.
+166.1-2|S3 emits a completion notification for the assembled object. To inspect parts while an upload is still in progress, the backend calls ListParts.
+168.6|HTTP range requests let clients download byte ranges in parallel or resume a failed download from the point it stopped.
+173.3+173.5+174.1|Text can benefit from compression, while already-compressed media may barely shrink. The client can decide based on file type, size and network conditions.
+176.1-3|Compressing before encryption saves more space because encrypted bytes are difficult to compress.
+178.1-3+179.1|HTTPS protects transfers, and S3 can encrypt the file while it is stored.
+180.1-2+182.4-5|The service checks the access list before issuing a signed download URL. Anyone who obtains the URL can use it until expiry, so a short lifetime limits exposure.
+184.1-2+186.1-3|CloudFront uses the registered public key to check the URL signature, expiration and restrictions before serving a private file.

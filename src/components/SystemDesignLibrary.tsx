@@ -135,8 +135,9 @@ function ArticleFrame({ article, passage, onReady }: { article: Article; passage
       window.scrollTo({ top: window.scrollY + frame.getBoundingClientRect().top + target.getBoundingClientRect().top - toolbarHeight - 20, behavior: 'instant' });
     };
     if (passage !== null) {
-      // The deck generator indexes these blocks in the original article's document order.
-      const target = content.querySelectorAll<HTMLElement>('.mdx-p, li, pre')[passage];
+      // Match the deck generator: tables follow the original passage IDs for stable saved links.
+      const blocks = content.querySelectorAll<HTMLElement>('.mdx-p, li, pre');
+      const target = blocks[passage] ?? content.querySelectorAll<HTMLTableElement>('table')[passage - blocks.length];
       if (target) {
         expandAncestors(target);
         target.dataset.studyPassage = String(passage);

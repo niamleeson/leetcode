@@ -1,0 +1,12 @@
+36.3+41.2-3|An in-memory hash table supports constant-time key lookups, updates and deletions while handling collisions and resizing internally.
+49.1+52.1-2+53.1|The cache calculates an expiry time when a value is written. Checking expiry only on reads leaves abandoned expired entries in memory, so a background cleanup can reclaim them.
+56.1-2|Cleanup can run on a timer or under memory pressure. More frequent checks free memory sooner but use more CPU.
+69.1+70.1-2+76.1+77.1+78.1|Move an accessed node to the front of the recency list. At capacity, take the tail entry out of both the list and the hash table.
+105.2+110.2|Asynchronous replicas can serve a stale value while updates propagate. A Redis client that needs replica acknowledgements can request them with WAIT.
+119.3-4+122.1-4|At 20,000 requests per second per node, five nodes cover 100,000 requests per second before headroom. The article's storage estimate needs about 50 nodes, so memory sets the larger requirement.
+129.1-3+132.1|Hash a key to a position on the ring and move clockwise to its owner. When the ring changes, only the affected ranges need new owners.
+151.1+156.1+157.1+158.1|Monitor read frequency to identify hot keys. Distribute suffixed copies across nodes, pick a random copy on reads and update every copy on writes.
+159.1+161.1|Four copies of a key receiving 100,000 reads per second reduce each copy's share to about 25,000 reads per second, while every write must update all four.
+165.1-2|Selective replication works best for read-heavy hot keys. The cache must detect when traffic heats up and remove extra copies when the key cools down.
+173.2+174.1|Splitting 10,000 counter writes per second across ten shards brings the per-shard rate to about 1,000. Reading the total requires aggregating all shards.
+178.1|Consistent hashing lets the client find the owner directly, avoiding a routing lookup on each cache operation.

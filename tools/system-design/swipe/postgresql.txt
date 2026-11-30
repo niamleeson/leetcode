@@ -1,0 +1,36 @@
+25.1-2+26.1+27.1+28.1|A B-tree index can serve equality lookups, range filters and sorting when the index's column order matches the query.
+31.1-2+32.1+33.1+34.1|Each extra index takes disk space and makes writes do more work. PostgreSQL may still choose a sequential scan when it estimates that scanning is cheaper.
+36.1-4+38.1-2+39.1+40.1|PostgreSQL's GIN indexes support full-text searches, including word stemming and relevance ranking, without requiring a separate search cluster.
+43.1-2+44.1+45.1+46.1+47.1+49.1-3|A dedicated search engine can become worthwhile when advanced ranking, facets, fuzzy matching or distributed search exceed the database's built-in search capabilities.
+50.1-3|JSONB with a GIN index supports searching flexible metadata whose attributes vary from row to row.
+52.1-4+55.1+56.1+57.1|PostGIS adds spatial types and operations, including finding nearby points and testing which polygons intersect or contain a location.
+65.1+66.1+67.1+68.1-2|A secondary-index lookup normally finds a row location and then fetches the row. A covering index stores the needed fields together to avoid that second access.
+79.1+85.1+87.1-3|A query slows down when its working set no longer fits in RAM and PostgreSQL has to fetch pages from disk. Memory and frequently used indexes matter when estimating capacity.
+92.1-2+94.1-3+96.1-3|A write changes cached pages and generates a write-ahead log record. The log flush makes the commit durable before a background writer flushes the dirty data pages.
+98.1-3+109.1+110.1+111.1|WAL disk speed, maintaining extra indexes and waiting for synchronous replicas can each limit write throughput.
+112.1+113.1-3|Transaction complexity and connection count affect capacity estimates. Touching more indexes or tables adds work, and each PostgreSQL connection uses resources.
+123.1-3|Faster storage helps when WAL flushes are the bottleneck. Increasing RAM can help by keeping more of the working set in memory.
+127.1-4+128.1+129.1+131.1-2|Noncritical writes such as activity logs can go through a queue and be batched by workers, moving work out of the user request at the cost of delayed visibility.
+133.1-3+135.1-4|PostgreSQL table partitioning keeps one logical table but divides it into physical partitions. Each partition has smaller indexes, and different sessions can write different partitions concurrently.
+137.1-2|Time-based partitioning enables storage tiering. Frequently read recent data can stay on fast disks while older partitions move to cheaper storage.
+139.1-4+140.1-3+141.1-2|Sharding divides data across database nodes. Choosing a shard key that appears in common queries can keep related reads and writes on one node.
+142.1-2+143.1-3|PostgreSQL sharding adds cross-shard queries, schema coordination and operational work. Splitting one table into local partitions does not supply that cross-node coordination.
+148.1-4|Asynchronous replication lets the primary acknowledge before a replica has received the change. Synchronous replication waits for a replica and increases write latency.
+150.1-3+151.1-4+152.1-3|Read replicas can handle profile and feed reads. A user who immediately reads from a lagging replica may see an older version of their just-updated data.
+153.1-3+155.1+156.1+157.1+158.1|High-availability failover requires detecting primary failure, promoting a replica and pointing applications at the new primary.
+171.1-2+178.1-2+180.1-2|Under Read Committed, a losing bid can still be inserted if the application ignores that its guarded update affected zero rows. A transaction alone does not enforce the bid rule.
+182.1-5+197.1-2|A row lock lets a bidder read and update an auction while competing transactions wait. It suits cases where the affected rows are known in advance.
+190.1-3+192.1-3|Read Committed takes a new snapshot for each statement. Repeatable Read keeps a consistent snapshot for the transaction.
+194.1-2+197.1-2|Serializable isolation enforces an outcome consistent with serial execution. It can protect rules involving multiple rows when locking the right individual rows is difficult.
+198.1-4|An optimistic update checks a version before changing a row. A stale writer detects the conflict and retries its operation.
+224.1-6+225.1+226.1+227.1|Accepting writes in multiple regions makes coordination harder. Global ACID transactions and eventual consistency lead to different database choices.
+228.1-4+229.1+230.1+231.1|A strictly key-value workload can favor an in-memory store, managed key-value service or write-oriented database, depending on its latency and throughput needs.
+249.1-3+251.1-2+252.1+255.1-3|Normalization keeps shared data in related tables. A frequently requested aggregate, such as a like count, can be denormalized to reduce read work.
+265.1-2+267.1-2+268.1-3|ACID consistency means a transaction preserves database constraints such as a nonnegative balance. Replica consistency describes agreement between copies.
+271.1-3+272.1-3|PostgreSQL treats Read Uncommitted as Read Committed. Uncommitted writes are hidden, but repeated queries in one Read Committed transaction can see newly committed changes.
+277.1-2|Relaxing synchronous commit can reduce commit latency while exposing recently acknowledged work to loss in a crash.
+244.1-4+247.1+249.1-3|A foreign key enforces that a post belongs to a valid user. A many-to-many relationship, such as users liking posts, can be represented with a join table.
+279.1+280.1+282.1|Financial transfers need protection against partial updates and double spending. Analytics events and social interactions can have different consistency requirements.
+287.1+288.1+292.1+293.1+297.1+298.1+302.1+303.1+304.1|SQL separates defining table structure, manipulating rows, controlling access and managing transactions. BEGIN, COMMIT and ROLLBACK control the transaction boundary.
+187.1+307.3-6|When the rows to protect are known, explicit row locks focus contention on those rows. Serializable transactions also track dependencies between reads and writes, and the application must retry a serialization failure.
+272.1+310.2-5|PostgreSQL treats READ UNCOMMITTED as READ COMMITTED. Its REPEATABLE READ also prevents phantom reads, although serialization anomalies can still occur at that level.

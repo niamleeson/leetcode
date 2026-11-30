@@ -1,0 +1,20 @@
+15.1+16.1+17.1-2|Record the result of a completed external operation in durable storage so a replacement worker can recognize work that already finished.
+21.1+22.1+23.1|Replay starts the workflow code again and substitutes recorded results at completed operations. It reconstructs program state without keeping the original process alive.
+31.1-2+32.1|A Workflow coordinates the sequence of steps and must be replayable. Activities perform external operations such as charging a customer or updating inventory.
+37.1+44.1+45.1-2|Reading a machine clock inside a workflow can change a decision on replay. An order placed before the cutoff might take a different shipping branch a few minutes later.
+48.1-2+51.1-3|Workflows use replay-safe APIs for values such as time. External or otherwise nondeterministic work belongs in Activities so its result can be recorded.
+58.1-2+59.1+60.1|A durable timer records a wake-up time and releases the worker. Long waits can survive process restarts without holding an execution thread.
+79.1+80.1-2+83.1-3|A Signal is external input recorded in a running Workflow's history. On replay, the recorded event can satisfy the wait and let the Workflow continue.
+96.1-2+97.1-2+98.1|The Frontend routes incoming requests, History manages durable state transitions, and Matching connects queued tasks to polling Workers.
+100.1+101.1-3|Workflow Executions are distributed over a fixed set of History Shards. History Service instances divide ownership of those shards.
+106.1-2+107.1-3|Mutable State is a stored summary of the current Workflow state. It saves the History Service from repeatedly scanning the entire event history to handle updates.
+108.1+109.1-3+110.1-2|A state change can require more work to be scheduled. Persisting a Transfer Task alongside the change lets a background processor dispatch that work even after a crash.
+112.1-3|A timer is a durable internal task attached to a History Shard. When it becomes due, Temporal records the event and schedules the Workflow to run.
+113.1-2|In a self-hosted deployment, Temporal can persist Event History, Mutable State and internal tasks in PostgreSQL, MySQL or Cassandra.
+114.1+115.1+116.1+117.1-2|Temporal caches a running Workflow's reconstructed state on its Worker. Sticky routing uses that cache on later tasks to avoid repeating a full replay.
+118.1-2+120.1-2|If a sticky Worker's cached state disappears, the normal queue can send the work to another Worker, which reconstructs it from durable history.
+122.1-2+125.1+126.1|A Workflow Task asks a Worker to decide the next step. An Activity Task asks a Worker to perform the actual operation.
+127.1+129.1+130.1-3|Separate task queues let specialized Worker fleets handle different Activities. A backlog of CPU-heavy or GPU work can scale independently of payment or email work.
+134.1-2+135.1-3|Waiting Workflows consume storage without occupying a Worker. A burst of wake-ups creates processing demand when the waiting Workflows resume.
+139.1-2+143.1-2+145.1-2|A queue is enough for a single background job. Durable orchestration becomes useful when multiple dependent steps must recover from partial execution.
+158.1-2|Continuous high-volume event processing calls for a streaming platform. Temporal is designed around coordinating the lifecycles of individual Workflows.

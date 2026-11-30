@@ -1,0 +1,24 @@
+7.1-4+9.1-4|Each searchable document has an ID and fields. An Elasticsearch index groups documents so they can be searched together.
+16.1-5|A keyword field treats an identifier as a whole value for exact lookups. A text field can be broken into terms for full-text search.
+17.1-6|Limiting mappings to fields people actually search reduces the memory used by an index.
+24.1-4|A nested field retains the relationship between the fields of one child object, such as a review with its own author and rating.
+35.1-2+38.1|A stale document replacement can overwrite a concurrent writer's change. A conflict response lets the client handle the conflict and retry.
+53.1-2+62.1-2+64.1-2|A search can combine text, distance and other filters, then rank the matching documents. For example, a restaurant search can restrict cuisine and radius before sorting by rating.
+56.1-2+57.1-2|Map a single location as geo_point. A delivery region or city boundary needs geo_shape to represent its geometry.
+70.1-2+72.1-3|Sorting can use several fields in priority order or compute a custom sort value with a script.
+74.1-3|Sorting on a nested field keeps the sort value tied to the nested object that matched.
+76.1-2|Elasticsearch orders results by relevance score when the query omits an explicit sort.
+88.1-2+93.1+94.1|A search_after request carries the last hit's sort values into the next query. A timestamp and document ID can together identify where the next page begins.
+97.1-2+108.1|A point-in-time search keeps the index view fixed across pages when new documents arrive. Maintaining this view costs more than stateless pagination.
+113.1-3+114.1-3+115.1-3+116.1-2|The master manages cluster state, ingest nodes prepare documents, data nodes store them, and coordinating nodes accept and distribute searches.
+121.1-2|Elasticsearch can place data on hot, warm, cold or frozen nodes according to how likely the data is to be queried and whether it can still change.
+124.1-4+125.1|In the query phase, indexes identify relevant document IDs. The fetch phase retrieves the matching source documents when the response needs them.
+130.1-2+133.1|A coordinating node searches the relevant shards in parallel and merges their sorted results. Replicas let different requests share the read load.
+134.1-3+136.1-4+138.1-4|Each shard is a Lucene index made of immutable segments. Lucene batches newly indexed documents before writing a segment to disk.
+139.1+141.1-5|Updating a Lucene document marks its old version as deleted and adds a new one. Later merges consolidate segments.
+145.1+146.1+150.1-2|Immutable segments can be cached safely and read without concurrent changes. Periodic merges add work and temporarily consume more storage.
+161.1-5+162.1-4|Doc values store one field contiguously across a segment. Sorting matching books by price can read the prices without loading every book document.
+163.1-3+164.1-4|Query planning can choose which index to use, the order in which to apply search conditions and how to combine results from multiple data nodes.
+165.1-4+171.1-2+172.1-2|Term frequencies and other statistics help a query planner choose an efficient search order. A rare term can narrow the candidate documents for a phrase.
+176.1-4+177.1-3+179.1-4|A search index is optimized for reads. Keeping an authoritative store and denormalizing searchable documents suits workloads that would otherwise require relational queries.
+180.1-3|Small or infrequently changing collections may be searchable with a simpler design, without operating an Elasticsearch cluster.

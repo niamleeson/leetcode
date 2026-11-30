@@ -1,0 +1,15 @@
+57.1-3+58.1-3+59.1-3|Authenticated users can receive individual limits, developer APIs can assign limits to keys, and public endpoints can limit by IP. A shared corporate IP can represent many people.
+62.1+63.1+64.1+65.1+66.1-2|Check every applicable rule, including user, IP, endpoint and global limits. A request must be rejected if any applicable allowance has run out.
+72.3|At a limit of 100 per minute, fixed windows can allow 100 requests just before the minute boundary and another 100 just after it.
+74.1-2+77.1-4|A sliding-window log discards timestamps older than the window and counts the remaining requests. Its accuracy costs memory per request and work scanning timestamps.
+78.2-3+79.1|A sliding counter needs only the current and previous window counts. Thirty percent into a new minute, it estimates recent usage as all current requests plus seventy percent of the previous count.
+86.3-4+93.1-2+96.2-3|Share each bucket's token count and last refill time across gateways. Refill based on elapsed time up to capacity, then spend one token if available or reject the request.
+95.1|The Redis transaction refreshes the bucket expiry to one hour when updating the token count and refill timestamp.
+98.1-2|Making only the writes transactional leaves a race if the gateway read the token count before the transaction started.
+132.1|At an estimated 100,000 operations per second per shard, ten shards provide the target aggregate capacity of one million operations per second.
+133.2-3|Redis Cluster maps keys to 16,384 hash slots. Each key's slot identifies the node holding that client's limit state.
+144.3-5|Replicating each rate-limit shard allows a replica to be promoted when its primary fails.
+146.2-3|Monitor shard CPU, memory and connectivity alongside request-check latency, success rates and alerts when a gateway starts failing open.
+149.3-5|Regional gateways and Redis clusters lower latency on each rate check, at the cost of coordinating rate-limit state across regions.
+156.1-3+157.1+162.1|Well-behaved clients can smooth traffic locally or batch operations to reduce checks. Server-side limits still enforce the policy.
+160.1+161.1|Repeated violations can trigger a temporary block for the offending IP or API key. Upstream DDoS filtering can discard hostile traffic before it reaches the limiter.

@@ -1,0 +1,17 @@
+33.1+34.1+37.1+43.1-4+47.1-4|The frontier starts with seed URLs. Workers resolve a hostname, fetch HTML, store extracted text and return newly discovered links to the frontier.
+56.1-3+57.1-2+60.1-7|The fetcher saves raw HTML in blob storage. An extraction worker separately produces text and discovers links. URL metadata records the stored inputs and outputs so processing can resume.
+66.1-3|A Kafka retry design can put failed URLs on a separate topic with their next eligible fetch time, allowing a retry service to back off independently.
+69.1-3+70.1-3|An SQS worker can extend a failed message’s visibility timeout based on its receive count. After the retry limit, a dead-letter queue keeps the URL available for investigation.
+75.1-3+77.1-4|A Kafka crawler commits its offset after finishing work. An SQS crawler explicitly deletes a completed message. Either approach must leave unfinished work recoverable after worker failure.
+84.1-4+86.1-6+87.1-2+89.1-3+90.1-2|Consult the domain’s robots rules before fetching a page and rate-limit requests to the host. Some sites also specify a crawl delay as an additional courtesy.
+92.1-3+100.1+101.1+102.1+103.1|Cache a domain’s parsed robots rules so workers can check each queued URL without fetching the rules again for every page. A disallowed URL can be acknowledged and skipped.
+98.1-3+105.1+106.1|When a permitted domain is still cooling down, postpone the in-flight message by changing its visibility timeout. Once eligible, fetch the page and record the domain’s last crawl time.
+109.1-4|A shared per-domain rate limiter coordinates independent workers so their combined traffic stays within the host’s request budget.
+116.1-2+118.1-2+119.1-2+121.1-4|Fetching is I/O-bound. Estimate aggregate capacity from page size, usable network bandwidth and the crawl deadline, allowing for overhead below the theoretical link speed.
+124.1-5|Scale extraction workers against their queue backlog so parsing and storage keep up with the independently scaled fetchers.
+126.1-5+128.1-2+129.1-2|DNS can become a shared throughput bottleneck. Cache repeated domain lookups at the workers and distribute misses across providers when needed.
+135.3-5|An index on the content hash lets workers quickly skip a fetched page whose contents were already processed under another URL.
+142.1-3+143.1-6|Limit link hops from a seed to bound crawler traps, such as pages that continually generate new links. A seed starts at depth zero and each discovered link adds one.
+147.1-3|For pages that load their text through JavaScript, fetching raw HTML misses the content. Rendering the page in a headless browser makes the text available to the extractor.
+150.1-4|A recurring crawl needs a URL scheduler to decide when previously visited pages should return to the frontier.
+151.1-2|Separate queues or topics by priority and check the higher-priority work first when some URLs need to be visited earlier.

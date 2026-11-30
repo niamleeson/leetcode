@@ -1,0 +1,17 @@
+75.1-2+78.1+79.1|A chat server maps connected user IDs to sockets in memory. For a new message it loads the chat's participants and sends to each participant whose socket it owns.
+83.2-5|At 200 million active users sending twenty messages a day, the estimate is roughly 40,000 messages per second. Even a direct message needs both a message write and a recipient inbox write.
+88.1+89.1|Persisting a message and its recipient inbox entries lets the server acknowledge acceptance to the sender with the final message ID.
+93.1+94.1+95.1+96.1+97.1|On reconnect, read the undelivered message IDs from the inbox, fetch their bodies and send them over the socket. Remove each inbox entry after the recipient acknowledges it.
+98.1-2|TTLs on inbox entries and message records remove data once the retention window ends.
+109.1-2|The chat server can issue a presigned upload URL so the client sends large attachments straight to blob storage.
+117.1-2+119.1|With about 200 million simultaneous connections, the example needs hundreds of chat servers. A sender's server therefore needs a way to deliver to sockets held by other servers.
+134.2|During a change in chat-server ownership, routing events to both the old and new server helps avoid drops while clients reconnect.
+138.5+140.1+141.1|Redis channels can be sharded by user ID. The chat server holding a user's socket subscribes to that user's channel and forwards incoming notifications to the socket.
+157.1-3+158.1-3|If a user has 250 one-to-one chats, chat-based routing needs 250 subscriptions for that user. User-based routing needs just one and still publishes once per direct message.
+160.1-3+162.1+164.3|For a 100-person chat, one shared channel avoids publishing separately to 99 recipients. Chat size can guide whether to use user or chat channels.
+172.1+173.1+174.1+175.1|A clients table maps each user to their devices. Each device has an inbox so delivery to a phone does not clear messages that a disconnected laptop still needs.
+176.1-2+177.1|The pub/sub topic can remain per user even with several devices. A device cap limits the increase in inbox storage and delivery traffic.
+182.2+188.1|A server can retry an unacknowledged delivery promptly. For an idle connection, a ten-second heartbeat interval and five-second timeout bound failure detection to about fifteen seconds.
+197.1-2+201.1|Increment one sequence number for every message addressed to a user. A client that sees it is behind during a heartbeat requests a sync.
+207.1-3+208.1-6+209.1-2|Chat servers synchronize clocks and timestamp messages at receipt. Clients display messages in timestamp order, so a late arrival may appear above one already on screen.
+225.1-2+226.1+227.1-3|A presence query checks the stored last-disconnect time and asks the target's live server in parallel. The client shows the live online response when available, otherwise the last disconnect.

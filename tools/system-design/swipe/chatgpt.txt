@@ -1,0 +1,21 @@
+54.1+55.1+56.1+58.1+59.1-2|Separate chat storage from inference. The gateway authenticates the request. The chat service persists the messages, and the GPU-bound inference tier scales with generation demand.
+90.1-3+91.1-3+101.1+102.1|A browser opens an HTTP event stream for the run. The chat service receives tokens from the worker over gRPC and forwards each one as an SSE event.
+95.1-4+96.1-4|A Run identifies one generation attempt separately from its chat and messages. Returning its ID immediately gives the browser something to stream and the system something to cancel.
+109.1-4|Publish each new token as a delta. Repeatedly sending the entire growing response retransmits the same prefix and makes total traffic grow quadratically.
+113.1-5+115.1-4|Give each token entry a stream ID. A reconnecting chat server starts after the client’s last seen ID, replays missed entries, then follows new ones live.
+117.1-3|The token stream only needs to last through reconnects. At completion the worker writes the full assistant message to Postgres and marks the run done, giving the client a durable copy to fetch.
+137.1-3+138.1-3+155.1-5|Continuous batching admits a new sequence when another finishes. Short generations free their slots immediately while longer responses keep decoding.
+152.1-3+154.1-4|Batching lets the GPU apply the same model weights to several sequences per decoding step, getting more work from each transfer out of GPU memory.
+160.1-3|A per-user concurrency counter increments when generation starts and decrements when it ends. A cap stops one account from occupying too many workers at once.
+163.1-3+165.1-4|A token budget reflects variations in prompt and output length. A tier-aware queue can also give paying users higher priority when GPU capacity is scarce.
+168.1-4|Reserving some GPU capacity for free requests prevents strict paid-tier priority from starving them during a sustained peak.
+169.1-2+170.1-3|Replaying an entire chat makes each new turn more expensive as the history grows. Fifty turns at roughly 500 tokens each add about 25,000 input tokens to the next request.
+178.1-3+179.1-3|A worker can evict idle conversation prefixes when memory is full. Returning users then pay to rebuild the prefix, and even a warm prefix must still fit the model’s context window.
+180.1-4+181.1-2|A rolling-summary prompt places the system instructions first, then compressed older history, recent messages verbatim and the new user message. Older turns can be folded into the summary in the background.
+183.1-3|Summarization costs an extra model call and can lose a detail the user refers to later.
+185.1-5+186.1-2|Stopping a run sends an explicit control signal. The worker checks between token batches, drops that sequence and frees its GPU slot.
+187.1-4|A closed tab leaves the generation running. The client can reconnect to the token stream or fetch the finished message later.
+191.1-4|Checking output moderation before flushing a chunk can hold back problematic text. Checking afterward means some tokens may already be visible.
+192.1-4|Tensor parallelism splits individual model layers across GPUs. Pipeline parallelism assigns whole layers to different GPUs, and both designs depend on fast interconnects.
+193.1-3|In speculative decoding, a smaller model proposes several tokens and the larger model verifies the proposals together. Good guesses advance multiple tokens in one verification pass.
+194.1-3|Simple prompts can be routed to a smaller model. Caching responses by embedding similarity also allows related prompts to share a result.

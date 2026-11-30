@@ -1,0 +1,15 @@
+11.1-3+13.1+14.1-9|Put the availability check and decrement in one conditional update. Concurrent buyers take turns on the row, so the last unit can be claimed only once.
+15.1-5|At common isolation levels a losing conditional update matches zero rows. At stricter levels the database may abort the transaction and require a retry.
+16.1-5+17.1-5+18.1|A successful SQL statement can still change zero rows. Insert the ticket only when the inventory update actually claimed a seat, with both writes in one transaction.
+21.1-2+22.1+23.1-3|Guard the particular seat a buyer wants. A positive concert-wide seat count cannot establish that seat A15 is still available.
+26.1-7+27.1-3+29.1-5+30.1-8|Selecting adjacent seats requires an application decision between reading and writing. Lock the candidate rows while choosing the group and claim the selected seats before committing.
+40.1-5|With optimistic concurrency, inspect the affected-row count after the version check. If it is zero, abandon dependent writes, reload the current version and retry if appropriate.
+44.1-3+45.1-7+46.1-4|Write skew can leave a team with nobody on call. Two people can each see the other on duty and update separate rows, so neither row-level write conflicts with the other.
+48.1+49.1|Read uncommitted allows a reader to observe an unfinished change. Read committed exposes changes only after they commit.
+51.1+52.1-6+53.1-2|Serializable isolation requires the outcome to be consistent with running transactions one at a time. One conflicting transaction can be aborted and must retry its whole decision.
+58.1-5+61.1-2+63.1-4|A checkout hold can outlive the original request by storing its owner and expiry on the seat row. A new buyer claims it conditionally once the old hold lapses.
+64.1-4+65.1-3|ZooKeeper or etcd can coordinate ownership across processes. In ZooKeeper an ephemeral node disappears when its owner’s session ends, at the operational cost of running a coordination cluster.
+66.1-2|Claiming a seat before payment narrows the contested period to the initial selection and avoids making two buyers complete checkout for the same seat.
+114.1-4+115.1-3|A dedicated queue with one active worker serializes requests for a hot resource. Throughput is limited to that worker’s processing rate, and a standby is needed for failover.
+71.1+122.2|The same one-step conditional claim appears across systems. SQL can guard an update with a predicate, DynamoDB can use a condition expression, and Redis can claim an absent key with SET NX.
+73.1+122.3|A version check can cross an HTTP boundary. A client sends the ETag it read in an If-Match condition so the server can reject an update based on an old version.

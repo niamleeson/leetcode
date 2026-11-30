@@ -1,0 +1,14 @@
+58.1-2+82.1|A detail request loads the problem statement and code stub for the browser editor. On submission the API routes the code to the runtime for the chosen language.
+83.1-3|The isolated container has no reason to call back over the network. A worker starts it, waits for completion and reads its output directly.
+89.1-2+90.1|Rank by distinct problems solved so repeated passing submissions for one problem cannot inflate a score. The contest uses solve time to break ties.
+106.1|A read-only code directory protects the submission environment, while temporary output can be discarded after execution.
+107.1-2+108.1-2|CPU and memory limits bound the resources used by a submission. A separate execution timeout stops a program that never finishes.
+109.1+110.2|Disabling external network access and restricting system calls with seccomp limit what a submitted program can reach from inside its container.
+121.1+121.4-5|Each contest has its own sorted set. A submission updates the contestant's score, and a reverse range query reads the highest-ranked users.
+122.1-2|The client can display the first pages of leaderboard results immediately and fetch more as the viewer scrolls.
+126.1-3+127.1-2|A five-second freshness target can be served with polling. The client can poll more often near the contest deadline and less often during quieter periods.
+136.1-2+137.1|Workers pull queued submissions when capacity becomes available and report the results to the application server so it can update storage and cache.
+138.1-5|An asynchronous submission returns an ID. The client polls a status endpoint for that ID until the execution result is available.
+141.2|When contests require registration, expected participation and start times can guide how many execution containers to prepare in advance.
+146.1-3+147.1|One shared set of serialized inputs and expected outputs can serve every runtime. Each language's harness decodes the input, calls the submission and compares the result.
+152.1-2|For a binary-tree test case, the shared input can be a level-order array. Each runtime reconstructs its own TreeNode objects before calling the submitted solution.

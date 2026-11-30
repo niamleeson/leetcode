@@ -1,0 +1,19 @@
+19.1+21.1-2+27.1-2|A Flink source turns external records into a stream, operators transform the stream, and a sink sends results to a database, queue, file system or other destination.
+38.1-3+42.1+43.1+44.1+45.1|Operators can expand one record into several, join streams, group records into windows or compute aggregates for each key.
+50.1+51.1+52.1-2+53.1|To count ad clicks, key the stream by ad ID, group each key into five-minute windows and reduce the clicks in each window to one count.
+54.1-3+65.1+66.1+69.1+71.1|A keyed click counter keeps a separate state value for each user. Processing a click reads and updates that user's count while other users' counts remain independent.
+58.1+59.1+60.1+61.1|Flink offers different shapes of keyed state, including a list, a map and an incremental aggregate, depending on what the operator must remember.
+74.1-2+75.1+76.1|Event time can differ from processing order. Network delays and unequal processing speeds can make an older event arrive after a newer one.
+83.1-3+84.1+86.1-3|A bounded out-of-order watermark policy allows a chosen delay before advancing event-time progress. An offline reconciliation process can account for events arriving even later.
+88.1+89.1+90.1|Tumbling windows divide time into fixed, non-overlapping intervals. Sliding windows overlap, and session windows group periods of activity.
+93.1-2+95.1-4|A five-minute tumbling window emits once every five minutes. A five-minute sliding window with a one-minute slide emits every minute, repeatedly using some of the same events.
+96.1-2|Allowed lateness lets a window account for events that arrive after its initial result.
+102.1+103.1+104.1+105.1|Flink compiles a logical data flow into a JobGraph. The Job Manager breaks the plan into tasks and assigns them to Task Managers, which each process part of the data.
+125.1-2+129.1+130.1+131.1|Task slots assign portions of a Task Manager's resources, isolate task memory and control parallelism while allowing operators of one job to share resources.
+136.1+137.1+138.1|The state backend determines where operator state lives. Heap-backed state uses JVM memory, while RocksDB can accommodate state larger than memory.
+143.3-4|A Flink operator snapshots its state once checkpoint barriers arrive from all its inputs. Completing the checkpoint across operators establishes a consistent recovery point.
+145.1-2+146.1-3+148.1-2|After detecting a worker failure, the Job Manager stops processing and redistributes failed tasks so operators can resume from a common checkpoint.
+152.1-2|Recovering a Kafka-backed job requires retaining the input long enough to rewind to the checkpoint's recorded offsets.
+153.1-2+154.1-3|Replaying records can repeat a call to an external API even when Flink restores its own state correctly. External writes need their own idempotency or transactional guarantees.
+158.1-2+159.1-2+161.1-2|Stateful processing brings operational costs, including monitoring state growth, recovering checkpoints and paying the overhead of exactly-once processing.
+109.1-2|A dashboard can read previously computed results from Redis while a Flink pipeline continuously updates them from its input stream.

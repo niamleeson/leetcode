@@ -1,0 +1,19 @@
+39.1
+62.1-2|The Follow Service handles follow and unfollow separately so the lower-volume follow writes and the busier post and feed paths can scale independently.
+65.1+66.1|A shared database simplifies transactions across posts and follows, but schema and performance changes can affect both services. Separate databases allow independent scaling at greater operational cost.
+77.2-3|Using follower ID as partition key and followed ID as sort key retrieves all the accounts a user follows without scanning every relationship.
+83.1+84.1+85.1|To build a feed on demand, load the accounts the viewer follows, fetch recent posts from those authors, then merge and sort the posts for the requested page.
+92.1-3+93.1-2|Fan-out on read repeats author lookups every time a viewer refreshes. Followers of the same accounts repeatedly fetch the same posts.
+96.1+97.1|Following 1,000 accounts with ten daily posts can mean processing 10,000 posts for one refresh. Five refreshes per day from 500 million users mean 2.5 billion feeds to generate daily.
+111.3-4|A Redis sorted set can store one feed per viewer. Each member is a post ID and its score is the post timestamp or another chronologically sortable ID.
+111.3-4+122.1+123.1+124.1|Feed entries can contain post IDs while a separate cache holds post metadata. Batch-fetch missing metadata from DynamoDB and use the results to refill the cache.
+120.1-3|Storing full post metadata in each cached feed avoids a lookup, but costs memory and makes changes to a post harder to keep consistent.
+129.1+130.1+131.1+132.1|After publication, a queue carries the post ID to the fan-out service. A worker finds the author's followers and prepends the ID to their feeds in Redis.
+141.1+142.1-3|When a celebrity publishes, save the post once. On a viewer's next read, merge recent posts from followed celebrities with the precomputed feed in chronological order.
+147.1|Viewers who follow many celebrity accounts face more work on the read path, so their feeds can take longer to load.
+151.1|Redis Sentinel can fail over a failed feed-cache node. An append-only file or snapshots can help recover cached feed data after a failure.
+159.1+160.1|Multipart upload lets the client send a large media file in parts. S3 assembles the completed parts into one stored object.
+162.1-2+164.1|New post metadata starts with media pending. In a client-driven flow, the client reports the uploaded object's key and marks the media complete when the upload finishes.
+172.4|On an edge-cache miss, the CDN fetches the media from S3 and caches it for subsequent requests.
+177.2+179.2-3|Generating multiple media variants at upload supports different devices. Popular media can be cached longer or preloaded in regions expecting high demand.
+189.1-3+190.2|Older media that sees little traffic can move to cheaper storage such as Glacier, and infrequently accessed metadata can move from DynamoDB to S3.

@@ -1,0 +1,21 @@
+26.1-2+28.1-3+29.1|A PaymentIntent tracks one checkout across attempts. Retrying a declined card can create another Transaction under the same intent without losing the history of the first attempt.
+27.1-4+30.1+31.1|Money movements have their own records. Partial payments can share an intent, and issuing a refund adds a negative transaction linked to the original intent.
+56.1+58.1+59.1+61.1-3|Creating a PaymentIntent stores the requested payment and returns an ID. The customer has not been charged at this point.
+72.1+73.1-6+74.1|The Transaction Service records a pending attempt before contacting the payment network and updates the intent as the attempt progresses.
+83.1+84.1+85.1|A merchant can poll for a PaymentIntent by ID. The gateway authenticates the merchant and the payment service reads the intent’s current status.
+107.1-2+108.1-3|The merchant keeps its signing secret on its server. Each request signature covers the request contents, timestamp and a fresh nonce.
+111.1+112.1+113.1+114.1|The gateway looks up the merchant’s secret, recomputes the HMAC, compares it with the supplied signature and checks the request’s age.
+129.1-2|Card fields encrypted by the browser travel over HTTPS. The payment service uses a private key held in a hardware security module to decrypt them.
+148.1-3|A missed audit insert can silently erase part of a payment’s history when application code has to update both the live record and a separate audit table.
+155.1-2+157.1-2|Change data capture reads committed changes from the database log and publishes them to an append-only Kafka stream. An audit consumer can reconstruct state transitions from that stream.
+162.1+163.1+164.1+165.1|Independent consumers turn the same events into an audit trail, analytics views, reconciliation records and merchant notifications.
+173.1-5|A stalled change-data-capture process can leave the database accepting payments while downstream consumers fall behind. Monitoring lag and replaying database logs lets the event stream catch up.
+190.1-3|A timed-out charge can remain pending verification while a background worker queries the payment network by reference ID. The merchant-facing request can finish before the outcome is known.
+196.1-2+202.1|Record the intended attempt and its network reference before making the charge request. A reconciliation worker then has a durable identifier to investigate if the call times out.
+204.1-4+205.1-2|Reconciliation can use a direct status lookup for one attempt and periodic network settlement records to check a whole period of transactions.
+210.1-2+212.1-2+213.1-3|Separate events mark the start and completion of a transaction. On retry, a worker can check whether the database write succeeded and resend just the missing completion event.
+219.1-3|Partitioning the event stream by PaymentIntent ID keeps one checkout’s transitions in order while independent checkouts can run in parallel.
+222.1-4|The article’s 10,000-transactions-per-second example also implies roughly 10,000 database writes per second. Sharding by merchant ID spreads that load.
+229.1+230.1-2+231.1-5|A merchant registers an HTTPS callback and the event types it wants. Each notification is a server-to-server HTTP request, so the merchant can receive it without holding a browser connection open.
+235.1-2+236.1-3|The webhook service reads committed payment changes from Kafka, checks the merchant’s subscriptions and signs the matching payload before delivery.
+237.1-2+238.1-4|Record each webhook delivery attempt and retry failures with exponential backoff. The merchant verifies the signature and returns a successful HTTP status to acknowledge receipt.

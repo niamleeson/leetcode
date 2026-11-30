@@ -1,0 +1,15 @@
+57.1-3+66.1|A reservation records the shopper, product, status and expiry time. It holds one unit only until the shopper’s checkout window closes.
+74.1-3+81.1+82.1+83.1+84.1|Checkout verifies that the reservation is active and creates a pending purchase. The client receives a payment-intent secret and submits card details directly to the processor.
+85.1+86.1-2+88.1-6|A successful payment webhook completes the purchase and marks the reservation purchased. The client can poll the sale service until its own purchase record reflects that outcome.
+109.1-2+111.1+113.1-3|A Redis design can score active reservations by expiry time so cleanup finds the oldest first. One atomic operation must both decrement available stock and record the reservation.
+115.1-5|Moving active inventory into Redis makes Redis authoritative for that part of the sale. Recovery has to reconcile its reservations with purchases stored in the relational database.
+120.1+122.1-2+130.1+131.1-3|Represent inventory as individually lockable rows. With SKIP LOCKED, simultaneous buyers can claim different available units without queuing behind the same lock.
+135.1+137.1+138.1+139.1|A successful claim deletes one available-unit row and inserts a reservation with an expiry time in the same transaction. A rollback leaves the unit available.
+144.1-2+145.1-3|One inventory row per unit can be wasteful across a large catalog. A bounded pool of reservable rows can be replenished as it runs low.
+156.1-3+157.1+158.1+159.1+160.1+161.1|An expiration worker checks that the reservation is still active and past its deadline before returning stock. Redelivery cannot return a purchased or already-expired unit a second time.
+171.1+172.1+173.1+174.1+176.1-2|When the available pool is empty, reclaim expired reservations in a batch. Give one unit to the request that did the work and return the rest for other buyers.
+179.1-4+185.1+186.1-3|A transaction-scoped advisory lock keyed by product lets one buyer perform reclamation while the others retry the cheaper available-unit path.
+207.1+208.1+209.1+210.1|The waiting room keeps positions in Redis. Clients check their status while an admission controller releases them at a rate the reservation database can sustain.
+211.1+212.1+213.1+214.1-3|The gateway checks a short-lived signed admission token on the reservation call, so reaching the public endpoint alone does not let a shopper skip the queue.
+218.1-2|Waiting-room state and polling traffic can be sharded independently of inventory. Adding space for more waiting clients need not increase the reservation rate.
+223.1-3+224.1-4|Randomize the order of shoppers already waiting when the sale opens, then append later arrivals in FIFO order. That removes the advantage of joining the presale room a few seconds earlier.

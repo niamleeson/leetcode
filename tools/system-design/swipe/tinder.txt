@@ -1,0 +1,14 @@
+41.1-3|The swipe endpoint takes the target profile's ID. The service identifies the person swiping from their validated session or JWT.
+64.1+66.1|A feed request supplies the current location. The Profile Service combines it with stored preferences to find eligible profiles.
+92.1+93.1+94.1+95.1-2+96.1|After the second right swipe, the current user sees the match immediately. The first user receives a push notification through APNs or FCM.
+105.2-3|A periodic reconciliation job can find reciprocal right swipes missed during concurrent updates and notify both users later.
+115.1+116.1|Sorting the two user IDs into the same pair key puts both directions of a swipe in the same Cassandra partition regardless of who swipes first.
+128.1-2|Cassandra provides durable swipe storage. Redis can hold just recent swipes and expire older data after it is flushed to Cassandra.
+139.1-2|Change data capture propagates profile changes to the search index. Batching changes reduces the number of writes to the read-oriented index.
+143.2+154.1+155.1|A precomputed stack ages even when the viewer stays put. A candidate can move or change their interests and stop matching the viewer's filters.
+147.1-2|When the initial cached stack runs low, the system can generate more eligible profiles from the search index in real time.
+156.2-4|A short TTL and scheduled refresh bound cached-feed staleness. Warming stacks only for recently active users avoids recomputing stacks nobody opens.
+159.1+160.1+161.1|A viewer changing their filters or moving a significant distance makes their own cached stack stale and can trigger a refresh.
+166.1-2+169.2-3|When a database replica has not yet received a recent swipe, it can suggest that profile again. The client can keep recent swipes and remove those profiles before displaying the stack.
+170.1-3+171.1+172.1+173.1|Before exhausting its prefetched stack, the client can start building the next one. It filters out profiles swiped on while that next stack was being prepared.
+178.3|For users with long swipe histories, a cached Bloom filter can replace a large list of individual IDs when checking whether a candidate has been seen.

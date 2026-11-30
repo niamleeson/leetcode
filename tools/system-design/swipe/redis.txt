@@ -1,0 +1,27 @@
+2.1-3|Redis keeps its data in memory and executes commands serially. This execution model lets an individual command finish without locking against another command.
+3.1-2|An RDB snapshot can lose changes made since the last snapshot. An append-only file records writes, with durability determined by how often Redis flushes it to disk.
+16.1-2+20.1-5|Redis Cluster hashes each key to one of 16,384 slots. Each slot belongs to a node, so key design also determines data placement.
+23.1-3|Nodes gossip about slot ownership. A client that reaches the wrong node receives a MOVED reply identifying the correct one.
+25.1-4|Replica reads can absorb traffic when clients opt into them. Asynchronous replication means those reads can lag behind the primary.
+26.1-5+27.1-2|A Redis Cluster command that touches multiple keys generally needs them in the same slot. Giving related keys the same text inside braces places them together.
+32.1-4|A TTL bounds how long Redis serves a cached value. By default Redis rejects writes when memory is full. Configuring an eviction policy lets it remove cached items to make room.
+36.1-3+38.1-5|A Redis lock is a shared key. SET with NX awards it to the first caller, and an expiry lets another caller make progress if the owner crashes.
+39.1-5|Releasing a lock requires checking the owner’s token and deleting the key in one atomic operation, such as a Lua script. A delayed owner could otherwise delete a newer owner’s lock.
+41.1-3|WATCH provides optimistic concurrency. If another writer changes the watched key before EXEC, Redis aborts the transaction.
+42.1-3|A Redis primary can fail after granting a lock but before replicating it. The promoted replica can then grant the same lock to a second owner.
+43.2-3|A database row lock or a conditional update can enforce an invariant at the place where the protected data changes.
+48.1-2|Updating a sorted-set member's score changes its rank. Removing entries by rank lets a leaderboard retain only its highest scores.
+50.5-8|A fixed-window counter sets its expiry on the first increment. Doing both operations atomically avoids a counter that never resets after a crash.
+51.1-4|A sliding-window limiter stores timestamps in a sorted set per user. One atomic script removes expired requests, counts the survivors and admits a new request if space remains.
+54.1+55.1-4|Geospatial lookup narrows the search with geohashes and then checks nearby candidates. More candidates in the bounding area make the search more expensive.
+56.1-2|Redis Streams retain an ordered sequence of events. Producers append with XADD, and consumer groups coordinate which worker processes each entry.
+58.2-4|A stream consumer acknowledges a job after processing it. Until then, the consumer group tracks its owner and how long it has been idle.
+59.1-3|Redis Streams can serve a modest work queue. Long retention and replay for many independent consumers are reasons to choose Kafka.
+61.1-3+64.1|Sharded Pub/Sub hashes the channel to a slot, avoiding the cluster-wide broadcast used by classic Redis Pub/Sub.
+65.1-3+66.1-3|Redis channels require no provisioning. A subscriber can receive messages for many channels over one connection to a node.
+70.1-2|Offline subscribers need a durable record they can catch up on. The article describes Redis Streams, a queue, or a database outbox for that purpose.
+79.1-6|Redis removes a channel when its last subscriber disconnects. A hand-built subscriber directory has to detect and clean up stale entries itself.
+81.1-5+83.1-2|One popular Redis key can overload its owning node while the other shards still have spare capacity.
+85.1-3|Caching a hot key in each application server takes reads off Redis, at the cost of keeping those local copies current.
+86.1-4|Duplicating a hot value under several keys spreads reads across shards. Updating or invalidating every copy increases write work.
+90.1-5|Redis works best when the working set fits economically in memory. Its persistence and replication loss windows matter when choosing a system of record.

@@ -1,0 +1,22 @@
+13.1-4+17.1-2+19.1|A DynamoDB table declares its primary key up front. Other attributes can differ between items, allowing the data model to evolve without filling every row with the same fields.
+27.1-4+29.1+30.1|A chat timestamp alone can collide when several messages arrive in the same millisecond. A sortable unique message ID preserves chronological order and distinguishes the messages.
+34.1-4+35.1-2|The request router uses a hash of the partition key to find the right partition. Inside it, a B-tree on the sort key supports ordered range searches.
+43.1-3+53.1+54.1|A global secondary index stores a separate partitioned copy with its own keys. Base-table changes propagate asynchronously, adding storage and write overhead.
+59.1+60.1+61.1-2|A local secondary index keeps a second ordering within the base partition. It updates synchronously with the base item and supports strongly consistent reads.
+45.1-5+47.1-4|An alternate lookup that crosses base-table partitions calls for a GSI. An alternate ordering of items already grouped under the same partition key can use an LSI.
+73.1-3+74.1-4|SQL-like PartiQL syntax still translates into DynamoDB operations. Efficient access depends on a key condition that uses the base table or an index.
+85.1-4+86.1-4|Separating frequently read business details from a large reviews collection avoids paying to read all the reviews whenever a user opens the business profile.
+97.1+98.1+99.1|An eventually consistent read can go to any replica and costs half a read capacity unit per 4 KB. A replica may still be catching up to the latest acknowledged write.
+101.1+103.1+104.1|A strongly consistent read goes to the partition leader and costs one read capacity unit per 4 KB. A global secondary index cannot serve this read mode.
+106.1-4+110.1-3|DynamoDB replicates within three availability zones in a region. Global Tables add regional replicas so clients in other regions can read and write locally.
+111.1-2|A partition's leader writes a log record and replicates it to its peers. The write is acknowledged when two of the three replicas persist the log record.
+112.1-2+113.1-3|DynamoDB encrypts stored data and uses TLS for requests. IAM policies separately control who can access items and which operations they may perform.
+120.1-4+121.1-6|The article budgets 1,000 write capacity units per partition. Even a tiny view increment uses a full write unit, so handling millions of increments per second requires distributing the writes.
+123.1-3+124.1-4|DAX is a read-through and write-through cache. Updating DynamoDB directly bypasses DAX's automatic item-cache invalidation, so a cached item can stay stale.
+126.1-3|DAX maintains separate caches for individual item lookups and for query or scan results.
+127.1-3+130.1-2|DynamoDB change streams expose inserts, updates and deletes to downstream processors. A separate analytics pipeline can ingest these changes without querying the operational table for each report.
+136.1-2|DynamoDB charges for reads, writes and storage. A sustained high-volume workload can make these usage charges significant.
+138.1-2+140.1-2|Efficient DynamoDB access depends on modeling around known key-based queries. Joins and ad-hoc aggregations can be a reason to choose a relational store.
+44.1+144.7-8|A global secondary index can be added or removed as access patterns change. A local secondary index must be chosen when the table is created and stays for the lifetime of that table.
+43.1+144.4-5|A global secondary index has its own capacity. A local secondary index shares the table’s capacity and carries a 10 GB item-collection limit per partition key.
+120.1+145.2-3|Capacity is measured in different item sizes. One write capacity unit covers one write per second up to 1 KB. One read capacity unit covers one strongly consistent or two eventually consistent reads per second up to 4 KB each.

@@ -1,0 +1,18 @@
+17.1+18.1+19.1|Each short code must identify exactly one destination. The redirect path targets under 100 ms and 99.99% availability.
+53.1+59.1|A mapping records the destination, its short code or custom alias, and its expiration date so the redirect service can look it up later.
+55.1|Validate the submitted URL format before generating and storing a short code for it.
+64.1+65.1+67.1|A browser sends the short code to the shortener. The server looks it up and returns an HTTP redirect pointing the browser to the destination.
+68.1-2|A background job can remove expired links later. The cache entry must expire no later than the link itself so a cache hit cannot revive an expired link.
+73.1-2+80.1|A temporary redirect sends later visits through the shortener, giving the service a chance to count each click.
+93.2-3|Base62 uses letters and digits. Leaving out the slash avoids introducing a path separator inside a short code.
+95.1|The hashing example normalizes the URL before hashing, including lowercasing the host and removing default ports.
+99.1-3|Enforcing uniqueness in the database catches a short-code collision at insertion. The writer can retry a bounded number of times before falling back.
+101.1-6|An atomic Redis increment lets concurrent writers obtain distinct counter values.
+107.1-3+109.1-3|A six-character Base62 code space holds about 56 billion values, so even a counter at one billion still fits in six characters.
+114.1-3+116.1-3|Making the short code the primary key enforces uniqueness and indexes redirect lookups, avoiding a full scan of all links.
+119.1-2+120.1+121.1-3|At five redirects per day for 100 million users, the average is about 5,800 redirects per second. A peak 100 times higher approaches 600,000 per second.
+136.3-6|Running redirects at CDN edges adds deployment and debugging work. Edge functions can limit execution time, memory and available libraries.
+143.2-3|With redirects served from cache, 100,000 new links per day average roughly one write per second. Link creation puts much less pressure on the database.
+147.1-2+149.1|A replica can serve mappings if a database server fails. Separate snapshots provide a backup of the stored mappings.
+164.2|Regional writers can use local Redis counters while distributed caches serve reads around the world.
+165.1-2|A failed counter replica may lose its latest values. Codes can have gaps, but the database must still reject a duplicate short code.
