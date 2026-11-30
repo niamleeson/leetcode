@@ -1,0 +1,15 @@
+28.1+31.1|How do persistent and ephemeral znodes behave when the creating session ends?
+34.1|What does ZooKeeper add when it creates a sequential znode?
+40.2|How can a chat system use ZooKeeper without registering a znode for every user?
+46.2|When can the ensemble continue after losing a server?
+50.2+52.1|What repeated lookup does a watch avoid for chat routing?
+88.1+89.1+90.1|How can an uploader find transcoders and keep its list current?
+94.1+95.1+96.1+97.1|How do sequential ephemeral nodes elect a leader and transfer leadership on failure?
+107.1+108.1+109.1|Which contender gets the lock next, and what wakes it?
+113.1|When is ZooKeeper a poor fit for locking?
+122.3|When may the ensemble acknowledge a write?
+135.3|What can a reader do when it needs its server to catch up before a read?
+146.2|What evidence causes ZooKeeper to consider a client session dead?
+153.2|How does write-ahead logging protect acknowledged updates?
+178.2|How does the in-memory data model limit what belongs in znodes?
+183.3+184.3|How can a gateway coordinate routing when a popular room outgrows its servers?

@@ -1,0 +1,14 @@
+48.3+53.2|What goes wrong when each keystroke replaces the entire stored document?
+59.1|Why can applying a bare edit at the same numeric position give different results on two clients?
+63.1-2|How can a server apply an edit whose position was based on an older document?
+65.1-2|Why does the OT design use a central ordering service?
+83.1|How can concurrent character insertions converge even when they arrive in different orders?
+90.2-3|Why can the stored size of a CRDT document keep growing after text is deleted?
+108.1|What convergence property does the design need from operational transformation?
+110.4+111.2|Why can a collaborator’s cursor position be stored and distributed differently from document edits?
+115.2|When several servers accept connections, what must be true for collaborators to exchange edits?
+127.1+129.2|What does consistent hashing limit during a rebalance, and what still needs to move?
+146.1-2|Why must an offline document snapshot coordinate with later operations?
+156.2|What database load does a background compactor introduce?
+157.2-3|How does a document server’s exclusive ownership simplify compaction?
+163.1-2|What risk does running compaction on the active document server introduce?

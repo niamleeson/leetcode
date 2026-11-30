@@ -1,0 +1,28 @@
+60.1|What delay does a synchronous inference request expose to the user?
+72.1|Why persist the assistant’s reply after each turn?
+78.4|Why choose gRPC for the internal streaming hop?
+82.1-2|Where could a polling client’s pending response chunks be buffered, and what does each option cost?
+85.2-3|What does polling do to the user’s experience of streamed tokens?
+86.1-2|How can a persistent connection deliver tokens without repeated requests?
+88.3-4|Why is full-duplex communication unnecessary during a normal generation?
+99.1|What must the chat service create before a client can attach to the response stream?
+104.2|Why does coupling an SSE connection to a worker stream complicate recovery?
+106.1-2|How can the worker publish tokens independently of the server holding the client connection?
+111.1-2|What happens to tokens published while a Redis Pub/Sub subscriber is disconnected?
+116.1-2|How can the stream support replay without retaining every token forever?
+133.5|How does a worker queue handle a brief burst of inference requests?
+135.2-3|What happens if inference demand stays above capacity and the queue is unbounded?
+140.2-3|Why does processing multiple sequences in one decoding step improve GPU utilization?
+142.3|What should admission control do when the inference queue gets too deep?
+150.1-2|What makes scheduling a continuous batch more complex than running a fixed batch?
+156.3|What two scheduling goals matter when sharing GPUs across customers?
+157.3-4|How does a single global limiter decide whether to admit another request?
+158.2-3|Why doesn't a global request cap give users fair access to GPUs?
+161.1-2|What changes when rate-limit buckets are scoped to individual users?
+162.1-2|Why is counting requests per user still a poor measure of GPU consumption?
+164.2-3|Why move a cost-aware quota check from the API gateway to the chat service?
+167.1-2|How can reserving the maximum output token budget temporarily penalize a user?
+174.1|How does the truncation design assemble its prompt from recent turns?
+175.1-2|What does a user notice when prompt truncation drops an earlier turn?
+176.3|What work can an inference server reuse when the prompt prefix stays constant?
+184.2-3|Why shouldn't a rolling conversation summary change on every turn?

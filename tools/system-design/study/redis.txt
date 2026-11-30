@@ -1,0 +1,14 @@
+2.4|What execution model matters for concurrent Redis commands even when other work uses threads?
+3.3|What durability-versus-speed choice does AOF fsync expose?
+22.2|What should a cluster client do when a slot it knows about has moved?
+24.3|How can failover lose an already acknowledged write?
+32.5|How does Redis approximate LRU eviction?
+42.4+43.1|Why can a Redis lease be insufficient for a correctness-critical lock?
+46.1|What data structure can maintain a continuously updated leaderboard?
+50.2-3|How does a fixed-window limiter respond after the counter exceeds the allowance?
+55.2|How can Redis use a sorted set for geospatial lookups?
+56.3|What limits the durability of a Redis Stream?
+58.5-6|Why might a Stream consumer group process the same item twice?
+65.4+68.3|How does offline delivery differ between Pub/Sub and Streams?
+78.2|Why can the last hop be expensive in a custom fan-out implementation?
+87.3|What client configuration lets replicas absorb reads for hot keys?

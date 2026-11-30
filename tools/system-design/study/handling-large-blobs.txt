@@ -1,0 +1,14 @@
+7.3|Why can metadata and object storage disagree after a direct upload?
+10.1|Why issue temporary scoped credentials for a large upload?
+19.1+20.1|Which upload constraints can keep a profile-image endpoint within its storage budget?
+24.4|When does routing downloads through a CDN justify the added cost?
+30.3|How can an edge server authorize a private download without contacting the origin?
+33.2+34.5|What makes retrying a multipart transfer cheaper than restarting a single upload?
+37.1|What must a client submit before storage assembles the final object?
+52.1|What deals with upload completions that the event-driven metadata path missed?
+67.2|How can a reconnecting client discover the parts that already arrived?
+68.4|Why set a lifecycle policy on incomplete multipart uploads?
+71.1-2|At what point should an uploaded file be marked available?
+78.4|Why keep queryable file metadata outside the object store?
+79.2-3|How can a storage event identify the corresponding metadata row?
+82.2|How does an edge cache handle the first and later downloads in the same region?

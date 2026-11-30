@@ -1,0 +1,24 @@
+36.1|Why can the profile feed request omit most preference filters?
+75.4-5|Why scale swipe storage separately from profile storage?
+78.2-3|How can the service check a swipe between two specific users with a single-partition lookup?
+86.3|How does the second right swipe trigger an immediate match?
+106.1|Why do reciprocal swipes require consistent reads?
+107.1-2|How would database polling detect a mutual swipe?
+108.3|Why not poll very frequently for reciprocal swipes?
+110.1-2|Which transaction primitive can coordinate a conditional update in Cassandra?
+111.3|Why can't lightweight transactions check a pair of swipes in arbitrary partitions?
+118.2-3|What must the partition key keep together to detect a match atomically?
+119.4|What work prevents a long-lived swipe partition from growing without bound?
+125.1-2|How can Redis record a swipe and check for a match as one operation?
+127.2-3|What failure conditions still need attention with Redis-based matching?
+134.3|How can the feed search for eligible users in a specific area?
+138.1-2|What happens when the search index lags behind the profile database?
+141.2|When can the service compute candidate feeds to reduce load?
+144.1|What latency does precomputation hide only until the cached stack runs out?
+146.2|What does a user receive immediately on opening the app in the hybrid design?
+164.2|Which partition key makes an individual user's swipe history cheap to locate?
+167.1|Why doesn't locating the right partition make a long swipe history cheap to filter?
+174.1-2|Under what device assumption can previously seen profiles be filtered on the client?
+176.1|Which cost remains when caching a large swipe history?
+179.1-2|What does a Bloom filter false positive mean for an otherwise eligible profile?
+181.3|What recovery cost does keeping swipe Bloom filters in memory introduce?

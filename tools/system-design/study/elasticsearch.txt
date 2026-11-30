@@ -1,0 +1,17 @@
+12.3|What does a mapping control when a document has extra fields?
+25.2|When can embedding reviews in a book document be a good choice?
+36.1|How can a writer avoid overwriting a concurrent change?
+39.1|How can a client change a few fields without fetching the whole document?
+65.2|How does the index narrow a geographic search in two dimensions?
+84.1-2|Why does deep offset pagination get expensive across shards?
+85.3|How does search_after avoid collecting earlier pages?
+108.1|What does a point in time add when the index changes between page requests?
+122.2|How many master-eligible nodes actively coordinate the cluster at once?
+126.1|When can an index answer a query without reading its source documents?
+129.1+131.2|How do primary shards and replica shards distribute the index?
+140.1-2|What happens to a deleted document inside an immutable segment?
+142.1|Why are updates more expensive than inserts in Lucene?
+158.1+159.1|How does an inverted index answer a keyword query without scanning the collection?
+173.2|Why use statistics in the query planner?
+178.1+181.2|What consistency risk appears when Elasticsearch is a secondary store?
+186.2|Which index structure serves full-text lookup and which supports sorting and aggregation?

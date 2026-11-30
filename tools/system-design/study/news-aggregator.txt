@@ -1,0 +1,35 @@
+9.1|Why does the news feed favor availability over strong consistency?
+74.2|Where is the full story served when a reader selects a feed entry?
+80.2|How does offset pagination behave when new stories arrive between page requests?
+84.1|Which index keeps a timestamp-based news cursor efficient?
+85.1-2|What ambiguity appears if a page ends on a timestamp shared by several articles?
+88.3|What composite index supports a stable tie-breaker during feed pagination?
+90.3|What extra query complexity comes with a composite cursor?
+92.2-3|Which IDs can function as a time-ordered cursor?
+104.1-2|How does a TTL trade freshness for less database traffic on a regional feed?
+107.1-2|Why can the feed still be slow on a cache miss?
+112.1-2|Without a TTL, how can a continuously updated regional feed stay bounded?
+114.1-2|What operational costs come with keeping feeds fresh using change data capture?
+125.1|Which HTTP validators can prevent processing an unchanged RSS feed?
+126.2-3|What is the cost of polling thousands of publishers more frequently?
+133.1|How should the scraper prioritize publishers?
+136.1-2|When does the design fall back to scraping instead of RSS?
+139.3|Why authenticate incoming publisher webhooks?
+147.2|Why keep a local copy of publisher images?
+149.1-2|Where would the database-blob design keep news thumbnails?
+151.2-3|Why can thumbnail bytes make databases and backups expensive?
+153.1-2|What does the database keep when thumbnail files move to S3?
+156.1-2|Why is serving all news thumbnails straight from S3 costly for a global audience?
+157.1|How can the service move thumbnail delivery closer to readers?
+161.2|How can CDN caching reduce storage-origin costs for thumbnail traffic?
+178.3|Why can the regional architecture avoid further data sharding within each region?
+192.5|Which index supports filtering recent stories by region and category?
+193.3|Why might the indexed category query still saturate the database?
+195.2|How can Redis avoid filtering an entire regional feed on each category request?
+199.1-2|What must change when an article belongs to several precomputed category feeds?
+205.3|When can a regional cache answer a category request without a dedicated feed?
+211.2|Which user signals can the service use for recommendation scores?
+213.1-2|What prevents ranking all articles separately on every feed request?
+216.1-2|How can the system treat active and infrequent readers differently when precomputing feeds?
+217.3|What freshness problem arises when an individual user's interests change?
+219.3|How can the feed react to breaking news without discarding personalization?

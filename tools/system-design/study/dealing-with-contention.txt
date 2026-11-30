@@ -1,0 +1,17 @@
+34.6|Why keep external payment calls out of a locked database transaction?
+37.2+38.4|What does an optimistic update do when another writer gets there first?
+41.6|What must hold before a business value can double as a version counter?
+42.2|When are retries more expensive than acquiring a lock up front?
+50.1|What does repeatable read guarantee within a transaction?
+56.2|How can a shared team record protect a rule that spans several rows?
+57.1|Why can’t a normal database lock survive the end of its transaction?
+60.2|How does Redis both claim an unowned lock and ensure it will expire?
+68.6|What coordination problem goes beyond a distributed lock?
+73.2|What should the writer compare when saving data based on an earlier read?
+74.1|Why can two individually safe updates still violate a cross-row invariant?
+85.2|Why put an expiration time on a held seat?
+102.2|How should transactions choose the order in which they acquire multiple locks?
+104.5|What is the database deadlock detector’s role if the application orders its locks?
+107.2|Why use a separate version counter when a business value might change and then change back?
+109.1|What is a fallback if the table cannot gain a version column?
+112.3|How can relaxing consistency reduce contention for social interactions?

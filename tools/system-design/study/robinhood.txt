@@ -1,0 +1,15 @@
+45.1|Why does the order API use integer cents?
+52.2|What is the polling pattern when the client queries the exchange itself?
+55.2|Which product requirement limits the interval for stock-price polling?
+58.1|How can an internal symbol service reduce direct exchange traffic?
+60.3|What determines the worst-case age of a price displayed by a polling client?
+62.2-3|Why does SSE suit streaming prices from the service to a trader?
+65.1-2|Which resource must the symbol service manage when it adopts SSE?
+70.1|What does sending orders directly to the exchange gain, and what risk does the article identify?
+73.5|How does a dispatch queue protect order submission during a burst?
+75.1|What latency can a dispatcher queue add before an order reaches the exchange?
+79.1|How can many order services reach an exchange through a limited set of outgoing addresses?
+84.2-3|Why use a relational database for orders, and how can its data be partitioned?
+92.2|How can the symbol service deliver price changes for the stocks its users watch?
+102.2|Why is an exchange’s external order ID awkward for the proposed order table?
+122.1+124.1|How should the cancellation flow handle a failed initial write versus a failed final write?

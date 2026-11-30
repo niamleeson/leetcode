@@ -1,0 +1,19 @@
+38.1-2|Which two actions must the browser coordinate in a client-side ad redirect?
+39.1-2|How could the client-side redirect lose a billable click?
+40.1-2|How can routing through the tracking endpoint improve click capture?
+42.1-2|What latency requirement does a server-side redirect introduce?
+46.1-2|How would the basic raw-event store answer a click-count query?
+49.2-3|Why does serving aggregations from the write database become costly?
+57.1|How does the batch job group raw clicks before writing analytics results?
+67.1-2|What problem remains after adding a write buffer to a batch analytics pipeline?
+71.2-3|Which timestamp should decide a late click's aggregation bucket?
+78.2-3|When might stream processing and a minute-by-minute batch job have similar visibility delays?
+83.3|Why partition click ingestion by ad ID?
+87.3+88.3|How could the system split hot ads without making aggregate queries more expensive?
+91.1|How does retaining the event stream protect against a stream-processor outage?
+100.1|What is the purpose of combining real-time aggregation with periodic batch processing?
+103.1-2|How could a logged-in user ID help detect repeated ad clicks?
+106.2-3|What counting rule would need to change if clicks were deduplicated by user?
+117.4|Why append the click before updating the impression-deduplication cache?
+118.2-3|What new operational dependency does impression deduplication introduce?
+121.5|How can advertisers drill down without computing every broad aggregate at query time?

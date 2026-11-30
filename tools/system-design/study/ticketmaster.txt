@@ -1,0 +1,28 @@
+12.1|Which operations should favor availability, and which should favor consistency?
+67.1-2|What concurrency controls does the booking transaction need to prevent double booking?
+83.1|When must the system create the inventory records for seats at a new event?
+88.1-2|What checkout failure motivates introducing a temporary reservation?
+91.2-3|How can a database row lock temporarily exclude other ticket buyers?
+95.5-6|Why doesn't configuring a database lock timeout make long checkout transactions a good user experience?
+96.1-2|Which ticket states and extra field let a booking service represent temporary holds?
+102.2|How can a delayed cleanup job keep sellable tickets off the market?
+107.1|When may a reservation attempt treat an already reserved ticket as available?
+111.4|Why is it safe for the cleanup sweep to run late if reads check expiration?
+116.1|What should happen to the database row and Redis lock after a successful purchase?
+122.3-4|What if two payments race to book the same ticket after a lock expires?
+143.1-2|Why give venue details and ticket availability different cache lifetimes?
+148.1-2|What consistency problem does an event-page cache introduce?
+154.1-2|How can open seat maps update immediately after another buyer reserves a seat?
+158.2-3|How can Ticketmaster track a waiting shopper's queue position and send updates?
+161.1-2|What information helps shoppers tolerate a slow-moving queue?
+164.2|Why can a wildcard keyword query become expensive even if the events table is indexed?
+168.1-3|How can the team investigate and reduce work in event search queries?
+171.1|What trade-off limits how many indexes should be added for search?
+172.1-2|How could the events database support full-text search before introducing a separate engine?
+174.1|What maintenance work does a database full-text index add?
+175.2-3|Why is a separate search engine suitable for keyword search under heavy traffic?
+178.1|What new consistency obligation comes with a separate search engine?
+181.1-2|How can repeated searches avoid hitting the search backend?
+186.1-2|What can go wrong if cached search results outlive event updates?
+189.1-2|Why place cached search results at the edge?
+190.1-2|When a new event is announced, what must happen to relevant edge-cached results?

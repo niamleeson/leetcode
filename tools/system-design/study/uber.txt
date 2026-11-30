@@ -1,0 +1,25 @@
+36.3|Why does requesting a fare estimate use POST in this design?
+86.1|How does the first eligible driver receive an offer after ranking?
+99.3-4|Why do direct location writes and proximity queries strain the primary database?
+103.1|How can PostgreSQL support geographic lookups for nearby drivers?
+104.1-2|What accuracy cost comes with batching driver location writes?
+107.1-2|Which in-memory operations update a driver's location and find nearby drivers?
+111.2|What role does Redis Sentinel play if the location-store primary fails?
+115.1-2|When should the app change the frequency of GPS updates?
+120.1|What should be mutually exclusive while offering a ride?
+125.1-2|Why store a driver’s reservation state in the database instead of in one matcher?
+126.4-5|How can the service release a database reservation after an unanswered offer?
+127.1-2|How could an unanswered driver offer expire without a database cleanup scan?
+128.1-2|What extra dependency does using a TTL lock add to matchmaking?
+130.3|Which matching failure can leave a rider waiting even if drivers are available?
+131.1-2|How are incoming rides handled if matching runs synchronously with no queue?
+133.1-2|What can happen to an in-flight ride when a matcher fails without durable queuing?
+135.1-2|How can a queued ride request survive a matcher crash?
+136.2-3|What availability requirements move onto the ride request queue?
+139.3|What should the matching workflow do if an offered driver never responds?
+141.1-2|How can a delayed message trigger the next driver offer?
+144.2|What race can occur between acceptance and an already scheduled retry?
+147.2|How can a workflow engine resume an interrupted driver-matching attempt?
+158.4-5|What problems persist if Uber only scales its machines vertically?
+159.4-5|Why shard rides geographically?
+160.2-3|What must be handled when geographic regions create uneven load?

@@ -1,0 +1,24 @@
+47.1+48.1|How can a cache prevent a read from returning an expired value?
+60.2+63.1+64.1|How does an LRU cache combine fast lookups with tracking recency?
+98.1|What kind of cache consistency requirement would justify synchronous replication?
+100.2-3|Why does waiting for all replicas affect both write latency and availability?
+102.1-2|When is a write acknowledged with asynchronous replication?
+105.3-4|How does a single primary simplify the order of replicated updates?
+106.1-2|How do peers accept writes and propagate cache changes without a primary?
+109.2-3|What coordination work comes with accepting writes on several peers?
+120.2|How does the per-node memory budget translate into a storage-only node estimate?
+128.2|Why choose consistent hashing when the cluster may gain or lose nodes?
+136.3|Why can a shard still overload even when keys are evenly distributed?
+143.1-2|Why is upgrading every cache node inefficient for a few hot keys?
+144.2-3|How would a dedicated hot-key tier handle a newly popular key?
+146.1-2|What operational work does a separate hot-key cache introduce?
+147.2-3|How can a cache spread hot reads over replicas?
+148.3-4|What does the team need to manage when it adds read replicas?
+149.1-2|How do selective hot-key copies differ from copying a whole node?
+164.3-4|What consistency trade-off appears when a replicated hot value changes?
+169.2-3|How could batching combine many rapid writes to the same counter?
+170.2-3|How does a longer write-batching interval affect freshness?
+172.1-2|How can suffixed keys spread writes to a hot counter?
+174.4-5|What trade-off guides the number of pieces for a sharded counter?
+177.2|How does batching reduce client-to-cache latency?
+179.3|How can a client avoid setting up a new connection on every cache operation?

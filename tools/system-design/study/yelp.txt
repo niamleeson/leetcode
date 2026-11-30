@@ -1,0 +1,20 @@
+62.2|Which two considerations guide the decision to split the business and review services?
+70.4|How do review writes compare with traffic to business listings?
+80.2|What failure should isolating reviews keep away from search?
+86.1|How could Yelp calculate a business's current average without storing a running average?
+94.1|How does joining and averaging reviews on every search affect other readers?
+96.1-2|How could Yelp move average-rating computation off the search path?
+99.3-4|Why might someone see an unchanged average right after leaving a review?
+101.1-2|Which extra field lets Yelp update its average rating after one review?
+114.1-2|How should a reviewer’s write proceed when a concurrent review changed the count?
+120.1|How would an application-level uniqueness check decide whether to accept a review?
+124.2|Why can a check-before-insert still let one user review a business twice?
+125.2|Which two fields together enforce at most one review per user per business?
+127.1-2|What should the API do when the unique review constraint rejects an insert?
+130.1|Why is an ordinary latitude and longitude lookup a problem as listings grow?
+132.1-2|What might a conventional latitude-and-longitude index help a bounding-box search do?
+139.1-2|Which types of index target multidimensional location queries?
+146.1-2|What combination of Yelp search features can a single search engine support?
+150.3-4|Why keep primary business records outside the search index?
+159.1|How can PostgreSQL support both nearby and text searches without a separate search service?
+185.1|When can the system compute which named areas contain a business?

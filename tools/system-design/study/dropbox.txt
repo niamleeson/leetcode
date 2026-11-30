@@ -1,0 +1,28 @@
+41.2|How does a returning client request just the files that changed since its last sync?
+50.1-2|When the file server uses its own disk, where do the bytes and metadata live?
+52.2-4|What fails if Dropbox keeps every file only on the server that received it?
+53.1-2|How does introducing blob storage change what the file server persists?
+55.2-3|Which two partial failures can leave file metadata and blob storage out of sync?
+67.2|What roles do signed URLs and chunking play in direct uploads?
+70.1-2|Why shouldn't a file download make an extra hop through the file server?
+71.1-2|How can a user download a private object directly from storage?
+76.1-2|Why can a direct storage download still be slow for distant users?
+77.1-2|How can repeat downloads be served closer to users?
+81.3-4|How can a CDN stop serving an outdated or deleted file?
+84.1-3|How does a per-file share list authorize a download?
+86.3-4|Why is listing everything shared with a user expensive with a per-file share list?
+87.1-2|Which inverse mapping speeds up the “shared with me” view?
+90.2|How can the two directions of the sharing relationship be updated together?
+94.1-2|What partition and sort keys support listing a user's file shares?
+96.1-2|What read cost does a separate share table accept in exchange for simpler writes?
+107.1-2|How can the service publish a new version without overwriting the old file in place?
+115.2|How many live sync connections does a device need when it watches many files?
+125.2|Does issuing a presigned upload URL require a network round trip to S3?
+128.1-2|How does the download path let a CDN serve private content?
+142.1-2|After a connection drops, how does the client know which parts to upload again?
+148.1|How does the client report a completed chunk in the PATCH-based design?
+150.2-3|Why can trusting only the client's upload-complete report corrupt metadata?
+157.1-2|Why fingerprint individual chunks in addition to the entire file?
+170.8|Why does chunking reduce the cost of syncing an edited file?
+172.3|Where must compression happen when uploads go directly to object storage?
+173.2|When does compression actually improve transfer time?

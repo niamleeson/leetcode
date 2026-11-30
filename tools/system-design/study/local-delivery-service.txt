@@ -1,0 +1,15 @@
+13.1|What concurrent-order outcome must inventory consistency prevent?
+34.1|What two operations must the service expose to cover discovery and checkout?
+42.1|Why might the catalog and inventory have different storage needs?
+59.2|What must happen when two customers try to buy the same remaining stock?
+61.1-2|What storage flexibility does separating orders and inventory provide?
+64.2|How can two multi-item orders deadlock while acquiring inventory locks?
+66.2-3|How does the single-database design handle competing orders for the final item?
+68.1-2|What independent scaling option disappears if orders and inventory share a database?
+79.2-3|What kind of distance is a coordinate-based search actually estimating?
+82.1-2|Why can the set of distribution centers be kept in memory for travel-time estimates?
+84.1-2|Why is calling the travel-time service for every distribution center wasteful?
+85.2-3|How can a cheap geographic filter reduce calls to the travel-time service?
+93.2-3|How should the availability service handle a cache miss?
+95.1-2|Which write should invalidate cached availability results?
+97.2|Which inventory operations go to the leader, and which can go to replicas?

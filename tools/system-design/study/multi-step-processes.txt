@@ -1,0 +1,16 @@
+18.4|What work remains after a stalled workflow has saved its progress?
+24.2|In what order does a saga compensate for completed actions?
+32.2|What must survive a failure between charging a customer and reserving stock?
+33.1+38.3|How does event-driven choreography represent progress and trigger the next step?
+47.2|Why does changing a long choreographed workflow get difficult?
+57.4|How does replay avoid repeating a completed activity?
+70.5|Where can you see the sequence of steps in orchestration versus choreography?
+71.3|How can a durable workflow wait for another service without polling?
+72.2|How are managed state-machine workflows specified?
+75.4|What limits the logic you can express in a managed state machine?
+83.1|Which workload suits Airflow, and where is it a poor fit?
+101.2|How does a durable engine resume a saga on a new worker?
+108.2|What happens to running Step Functions executions when their definition is updated?
+112.2|How can a workflow avoid adding large payloads to its history?
+117.3|Which resources are still needed while a durable workflow waits?
+120.2+121.4|How can a workflow make retrying external side effects safer?

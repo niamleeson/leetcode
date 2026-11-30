@@ -1,0 +1,18 @@
+33.2|Why let a price-history request specify its granularity?
+55.2|What workload difference suggests separating the history service from the crawler?
+77.2|What are the latency and database costs of periodically scanning for price drops?
+93.2-3|How does a price crawler discover product pages while avoiding cycles?
+95.2-3|Why does a uniform scan of all products miss the update target?
+100.1|How can product demand determine the polling interval?
+103.1-2|Which products does prioritizing existing user interest tend to miss?
+106.1-2|How can a browser extension collect prices during ordinary visits?
+110.2|Why can user browsing reduce the need for scheduled crawls?
+116.2-3|What evidence can help verify a price reported by browser extensions?
+119.2-3|Why can waiting for consensus delay a legitimate niche-product alert?
+122.1|How can the service show a reported price quickly and still verify it?
+127.2|What external cost does prioritizing verification crawls create?
+136.2+139.1|What triggers notification processing in the event-driven design?
+141.3|Why aggregate old prices into buckets before returning a long-range chart?
+144.3|Which index supports fetching precomputed chart points by product and time scale?
+146.2-3|Why can historical price charts tolerate a lag in their aggregates?
+148.1+149.2-3|How can time bucketing serve arbitrary price chart ranges without a dedicated precomputation job?

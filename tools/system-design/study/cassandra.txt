@@ -1,0 +1,14 @@
+14.1+15.1|How do the partition key and clustering key divide responsibility?
+26.1|How does the hash ring choose a position for a partition?
+32.1|How does Cassandra locate replica nodes on the ring?
+35.3|Why account for physical separation when placing replicas?
+42.3|Why do quorum reads and writes overlap?
+45.4|How can a coordinator locate data even when it does not hold the partition?
+57.1+61.2|How does a new write survive a crash before the memtable is flushed?
+64.1|What prevents immutable SSTables from accumulating obsolete entries forever?
+71.2|When does Cassandra stop routing work to an unresponsive node?
+77.4+79.1|What should guide table design, and what risk should be checked for each partition?
+88.2|Why use a channel ID in the Discord messages partition key?
+90.4-5|What happens to the access pattern when messages are bucketed by time?
+105.2|Why put sections of the same event in separate partitions?
+108.2|When does denormalization help a Cassandra read path?

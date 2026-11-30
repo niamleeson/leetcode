@@ -1,0 +1,38 @@
+64.2|Why might creating a large chat require batching the membership writes?
+68.1+69.1-2|How does the membership schema support looking up participants by chat and chats by user?
+91.1|How does the server learn that a connected recipient actually received a message?
+102.1-2|How would keeping attachments in the chat database affect the message path?
+104.3-4|What happens to chat-server bandwidth when files share the messaging connection?
+106.3|Why might a CDN be unnecessary for an attachment shared with a small chat?
+108.1-2|What bandwidth cost remains if a chat server proxies uploads into blob storage?
+109.3|What does a chat message carry once the attachment is uploaded separately?
+122.1|What basic deployment change first puts chat clients on different servers?
+123.2-3|Why can't the server receiving a message assume it owns the recipient's socket?
+126.1-2|How could a per-user topic route messages to the right chat server?
+127.1|Why is one Kafka topic per chat user expensive?
+131.2|How can deterministic user ownership route a notification directly to the correct chat server?
+134.1|Why must reconnects be coordinated when adding chat servers?
+138.2-3|Why are ephemeral Redis channels lighter than per-user Kafka topics?
+147.1+148.1|Why persist inbox entries before sending a real-time notification?
+154.1-2|Where does pub/sub add latency in the delivery path?
+159.1+161.3|What is the subscription-versus-publish trade-off when channels are per user?
+169.1|Why should the service track when a device stops being active?
+179.2|Why is an open WebSocket insufficient proof that a recipient is reachable?
+180.2-3|How does the client recover under the TCP-timeout design?
+181.1-2|Why can TCP keepalives leave an apparently connected client missing messages?
+182.3|What should the chat server do after repeated acknowledgement timeouts?
+184.1-2|When can an acknowledgement timeout fail to detect a dead connection?
+185.1-2|How can an application detect an idle but broken socket?
+187.1-2|What does a ten-second heartbeat interval imply at 200 million connected users?
+189.1|What delivery guarantee does Redis Pub/Sub give when a subscriber is absent?
+190.1-2|How can a connected client find missed messages even after notification loss?
+191.2-3|How do polling frequency and missed-message recovery time trade off?
+193.3-4|How does a chat client notice that a message was skipped?
+194.1-2|When can a per-chat sequence gap remain invisible?
+199.1|How can a heartbeat reveal a missed message in a quiet chat?
+203.1-2|What extra coordination does a per-user sequence number need?
+206.2|What extra work is needed to display late messages in chronological order?
+212.1|What write pattern results from tracking presence on every heartbeat?
+214.1-2|Why isn't writing every presence change a guarantee of fresh status?
+218.4|How can two chat servers avoid overwriting a newer last-seen time with an older one?
+230.1-2|What can make a last-seen timestamp go stale when it is written on disconnect?

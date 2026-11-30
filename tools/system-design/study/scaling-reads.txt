@@ -1,0 +1,15 @@
+13.1|Why does a lookup get more expensive as an unindexed table grows?
+18.4|When can more RAM improve database read latency?
+26.2|How can denormalization remove joins from a frequently visited profile page?
+33.2|How can the product page avoid computing the average rating on every read?
+39.3|What do synchronous and asynchronous replicas trade off?
+43.1|What database limit do read replicas leave intact?
+60.1-2|How does write-through caching affect consistency and write latency?
+62.1-2|What freshness risk comes with queueing cache invalidation work?
+71.2+72.3|How does edge caching affect round-trip time and invalidation?
+78.2|How can an active user’s feed be made cheaper to read?
+97.1|How does request coalescing change the load seen by the origin?
+98.3|How can a single popular post be distributed across cache keys?
+103.2|How can a cache prevent a stampede after a popular key expires?
+104.7-8|Why refresh cached entries at different times?
+124.2|Why include a content version in a URL or cache key?

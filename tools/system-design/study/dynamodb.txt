@@ -1,0 +1,16 @@
+23.2|What access pattern does a sort key enable within a partition?
+26.1-2|Which keys would let a chat client efficiently retrieve a specific conversation’s messages?
+36.1|How do hash-based routing and the sort-key tree cooperate on a composite-key query?
+40.1-2+42.1-2|How do local and global secondary indexes differ in which keys they can change?
+72.2+73.2|Why is a key-based query usually cheaper than a table scan?
+85.2|Does selecting only a subset of attributes reduce DynamoDB’s underlying read work?
+90.1+91.1|How does the choice of read consistency change what a caller may observe?
+93.2|Can an access pattern that requires the latest write rely on a global secondary index?
+105.1-2|What triggers a DynamoDB partition split?
+109.2|Which failure boundary does in-region replication address?
+111.4|How can an eventually consistent read trade freshness for latency?
+114.1|How can an application reach DynamoDB privately from its VPC?
+117.2-3|What kind of demand favors on-demand capacity over provisioned capacity?
+119.2|What write rate does one write capacity unit cover?
+126.4|What does DAX do with a strongly consistent read?
+129.1+131.1|How can a table change drive search indexing or downstream application work?

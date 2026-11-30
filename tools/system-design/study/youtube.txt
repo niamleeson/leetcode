@@ -1,0 +1,17 @@
+54.2|How does the proposed upload path keep large videos off the application servers?
+61.1|What playback problem can occur if a service only stores the uploader’s original format?
+62.2-3|What triggers creating alternate video formats after an upload?
+64.1-2|What streaming requirement do multiple full-length encodings still miss?
+65.1-2|How can the processing pipeline prepare video for incremental playback?
+67.2-3|What additional processing work comes with playable segments in multiple formats?
+70.2-3|How does downloading a whole file differ from starting a stream?
+73.1|What happens to a single-request video download when the connection breaks?
+76.4|How can the client keep playback going after it starts the first segment?
+79.5|Why divide a video into independently playable segments instead of arbitrary byte chunks?
+86.2|How should the player change its next segment request if available bandwidth drops?
+88.1-2|Which new decision moves to the client in adaptive bitrate streaming?
+102.1|How do video-processing workers exchange large intermediate files?
+105.3|Why model the video-processing pipeline as a directed acyclic graph?
+114.1|How can an interrupted client resume a video upload without repeating work?
+123.2|Which replication happens automatically for an S3 bucket and which requires configuration?
+131.3|How could processing begin before a video has finished uploading?

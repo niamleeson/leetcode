@@ -1,0 +1,20 @@
+42.3|What must the feed return so the client can fetch the next page?
+55.1|Where do a post’s metadata and media bytes go on the write path?
+78.2|How can a DynamoDB feed keep chronological order when timestamps tie?
+91.1|What limits complicate fetching all followed users’ posts in one DynamoDB batch?
+94.1|Why would computing feeds on demand give different users very different latency?
+105.1-2|Which feed data can be cached even before moving to fan-out on write?
+108.2|What expensive work still happens when recent posts are cached per author?
+110.2-3|Which index finds the followers whose feeds should receive a new post?
+137.4-5|Why does fan-out on write behave differently for a celebrity?
+138.1-3|How can Instagram give ordinary accounts fast feed reads without fanning out every celebrity post?
+146.2|What trade-off determines the follower threshold for switching feed strategies?
+158.1|How can a client create a post and upload large media without sending the bytes through the Post Service?
+165.1|How can the backend learn that a multipart upload has finished?
+169.2-3|What path do media bytes take when the API returns a direct S3 URL?
+171.2-3|Why might an image load slowly even when the S3 bucket is healthy?
+172.2-3|How can Instagram route a media request closer to the viewer?
+176.3|How can cache eviction hurt media latency even after deploying a CDN?
+178.3|Which signals help the CDN pick the best version of an image or video?
+181.2-3|What are the storage and upload costs of preparing multiple media versions?
+183.2|How does precomputing ordinary accounts’ feeds reduce read-time load?

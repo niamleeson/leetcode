@@ -1,17 +1,22 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { systemDesignArticles } from '../data/system-design-articles';
 import CondensedSystemDesignArticle from './CondensedSystemDesignArticle';
 import { useReadingPosition } from '../hooks/useReadingPosition';
 import ArticleCodeCopies from './ArticleCodeCopies';
 
+const SystemDesignStudy = lazy(() => import('./SystemDesignStudy'));
+const viewLabels = { condensed: 'Condensed notes', full: 'Full article', flashcards: 'Flashcards', swipe: 'Swipe review' } as const;
+type View = keyof typeof viewLabels;
+const articlePath = (slug: string, view: View) => `/system-design/${slug}${view === 'condensed' ? '' : '?view=' + view}`;
 const categories = ['Question breakdowns', 'Patterns', 'Key technologies'] as const;
 type Article = typeof systemDesignArticles[number];
 const articleUrl = (article: Article) => `${import.meta.env.BASE_URL}system-design/hello-interview/${article.filename}?v=${article.revision}`;
 const textLink = 'text-sm text-blue-400 hover:underline light:text-blue-700';
 const accordionStates = new Map<string, Map<string, boolean>>();
 
-function ArticleFrame({ article, onReady }: { article: Article; onReady: () => void }) {
+function ArticleFrame({ article, passage, onReady }: { article: Article; passage: number | null; onReady: () => void }) {
+  const showSourceRef = useRef<(() => void) | undefined>(undefined);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const cleanupRef = useRef<() => void>(() => {});
   const navigate = useNavigate();
@@ -21,7 +26,10 @@ function ArticleFrame({ article, onReady }: { article: Article; onReady: () => v
   const [codeContent, setCodeContent] = useState<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
-    if (status === 'ready') onReady();
+    if (status === 'ready') {
+      onReady();
+      showSourceRef.current?.();
+    }
   }, [status, onReady]);
 
   useEffect(() => {
@@ -50,6 +58,7 @@ function ArticleFrame({ article, onReady }: { article: Article; onReady: () => v
       body { display: flow-root !important; color: rgb(var(--foreground)); }
       #markdown { width: 100%; max-width: none !important; margin: 0 !important; padding: 0 !important; }
       #markdown img { background: white; }
+      #markdown [data-study-passage] { background: rgba(96, 165, 250, .16); outline: 2px solid #60a5fa; outline-offset: 2px; border-radius: 3px; }
       #markdown [data-reader-panel] { animation: none !important; }
       #markdown [data-reader-panel][hidden] { display: none !important; }
       #markdown button[aria-controls] { transition: none !important; }
@@ -112,6 +121,32 @@ function ArticleFrame({ article, onReady }: { article: Article; onReady: () => v
       accordions.set(button, panel);
       setExpanded(button, panel, savedAccordions.get(panel.id) ?? defaultExpanded);
     });
+    const expandAncestors = (target: HTMLElement) => {
+      accordions.forEach((panel, button) => {
+        if (panel.contains(target)) {
+          setExpanded(button, panel, true);
+          savedAccordions.set(panel.id, true);
+        }
+      });
+      resize();
+    };
+    const scrollToBlock = (target: HTMLElement) => {
+      const toolbarHeight = document.querySelector('[data-reading-mode-nav]')?.getBoundingClientRect().height ?? 0;
+      window.scrollTo({ top: window.scrollY + frame.getBoundingClientRect().top + target.getBoundingClientRect().top - toolbarHeight - 20, behavior: 'instant' });
+    };
+    if (passage !== null) {
+      // The deck generator indexes these blocks in the original article's document order.
+      const target = content.querySelectorAll<HTMLElement>('.mdx-p, li, pre')[passage];
+      if (target) {
+        expandAncestors(target);
+        target.dataset.studyPassage = String(passage);
+        target.tabIndex = -1;
+        showSourceRef.current = () => {
+          target.focus({ preventScroll: true });
+          scrollToBlock(target);
+        };
+      }
+    }
     const handleClick = (event: MouseEvent) => {
       const target = event.target as Element | null;
       const button = target?.closest<HTMLButtonElement>('button[aria-controls]');
@@ -134,18 +169,8 @@ function ArticleFrame({ article, onReady }: { article: Article; onReady: () => v
           try { id = decodeURIComponent(id); } catch { /* Keep malformed anchors harmless. */ }
           const heading = doc.getElementById(id);
           if (heading) {
-            // A direct section link can target content inside a collapsed solution.
-            accordions.forEach((panel, button) => {
-              if (panel.contains(heading)) {
-                setExpanded(button, panel, true);
-                savedAccordions.set(panel.id, true);
-              }
-            });
-            resize();
-            requestAnimationFrame(() => {
-              const toolbarHeight = document.querySelector('[data-reading-mode-nav]')?.getBoundingClientRect().height ?? 0;
-              window.scrollTo({ top: window.scrollY + frame.getBoundingClientRect().top + heading.getBoundingClientRect().top - toolbarHeight - 20 });
-            });
+            expandAncestors(heading);
+            requestAnimationFrame(() => scrollToBlock(heading));
           }
         } else {
           navigate(`/system-design/${linked.slug}?view=full`);
@@ -163,13 +188,14 @@ function ArticleFrame({ article, onReady }: { article: Article; onReady: () => v
       themeObserver.disconnect();
       doc.removeEventListener('click', handleClick);
       readerStyle.remove();
+      showSourceRef.current = undefined;
     };
     void doc.fonts.ready.then(() => {
       if (!frame.isConnected || frame.contentDocument !== doc) return;
       resize();
       setStatus('ready');
     });
-  }, [article.slug, navigate]);
+  }, [article.slug, navigate, passage]);
 
   return (
     <div>
@@ -197,36 +223,54 @@ function ArticleFrame({ article, onReady }: { article: Article; onReady: () => v
   );
 }
 
-function ArticleReader({ article, condensed }: { article: Article; condensed: boolean }) {
-    const [ready, setReady] = useState(false);
-    const onReady = useCallback(() => setReady(true), []);
-    const rememberPosition = useReadingPosition(`${article.slug}:${condensed ? 'condensed' : 'full'}`, ready);
-    const index = systemDesignArticles.findIndex(item => item.slug === article.slug);
-    const previous = systemDesignArticles[index - 1];
-    const next = systemDesignArticles[index + 1];
-    return (
-      <section data-reading-ready={ready} className="min-w-0 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link to="/system-design" className={textLink}>← All articles</Link>
-          {!condensed && <span className="text-xs text-gray-500 light:text-gray-600">{article.category}</span>}
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-semibold text-white light:text-gray-900">{article.title}</h2>
-          {!condensed && <a className={textLink} href={article.sourceUrl} target="_blank" rel="noreferrer">Original article</a>}
-        </div>
-        <nav data-reading-mode-nav aria-label={`${article.title} reading mode`} className="sticky top-0 z-20 flex flex-wrap gap-5 border-b border-gray-800 bg-gray-950 py-3 light:border-gray-200 light:bg-white">
-            <Link to={`/system-design/${article.slug}`} onClick={rememberPosition} aria-current={condensed ? 'page' : undefined} className={`${textLink} ${condensed ? 'font-semibold underline underline-offset-4' : ''}`}>Condensed notes</Link>
-            <Link to={`/system-design/${article.slug}?view=full`} onClick={rememberPosition} aria-current={!condensed ? 'page' : undefined} className={`${textLink} ${!condensed ? 'font-semibold underline underline-offset-4' : ''}`}>Full article</Link>
-        </nav>
-        {condensed ? (
-          <CondensedSystemDesignArticle key={article.slug} slug={article.slug} title={article.title} onReady={onReady} />
-        ) : <ArticleFrame key={article.slug} article={article} onReady={onReady} />}
-        <nav aria-label="Adjacent articles" className="flex flex-wrap justify-between gap-4 border-t border-gray-800 pt-5 light:border-gray-200">
-          {previous ? <Link className={textLink} to={`/system-design/${previous.slug}`}>← {previous.title}</Link> : <span />}
-          {next && <Link className={textLink} to={`/system-design/${next.slug}`}>{next.title} →</Link>}
-        </nav>
-      </section>
-    );
+function ArticleReader({ article, view, passage }: { article: Article; view: View; passage: number | null }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [ready, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
+  const studying = view === 'flashcards' || view === 'swipe';
+  const rememberPosition = useReadingPosition(studying || passage !== null ? null : `${article.slug}:${view}`, ready);
+  const index = systemDesignArticles.findIndex(item => item.slug === article.slug);
+  const previous = systemDesignArticles[index - 1];
+  const next = systemDesignArticles[index + 1];
+  const adjacentView = studying ? view : 'condensed';
+
+  useLayoutEffect(() => {
+    if (!studying) return;
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [studying]);
+
+  return (
+    <section ref={sectionRef} data-reading-ready={ready} className={`min-w-0 space-y-5 ${studying ? 'min-h-[100svh] scroll-mt-2 md:min-h-0' : ''}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link to={studying ? `/system-design?open=${view}` : '/system-design'} className={textLink}>← All articles</Link>
+        {view === 'full' && <span className="text-xs text-gray-500 light:text-gray-600">{article.category}</span>}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-semibold text-white light:text-gray-900">{article.title}</h2>
+        {view === 'full' && <a className={textLink} href={article.sourceUrl} target="_blank" rel="noreferrer">Original article</a>}
+      </div>
+      <nav data-reading-mode-nav aria-label={`${article.title} reading mode`} className="sticky top-0 z-20 flex flex-wrap gap-x-4 gap-y-1 border-b border-gray-800 bg-gray-950 py-2 light:border-gray-200 light:bg-white">
+        {(Object.keys(viewLabels) as View[]).map(mode => (
+          <Link key={mode} to={articlePath(article.slug, mode)} onClick={rememberPosition} aria-current={view === mode ? 'page' : undefined} className={`${textLink} py-1 ${view === mode ? 'font-semibold underline underline-offset-4' : ''}`}>{viewLabels[mode]}</Link>
+        ))}
+      </nav>
+      {studying ? (
+        <Suspense fallback={<p role="status" className="text-sm text-gray-400 light:text-gray-600">Loading study points…</p>}>
+          <SystemDesignStudy slug={article.slug} title={article.title} mode={view} />
+        </Suspense>
+      ) : view === 'full'
+        ? <ArticleFrame article={article} passage={passage} onReady={onReady} />
+        : <CondensedSystemDesignArticle slug={article.slug} title={article.title} onReady={onReady} />}
+      <nav aria-label="Adjacent articles" className="flex flex-wrap justify-between gap-4 border-t border-gray-800 pt-5 light:border-gray-200">
+        {previous ? <Link className={textLink} to={articlePath(previous.slug, adjacentView)}>← {previous.title}</Link> : <span />}
+        {next && <Link className={textLink} to={articlePath(next.slug, adjacentView)}>{next.title} →</Link>}
+      </nav>
+    </section>
+  );
 }
 
 export default function SystemDesignLibrary() {
@@ -235,7 +279,12 @@ export default function SystemDesignLibrary() {
   const query = params.get('q') || '';
   const category = params.get('category') || 'All';
   const article = systemDesignArticles.find(item => item.slug === slug);
-  const condensed = params.get('view') !== 'full';
+  const viewParam = params.get('view');
+  const view: View = viewParam === 'full' || viewParam === 'flashcards' || viewParam === 'swipe' ? viewParam : 'condensed';
+  const rawPassage = params.get('passage');
+  const passage = view === 'full' && rawPassage !== null && /^\d+$/.test(rawPassage) ? Number(rawPassage) : null;
+  const openParam = params.get('open');
+  const openAs = openParam === 'flashcards' || openParam === 'swipe' ? openParam : 'condensed';
 
   const updateFilter = (key: string, value: string) => {
     const next = new URLSearchParams(params);
@@ -246,19 +295,28 @@ export default function SystemDesignLibrary() {
   if (slug && !article) {
     return <div className="space-y-3 text-gray-300 light:text-gray-700"><p>Article not found.</p><Link className={textLink} to="/system-design">Back to all articles</Link></div>;
   }
-  if (article) return <ArticleReader key={`${article.slug}:${condensed}`} article={article} condensed={condensed} />;
+  if (article) return <ArticleReader key={`${article.slug}:${view}:${passage ?? ''}`} article={article} view={view} passage={passage} />;
 
   const filtered = systemDesignArticles.filter(item => (category === 'All' || item.category === category) && item.title.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <section className="space-y-6">
       <div className="space-y-4">
-        <p className="text-sm text-gray-400 light:text-gray-600">32 question breakdowns, 7 patterns, and 10 key technologies. Each article includes condensed notes, diagrams, and the full article.</p>
+        <p className="text-sm text-gray-400 light:text-gray-600">32 question breakdowns, 7 patterns, and 10 key technologies.</p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input aria-label="Search system design articles" type="search" value={query} onChange={e => updateFilter('q', e.target.value)} placeholder="Search articles…" className="min-w-0 flex-1 rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900" />
           <select aria-label="Article category" value={category} onChange={e => updateFilter('category', e.target.value)} className="rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-gray-200 light:border-gray-300 light:bg-white light:text-gray-800">
             <option value="All">All categories</option>
             {categories.map(name => <option key={name} value={name}>{name}</option>)}
           </select>
+        </div>
+        <div role="group" aria-label="Open articles as" className="flex flex-wrap items-center gap-1 text-sm">
+          <span className="mr-2 text-gray-400 light:text-gray-600">Open as</span>
+          {(['condensed', 'flashcards', 'swipe'] as const).map(mode => (
+            <button key={mode} type="button" aria-pressed={openAs === mode} onClick={() => updateFilter('open', mode === 'condensed' ? '' : mode)}
+              className={`rounded-md px-3 py-2 ${openAs === mode ? 'bg-blue-950 text-blue-200 light:bg-blue-100 light:text-blue-800' : 'text-gray-300 hover:bg-gray-800 light:text-gray-700 light:hover:bg-gray-100'}`}>
+              {mode === 'condensed' ? 'Notes' : viewLabels[mode]}
+            </button>
+          ))}
         </div>
         <p role="status" className="text-xs text-gray-500 light:text-gray-600">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'}</p>
       </div>
@@ -268,8 +326,8 @@ export default function SystemDesignLibrary() {
         return items.length ? <section key={name} className="space-y-3">
           <h2 className="text-lg font-semibold text-white light:text-gray-900">{name} <span className="ml-2 text-sm font-normal text-gray-500">{items.length}</span></h2>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map(item => <li key={item.slug}><Link to={`/system-design/${item.slug}`} className="flex h-full items-center justify-between gap-2 rounded-md border border-gray-800 bg-gray-900 px-4 py-3 text-sm text-gray-200 transition-colors hover:border-gray-600 hover:bg-gray-800 light:border-gray-200 light:bg-white light:text-gray-800 light:hover:border-gray-400 light:hover:bg-gray-50">
-              <span>{item.title}</span><span className="text-xs text-blue-400 light:text-blue-700">Notes</span>
+            {items.map(item => <li key={item.slug}><Link to={articlePath(item.slug, openAs)} className="flex h-full items-center justify-between gap-2 rounded-md border border-gray-800 bg-gray-900 px-4 py-3 text-sm text-gray-200 transition-colors hover:border-gray-600 hover:bg-gray-800 light:border-gray-200 light:bg-white light:text-gray-800 light:hover:border-gray-400 light:hover:bg-gray-50">
+              <span>{item.title}</span><span className="text-xs text-blue-400 light:text-blue-700">{openAs === 'condensed' ? 'Notes' : viewLabels[openAs]}</span>
             </Link></li>)}
           </ul>
         </section> : null;

@@ -1,0 +1,12 @@
+17.1|What should a gateway validate before forwarding a request?
+41.1|Which pieces of a request can determine its backend destination?
+42.1+43.1|How can the client and backend use different network protocols?
+44.1-2|Why transform the response on its way back to the client?
+47.1-2|When can a gateway serve a response without calling the backend again?
+49.1+50.1|When would you cache part of a response instead of the whole thing?
+51.1+52.1|How can a gateway expire cached data, and where can it keep that data?
+54.2-3|What property makes it straightforward to add gateway instances?
+56.1+57.1|Which two different legs of a request may need load balancing?
+60.1+61.1|How can users reach a nearby regional gateway?
+62.1|What must gateways in several regions keep synchronized?
+102.2|How does a gateway change a client’s dependency on service topology?

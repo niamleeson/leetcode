@@ -1,0 +1,15 @@
+6.6|How can a slow synchronous operation generate duplicate work?
+11.6+13.4|How does asynchronous execution let the API and workers scale separately?
+25.1|What additional operational signals does a worker queue require?
+32.4|What job-durability risk comes with an in-memory Redis queue?
+35.2|When is a retained append-only log useful for background processing?
+40.6|What constraints matter before using serverless functions for long jobs?
+74.3+75.2|How does the worker timeout affect recovery after a crash?
+79.2|What should happen to a job that repeatedly fails?
+84.5-6|How can a submission retry return the same job to the caller?
+86.2|What property must a job have when a worker can die halfway through?
+90.3|What can the API do when workers cannot drain the backlog?
+91.5-6|Why can worker CPU be a late signal for scaling?
+94.5|How could a large fan-out job share worker capacity without monopolizing it?
+96.2|How can fast and slow queues handle jobs whose duration is unknown?
+100.1|When a simple chain advances, in what order should the worker enqueue the successor and mark itself done?

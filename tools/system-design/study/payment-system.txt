@@ -1,0 +1,22 @@
+45.2|What lets a merchant learn about payment status changes without repeatedly polling?
+62.3+64.1|How does asynchronous payment processing affect the state the system must keep?
+100.2|What credential does a payment platform issue when a merchant joins?
+104.1|Why is an unmanaged merchant API key a liability?
+115.1|What should a gateway verify about a request nonce?
+118.1-2|What data-handling responsibility does a merchant assume by collecting card details on its own server?
+120.1-2|Why does processing card data on every merchant server increase risk?
+123.1|What browser property keeps card fields inside a payment iframe private from the merchant page?
+126.3-4|What exposure remains when card details are protected only in transit?
+128.1-2|Where does client-side card encryption take place?
+133.1|Why is a record of only the latest transaction status insufficient for auditing?
+138.2-3|Which payment queries does a current-state-only database serve well?
+142.1-2|What information would an auditor be missing in a table of current statuses?
+144.1|How can payment history be retained alongside mutable payment records?
+149.1-2|Why separate long-lived audit data from high-volume operational writes?
+170.1|How does change data capture separate the scaling of the transaction and audit paths?
+174.4|Why can’t a timeout alone establish that a payment failed?
+182.1+183.1+184.1+186.1+187.1|How can treating a timeout as a failed charge result in billing the customer twice?
+191.1-2|How can a database constraint prevent a retried payment from creating a second charge?
+193.1-2|What operational weakness remains when payment reconciliation is manual?
+214.1|Why can a payment completion event be missing even with CDC?
+224.1|Which payment data can move to cold storage?

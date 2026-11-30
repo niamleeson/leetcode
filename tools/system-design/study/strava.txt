@@ -1,0 +1,13 @@
+60.1+62.1|How can an activity timer exclude all the time an athlete spent paused?
+73.1|How can the app update total distance after receiving one more GPS point?
+80.3|How does the friendship schema support fast lookups while preventing duplicates?
+95.1|What network traffic does recording the activity on the client eliminate?
+104.1|What should the app restore before recording more GPS points after a restart?
+120.2|Why consider sharding completed activities by time?
+140.1|How often should a friend’s client poll for live progress in the proposed design?
+144.1-2|How could the database calculate an athlete distance leaderboard on demand?
+148.3-4|Why does calculating total distance on every leaderboard request scale poorly?
+149.1-2|How can a periodic job speed up leaderboard reads?
+151.1-2|What does a cached leaderboard show right after a new run?
+152.2-4|How can a completed activity update the athlete's rank immediately in Redis?
+173.1-2|What needs to stay consistent when Redis serves an athlete leaderboard?

@@ -1,0 +1,18 @@
+67.2|What goes wrong if checking stock and decrementing it are separate operations?
+69.4|When a reservation expires, why must its unit be returned to available inventory?
+76.2+86.2|How does the system learn about a failed payment, and what happens to the reservation?
+106.1-2|What property of Redis helps make a stock claim atomic?
+116.5|What bottleneck remains if all shoppers compete for one Redis key?
+140.1-2|Why put the claim and the reservation record in the same database transaction?
+146.2-3|Why control admissions even after spreading claims across many inventory rows?
+151.2|How can the cleanup interval keep an expired unit unavailable?
+153.1|How can a delayed job reclaim a reservation closer to its expiration time?
+164.1-2|Why isn't a delayed message an exact expiration timer?
+167.1|How can incoming shoppers reclaim expired stock on demand?
+187.1-2|What work moves onto an occasional reservation request with on-demand reclamation?
+196.1|How can load testing inform a reservation endpoint’s admission limit?
+200.2-3|Why might returning 429 under a flash-sale spike make traffic worse?
+202.1-2|What changes in the shopper's request path when the sale has a waiting room?
+219.1-2|What costs must be balanced when choosing how quickly to admit shoppers?
+226.2|How should a waiting room prevent one shopper from claiming several places?
+228.3|How does admission order change when a sale opens?

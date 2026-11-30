@@ -1,0 +1,24 @@
+51.4|Why is short polling expensive when comments must arrive almost immediately?
+58.3|What query does the client need to load comments posted before it joined?
+62.3-4|What does the client advance when using offset pagination for older comments?
+64.4|Why can insertions or deletions shift which comments appear on the next page?
+65.4-5|How does the last comment on the current page help request the next one?
+69.1|What database support does an efficient comment cursor still require?
+71.2|How does server push remove guesswork from comment delivery?
+74.3-4|How could a WebSocket deliver comments as they arrive?
+76.1|Why might a two-way channel be unnecessary for each live viewer?
+79.2|How can the system use different protocols for posting and receiving comments?
+87.3|What resource grows with the number of viewers when using SSE?
+97.3-4|How can a shared pub/sub channel get new comments to viewers on different servers?
+98.2-3|What work is wasted when every messaging server subscribes to every comment?
+103.2-3|How can the load balancer keep viewers of the same video near each other?
+104.2-3|Why can viewer churn lead to subscription changes on messaging servers?
+106.2|How does a dispatcher deliver new comments differently from a shared pub/sub channel?
+111.2|What routing information does a dispatcher need to keep up to date?
+118.4|How can comment sampling keep a mega-stream readable as its audience grows?
+120.1-2|Which resource still scales with the audience even after sampling comments?
+123.1-2|How can periodic CDN snapshots replace per-viewer SSE connections?
+129.2|When would the article switch from co-location to sampling or CDN snapshots?
+131.2-3|Which comments are lost if a reconnect simply resumes the live stream?
+136.3-4|What should a mobile comment stream do when the app returns to the foreground?
+139.1-2|What coordination is needed between catch-up requests and the live SSE stream?

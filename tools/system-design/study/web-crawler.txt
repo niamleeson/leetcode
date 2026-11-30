@@ -1,0 +1,13 @@
+58.2+61.4|How does splitting fetching from extraction help with failures and parser upgrades?
+65.1-2|Why might a failed URL never be retried if its retry timer lives only in memory?
+66.4|How does a Kafka consumer know when to attempt a delayed fetch?
+68.2|How does an undeleted SQS message become available to another crawler?
+97.2|Why must claiming permission to crawl a domain be atomic across workers?
+110.2+111.3|Why add jitter to per-domain retries?
+120.3|How can the crawler achieve high total throughput and still be polite to individual sites?
+133.1|Where can a worker reject an already visited URL before scheduling another fetch?
+135.1-2|How can the crawler recognize identical page contents at different URLs?
+136.3|What write overhead comes with indexing page hashes?
+138.3|Which options can store a Bloom filter if RedisBloom is unavailable?
+139.1-3|What could a Bloom filter false positive cause the crawler to skip?
+149.2|How can the crawler avoid downloading a large file it plans to discard?

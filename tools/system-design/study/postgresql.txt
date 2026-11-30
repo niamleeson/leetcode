@@ -1,0 +1,15 @@
+24.2+29.1|Why might an automatically indexed primary key leave a frequent query slow?
+60.1|How does a PostGIS spatial index narrow location searches?
+70.1|When can a covering index avoid a table read?
+73.1|What workload makes a partial index attractive?
+80.2|What work can a read skip that a write must often perform?
+100.3|Why can a commit finish before modified data pages reach their final files?
+125.3|How does batching change the number of transaction commits?
+136.2|How does partitioning by time help a query for recent posts?
+148.5+149.1|How does choosing synchronous versus asynchronous replicas affect commit latency and durability?
+164.2+263.1|What must atomicity guarantee for a transfer between two accounts?
+187.1|What must an application be prepared to do under serializable isolation?
+195.1-2|What phantom-read behavior does PostgreSQL provide at repeatable read?
+200.1|Under which conflict pattern is optimistic concurrency control attractive?
+221.2|Why do extreme write rates put pressure on PostgreSQL?
+273.1|What promise does the database make when it reports a durable commit?

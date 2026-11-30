@@ -1,0 +1,12 @@
+18.3|How do partitions make parallel consumption possible?
+23.5|What can independent consumer groups do with a retained log?
+52.1+54.3|What happens to followers and leadership when a broker fails?
+55.3|Why does Kafka let consumers pull instead of pushing messages to them?
+82.4|How does increasing the partition count let a topic use more brokers?
+86.1-2|What ordering trade-off comes with distributing related messages across partitions?
+91.6|What must happen before a producer receives an acknowledgement with acks=all?
+96.5|Why can a consumer see the same record again after a crash?
+103.6|What can a consumer do with a record that repeatedly fails?
+107.2|How do producers reduce the network overhead per message?
+111.2|Why does the distribution of keys matter for useful parallelism?
+112.1-2|What determines how far back a consumer can replay old records?

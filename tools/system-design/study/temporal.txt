@@ -1,0 +1,15 @@
+26.2+160.1|Why must external side effects be safe to retry?
+29.1|Which work can a replacement worker skip when replaying a partially completed order?
+47.1|Why must workflow code be deterministic?
+49.2|What time should a replayed workflow observe on a new worker?
+60.1+71.1|What occupies a worker during a durable five-day sleep?
+84.1|How can a delivery webhook wake a waiting order workflow?
+95.2|How does Temporal divide scaling responsibility between History and Matching?
+99.3|How do application workers obtain and complete tasks?
+105.1+111.2|How does Temporal avoid losing the next task if History crashes right after a commit?
+106.1-2|Why persist mutable state alongside the full event history?
+119.2|What is the benefit of routing another task to a workflow’s sticky queue?
+132.2-3|Where does a task wait when no worker is polling?
+133.1|How can one heavily used task queue span multiple Matching instances?
+136.3|When would adding application workers leave a bottleneck untouched?
+147.1|How can a workflow move on when a driver declines or times out?
