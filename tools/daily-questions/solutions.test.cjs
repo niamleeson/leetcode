@@ -347,3 +347,12 @@ test('3934: every rolling hash matches independent BigInt arithmetic through mod
   assert.ok(largeOutgoing > 0, 'Exercise outgoing products that need modulo reduction');
   assert.ok(negativeDifference > 0, 'Exercise negative subtraction before modular normalization');
 });
+
+test('2076: each accepted request preserves every restricted separation', () => {
+  const solve = load(2076, 'friendRequests');
+  equal(solve(3, [[0, 1]], [[0, 2], [2, 1]]), [true, false]);
+  equal(solve(3, [[0, 1]], [[1, 2], [0, 2]]), [true, false]);
+  equal(solve(5, [[0, 1], [1, 2], [2, 3]], [[0, 4], [1, 2], [3, 1], [3, 4]]), [true, false, true, false]);
+  equal(solve(4, [[0, 3]], [[0, 1], [2, 3], [1, 0], [3, 1], [2, 3]]), [true, true, true, false, true]);
+  equal(solve(4, [], [[0, 1], [2, 0], [3, 2], [3, 0]]), [true, true, true, true]);
+});
