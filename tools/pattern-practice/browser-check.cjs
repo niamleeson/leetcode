@@ -74,7 +74,8 @@ async function check() {
     assert.equal(await selector.inputValue(), '9');
     await page.setViewportSize({ width: 1280, height: 850 });
     await page.goto(base + '#/neetcode-algo-practice/stack?chapter=2');
-    await selector.waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Stack', exact: true }).waitFor();
+    await list.getByText('Turn arrivals into departures', { exact: true }).waitFor();
     assert.equal(await selector.inputValue(), '2');
     await list.getByRole('link').first().click();
     await page.locator('[data-solution-section="solution"] pre').first().waitFor();
