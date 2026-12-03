@@ -1,0 +1,70 @@
+{
+  "id": 1202,
+  "date": "2026-12-02",
+  "comparison": {
+    "kind": "same-approach",
+    "summary": "Both solutions merge swappable indices with union-find and sort the characters of each connected group. They place the same smallest reachable character at every position.",
+    "details": [
+      "Your JavaScript joins the smaller group to the larger one. The existing TypeScript implementation attaches the first root to the second without tracking sizes. Both compress paths during find.",
+      "Your code stores each group’s indices in ascending order and writes its sorted characters directly to those positions. The catalog code stores characters by root in descending order and pops the smallest one when visiting each position."
+    ]
+  },
+  "solutions": [
+    {
+      "title": "Group swappable indices and fill them in alphabetical order",
+      "code": "var smallestStringWithSwaps = function(s, pairs) {\n    const n = s.length;\n    const parent = Array(n);\n    const size = Array(n).fill(1);\n\n    // Initially, every index belongs to its own group.\n    for (let i = 0; i < n; i++) {\n        parent[i] = i;\n    }\n\n    // Find a group's root with path compression.\n    function find(i) {\n        if (parent[i] !== i) {\n            parent[i] = find(parent[i]);\n        }\n\n        return parent[i];\n    }\n\n    // Attach the smaller group to the larger group.\n    function union(a, b) {\n        const rootA = find(a);\n        const rootB = find(b);\n\n        if (rootA === rootB) return;\n\n        if (size[rootA] < size[rootB]) {\n            parent[rootA] = rootB;\n            size[rootB] += size[rootA];\n        } else {\n            parent[rootB] = rootA;\n            size[rootA] += size[rootB];\n        }\n    }\n\n    // Merge all groups that can exchange characters.\n    for (const [a, b] of pairs) {\n        union(a, b);\n    }\n\n    // Collect indices by group root, in ascending index order.\n    const groups = new Map();\n\n    for (let i = 0; i < n; i++) {\n        const root = find(i);\n\n        if (!groups.has(root)) {\n            groups.set(root, []);\n        }\n\n        groups.get(root).push(i);\n    }\n\n    const result = s.split(\"\");\n\n    for (const indices of groups.values()) {\n        const characters = [];\n\n        // Collect characters that can be rearranged freely.\n        for (const index of indices) {\n            characters.push(s[index]);\n        }\n\n        characters.sort();\n\n        // Place smaller characters at earlier indices.\n        for (let i = 0; i < indices.length; i++) {\n            result[indices[i]] = characters[i];\n        }\n    }\n\n    return result.join(\"\");\n};",
+      "intuition": "Suppose you can swap positions 0 and 1, and positions 1 and 2. A character can travel from 0 to 2 through position 1. A connected group therefore tells you which letters each position can receive. The earliest position where two strings differ decides which is smaller.",
+      "approach": "Start each index in its own group. Join the groups for every allowed pair. Visit the indices from left to right and collect them by their final root. For each group, sort its letters and write them back in that same left-to-right index order.",
+      "hints": [
+        "If a letter can travel from index A to B and from B to C, which positions can share letters even without a direct swap?",
+        "Which letter should go at the earliest position in each connected group?",
+        "Collect the indices from left to right. What order do they already have when it is time to put their letters back?"
+      ],
+      "englishPseudocode": {
+        "javascript": "FUNCTION build the smallest reachable string\n    Give every index a group of size one and make it its own parent\n\n    FUNCTION find the root of an index\n        If the index has a different parent\n            Find the root of that parent and point the index directly to it\n        Return the root\n\n    FUNCTION join the groups containing two indices\n        Find both roots\n        If the roots match, finish because the indices already share a group\n        If the first group is smaller\n            Attach its root to the second root and add its size to the second group\n        Otherwise\n            Attach the second root to the first and add its size to the first group\n\n    For each allowed pair of indices\n        Join their groups\n\n    Visit each index from left to right\n        Find the root it belongs to\n        If this is the first index seen for that root, start a list for it\n        Append the index to the list\n\n    Copy the string into a writable result\n    For each group's list of indices\n        Collect the original letter at each listed position\n        Sort those letters alphabetically\n        Fill the listed positions in order with the sorted letters\n    Join the result into a string and return it",
+        "python": "FUNCTION build the smallest reachable string\n    Give every index a group of size one and make it its own parent\n\n    FUNCTION find the root of an index\n        If the index has a different parent\n            Find the root of that parent and point the index directly to it\n        Return the root\n\n    FUNCTION join the groups containing two indices\n        Find both roots\n        If the roots match, finish because the indices already share a group\n        If the first group is smaller\n            Attach its root to the second root and add its size to the second group\n        Otherwise\n            Attach the second root to the first and add its size to the first group\n\n    For each allowed pair of indices\n        Join their groups\n\n    Visit each index from left to right\n        Find the root it belongs to\n        If this is the first index seen for that root, start a list for it\n        Append the index to the list\n\n    Copy the string into a writable result\n    For each group's list of indices\n        Collect the original letter at each listed position\n        Sort those letters alphabetically\n        Fill the listed positions in order with the sorted letters\n    Join the result into a string and return it"
+      },
+      "explanation": "Swaps along a path can move a letter to any position in its connected group. In particular, swapping along the path and back can exchange its endpoints while restoring the intermediate letters. This allows any arrangement within a group. Assigning the smallest remaining letter to the group’s earliest unfilled index minimizes the first position that could differ, and leaves a reachable arrangement of the remaining letters.",
+      "timeComplexity": "O((N + M) × α(N) + N log N) amortized",
+      "spaceComplexity": "O(N) auxiliary space",
+      "variables": {
+        "N": "number of characters in the string",
+        "M": "number of allowed swap pairs",
+        "α(N)": "inverse Ackermann function, the amortized cost factor for union-find with path compression and union by size"
+      },
+      "timeComplexityBreakdown": {
+        "variables": "N counts characters and M counts pairs. α(N) is the inverse Ackermann function.",
+        "phases": [
+          {
+            "label": "Create the parent and size arrays",
+            "cost": "O(N)"
+          },
+          {
+            "label": "Join each pair and find the root of every index",
+            "cost": "O((M + N) × α(N)) amortized"
+          },
+          {
+            "label": "Sort each group’s letters, at most the cost of sorting all N letters together",
+            "cost": "O(N log N)"
+          },
+          {
+            "label": "Collect letters, fill the result, and join it into a string",
+            "cost": "O(N)"
+          }
+        ],
+        "simplifications": [
+          "O(N + (M + N) × α(N) + N log N + N)",
+          "O((M + N) × α(N) + N log N) amortized"
+        ],
+        "note": "All lists together hold N indices. The parent and size arrays, result, and largest temporary letter list each need at most O(N) space."
+      },
+      "example": "s = \"dcab\"\npairs = [[0, 3], [1, 2]]\nOutput = \"bacd\"",
+      "notes": [
+        "Indices in one group can be far apart in the string. Visiting them left to right during grouping eliminates a second sort of the indices."
+      ],
+      "walkthrough": "Start with s = \"dcab\" and pairs = [[0,3],[1,2]]. The letters at indices 0, 1, 2 and 3 are d, c, a and b.\n\n1. Initialize parent = [0,1,2,3] and size = [1,1,1,1]. Each index is its own root.\n2. For [0,3], roots 0 and 3 both have size 1. The tie goes to root 0. Point 3 to 0 and raise size[0] to 2. Parent is now [0,1,2,0].\n3. For [1,2], roots 1 and 2 both have size 1. Point 2 to 1 and raise size[1] to 2. Parent is now [0,1,1,0].\n4. Index 0 has root 0. Start group 0 with [0]. Index 1 has root 1. Start group 1 with [1].\n5. Index 2 follows its parent to root 1, so group 1 becomes [1,2]. Index 3 follows its parent to root 0, so group 0 becomes [0,3].\n6. Copy \"dcab\" into the result. Group 0 owns positions [0,3]. Read [d,b] from the original string and sort them into [b,d]. Write b at 0 to get \"bcab\", then d at 3 to get \"bcad\".\n7. Group 1 owns positions [1,2]. Read [c,a] and sort them into [a,c]. Write a at 1 to get \"baad\", then c at 2 to get \"bacd\".\n\nJoin the four positions and return \"bacd\".",
+      "pythonCode": "class Solution:\n    def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:\n        n = len(s)\n        parent = list(range(n))\n        size = [1] * n\n\n        def find(i):\n            if parent[i] != i:\n                parent[i] = find(parent[i])\n            return parent[i]\n\n        def union(a, b):\n            root_a = find(a)\n            root_b = find(b)\n            if root_a == root_b:\n                return\n\n            if size[root_a] < size[root_b]:\n                parent[root_a] = root_b\n                size[root_b] += size[root_a]\n            else:\n                parent[root_b] = root_a\n                size[root_a] += size[root_b]\n\n        for a, b in pairs:\n            union(a, b)\n\n        # The scan puts each group's positions in ascending order.\n        groups = {}\n        for i in range(n):\n            root = find(i)\n            if root not in groups:\n                groups[root] = []\n            groups[root].append(i)\n\n        result = list(s)\n        for indices in groups.values():\n            characters = [s[index] for index in indices]\n            characters.sort()\n            for i in range(len(indices)):\n                result[indices[i]] = characters[i]\n\n        return \"\".join(result)",
+      "pythonWalkthrough": "Start with s = \"dcab\" and pairs = [[0,3],[1,2]]. The letters at indices 0, 1, 2 and 3 are d, c, a and b.\n\n1. Initialize parent = [0,1,2,3] and size = [1,1,1,1]. Each index is its own root.\n2. For [0,3], roots 0 and 3 both have size 1. The tie goes to root 0. Point 3 to 0 and raise size[0] to 2. Parent is now [0,1,2,0].\n3. For [1,2], roots 1 and 2 both have size 1. Point 2 to 1 and raise size[1] to 2. Parent is now [0,1,1,0].\n4. Index 0 has root 0. Start group 0 with [0]. Index 1 has root 1. Start group 1 with [1].\n5. Index 2 follows its parent to root 1, so group 1 becomes [1,2]. Index 3 follows its parent to root 0, so group 0 becomes [0,3].\n6. Create the result list [d,c,a,b] from \"dcab\". Group 0 owns positions [0,3]. Read [d,b] from the original string and sort them into [b,d]. Write b at 0 to get \"bcab\", then d at 3 to get \"bcad\".\n7. Group 1 owns positions [1,2]. Read [c,a] and sort them into [a,c]. Write a at 1 to get \"baad\", then c at 2 to get \"bacd\".\n\nJoin the four positions and return \"bacd\"."
+    }
+  ]
+}

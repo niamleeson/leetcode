@@ -269,7 +269,7 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
     const dailyChunks = new Set();
     const practiceChunks = new Set();
     page.on('request', request => {
-      const match = request.url().match(/\/(2026-11-\d{2})-[^/]+\.js(?:\?|$)/);
+      const match = request.url().match(/\/(\d{4}-\d{2}-\d{2})-[^/]+\.js(?:\?|$)/);
       if (match) dailyChunks.add(match[1]);
       const practice = request.url().match(/\/(zero-one-knapsack|unbounded-knapsack|mixed-knapsack)-[^/]+\.js(?:\?|$)/);
       if (practice) practiceChunks.add(practice[1]);
@@ -360,14 +360,17 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
           await themedPage.waitForFunction(() => document.querySelector('aside').getBoundingClientRect().right <= 0);
         }
         await checkOverflow(themedPage);
-        await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `list-${width}-${theme}.png`), fullPage: true });
+        await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `list-${width}-${theme}.png`), fullPage: width >= 600 });
         const firstLink = dailyList(themedPage).locator('a').first();
         if (width < 600) await firstLink.tap();
         else { await firstLink.focus(); await firstLink.press('Enter'); }
         await checkDaily(themedPage, entries[0], 0);
-        await themedPage.getByRole('region', { name: 'Saved solution: DFS without memoization', exact: true }).getByRole('button', { name: 'JavaScript', exact: true }).click();
+        const latest = entries[0];
+        const bilingual = latest.solutions.find(solution => solution.pythonCode);
+        const languageControls = bilingual && themedPage.getByRole('region', { name: `Saved solution: ${bilingual.title}`, exact: true });
+        if (languageControls) await languageControls.getByRole('button', { name: 'JavaScript', exact: true }).click();
         await checkTemplate(themedPage, entries[0].solutions);
-        await checkComparison(themedPage, width, entries[0]);
+        if (hasComparison(latest)) await checkComparison(themedPage, width, latest);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `problem-${width}-${theme}.png`) });
         await themedPage.locator('[data-solution-section="intuition"]').first().scrollIntoViewIfNeeded();
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `intuition-${width}-${theme}.png`) });
@@ -375,12 +378,14 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
         await firstCode.scrollIntoViewIfNeeded();
         await checkOverflow(themedPage);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `code-${width}-${theme}.png`) });
-        await themedPage.getByRole('region', { name: `Saved solution: ${entries[0].solutions[1].title}`, exact: true }).getByRole('button', { name: 'Python', exact: true }).click();
-        await checkTemplate(themedPage, entries[0].solutions);
-        await checkComparison(themedPage, width, entries[0]);
-        await firstCode.scrollIntoViewIfNeeded();
-        await checkOverflow(themedPage);
-        await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-python-${width}-${theme}.png`) });
+        if (languageControls) {
+          await languageControls.getByRole('button', { name: 'Python', exact: true }).click();
+          await checkTemplate(themedPage, latest.solutions);
+          if (hasComparison(latest)) await checkComparison(themedPage, width, latest);
+          await firstCode.scrollIntoViewIfNeeded();
+          await checkOverflow(themedPage);
+          await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `daily-python-${width}-${theme}.png`) });
+        }
         await themedPage.locator('section[aria-label$=" walkthrough"]').first().getByRole('heading', { name: 'Step-by-Step Walkthrough', exact: true }).scrollIntoViewIfNeeded();
         await checkOverflow(themedPage);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-walkthrough-${width}-${theme}.png`) });

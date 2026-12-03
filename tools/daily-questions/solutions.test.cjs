@@ -356,3 +356,61 @@ test('2076: each accepted request preserves every restricted separation', () => 
   equal(solve(4, [[0, 3]], [[0, 1], [2, 3], [1, 0], [3, 1], [2, 3]]), [true, true, true, false, true]);
   equal(solve(4, [], [[0, 1], [2, 0], [3, 2], [3, 0]]), [true, true, true, true]);
 });
+
+test('3360: the winner changes at each legal move threshold', () => {
+  const solve = load(3360, 'canAliceWin');
+  const thresholds = [10, 19, 27, 34, 40, 45, 49];
+  for (let n = 1; n <= 50; n++) {
+    const moves = thresholds.filter(total => total <= n).length;
+    assert.equal(solve(n), moves % 2 === 1, 'n = ' + n);
+  }
+});
+
+test('1357: one cashier discounts every nth entire bill, including repeat cycles', () => {
+  const Cashier = load(1357, 'Cashier');
+  const cashier = new Cashier(3, 25, [7, 2], [10, 30]);
+  for (const expected of [70, 70, 52.5, 70, 70, 52.5]) {
+    assert.equal(cashier.getBill([2, 7], [2, 1]), expected);
+  }
+  assert.equal(new Cashier(1, 100, [5], [25]).getBill([5], [3]), 0);
+});
+
+test('1201: rank counts shared multiples once and reaches the inclusive upper bound', () => {
+  const solve = load(1201, 'nthUglyNumber');
+  for (let a = 1; a <= 6; a++) {
+    for (let b = 1; b <= 6; b++) {
+      for (let c = 1; c <= 6; c++) {
+        const multiples = Array.from({ length: 72 }, (_, i) => i + 1)
+          .filter(x => x % a === 0 || x % b === 0 || x % c === 0);
+        for (const rank of [1, 7, 12]) {
+          assert.equal(solve(rank, a, b, c), multiples[rank - 1]);
+        }
+      }
+    }
+  }
+  assert.equal(solve(22, 2, 3, 5), 30);
+  assert.equal(solve(2, 1000000000, 1000000000, 1), 2);
+  assert.equal(solve(1000000000, 2, 2, 2), 2000000000);
+  assert.equal(solve(1000000000, 2, 217983653, 336916467), 1999999984);
+});
+
+test('1202: characters can move through chains but stay within their component', () => {
+  const solve = load(1202, 'smallestStringWithSwaps');
+  assert.equal(solve('dcab', [[0, 3], [1, 2]]), 'bacd');
+  assert.equal(solve('dcab', [[0, 3], [1, 2], [0, 2]]), 'abcd');
+  assert.equal(solve('cba', []), 'cba');
+});
+
+test('1203: grouped topological order handles parallel group edges and both kinds of cycles', () => {
+  const solve = load(1203, 'sortItems');
+  const groups = [0, 0, 1, 1, -1];
+  const deps = [[], [], [0], [1], []];
+  const order = Array.from(solve(5, 2, [...groups], deps));
+  assert.deepEqual([...order].sort((a, b) => a - b), [0, 1, 2, 3, 4]);
+  const position = item => order.indexOf(item);
+  assert.equal(Math.abs(position(0) - position(1)), 1);
+  assert.equal(Math.abs(position(2) - position(3)), 1);
+  assert.ok(position(0) < position(2) && position(1) < position(3));
+  equal(solve(2, 1, [0, 0], [[1], [0]]), [], 'item cycle');
+  equal(solve(4, 2, [0, 0, 1, 1], [[], [2], [], [0]]), [], 'group cycle only');
+});
