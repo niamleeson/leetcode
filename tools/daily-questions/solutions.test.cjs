@@ -414,3 +414,23 @@ test('1203: grouped topological order handles parallel group edges and both kind
   equal(solve(2, 1, [0, 0], [[1], [0]]), [], 'item cycle');
   equal(solve(4, 2, [0, 0, 1, 1], [[], [2], [], [0]]), [], 'group cycle only');
 });
+
+test('3884: return the earliest mirrored match, including the center for odd lengths', () => {
+  const firstMatchingIndex = load(3884, 'firstMatchingIndex');
+  for (const [input, expected] of [
+    ['abcacbd', 1], ['abc', 1], ['abcdab', -1], ['q', 0],
+    ['abba', 0], ['abbz', 1], ['az', -1],
+  ]) {
+    assert.equal(firstMatchingIndex(input), expected, input);
+  }
+});
+
+test('3561: remove the leftmost eligible pair, including wraparound and newly adjacent letters', () => {
+  const resultingString = load(3561, 'resultingString');
+  for (const [input, expected] of [
+    ['abc', 'c'], ['adcb', ''], ['zadb', 'db'], ['az', ''],
+    ['za', ''], ['cba', 'a'], ['aa', 'aa'], ['m', 'm'],
+  ]) {
+    assert.equal(resultingString(input), expected, input);
+  }
+});
