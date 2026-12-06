@@ -1,0 +1,66 @@
+{
+  "id": 2097,
+  "date": "2026-12-06",
+  "comparison": {
+    "kind": "same-approach",
+    "summary": "The catalog and daily solutions both find a directed Euler trail with Hierholzer’s algorithm. They choose the same kind of starting number and place exhausted parts of the trail in reverse order.",
+    "details": [
+      "The catalog Python solution tracks arrivals and departures in separate counters and appends a pair as each recursive call returns.",
+      "The daily JavaScript and Python solutions track one balance per number and use an explicit stack. They reverse the finished list of numbers and then form the pairs. This avoids relying on a recursion depth of up to 100,000 pairs."
+    ]
+  },
+  "solutions": [
+    {
+      "title": "Build the chain backward with Hierholzer’s algorithm",
+      "code": "var validArrangement = function(pairs) {\n    const outgoing = new Map();\n    const balance = new Map();\n\n    for (const [from, to] of pairs) {\n        if (!outgoing.has(from)) {\n            outgoing.set(from, []);\n        }\n        outgoing.get(from).push(to);\n        balance.set(from, (balance.get(from) || 0) + 1);\n        balance.set(to, (balance.get(to) || 0) - 1);\n    }\n\n    // A closed trail can start at the beginning of any pair.\n    let start = pairs[0][0];\n    for (const [node, diff] of balance) {\n        if (diff === 1) {\n            start = node;\n            break;\n        }\n    }\n\n    const stack = [start];\n    const path = [];\n    while (stack.length > 0) {\n        const node = stack[stack.length - 1];\n        const next = outgoing.get(node);\n\n        if (next && next.length > 0) {\n            stack.push(next.pop());\n        } else {\n            // All departures from this node are used. Place it from the end.\n            path.push(stack.pop());\n        }\n    }\n\n    path.reverse();\n    const result = [];\n    for (let i = 1; i < path.length; i++) {\n        result.push([path[i - 1], path[i]]);\n    }\n    return result;\n};",
+      "pythonCode": "class Solution:\n    def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:\n        outgoing = {}\n        balance = {}\n\n        for src, dst in pairs:\n            if src not in outgoing:\n                outgoing[src] = []\n            outgoing[src].append(dst)\n            balance[src] = balance.get(src, 0) + 1\n            balance[dst] = balance.get(dst, 0) - 1\n\n        # A closed trail can start at the beginning of any pair.\n        start = pairs[0][0]\n        for node, diff in balance.items():\n            if diff == 1:\n                start = node\n                break\n\n        stack = [start]\n        path = []\n        while stack:\n            node = stack[-1]\n            next_nodes = outgoing.get(node)\n            if next_nodes:\n                stack.append(next_nodes.pop())\n            else:\n                # All departures from this node are used. Place it from the end.\n                path.append(stack.pop())\n\n        path.reverse()\n        result = []\n        for i in range(1, len(path)):\n            result.append([path[i - 1], path[i]])\n        return result",
+      "intuition": "Think of each pair as a one-way trip. Turning [1,2] and [2,1] into a round trip is easy. Adding [1,3] shows the catch: leaving for 3 too early strands the other trips. Once you reach 3, you know where the chain must end. Save that ending and go back to 1 for its unused departures.",
+      "approach": "Store the destinations reachable from each number and count departures minus arrivals. Start at the number with one extra departure if it exists. Otherwise start at the origin of the first pair. Use an explicit stack to follow unused pairs. When the number on top has no departure left, pop it into a backward path. Reverse that path and turn each two consecutive numbers into a pair.",
+      "hints": [
+        "Follow the direction of a pair. Its first number is where you leave, and its second is where you arrive. What must be true about arrivals and departures at a number in the middle of the chain?",
+        "A number with one extra departure must start the chain. If every number is balanced, the chain closes on itself and any origin can start it.",
+        "When you reach a dead end, save that number at the end of the answer. The stack lets you return to the most recent number that still has an unused departure."
+      ],
+      "englishPseudocode": {
+        "javascript": "FUNCTION arrange all the given pairs into a chain\n    Start an empty list of departures for each origin as it first appears\n    Track each number’s balance, beginning at zero\n\n    For each pair\n        Remember the destination as an unused departure from the origin\n        Give the origin one extra departure and the destination one extra arrival\n\n    Use the first pair’s origin as the starting point for a closed chain\n    Look through the balances\n        If a number has one more departure than arrival\n            Start there and stop looking\n\n    Put the starting number on a stack and begin an empty path\n    While there are numbers on the stack\n        Look at the number on top\n        If it still has an unused departure\n            Take the last listed departure off its list and put its destination on the stack\n        Otherwise\n            Remove the top number and add it to the path being built backward\n\n    Reverse the path to read it from start to finish\n    Start an empty list of pairs\n    For each number in the path after the first\n        Add a pair from its predecessor to that number\n    Return the pairs in this order",
+        "python": "CLASS Solution\n    FUNCTION arrange all the given pairs into a chain\n        Start an empty list of departures for each origin as it first appears\n        Track each number’s balance, beginning at zero\n\n        For each pair\n            Remember the destination as an unused departure from the origin\n            Give the origin one extra departure and the destination one extra arrival\n\n        Use the first pair’s origin as the starting point for a closed chain\n        Look through the balances\n            If a number has one more departure than arrival\n                Start there and stop looking\n\n        Put the starting number on a stack and begin an empty path\n        While there are numbers on the stack\n            Look at the number on top\n            If it still has an unused departure\n                Take the last listed departure off its list and put its destination on the stack\n            Otherwise\n                Remove the top number and add it to the path being built backward\n\n        Reverse the path to read it from start to finish\n        Start an empty list of pairs\n        For each number in the path after the first\n            Add a pair from its predecessor to that number\n        Return the pairs in this order"
+      },
+      "explanation": "Every visit to an interior number pairs an arrival with a departure. A trail with different endpoints therefore has one extra departure at its start and one extra arrival at its end. A closed trail balances every number.\n\nEach time the algorithm follows a pair it removes that departure, so the same pair cannot be followed twice. On reaching a dead end, it saves the end of the chain first. If an earlier number on the stack still has unused departures, the algorithm can explore a detour there before finalizing that earlier number. Reversing the finished path places each detour where it connects. The problem guarantees that a trail using every pair exists.",
+      "timeComplexity": "O(E + V) expected, which simplifies to O(E)",
+      "spaceComplexity": "O(E + V) auxiliary space, which simplifies to O(E)",
+      "variables": {
+        "E": "number of directed pairs in the input",
+        "V": "number of distinct integers appearing as endpoints"
+      },
+      "timeComplexityBreakdown": {
+        "variables": "E counts input pairs and V counts distinct endpoints.",
+        "phases": [
+          {
+            "label": "Build the outgoing lists and degree balances",
+            "cost": "O(E) expected"
+          },
+          {
+            "label": "Find the starting number",
+            "cost": "O(V)"
+          },
+          {
+            "label": "Follow each pair once and pop every stack entry once",
+            "cost": "O(E)"
+          },
+          {
+            "label": "Reverse the E + 1 numbers and form E result pairs",
+            "cost": "O(E)"
+          }
+        ],
+        "simplifications": [
+          "O(E) + O(V) + O(E) + O(E) = O(E + V)",
+          "Each pair has two endpoints, so V ≤ 2E and the total is O(E)."
+        ],
+        "note": "Hash-map access is expected constant time. Removing from the end of a departure list avoids shifting its remaining elements. The stack and the backward path can each hold E + 1 numbers."
+      },
+      "example": "pairs = [[2,1], [1,2], [1,3]]\nOutput = [[1,2], [2,1], [1,3]]",
+      "walkthrough": "Use pairs = [[2,1], [1,2], [1,3]]. A departure adds one to a number’s balance. An arrival subtracts one.\n\n1. Read [2,1]. The departure list for 2 is [1]. Balances are 2: +1 and 1: −1.\n2. Read [1,2]. The departure list for 1 is [2]. Both 1 and 2 now have balance 0.\n3. Read [1,3]. The departure list for 1 becomes [2,3]. Final balances are 2: 0, 1: +1, and 3: −1.\n4. The first pair starts at 2. Check the balances: 2 is balanced, then 1 has one extra departure. Set start to 1. Stack = [1], backward path = [].\n\nFollow the last unused departure at each step. The rightmost value is the top of the stack.\n\n5. At 1, take 1 → 3. Its unused list changes from [2,3] to [2]. Stack = [1,3].\n6. At 3, there is no departure. Pop 3 into the backward path. Stack = [1], path = [3]. The pair 1 → 3 will end the final chain.\n7. Back at 1, take its remaining departure 1 → 2. Stack = [1,2], path = [3].\n8. At 2, take 2 → 1. Stack = [1,2,1], path = [3]. All three pairs have now been used.\n9. The top 1 has no departure left. Pop it. Stack = [1,2], path = [3,1].\n10. The top 2 has no departure left. Pop it. Stack = [1], path = [3,1,2].\n11. Pop the original 1. Stack = [], path = [3,1,2,1].\n\n12. Reverse the path to [1,2,1,3]. Read its neighboring numbers in order: first [1,2], then [2,1], then [1,3]. Return [[1,2],[2,1],[1,3]].",
+      "pythonWalkthrough": "Use pairs = [[2,1], [1,2], [1,3]]. A departure adds one to a number’s balance. An arrival subtracts one.\n\n1. Read [2,1]. The departure list for 2 is [1]. Balances are 2: +1 and 1: −1.\n2. Read [1,2]. The departure list for 1 is [2]. Both 1 and 2 now have balance 0.\n3. Read [1,3]. The departure list for 1 becomes [2,3]. Final balances are 2: 0, 1: +1, and 3: −1.\n4. The first pair starts at 2. Check the balances: 2 is balanced, then 1 has one extra departure. Set start to 1. Stack = [1], backward path = [].\n\nFollow the last unused departure at each step. The rightmost value is the top of the stack.\n\n5. At 1, take 1 → 3. Its unused list changes from [2,3] to [2]. Stack = [1,3].\n6. At 3, there is no departure. Pop 3 into the backward path. Stack = [1], path = [3]. The pair 1 → 3 will end the final chain.\n7. Back at 1, take its remaining departure 1 → 2. Stack = [1,2], path = [3].\n8. At 2, take 2 → 1. Stack = [1,2,1], path = [3]. All three pairs have now been used.\n9. The top 1 has no departure left. Pop it. Stack = [1,2], path = [3,1].\n10. The top 2 has no departure left. Pop it. Stack = [1], path = [3,1,2].\n11. Pop the original 1. Stack = [], path = [3,1,2,1].\n\n12. Reverse the path to [1,2,1,3]. Read its neighboring numbers in order: first [1,2], then [2,1], then [1,3]. Return [[1,2],[2,1],[1,3]]."
+    }
+  ]
+}

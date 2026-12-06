@@ -434,3 +434,25 @@ test('3561: remove the leftmost eligible pair, including wraparound and newly ad
     assert.equal(resultingString(input), expected, input);
   }
 });
+
+test('2097: the arrangement connects every directed pair exactly once', () => {
+  const solve = load(2097, 'validArrangement');
+  const longChain = Array.from({ length: 100000 }, (_, i) => [i, i + 1]).reverse();
+  for (const pairs of [
+    [[0, 1000000000]],
+    [[5, 1], [4, 5], [11, 9], [9, 4]],
+    [[1, 3], [3, 2], [2, 1]],
+    [[1, 2], [1, 3], [2, 1]],
+    longChain,
+  ]) {
+    // The problem guarantees distinct directed pairs.
+    const remaining = new Set(pairs.map(pair => JSON.stringify(pair)));
+    const route = solve(pairs);
+    assert.equal(route.length, pairs.length);
+    for (let i = 0; i < route.length; i++) {
+      assert.ok(remaining.delete(JSON.stringify(route[i])), 'Each output pair must be an unused input pair');
+      if (i > 0) assert.equal(route[i - 1][1], route[i][0]);
+    }
+    assert.equal(remaining.size, 0);
+  }
+});
