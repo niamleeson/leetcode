@@ -456,3 +456,13 @@ test('2097: the arrangement connects every directed pair exactly once', () => {
     assert.equal(remaining.size, 0);
   }
 });
+
+test('2086: share a bucket on the right and fall back to the left at a boundary', () => {
+  const minimumBuckets = load(2086, 'minimumBuckets');
+  for (const [row, expected] of [
+    ['H..H', 2], ['.H.H.', 1], ['.HHH.', -1], ['.H.H..H', 2],
+    ['H', -1], ['.', 0], ['H.', 1], ['.H', 1], ['HH.', -1],
+  ]) {
+    assert.equal(minimumBuckets(row), expected, row);
+  }
+});

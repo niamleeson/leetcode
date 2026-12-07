@@ -1,6 +1,7 @@
 import type { DailyQuestionDocument } from './types';
 
 export const dailyQuestions: { date: string; problemId: number; compareSolutions?: boolean }[] = [
+  { date: '2026-12-07', problemId: 2086 },
   { date: '2026-12-06', problemId: 2097 },
   { date: '2026-12-05', problemId: 3561 },
   { date: '2026-12-04', problemId: 3884 },

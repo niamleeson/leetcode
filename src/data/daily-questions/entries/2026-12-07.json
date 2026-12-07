@@ -1,0 +1,56 @@
+{
+  "id": 2086,
+  "date": "2026-12-07",
+  "comparison": {
+    "kind": "same-approach",
+    "summary": "Both solutions scan from left to right and prefer a bucket on the right so two hamsters can share it.",
+    "details": [
+      "The catalog solution advances past the bucket and its far neighbor after placing a bucket on the right. Any hamster at that far neighbor is already fed.",
+      "The daily solutions visit every spot and remember the latest bucket position. When the next hamster reaches a shared bucket, you can see exactly why the count stays the same. Both versions use linear time and constant extra space."
+    ]
+  },
+  "solutions": [
+    {
+      "title": "Greedy placement with a shared bucket",
+      "code": "var minimumBuckets = function(hamsters) {\n    let buckets = 0;\n    let lastBucket = null;\n\n    for (let i = 0; i < hamsters.length; i++) {\n        if (hamsters[i] === '.') continue;\n        if (lastBucket === i - 1) continue;\n\n        if (i + 1 < hamsters.length && hamsters[i + 1] === '.') {\n            // A bucket here can also feed the hamster two spots ahead.\n            lastBucket = i + 1;\n        } else if (i > 0 && hamsters[i - 1] === '.') {\n            lastBucket = i - 1;\n        } else {\n            return -1;\n        }\n\n        buckets++;\n    }\n\n    return buckets;\n};",
+      "pythonCode": "class Solution:\n    def minimumBuckets(self, hamsters: str) -> int:\n        buckets = 0\n        last_bucket = None\n\n        for i, spot in enumerate(hamsters):\n            if spot == '.':\n                continue\n            if last_bucket == i - 1:\n                continue\n\n            if i + 1 < len(hamsters) and hamsters[i + 1] == '.':\n                # A bucket here can also feed the hamster two spots ahead.\n                last_bucket = i + 1\n            elif i > 0 and hamsters[i - 1] == '.':\n                last_bucket = i - 1\n            else:\n                return -1\n\n            buckets += 1\n\n        return buckets",
+      "intuition": "Look at the middle dot in H.H. A single bucket there feeds both hamsters. Scanning from left to right gives you a simple choice at each hungry hamster. A bucket on its right can help the next hamster as well.",
+      "approach": "Visit each hamster in order. If the last bucket is immediately to its left, it can already eat. Otherwise place a bucket on an empty spot to the right if possible. If the right side is unavailable, try the left. Return −1 if neither side is available. Remember the position of each new bucket and count it once.",
+      "hints": [
+        "Which spots can feed a hamster? Try putting one bucket between the two hamsters in H.H.",
+        "At the next hamster, check whether the bucket you just placed already feeds it. If it does, how many more buckets does this hamster need?",
+        "If both sides are empty and the hamster still needs food, choose the right side. Which of the two positions could also feed a hamster farther along the row?"
+      ],
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the fewest buckets that feed every hamster\n    Start with zero buckets and no previous bucket position\n\n    Visit every spot from left to right\n        If the spot is empty, move on\n        If the most recent bucket is immediately to this hamster’s left, move on\n\n        If there is an empty spot immediately to the right\n            Place the bucket there so a hamster on its other side can share it\n        Otherwise, if there is an empty spot immediately to the left\n            Place the bucket there, the only spot this hamster can reach\n        Otherwise\n            Return minus one because this hamster cannot reach a bucket\n\n        Count the newly placed bucket\n\n    Return the number of buckets placed",
+        "python": "CLASS Solution\n    FUNCTION find the fewest buckets that feed every hamster\n        Start with zero buckets and no previous bucket position\n\n        Visit every spot from left to right\n            If the spot is empty, move on\n            If the most recent bucket is immediately to this hamster’s left, move on\n\n            If there is an empty spot immediately to the right\n                Place the bucket there so a hamster on its other side can share it\n            Otherwise, if there is an empty spot immediately to the left\n                Place the bucket there, the only spot this hamster can reach\n            Otherwise\n                Return minus one because this hamster cannot reach a bucket\n\n            Count the newly placed bucket\n\n        Return the number of buckets placed"
+      },
+      "explanation": "When you reach a hungry hamster, every hamster to its left already has food. You must spend at least one new bucket on one of its two neighbors. If both spots are empty, choosing the right one costs the same and can also feed the hamster two spots ahead. The left spot can only help hamsters you have already handled. If just the left spot is available, that placement is forced. If neither spot is available, the row is impossible.\n\nOnly the most recent bucket can feed a newly visited hamster from the left. Once you pass that bucket by more than one spot, it is out of reach for the rest of the scan.",
+      "timeComplexity": "O(N)",
+      "spaceComplexity": "O(1) auxiliary space",
+      "variables": {
+        "N": "number of spots in the row, including empty spots and hamsters"
+      },
+      "timeComplexityBreakdown": {
+        "variables": "N is the length of the hamster row.",
+        "phases": [
+          {
+            "label": "Start the bucket counter and remember that no bucket has been placed",
+            "cost": "O(1)"
+          },
+          {
+            "label": "Visit up to N spots and check at most two neighbors per hamster",
+            "cost": "O(N)"
+          }
+        ],
+        "simplifications": [
+          "O(1) + O(N) = O(N) in the worst case."
+        ],
+        "note": "The scan keeps only the current position, the bucket count, and the most recent bucket position. The input string stays intact."
+      },
+      "example": "hamsters = \".H.H..H\"\nOutput = 2",
+      "walkthrough": "Use \".H.H..H\". The hamsters are at spots 1, 3, and 6. Start with 0 buckets and no previous bucket.\n\n1. Spot 0 is empty. Move on.\n2. Spot 1 has a hamster. Both neighbors are empty. Place the first bucket at spot 2 on its right. That bucket can also feed a hamster at spot 3. Count = 1.\n3. Spot 2 is a dot in the input. Move on. The saved bucket position is still 2.\n4. Spot 3 has a hamster. The bucket at spot 2 is immediately to its left, so this hamster can already eat. Count stays 1.\n5. Spot 4 is empty. Move on.\n6. Spot 5 is empty. Move on.\n7. Spot 6 has a hamster. The bucket at spot 2 is too far away. There is no spot to the right, so place a bucket at spot 5 on the left. Count = 2.\n8. The row is finished. Return 2. The bucket at spot 2 feeds hamsters 1 and 3. The bucket at spot 5 feeds hamster 6.\n\nWhen placement fails, use \".HHH.\" and start again with 0 buckets.\n1. Spot 0 is empty. Move on.\n2. Spot 1 has a hamster to its right, so place a bucket at spot 0 on its left. Count = 1.\n3. Spot 2 has hamsters on both sides. The bucket at spot 0 is two spots away. Return −1 here.",
+      "pythonWalkthrough": "Use \".H.H..H\". The hamsters are at spots 1, 3, and 6. Start with 0 buckets and no previous bucket.\n\n1. Spot 0 is empty. Move on.\n2. Spot 1 has a hamster. Both neighbors are empty. Place the first bucket at spot 2 on its right. That bucket can also feed a hamster at spot 3. Count = 1.\n3. Spot 2 is a dot in the input. Move on. The saved bucket position is still 2.\n4. Spot 3 has a hamster. The bucket at spot 2 is immediately to its left, so this hamster can already eat. Count stays 1.\n5. Spot 4 is empty. Move on.\n6. Spot 5 is empty. Move on.\n7. Spot 6 has a hamster. The bucket at spot 2 is too far away. There is no spot to the right, so place a bucket at spot 5 on the left. Count = 2.\n8. The row is finished. Return 2. The bucket at spot 2 feeds hamsters 1 and 3. The bucket at spot 5 feeds hamster 6.\n\nWhen placement fails, use \".HHH.\" and start again with 0 buckets.\n1. Spot 0 is empty. Move on.\n2. Spot 1 has a hamster to its right, so place a bucket at spot 0 on its left. Count = 1.\n3. Spot 2 has hamsters on both sides. The bucket at spot 0 is two spots away. Return −1 here."
+    }
+  ]
+}

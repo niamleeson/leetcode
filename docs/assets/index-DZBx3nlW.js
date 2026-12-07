@@ -1,1 +1,0 @@
-import{h as o}from"./index-CkZm6vEs.js";const t={total:4101,contentBase:"catalog/6f9405b7c2eaa936"},e=new Set(o.map(a=>a.id));function n(a){return e.has(a)}function c(a){if(!n(a))throw new Error(`No catalog entry for problem ${a}`);return`/leetcode/${t.contentBase}/${a}.json`}export{c as a,t as c};
