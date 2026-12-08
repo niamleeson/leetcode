@@ -466,3 +466,16 @@ test('2086: share a bucket on the right and fall back to the left at a boundary'
     assert.equal(minimumBuckets(row), expected, row);
   }
 });
+
+test('2256: floor each average, score the empty suffix, and keep the earliest minimum', () => {
+  const solve = load(2256, 'minimumAverageDifference');
+  for (const [nums, expected] of [
+    [[2, 5, 3, 9, 5, 3], 3], [[0], 0], [[0, 2], 1],
+    [[2, 1, 0], 1], [[0, 2, 1, 1], 1],
+  ]) {
+    assert.equal(solve(nums), expected, JSON.stringify(nums));
+  }
+  const large = Array(100000).fill(99999);
+  large[0] = 100000;
+  assert.equal(solve(large), 1);
+});
