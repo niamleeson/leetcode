@@ -495,3 +495,15 @@ test('2301: each pattern position can use one direct mapping independently', () 
     assert.equal(solve(s, sub, mappings), expected, JSON.stringify([s, sub, mappings]));
   }
 });
+
+test('2295: track the current position when a vacated value appears again', () => {
+  const solve = load(2295, 'arrayChange');
+  for (const [nums, operations, expected] of [
+    [[1, 2, 4, 6], [[1, 3], [4, 7], [6, 1]], [3, 2, 7, 1]],
+    [[1, 2], [[1, 3], [2, 1], [3, 2]], [2, 1]],
+    [[95, 7, 13], [[7, 1000000], [13, 7], [7, 21], [1000000, 13]], [95, 13, 21]],
+    [[1], [[1, 1000000], [1000000, 1]], [1]],
+  ]) {
+    equal(solve([...nums], operations), expected, [nums, operations]);
+  }
+});
