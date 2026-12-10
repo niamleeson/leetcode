@@ -479,3 +479,19 @@ test('2256: floor each average, score the empty suffix, and keep the earliest mi
   large[0] = 100000;
   assert.equal(solve(large), 1);
 });
+
+test('2301: each pattern position can use one direct mapping independently', () => {
+  const solve = load(2301, 'matchReplacement');
+  for (const [s, sub, mappings, expected] of [
+    ['fool3e7bar', 'leet', [['e', '3'], ['t', '7'], ['t', '8']], true],
+    ['fooleetbar', 'f00l', [['o', '0']], false],
+    ['Fool33tbaR', 'leetd', [['e', '3'], ['t', '7'], ['t', '8'], ['d', 'b'], ['p', 'b']], true],
+    ['c', 'a', [['a', 'b'], ['b', 'c']], false],
+    ['abc', 'aaa', [['a', 'b'], ['a', 'c']], true],
+    ['aaab', 'aab', [], true],
+    ['aXb', 'ab', [], false],
+    ['ABC', 'abc', [], false],
+  ]) {
+    assert.equal(solve(s, sub, mappings), expected, JSON.stringify([s, sub, mappings]));
+  }
+});
