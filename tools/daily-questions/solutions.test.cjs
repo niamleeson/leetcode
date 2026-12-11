@@ -507,3 +507,15 @@ test('2295: track the current position when a vacated value appears again', () =
     equal(solve([...nums], operations), expected, [nums, operations]);
   }
 });
+
+test('3983: allow at most one substitution and match each character to a distinct position', () => {
+  const solve = load(3983, 'canMakeSubsequence');
+  for (const [s, t, expected] of [
+    ['cat', 'chat', true], ['plane', 'apple', false],
+    ['ace', 'abcde', true], ['q', 'z', true], ['ab', 'a', false],
+    ['ab', 'cba', true], ['abz', 'xacbq', true],
+    ['aba', 'aab', false], ['aaa', 'abb', false],
+  ]) {
+    assert.equal(solve(s, t), expected, JSON.stringify([s, t]));
+  }
+});
