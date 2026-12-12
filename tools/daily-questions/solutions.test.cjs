@@ -519,3 +519,15 @@ test('3983: allow at most one substitution and match each character to a distinc
     assert.equal(solve(s, t), expected, JSON.stringify([s, t]));
   }
 });
+
+test('3732: keep the two largest magnitudes at distinct indices, including ties', () => {
+  const solve = load(3732, 'maxProduct');
+  for (const [nums, expected] of [
+    [[-5, 7, 0], 3500000], [[-4, -2, -1, -3], 1200000], [[0, 10, 0], 0],
+    [[-9, 9, 1], 8100000], [[-8, 1, -8], 6400000], [[0, 0, 0], 0],
+    [[-100000, 100000, 0], 1000000000000000],
+    [[0, 99999, -99999], 999980000100000],
+  ]) {
+    assert.equal(solve(nums), expected, JSON.stringify(nums));
+  }
+});
