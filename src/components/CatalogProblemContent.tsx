@@ -45,6 +45,10 @@ function loadDocument(id: number) {
       if (document.id !== id || !document.descriptionHtml || !document.explanationMarkdown || !document.solutions?.length) {
         throw new Error('The problem content is incomplete. Please retry.');
       }
+      if (id === 2088) {
+        // The three pyramid examples in the catalog snapshot use the wrong filename case.
+        document.descriptionHtml = document.descriptionHtml.replace(/(\/images\/[123])\.jpg"/g, '$1.JPG"');
+      }
       return document;
     }).catch(error => {
       cache.delete(id);

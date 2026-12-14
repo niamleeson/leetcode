@@ -531,3 +531,27 @@ test('3732: keep the two largest magnitudes at distinct indices, including ties'
     assert.equal(solve(nums), expected, JSON.stringify(nums));
   }
 });
+
+test('1844: shift each digit from its own preceding letter and preserve a trailing letter', () => {
+  const solve = load(1844, 'replaceDigits');
+  for (const [s, expected] of [
+    ['a1c1e1', 'abcdef'], ['a1b2c3d4e', 'abbdcfdhe'],
+    ['z', 'z'], ['z0q9x', 'zzqzx'], ['q9'.repeat(50), 'qz'.repeat(50)],
+  ]) {
+    assert.equal(solve(s), expected, s);
+  }
+});
+
+test('2088: count every fertile height in both orientations and exclude holes', () => {
+  const solve = load(2088, 'countPyramids');
+  for (const [grid, expected] of [
+    [[[0, 1, 1, 0], [1, 1, 1, 1]], 2],
+    [[[1, 1, 1], [1, 1, 1]], 2],
+    [[[1, 1, 1, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 0, 0, 1]], 13],
+    [[[0, 1, 0], [1, 0, 1]], 0],
+    [[[1, 1, 1]], 0], [[[1], [1], [1]], 0],
+    [Array.from({ length: 3 }, () => Array(5).fill(1)), 14],
+  ]) {
+    assert.equal(solve(grid), expected, JSON.stringify(grid));
+  }
+});
