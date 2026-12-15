@@ -555,3 +555,24 @@ test('2088: count every fertile height in both orientations and exclude holes', 
     assert.equal(solve(grid), expected, JSON.stringify(grid));
   }
 });
+
+test('1992: find inclusive farmland bounds and keep diagonal groups separate', () => {
+  const solve = load(1992, 'findFarmland');
+  for (const [land, expected] of [
+    [[[1, 0, 0], [0, 1, 1], [0, 1, 1]], [[0, 0, 0, 0], [1, 1, 2, 2]]],
+    [[[1, 1], [1, 1]], [[0, 0, 1, 1]]],
+    [[[0]], []],
+    [
+      [
+        [1, 1, 1, 0, 0, 0, 1],
+        [0, 0, 0, 1, 1, 0, 1],
+        [0, 0, 0, 1, 1, 0, 1],
+        [1, 1, 0, 1, 1, 0, 1],
+      ],
+      [[0, 0, 0, 2], [0, 6, 3, 6], [1, 3, 3, 4], [3, 0, 3, 1]],
+    ],
+  ]) {
+    const groups = solve(land).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    equal(groups, expected, land);
+  }
+});
