@@ -2,10 +2,80 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const base = process.argv[2] || 'http://127.0.0.1:5175/leetcode/';
 
+async function checkArticleLinks(browser) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const articleUrl = route => new URL('#/system-design/' + route, base).href;
+  const openArticle = async slug => {
+    await page.goto(articleUrl(slug + '?view=full'));
+    await page.locator('[data-reading-ready="true"] iframe').waitFor();
+  };
+  const articleLink = async (name, expectedUrl) => {
+    const link = page.frameLocator('iframe').locator('#markdown').getByRole('link', { name, exact: true });
+    const actual = await link.evaluate(anchor => new URL(anchor.getAttribute('href'), anchor.baseURI).href);
+    assert.equal(actual, expectedUrl, name + ' literal href');
+    return link;
+  };
+  const checkPassage = async (tab, url, number, text) => {
+    await tab.waitForURL(url);
+    await tab.waitForFunction(({ number, text }) => {
+      const frame = document.querySelector('[data-reading-ready="true"] iframe');
+      const doc = frame?.contentDocument;
+      const target = doc?.querySelector('[data-study-passage="' + number + '"]');
+      if (!target || doc.activeElement !== target || !target.textContent.includes(text)) return false;
+      const top = frame.getBoundingClientRect().top + target.getBoundingClientRect().top;
+      const toolbarBottom = document.querySelector('[data-reading-mode-nav]').getBoundingClientRect().bottom;
+      return top >= toolbarBottom && top <= toolbarBottom + 24;
+    }, { number, text });
+  };
+  try {
+    await openArticle('scaling-reads');
+    const bitly = articleUrl('bitly?view=full');
+    await (await articleLink('Bitly/URL Shortener', bitly)).click();
+    await page.waitForURL(bitly);
+    await page.getByRole('navigation', { name: 'Bitly reading mode' }).waitFor();
+
+    await openArticle('multi-step-processes');
+    const notifications = articleUrl('notification-system?view=full&passage=102');
+    await (await articleLink('Notification System', notifications)).click();
+    await checkPassage(page, notifications, 102, 'Notification delivery is a multi-step process');
+
+    await openArticle('postgresql');
+    const appendix = articleUrl('postgresql?view=full&passage=236');
+    const appendixLink = await articleLink('Appendix: Basic SQL Concepts', appendix);
+    await appendixLink.click();
+    await checkPassage(page, appendix, 236, 'Before diving into PostgreSQL-specific features');
+    // The source link is earlier in this same article. Following it again must re-scroll.
+    await appendixLink.click();
+    await checkPassage(page, appendix, 236, 'Before diving into PostgreSQL-specific features');
+
+    await openArticle('whatsapp');
+    const whatsapp = page.url();
+    const indexes = articleUrl('dynamodb?view=full&passage=38');
+    const alias = await articleLink('Global Secondary Index (GSI)', indexes);
+    const [indexTab] = await Promise.all([context.waitForEvent('page'), alias.click({ button: 'middle' })]);
+    await checkPassage(indexTab, indexes, 38, 'query your data by an attribute');
+    assert.equal(page.url(), whatsapp);
+    await indexTab.close();
+
+    const external = 'https://www.hellointerview.com/learn/system-design/deep-dives/dynamodb#conditional-writes';
+    await context.route('https://www.hellointerview.com/**', route =>
+      route.fulfill({ contentType: 'text/html', body: '<title>Original source</title>' }));
+    const excluded = await articleLink('conditional expressions', external);
+    for (const button of ['left', 'middle']) {
+      const [sourceTab] = await Promise.all([context.waitForEvent('page'), excluded.click({ button })]);
+      await sourceTab.waitForURL(external);
+      assert.equal(page.url(), whatsapp);
+      await sourceTab.close();
+    }
+  } finally { await context.close(); }
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
   const results = [];
   try {
+    await checkArticleLinks(browser);
     for (const width of [1280, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors = [];
@@ -121,6 +191,6 @@ const base = process.argv[2] || 'http://127.0.0.1:5175/leetcode/';
       results.push({ width, condensedPosition: 1800, fullPosition: 3400, passed: true });
       await page.close();
     }
-    console.log(JSON.stringify({ passed: true, checks: ['accordion defaults', 'click and keyboard toggling', 'iframe resizing without inner scrollbars', 'separate mode positions', 'browser history', 'separate articles', 'slow loads and rapid switching', 'load failure and retry', 'sticky mode controls'], results }));
+    console.log(JSON.stringify({ passed: true, checks: ['inline article links', 'cross-article and same-article passages', 'aliased section in a native new tab', 'excluded external section', 'accordion defaults', 'click and keyboard toggling', 'iframe resizing without inner scrollbars', 'separate mode positions', 'browser history', 'separate articles', 'slow loads and rapid switching', 'load failure and retry', 'sticky mode controls'], results }));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

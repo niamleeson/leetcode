@@ -143,6 +143,7 @@ function ArticleFrame({ article, passage, onReady }: { article: Article; passage
         target.dataset.studyPassage = String(passage);
         target.tabIndex = -1;
         showSourceRef.current = () => {
+          if (target.closest('[data-reader-panel][hidden]')) expandAncestors(target);
           target.focus({ preventScroll: true });
           scrollToBlock(target);
         };
@@ -164,22 +165,10 @@ function ArticleFrame({ article, passage, onReady }: { article: Article; passage
       const url = new URL(anchor.href);
       if (url.origin === window.location.origin && url.pathname === import.meta.env.BASE_URL && url.hash.startsWith('#/system-design/')) {
         event.preventDefault();
-        navigate(url.hash.slice(1));
-        return;
-      }
-      const linked = systemDesignArticles.find(item => new URL(item.sourceUrl).pathname === url.pathname && url.hostname === 'www.hellointerview.com');
-      if (linked) {
-        event.preventDefault();
-        if (linked.slug === article.slug && url.hash) {
-          let id = url.hash.slice(1);
-          try { id = decodeURIComponent(id); } catch { /* Keep malformed anchors harmless. */ }
-          const heading = doc.getElementById(id);
-          if (heading) {
-            expandAncestors(heading);
-            requestAnimationFrame(() => scrollToBlock(heading));
-          }
+        if (url.hash === window.location.hash && showSourceRef.current) {
+          showSourceRef.current();
         } else {
-          navigate(`/system-design/${linked.slug}?view=full`);
+          navigate(url.hash.slice(1));
         }
       }
     };

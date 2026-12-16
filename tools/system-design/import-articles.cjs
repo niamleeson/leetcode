@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { localizePatternLinks } = require('./localize-pattern-links.cjs');
+const { indexArticleTargets, localizeArticleLinks } = require('./localize-article-links.cjs');
 
 const source = process.argv[2];
 if (!source) throw new Error('Usage: node tools/system-design/import-articles.cjs <export-directory>');
@@ -25,9 +25,12 @@ const articles = manifest.pages.map((page, index) => {
 });
 if (articles.length !== 49 || new Set(articles.map(a => a.slug)).size !== 49) throw new Error('Expected 49 unique articles.');
 
-const documents = articles.map(article => {
-  const sourceHtml = fs.readFileSync(path.join(source, article.filename), 'utf8');
-  const html = localizePatternLinks(sourceHtml, article, articles);
+const sources = articles.map(article => ({
+  article, sourceHtml: fs.readFileSync(path.join(source, article.filename), 'utf8'),
+}));
+const targets = indexArticleTargets(sources);
+const documents = sources.map(({ article, sourceHtml }) => {
+  const html = localizeArticleLinks(sourceHtml, article, targets);
   const { imageCount, ...metadata } = article;
   const sourceRevision = html === sourceHtml ? {} : { sourceRevision: revisionOf(sourceHtml) };
   return { html, article: { ...metadata, ...sourceRevision, revision: revisionOf(html), imageCount } };
