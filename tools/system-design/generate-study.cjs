@@ -120,7 +120,9 @@ if (require.main === module) {
   let cardCount = 0;
   let pointCount = 0;
   for (const article of articles) {
-    const { slug, revision } = article;
+    const { slug } = article;
+    // Saved study progress uses the original article revision. Local link edits keep that progress.
+    const revision = article.sourceRevision ?? article.revision;
     const readPlan = folder => fs.readFileSync(path.join(__dirname, folder, slug + '.txt'), 'utf8');
     const { cards, points } = makeDecks(article, readArticle(article), readPlan('study'), readPlan('swipe'));
     files.set(path.join(out, 'decks', slug + '.json'), JSON.stringify({ revision, cards }) + '\n');

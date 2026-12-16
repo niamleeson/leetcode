@@ -20,9 +20,21 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
   page.on('pageerror',error=>errors.push(error.message));
   await page.route('https://www.hellointerview.com/**',route=>route.abort());
   const go=async route=>{await page.goto(base+'#'+route,{waitUntil:'domcontentloaded'});};
+  const assertPatternHref = async (reader, slug) => {
+    const link = reader.getByRole('link', { name: 'Learn This Pattern', exact: true });
+    const href = await link.evaluate(a => new URL(a.getAttribute('href'), a.baseURI).href);
+    assert.equal(href, new URL(`#/system-design/${slug}?view=full`, base).href);
+    return link;
+  };
   const ready=async()=>{
-    await page.locator('iframe').waitFor({state:'visible'});
-    await page.waitForFunction(()=>{const f=document.querySelector('iframe');const d=f?.contentDocument;return d?.querySelector('#markdown') && f.getBoundingClientRect().height>640;});
+    const slug = new URL(page.url()).hash.split('?')[0].split('/').pop();
+    const { filename } = articles.find(article => article.slug === slug);
+    await page.waitForFunction(expected => {
+      const f = document.querySelector('[data-reading-ready="true"] iframe');
+      const d = f?.contentDocument;
+      return d?.location.pathname.endsWith('/' + expected) &&
+        d.querySelector('#markdown') && f.getBoundingClientRect().height > 640;
+    }, filename);
     const layout=await page.locator('iframe').evaluate(f=>{
       const d=f.contentDocument,w=f.contentWindow,content=d.querySelector('#markdown').getBoundingClientRect();
       return {padding:w.getComputedStyle(d.body).padding,margin:w.getComputedStyle(d.body).margin,
@@ -117,7 +129,8 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     assert.ok(await frame.getByRole('button',{name:/^Bad Solution:/}).count()>0);
     assert.equal(await frame.getByRole('button',{name:/^Bad Solution:/}).first().getAttribute('aria-expanded'),'false');
     assert.equal(await frame.getByRole('button',{name:/^Great Solution:/}).first().getAttribute('aria-expanded'),'true');
-    await frame.locator('a[href*="/patterns/scaling-reads"]').first().click();
+    const scalingReadsLink = await assertPatternHref(frame, 'scaling-reads');
+    await scalingReadsLink.click();
     await page.waitForURL(/#\/system-design\/scaling-reads\?view=full$/);
     await ready();
     await page.getByRole('link',{name:'Practice reference · 30',exact:true}).click();
@@ -130,7 +143,21 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     await page.getByRole('alert').waitFor();
     await page.unroute(broken);
     await page.getByRole('button',{name:'Try again',exact:true}).click();
-    await ready();
+    frame=await ready();
+    // Hello Interview names this pattern "large-blobs"; the app uses "handling-large-blobs".
+    const blobsLink = await assertPatternHref(frame, 'handling-large-blobs');
+    const [patternPage] = await Promise.all([
+      page.context().waitForEvent('page'),
+      blobsLink.click({ button: 'middle' }),
+    ]);
+    await patternPage.waitForURL(new URL('#/system-design/handling-large-blobs?view=full', base).href);
+    await patternPage.getByRole('heading', { name: 'Handling Large Blobs', exact: true }).waitFor();
+    assert.equal(new URL(page.url()).hash, '#/system-design/dropbox?view=full');
+    await patternPage.close();
+
+    // A copied link from the standalone HTML must work without the iframe's click handler.
+    await page.goto(new URL('system-design/hello-interview/02-dropbox.html', base).href);
+    await assertPatternHref(page, 'handling-large-blobs');
     for(const article of articles) {
       await go(`/system-design/${article.slug}?view=full`);
       frame=await ready();

@@ -76,7 +76,7 @@ function ArticleFrame({ article, passage, onReady }: { article: Article; passage
       // Use those files because browsers block opening embedded data URLs in new tabs.
       const filename = `${String(index + 1).padStart(2, '0')}.${extension}`;
       const link = doc.createElement('a');
-      // The imported article's <base> points to its original site, so use our app's origin.
+      // Some saved articles keep the original site's <base>.
       link.href = new URL(`${import.meta.env.BASE_URL}system-design/notes/${article.slug}/${filename}?v=${article.revision}`, window.location.href).href;
       link.className = button.className;
       link.dataset.diagramZoom = '';
@@ -162,6 +162,11 @@ function ArticleFrame({ article, passage, onReady }: { article: Article; passage
       const anchor = target?.closest<HTMLAnchorElement>('a[href]');
       if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const url = new URL(anchor.href);
+      if (url.origin === window.location.origin && url.pathname === import.meta.env.BASE_URL && url.hash.startsWith('#/system-design/')) {
+        event.preventDefault();
+        navigate(url.hash.slice(1));
+        return;
+      }
       const linked = systemDesignArticles.find(item => new URL(item.sourceUrl).pathname === url.pathname && url.hostname === 'www.hellointerview.com');
       if (linked) {
         event.preventDefault();

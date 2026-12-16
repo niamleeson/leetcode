@@ -5,7 +5,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "01-bitly.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly",
-    "revision": "af5f0d01935f",
+    "sourceRevision": "af5f0d01935f",
+    "revision": "7c1bd86ff2e5",
     "imageCount": 8
   },
   {
@@ -14,7 +15,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "02-dropbox.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox",
-    "revision": "02a29af2f0ff",
+    "sourceRevision": "02a29af2f0ff",
+    "revision": "0649af8b2a73",
     "imageCount": 11
   },
   {
@@ -23,7 +25,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "03-yelp.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/yelp",
-    "revision": "555edc3c6579",
+    "sourceRevision": "555edc3c6579",
+    "revision": "0cbc788b81b7",
     "imageCount": 10
   },
   {
@@ -32,7 +35,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "04-local-delivery-service.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff",
-    "revision": "731e412fccf6",
+    "sourceRevision": "731e412fccf6",
+    "revision": "b93c3f5d2369",
     "imageCount": 14
   },
   {
@@ -41,7 +45,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "05-ticketmaster.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster",
-    "revision": "c5fc1d157ba1",
+    "sourceRevision": "c5fc1d157ba1",
+    "revision": "24e60e567da4",
     "imageCount": 10
   },
   {
@@ -50,7 +55,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "06-instagram.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/instagram",
-    "revision": "16c6bb81b42b",
+    "sourceRevision": "16c6bb81b42b",
+    "revision": "13862e91e318",
     "imageCount": 12
   },
   {
@@ -59,7 +65,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "07-fb-news-feed.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed",
-    "revision": "4d412bb2b285",
+    "sourceRevision": "4d412bb2b285",
+    "revision": "32a119e570e8",
     "imageCount": 12
   },
   {
@@ -77,7 +84,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "09-leetcode.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode",
-    "revision": "392b126086a4",
+    "sourceRevision": "392b126086a4",
+    "revision": "bda01f1f1802",
     "imageCount": 13
   },
   {
@@ -86,7 +94,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "10-whatsapp.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp",
-    "revision": "a99190042265",
+    "sourceRevision": "a99190042265",
+    "revision": "4fe24651b631",
     "imageCount": 11
   },
   {
@@ -95,7 +104,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "11-strava.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/strava",
-    "revision": "4f12922431a7",
+    "sourceRevision": "4f12922431a7",
+    "revision": "bced839885a9",
     "imageCount": 9
   },
   {
@@ -104,7 +114,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "12-distributed-cache.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-cache",
-    "revision": "3d6849536472",
+    "sourceRevision": "3d6849536472",
+    "revision": "d915af55db9d",
     "imageCount": 10
   },
   {
@@ -113,7 +124,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "13-rate-limiter.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter",
-    "revision": "b2fbc6998918",
+    "sourceRevision": "b2fbc6998918",
+    "revision": "ae13fef66bbc",
     "imageCount": 11
   },
   {
@@ -122,7 +134,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "14-online-auction.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/online-auction",
-    "revision": "c1affb41de4e",
+    "sourceRevision": "c1affb41de4e",
+    "revision": "0671feaa5a1e",
     "imageCount": 10
   },
   {
@@ -131,7 +144,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "15-youtube.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/youtube",
-    "revision": "57606c8344bb",
+    "sourceRevision": "57606c8344bb",
+    "revision": "8d3d9da362eb",
     "imageCount": 10
   },
   {
@@ -140,7 +154,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "16-job-scheduler.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler",
-    "revision": "d120515ce077",
+    "sourceRevision": "d120515ce077",
+    "revision": "75abb83a14b5",
     "imageCount": 12
   },
   {
@@ -149,7 +164,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "17-fb-live-comments.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-live-comments",
-    "revision": "c261bbaffc8d",
+    "sourceRevision": "c261bbaffc8d",
+    "revision": "7f9e6c950911",
     "imageCount": 10
   },
   {
@@ -158,7 +174,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "18-news-aggregator.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/google-news",
-    "revision": "48d72bd0e6cd",
+    "sourceRevision": "48d72bd0e6cd",
+    "revision": "44ebba651dbd",
     "imageCount": 12
   },
   {
@@ -176,7 +193,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "20-notification-system.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system",
-    "revision": "e9eeffb60eca",
+    "sourceRevision": "e9eeffb60eca",
+    "revision": "3ec376e0db00",
     "imageCount": 12
   },
   {
@@ -185,7 +203,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "21-youtube-top-k.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k",
-    "revision": "1db71fb3b991",
+    "sourceRevision": "1db71fb3b991",
+    "revision": "0743470720bb",
     "imageCount": 18
   },
   {
@@ -194,7 +213,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "22-uber.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber",
-    "revision": "82b28b2480ea",
+    "sourceRevision": "82b28b2480ea",
+    "revision": "5b44510660c5",
     "imageCount": 10
   },
   {
@@ -203,7 +223,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "23-robinhood.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/robinhood",
-    "revision": "1e8191116211",
+    "sourceRevision": "1e8191116211",
+    "revision": "f085b5b84d80",
     "imageCount": 12
   },
   {
@@ -212,7 +233,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "24-google-docs.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/google-docs",
-    "revision": "42235cfe1704",
+    "sourceRevision": "42235cfe1704",
+    "revision": "1ecaa264769f",
     "imageCount": 13
   },
   {
@@ -230,7 +252,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "26-ad-click-aggregator.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator",
-    "revision": "1209a56a6d76",
+    "sourceRevision": "1209a56a6d76",
+    "revision": "38bb2517e4c5",
     "imageCount": 9
   },
   {
@@ -239,7 +262,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "27-fb-post-search.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search",
-    "revision": "1e64503875ac",
+    "sourceRevision": "1e64503875ac",
+    "revision": "745855647352",
     "imageCount": 17
   },
   {
@@ -248,7 +272,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "28-payment-system.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/payment-system",
-    "revision": "18c425742df4",
+    "sourceRevision": "18c425742df4",
+    "revision": "29431d6ded51",
     "imageCount": 12
   },
   {
@@ -257,7 +282,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "29-metrics-monitoring.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/metrics-monitoring",
-    "revision": "877b20dbf50d",
+    "sourceRevision": "877b20dbf50d",
+    "revision": "029015da4326",
     "imageCount": 14
   },
   {
@@ -266,7 +292,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "30-online-chess.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/online-chess",
-    "revision": "d3d716c27846",
+    "sourceRevision": "d3d716c27846",
+    "revision": "fbcf8cfd48ca",
     "imageCount": 9
   },
   {
@@ -275,7 +302,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "31-chatgpt.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt",
-    "revision": "7fe402bdec4f",
+    "sourceRevision": "7fe402bdec4f",
+    "revision": "b54ccc7285c3",
     "imageCount": 12
   },
   {
@@ -284,7 +312,8 @@ export const systemDesignArticles = [
     "category": "Question breakdowns",
     "filename": "32-flash-sale.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale",
-    "revision": "6a2ca44fb2f3",
+    "sourceRevision": "6a2ca44fb2f3",
+    "revision": "7832234f566e",
     "imageCount": 14
   },
   {
