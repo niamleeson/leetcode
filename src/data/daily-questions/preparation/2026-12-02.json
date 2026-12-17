@@ -1,0 +1,70 @@
+{
+  "id": 1202,
+  "date": "2026-12-02",
+  "title": "Sort letters inside connected swap groups",
+  "goal": "Follow parent links, combine connected indices, and place each group’s smallest letters in its earliest reachable slots.",
+  "lessons": [
+    {
+      "slug": "follow-swap-roots",
+      "title": "Follow parent links to a representative",
+      "source": "graphs--follow-a-parent-chain",
+      "checks": [
+        {
+          "title": "Follow a chain",
+          "concept": "A root points to itself. Several indices may lead to the same root.",
+          "prompt": "With parent = [2, 1, 4, 3, 4], what root represents index 0?",
+          "answer": 4,
+          "hint": "Trace the value at 0, then the value at that next index.",
+          "explanation": "The chain is 0 → 2 → 4 and parent[4] is 4."
+        }
+      ]
+    },
+    {
+      "slug": "merge-swap-groups",
+      "title": "Join two different representatives",
+      "source": "graphs--join-two-different-representatives"
+    },
+    {
+      "slug": "count-swap-components",
+      "title": "Track components after repeated links",
+      "source": "structure-course-components-after-links",
+      "checks": [
+        {
+          "title": "Use transitive reachability",
+          "concept": "A sequence of swaps can move a letter through intermediate slots.",
+          "prompt": "With four indices and pairs [0, 2] and [2, 3], which indices can receive the letter that began at 0? List them in ascending order.",
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "hint": "Include the original position and follow either swap repeatedly.",
+          "explanation": "The links connect 0, 2, and 3. Index 1 has no incident swap."
+        }
+      ]
+    },
+    {
+      "slug": "sort-one-swap-group",
+      "title": "Fill one swap group in index order"
+    },
+    {
+      "slug": "smallest-string-with-swaps",
+      "title": "Build the smallest string allowed by the swaps",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Keep the groups separate",
+          "concept": "The earliest movable slot gets the smallest letter reachable within its own component.",
+          "prompt": "For s = \"dcab\" with swaps [0, 2] and [1, 3], what is the smallest possible string?",
+          "answer": "abdc",
+          "hint": "Sort d and a for slots 0 and 2. Sort c and b for slots 1 and 3.",
+          "explanation": "The first group gives a at 0 and d at 2. The second gives b at 1 and c at 3. Read out abdc."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Connected components identify exactly which indices can exchange letters through a sequence of permitted swaps.",
+    "Collect indices from left to right. Sorting the letters within each component gives the lexicographically smallest assignment to its slots."
+  ]
+}

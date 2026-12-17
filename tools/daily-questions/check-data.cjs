@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
+const { preparationDocument } = require('./preparation-document.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const entriesDirectory = path.join(root, 'src/data/daily-questions/entries');
@@ -102,8 +103,6 @@ const skillsDirectory = path.join(preparationDirectory, '../skills');
 const skillFiles = fs.readdirSync(skillsDirectory).filter(name => name.endsWith('.json'));
 const usedSkills = new Set();
 for (const entry of entries) {
-  // These 28 entries were published before preparation lessons were introduced.
-  if (entry >= '2026-11-18.json' && entry <= '2026-12-15.json') continue;
   assert.ok(lessonFiles.has(entry), `${entry}: add a matching preparation lesson`);
 }
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
@@ -124,7 +123,15 @@ for (const filename of lessons) {
     assert.ok(hasText(skill.title) && hasText(skill.slug) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skill.slug), `${filename}: each skill needs a title and URL slug`);
     assert.ok(!slugs.has(skill.slug), `${filename}: duplicated skill ${skill.slug}`);
     slugs.add(skill.slug);
-    usedSkills.add(skill.slug + '.json');
+    const sources = [skill.source, skill.legacy, skill.dailySolution].filter(value => value !== undefined);
+    assert.ok(sources.length <= 1, skill.slug + ': ambiguous lesson source');
+    if (!sources.length) usedSkills.add(skill.slug + '.json');
+    if (skill.dailySolution !== undefined) {
+      assert.ok(Number.isInteger(skill.dailySolution) && skill.dailySolution >= 0, skill.slug + ': invalid solution index');
+    }
+    const document = preparationDocument(lesson, skill);
+    assert.ok(skill.dailySolution !== undefined || hasText(document.descriptionMarkdown), skill.slug + ': missing practice problem');
+    assert.ok(document.solutions.length && document.solutions.every(s => s?.code && s.pythonCode), skill.slug + ': missing bilingual solution');
     if (skill.checks === undefined) continue;
     assert.ok(Array.isArray(skill.checks), `${filename}: expected a list of checks in ${skill.slug}`);
     for (const [index, step] of skill.checks.entries()) {

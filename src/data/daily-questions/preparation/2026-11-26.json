@@ -1,0 +1,84 @@
+{
+  "id": 3360,
+  "date": "2026-11-26",
+  "title": "Simulate a stone removal game",
+  "goal": "Practice the stopping condition and turn change separately. Combine them to decide who gets stuck in the stone game.",
+  "lessons": [
+    {
+      "slug": "pay-for-one-move",
+      "title": "Check whether a move fits",
+      "source": "applied-can-buy-next",
+      "checks": [
+        {
+          "title": "At the boundary",
+          "concept": "A legal move may use every stone.",
+          "prompt": "For piles of 8, 9 and 10, remove 9 if possible. Enter the remaining amounts and use −1 for a failed attempt.",
+          "answer": [
+            -1,
+            0,
+            1
+          ],
+          "hint": "An empty pile after a successful removal is allowed.",
+          "explanation": "Eight is short by one. Nine leaves zero and ten leaves one."
+        }
+      ]
+    },
+    {
+      "slug": "decreasing-stone-moves",
+      "title": "Simulate moves that cost one less",
+      "checks": [
+        {
+          "title": "Stop on the first failure",
+          "concept": "Each move uses the previous cost minus one.",
+          "prompt": "Start with 13 stones and require 5 on the first move. Enter [moves completed, stones left].",
+          "answer": [
+            3,
+            1
+          ],
+          "hint": "Subtract 5, 4 and 3 in order.",
+          "explanation": "Those moves use 12 stones. The next move needs 2, so one stone remains."
+        }
+      ]
+    },
+    {
+      "slug": "alternate-players",
+      "title": "Switch turns after success",
+      "source": "applied-handoff-one-turn",
+      "checks": [
+        {
+          "title": "Whose turn is next?",
+          "concept": "Alice starts and Bob goes second.",
+          "prompt": "After five successful moves, which player must move next? Enter Alice or Bob.",
+          "answer": "Bob",
+          "hint": "List the players for the first two moves.",
+          "explanation": "Two complete pairs of turns bring Alice back. Alice takes the fifth move and hands the turn to Bob."
+        }
+      ]
+    },
+    {
+      "slug": "stone-game",
+      "title": "Decide whether Alice wins",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "A change of one stone",
+          "concept": "The first two moves cost 10 and 9.",
+          "prompt": "For starting piles 9, 10, 18, 19 and 27, enter 1 for an Alice win or 0 for a loss.",
+          "answer": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "hint": "Compare each pile with cumulative totals 10, 19, 27 and 34.",
+          "explanation": "The move counts are 0, 1, 1, 2 and 3. Alice wins after an odd count."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Check the current cost before removing stones. Only a completed move changes whose turn it is.",
+    "When the loop stops, the player facing the unaffordable move loses."
+  ]
+}

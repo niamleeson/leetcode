@@ -1,0 +1,71 @@
+{
+  "descriptionMarkdown": "An original root-to-parent path is supplied as node IDs and a string of their letters in the same order. The path is nonempty. Write `solve(nodes, letters, target)` to choose the parent for a new child labeled target. Use the nearest matching ancestor if one exists. Otherwise keep the last node, the original parent.\n\n**Examples**\n\n```text\nnodes = [0,5,8,3]\nletters = \"abac\"\ntarget = \"a\"\nOutput = 8\n```\n\n```text\nnodes = [0,5,8,3]\nletters = \"abac\"\ntarget = \"z\"\nOutput = 3\n```",
+  "designCheck": {
+    "question": "Which end of the path contains the nearest ancestor? What should happen when the letter is absent?",
+    "answer": "Start at the original parent and move toward the root. The first match is nearest. With no match, the original edge survives."
+  },
+  "solutions": [
+    {
+      "title": "Find a matching ancestor on a path",
+      "intuition": "Original ancestry is represented explicitly by this path. Searching from its end examines candidates in increasing distance.",
+      "approach": "Walk backward through the letters, return the corresponding node at the first match, or return the original parent.",
+      "hints": [
+        "Would a matching node on a sibling branch count?",
+        "Could a match at the root beat a nearer match?"
+      ],
+      "explanation": "The input lists exactly the eligible ancestors. Scanning backward returns the closest eligible node and the fallback handles an unseen letter.",
+      "code": "function solve(nodes, letters, target) {\n    for (let i = nodes.length - 1; i >= 0; i--) {\n        if (letters[i] === target) return nodes[i];\n    }\n    return nodes[nodes.length - 1];\n}",
+      "pythonCode": "def solve(nodes, letters, target):\n    for i in range(len(nodes) - 1, -1, -1):\n        if letters[i] == target:\n            return nodes[i]\n    return nodes[-1]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find a matching ancestor on a path\n    Visit path positions from the parent toward the root\n        Return the node at the first matching letter\n    Return the original parent if there was no match",
+        "python": "FUNCTION find a matching ancestor on a path\n    Visit path positions from the parent toward the root\n        Return the node at the first matching letter\n    Return the original parent if there was no match"
+      },
+      "walkthrough": "1. The path [0, 5, 8, 3] has letters abac. For target a, node 3 has c, so move one step up.\n2. Node 8 has a. Return 8 immediately, even though node 0 also has a.",
+      "pythonWalkthrough": "1. The path [0, 5, 8, 3] has letters abac. For target a, node 3 has c, so move one step up.\n2. Node 8 has a. Return 8 immediately, even though node 0 also has a.",
+      "timeComplexity": "O(h)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "h": "number of ancestors on this path"
+      },
+      "example": "nodes = [0,5,8,3]\nletters = \"abac\"\ntarget = \"a\"\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          5,
+          8,
+          3
+        ],
+        "abac",
+        "a"
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        [
+          0,
+          5,
+          8,
+          3
+        ],
+        "abac",
+        "z"
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        "b",
+        "b"
+      ],
+      "want": 0
+    }
+  ]
+}

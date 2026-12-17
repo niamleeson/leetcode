@@ -1,0 +1,123 @@
+{
+  "descriptionMarkdown": "Write `solve(groups, edges)`. Every item already has a nonnegative group ID. A directed item edge [a, b] requires item a before item b. Return the distinct [group of a, group of b] edges needed to order whole groups as contiguous blocks. Keep the first occurrence order. Constraints inside one group are handled separately.\n\n**Examples**\n\n```text\ngroups = [0, 0, 1, 1]\nedges = [[0, 1], [0, 2], [1, 3], [2, 3]]\nOutput = [[0, 1]]\n```\n\n```text\ngroups = [2, 5, 2]\nedges = [[0, 1], [1, 2]]\nOutput = [[2, 5], [5, 2]]\n```",
+  "solutions": [
+    {
+      "title": "Turn item prerequisites into group prerequisites",
+      "intuition": "If any item in group A must precede an item in B, placing B before A would violate that prerequisite. Several such item edges can all impose the same block-order rule.",
+      "approach": "Translate each endpoint to its group. Ignore edges within one group. Append each previously unseen directed group pair and remember it.",
+      "hints": [
+        "Would an edge from one item to another in the same group constrain the order of two whole groups?",
+        "Does A before B imply B before A?"
+      ],
+      "code": "function solve(groups, edges) {\n    const result = [];\n    const seen = new Set();\n    for (const [a, b] of edges) {\n        const from = groups[a];\n        const to = groups[b];\n        const key = from + ',' + to;\n        if (from !== to && !seen.has(key)) {\n            seen.add(key);\n            result.push([from, to]);\n        }\n    }\n    return result;\n}",
+      "pythonCode": "def solve(groups, edges):\n    result = []\n    seen = set()\n    for a, b in edges:\n        pair = (groups[a], groups[b])\n        if pair[0] != pair[1] and pair not in seen:\n            seen.add(pair)\n            result.append(list(pair))\n    return result",
+      "englishPseudocode": {
+        "javascript": "FUNCTION turn item prerequisites into group prerequisites\n    For each directed edge look up the two group IDs.\n    If the groups differ and the ordered pair is new, record it.\n    Return the recorded pairs in first-seen order.",
+        "python": "FUNCTION turn item prerequisites into group prerequisites\n    For each directed edge look up the two group IDs.\n    If the groups differ and the ordered pair is new, record it.\n    Return the recorded pairs in first-seen order."
+      },
+      "walkthrough": "Groups [0, 0, 1, 1] put items 0 and 1 together. Edge 0→1 stays inside group 0. Edges 0→2 and 1→3 both require group 0 before group 1. Edge 2→3 stays inside group 1. Return [[0, 1]].",
+      "pythonWalkthrough": "Groups [0, 0, 1, 1] put items 0 and 1 together. Edge 0→1 stays inside group 0. Edges 0→2 and 1→3 both require group 0 before group 1. Edge 2→3 stays inside group 1. Return [[0, 1]].",
+      "explanation": "Checking the direction of every cross-group edge ensures every required block precedence appears. Distinct IDs make same-group constraints recognizable.",
+      "timeComplexity": "O(m) expected",
+      "spaceComplexity": "O(g)",
+      "variables": {
+        "m": "number of item edges",
+        "g": "number of distinct cross-group edges"
+      },
+      "example": "groups = [0, 0, 1, 1]\nedges = [[0, 1], [0, 2], [1, 3], [2, 3]]\nOutput = [[0, 1]]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "want": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "want": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ],
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        [
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "want": []
+    }
+  ],
+  "designCheck": {
+    "question": "Can three items with groups [2, 5, 2] obey edges 0→1 and 1→2 while group 2 stays together?",
+    "answer": "No. The item order would be 0, 1, 2. The group constraints are 2→5 and 5→2, which form a cycle."
+  }
+}

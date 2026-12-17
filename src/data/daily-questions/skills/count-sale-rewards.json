@@ -1,0 +1,103 @@
+{
+  "descriptionMarkdown": "Write solve(factors). Each positive integer describes a different item type, even when two values match. For every index i, count the other indices j whose factor is divisible by factors[i]. Return the counts in the original order. Use at most 1,000 types.\n\n**Examples**\n\n```text\nfactors = [2, 4, 2, 3]\nOutput = [2, 0, 2, 0]\n```\n\n```text\nfactors = [1, 2, 4]\nOutput = [2, 1, 0]\n```",
+  "designCheck": {
+    "question": "Should two different indices with factor 2 earn a reward from each other? Which comparison must exclude the item itself?",
+    "answer": "Yes. Compare indices to skip only the same item type. Then test whether the other factor is a multiple of the current one."
+  },
+  "solutions": [
+    {
+      "title": "Count the other eligible types",
+      "intuition": "An item with factor 2 can unlock an item with factor 6. Reversing those roles changes the result. Each count belongs to the buyer of one specific type.",
+      "approach": "For each buyer inspect every other index. Count a reward when dividing the other factor by the buyer’s factor leaves zero remainder.",
+      "hints": [
+        "Choose a buyer and a possible gift. Which factor divides which?",
+        "Two equal entries still describe two item types."
+      ],
+      "code": "function solve(factors) {\n    const rewards = Array(factors.length).fill(0);\n    for (let i = 0; i < factors.length; i++) {\n        for (let j = 0; j < factors.length; j++) {\n            if (i !== j && factors[j] % factors[i] === 0) {\n                rewards[i]++;\n            }\n        }\n    }\n    return rewards;\n}",
+      "pythonCode": "def solve(factors):\n    rewards = [0] * len(factors)\n    for i, buyer in enumerate(factors):\n        for j, gift in enumerate(factors):\n            if i != j and gift % buyer == 0:\n                rewards[i] += 1\n    return rewards",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count possible rewards\n    Start each count at zero\n    For each buyer index\n        Visit every other index\n        If the buyer factor divides the other factor, add one to this buyer’s count\n    Return the counts",
+        "python": "FUNCTION count possible rewards\n    Start each count at zero\n    For each buyer index\n        Visit every other index\n        If the buyer factor divides the other factor, add one to this buyer’s count\n    Return the counts"
+      },
+      "walkthrough": "1. At index 0, factor 2 divides the 4 and the other 2. Count 2.\n2. Factor 4 has no other multiple. At index 2, the other 2 and the 4 qualify.\n3. Factor 3 has no other multiple. Return [2, 0, 2, 0].",
+      "pythonWalkthrough": "1. At index 0, factor 2 divides the 4 and the other 2. Count 2.\n2. Factor 4 has no other multiple. At index 2, the other 2 and the 4 qualify.\n3. Factor 3 has no other multiple. Return [2, 0, 2, 0].",
+      "explanation": "The two loops inspect every ordered pair exactly once. A duplicate factor at another index is a valid gift. These counts describe available rewards. The number collected depends on the sale rules and the number of paid copies.",
+      "timeComplexity": "O(n²)",
+      "spaceComplexity": "O(n) including the returned counts",
+      "variables": {
+        "n": "number of item types"
+      },
+      "example": "factors = [2, 4, 2, 3]\nOutput = [2, 0, 2, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          2,
+          3
+        ]
+      ],
+      "want": [
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "want": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "want": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "want": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "want": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

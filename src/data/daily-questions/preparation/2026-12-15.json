@@ -1,0 +1,94 @@
+{
+  "id": 1992,
+  "date": "2026-12-15",
+  "title": "Find the opposite corners of farmland rectangles",
+  "goal": "Recognize one starting cell per farmland group, measure its inclusive bounds, and collect every group in row order.",
+  "lessons": [
+    {
+      "slug": "applied-walk-grid-neighbors",
+      "title": "List the neighbors inside the board",
+      "source": "applied-walk-grid-neighbors",
+      "checks": [
+        {
+          "title": "Diagonal cells stay separate",
+          "concept": "The farmland groups use edge connectivity.",
+          "prompt": "In [[1,0],[0,1]], how many farmland groups are there?",
+          "answer": 2,
+          "hint": "Can either 1 reach the other using only planted cells and edge steps?",
+          "explanation": "They touch only diagonally, so each cell is a separate group."
+        }
+      ]
+    },
+    {
+      "slug": "daily-farm-start",
+      "title": "Recognize a farmland group’s first cell",
+      "checks": [
+        {
+          "title": "Find a unique start",
+          "concept": "A farmland start has no farmland immediately above it or immediately to its left.",
+          "prompt": "In [[0,1,1],[0,1,1]], give the zero-based [row, column] of the sole starting cell.",
+          "answer": [
+            0,
+            1
+          ],
+          "hint": "Check the first farmland cell in the top row.",
+          "explanation": "[0, 1] has a grid boundary above and forest on its left. Every other 1 has farmland above or left."
+        }
+      ]
+    },
+    {
+      "slug": "daily-farm-last-cell",
+      "title": "Trace the inclusive bottom-right corner",
+      "checks": [
+        {
+          "title": "Keep the far edge inclusive",
+          "concept": "One row of farmland may already reach the grid boundary.",
+          "prompt": "In [[0,1,1,1]], the group starts at [0,1]. Give its inclusive [bottom, right] corner.",
+          "answer": [
+            0,
+            3
+          ],
+          "hint": "Count columns from zero and keep the last index still on farmland.",
+          "explanation": "The group stays in row 0 and reaches column 3."
+        }
+      ]
+    },
+    {
+      "slug": "solve-1992",
+      "title": "Find each top-left corner and follow two edges",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Report both corners",
+          "concept": "Each group gets one [top, left, bottom, right] record.",
+          "prompt": "In [[1,1,0],[1,1,0],[0,0,1]], list the four coordinates of each group in row order as one flat list of eight numbers.",
+          "answer": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hint": "The isolated cell has the same first and last coordinates.",
+          "explanation": "The upper-left square gives [0, 0, 1, 1]. The diagonal singleton gives [2, 2, 2, 2]."
+        },
+        {
+          "title": "Finish the scan",
+          "concept": "A group touching the first border does not rule out later groups.",
+          "prompt": "In [[1,0,1,1],[0,0,0,0],[1,1,0,1]], how many records should the scan return?",
+          "answer": 4,
+          "hint": "Count starts on the top row and bottom row separately.",
+          "explanation": "There are two separated groups in row 0 and two more in row 2."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "A filled rectangle has exactly one farmland cell with both its top and left neighbors absent or forest.",
+    "From each top-left cell, measure its last planted row and column. The filled-rectangle guarantee makes the two edge measurements sufficient.",
+    "Scanning all cells and tracing one pair of edges per disjoint rectangle takes O(rows × columns) time. The input can be read without marking visited cells."
+  ]
+}

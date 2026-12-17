@@ -1,0 +1,121 @@
+{
+  "descriptionMarkdown": "Write `solve(n, edges)`. Nodes are 0 through n − 1. Each distinct directed pair [a, b] means a must finish before b. Return a valid processing order using this tie rule: enqueue initially ready nodes in index order, inspect outgoing edges in input order, and take ready nodes first-in, first-out. If any nodes are trapped in a cycle, return [].\n\n**Examples**\n\n```text\nn = 4\nedges = [[0, 2], [1, 2], [2, 3]]\nOutput = [0, 1, 2, 3]\n```\n\n```text\nn = 3\nedges = [[0, 1], [1, 0]]\nOutput = []\n```",
+  "solutions": [
+    {
+      "title": "Release each node when its last prerequisite finishes",
+      "intuition": "An incoming edge represents one unfinished prerequisite. The instant a count reaches zero its node becomes eligible.",
+      "approach": "Build outgoing lists and incoming counts. Use an array with a moving read index as a queue. Append a dependent when its last incoming prerequisite clears. Check whether the queue eventually includes every node.",
+      "hints": [
+        "How can you count the work still blocking each node?",
+        "What does a nonempty set of unprocessed nodes mean when the ready queue runs dry?"
+      ],
+      "code": "function solve(n, edges) {\n    const outgoing = Array.from({ length: n }, () => []);\n    const incoming = Array(n).fill(0);\n    for (const [a, b] of edges) {\n        outgoing[a].push(b);\n        incoming[b]++;\n    }\n    const order = [];\n    for (let i = 0; i < n; i++) {\n        if (incoming[i] === 0) order.push(i);\n    }\n    for (let head = 0; head < order.length; head++) {\n        for (const next of outgoing[order[head]]) {\n            incoming[next]--;\n            if (incoming[next] === 0) order.push(next);\n        }\n    }\n    return order.length === n ? order : [];\n}",
+      "pythonCode": "def solve(n, edges):\n    outgoing = [[] for _ in range(n)]\n    incoming = [0] * n\n    for a, b in edges:\n        outgoing[a].append(b)\n        incoming[b] += 1\n    order = [i for i in range(n) if incoming[i] == 0]\n    head = 0\n    while head < len(order):\n        for nxt in outgoing[order[head]]:\n            incoming[nxt] -= 1\n            if incoming[nxt] == 0:\n                order.append(nxt)\n        head += 1\n    return order if len(order) == n else []",
+      "englishPseudocode": {
+        "javascript": "FUNCTION release each node when its last prerequisite finishes\n    Record each node’s incoming count and outgoing edges.\n    Enqueue every node with zero incoming edges.\n    Process the queue from its head, decrementing each dependent count.\n        Append each newly unblocked node.\n    Return the order if all nodes were reached, or an empty list for a cycle.",
+        "python": "FUNCTION release each node when its last prerequisite finishes\n    Record each node’s incoming count and outgoing edges.\n    Enqueue every node with zero incoming edges.\n    Process the queue from its head, decrementing each dependent count.\n        Append each newly unblocked node.\n    Return the order if all nodes were reached, or an empty list for a cycle."
+      },
+      "walkthrough": "For n = 4 with 0→2, 1→2, 2→3, the incoming counts start at [0, 0, 2, 1]. The queue starts [0, 1]. Processing 0 leaves node 2 blocked by one edge. Processing 1 releases 2, which then releases 3. Return [0, 1, 2, 3].",
+      "pythonWalkthrough": "For n = 4 with 0→2, 1→2, 2→3, the incoming counts start at [0, 0, 2, 1]. The queue starts [0, 1]. Processing 0 leaves node 2 blocked by one edge. Processing 1 releases 2, which then releases 3. Return [0, 1, 2, 3].",
+      "explanation": "Every node is queued exactly when its prerequisites have been processed. Among remaining nodes, a cycle prevents the first member from becoming ready.",
+      "timeComplexity": "O(n + m)",
+      "spaceComplexity": "O(n + m)",
+      "variables": {
+        "n": "number of nodes",
+        "m": "number of directed edges"
+      },
+      "example": "n = 4\nedges = [[0, 2], [1, 2], [2, 3]]\nOutput = [0, 1, 2, 3]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        3,
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        0,
+        []
+      ],
+      "want": []
+    },
+    {
+      "args": [
+        4,
+        [
+          [
+            3,
+            0
+          ]
+        ]
+      ],
+      "want": [
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "args": [
+        3,
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "want": [
+        0,
+        2,
+        1
+      ]
+    }
+  ],
+  "designCheck": {
+    "question": "If 2 depends on both 0 and 1, why is discovering 2 from 0 insufficient to enqueue it?",
+    "answer": "Processing 0 removes only one incoming edge. The edge from 1 still represents unfinished work."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "descriptionMarkdown": "Write solve(limit, a, b, c). Count the positive integers through limit divisible by at least one of the three divisors. Inputs are positive integers at most 100,000. Divisors may coincide.\n\n**Examples**\n\n```text\nlimit = 12\na = 2\nb = 3\nc = 4\nOutput = 8\n```\n\n```text\nlimit = 20\na = 5\nb = 5\nc = 5\nOutput = 4\n```",
+  "designCheck": {
+    "question": "How many times does a number divisible by all three divisors contribute after adding three individual counts and subtracting all three pair counts?",
+    "answer": "It contributes 3 − 3 = 0. Add the count of common multiples of all three once to restore its contribution to one."
+  },
+  "solutions": [
+    {
+      "title": "Restore the triple intersection",
+      "intuition": "Two lists require one correction. With three lists, count the contribution of a single number to see how the pairwise corrections interact.",
+      "approach": "Find the periods shared by each pair. The common period of the first pair and the last divisor covers all three. Add single counts, subtract pair counts and restore the triple count.",
+      "hints": [
+        "Trace a number in just two lists, then a number in all three.",
+        "Use the least common multiple of two periods to form their intersection."
+      ],
+      "code": "function solve(limit, a, b, c) {\n    function lcm(x, y) {\n        let first = x;\n        let second = y;\n        while (second !== 0) {\n            const remainder = first % second;\n            first = second;\n            second = remainder;\n        }\n        return (x / first) * y;\n    }\n    const count = d => Math.floor(limit / d);\n    const ab = lcm(a, b);\n    const ac = lcm(a, c);\n    const bc = lcm(b, c);\n    return count(a) + count(b) + count(c)\n        - count(ab) - count(ac) - count(bc)\n        + count(lcm(ab, c));\n}",
+      "pythonCode": "def solve(limit, a, b, c):\n    from math import lcm\n    singles = limit // a + limit // b + limit // c\n    pairs = limit // lcm(a, b) + limit // lcm(a, c) + limit // lcm(b, c)\n    return singles - pairs + limit // lcm(a, b, c)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count through a limit\n    Add the three counts of multiples\n    For each pair subtract the count of multiples of its least common multiple\n    Add back the count of multiples shared by all three\n    Return the total",
+        "python": "FUNCTION count through a limit\n    Add the three counts of multiples\n    For each pair subtract the count of multiples of its least common multiple\n    Add back the count of multiples shared by all three\n    Return the total"
+      },
+      "walkthrough": "1. Through 12, the single counts for 2, 3 and 4 are 6, 4 and 3. Their sum is 13.\n2. The three pair periods are 6, 4 and 12, contributing 2 + 3 + 1 = 6. Subtract to reach 7.\n3. All three divide 12. Restore its count to reach 8.",
+      "pythonWalkthrough": "1. Through 12, the single counts for 2, 3 and 4 are 6, 4 and 3. Their sum is 13.\n2. The three pair periods are 6, 4 and 12, contributing 2 + 3 + 1 = 6. Subtract to reach 7.\n3. All three divide 12. Restore its count to reach 8.",
+      "explanation": "The contribution is one for a number appearing in one list, 2 − 1 for two lists and 3 − 3 + 1 for all three. Each case gives one. In the daily problem larger divisors can cause their product to exceed the safe integer range in JavaScript. Use BigInt there.",
+      "timeComplexity": "O(log(m + 1))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "m": "largest divisor"
+      },
+      "example": "limit = 12\na = 2\nb = 3\nc = 4\nOutput = 8"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        12,
+        2,
+        3,
+        4
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        20,
+        5,
+        5,
+        5
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        29,
+        2,
+        3,
+        5
+      ],
+      "want": 21
+    },
+    {
+      "args": [
+        30,
+        2,
+        3,
+        5
+      ],
+      "want": 22
+    },
+    {
+      "args": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        15,
+        1,
+        2,
+        3
+      ],
+      "want": 15
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": 3934,
+  "date": "2026-11-25",
+  "title": "Find a subarray that occurs once",
+  "goal": "Learn to label equal sequences exactly, then use those labels to search window lengths without copying every slice.",
+  "lessons": [
+    {
+      "slug": "window-starts",
+      "title": "List the valid window starts",
+      "source": "flat-linear-name-every-legal-window-start",
+      "checks": [
+        {
+          "title": "Overlapping occurrences",
+          "concept": "Each possible start counts, even when two slices share a position.",
+          "prompt": "How many times does [4, 4] occur in [4, 4, 4, 4]?",
+          "answer": 3,
+          "hint": "Try starting at each of the first three indices.",
+          "explanation": "The starts are 0, 1 and 2. The windows overlap but their starts differ."
+        }
+      ]
+    },
+    {
+      "slug": "label-block-pairs",
+      "title": "Build longer blocks from pairs",
+      "checks": [
+        {
+          "title": "Keep the order",
+          "concept": "Labels begin at 0 and are assigned in first-seen order.",
+          "prompt": "What are the width-two IDs for [1, 11, 1, 11]?",
+          "answer": [
+            0,
+            1,
+            0
+          ],
+          "hint": "List the three ordered pairs before numbering them.",
+          "explanation": "The pairs (1, 11) and (11, 1) differ. The third pair repeats the first."
+        }
+      ]
+    },
+    {
+      "slug": "unique-window-coverage",
+      "title": "Recognize windows of any length",
+      "checks": [
+        {
+          "title": "Cover the middle",
+          "concept": "Use the largest power of two no greater than the length.",
+          "prompt": "A length-11 slice starts at index 6. Enter the block width and the start of the second block.",
+          "answer": [
+            8,
+            9
+          ],
+          "hint": "The last included position is 16.",
+          "explanation": "Blocks 6 through 13 and 9 through 16 cover every position."
+        }
+      ]
+    },
+    {
+      "slug": "find-first-success",
+      "title": "Search for the first successful length",
+      "source": "binary-search--find-the-first-passing-test",
+      "checks": [
+        {
+          "title": "Translate an index into a length",
+          "concept": "Index 0 now represents length 1.",
+          "prompt": "The results for lengths 1 through 6 are false, false, false, true, true, true. Which length do you return?",
+          "answer": 4,
+          "hint": "The first true index is three.",
+          "explanation": "The index is zero-based, so it corresponds to length four."
+        }
+      ]
+    },
+    {
+      "slug": "shortest-unique-window",
+      "title": "Find the shortest unique subarray",
+      "checks": [
+        {
+          "title": "A repeated pattern",
+          "concept": "A window can be unique even when every individual value repeats.",
+          "prompt": "For [5, 8, 5, 8, 5, 8], what is the shortest unique length?",
+          "answer": 4,
+          "hint": "Compare the frequency of each alternating pattern at lengths three and four.",
+          "explanation": "Each length-three pattern appears twice. The length-four pattern [8, 5, 8, 5] occurs only at index 1."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Give equal blocks the same ID at each width. Two end blocks then identify a complete window.",
+    "Extend a unique window at either available end to justify binary search over lengths."
+  ]
+}

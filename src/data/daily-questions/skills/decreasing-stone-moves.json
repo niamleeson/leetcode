@@ -1,0 +1,105 @@
+{
+  "descriptionMarkdown": "Write solve(stones, required). Starting with the given pile, take exactly the required number of stones. Decrease the next requirement by one after each successful move. Stop if the pile is too small or the next requirement is zero. Return [successful moves, stones left]. Both inputs are nonnegative integers up to 100.\n\n**Examples**\n\n```text\nstones = 10\nrequired = 4\nOutput = [4, 0]\n```\n\n```text\nstones = 3\nrequired = 4\nOutput = [0, 3]\n```",
+  "designCheck": {
+    "question": "With seven stones and a required move of four, does the second move succeed? What has to change before testing the loop again?",
+    "answer": "After the first move there are three stones, and the next move requires exactly three. Update both numbers before checking again. Equality permits a move."
+  },
+  "solutions": [
+    {
+      "title": "Update the pile and the next move",
+      "intuition": "Once you know the pile and the next requirement, the next move is fixed. The move count records what already happened.",
+      "approach": "Check affordability first. Deduct the current cost, lower the cost for the following move and count one success. Stop before a failed move changes anything.",
+      "hints": [
+        "A pile of exactly four covers a move of four.",
+        "Which number would you subtract if you lowered the requirement too early?"
+      ],
+      "code": "function solve(stones, required) {\n    let moves = 0;\n    while (required > 0 && stones >= required) {\n        stones -= required;\n        required--;\n        moves++;\n    }\n    return [moves, stones];\n}",
+      "pythonCode": "def solve(stones, required):\n    moves = 0\n    while required > 0 and stones >= required:\n        stones -= required\n        required -= 1\n        moves += 1\n    return [moves, stones]",
+      "englishPseudocode": {
+        "javascript": "FUNCTION simulate shrinking moves\n    Start with zero moves\n    While the requirement is positive and fits\n        Remove the current requirement\n        Reduce the next requirement by one\n        Count one successful move\n    Return the count and the remaining stones",
+        "python": "FUNCTION simulate shrinking moves\n    Start with zero moves\n    While the requirement is positive and fits\n        Remove the current requirement\n        Reduce the next requirement by one\n        Count one successful move\n    Return the count and the remaining stones"
+      },
+      "walkthrough": "1. Take 4 from 10. Now 6 remain and the next move costs 3.\n2. Take 3 from 6, then 2 from 3. Three moves have succeeded and one stone remains.\n3. The next move costs 1. Take that stone too and stop with four successful moves.",
+      "pythonWalkthrough": "1. Take 4 from 10. Now 6 remain and the next move costs 3.\n2. Take 3 from 6, then 2 from 3. Three moves have succeeded and one stone remains.\n3. The next move costs 1. Take that stone too and stop with four successful moves.",
+      "explanation": "Every iteration simulates one legal move. With a decreasing positive cost there can be at most as many successful moves as the initial requirement. In a two-player game, an odd count means the first player made the last legal move.",
+      "timeComplexity": "O(r + 1)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "r": "initial move requirement"
+      },
+      "example": "stones = 10\nrequired = 4\nOutput = [4, 0]"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        10,
+        4
+      ],
+      "want": [
+        4,
+        0
+      ]
+    },
+    {
+      "args": [
+        3,
+        4
+      ],
+      "want": [
+        0,
+        3
+      ]
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "want": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        4,
+        4
+      ],
+      "want": [
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        10,
+        0
+      ],
+      "want": [
+        0,
+        10
+      ]
+    },
+    {
+      "args": [
+        15,
+        5
+      ],
+      "want": [
+        5,
+        0
+      ]
+    },
+    {
+      "args": [
+        50,
+        10
+      ],
+      "want": [
+        7,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "descriptionMarkdown": "Write solve(land, row, col). land is a nonempty rectangular grid containing 0 for forest and 1 for farmland. Each group of edge-connected farmland is a filled rectangle. Return whether the valid zero-based coordinates [row, col] are the top-left corner of a group.\n\n**Examples**\n\n```text\nland = [[1, 0, 0], [0, 1, 1]]\nrow = 1\ncol = 1\nOutput = true\n```\n\nThe diagonal 1 belongs to another group. The cell immediately above and the cell immediately left of [1, 1] are both 0.\n\n```text\nland = [[1, 1], [1, 1]]\nrow = 1\ncol = 0\nOutput = false\n```\n\nThis cell has farmland above it, so the rectangle started earlier.",
+  "designCheck": {
+    "question": "Which neighbors exclude every other farmland cell in a filled rectangle? How should a grid boundary behave?",
+    "answer": "Require a planted cell with no planted cell above and no planted cell to its left. A missing neighbor counts as empty."
+  },
+  "solutions": [
+    {
+      "title": "Recognize a farmland group’s first cell",
+      "intuition": "Scan a rectangle in row order. On its top row, all cells except the first have a 1 on their left. Every lower row of the rectangle has a 1 directly above it.",
+      "approach": "Check the cell itself, then read the upper and left neighbors only when their indices are inside the grid.",
+      "hints": [
+        "Should a diagonal 1 join two farmland groups?",
+        "Test the rule at [0, 0] and on the bottom row of a two-row rectangle."
+      ],
+      "explanation": "Only the top-left corner passes all three tests. Bounds checks prevent reading outside the grid and ensure edge groups follow the same rule as interior groups.",
+      "code": "function solve(land, row, col) {\n    if (land[row][col] === 0) return false;\n    if (row > 0 && land[row - 1][col] === 1) return false;\n    if (col > 0 && land[row][col - 1] === 1) return false;\n    return true;\n}",
+      "pythonCode": "def solve(land, row, col):\n    if land[row][col] == 0:\n        return False\n    if row > 0 and land[row - 1][col] == 1:\n        return False\n    if col > 0 and land[row][col - 1] == 1:\n        return False\n    return True",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test a farmland corner\n    Reject a forest cell\n    Reject farmland with a farmland neighbor above it\n    Reject farmland with a farmland neighbor to its left\n    RETURN true",
+        "python": "FUNCTION test a farmland corner\n    Reject a forest cell\n    Reject farmland with a farmland neighbor above it\n    Reject farmland with a farmland neighbor to its left\n    RETURN true"
+      },
+      "walkthrough": "At [1, 1] the cell is 1. The neighbor [0, 1] is 0 and [1, 0] is 0. The diagonal [0, 0] never enters the checks. Return true.",
+      "pythonWalkthrough": "The forest check fails because land[1][1] is 1. Both neighbors being tested exist and equal 0. Return True.",
+      "timeComplexity": "O(1)",
+      "spaceComplexity": "O(1)",
+      "variables": {},
+      "example": "land = [[1, 0, 0], [0, 1, 1]]\nrow = 1\ncol = 1\nOutput = true"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        1,
+        0
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ]
+        ],
+        0,
+        0
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ]
+        ],
+        0,
+        0
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        0,
+        1
+      ],
+      "want": false
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { readdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
+const { preparationDocument } = require('./preparation-document.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 
 const base = process.argv[2] || 'http://127.0.0.1:5193/leetcode/';
@@ -29,7 +30,6 @@ const originalChecks = {
     'Extend a run at one end', 'Check both sides of the midpoint', 'Choose the best change'],
 };
 const migratedDates = Object.keys(savedAnswers);
-const skill = slug => read(path.join(daily, 'skills', slug + '.json'));
 const url = route => new URL('#' + route, base).href;
 const questionRoute = ({ id, date }) => `/problem/${id}?daily=${date}`;
 const chapterRoute = date => '/daily?prepare=' + date;
@@ -68,32 +68,20 @@ async function checkReference(page, solution) {
   }
 }
 
-async function checkDesignDraft(page, lesson, doc, saveDraft) {
-  const design = page.getByRole('region', { name: 'Design it first', exact: true });
-  const draft = design.getByRole('textbox', { name: 'Your reasoning or pseudocode', exact: true });
-  const summary = design.locator('summary', { hasText: /^Compare with the worked solution$/ });
-  const reference = page.getByRole('region', { name: 'Saved solution: ' + doc.solutions[0].title, exact: true });
-  await draft.waitFor({ state: 'visible' });
-  await design.getByText(doc.designCheck.question, { exact: true }).waitFor();
-  assert.equal(await reference.isVisible(), false, 'Read the design prompt before revealing the solution');
-  const answer = design.getByText(doc.designCheck.answer, { exact: true });
-  assert.equal(await answer.isVisible(), false, 'Design answer starts hidden');
-  for (const check of lesson.checks || []) {
-    await page.getByRole('textbox', { name: check.prompt, exact: true }).waitFor({ state: 'visible' });
-  }
-  if (saveDraft) {
-    const response = 'My draft for ' + lesson.slug + '\nRETURN the computed length';
-    const previous = await draft.inputValue();
-    assert.ok(previous === '' || previous === response, 'A draft from a different skill appeared at ' + lesson.slug);
-    await draft.fill(response);
-    await page.reload();
-    await draft.waitFor({ state: 'visible' });
-    assert.equal(await draft.inputValue(), response, lesson.slug + ' draft survives reload');
-    assert.equal(await reference.isVisible(), false);
-  }
-  await summary.click();
-  await answer.waitFor({ state: 'visible' });
+async function checkInlineSolution(page, chapter, lesson) {
+  const document = preparationDocument(chapter, lesson);
+  const reference = page.getByRole('region', { name: 'Saved solution: ' + document.solutions[0].title, exact: true });
   await reference.waitFor({ state: 'visible' });
+  assert.equal(await reference.locator('xpath=ancestor::details').count(), 0);
+  assert.equal(await page.getByText('Compare with the worked solution', { exact: true }).count(), 0);
+  assert.equal(await page.getByRole('textbox', { name: 'Your reasoning or pseudocode', exact: true }).count(), 0);
+  if (document.designCheck) {
+    const design = page.getByRole('region', { name: 'Design it first', exact: true });
+    await design.getByText(document.designCheck.question, { exact: true }).waitFor();
+    await design.getByText(document.designCheck.answer, { exact: true }).waitFor();
+    assert.equal(await design.locator('textarea, details').count(), 0);
+  }
+  for (const solution of document.solutions) await checkReference(page, solution);
 }
 
 async function checkExercise(page, check, index) {
@@ -153,9 +141,7 @@ async function checkChapter(page, chapter) {
       await page.waitForURL(url(route));
       await heading(page, lesson.title);
     }
-    const document = skill(lesson.slug);
-    await checkDesignDraft(page, lesson, document, true);
-    await checkReference(page, document.solutions[0]);
+    await checkInlineSolution(page, chapter, lesson);
     const checks = lesson.checks || [];
     const checkCount = page.getByRole('button', { name: 'Check answer', exact: true });
     assert.equal(await checkCount.count(), checks.length, lesson.slug);
@@ -210,24 +196,12 @@ async function checkFreshDeepLink(context, chapter) {
     await page.goto(url(lessonRoute(chapter.date, lesson.slug)));
     await heading(page, lesson.title);
     await page.getByRole('region', { name: check.title, exact: true }).getByRole('status').filter({ hasText: /^Correct\./ }).waitFor();
-    const document = skill(lesson.slug);
-    await checkDesignDraft(page, lesson, document, false);
-    await checkReference(page, document.solutions[0]);
+    await checkInlineSolution(page, chapter, lesson);
   } finally { await page.close(); }
 }
 
 async function checkUnavailable(page) {
-  const firstLegacy = readdirSync(path.join(daily, 'entries')).find(name =>
-    name.endsWith('.json') && !chapters.some(chapter => name === chapter.date + '.json'));
-  const invalidDates = ['not-a-date'];
-  if (firstLegacy) {
-    const archived = read(path.join(daily, 'entries', firstLegacy));
-    await page.goto(url(questionRoute(archived)));
-    await page.getByRole('region', { name: 'Problem description', exact: true }).waitFor();
-    assert.equal(await practiceLink(page).count(), 0);
-    invalidDates.push(archived.date);
-  }
-  for (const date of invalidDates) {
+  for (const date of ['not-a-date', '1999-01-01']) {
     await page.goto(url(chapterRoute(date)));
     await heading(page, 'Practice lesson unavailable');
     await page.getByRole('main').getByRole('link', { name: 'Daily Questions', exact: true }).click();
@@ -264,16 +238,19 @@ async function checkRankedWarmup(page) {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
   const errors = [];
   try {
-    for (const width of [1280, 390]) {
+    await Promise.all([1280, 390].map(async width => {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
       context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
       try {
         const page = await context.newPage();
-        for (const chapter of chapters) await checkChapter(page, chapter);
+        for (const chapter of chapters) {
+          try { await checkChapter(page, chapter); }
+          catch (error) { throw new Error(width + 'px at ' + page.url(), { cause: error }); }
+        }
         await checkRankedWarmup(page);
         await checkUnavailable(page);
       } finally { await context.close(); }
-    }
+    }));
     for (const chapter of chapters.filter(chapter => migratedDates.includes(chapter.date))) {
       const context = await browser.newContext();
       context.on('page', page => page.on('pageerror', error => errors.push(error.message)));

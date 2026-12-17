@@ -1,0 +1,113 @@
+{
+  "id": 3947,
+  "date": "2026-11-28",
+  "title": "Plan a sale with one gift per purchase",
+  "goal": "Start with two purchase choices, then work out how quickly gifts run out. Use the factor bound and prices to handle a large budget in batches.",
+  "lessons": [
+    {
+      "slug": "compare-purchases",
+      "title": "Compare affordable purchases",
+      "legacy": "two-offers",
+      "checks": [
+        {
+          "title": "Room to skip",
+          "concept": "Offer A costs 2 for 3 items. B costs 3 for 5 items. Each can be used once.",
+          "prompt": "What is the largest item count with budgets 2, 4 and 5 respectively?",
+          "answer": [
+            3,
+            5,
+            8
+          ],
+          "hint": "Can you take A twice at budget 4?",
+          "explanation": "Budget 2 buys A. Budget 4 buys either offer, so take B. Budget 5 buys both."
+        }
+      ]
+    },
+    {
+      "slug": "count-sale-rewards",
+      "title": "Count free items using divisibility",
+      "checks": [
+        {
+          "title": "Duplicate factors",
+          "concept": "Only a purchase of a different type can generate a gift of this type.",
+          "prompt": "For factors [3, 6, 6, 12], enter the available reward counts in order.",
+          "answer": [
+            3,
+            2,
+            2,
+            0
+          ],
+          "hint": "The two sixes can reward one another.",
+          "explanation": "Three divides all three other factors. Each six divides the other six and twelve. Twelve has no other multiple."
+        }
+      ]
+    },
+    {
+      "slug": "limited-gifts",
+      "title": "Spend at most one gift per purchase",
+      "legacy": "one-reward-per-purchase",
+      "checks": [
+        {
+          "title": "Compare the two sales",
+          "concept": "One type has three eligible gifts. In Sale I they arrive on the first paid purchase. In Sale II each paid copy earns at most one.",
+          "prompt": "After two paid copies of this type, how many total items do you have in Sale I and Sale II, respectively?",
+          "answer": [
+            5,
+            4
+          ],
+          "hint": "Count the paid copies in both totals.",
+          "explanation": "Two purchases earn all three gifts in Sale I. In Sale II they earn two gifts, leaving one available."
+        }
+      ]
+    },
+    {
+      "slug": "sale-multiples",
+      "title": "Count rewards by visiting multiples",
+      "checks": [
+        {
+          "title": "Avoid double counting yourself",
+          "concept": "Every type has a factor from 1 through n.",
+          "prompt": "Factors are [2, 3, 2, 4, 6, 6]. How many multiples of 2 are present, and how many rewards can the first type earn?",
+          "answer": [
+            5,
+            4
+          ],
+          "hint": "Count both sixes before subtracting the buyer.",
+          "explanation": "The two twos, one four and two sixes give five multiples. Remove just the buyer."
+        }
+      ]
+    },
+    {
+      "slug": "sale-price-batches",
+      "title": "Compare pairs with ordinary copies",
+      "checks": [
+        {
+          "title": "An expensive gift",
+          "concept": "Each rewarded purchase pays for two items, and an ordinary copy costs 4.",
+          "prompt": "There are two rewarded purchases at price 7 and unlimited rewarded purchases at price 9. With budget 22, how many items can you get?",
+          "answer": 6,
+          "hint": "First use the two purchases for 7.",
+          "explanation": "Spend 14 for four items, then 8 for two ordinary copies. A price-9 pair costs more than two singles."
+        }
+      ]
+    },
+    {
+      "slug": "sale-two-bulk",
+      "title": "Maximize the total in Sale II",
+      "checks": [
+        {
+          "title": "A large count with few types",
+          "concept": "With three identical types, each can give the two others as gifts on separate purchases.",
+          "prompt": "For [[1, 1], [1, 1], [1, 1]] with budget 1000, how many items can you get?",
+          "answer": 1006,
+          "hint": "Count ordered pairs of different indices.",
+          "explanation": "Every dollar buys one item. Six different buyer–gift pairs add six extra copies."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "One type with r possible gifts yields k + min(k, r) items after k paid purchases.",
+    "Count available gifts by factor. Price them as two-item purchases and finish with cheap ordinary copies."
+  ]
+}

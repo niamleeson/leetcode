@@ -1,0 +1,127 @@
+{
+  "descriptionMarkdown": "Write solve(nums). Return the minimum length of a nonempty contiguous slice whose values in order occur at exactly one start. Occurrences may overlap. Both the input length and each positive integer are at most 100,000.\n\n**Examples**\n\n```text\nnums = [1, 2, 1, 2, 1]\nOutput = 3\n```\n\n```text\nnums = [3, 3, 3]\nOutput = 3\n```",
+  "designCheck": {
+    "question": "If a unique window ends at the last index, can you still make a longer unique window? What does that imply for a search over lengths?",
+    "answer": "When the window is shorter than the array, extend it on the left if it already touches the right edge. A second copy of the longer window would contain a second copy of the original at the same offset. Once one length works, all larger lengths work."
+  },
+  "solutions": [
+    {
+      "title": "Search for the shortest unique window",
+      "intuition": "Try one width at a time mentally. The full array always works. Once a width works, you can search for a smaller one. Saving exact IDs makes every width cheap to test.",
+      "approach": "Build a row of IDs for each power of two by combining adjacent halves. For a candidate length, count pairs of IDs covering the two ends and check for a frequency of one. Binary search for the first successful length.",
+      "hints": [
+        "If a sequence occurs once, extending that occurrence by one element at either valid end keeps it unique. What does that imply about the lengths worth testing?",
+        "Assign IDs to blocks of lengths 1, 2, 4, 8, and so on. Two blocks at the same level are equal exactly when their left-half IDs and right-half IDs match.",
+        "For a candidate length k, let len be the largest power of two at most k. Pair the block starting at i with the block starting at i + k - len, then count those pairs across all windows."
+      ],
+      "code": "function solve(nums) {\n  const n = nums.length;\n  const levels = [nums];\n  for (let len = 2; len <= n; len *= 2) {\n    const half = len / 2;\n    const prev = levels[levels.length - 1];\n    const ids = [];\n    const map = new Map();\n    for (let i = 0; i + len <= n; i++) {\n      const left = prev[i];\n      const right = prev[i + half];\n      const key = `${left},${right}`;\n      if (!map.has(key)) {\n        map.set(key, map.size);\n      }\n      ids.push(map.get(key));\n    }\n    levels.push(ids);\n  }\n  function hasUnique(k) {\n    const level = Math.floor(Math.log2(k));\n    const len = 2 ** level;\n    const ids = levels[level];\n    const counts = new Map();\n    for (let i = 0; i + k <= n; i++) {\n      const left = ids[i];\n      const right = ids[i + k - len];\n      const key = `${left},${right}`;\n      counts.set(key, (counts.get(key) || 0) + 1);\n    }\n    for (const count of counts.values()) {\n      if (count === 1) return true;\n    }\n    return false;\n  }\n  let lo = 1;\n  let hi = n;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (hasUnique(mid)) {\n      hi = mid;\n    } else {\n      lo = mid + 1;\n    }\n  }\n  return lo;\n}",
+      "pythonCode": "def solve(nums):\n    n = len(nums)\n    levels = [nums]\n    width = 1\n    while width * 2 <= n:\n        previous = levels[-1]\n        labels = {}\n        row = []\n        for start in range(n - 2 * width + 1):\n            key = (previous[start], previous[start + width])\n            if key not in labels:\n                labels[key] = len(labels)\n            row.append(labels[key])\n        levels.append(row)\n        width *= 2\n\n    def has_unique(k):\n        level = k.bit_length() - 1\n        width = 1 << level\n        ids = levels[level]\n        counts = {}\n        for start in range(n - k + 1):\n            key = (ids[start], ids[start + k - width])\n            counts[key] = counts.get(key, 0) + 1\n        return 1 in counts.values()\n\n    low, high = 1, n\n    while low < high:\n        mid = (low + high) // 2\n        if has_unique(mid):\n            high = mid\n        else:\n            low = mid + 1\n    return low",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the shortest unique window\n    Use the input values as IDs for blocks of length one\n    Repeatedly double the block length while it fits\n        Use each ordered pair of half IDs to label the doubled block\n        Save this row of labels\n    Search lengths from one through the full array\n        Test the middle length using the longest saved blocks that fit\n        Count the pair of end labels for every window\n        If any count equals one, lower the upper bound to the middle\n        Otherwise move the lower bound past the middle\n    Return the final lower bound",
+        "python": "FUNCTION find the shortest unique window\n    Use the input values as IDs for blocks of length one\n    Repeatedly double the block length while it fits\n        Use each ordered pair of half IDs to label the doubled block\n        Save this row of labels\n    Search lengths from one through the full array\n        Test the middle length using the longest saved blocks that fit\n        Count the pair of end labels for every window\n        If any count equals one, lower the upper bound to the middle\n        Otherwise move the lower bound past the middle\n    Return the final lower bound"
+      },
+      "walkthrough": "1. Start with [1, 2, 1, 2, 1]. The pairs get IDs [0, 1, 0, 1]. Doubling once more gives [0, 1] for length four.\n2. Search lengths 1 to 5. For length 3, the end labels are (0, 1), (1, 0), (0, 1). The middle window is unique. Keep lengths 1 to 3.\n3. For length 2, the IDs [0, 1, 0, 1] all repeat. Move the lower bound to 3.\n4. Both bounds now equal 3. The winning window is [2, 1, 2].",
+      "pythonWalkthrough": "1. Start with [1, 2, 1, 2, 1]. The pairs get IDs [0, 1, 0, 1]. Doubling once more gives [0, 1] for length four.\n2. Search lengths 1 to 5. For length 3, the end labels are (0, 1), (1, 0), (0, 1). The middle window is unique. Keep lengths 1 to 3.\n3. For length 2, the IDs [0, 1, 0, 1] all repeat. Move the lower bound to 3.\n4. Both bounds now equal 3. The winning window is [2, 1, 2].",
+      "explanation": "Each row takes linear work because a pair replaces a potentially long sequence. The two end blocks cover any candidate length without a gap. A unique window can grow at either available end, so a failed length rules out every smaller length too. Building the rows and testing logarithmically many lengths each take O(n log n) expected time.",
+      "timeComplexity": "O(n log n) expected",
+      "spaceComplexity": "O(n log n)",
+      "variables": {
+        "n": "number of input values"
+      },
+      "example": "nums = [1, 2, 1, 2, 1]\nOutput = 3"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          1,
+          2,
+          1
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "want": 3
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          10,
+          23,
+          10,
+          1,
+          23
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          3,
+          4,
+          3,
+          4
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ]
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [
+          1,
+          11,
+          11,
+          1
+        ]
+      ],
+      "want": 2
+    },
+    {
+      "args": [
+        [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      ],
+      "want": 6
+    }
+  ]
+}

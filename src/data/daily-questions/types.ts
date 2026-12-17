@@ -44,6 +44,13 @@ export interface DailyPreparation {
   date: string;
   title: string;
   goal: string;
-  lessons: { slug: string; title: string; checks?: PreparationStep[] }[];
+  lessons: {
+    slug: string;
+    title: string;
+    source?: string;
+    legacy?: string;
+    dailySolution?: number;
+    checks?: PreparationStep[];
+  }[];
   takeaway: string[];
 }

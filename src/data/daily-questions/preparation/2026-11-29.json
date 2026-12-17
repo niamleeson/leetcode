@@ -1,0 +1,109 @@
+{
+  "id": 2076,
+  "date": "2026-11-29",
+  "title": "Decide which friend groups may merge",
+  "goal": "Follow parent links, combine groups and check what one proposed connection would change. Then process requests in order.",
+  "lessons": [
+    {
+      "slug": "follow-parents",
+      "title": "Find the representative of one person",
+      "source": "graphs--follow-a-parent-chain",
+      "checks": [
+        {
+          "title": "One group, many parents",
+          "concept": "A representative points to itself.",
+          "prompt": "For parent = [0, 0, 1, 2, 4], enter the representatives of people 3 and 4.",
+          "answer": [
+            0,
+            4
+          ],
+          "hint": "Follow each link until the number stops changing.",
+          "explanation": "The first path is 3 → 2 → 1 → 0. The second begins at a root."
+        }
+      ]
+    },
+    {
+      "slug": "shorten-links",
+      "title": "Shorten the path to a representative",
+      "source": "graphs--shorten-one-link-on-the-way-to-a-root",
+      "checks": [
+        {
+          "title": "Keep membership intact",
+          "concept": "Changing a link to an ancestor can save later lookups.",
+          "prompt": "For parent = [0, 0, 1, 2], make only person 3 point to its grandparent. Enter the new parent array.",
+          "answer": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "hint": "Person 3 points to 2, which points to 1.",
+          "explanation": "The shortened path 3 → 1 → 0 leads to the same representative."
+        }
+      ]
+    },
+    {
+      "slug": "merge-groups",
+      "title": "Track groups after each new connection",
+      "source": "structure-course-components-after-links",
+      "checks": [
+        {
+          "title": "An internal connection",
+          "concept": "Four people start in separate groups.",
+          "prompt": "After links [0, 1], [2, 3], [1, 0] and [1, 3], how many groups remain after each step?",
+          "answer": [
+            3,
+            2,
+            2,
+            1
+          ],
+          "hint": "Check whether the two representatives differ before counting a merge.",
+          "explanation": "The third request connects people already together, so the count stays at two."
+        }
+      ]
+    },
+    {
+      "slug": "forbidden-friend-merge",
+      "title": "Test an indirect conflict",
+      "checks": [
+        {
+          "title": "Check the whole group",
+          "concept": "People 1 and 4 may never connect. Current group labels are [0, 0, 2, 2, 2, 5].",
+          "prompt": "Independently test [3, 0], [0, 5] and [2, 4] on that same snapshot. Enter 1 for allowed and 0 for blocked.",
+          "answer": [
+            0,
+            1,
+            1
+          ],
+          "hint": "Only a merge of groups 0 and 2 can break this restriction.",
+          "explanation": "The first link would connect 1 to 4. The second brings in group 5. The last is internal."
+        }
+      ]
+    },
+    {
+      "slug": "process-friend-requests",
+      "title": "Process restricted requests in order",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "A rejection leaves the groups intact",
+          "concept": "People 0 and 3 must stay apart. Start with four separate groups.",
+          "prompt": "Process [0, 1], [1, 3], [2, 3], [1, 2] and [0, 1]. Enter 1 for accepted and 0 for rejected.",
+          "answer": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "hint": "After the second request, 3 still has its own group.",
+          "explanation": "After the third request the groups are {0, 1} and {2, 3}. Their merger is forbidden, while a link inside the first group is safe."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Read every restriction using the representatives at the time of the request.",
+    "Only join roots after the request passes every restriction. A repeated connection is allowed."
+  ]
+}

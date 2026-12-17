@@ -1,0 +1,84 @@
+{
+  "descriptionMarkdown": "Write solve(limit, a, b). Count positive integers at most limit divisible by a or b or both. The three positive integers are at most one million. Use arithmetic to count without visiting every integer.\n\n**Examples**\n\n```text\nlimit = 20\na = 4\nb = 6\nOutput = 7\n```\n\n```text\nlimit = 12\na = 3\nb = 3\nOutput = 4\n```",
+  "designCheck": {
+    "question": "Through 20 there are five multiples of 4 and three multiples of 6. Why does adding those counts give one too many?",
+    "answer": "The number 12 occurs in both lists. The least common multiple of 4 and 6 is 12, so each multiple of 12 needs one subtraction."
+  },
+  "solutions": [
+    {
+      "title": "Count multiples of either divisor",
+      "intuition": "Multiples of a divisor d are d, 2d, 3d and so on. Integer division gives their count through a limit. Two such lists overlap exactly at multiples of their least common multiple.",
+      "approach": "Compute the greatest common divisor with remainders. Divide one factor by that shared part, then multiply by the other to get the least common multiple. Add the single counts and subtract the shared count.",
+      "hints": [
+        "How many complete groups of size a fit in the limit?",
+        "Test the case a equals b. The combined count should equal one list."
+      ],
+      "code": "function solve(limit, a, b) {\n    let x = a;\n    let y = b;\n    while (y !== 0) {\n        const remainder = x % y;\n        x = y;\n        y = remainder;\n    }\n    const shared = (a / x) * b;\n    return Math.floor(limit / a) + Math.floor(limit / b)\n        - Math.floor(limit / shared);\n}",
+      "pythonCode": "def solve(limit, a, b):\n    from math import gcd\n    shared = a // gcd(a, b) * b\n    return limit // a + limit // b - limit // shared",
+      "englishPseudocode": {
+        "javascript": "FUNCTION count numbers divisible by either divisor\n    Find the greatest common divisor\n    Calculate the least common multiple by dividing out the shared factor first\n    Add the counts of multiples of each divisor\n    Subtract the count of common multiples and return the result",
+        "python": "FUNCTION count numbers divisible by either divisor\n    Find the greatest common divisor\n    Calculate the least common multiple by dividing out the shared factor first\n    Add the counts of multiples of each divisor\n    Subtract the count of common multiples and return the result"
+      },
+      "walkthrough": "1. For 4 and 6 the greatest common divisor is 2. The least common multiple is (4 ÷ 2) × 6 = 12.\n2. Through 20, the two counts are 5 and 3. The shared count is 1.\n3. Return 5 + 3 − 1 = 7. The qualifying numbers are 4, 6, 8, 12, 16, 18 and 20.",
+      "pythonWalkthrough": "1. For 4 and 6 the greatest common divisor is 2. The least common multiple is (4 ÷ 2) × 6 = 12.\n2. Through 20, the two counts are 5 and 3. The shared count is 1.\n3. Return 5 + 3 − 1 = 7. The qualifying numbers are 4, 6, 8, 12, 16, 18 and 20.",
+      "explanation": "Each qualifying integer contributes once if it belongs to only one list. An integer in both lists contributes twice and loses one count in the subtraction. The same reasoning works when one divisor divides the other.",
+      "timeComplexity": "O(log(min(a, b) + 1))",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "a": "first divisor",
+        "b": "second divisor"
+      },
+      "example": "limit = 20\na = 4\nb = 6\nOutput = 7"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        20,
+        4,
+        6
+      ],
+      "want": 7
+    },
+    {
+      "args": [
+        12,
+        3,
+        3
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        5,
+        6,
+        7
+      ],
+      "want": 0
+    },
+    {
+      "args": [
+        12,
+        2,
+        6
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        24,
+        4,
+        6
+      ],
+      "want": 8
+    },
+    {
+      "args": [
+        999999,
+        1,
+        1
+      ],
+      "want": 999999
+    }
+  ]
+}

@@ -97,7 +97,10 @@ export default function DailyPreparationLesson({ entry, load, slug }: Props) {
     </div> : <p role="status">Loading practice lesson…</p>}
   </div>;
 
-  const steps = lesson.lessons.map(({ slug, title }, i) => ({ slug, title, number: String(i + 1) }));
+  const steps = lesson.lessons.map(({ slug, title, source, legacy, dailySolution }, i) => ({
+    slug, title, source, legacy, number: String(i + 1),
+    problemId: dailySolution !== undefined ? problemId : undefined,
+  }));
   const courseUrl = preparationUrl(date);
   if (slug === null) return <div className="mx-auto max-w-3xl space-y-5">
     <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -111,8 +114,9 @@ export default function DailyPreparationLesson({ entry, load, slug }: Props) {
   </div>;
 
   const index = steps.findIndex(step => step.slug === slug);
-  const loadDocument = findPreparationSkill(slug);
-  if (index < 0 || !loadDocument) return <div className="space-y-4">
+  const current = lesson.lessons[index];
+  const loadDocument = current && findPreparationSkill(date, current);
+  if (!current || (!current.source && !current.legacy && !loadDocument)) return <div className="space-y-4">
     <h1 className="text-2xl font-bold">Practice lesson unavailable</h1>
     <Link to={courseUrl} className={textLink}>Back to the lesson list</Link>
   </div>;
@@ -120,7 +124,7 @@ export default function DailyPreparationLesson({ entry, load, slug }: Props) {
   const lessonLink = (position: number) => ({
     title: steps[position].title, url: preparationUrl(date, steps[position].slug),
   });
-  const checks = lesson.lessons[index].checks;
+  const checks = current.checks;
   const last = index === steps.length - 1;
   return <AlgoPracticeLesson key={slug} step={steps[index]} loadDocument={loadDocument}
     chapter={`Daily #${problemId} · ${lesson.title}`} backLabel={lesson.title} backUrl={courseUrl}

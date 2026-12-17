@@ -1,0 +1,114 @@
+{
+  "id": 1201,
+  "date": "2026-12-01",
+  "title": "Find the nth qualifying integer",
+  "goal": "Count qualifying values through a proposed limit. Correct the overlap between divisors, then find the first limit whose count reaches the requested rank.",
+  "lessons": [
+    {
+      "slug": "test-divisibility",
+      "title": "Recognize a multiple",
+      "source": "concept-divisor",
+      "checks": [
+        {
+          "title": "Move from testing to counting",
+          "concept": "Multiples of 7 occur every seven positions beginning at 7.",
+          "prompt": "How many positive multiples of 7 are at most 34 and at most 35, respectively?",
+          "answer": [
+            4,
+            5
+          ],
+          "hint": "Count complete groups of seven.",
+          "explanation": "The first four are 7, 14, 21 and 28. The fifth is exactly 35."
+        }
+      ]
+    },
+    {
+      "slug": "common-factor",
+      "title": "Find the greatest common divisor",
+      "source": "concept-gcd",
+      "checks": [
+        {
+          "title": "Use the common factor once",
+          "concept": "For positive a and b, lcm(a, b) equals a divided by gcd(a, b) and then multiplied by b.",
+          "prompt": "For 8 and 12, enter the greatest common divisor and least common multiple.",
+          "answer": [
+            4,
+            24
+          ],
+          "hint": "The largest shared factor is 4.",
+          "explanation": "Dividing 8 by 4 leaves 2. Multiplying by 12 gives 24."
+        }
+      ]
+    },
+    {
+      "slug": "count-overlapping-multiples",
+      "title": "Subtract the overlap of two lists",
+      "checks": [
+        {
+          "title": "One list fits inside the other",
+          "concept": "All multiples of 8 are multiples of 4.",
+          "prompt": "Through 32, how many integers qualify for either divisor?",
+          "answer": 8,
+          "hint": "The four multiples of 8 were already counted.",
+          "explanation": "Eight multiples of 4 plus four multiples of 8 minus their overlap of four gives eight."
+        }
+      ]
+    },
+    {
+      "slug": "count-three-divisors",
+      "title": "Correct the overlap of three lists",
+      "checks": [
+        {
+          "title": "Shared by three lists",
+          "concept": "Consider divisors 2, 3 and 5 and a limit of 30.",
+          "prompt": "Enter the sum of single counts, sum of pair counts, triple count and final total.",
+          "answer": [
+            31,
+            10,
+            1,
+            22
+          ],
+          "hint": "The common periods for the pairs are 6, 10 and 15.",
+          "explanation": "Add 15 + 10 + 6, subtract 5 + 3 + 2 and add 1 for 30."
+        }
+      ]
+    },
+    {
+      "slug": "first-valid-limit",
+      "title": "Locate the first successful limit",
+      "source": "binary-search--find-the-first-passing-test",
+      "checks": [
+        {
+          "title": "Several limits have the same count",
+          "concept": "A count can stay flat for several consecutive limits.",
+          "prompt": "For limits 10 through 14 the counts are 5, 5, 6, 6, 7. Which limit contains the sixth qualifying integer for the first time?",
+          "answer": 12,
+          "hint": "Find the first count of at least six.",
+          "explanation": "Both 12 and 13 give six. The new number must be 12 because the count at 11 was five."
+        }
+      ]
+    },
+    {
+      "slug": "nth-qualifier",
+      "title": "Find the nth integer divisible by a, b or c",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Verify the left boundary",
+          "concept": "The answer is the first limit for which at least n numbers qualify.",
+          "prompt": "With divisors 4, 6 and 9, enter the sixth qualifying integer and the count immediately before it.",
+          "answer": [
+            16,
+            5
+          ],
+          "hint": "Start by listing the numbers through 15, counting 12 once.",
+          "explanation": "The first five are 4, 6, 8, 9 and 12. The next is 16."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Inclusion and exclusion count each qualifying value exactly once, even with repeated divisors.",
+    "Search for the smallest limit with count at least n. The previous limit must contain fewer than n qualifying values."
+  ]
+}

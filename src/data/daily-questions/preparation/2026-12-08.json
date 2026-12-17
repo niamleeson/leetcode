@@ -1,0 +1,75 @@
+{
+  "id": 2256,
+  "date": "2026-12-08",
+  "title": "Find the earliest split with the closest floor averages",
+  "goal": "Build prefix totals, score a split including the empty suffix, and preserve the earliest index when scores tie.",
+  "lessons": [
+    {
+      "slug": "accumulate-a-prefix-total",
+      "title": "Record the total through each index",
+      "source": "range-running-sum",
+      "checks": [
+        {
+          "title": "Include the split element",
+          "concept": "Left and right are separated immediately after the chosen index.",
+          "prompt": "For [4, 0, 3, 7] at index 2, give [left sum, right sum].",
+          "answer": [
+            7,
+            7
+          ],
+          "hint": "Add the first three entries for the left side.",
+          "explanation": "The left owns 4, 0, and 3. The only right-side value is 7."
+        }
+      ]
+    },
+    {
+      "slug": "score-one-average-split",
+      "title": "Floor each side’s average at one split",
+      "checks": [
+        {
+          "title": "Round each side independently",
+          "concept": "Rounding can change which split wins.",
+          "prompt": "At the split between [1, 1, 2, 3] and [2, 2, 2, 3], what is the absolute difference between their floor averages?",
+          "answer": 1,
+          "hint": "The sums are 7 and 9, both over four values.",
+          "explanation": "The averages are 1.75 and 2.25. Their floors are 1 and 2, which differ by 1."
+        }
+      ]
+    },
+    {
+      "slug": "minimum-average-difference",
+      "title": "Scan every split and preserve the earliest minimum",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Keep the first tied index",
+          "concept": "Keep the current winner when a later score ties it.",
+          "prompt": "For [1, 1, 1], give the scores at indices 0, 1, 2, then the returned index.",
+          "answer": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "hint": "At the last index the suffix average is defined as 0.",
+          "explanation": "The first two splits compare 1 with 1. The final split compares 1 with 0. Index 0 is the first minimum."
+        },
+        {
+          "title": "Use the empty suffix",
+          "concept": "Even a one-element input has one valid split.",
+          "prompt": "For nums = [9], return [the split score, the chosen index].",
+          "answer": [
+            9,
+            0
+          ],
+          "hint": "The element is on the left.",
+          "explanation": "The only split compares 9 with 0. Its score is 9 and its index is 0."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "After adding nums[i] to the running sum, divide that prefix by i + 1. Use total − prefix for the right sum and n − i − 1 for its count.",
+    "Use zero for the empty right average. Update the best index only on a strictly smaller difference."
+  ]
+}

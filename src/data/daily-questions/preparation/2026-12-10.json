@@ -1,0 +1,82 @@
+{
+  "id": 2295,
+  "date": "2026-12-10",
+  "title": "Keep track of values as they change",
+  "goal": "Replace a value at a known slot, build an index from values to slots, and keep that index accurate through a sequence of changes.",
+  "lessons": [
+    {
+      "slug": "flat-linear-deliver-one-value-to-its-named-slot",
+      "title": "Deliver one value to its named slot",
+      "source": "flat-linear-deliver-one-value-to-its-named-slot",
+      "checks": [
+        {
+          "title": "Separate the slot from its value",
+          "concept": "Replacing a value keeps the length and order of the slots.",
+          "prompt": "In [8, 3, 9], write 4 at index 1. Enter the resulting array.",
+          "answer": [
+            8,
+            4,
+            9
+          ],
+          "hint": "Index 1 is the middle position.",
+          "explanation": "Only the middle slot changes from 3 to 4."
+        }
+      ]
+    },
+    {
+      "slug": "applied-look-up-one-owner",
+      "title": "Find the owner for one order",
+      "source": "applied-look-up-one-owner"
+    },
+    {
+      "slug": "daily-find-current-value-indices",
+      "title": "Build a value-to-index lookup",
+      "checks": [
+        {
+          "title": "Look up an index of zero",
+          "concept": "A value can live at the first slot, numbered zero.",
+          "prompt": "For nums = [8, 4, 6], give the indices returned for queries [6, 8, 5]. Use −1 for a missing value.",
+          "answer": [
+            2,
+            0,
+            -1
+          ],
+          "hint": "The lookup maps each distinct value to its index.",
+          "explanation": "The map contains 6 → 2 and 8 → 0. The key 5 is absent."
+        },
+        {
+          "title": "Refresh a reused name",
+          "concept": "An operation may introduce a value that disappeared earlier.",
+          "prompt": "Start with [5, 9]. Apply 5 → 7, then 9 → 5. What is the current index of 5?",
+          "answer": 1,
+          "hint": "Find which slot the second operation changed.",
+          "explanation": "The first slot now holds 7. The second slot is the new home of 5."
+        }
+      ]
+    },
+    {
+      "slug": "solve-2295",
+      "title": "Track the current index of each value",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Follow a chain in order",
+          "concept": "Every replacement refers to values in the array after all earlier operations.",
+          "prompt": "Start with [5, 9, 2]. Apply 5 → 7, 9 → 5, 5 → 1, and 7 → 9. Enter the final array.",
+          "answer": [
+            9,
+            1,
+            2
+          ],
+          "hint": "Write the array after the first two operations before continuing.",
+          "explanation": "The sequence is [7, 9, 2], [7, 5, 2], [7, 1, 2], and finally [9, 1, 2]."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Distinct current values make value → index a single-valued lookup.",
+    "For each replacement, look up the old value, remove its map entry, write the new value at that slot, and record the new entry.",
+    "The map has one entry per current element. With expected constant-time lookups, n inputs and k operations take O(n + k) time."
+  ]
+}

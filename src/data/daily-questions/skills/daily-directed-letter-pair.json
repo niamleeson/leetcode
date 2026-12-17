@@ -1,0 +1,111 @@
+{
+  "descriptionMarkdown": "Write solve(source, target, rules). The two characters and each pair in rules use letters or digits. Return whether one occurrence of source can match target by staying as it is or using a single listed replacement in its given direction.\n\n**Examples**\n\n```text\nsource = \"a\"\ntarget = \"c\"\nrules = [[\"a\", \"b\"], [\"b\", \"c\"]]\nOutput = false\n```\n\nTwo separate arrows would be needed to turn a into c.\n\n```text\nsource = \"a\"\ntarget = \"b\"\nrules = [[\"a\", \"b\"], [\"a\", \"c\"]]\nOutput = true\n```\n\nThe first arrow directly permits this change.",
+  "designCheck": {
+    "question": "How would you handle an exact match, a reversed arrow, and a chain of two arrows?",
+    "answer": "Accept equal characters immediately. Otherwise a single row must contain exactly [source, target]. A direction reversal or a two-step route gives no permission."
+  },
+  "solutions": [
+    {
+      "title": "Check a directed letter replacement",
+      "intuition": "An arrow authorizes one change to one occurrence. Picture a ticket printed with both the departure and arrival letters.",
+      "approach": "Check equality, then scan the rules for one matching ordered pair. Return false after the last rule if none matches.",
+      "hints": [
+        "What happens when the two characters are equal and the list is empty?",
+        "Which character must appear in the first position of a matching pair?"
+      ],
+      "explanation": "Every valid match either keeps the character or uses one direct instruction. With r rules a single lookup by scanning costs O(r). The full challenge checks many pairs, so it can build a set once.",
+      "code": "function solve(source, target, rules) {\n    if (source === target) return true;\n    for (const [from, to] of rules) {\n        if (from === source && to === target) return true;\n    }\n    return false;\n}",
+      "pythonCode": "def solve(source, target, rules):\n    if source == target:\n        return True\n    for origin, destination in rules:\n        if origin == source and destination == target:\n            return True\n    return False",
+      "englishPseudocode": {
+        "javascript": "FUNCTION check a direct change\n    Accept an exact character match\n    FOR each ordered pair\n        Accept if both its source and target match\n    RETURN false",
+        "python": "FUNCTION check a direct change\n    Accept an exact character match\n    FOR each ordered pair\n        Accept if both its source and target match\n    RETURN false"
+      },
+      "walkthrough": "For a → c, a differs from c. The pair [a, b] has the wrong target and [b, c] has the wrong source. Return false.",
+      "pythonWalkthrough": "With source a and target c, the first pair fails the destination test. The second fails the origin test. The loop ends and returns False.",
+      "timeComplexity": "O(r)",
+      "spaceComplexity": "O(1)",
+      "variables": {
+        "r": "number of replacement rules"
+      },
+      "example": "source = \"a\"\ntarget = \"c\"\nrules = [[\"a\", \"b\"], [\"b\", \"c\"]]\nOutput = false"
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "a",
+        "c",
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "a",
+        "b",
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ]
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "x",
+        "x",
+        []
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "b",
+        "a",
+        [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "B",
+        "b",
+        []
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "0",
+        "O",
+        [
+          [
+            "0",
+            "O"
+          ]
+        ]
+      ],
+      "want": true
+    }
+  ]
+}

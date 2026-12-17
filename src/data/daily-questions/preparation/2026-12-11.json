@@ -1,0 +1,94 @@
+{
+  "id": 3983,
+  "date": "2026-12-11",
+  "title": "Match a subsequence with one change to spare",
+  "goal": "Advance an exact subsequence pointer, then keep both exact and one-change progress while consuming the text once.",
+  "lessons": [
+    {
+      "slug": "linear-advance-a-wanted-letter-pointer-once",
+      "title": "Advance a wanted-letter pointer once",
+      "source": "linear-advance-a-wanted-letter-pointer-once",
+      "checks": [
+        {
+          "title": "Wait for the next required character",
+          "concept": "The pointer is the number of pattern characters already matched.",
+          "prompt": "The pattern is “cat” and the pointer is 1. After reading x and then a, what is the new pointer?",
+          "answer": 2,
+          "hint": "At pointer 1, the next required character is a.",
+          "explanation": "Skip x and accept a. Only two characters of cat have been matched."
+        }
+      ]
+    },
+    {
+      "slug": "linear-read-a-message-in-order",
+      "title": "Read a message in order",
+      "source": "linear-read-a-message-in-order",
+      "checks": [
+        {
+          "title": "Use order even when skipping",
+          "concept": "A subsequence keeps the relative order of the chosen positions.",
+          "prompt": "With zero replacements, can “ba” be a subsequence of “axb”? Enter yes or no.",
+          "answer": "no",
+          "hint": "Locate b and check what letters remain after it.",
+          "explanation": "The only b is last. The earlier a cannot be used after that b."
+        }
+      ]
+    },
+    {
+      "slug": "daily-update-subsequence-lengths",
+      "title": "Update two matched prefix lengths",
+      "checks": [
+        {
+          "title": "Consume one stream letter once",
+          "concept": "Both next states must start from values saved before reading this letter.",
+          "prompt": "Pattern “abc” has exact = 0 and withOne = 0 before letter a. Enter [new exact, new withOne].",
+          "answer": [
+            1,
+            1
+          ],
+          "hint": "One text position can supply at most one pattern position.",
+          "explanation": "Both paths reach length 1. Advancing exact first and then spending from the new length would count a twice."
+        },
+        {
+          "title": "Keep the path that is ahead",
+          "concept": "A one-change match may be several positions ahead of an exact match.",
+          "prompt": "Pattern “abc” has [exact, withOne] = [0, 2] after text “xb”. The next letter is c. Give the updated pair.",
+          "answer": [
+            0,
+            3
+          ],
+          "hint": "The exact path needs a. The other path needs c.",
+          "explanation": "The exact state stays at 0 while the one-change state reaches 3."
+        }
+      ]
+    },
+    {
+      "slug": "solve-3983",
+      "title": "Track the longest prefix with and without a replacement",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Choose when to spend the change",
+          "concept": "Keeping both paths lets the match skip a tempting early change.",
+          "prompt": "Can “abc” be a subsequence of “xayc” with at most one replacement? Enter yes or no.",
+          "answer": "yes",
+          "hint": "Try using the actual a at index 1.",
+          "explanation": "Choose the text positions for a, y, c. The middle characters differ once."
+        },
+        {
+          "title": "Respect the length bound",
+          "concept": "A replacement changes a character at an existing position.",
+          "prompt": "Can pattern “abcde” be matched in text “abcd” with one change? Enter yes or no.",
+          "answer": "no",
+          "hint": "Count the positions required by a length-five subsequence.",
+          "explanation": "The text contains only four positions, so it cannot supply five characters."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "A match may skip a text character without spending the change.",
+    "Maintain the longest prefix reachable exactly and the longest reachable with at most one change. Read the previous exact state before consuming the current letter.",
+    "Once the one-change prefix reaches the pattern length, the answer is true. A pattern longer than the text cannot fit."
+  ]
+}

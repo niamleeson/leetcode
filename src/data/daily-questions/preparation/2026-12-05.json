@@ -1,0 +1,64 @@
+{
+  "id": 3561,
+  "date": "2026-12-05",
+  "title": "Cancel adjacent letters in circular alphabet order",
+  "goal": "Recognize cancellable neighbors, keep the surviving prefix on a stack, and handle new adjacencies exposed by earlier removals.",
+  "lessons": [
+    {
+      "slug": "circular-letter-neighbors",
+      "title": "Recognize a cancellable alphabet pair",
+      "checks": [
+        {
+          "title": "Check both directions and the wrap",
+          "concept": "A cancellable pair has absolute alphabet gap 1 or 25.",
+          "prompt": "Among za, aa, bc, and xa, how many pairs may disappear?",
+          "answer": 2,
+          "hint": "Examine each pair in the circular alphabet.",
+          "explanation": "za wraps across the two ends and bc is consecutive. The other two pairs stay."
+        }
+      ]
+    },
+    {
+      "slug": "cancel-the-latest-survivor",
+      "title": "Cancel against the last surviving character",
+      "source": "stack--pair-inspection-stamps",
+      "checks": [
+        {
+          "title": "Find the exposed top",
+          "concept": "After a cancellation the new next character compares with the last character still on the stack.",
+          "prompt": "Starting from an empty stack, process \"acdb\" with the daily alphabet rule. Which single letter is on the stack immediately after reading d?",
+          "answer": "a",
+          "hint": "c and d cancel. Which earlier character survived?",
+          "explanation": "The stack holds a, then ac. Reading d removes c and also consumes d, exposing a."
+        }
+      ]
+    },
+    {
+      "slug": "resulting-string",
+      "title": "Apply the alphabet rule to the surviving prefix",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Respect the leftmost deletion",
+          "concept": "When two overlapping pairs could cancel, the rules choose the leftmost one.",
+          "prompt": "Which string remains after reducing \"bcd\" with the daily rule?",
+          "answer": "d",
+          "hint": "Both bc and cd look eligible. Which occurs first?",
+          "explanation": "The leftmost pair bc disappears first and d remains. Choosing cd instead would yield b."
+        },
+        {
+          "title": "Distinguish a cascade from equal letters",
+          "concept": "After a deletion the next letter may meet a new neighbor. Equal letters do not cancel.",
+          "prompt": "What remains after reducing \"acdbzz\"?",
+          "answer": "zz",
+          "hint": "After cd vanishes, compare the surviving a with b.",
+          "explanation": "cd cancels, then ab cancels. Neither z can cancel the other, so zz survives."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "The stack represents everything left of the next input letter after all eligible removals there are complete.",
+    "Each incoming letter either cancels the top or becomes the new top. Every letter is pushed and popped at most once."
+  ]
+}

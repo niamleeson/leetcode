@@ -1,0 +1,123 @@
+{
+  "id": 3946,
+  "date": "2026-11-27",
+  "title": "Plan a sale with first-purchase gifts",
+  "goal": "Separate the price of a copy from its reward. Learn which budget updates allow repeat purchases and which ones keep a bonus available only once.",
+  "lessons": [
+    {
+      "slug": "compare-purchases",
+      "title": "Compare affordable purchases",
+      "legacy": "two-offers",
+      "checks": [
+        {
+          "title": "Room to skip",
+          "concept": "Offer A costs 2 for 3 items. B costs 3 for 5 items. Each can be used once.",
+          "prompt": "What is the largest item count with budgets 2, 4 and 5 respectively?",
+          "answer": [
+            3,
+            5,
+            8
+          ],
+          "hint": "Can you take A twice at budget 4?",
+          "explanation": "Budget 2 buys A. Budget 4 buys either offer, so take B. Budget 5 buys both."
+        }
+      ]
+    },
+    {
+      "slug": "single-use",
+      "title": "Spend a one-time offer once",
+      "legacy": "zero-one-knapsack",
+      "checks": [
+        {
+          "title": "The direction of the update",
+          "concept": "One item costs 2 and is worth 3. Start with a zero table for budgets 0 through 4.",
+          "prompt": "What value would an incorrect ascending scan write at budget 4, and what is the correct single-use value? Enter both.",
+          "answer": [
+            6,
+            3
+          ],
+          "hint": "At 4 the scan reads the cell for budget 2.",
+          "explanation": "Ascending order reuses the updated value 3. Descending order reads the old zero and adds the item once."
+        }
+      ]
+    },
+    {
+      "slug": "repeat-copies",
+      "title": "Allow repeated copies",
+      "legacy": "unbounded-knapsack",
+      "checks": [
+        {
+          "title": "A second paid copy",
+          "concept": "With unlimited copies a smaller budget may already contain the same item.",
+          "prompt": "An item costs 3 and is worth 2. What are the best values at budgets 2, 3, 6 and 7?",
+          "answer": [
+            0,
+            2,
+            4,
+            4
+          ],
+          "hint": "Count how many sets of 3 fit.",
+          "explanation": "Two copies cost 6. One spare dollar cannot pay for another copy."
+        }
+      ]
+    },
+    {
+      "slug": "first-copy-bonus",
+      "title": "Separate the first copy from later copies",
+      "legacy": "first-purchase-rewards",
+      "checks": [
+        {
+          "title": "A reward is paid once",
+          "concept": "An offer costs 3 and gives two gifts on the first purchase.",
+          "prompt": "How many total items do you have after buying zero, one, two and three copies of that offer?",
+          "answer": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "hint": "The gifts arrive with the first paid copy.",
+          "explanation": "One copy gives three items. The second and third copies each add one."
+        }
+      ]
+    },
+    {
+      "slug": "count-sale-rewards",
+      "title": "Count free items using divisibility",
+      "checks": [
+        {
+          "title": "Duplicate factors",
+          "concept": "Only a purchase of a different type can generate a gift of this type.",
+          "prompt": "For factors [3, 6, 6, 12], enter the available reward counts in order.",
+          "answer": [
+            3,
+            2,
+            2,
+            0
+          ],
+          "hint": "The two sixes can reward one another.",
+          "explanation": "Three divides all three other factors. Each six divides the other six and twelve. Twelve has no other multiple."
+        }
+      ]
+    },
+    {
+      "slug": "sale-one",
+      "title": "Maximize the total in Sale I",
+      "dailySolution": 1,
+      "checks": [
+        {
+          "title": "When the cheapest offer loses",
+          "concept": "Each row is [factor, price]. The first purchase of a type earns all eligible gifts.",
+          "prompt": "Given [[2, 3], [4, 2], [6, 2]] and budget 5, how many items can you obtain?",
+          "answer": 4,
+          "hint": "What do you get with one purchase of factor 2?",
+          "explanation": "Pay 3 for the first type and receive two gifts. Spend 2 on another paid copy for four items total. Buying only the cheaper types yields two."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Count other divisible types once. A free item cannot start another round of rewards.",
+    "Scan budgets backward for the first paid copy with gifts, then forward for unlimited ordinary copies."
+  ]
+}

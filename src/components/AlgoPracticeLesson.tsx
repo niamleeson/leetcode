@@ -22,7 +22,7 @@ export default function AlgoPracticeLesson({ step, chapter, backUrl, backLabel, 
       <span className="text-xs text-gray-400 light:text-gray-600">{chapter} · {step.number}</span>
     </div>
     <header><h1 className="text-2xl font-bold text-white light:text-gray-900">{step.title}</h1>
-      {step.problemId && <Link className={linkStyle} to={'/problem/' + step.problemId}>LeetCode #{step.problemId} · Open problem page</Link>}
+      {step.problemId && !loadDocument && <Link className={linkStyle} to={'/problem/' + step.problemId}>LeetCode #{step.problemId} · Open problem page</Link>}
       {original && <Link to={original} className={linkStyle}>Open original problem</Link>}</header>
     <PracticeLessonContents step={step} loadDocument={loadDocument}>{children}</PracticeLessonContents>
     <PracticeNavigation previous={previous} next={next} backUrl={backUrl} />
