@@ -1,0 +1,64 @@
+{
+  "id": 3872,
+  "date": "2026-12-17",
+  "comparison": {
+    "kind": "same-approach",
+    "summary": "The catalog and daily solutions precompute arithmetic runs on both sides of each possible change, then test whether an integer midpoint joins them.",
+    "details": [
+      "The catalog stores adjacent differences in a third array. The daily code reads each needed difference directly from nums.",
+      "The catalog tests single-sided extensions at every index. The daily solutions cover all endpoint changes at once by extending the longest unchanged run by one when there is room."
+    ]
+  },
+  "solutions": [
+    {
+      "title": "Join arithmetic runs at an integer midpoint",
+      "code": "var longestArithmetic = function(nums) {\n    const n = nums.length;\n    const ending = Array(n).fill(1);\n    const starting = Array(n).fill(1);\n    let longest = 1;\n\n    for (let i = 1; i < n; i++) {\n        const continues = i >= 2 && nums[i] - nums[i - 1] === nums[i - 1] - nums[i - 2];\n        ending[i] = continues ? ending[i - 1] + 1 : 2;\n        longest = Math.max(longest, ending[i]);\n    }\n    for (let i = n - 2; i >= 0; i--) {\n        const continues = i + 2 < n && nums[i + 1] - nums[i] === nums[i + 2] - nums[i + 1];\n        starting[i] = continues ? starting[i + 1] + 1 : 2;\n    }\n\n    let best = Math.min(n, longest + 1);\n    for (let i = 1; i < n - 1; i++) {\n        const gap = nums[i + 1] - nums[i - 1];\n        if (gap % 2 !== 0) continue;\n        const step = gap / 2;\n\n        let leftCount = 1;\n        if (i >= 2 && nums[i - 1] - nums[i - 2] === step) {\n            leftCount = ending[i - 1];\n        }\n        let rightCount = 1;\n        if (i + 2 < n && nums[i + 2] - nums[i + 1] === step) {\n            rightCount = starting[i + 1];\n        }\n        best = Math.max(best, leftCount + 1 + rightCount);\n    }\n    return best;\n};",
+      "pythonCode": "class Solution:\n    def longestArithmetic(self, nums: list[int]) -> int:\n        n = len(nums)\n        ending = [1] * n\n        starting = [1] * n\n        longest = 1\n\n        for i in range(1, n):\n            continues = i >= 2 and nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]\n            ending[i] = ending[i - 1] + 1 if continues else 2\n            longest = max(longest, ending[i])\n        for i in range(n - 2, -1, -1):\n            continues = i + 2 < n and nums[i + 1] - nums[i] == nums[i + 2] - nums[i + 1]\n            starting[i] = starting[i + 1] + 1 if continues else 2\n\n        best = min(n, longest + 1)\n        for i in range(1, n - 1):\n            gap = nums[i + 1] - nums[i - 1]\n            if gap % 2:\n                continue\n            step = gap // 2\n\n            left_count = 1\n            if i >= 2 and nums[i - 1] - nums[i - 2] == step:\n                left_count = ending[i - 1]\n            right_count = 1\n            if i + 2 < n and nums[i + 2] - nums[i + 1] == step:\n                right_count = starting[i + 1]\n            best = max(best, left_count + 1 + right_count)\n        return best",
+      "intuition": "Suppose two unchanged neighbors are 8 and 14. For three equally spaced values, the middle must be 11 and the step must be 3. Now look one step farther in each direction. An existing run that already uses step 3 can join the repaired middle in full.",
+      "approach": "Record the longest arithmetic run ending at each index in a forward scan and starting at each index in a backward scan. The longest existing run can use one extra adjacent value by changing that value to continue its step, up to the full array length. To try a change in the middle, calculate half the difference between its neighbors. Skip odd differences. Count the full adjacent run on each side whose step agrees, or just the immediate neighbor on a side whose step differs. Include the changed position and keep the largest total.",
+      "hints": [
+        "For a run ending at index i, what happens to its length when the final two steps match? What length do the final two values always provide?",
+        "If you change the first or last value of your chosen subarray, how long was the unchanged run next to it?",
+        "For a change strictly between two retained values, which integer could sit halfway between them? Which steps just outside those neighbors can continue the same run?"
+      ],
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the longest arithmetic subarray after at most one change\n    Give each position an ending length and a starting length of one\n    Scan forward from the second position\n        If the two most recent steps match, extend the previous ending length by one\n        Otherwise the last pair forms an arithmetic run of length two\n        Remember the largest ending length\n    Scan backward from the second-to-last position\n        If the next two steps match, extend the next starting length by one\n        Otherwise the next pair forms an arithmetic run of length two\n\n    Set the best length to the longest run plus one, capped at the array length\n    For every position with a neighbor on each side\n        Subtract the left neighbor from the right neighbor\n        Skip this position if that gap is odd\n        The required step is half the gap\n        Count the left neighbor and the right neighbor once each\n        If the preceding step matches, use the full run ending at the left neighbor\n        If the following step matches, use the full run starting at the right neighbor\n        Keep the larger of the best length and the two counts plus the changed position\n    Return the best length",
+        "python": "CLASS Solution\n    FUNCTION find the longest arithmetic subarray after at most one change\n        Give each position an ending length and a starting length of one\n        Scan forward from the second position\n            If the two most recent steps match, extend the previous ending length by one\n            Otherwise the last pair forms an arithmetic run of length two\n            Remember the largest ending length\n        Scan backward from the second-to-last position\n            If the next two steps match, extend the next starting length by one\n            Otherwise the next pair forms an arithmetic run of length two\n\n        Set the best length to the longest run plus one, capped at the array length\n        For every position with a neighbor on each side\n            Subtract the left neighbor from the right neighbor\n            Skip this position if that gap is odd\n            The required step is half the gap\n            Count the left neighbor and the right neighbor once each\n            If the preceding step matches, use the full run ending at the left neighbor\n            If the following step matches, use the full run starting at the right neighbor\n            Keep the larger of the best length and the two counts plus the changed position\n        Return the best length"
+      },
+      "explanation": "Any contiguous pair is arithmetic. A third or later value extends the whole previous run exactly when the last two steps agree. This gives the ending lengths, and scanning from the other end gives the starting lengths.\n\nIf the changed value is at an endpoint of the chosen subarray, all its other values form an unchanged run. Its length is therefore at most the longest unchanged run plus one. Whenever that longest run occupies less than the whole array, it has a neighboring position on at least one end. Replacing that position with the next value in the progression attains the bound. An already arithmetic array can keep all its values.\n\nIf the changed position lies inside the chosen subarray, its neighbors must be two equal integer steps apart. An even gap gives a single possible step, including zero or a negative number. Each immediate neighbor fits. To include a second value on a given side, the adjacent difference there must equal the forced step. When it does, the entire precomputed run on that side fits. Testing every interior position covers every possible location for the change.",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n) auxiliary space",
+      "variables": {
+        "n": "number of elements in nums"
+      },
+      "timeComplexityBreakdown": {
+        "variables": "n is the number of input values.",
+        "phases": [
+          {
+            "label": "Scan forward to compute ending lengths and the longest unchanged run",
+            "cost": "O(n)"
+          },
+          {
+            "label": "Scan backward to compute starting lengths",
+            "cost": "O(n)"
+          },
+          {
+            "label": "Check each interior midpoint using two neighboring differences and two run lengths",
+            "cost": "O(n)"
+          }
+        ],
+        "simplifications": [
+          "Each scan performs constant work per position. Adding three linear scans gives O(n) time."
+        ],
+        "note": "The two length arrays each hold n integers. All remaining variables use constant space."
+      },
+      "example": "nums = [2,5,8,30,14,17,20]\nOutput = 7",
+      "notes": [
+        "For [9,7,5,10,1], changing 10 to 3 gives five consecutive values with step −2.",
+        "For [1,2,6,7], changing 1 to −2 makes the first three values [−2,2,6] arithmetic with step 4. Each original triple has unequal steps, so changing an endpoint cannot give length 4. Both interior positions have an odd neighbor gap of 5, ruling out a four-value run there too."
+      ],
+      "walkthrough": "Start with [2, 5, 8, 30, 14, 17, 20]. Indices start at zero.\n\n1. The forward scan records ending lengths [1, 2, 3, 2, 2, 2, 3]. The first three values rise by 3. The step from 8 to 30 changes to 22, so the run ending at 30 has length 2. The final three values also rise by 3.\n2. The backward scan records starting lengths [3, 2, 2, 2, 3, 2, 1]. The longest unchanged run has length 3. Extending one end guarantees length 4, for example by changing 30 to 11 after the first three values.\n3. Trying index 1 puts the midpoint between 2 and 8 at 5. The following step from 8 to 30 is 22, so that candidate stops at 8 with length 3. At index 2 the gap between 5 and 30 is 25. Its midpoint is not an integer.\n4. At index 3 the neighbors are 8 and 14. Their gap is 6, so the common step must be 3 and the replacement must be 11. On the left, 5 to 8 has step 3, giving all 3 values ending at 8. On the right, 14 to 17 also has step 3, giving all 3 values starting at 14.\n5. The candidate length is 3 + 1 + 3 = 7. Index 4 has an odd neighbor gap and index 5 can only join the last three values. Return 7 for [2, 5, 8, 11, 14, 17, 20], the entire array.",
+      "pythonWalkthrough": "Start with [2, 5, 8, 30, 14, 17, 20]. Indices start at zero.\n\n1. The forward scan records ending lengths [1, 2, 3, 2, 2, 2, 3]. The first three values rise by 3. The step from 8 to 30 changes to 22, so the run ending at 30 has length 2. The final three values also rise by 3.\n2. The backward scan records starting lengths [3, 2, 2, 2, 3, 2, 1]. The longest unchanged run has length 3. Extending one end guarantees length 4, for example by changing 30 to 11 after the first three values.\n3. Trying index 1 puts the midpoint between 2 and 8 at 5. The following step from 8 to 30 is 22, so that candidate stops at 8 with length 3. At index 2 the gap between 5 and 30 is 25. Its midpoint is not an integer.\n4. At index 3 the neighbors are 8 and 14. Their gap is 6, so the common step must be 3 and the replacement must be 11. On the left, 5 to 8 has step 3, giving all 3 values ending at 8. On the right, 14 to 17 also has step 3, giving all 3 values starting at 14.\n5. The candidate length is 3 + 1 + 3 = 7. Index 4 has an odd neighbor gap and index 5 can only join the last three values. Return 7 for [2, 5, 8, 11, 14, 17, 20], the entire array."
+    }
+  ]
+}

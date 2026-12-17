@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
 const { readFileSync, readdirSync } = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
@@ -575,4 +576,86 @@ test('1992: find inclusive farmland bounds and keep diagonal groups separate', (
     const groups = solve(land).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     equal(groups, expected, land);
   }
+});
+
+function bruteEditableSubarray(nums, replacements, isValid) {
+  const candidate = [...nums];
+  let best = 1;
+  for (let edit = 0; edit < nums.length; edit++) {
+    for (const value of replacements) {
+      candidate[edit] = value;
+      for (let left = 0; left + best < nums.length; left++) {
+        for (let right = left + best + 1; right <= nums.length; right++) {
+          if (isValid(candidate.slice(left, right))) best = right - left;
+        }
+      }
+    }
+    candidate[edit] = nums[edit];
+  }
+  return best;
+}
+
+function checkStoredArraySolutions(id, name, cases) {
+  const solve = load(id, name);
+  for (const [nums, expected] of cases) {
+    assert.equal(solve([...nums]), expected, 'JavaScript input begins ' + nums.slice(0, 12));
+  }
+  const { pythonCode } = readEntry(id).solutions[0];
+  const runner = `
+import json, sys
+from typing import List
+
+code, method, cases = json.load(sys.stdin)
+exec(code)
+solve = getattr(Solution(), method)
+for nums, expected in cases:
+    actual = solve(nums)
+    assert actual == expected, (nums[:12], actual, expected)
+`;
+  const result = spawnSync('python3', ['-c', runner], {
+    input: JSON.stringify([pythonCode, name, cases]), encoding: 'utf8', timeout: 20000,
+  });
+  if (result.error) throw result.error;
+  assert.equal(result.status, 0, result.stderr);
+}
+
+test('3738: one integer replacement can connect non-decreasing runs across a drop', () => {
+  const cases = [
+    [[1, 2, 3, 1, 2], 4], [[2, 2, 2, 2, 2], 5], [[-1000000000], 1],
+    [[1, 2, 9, 3, 3, 4], 6], [[3, 4, 1, 2], 3], [[4, 3, 2, 1], 2],
+    [[1000000000, -1000000000, -1000000000], 3],
+  ];
+  const nonDecreasing = window => window.every((x, i) => i === 0 || window[i - 1] <= x);
+  // A feasible replacement can always equal a neighbor, including at an endpoint.
+  for (let length = 1; length <= 6; length++) {
+    for (const values of arrays(length, 3)) {
+      const nums = values.map(x => x - 2);
+      cases.push([nums, bruteEditableSubarray(nums, [-1, 0, 1], nonDecreasing)]);
+    }
+  }
+  const long = Array.from({ length: 100000 }, (_, i) => i);
+  long[50000] = -1000000000;
+  cases.push([long, long.length], [Array.from({ length: 100000 }, (_, i) => -i), 2]);
+  checkStoredArraySolutions(3738, 'longestSubarray', cases);
+});
+
+test('3872: one change must yield a single integer common difference throughout the subarray', () => {
+  const cases = [
+    [[9, 7, 5, 10, 1], 5], [[1, 2, 6, 7], 3], [[1, 2, 99, 5, 6], 3],
+    [[8, 6, 99, 2], 4], [[5, 5, 99, 5, 5], 5], [[99, 3, 6, 9], 4],
+    [[1, 3, 5, 100000], 4], [[1, 3, 5, 7, 9], 5],
+  ];
+  const arithmetic = window => window.every((x, i) => i < 2 || x - window[i - 1] === window[1] - window[0]);
+  // Interior repairs stay between neighbors. At an endpoint, extrapolating from
+  // two untouched values in [1, 4] can require values from -2 through 7.
+  const replacements = Array.from({ length: 10 }, (_, i) => i - 2);
+  for (let length = 4; length <= 6; length++) {
+    for (const nums of arrays(length, 4)) {
+      cases.push([nums, bruteEditableSubarray(nums, replacements, arithmetic)]);
+    }
+  }
+  const long = Array.from({ length: 100000 }, (_, i) => 100000 - i);
+  long[50000] = 100000;
+  cases.push([long, long.length], [Array.from({ length: 100000 }, (_, i) => i % 2 ? 100000 : 1), 3]);
+  checkStoredArraySolutions(3872, 'longestArithmetic', cases);
 });
