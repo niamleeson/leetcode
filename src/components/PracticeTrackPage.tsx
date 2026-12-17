@@ -2,11 +2,10 @@ import { lazy, useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { loadTrack, stepUrl, locateStep, trackUrl as pathForTrack, type Track, type TrackSummary } from '../data/algo-practice';
 
-import PracticeDecision from './PracticeDecision';
+import PracticeStepList from './PracticeStepList';
 
 const AlgoPracticeLesson = lazy(() => import('./AlgoPracticeLesson'));
 const linkStyle = 'text-sm text-blue-400 hover:underline light:text-blue-700';
-const rowStyle = 'flex min-h-12 items-baseline gap-3 rounded-lg border border-gray-800 bg-gray-900 px-4 py-3 hover:border-blue-500 light:border-gray-200 light:bg-white light:hover:border-blue-500';
 
 export default function PracticeTrackPage({ track, slug, legacyLesson, home, backLabel }: { track: TrackSummary; slug?: string; legacyLesson?: string; home: string; backLabel: string }) {
   const [data, setData] = useState<Track>();
@@ -49,14 +48,7 @@ export default function PracticeTrackPage({ track, slug, legacyLesson, home, bac
       </select>
     </div>
     <p className="text-sm text-gray-300 light:text-gray-700">{chapter.bridge}</p>
-    <ol className="space-y-2" aria-label="Practice problems in learning order">
-      {chapter.steps.map(step => <li key={step.slug}>
-        {step.preparation && <PracticeDecision preparation={step.preparation} />}
-        <Link className={rowStyle} to={stepUrl(track.slug, step)}>
-        <span className="min-w-8 text-right font-mono text-xs text-gray-400 light:text-gray-600">{step.number}</span>
-        <span className="text-sm font-medium text-white light:text-gray-900">{step.title}</span>
-      </Link></li>)}
-    </ol>
+    <PracticeStepList steps={chapter.steps} hrefFor={step => stepUrl(track.slug, step)}/>
     <nav aria-label="Adjacent chapters" className="flex justify-between gap-4 border-t border-gray-800 py-4 light:border-gray-200">
       {index > 0 ? <Link className={linkStyle} to={trackUrl + '?chapter=' + index}>← Previous chapter</Link> : <span />}
       {index + 1 < data.chapters.length && <Link className={linkStyle} to={trackUrl + '?chapter=' + (index + 2)}>Next chapter →</Link>}

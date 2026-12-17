@@ -98,6 +98,9 @@ for (const filename of entries) {
 }
 const lessons = fs.readdirSync(preparationDirectory).filter(name => name.endsWith('.json'));
 const lessonFiles = new Set(lessons);
+const skillsDirectory = path.join(preparationDirectory, '../skills');
+const skillFiles = fs.readdirSync(skillsDirectory).filter(name => name.endsWith('.json'));
+const usedSkills = new Set();
 for (const entry of entries) {
   // These 28 entries were published before preparation lessons were introduced.
   if (entry >= '2026-11-18.json' && entry <= '2026-12-15.json') continue;
@@ -114,19 +117,38 @@ for (const filename of lessons) {
   assert.ok(reference, `${filename}: preparation lesson needs a matching daily question`);
   assert.equal(lesson.id, reference.id, `${filename}: preparation problem ID must match the daily question`);
   for (const field of ['title', 'goal']) assert.ok(hasText(lesson[field]), `${filename}: preparation ${field} is required`);
-  assert.ok(Array.isArray(lesson.steps) && lesson.steps.length >= 2, `${filename}: preparation needs at least two exercises`);
+  assert.ok(Array.isArray(lesson.lessons) && lesson.lessons.length >= 2, `${filename}: add a progression of coding lessons`);
+  const slugs = new Set();
   const prompts = new Set();
-  for (const [index, step] of lesson.steps.entries()) {
-    const exercise = `${filename} exercise ${index + 1}`;
-    for (const field of ['title', 'concept', 'prompt', 'hint', 'explanation']) {
-      assert.ok(hasText(step?.[field]), `${exercise}: ${field} is required`);
+  for (const skill of lesson.lessons) {
+    assert.ok(hasText(skill.title) && hasText(skill.slug) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skill.slug), `${filename}: each skill needs a title and URL slug`);
+    assert.ok(!slugs.has(skill.slug), `${filename}: duplicated skill ${skill.slug}`);
+    slugs.add(skill.slug);
+    usedSkills.add(skill.slug + '.json');
+    if (skill.checks === undefined) continue;
+    assert.ok(Array.isArray(skill.checks), `${filename}: expected a list of checks in ${skill.slug}`);
+    for (const [index, step] of skill.checks.entries()) {
+      const exercise = `${filename} / ${skill.slug} exercise ${index + 1}`;
+      for (const field of ['title', 'concept', 'prompt', 'hint', 'explanation']) {
+        assert.ok(hasText(step?.[field]), `${exercise}: ${field} is required`);
+      }
+      assert.ok(!prompts.has(step.prompt), `${exercise}: each exercise needs a distinct prompt to save responses independently`);
+      prompts.add(step.prompt);
+      const answer = step.answer;
+      const numericList = Array.isArray(answer) && answer.length > 0 && answer.every(Number.isFinite);
+      assert.ok(Number.isFinite(answer) || hasText(answer) || numericList, `${exercise}: use a finite number, nonempty short text, or a nonempty list of finite numbers for the answer`);
     }
-    assert.ok(!prompts.has(step.prompt), `${exercise}: each exercise needs a distinct prompt to save responses independently`);
-    prompts.add(step.prompt);
-    const answer = step.answer;
-    const numericList = Array.isArray(answer) && answer.length > 0 && answer.every(Number.isFinite);
-    assert.ok(Number.isFinite(answer) || hasText(answer) || numericList, `${exercise}: use a finite number, nonempty short text, or a nonempty list of finite numbers for the answer`);
   }
   assert.ok(Array.isArray(lesson.takeaway) && lesson.takeaway.length > 0 && lesson.takeaway.every(hasText), `${filename}: add at least one nonempty takeaway`);
 }
-console.log(JSON.stringify({ passed: true, dailyQuestions: entries.length, exactSavedSolutions: solutionCount, preparationLessons: lessons.length }));
+assert.deepEqual(usedSkills, new Set(skillFiles), 'Each linked coding lesson must exist and be reachable from a daily question');
+for (const filename of skillFiles) {
+  const skill = JSON.parse(fs.readFileSync(path.join(skillsDirectory, filename), 'utf8'));
+  assert.ok(hasText(skill.descriptionMarkdown) && skill.solutions?.length && skill.cases?.length, `${filename}: add a coding task, solution, and test cases`);
+  assert.ok(hasText(skill.designCheck?.question) && hasText(skill.designCheck?.answer), `${filename}: add a design question and reasoning learners can compare against`);
+  for (const solution of skill.solutions) {
+    for (const field of ['title', 'code', 'pythonCode', 'walkthrough', 'pythonWalkthrough']) assert.ok(hasText(solution[field]), `${filename}: missing ${field}`);
+    for (const language of ['javascript', 'python']) assert.ok(hasText(solution.englishPseudocode?.[language]), `${filename}: missing ${language} pseudocode`);
+  }
+}
+console.log(JSON.stringify({ passed: true, dailyQuestions: entries.length, exactSavedSolutions: solutionCount, preparationCourses: lessons.length, codingLessons: skillFiles.length }));

@@ -26,7 +26,7 @@ export default function DailyQuestions() {
       <Link to="/daily" className="text-blue-400 hover:underline light:text-blue-700">Daily Questions</Link>
     </div>;
     return <Suspense fallback={<p role="status">Loading practice lesson…</p>}>
-      <DailyPreparationLesson key={prepare} entry={entry} load={load} />
+      <DailyPreparationLesson key={prepare} entry={entry} load={load} slug={searchParams.get('lesson')} />
     </Suspense>;
   }
   const practice = searchParams.get('practice');

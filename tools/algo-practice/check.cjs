@@ -79,8 +79,9 @@ const local = fs.readdirSync(path.join(dir, 'lessons')).filter(f => f.endsWith('
 assert.deepEqual([...sources].sort(), local.sort(), 'Each lesson file must be reachable');
 const patternLessons = path.join(dir, '../pattern-practice/lessons');
 const rankedLessons = path.join(dir, '../most-solved/lessons');
+const dailySkills = path.join(dir, '../daily-questions/skills');
 const files = [...sources].map(name => path.join(dir, 'lessons', name + '.json'))
-  .concat([patternLessons, rankedLessons].flatMap(folder => fs.readdirSync(folder).filter(name => name.endsWith('.json')).map(name => path.join(folder, name))));
+  .concat([patternLessons, rankedLessons, dailySkills].flatMap(folder => fs.readdirSync(folder).filter(name => name.endsWith('.json')).map(name => path.join(folder, name))));
 async function checkLessonExamples() {
   for (const file of files) {
     const name = path.basename(file);

@@ -28,7 +28,10 @@ directory = Path(__file__).resolve().parents[2] / 'src/data/algo-practice/lesson
 checked = 0
 pattern_lessons = directory.parents[1] / 'pattern-practice/lessons'
 ranked_lessons = directory.parents[1] / 'most-solved/lessons'
-for file in sorted(directory.glob('*.json')) + sorted(pattern_lessons.glob('*.json')) + sorted(ranked_lessons.glob('*.json')):
+daily_skills = directory.parents[1] / 'daily-questions/skills'
+lesson_folders = (directory, pattern_lessons, ranked_lessons, daily_skills)
+files = [file for folder in lesson_folders for file in sorted(folder.glob('*.json'))]
+for file in files:
     doc = json.loads(file.read_text())
     for solution in doc['solutions']:
         for i, example in enumerate(doc['cases'], 1):

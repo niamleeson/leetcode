@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatDailyDate } from '../data/daily-questions';
+import { findPreparationSkill, preparationUrl } from '../data/daily-questions/preparation';
+import AlgoPracticeLesson from './AlgoPracticeLesson';
+import PracticeStepList from './PracticeStepList';
 import type { DailyPreparation, PreparationStep } from '../data/daily-questions/types';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
@@ -62,9 +65,10 @@ function Exercise({ step, index, date }: { step: PreparationStep; index: number;
 interface Props {
   entry: { date: string; problemId: number };
   load: () => Promise<DailyPreparation>;
+  slug: string | null;
 }
 
-export default function DailyPreparationLesson({ entry, load }: Props) {
+export default function DailyPreparationLesson({ entry, load, slug }: Props) {
   const [lesson, setLesson] = useState<DailyPreparation>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
@@ -73,7 +77,6 @@ export default function DailyPreparationLesson({ entry, load }: Props) {
 
   useEffect(() => {
     let active = true;
-    window.scrollTo(0, 0);
     setFailed(false);
     load().then(data => {
       if (!active) return;
@@ -83,25 +86,53 @@ export default function DailyPreparationLesson({ entry, load }: Props) {
     return () => { active = false; };
   }, [date, problemId, load, attempt]);
 
-  return <div className="mx-auto max-w-3xl space-y-5">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <Link to={problemUrl} className={textLink}><span aria-hidden="true">← </span>Back to daily question</Link>
-      <span className="text-sm text-gray-400 light:text-gray-600">#{problemId} · <time dateTime={date}>{formatDailyDate(date)}</time></span>
-    </div>
-    {lesson ? <>
-      <header className="space-y-2">
-        <h1 className="text-2xl font-bold">{lesson.title}</h1>
-        <p className="leading-relaxed text-gray-300 light:text-gray-700">{lesson.goal}</p>
-      </header>
-      {lesson.steps.map((step, index) => <Exercise key={step.prompt} step={step} index={index} date={date} />)}
-      <section className="space-y-3 border-t border-gray-700 pt-5 light:border-gray-200">
-        <h2 className="text-lg font-semibold">Put it together</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">{lesson.takeaway.map(point => <li key={point}>{point}</li>)}</ul>
-        <Link className={buttonStyle} to={problemUrl}>Try the daily question</Link>
-      </section>
-    </> : failed ? <div role="alert">
+  useEffect(() => { window.scrollTo(0, 0); }, [date, slug]);
+
+  const backToDaily = <Link to={problemUrl} className={textLink}><span aria-hidden="true">← </span>Back to daily question</Link>;
+  if (!lesson) return <div className="space-y-4">
+    {backToDaily}
+    {failed ? <div role="alert">
       <p>This practice lesson could not be loaded.</p>
       <button type="button" className={textLink} onClick={() => retry(n => n + 1)}>Retry</button>
     </div> : <p role="status">Loading practice lesson…</p>}
   </div>;
+
+  const steps = lesson.lessons.map(({ slug, title }, i) => ({ slug, title, number: String(i + 1) }));
+  const courseUrl = preparationUrl(date);
+  if (slug === null) return <div className="mx-auto max-w-3xl space-y-5">
+    <div className="flex flex-wrap items-baseline justify-between gap-3">
+      {backToDaily}
+      <span className="text-xs text-gray-400 light:text-gray-600">#{problemId} · <time dateTime={date}>{formatDailyDate(date)}</time></span>
+    </div>
+    <header><h1 className="text-2xl font-bold text-white light:text-gray-900">{lesson.title}</h1>
+      <p className="mt-2 text-sm leading-relaxed text-gray-300 light:text-gray-700">{lesson.goal}</p></header>
+    <PracticeStepList steps={steps} hrefFor={step => preparationUrl(date, step.slug)} />
+    <Link className={textLink} to={problemUrl}>Try the daily question →</Link>
+  </div>;
+
+  const index = steps.findIndex(step => step.slug === slug);
+  const loadDocument = findPreparationSkill(slug);
+  if (index < 0 || !loadDocument) return <div className="space-y-4">
+    <h1 className="text-2xl font-bold">Practice lesson unavailable</h1>
+    <Link to={courseUrl} className={textLink}>Back to the lesson list</Link>
+  </div>;
+
+  const lessonLink = (position: number) => ({
+    title: steps[position].title, url: preparationUrl(date, steps[position].slug),
+  });
+  const checks = lesson.lessons[index].checks;
+  const last = index === steps.length - 1;
+  return <AlgoPracticeLesson key={slug} step={steps[index]} loadDocument={loadDocument}
+    chapter={`Daily #${problemId} · ${lesson.title}`} backLabel={lesson.title} backUrl={courseUrl}
+    previous={index > 0 ? lessonLink(index - 1) : undefined}
+    next={last ? { title: 'Try the daily question', url: problemUrl } : lessonLink(index + 1)}>
+    {checks && checks.length > 0 && <section aria-label="Check your understanding" className="space-y-4">
+      <h2 className="text-lg font-semibold">Check your understanding</h2>
+      {checks.map((check, i) => <Exercise key={check.prompt} step={check} index={i} date={date} />)}
+    </section>}
+    {last && <section className="space-y-3">
+      <h2 className="text-lg font-semibold">Put it together</h2>
+      <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">{lesson.takeaway.map(point => <li key={point}>{point}</li>)}</ul>
+    </section>}
+  </AlgoPracticeLesson>;
 }

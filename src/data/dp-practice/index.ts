@@ -32,6 +32,7 @@ export const practiceSteps: PracticeStep[] = [
 
 export interface PracticeDocument {
   descriptionMarkdown?: string;
+  designCheck?: { question: string; answer: string };
   solutions: DailySavedSolution[];
   compareSolutions?: boolean;
 }
