@@ -37,7 +37,7 @@ Open http://localhost:5173
 | `/neetcode` | NeetCode 250 |
 | `/problems` | All problems (searchable and filterable) |
 | `/search` | Legacy link redirects to All Problems |
-| `/system-design` | 49 Hello Interview articles, grouped and searchable |
+| `/system-design` | 49 Hello Interview articles and the Numbers to Know study guide, grouped and searchable |
 | `/system-design/:slug` | Full article by default. Use `?view=condensed` for notes with diagrams. |
 | `/system-design?view=practice` | Existing 30-problem system design reference |
 | `/hackerrank-react` | React interview questions and references |
@@ -54,9 +54,9 @@ Run `npm run hackerrank:test` with Node 22.22 or newer to exercise the displayed
 
 The System Design library keeps the expanded articles and their embedded images in
 `public/system-design/hello-interview/`, loaded only when an article is opened.
-All 49 articles have compact hyphen notes, topic-specific sections, explicit step-by-step
+All 50 entries have compact hyphen notes, topic-specific sections, explicit step-by-step
 process flows, downloadable text,
-and diagrams that open at full size. Notes load individually on demand. The 496
+and full-size views of any diagrams. Notes load individually on demand. The 496
 original images are retained; PostgreSQL adds an original study diagram.
 Full-article solution accordions are interactive: Great Solution starts open,
 while Bad Solution and Good Solution start closed. Open/closed choices and separate
@@ -69,7 +69,7 @@ Reviewed note text is in `src/data/system-design-notes-source.txt`; Bitly retain
 its existing `src/data/bitly-condensed.txt` source.
 Process sequences are maintained in `src/data/system-design-processes.txt` and appear
 under the relevant section before its diagrams, including in downloaded notes.
-All 49 condensed articles use ASD-STE100-style short sentences and consistent
+The 49 condensed exports use ASD-STE100-style short sentences and consistent
 technical terms. This is a readability adaptation, not a claim of certified
 dictionary compliance. Source-specific processes distinguish initial designs from
 later alternatives. Explicit diagram bindings keep each illustrated process beside
@@ -86,6 +86,8 @@ workflow coordinators use coordination. Workers and processing engines use green
 New component names must use an existing category.
 Ambiguous aliases are limited to the pages where they name a main component.
 For example, Bitly's counter is colored; ordinary counter fields elsewhere stay plain.
+The original Numbers to Know guide lives in `public/system-design/hello-interview/50-numbers-to-know.html`.
+The importer keeps this guide alongside the verified exports and maps related links to its sections.
 To refresh the verified exports, run
 `node tools/system-design/import-articles.cjs <export-directory>`, then
 `python tools/system-design/condense-articles.py` (requires Beautiful Soup 4), and rebuild.

@@ -1,5 +1,14 @@
 [
   {
+    "slug": "numbers-to-know",
+    "words": 740,
+    "sections": 8,
+    "points": 35,
+    "processes": 4,
+    "processSteps": 15,
+    "diagrams": 0
+  },
+  {
     "slug": "bitly",
     "words": 2199,
     "sections": 13,

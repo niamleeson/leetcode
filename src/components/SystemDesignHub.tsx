@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import SystemDesignLibrary from './SystemDesignLibrary';
+import { systemDesignArticles } from '../data/system-design-articles';
 
 const PracticeReference = lazy(() => import('./SystemDesignReference'));
 
@@ -17,7 +18,7 @@ export default function SystemDesignHub() {
       <header className="space-y-3">
         <h1 className="text-2xl font-bold text-white light:text-gray-900">System Design</h1>
         <nav aria-label="System Design sections" className="flex gap-3 border-b border-gray-800 light:border-gray-200">
-          <Link to="/system-design" aria-current={!practice ? 'page' : undefined} className={tabClass(!practice)}>Hello Interview · 49</Link>
+          <Link to="/system-design" aria-current={!practice ? 'page' : undefined} className={tabClass(!practice)}>Articles · {systemDesignArticles.length}</Link>
           <Link to="/system-design?view=practice" aria-current={practice ? 'page' : undefined} className={tabClass(practice)}>Practice reference · 30</Link>
         </nav>
       </header>

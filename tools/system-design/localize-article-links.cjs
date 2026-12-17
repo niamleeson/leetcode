@@ -10,6 +10,13 @@ const sectionAliases = new Map([
   ['fb-live-comments#2-viewers-can-see-all-comments-in-near-real-time-as-they-are-posted', '1-how-can-we-ensure-comments-are-broadcasted-to-viewers-in-real-time'],
 ]);
 
+// These articles link to the same top-level guide in different contexts.
+const numbersSections = new Map([
+  ['scaling-reads', 'database-reads'],
+  ['scaling-writes', 'hardware-and-network'],
+  ['payment-system', 'message-queues'],
+]);
+
 function sourcePath(address) {
   return address.origin + address.pathname.replace(/\/+$/, '');
 }
@@ -31,7 +38,11 @@ function indexArticleTargets(documents) {
         if (index >= 0 && !passages.has(section.id)) passages.set(section.id, index);
       }
       const route = `../../#/system-design/${article.slug}?view=full`;
-      targets.set(sourcePath(new URL(article.sourceUrl)), { article, passages, route });
+      const target = { article, passages, route };
+      targets.set(sourcePath(new URL(article.sourceUrl)), target);
+      if (article.slug === 'numbers-to-know') {
+        targets.set('https://www.hellointerview.com/learn/system-design/deep-dives/numbers-to-know', target);
+      }
     } finally {
       dom.window.close();
     }
@@ -39,10 +50,16 @@ function indexArticleTargets(documents) {
   return targets;
 }
 
-function articleRoute(address, target) {
+function articleRoute(address, target, fromSlug) {
   if (address.search) return;
   const { route } = target;
-  if (!address.hash) return route;
+  if (!address.hash) {
+    const section = target.article.slug === 'numbers-to-know' && numbersSections.get(fromSlug);
+    if (!section) return route;
+    const passage = target.passages.get(section);
+    if (passage === undefined) throw Error('Missing study guide section: ' + section);
+    return `${route}&passage=${passage}`;
+  }
   let section;
   try {
     section = decodeURIComponent(address.hash.slice(1));
@@ -69,7 +86,7 @@ function localizeArticleLinks(html, article, targets) {
       const isLocal = href?.startsWith('../../#/system-design/');
       const address = href && URL.canParse(href, doc.baseURI) ? new URL(href, doc.baseURI) : null;
       const target = address && targets.get(sourcePath(address));
-      const route = target && articleRoute(address, target);
+      const route = target && articleRoute(address, target, article.slug);
       const isPatternCta = anchor.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === 'learn this pattern';
       const localPattern = isLocal && isPatternCta && [...targets.values()].some(item =>
         item.route === href && item.article.category === 'Patterns');

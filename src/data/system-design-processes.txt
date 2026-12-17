@@ -1632,3 +1632,27 @@ When to Use >> Route a connection to the responsible chat server | 10
 - The gateway reads the relevant server ownership and capacity information from ZooKeeper or its watched cache.
 - It selects a server responsible for that room with available capacity.
 - The client establishes the persistent connection to that chat server. Application messages then use the selected connection.
+
+@@ numbers-to-know
+Scale triggers >> Find the minimum cache hit rate
+- Start with 80,000 lookups per second and one database read per cache miss.
+- At 95% hits, 4,000 reads reach the database each second. At 80%, that rises to 16,000.
+- If the database can handle 8,000 reads per second, at most 10% of lookups can miss.
+- Keep the hit rate above 90% to leave room for spikes. Check evictions and expiration times when it starts falling.
+
+Hardware and storage >> Size a month of event data
+- Multiply 100 million daily events by 500 bytes to get 50 GB per day.
+- Keep 30 days of data for 1.5 TB of raw storage.
+- Store three copies for 4.5 TB. Add space for indexes, backups and metadata.
+
+Kafka and queue lag >> Calculate the time to catch up
+- During a burst, 15,000 events arrive each second and workers process 10,000.
+- The queue grows by 5,000 per second for 60 seconds, leaving 300,000 events.
+- When arrivals drop to 8,000 per second, workers can clear 2,000 queued events each second.
+- Divide 300,000 by 2,000. The backlog takes another 150 seconds to clear.
+
+Cost and deadlines >> Check a one-minute notification deadline
+- Ten million notifications in 60 seconds require about 167,000 sends per second.
+- At 2,000 sends per second each, 50 workers already reach a provider limit of 100,000 per second.
+- Only six million sends fit in one minute. The provider needs at least 100 seconds for all ten million.
+- Ask for a higher limit, split the traffic across providers or extend the deadline.

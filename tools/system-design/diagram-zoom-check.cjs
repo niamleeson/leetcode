@@ -31,7 +31,7 @@ const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
     }, article.filename);
   };
   try {
-    assert.equal(articles.length, 49);
+    assert.equal(articles.length, 50);
     const desktop = await makeContext({ viewport: { width: 1280, height: 900 } });
     const page = await desktop.newPage();
     let totalLinks = 0;
@@ -59,6 +59,10 @@ const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
       assert.equal(actual.deadButtons, 0, `${article.title}: no inactive magnifier buttons`);
       assert.equal(actual.links.length, expectedCount, `${article.title}: every magnifier is linked`);
       assert.equal(actual.images, article.imageCount, `${article.title}: diagrams are preserved`);
+      if (article.slug === 'numbers-to-know') {
+        assert.equal(actual.images, 0, 'The numerical reference uses text and tables');
+        assert.equal(actual.links.length, 0, 'The table-only article has no diagram zoom links');
+      }
       totalLinks += actual.links.length;
       totalImages += actual.images;
       // Keep requests bounded while checking every target against the original embedded image.

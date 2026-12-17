@@ -12,7 +12,7 @@ const views = Object.keys(viewLabels) as View[];
 const defaultView = 'full';
 const readView = (value: string | null): View => views.find(view => view === value) ?? defaultView;
 const articlePath = (slug: string, view: View) => `/system-design/${slug}${view === defaultView ? '' : '?view=' + view}`;
-const categories = ['Question breakdowns', 'Patterns', 'Key technologies'] as const;
+const categories = [...new Set(systemDesignArticles.map(article => article.category))];
 type Article = typeof systemDesignArticles[number];
 const articleUrl = (article: Article) => `${import.meta.env.BASE_URL}system-design/hello-interview/${article.filename}?v=${article.revision}`;
 const textLink = 'text-sm text-blue-400 hover:underline light:text-blue-700';
@@ -296,7 +296,7 @@ export default function SystemDesignLibrary() {
   return (
     <section className="space-y-6">
       <div className="space-y-4">
-        <p className="text-sm text-gray-400 light:text-gray-600">32 question breakdowns, 7 patterns, and 10 key technologies.</p>
+        <p className="text-sm text-gray-400 light:text-gray-600">49 Hello Interview articles and one original study guide.</p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input aria-label="Search system design articles" type="search" value={query} onChange={e => updateFilter('q', e.target.value)} placeholder="Search articles…" className="min-w-0 flex-1 rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none light:border-gray-300 light:bg-white light:text-gray-900" />
           <select aria-label="Article category" value={category} onChange={e => updateFilter('category', e.target.value)} className="rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-gray-200 light:border-gray-300 light:bg-white light:text-gray-800">

@@ -1,0 +1,128 @@
+{
+  "title": "Numbers to Know",
+  "sections": [
+    {
+      "title": "Peak demand",
+      "level": 3,
+      "points": [
+        "Divide daily actions by 86,400 for average requests per second. Check the busiest interval separately.",
+        "A hundred million deliveries per day average about 1,160 per second. If 10% go out in one minute, the system needs about 167,000 per second during that minute."
+      ],
+      "diagrams": [],
+      "flows": []
+    },
+    {
+      "title": "Scale triggers",
+      "level": 3,
+      "points": [
+        "A metric tells you what to measure. A scale trigger tells you when to investigate whether the component can still meet its targets.",
+        "A falling hit rate in Redis can reflect memory pressure, short expiration times or low reuse. Check which keys leave the cache and whether users request them again.",
+        "Set the threshold from the load the database can safely handle. A generic 80% hit rate can be too low."
+      ],
+      "diagrams": [],
+      "flows": [
+        {
+          "title": "Find the minimum cache hit rate",
+          "steps": [
+            "Start with 80,000 lookups per second and one database read per cache miss.",
+            "At 95% hits, 4,000 reads reach the database each second. At 80%, that rises to 16,000.",
+            "If the database can handle 8,000 reads per second, at most 10% of lookups can miss.",
+            "Keep the hit rate above 90% to leave room for spikes. Check evictions and expiration times when it starts falling."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hardware and storage",
+      "level": 3,
+      "points": [
+        "Multiply requests per second by bytes per response. Divide bits by eight to compare link capacity with bytes per second.",
+        "At 100,000 responses per second, 40 kB each requires 32 Gbit/s. A 25 Gbit/s link falls short.",
+        "Small disk operations can exhaust IOPS. Large transfers can exhaust bandwidth first. Measure physical I/O per query."
+      ],
+      "diagrams": [],
+      "flows": [
+        {
+          "title": "Size a month of event data",
+          "steps": [
+            "Multiply 100 million daily events by 500 bytes to get 50 GB per day.",
+            "Keep 30 days of data for 1.5 TB of raw storage.",
+            "Store three copies for 4.5 TB. Add space for indexes, backups and metadata."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Latency and distance",
+      "level": 3,
+      "points": [
+        "Three sequential 80 ms round trips exceed a 200 ms deadline. Run independent calls in parallel or move dependent work closer together.",
+        "A p99 of 150 ms means 99% of requests finished within 150 ms. At 10,000 requests per second, 1% is 100 requests every second."
+      ],
+      "diagrams": [],
+      "flows": []
+    },
+    {
+      "title": "Database capacity",
+      "level": 3,
+      "points": [
+        "Test indexed reads and writes with realistic keys, indexes and replication. If every request locks one row for 1 ms, that row allows about 1,000 serial updates per second.",
+        "A read replica can absorb reads. Sharding spreads writes only if the partition key distributes the busy rows.",
+        "Restoring 6 TB at 500 MB/s takes at least 3 hours 20 minutes. A 30-minute recovery goal may require a ready standby."
+      ],
+      "diagrams": [],
+      "flows": []
+    },
+    {
+      "title": "Application servers",
+      "level": 3,
+      "points": [
+        "Eight cores at 70% utilization provide 5,600 CPU-ms per second. At 2 CPU-ms per request, budget 2,800 requests per second.",
+        "Under steady load, multiply arrival rate by average response time in seconds to estimate requests in flight. Count open sockets separately."
+      ],
+      "diagrams": [],
+      "flows": []
+    },
+    {
+      "title": "Kafka and queue lag",
+      "level": 3,
+      "points": [
+        "Estimate the bytes per second as well as the event count. A million 1 kB messages per second contribute 1 GB/s before replication.",
+        "Check the busiest partition. If one merchant accounts for most events, adding partitions cannot split that merchant while the key stays the same.",
+        "Track the age of the oldest queued message against its delivery deadline."
+      ],
+      "diagrams": [],
+      "flows": [
+        {
+          "title": "Calculate the time to catch up",
+          "steps": [
+            "During a burst, 15,000 events arrive each second and workers process 10,000.",
+            "The queue grows by 5,000 per second for 60 seconds, leaving 300,000 events.",
+            "When arrivals drop to 8,000 per second, workers can clear 2,000 queued events each second.",
+            "Divide 300,000 by 2,000. The backlog takes another 150 seconds to clear."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cost and deadlines",
+      "level": 3,
+      "points": [
+        "Saving 1 kB on each of 100 million daily responses saves 3 TB of transfer over 30 days. Apply the relevant price per GB.",
+        "Before adding workers, check the provider's account limit. A queue can hold extra work while the service catches up."
+      ],
+      "diagrams": [],
+      "flows": [
+        {
+          "title": "Check a one-minute notification deadline",
+          "steps": [
+            "Ten million notifications in 60 seconds require about 167,000 sends per second.",
+            "At 2,000 sends per second each, 50 workers already reach a provider limit of 100,000 per second.",
+            "Only six million sends fit in one minute. The provider needs at least 100 seconds for all ten million.",
+            "Ask for a higher limit, split the traffic across providers or extend the deadline."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,10 @@ const data = fs.readFileSync(path.join(root,'src/data/system-design-articles.ts'
 const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as const')).trim());
 
 (async () => {
-  assert.equal(articles.length,49);
+  assert.equal(articles.length,50);
+  const numbers = articles.find(article => article.slug === 'numbers-to-know');
+  assert.ok(numbers);
+  assert.equal(numbers.category, 'Core concepts');
   for(const article of articles) {
     const bytes=fs.readFileSync(path.join(root,'public/system-design/hello-interview',article.filename));
     assert.equal(crypto.createHash('sha256').update(bytes).digest('hex').slice(0,12),article.revision,article.title);
@@ -52,8 +55,65 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
   };
   try {
     await go('/system-design');
-    await page.getByRole('searchbox',{name:'Search system design articles'}).waitFor();
-    assert.equal(await page.getByRole('status').textContent(),'49 articles');
+    const search = page.getByRole('searchbox', { name: 'Search system design articles' });
+    const category = page.getByRole('combobox', { name: 'Article category' });
+    await search.waitFor();
+    assert.equal(await page.getByRole('status').textContent(),'50 articles');
+    await page.getByRole('link', { name: 'Articles · 50', exact: true }).waitFor();
+    await search.fill('Numbers to Know');
+    await category.selectOption('Patterns');
+    await page.getByText('No articles match these filters.').waitFor();
+    await category.selectOption('Core concepts');
+    await page.getByRole('status').filter({ hasText: /^1 article$/ }).waitFor();
+    await page.getByRole('link', { name: 'Numbers to Know Full article', exact: true }).click();
+    await page.waitForURL(new URL('#/system-design/numbers-to-know', base).href);
+    const numbersFrame = await ready();
+    await numbersFrame.getByRole('table').first().waitFor();
+    const numbersModes = page.getByRole('navigation', { name: 'Numbers to Know reading mode' });
+    assert.equal(await numbersModes.getByRole('link', { name: 'Full article' }).getAttribute('aria-current'), 'page');
+    await numbersModes.getByRole('link', { name: 'Condensed notes' }).click();
+    await page.locator('[aria-label="Numbers to Know condensed notes"]').waitFor();
+    assert.equal(new URL(page.url()).hash, '#/system-design/numbers-to-know?view=condensed');
+
+    // Standalone saved HTML must also deliver the reference tables without app scripts.
+    const staticPage = await browser.newPage({ javaScriptEnabled: false });
+    try {
+      await staticPage.goto(new URL('system-design/hello-interview/' + numbers.filename, base).href);
+      const body = staticPage.locator('#markdown');
+      await body.getByRole('table').first().waitFor();
+      assert.ok(await body.locator('table td').count() > 0);
+      assert.match(await body.innerText(), /cache hit rate/i);
+    } finally { await staticPage.close(); }
+
+    // Follow each study mode's own first source link back to its focused passage.
+    for (const [mode, folder] of [['Flashcards', 'decks'], ['Swipe review', 'swipe']]) {
+      const deck = JSON.parse(fs.readFileSync(path.join(root, 'src/data/system-design-study', folder, numbers.slug + '.json'), 'utf8'));
+      await numbersModes.getByRole('link', { name: mode, exact: true }).click();
+      const study = page.getByRole('region', { name: mode, exact: true });
+      let sourceLink, card;
+      if (mode === 'Flashcards') {
+        card = deck.cards[0];
+        await study.getByRole('heading', { name: card.question, exact: true }).waitFor();
+        await study.getByRole('button', { name: 'Show answer' }).click();
+        const answer = study.getByRole('group', { name: 'Answer' });
+        assert.equal(await answer.locator('p').textContent(), card.answer);
+        sourceLink = answer.getByRole('link', { name: 'Read source passage', exact: true });
+      } else {
+        card = deck.points[0];
+        const first = study.getByRole('article', { name: 'Point 1', exact: true });
+        assert.equal(await first.locator('p').textContent(), card.statement);
+        sourceLink = first.getByRole('link', { name: 'Read source passage', exact: true });
+      }
+      const passage = card.passages?.[0] ?? card.passage;
+      const route = '#/system-design/numbers-to-know?view=full&passage=' + passage;
+      assert.equal(await sourceLink.getAttribute('href'), route);
+      await sourceLink.click();
+      await page.waitForURL(new URL(route, base).href);
+      const reader = await ready();
+      const target = reader.locator('[data-study-passage="' + passage + '"]');
+      assert.ok(await target.evaluate(el => el.ownerDocument.activeElement === el && el.textContent.trim().length > 0));
+    }
+    await go('/system-design');
     await page.getByRole('searchbox').fill('Redis');
     await page.getByRole('status').filter({hasText:/^1 article$/}).waitFor();
     assert.equal(await page.getByRole('status').textContent(),'1 article');
@@ -283,6 +343,6 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     await ready();
     assert.ok(await page.locator('iframe').evaluate(f=>f.contentDocument.documentElement.scrollWidth<=f.clientWidth+1));
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({passed:true,articles:articles.length,images:articles.reduce((n,a)=>n+a.imageCount,0),checks:['full article first and selected by default','filters','plain hyphen notes','full article','internal article links','legacy reference','unknown route','load failure and retry','49 full readers','49 condensed readers','ordered process flows and text downloads','497 note diagrams','component roles and scoped aliases','light and dark color keys','mobile overflow']}));
+    console.log(JSON.stringify({passed:true,articles:articles.length,images:articles.reduce((n,a)=>n+a.imageCount,0),checks:['full article first and selected by default','filters','Numbers to Know reference tables without JavaScript','Numbers to Know flashcard and swipe source passages','plain hyphen notes','full article','internal article links','legacy reference','unknown route','load failure and retry','50 full readers','50 condensed readers','ordered process flows and text downloads','497 note diagrams','component roles and scoped aliases','light and dark color keys','mobile overflow']}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

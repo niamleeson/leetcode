@@ -28,6 +28,16 @@ if (articles.length !== 49 || new Set(articles.map(a => a.slug)).size !== 49) th
 const sources = articles.map(article => ({
   article, sourceHtml: fs.readFileSync(path.join(source, article.filename), 'utf8'),
 }));
+// This locally authored study guide is maintained independently of the 49 verified exports.
+const numbersGuide = {
+  slug: 'numbers-to-know',
+  title: 'Numbers to Know',
+  category: 'Core concepts',
+  filename: '50-numbers-to-know.html',
+  sourceUrl: 'https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know',
+  imageCount: 0,
+};
+sources.unshift({ article: numbersGuide, sourceHtml: fs.readFileSync(path.join(output, numbersGuide.filename), 'utf8') });
 const targets = indexArticleTargets(sources);
 const documents = sources.map(({ article, sourceHtml }) => {
   const html = localizeArticleLinks(sourceHtml, article, targets);
@@ -41,4 +51,4 @@ for (const { article, html } of documents) fs.writeFileSync(path.join(output, ar
 fs.writeFileSync(path.join(root, 'src/data/system-design-articles.ts'), 'export const systemDesignArticles = ' + JSON.stringify(documents.map(doc => doc.article), null, 2) + ' as const;\n');
 fs.copyFileSync(path.join(root, 'src/data/bitly-condensed.txt'), path.join(root, 'public/system-design/bitly-condensed.txt'));
 require('./extract-bitly-diagrams.cjs').extractBitlyDiagrams();
-console.log(`Imported ${articles.length} articles with ${articles.reduce((n, a) => n + a.imageCount, 0)} embedded images.`);
+console.log(`Imported ${articles.length} articles plus the local study guide with ${articles.reduce((n, a) => n + a.imageCount, 0)} embedded images.`);

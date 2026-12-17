@@ -3121,3 +3121,40 @@ Summary
 - ZooKeeper supplies primitives for discovery, election, and locking. The application combines them into a complete protocol.
 - Correct session handling, watch recovery, and fencing remain part of that protocol.
 - Separate application data traffic from coordination. Identify exactly which metadata operation needs quorum agreement.
+
+@@ numbers-to-know
+Peak demand
+- Divide daily actions by 86,400 for average requests per second. Check the busiest interval separately.
+- A hundred million deliveries per day average about 1,160 per second. If 10% go out in one minute, the system needs about 167,000 per second during that minute.
+
+Scale triggers
+- A metric tells you what to measure. A scale trigger tells you when to investigate whether the component can still meet its targets.
+- A falling hit rate in Redis can reflect memory pressure, short expiration times or low reuse. Check which keys leave the cache and whether users request them again.
+- Set the threshold from the load the database can safely handle. A generic 80% hit rate can be too low.
+
+Hardware and storage
+- Multiply requests per second by bytes per response. Divide bits by eight to compare link capacity with bytes per second.
+- At 100,000 responses per second, 40 kB each requires 32 Gbit/s. A 25 Gbit/s link falls short.
+- Small disk operations can exhaust IOPS. Large transfers can exhaust bandwidth first. Measure physical I/O per query.
+
+Latency and distance
+- Three sequential 80 ms round trips exceed a 200 ms deadline. Run independent calls in parallel or move dependent work closer together.
+- A p99 of 150 ms means 99% of requests finished within 150 ms. At 10,000 requests per second, 1% is 100 requests every second.
+
+Database capacity
+- Test indexed reads and writes with realistic keys, indexes and replication. If every request locks one row for 1 ms, that row allows about 1,000 serial updates per second.
+- A read replica can absorb reads. Sharding spreads writes only if the partition key distributes the busy rows.
+- Restoring 6 TB at 500 MB/s takes at least 3 hours 20 minutes. A 30-minute recovery goal may require a ready standby.
+
+Application servers
+- Eight cores at 70% utilization provide 5,600 CPU-ms per second. At 2 CPU-ms per request, budget 2,800 requests per second.
+- Under steady load, multiply arrival rate by average response time in seconds to estimate requests in flight. Count open sockets separately.
+
+Kafka and queue lag
+- Estimate the bytes per second as well as the event count. A million 1 kB messages per second contribute 1 GB/s before replication.
+- Check the busiest partition. If one merchant accounts for most events, adding partitions cannot split that merchant while the key stays the same.
+- Track the age of the oldest queued message against its delivery deadline.
+
+Cost and deadlines
+- Saving 1 kB on each of 100 million daily responses saves 3 TB of transfer over 30 days. Apply the relevant price per GB.
+- Before adding workers, check the provider's account limit. A queue can hold extra work while the service catches up.

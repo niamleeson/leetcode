@@ -1,0 +1,22 @@
+0.3-4|What peak could an average of 100 million deliveries per day hide if 10% arrive in a minute?|A hundred million daily deliveries average about 1,160 per second. If 10% arrive in a single minute, demand rises to about 167,000 per second.
+3.1-4|What does a scale trigger tell you to do?|A scale trigger is a reason to investigate a change in a metric. The cause determines what to do next.
+4.2-3|A cache hit rate falls below 80%. When would more RAM help and when would it do little?|More memory can prevent evictions of popular keys. It does little for keys that nobody requests twice.
+6.1-4|Can one 25 Gbit/s link carry 100,000 responses per second if each response grows from 2 kB to 40 kB?|At 100,000 responses per second, increasing each response from 2 kB to 40 kB raises the raw bandwidth requirement from 1.6 to 32 Gbit/s.
+9.1-3|How much storage do 100 million daily 500-byte events need over 30 days with three copies?
+10.1-3|How does increasing I/O size from 4 KiB to 256 KiB change the limiting factor on a baseline gp3 volume?
+13.1-3|Can three 80 ms network round trips fit a 200 ms deadline? What changes if the calls are independent?
+14.1-2|What does a p99 of 150 ms tell you at 10,000 requests per second?
+15.1-3|At 80,000 lookups per second, what happens to database traffic when cache hits fall from 95% to 80%?
+16.1-3|With 80,000 lookups per second and one database read per miss, what minimum hit rate keeps reads at or below 8,000 per second?
+17.2-4|How much memory do 20 million 2 kB profiles need with 25% overhead and one replica?
+20.1-4|What limits a popular video's counter if updates hold a row lock for 1 ms each? How can you keep up with 30,000 views per second?
+22.1-3|What does a read replica solve, and when would you consider sharding?
+23.2-3|Can you restore 6 TB at 500 MB/s within 30 minutes? What alternative could meet the goal?
+24.1-3|What request rate can eight cores handle at 70% utilization if each request needs 2 ms of CPU?
+26.1-3|How many requests are in flight on average at 10,000 requests per second and 40 ms of response time?
+28.1-3|How much data arrives in a Kafka cluster receiving one million 1 kB events per second? What do three copies cost in writes?
+29.1-3|How many evenly loaded partitions do you need for 10,000 events per second at 70% of a tested 5,000 events per second per partition?
+30.1-3|A merchant sends 60% of a 10,000-event-per-second stream keyed by merchant ID. Why might adding partitions fail?
+31.2-3|Workers process 10,000 events per second. Arrivals reach 15,000 per second for a minute, then fall to 8,000. How long until the backlog clears?|A minute with 5,000 excess arrivals per second leaves 300,000 queued events. At 2,000 spare processing slots per second, catching up takes 150 seconds.
+33.2-4|How much monthly transfer does shaving 1 kB from each of 100 million daily responses save?
+36.2-4+37.1-2|Can more workers deliver ten million notifications in a minute if each sends 2,000 per second and the provider accepts 100,000 per second?|At 100,000 sends per second, a provider needs at least 100 seconds to accept ten million notifications. Adding workers beyond the first 50 cannot reduce that time.

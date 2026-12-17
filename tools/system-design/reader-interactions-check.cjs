@@ -22,7 +22,7 @@ async function checkArticleLinks(browser) {
       const frame = document.querySelector('[data-reading-ready="true"] iframe');
       const doc = frame?.contentDocument;
       const target = doc?.querySelector('[data-study-passage="' + number + '"]');
-      if (!target || doc.activeElement !== target || !target.textContent.includes(text)) return false;
+      if (!target || doc.activeElement !== target || !target.textContent.toLowerCase().includes(text.toLowerCase())) return false;
       const top = frame.getBoundingClientRect().top + target.getBoundingClientRect().top;
       const toolbarBottom = document.querySelector('[data-reading-mode-nav]').getBoundingClientRect().bottom;
       return top >= toolbarBottom && top <= toolbarBottom + 24;
@@ -39,6 +39,22 @@ async function checkArticleLinks(browser) {
     const notifications = articleUrl('notification-system?view=full&passage=102');
     await (await articleLink('Notification System', notifications)).click();
     await checkPassage(page, notifications, 102, 'Notification delivery is a multi-step process');
+
+    for (const [slug, label, passageText] of [
+      ['scaling-reads', 'Numbers to Know Deep Dive', '50,000 indexed reads per second'],
+      ['scaling-writes', 'Numbers to Know', 'network interface'],
+      ['payment-system', 'Kafka can support millions of messages per second at the cluster level', 'Kafka'],
+      ['youtube-top-k', 'modern RDMSs can handle an impressive 10k+ writes per second per node under the right circumstances', 'writes per second'],
+    ]) {
+      await openArticle(slug);
+      const link = page.frameLocator('iframe').locator('#markdown').getByRole('link', { name: label, exact: true });
+      const href = await link.evaluate(a => new URL(a.getAttribute('href'), a.baseURI).href);
+      const passage = new URL(href).hash.match(/^#\/system-design\/numbers-to-know\?view=full&passage=(\d+)$/);
+      assert.ok(passage, slug + ' links to a passage in Numbers to Know');
+      assert.equal(href, articleUrl('numbers-to-know?view=full&passage=' + passage[1]));
+      await link.click();
+      await checkPassage(page, href, Number(passage[1]), passageText);
+    }
 
     await openArticle('postgresql');
     const appendix = articleUrl('postgresql?view=full&passage=236');
