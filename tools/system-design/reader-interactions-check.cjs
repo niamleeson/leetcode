@@ -40,20 +40,26 @@ async function checkArticleLinks(browser) {
     await (await articleLink('Notification System', notifications)).click();
     await checkPassage(page, notifications, 102, 'Notification delivery is a multi-step process');
 
-    for (const [slug, label, passageText] of [
-      ['scaling-reads', 'Numbers to Know Deep Dive', '50,000 indexed reads per second'],
-      ['scaling-writes', 'Numbers to Know', 'network interface'],
-      ['payment-system', 'Kafka can support millions of messages per second at the cluster level', 'Kafka'],
-      ['youtube-top-k', 'modern RDMSs can handle an impressive 10k+ writes per second per node under the right circumstances', 'writes per second'],
+    for (const [slug, label, passage, passageText] of [
+      ['scaling-reads', 'Numbers to Know Deep Dive', 28, 'Reads: Up to 50k TPS'],
+      ['scaling-writes', 'Numbers to Know', 4, 'Modern servers pack serious computing power'],
+      ['payment-system', 'Kafka can support millions of messages per second at the cluster level', 55, 'Up to 1 million messages/second per broker'],
+      ['youtube-top-k', 'modern RDMSs can handle an impressive 10k+ writes per second per node under the right circumstances', 29, 'Writes: 10-20k TPS'],
     ]) {
       await openArticle(slug);
-      const link = page.frameLocator('iframe').locator('#markdown').getByRole('link', { name: label, exact: true });
-      const href = await link.evaluate(a => new URL(a.getAttribute('href'), a.baseURI).href);
-      const passage = new URL(href).hash.match(/^#\/system-design\/numbers-to-know\?view=full&passage=(\d+)$/);
-      assert.ok(passage, slug + ' links to a passage in Numbers to Know');
-      assert.equal(href, articleUrl('numbers-to-know?view=full&passage=' + passage[1]));
+      const href = articleUrl('numbers-to-know?view=full&passage=' + passage);
+      const link = await articleLink(label, href);
       await link.click();
-      await checkPassage(page, href, Number(passage[1]), passageText);
+      await checkPassage(page, href, passage, passageText);
+    }
+
+    for (const [label, slug, title] of [['Design Yelp', 'yelp', 'Yelp'], ['LeetCode', 'leetcode', 'LeetCode']]) {
+      await openArticle('numbers-to-know');
+      const url = articleUrl(slug + '?view=full');
+      const link = await articleLink(label, url);
+      await link.click();
+      await page.waitForURL(url);
+      await page.getByRole('navigation', { name: title + ' reading mode' }).waitFor();
     }
 
     await openArticle('postgresql');

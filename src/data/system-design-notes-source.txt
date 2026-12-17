@@ -3123,38 +3123,42 @@ Summary
 - Separate application data traffic from coordination. Identify exactly which metadata operation needs quorum agreement.
 
 @@ numbers-to-know
-Peak demand
-- Divide daily actions by 86,400 for average requests per second. Check the busiest interval separately.
-- A hundred million deliveries per day average about 1,160 per second. If 10% go out in one minute, the system needs about 167,000 per second during that minute.
+Key metrics
+- What performance and capacity can I expect? Estimate how much a component can store, how much work it can finish per second, and how long one request takes.
+- State the unit and what it applies to. A transaction can write several records. A broker is one member of a queue cluster. An open connection may be idle.
+- Use the article’s figures as starting points for a particular configuration. Test with realistic item sizes, request patterns, indexes and durability settings.
 
 Scale triggers
-- A metric tells you what to measure. A scale trigger tells you when to investigate whether the component can still meet its targets.
-- A falling hit rate in Redis can reflect memory pressure, short expiration times or low reuse. Check which keys leave the cache and whether users request them again.
-- Set the threshold from the load the database can safely handle. A generic 80% hit rate can be too low.
+- What warning signs tell me it is time to check capacity? Watch for sustained changes in latency, resource use or backlog that threaten a service target.
+- Interpret the signal before acting. A falling cache hit rate with frequent evictions suggests memory pressure. A stream of unique requests can produce the same hit rate even with plenty of memory.
+- Compare peak demand with the capacity measured under load. For example, 100 million deliveries in a day average about 1,160 per second, but delivering 10% of them in one minute takes about 167,000 per second during that minute.
 
-Hardware and storage
-- Multiply requests per second by bytes per response. Divide bits by eight to compare link capacity with bytes per second.
-- At 100,000 responses per second, 40 kB each requires 32 Gbit/s. A 25 Gbit/s link falls short.
-- Small disk operations can exhaust IOPS. Large transfers can exhaust bandwidth first. Measure physical I/O per query.
+Hardware and distance
+- The example general-purpose machine has 128 vCPUs and 512 GiB of RAM. Specialized machines can hold several terabytes of memory or tens of terabytes of local SSD storage.
+- A 25 Gbit/s interface carries at most 3.125 GB/s before overhead. For example, 100,000 responses per second at 40 kB each would require 4 GB/s, already beyond that interface.
+- Budget roughly a millisecond or less for a nearby round trip, 1–2 ms between zones in the same region, and 50–150 ms for some cross-region paths. Sequential calls add their delays.
 
-Latency and distance
-- Three sequential 80 ms round trips exceed a 200 ms deadline. Run independent calls in parallel or move dependent work closer together.
-- A p99 of 150 ms means 99% of requests finished within 150 ms. At 10,000 requests per second, 1% is 100 requests every second.
+Caching
+- For small, simple requests on a tuned cache, think roughly 1 ms and 100,000–200,000 operations per second per node. Larger memory configurations can hold around 1 TB.
+- Investigate sustained latency above the target, memory use around 80%, or repeated eviction and reloading of popular keys. Check hot keys and network usage as well as memory.
+- A hit rate below 80% is an example warning. Work out how many misses the database can actually absorb to decide what hit rate your service needs.
 
-Database capacity
-- Test indexed reads and writes with realistic keys, indexes and replication. If every request locks one row for 1 ms, that row allows about 1,000 serial updates per second.
-- A read replica can absorb reads. Sharding spreads writes only if the partition key distributes the busy rows.
-- Restoring 6 TB at 500 MB/s takes at least 3 hours 20 minutes. A 30-minute recovery goal may require a ready standby.
+Databases
+- The article’s single-node examples reach around 50,000 read transactions or 10,000–20,000 simple write transactions per second. An indexed read might take 1–5 ms from memory or 5–30 ms from disk. Test the real read/write mix at peak load.
+- If reads miss their latency goal, inspect the query plan first. Consider caching expensive repeated work or serving lag-tolerant reads from a replica. A busy write can instead be limited by one row lock or by updates to several indexes.
+- A single managed database can hold tens of TiB. As data approaches 50 TiB, writes stay near 10,000 per second, or recovery takes too long, check which constraint binds. A standby helps with failover. Sharding can spread writes when the partition key distributes the traffic.
 
 Application servers
-- Eight cores at 70% utilization provide 5,600 CPU-ms per second. At 2 CPU-ms per request, budget 2,800 requests per second.
-- Under steady load, multiply arrival rate by average response time in seconds to estimate requests in flight. Count open sockets separately.
+- An optimized server can support around 100,000 concurrent connections. Estimate open-connection memory separately from request CPU time. A mostly idle socket and an active request consume different resources.
+- Sustained CPU near 70–80%, memory around 80%, a saturated network link or response times above the target warrant investigation. Allow for the time new instances take to start.
+- For example, eight cores at 70% utilization supply 5,600 CPU-ms each second. If a request uses 2 CPU-ms, the CPU budget supports roughly 2,800 requests per second.
 
-Kafka and queue lag
-- Estimate the bytes per second as well as the event count. A million 1 kB messages per second contribute 1 GB/s before replication.
-- Check the busiest partition. If one merchant accounts for most events, adding partitions cannot split that merchant while the key stays the same.
-- Track the age of the oldest queued message against its delivery deadline.
+Message queues
+- A tuned Kafka broker can approach one million small messages per second and a few milliseconds of regional latency. With large disks, a broker can keep tens of TB. Message size, replication and retention determine how far that capacity goes.
+- Check capacity as a broker approaches 800,000 messages per second, partition counts grow toward 200,000 across the cluster, or consumer lag keeps increasing. Measure the busiest partition and the oldest waiting message.
+- For example, a broker accepting one million 1 kB events per second receives 1 GB/s of payload before replication. Even a fast broker cannot make a slow consumer process those events on time.
 
-Cost and deadlines
-- Saving 1 kB on each of 100 million daily responses saves 3 TB of transfer over 30 days. Apply the relevant price per GB.
-- Before adding workers, check the provider's account limit. A queue can hold extra work while the service catches up.
+Interview decisions and cost
+- Estimate data size before splitting ownership across database shards. Include indexes, replicas, growth and the time needed to recover.
+- Measure a simple indexed read before adding a cache. For writes, check transaction complexity, contention and write amplification before introducing a queue. A queue can still help when bursts or downstream failures require buffering.
+- Compare the resources each design needs and what the extra infrastructure buys. For an interview, an order-of-magnitude estimate of machines, memory, storage and transfer is usually more useful than an exact price quote.

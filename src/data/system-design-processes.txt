@@ -1634,25 +1634,24 @@ When to Use >> Route a connection to the responsible chat server | 10
 - The client establishes the persistent connection to that chat server. Application messages then use the selected connection.
 
 @@ numbers-to-know
-Scale triggers >> Find the minimum cache hit rate
-- Start with 80,000 lookups per second and one database read per cache miss.
-- At 95% hits, 4,000 reads reach the database each second. At 80%, that rises to 16,000.
-- If the database can handle 8,000 reads per second, at most 10% of lookups can miss.
-- Keep the hit rate above 90% to leave room for spikes. Check evictions and expiration times when it starts falling.
+Scale triggers >> Work out the cache hit rate a database needs
+- Suppose the cache receives 80,000 lookups per second and each miss causes one database read.
+- At 95% hits, the database sees 4,000 reads per second. At 80% hits, it receives 16,000.
+- If the database budget is 8,000 reads per second, at most one lookup in ten may miss. A 90% hit rate uses the entire budget.
+- Set a higher operating target for headroom. When the rate falls, inspect evictions, expiration times and key reuse.
 
-Hardware and storage >> Size a month of event data
-- Multiply 100 million daily events by 500 bytes to get 50 GB per day.
-- Keep 30 days of data for 1.5 TB of raw storage.
-- Store three copies for 4.5 TB. Add space for indexes, backups and metadata.
+Databases >> Check whether a business directory fits
+- Suppose a directory contains ten million businesses and each business record takes 1 kB. The records alone occupy about 10 GB.
+- If reviews and other data bring the total to ten times that figure, budget around 100 GB before indexes and copies.
+- Compare the estimate with one database’s storage, peak query performance and restore time. Add a replica or distribute writes only when the workload or availability target calls for it.
 
-Kafka and queue lag >> Calculate the time to catch up
-- During a burst, 15,000 events arrive each second and workers process 10,000.
-- The queue grows by 5,000 per second for 60 seconds, leaving 300,000 events.
-- When arrivals drop to 8,000 per second, workers can clear 2,000 queued events each second.
-- Divide 300,000 by 2,000. The backlog takes another 150 seconds to clear.
+Application servers >> Size a fleet for a peak
+- Suppose a server has eight cores, its CPU target is 70%, and each request uses 2 CPU-ms. Budget about 2,800 requests per second per server.
+- Divide an illustrative peak of 10,000 requests per second by 2,800 and round up to four serving machines.
+- If losing one machine must leave that peak within the CPU target, provision five. Check memory, connections and bandwidth on the four survivors.
 
-Cost and deadlines >> Check a one-minute notification deadline
-- Ten million notifications in 60 seconds require about 167,000 sends per second.
-- At 2,000 sends per second each, 50 workers already reach a provider limit of 100,000 per second.
-- Only six million sends fit in one minute. The provider needs at least 100 seconds for all ten million.
-- Ask for a higher limit, split the traffic across providers or extend the deadline.
+Message queues >> Estimate the time to clear a burst
+- Suppose 15,000 events arrive each second for one minute while consumers process 10,000 per second.
+- The difference is 5,000 events per second. After 60 seconds, 300,000 events are waiting.
+- When arrivals fall to 8,000 per second, consumers can clear 2,000 queued events per second. The backlog takes another 150 seconds to drain.
+- Compare that time with the delivery deadline and check whether a single busy partition makes it longer.

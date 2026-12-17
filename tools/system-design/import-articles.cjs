@@ -9,7 +9,10 @@ const root = path.resolve(__dirname, '../..');
 const manifest = JSON.parse(fs.readFileSync(path.join(source, 'verification.json'), 'utf8'));
 const output = path.join(root, 'public/system-design/hello-interview');
 const revisionOf = contents => crypto.createHash('sha256').update(contents).digest('hex').slice(0, 12);
-const articles = manifest.pages.map((page, index) => {
+const pages = manifest.pages.filter(page => page.name !== 'Numbers to Know');
+const numbers = manifest.pages.filter(page => page.name === 'Numbers to Know');
+if (pages.length !== 49 || numbers.length > 1) throw Error('Expected 49 base articles and at most one Numbers to Know export.');
+const articles = [...pages, ...numbers].map((page, index) => {
   const check = page.audit;
   if (!check.textMatchesSource || check.missingImages.length || check.excludedSectionsRemaining.length || check.closedAccordions) {
     throw new Error(`Source verification failed: ${page.name}`);
@@ -17,27 +20,29 @@ const articles = manifest.pages.map((page, index) => {
   return {
     slug: page.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     title: page.name,
-    category: index < 32 ? 'Question breakdowns' : index < 39 ? 'Patterns' : 'Key technologies',
+    category: page.name === 'Numbers to Know' ? 'Core concepts' : index < 32 ? 'Question breakdowns' : index < 39 ? 'Patterns' : 'Key technologies',
     filename: page.filename,
     sourceUrl: page.url,
     imageCount: check.imageCount,
   };
 });
-if (articles.length !== 49 || new Set(articles.map(a => a.slug)).size !== 49) throw new Error('Expected 49 unique articles.');
+if (new Set(articles.map(a => a.slug)).size !== articles.length) throw Error('Duplicate article slug.');
 
 const sources = articles.map(article => ({
   article, sourceHtml: fs.readFileSync(path.join(source, article.filename), 'utf8'),
 }));
-// This locally authored study guide is maintained independently of the 49 verified exports.
-const numbersGuide = {
-  slug: 'numbers-to-know',
-  title: 'Numbers to Know',
-  category: 'Core concepts',
-  filename: '50-numbers-to-know.html',
-  sourceUrl: 'https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know',
-  imageCount: 0,
-};
-sources.unshift({ article: numbersGuide, sourceHtml: fs.readFileSync(path.join(output, numbersGuide.filename), 'utf8') });
+// The original 49-page export predates the separate Core concepts export.
+const registry = path.join(root, 'src/data/system-design-articles.ts');
+if (!numbers.length) {
+  const data = fs.readFileSync(registry, 'utf8');
+  const current = JSON.parse(data.slice(data.indexOf('=') + 1, data.lastIndexOf('as const')));
+  const { revision, ...article } = current.find(item => item.slug === 'numbers-to-know');
+  const sourceHtml = fs.readFileSync(path.join(output, article.filename), 'utf8');
+  if (revisionOf(sourceHtml) !== revision) throw Error('Unexpected change to the Numbers to Know export.');
+  sources.unshift({ article, sourceHtml });
+} else {
+  sources.unshift(sources.pop());
+}
 const targets = indexArticleTargets(sources);
 const documents = sources.map(({ article, sourceHtml }) => {
   const html = localizeArticleLinks(sourceHtml, article, targets);
@@ -48,7 +53,7 @@ const documents = sources.map(({ article, sourceHtml }) => {
 
 fs.mkdirSync(output, { recursive: true });
 for (const { article, html } of documents) fs.writeFileSync(path.join(output, article.filename), html);
-fs.writeFileSync(path.join(root, 'src/data/system-design-articles.ts'), 'export const systemDesignArticles = ' + JSON.stringify(documents.map(doc => doc.article), null, 2) + ' as const;\n');
+fs.writeFileSync(registry, 'export const systemDesignArticles = ' + JSON.stringify(documents.map(doc => doc.article), null, 2) + ' as const;\n');
 fs.copyFileSync(path.join(root, 'src/data/bitly-condensed.txt'), path.join(root, 'public/system-design/bitly-condensed.txt'));
 require('./extract-bitly-diagrams.cjs').extractBitlyDiagrams();
-console.log(`Imported ${articles.length} articles plus the local study guide with ${articles.reduce((n, a) => n + a.imageCount, 0)} embedded images.`);
+console.log(`Imported ${documents.length} articles with ${documents.reduce((n, d) => n + d.article.imageCount, 0)} embedded images.`);

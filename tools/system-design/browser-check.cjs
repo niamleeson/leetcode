@@ -8,6 +8,23 @@ const root = path.resolve(__dirname, '../..');
 const data = fs.readFileSync(path.join(root,'src/data/system-design-articles.ts'),'utf8');
 const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as const')).trim());
 
+async function checkNumbersArticle(body) {
+  const headings = await body.locator('h2,h3').allTextContents();
+  assert.deepEqual(headings.map(text => text.trim()), [
+    'Modern Hardware Limits', 'Applying These Numbers in System Design Interviews',
+    'Caching', 'Databases', 'Application Servers', 'Message Queues',
+    'Cheat Sheet', 'Common Mistakes In Interviews', 'Premature sharding',
+    'Overestimating latency', 'Over-engineering given a high write throughput',
+    'What about costs?', 'Conclusion',
+  ]);
+  const sheet = body.getByRole('table');
+  assert.deepEqual(await sheet.getByRole('columnheader').allInnerTexts(), ['Component', 'Key Metrics', 'Scale Triggers']);
+  const rows = sheet.locator('tbody tr');
+  assert.equal(await rows.count(), 4);
+  assert.deepEqual(await rows.locator('td:first-child').allInnerTexts(), ['Caching', 'Databases', 'App Servers', 'Message Queues']);
+  assert.deepEqual(await rows.evaluateAll(elements => elements.map(row => row.cells.length)), [3, 3, 3, 3]);
+}
+
 (async () => {
   assert.equal(articles.length,50);
   const numbers = articles.find(article => article.slug === 'numbers-to-know');
@@ -68,21 +85,20 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     await page.getByRole('link', { name: 'Numbers to Know Full article', exact: true }).click();
     await page.waitForURL(new URL('#/system-design/numbers-to-know', base).href);
     const numbersFrame = await ready();
-    await numbersFrame.getByRole('table').first().waitFor();
+    await checkNumbersArticle(numbersFrame.locator('#markdown'));
+    assert.doesNotMatch(await numbersFrame.locator('body').innerText(), /test your knowledge|knowledge (?:check|quiz)/i);
     const numbersModes = page.getByRole('navigation', { name: 'Numbers to Know reading mode' });
     assert.equal(await numbersModes.getByRole('link', { name: 'Full article' }).getAttribute('aria-current'), 'page');
     await numbersModes.getByRole('link', { name: 'Condensed notes' }).click();
     await page.locator('[aria-label="Numbers to Know condensed notes"]').waitFor();
     assert.equal(new URL(page.url()).hash, '#/system-design/numbers-to-know?view=condensed');
 
-    // Standalone saved HTML must also deliver the reference tables without app scripts.
+    // The export must also display the complete article without app scripts.
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     try {
       await staticPage.goto(new URL('system-design/hello-interview/' + numbers.filename, base).href);
-      const body = staticPage.locator('#markdown');
-      await body.getByRole('table').first().waitFor();
-      assert.ok(await body.locator('table td').count() > 0);
-      assert.match(await body.innerText(), /cache hit rate/i);
+      await checkNumbersArticle(staticPage.locator('#markdown'));
+      assert.doesNotMatch(await staticPage.locator('body').innerText(), /test your knowledge|knowledge (?:check|quiz)/i);
     } finally { await staticPage.close(); }
 
     // Follow each study mode's own first source link back to its focused passage.
@@ -105,6 +121,7 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
         sourceLink = first.getByRole('link', { name: 'Read source passage', exact: true });
       }
       const passage = card.passages?.[0] ?? card.passage;
+      if (mode === 'Flashcards') assert.equal(passage, 4, 'The first flashcard cites the modern server paragraph');
       const route = '#/system-design/numbers-to-know?view=full&passage=' + passage;
       assert.equal(await sourceLink.getAttribute('href'), route);
       await sourceLink.click();
@@ -112,6 +129,7 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
       const reader = await ready();
       const target = reader.locator('[data-study-passage="' + passage + '"]');
       assert.ok(await target.evaluate(el => el.ownerDocument.activeElement === el && el.textContent.trim().length > 0));
+      if (mode === 'Flashcards') assert.match(await target.innerText(), /Modern servers pack serious computing power/i);
     }
     await go('/system-design');
     await page.getByRole('searchbox').fill('Redis');

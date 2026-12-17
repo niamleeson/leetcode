@@ -10,11 +10,12 @@ const sectionAliases = new Map([
   ['fb-live-comments#2-viewers-can-see-all-comments-in-near-real-time-as-they-are-posted', '1-how-can-we-ensure-comments-are-broadcasted-to-viewers-in-real-time'],
 ]);
 
-// These articles link to the same top-level guide in different contexts.
+// Match each reference to the relevant section or list item in Numbers to Know.
 const numbersSections = new Map([
   ['scaling-reads', 'database-reads'],
-  ['scaling-writes', 'hardware-and-network'],
-  ['payment-system', 'message-queues'],
+  ['scaling-writes', 'modern-hardware-limits'],
+  ['payment-system', 'broker-throughput'],
+  ['youtube-top-k', 'database-writes'],
 ]);
 
 function sourcePath(address) {
@@ -53,13 +54,16 @@ function indexArticleTargets(documents) {
 function articleRoute(address, target, fromSlug) {
   if (address.search) return;
   const { route } = target;
-  if (!address.hash) {
-    const section = target.article.slug === 'numbers-to-know' && numbersSections.get(fromSlug);
-    if (!section) return route;
-    const passage = target.passages.get(section);
-    if (passage === undefined) throw Error('Missing study guide section: ' + section);
-    return `${route}&passage=${passage}`;
+  if (target.article.slug === 'numbers-to-know' &&
+      (!address.hash || (fromSlug === 'youtube-top-k' && address.hash === '#databases'))) {
+    const section = numbersSections.get(fromSlug);
+    if (section) {
+      const passage = target.passages.get(section);
+      if (passage === undefined) throw Error('Missing Numbers to Know section: ' + section);
+      return `${route}&passage=${passage}`;
+    }
   }
+  if (!address.hash) return route;
   let section;
   try {
     section = decodeURIComponent(address.hash.slice(1));

@@ -5,7 +5,8 @@ export const systemDesignArticles = [
     "category": "Core concepts",
     "filename": "50-numbers-to-know.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know",
-    "revision": "a407aa1f2ebc",
+    "sourceRevision": "e289fa6872c5",
+    "revision": "02879d2ce4df",
     "imageCount": 0
   },
   {
@@ -215,7 +216,7 @@ export const systemDesignArticles = [
     "filename": "21-youtube-top-k.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k",
     "sourceRevision": "1db71fb3b991",
-    "revision": "d1ea6f3e3b3a",
+    "revision": "a54f9a04eacd",
     "imageCount": 18
   },
   {
@@ -284,7 +285,7 @@ export const systemDesignArticles = [
     "filename": "28-payment-system.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/payment-system",
     "sourceRevision": "18c425742df4",
-    "revision": "1b8c9f681601",
+    "revision": "cfb27d633ae4",
     "imageCount": 12
   },
   {
@@ -364,7 +365,7 @@ export const systemDesignArticles = [
     "filename": "36-scaling-reads.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/patterns/scaling-reads",
     "sourceRevision": "cdbd34844afd",
-    "revision": "ee1aa75aea63",
+    "revision": "37437d29a30e",
     "imageCount": 8
   },
   {
@@ -374,7 +375,7 @@ export const systemDesignArticles = [
     "filename": "37-scaling-writes.html",
     "sourceUrl": "https://www.hellointerview.com/learn/system-design/patterns/scaling-writes",
     "sourceRevision": "b60784736218",
-    "revision": "db1f59a880c4",
+    "revision": "f396c58f8375",
     "imageCount": 11
   },
   {

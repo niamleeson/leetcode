@@ -37,7 +37,7 @@ Open http://localhost:5173
 | `/neetcode` | NeetCode 250 |
 | `/problems` | All problems (searchable and filterable) |
 | `/search` | Legacy link redirects to All Problems |
-| `/system-design` | 49 Hello Interview articles and the Numbers to Know study guide, grouped and searchable |
+| `/system-design` | 50 Hello Interview articles, grouped and searchable |
 | `/system-design/:slug` | Full article by default. Use `?view=condensed` for notes with diagrams. |
 | `/system-design?view=practice` | Existing 30-problem system design reference |
 | `/hackerrank-react` | React interview questions and references |
@@ -69,13 +69,13 @@ Reviewed note text is in `src/data/system-design-notes-source.txt`; Bitly retain
 its existing `src/data/bitly-condensed.txt` source.
 Process sequences are maintained in `src/data/system-design-processes.txt` and appear
 under the relevant section before its diagrams, including in downloaded notes.
-The 49 condensed exports use ASD-STE100-style short sentences and consistent
+The first 49 condensed exports use ASD-STE100-style short sentences and consistent
 technical terms. This is a readability adaptation, not a claim of certified
 dictionary compliance. Source-specific processes distinguish initial designs from
 later alternatives. Explicit diagram bindings keep each illustrated process beside
 its matching image; other figures retain their explanatory sections.
 `tools/system-design/notes-review.json` records source revisions, content corrections,
-and the reviewed process-to-diagram bindings for all 49 pages.
+and the reviewed process-to-diagram bindings for the first 49 pages.
 The shared component color key is in `src/data/system-design-concepts.ts`:
 blue for data/storage, purple for traffic/routing, green for servers/services,
 amber for coordination, and gray for clients. Only main architecture components
@@ -86,8 +86,9 @@ workflow coordinators use coordination. Workers and processing engines use green
 New component names must use an existing category.
 Ambiguous aliases are limited to the pages where they name a main component.
 For example, Bitly's counter is colored; ordinary counter fields elsewhere stay plain.
-The original Numbers to Know guide lives in `public/system-design/hello-interview/50-numbers-to-know.html`.
-The importer keeps this guide alongside the verified exports and maps related links to its sections.
+The Numbers to Know export is in `public/system-design/hello-interview/50-numbers-to-know.html`.
+The importer accepts a verified 50th entry, or retains this export when refreshing the earlier 49.
+Contextual links into the article use the hardware section and the database and broker throughput items.
 To refresh the verified exports, run
 `node tools/system-design/import-articles.cjs <export-directory>`, then
 `python tools/system-design/condense-articles.py` (requires Beautiful Soup 4), and rebuild.
