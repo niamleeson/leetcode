@@ -6,9 +6,12 @@ import { useReadingPosition } from '../hooks/useReadingPosition';
 import ArticleCodeCopies from './ArticleCodeCopies';
 
 const SystemDesignStudy = lazy(() => import('./SystemDesignStudy'));
-const viewLabels = { condensed: 'Condensed notes', full: 'Full article', flashcards: 'Flashcards', swipe: 'Swipe review' } as const;
+const viewLabels = { full: 'Full article', condensed: 'Condensed notes', flashcards: 'Flashcards', swipe: 'Swipe review' } as const;
 type View = keyof typeof viewLabels;
-const articlePath = (slug: string, view: View) => `/system-design/${slug}${view === 'condensed' ? '' : '?view=' + view}`;
+const views = Object.keys(viewLabels) as View[];
+const defaultView = 'full';
+const readView = (value: string | null): View => views.find(view => view === value) ?? defaultView;
+const articlePath = (slug: string, view: View) => `/system-design/${slug}${view === defaultView ? '' : '?view=' + view}`;
 const categories = ['Question breakdowns', 'Patterns', 'Key technologies'] as const;
 type Article = typeof systemDesignArticles[number];
 const articleUrl = (article: Article) => `${import.meta.env.BASE_URL}system-design/hello-interview/${article.filename}?v=${article.revision}`;
@@ -227,7 +230,6 @@ function ArticleReader({ article, view, passage }: { article: Article; view: Vie
   const index = systemDesignArticles.findIndex(item => item.slug === article.slug);
   const previous = systemDesignArticles[index - 1];
   const next = systemDesignArticles[index + 1];
-  const adjacentView = studying ? view : 'condensed';
 
   useLayoutEffect(() => {
     if (!studying) return;
@@ -241,7 +243,7 @@ function ArticleReader({ article, view, passage }: { article: Article; view: Vie
   return (
     <section ref={sectionRef} data-reading-ready={ready} className={`min-w-0 space-y-5 ${studying ? 'min-h-[100svh] scroll-mt-2 md:min-h-0' : ''}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link to={studying ? `/system-design?open=${view}` : '/system-design'} className={textLink}>← All articles</Link>
+        <Link to={view === defaultView ? '/system-design' : `/system-design?open=${view}`} className={textLink}>← All articles</Link>
         {view === 'full' && <span className="text-xs text-gray-500 light:text-gray-600">{article.category}</span>}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -249,7 +251,7 @@ function ArticleReader({ article, view, passage }: { article: Article; view: Vie
         {view === 'full' && <a className={textLink} href={article.sourceUrl} target="_blank" rel="noreferrer">Original article</a>}
       </div>
       <nav data-reading-mode-nav aria-label={`${article.title} reading mode`} className="sticky top-0 z-20 flex flex-wrap gap-x-4 gap-y-1 border-b border-gray-800 bg-gray-950 py-2 light:border-gray-200 light:bg-white">
-        {(Object.keys(viewLabels) as View[]).map(mode => (
+        {views.map(mode => (
           <Link key={mode} to={articlePath(article.slug, mode)} onClick={rememberPosition} aria-current={view === mode ? 'page' : undefined} className={`${textLink} py-1 ${view === mode ? 'font-semibold underline underline-offset-4' : ''}`}>{viewLabels[mode]}</Link>
         ))}
       </nav>
@@ -261,8 +263,8 @@ function ArticleReader({ article, view, passage }: { article: Article; view: Vie
         ? <ArticleFrame article={article} passage={passage} onReady={onReady} />
         : <CondensedSystemDesignArticle slug={article.slug} title={article.title} onReady={onReady} />}
       <nav aria-label="Adjacent articles" className="flex flex-wrap justify-between gap-4 border-t border-gray-800 pt-5 light:border-gray-200">
-        {previous ? <Link className={textLink} to={articlePath(previous.slug, adjacentView)}>← {previous.title}</Link> : <span />}
-        {next && <Link className={textLink} to={articlePath(next.slug, adjacentView)}>{next.title} →</Link>}
+        {previous ? <Link className={textLink} to={articlePath(previous.slug, view)}>← {previous.title}</Link> : <span />}
+        {next && <Link className={textLink} to={articlePath(next.slug, view)}>{next.title} →</Link>}
       </nav>
     </section>
   );
@@ -274,12 +276,10 @@ export default function SystemDesignLibrary() {
   const query = params.get('q') || '';
   const category = params.get('category') || 'All';
   const article = systemDesignArticles.find(item => item.slug === slug);
-  const viewParam = params.get('view');
-  const view: View = viewParam === 'full' || viewParam === 'flashcards' || viewParam === 'swipe' ? viewParam : 'condensed';
+  const view = readView(params.get('view'));
   const rawPassage = params.get('passage');
   const passage = view === 'full' && rawPassage !== null && /^\d+$/.test(rawPassage) ? Number(rawPassage) : null;
-  const openParam = params.get('open');
-  const openAs = openParam === 'flashcards' || openParam === 'swipe' ? openParam : 'condensed';
+  const openAs = readView(params.get('open'));
 
   const updateFilter = (key: string, value: string) => {
     const next = new URLSearchParams(params);
@@ -306,8 +306,8 @@ export default function SystemDesignLibrary() {
         </div>
         <div role="group" aria-label="Open articles as" className="flex flex-wrap items-center gap-1 text-sm">
           <span className="mr-2 text-gray-400 light:text-gray-600">Open as</span>
-          {(['condensed', 'flashcards', 'swipe'] as const).map(mode => (
-            <button key={mode} type="button" aria-pressed={openAs === mode} onClick={() => updateFilter('open', mode === 'condensed' ? '' : mode)}
+          {views.map(mode => (
+            <button key={mode} type="button" aria-pressed={openAs === mode} onClick={() => updateFilter('open', mode === defaultView ? '' : mode)}
               className={`rounded-md px-3 py-2 ${openAs === mode ? 'bg-blue-950 text-blue-200 light:bg-blue-100 light:text-blue-800' : 'text-gray-300 hover:bg-gray-800 light:text-gray-700 light:hover:bg-gray-100'}`}>
               {mode === 'condensed' ? 'Notes' : viewLabels[mode]}
             </button>

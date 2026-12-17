@@ -38,7 +38,7 @@ Open http://localhost:5173
 | `/problems` | All problems (searchable and filterable) |
 | `/search` | Legacy link redirects to All Problems |
 | `/system-design` | 49 Hello Interview articles, grouped and searchable |
-| `/system-design/:slug` | Condensed notes with diagrams; switch to the full saved article |
+| `/system-design/:slug` | Full article by default. Use `?view=condensed` for notes with diagrams. |
 | `/system-design?view=practice` | Existing 30-problem system design reference |
 | `/hackerrank-react` | React interview questions and references |
 | `/hackerrank-react/:slug` | React solution, explanation, and checks |

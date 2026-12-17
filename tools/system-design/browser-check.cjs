@@ -63,7 +63,22 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     await page.getByRole('status').filter({hasText:'7 articles'}).waitFor();
     assert.equal(await page.getByRole('status').textContent(),'7 articles');
     await page.getByRole('combobox').selectOption('All');
+    const modes = page.getByRole('group', { name: 'Open articles as' }).getByRole('button');
+    assert.deepEqual(await modes.allTextContents(), ['Full article', 'Notes', 'Flashcards', 'Swipe review']);
+    assert.equal(await modes.first().getAttribute('aria-pressed'), 'true');
+    await page.getByRole('link', { name: 'Bitly Full article', exact: true }).click();
+    await ready();
+    assert.equal(new URL(page.url()).hash, '#/system-design/bitly');
+    const readerModes = page.getByRole('navigation', { name: 'Bitly reading mode' }).getByRole('link');
+    assert.deepEqual(await readerModes.allTextContents(), ['Full article', 'Condensed notes', 'Flashcards', 'Swipe review']);
+    assert.equal(await readerModes.first().getAttribute('aria-current'), 'page');
+    const next = page.getByRole('navigation', { name: 'Adjacent articles' }).getByRole('link').last();
+    assert.equal(await next.getAttribute('href'), '#/system-design/dropbox');
+    await page.getByRole('link', { name: '← All articles' }).click();
+    await page.getByRole('button', { name: 'Notes', exact: true }).click();
     await page.getByRole('link',{name:'Bitly Notes',exact:true}).click();
+    await page.waitForURL(base + '#/system-design/bitly?view=condensed');
+    assert.equal(await next.getAttribute('href'), '#/system-design/dropbox?view=condensed');
     const notes=page.locator('[aria-label="Bitly condensed notes"]');
     await notes.waitFor();
     const sourceNotes=fs.readFileSync(path.join(root,'src/data/bitly-condensed.txt'),'utf8');
@@ -159,7 +174,7 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     await page.goto(new URL('system-design/hello-interview/02-dropbox.html', base).href);
     await assertPatternHref(page, 'handling-large-blobs');
     for(const article of articles) {
-      await go(`/system-design/${article.slug}?view=full`);
+      await go(`/system-design/${article.slug}`);
       frame=await ready();
       await page.waitForFunction(()=>[...document.querySelector('iframe').contentDocument.querySelectorAll('#markdown img')].every(i=>i.complete));
       const check=await page.locator('iframe').evaluate(f=>{
@@ -196,7 +211,7 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     }
     let noteImages=0;
     for(const article of articles) {
-      await go(`/system-design/${article.slug}`);
+      await go(`/system-design/${article.slug}?view=condensed`);
       const note=page.locator(`[aria-label="${article.title} condensed notes"]`);
       await note.waitFor();
       const expected=JSON.parse(fs.readFileSync(path.join(root,'src/data/system-design-notes',article.slug+'.json'),'utf8'));
@@ -250,7 +265,7 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     }
     assert.equal(noteImages,497);
     await page.setViewportSize({width:390,height:844});
-    await go('/system-design/bitly');
+    await go('/system-design/bitly?view=condensed');
     await page.locator('[aria-label="Bitly condensed notes"]').waitFor();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     for(const img of await page.locator('[aria-label="Bitly condensed notes"] img').all()) {
@@ -268,6 +283,6 @@ const articles = JSON.parse(data.slice(data.indexOf('=')+1,data.lastIndexOf('as 
     await ready();
     assert.ok(await page.locator('iframe').evaluate(f=>f.contentDocument.documentElement.scrollWidth<=f.clientWidth+1));
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({passed:true,articles:articles.length,images:articles.reduce((n,a)=>n+a.imageCount,0),checks:['filters','plain hyphen notes','full article','internal article links','legacy reference','unknown route','load failure and retry','49 full readers','49 condensed readers','ordered process flows and text downloads','497 note diagrams','component roles and scoped aliases','light and dark color keys','mobile overflow']}));
+    console.log(JSON.stringify({passed:true,articles:articles.length,images:articles.reduce((n,a)=>n+a.imageCount,0),checks:['full article first and selected by default','filters','plain hyphen notes','full article','internal article links','legacy reference','unknown route','load failure and retry','49 full readers','49 condensed readers','ordered process flows and text downloads','497 note diagrams','component roles and scoped aliases','light and dark color keys','mobile overflow']}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

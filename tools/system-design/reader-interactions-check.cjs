@@ -119,7 +119,8 @@ async function checkArticleLinks(browser) {
         assert.ok(layout.innerWidth <= layout.width + 1);
       };
       await page.goto(base + '#/system-design/bitly');
-      await ready('condensed');
+      await ready('full');
+      await switchTo('condensed');
       await scroll(1800);
       await switchTo('full');
       await position(0);
@@ -152,7 +153,7 @@ async function checkArticleLinks(browser) {
       await position(3400);
 
       // Leaving the article must not overwrite its saved positions with another page's.
-      await page.evaluate(() => { location.hash = '/system-design/redis'; });
+      await page.evaluate(() => { location.hash = '/system-design/redis?view=condensed'; });
       await page.locator('[aria-label="Redis condensed notes"]').waitFor();
       await page.waitForSelector('[data-reading-ready="true"]');
       await position(0);
