@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { dailyQuestions, formatDailyDate, loadDailyQuestion } from '../data/daily-questions';
+import { findPreparation, preparationUrl } from '../data/daily-questions/preparation';
 import type { DailyQuestionDocument } from '../data/daily-questions/types';
 import CatalogProblemContent from './CatalogProblemContent';
 import StudySolution from './StudySolution';
@@ -34,6 +35,10 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
       <Link to="/daily" className={textLink}>← Daily Questions</Link>
       <time dateTime={date} className="text-sm text-gray-400 light:text-gray-600">{formatDailyDate(date)}</time>
     </div>
+
+    {findPreparation(date) && <Link to={preparationUrl(date)} className="inline-flex min-h-11 items-center rounded-md border border-blue-800 px-4 py-2 text-sm font-medium text-blue-300 hover:bg-blue-950 focus-visible:outline-blue-400 light:border-blue-300 light:text-blue-700 light:hover:bg-blue-50">
+      Practice for this question
+    </Link>}
 
     <CatalogProblemContent id={id} descriptionOnly />
 

@@ -1,11 +1,13 @@
 import { lazy, Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { dailyQuestions, formatDailyDate } from '../data/daily-questions';
+import { findPreparation } from '../data/daily-questions/preparation';
 import { knapsackProblems } from '../data/knapsack';
 import { uniqueProblems } from '../data/problems';
 
 const problemsById = new Map(uniqueProblems.map(problem => [problem.id, problem]));
 const KnapsackProblemContent = lazy(() => import('./KnapsackProblemContent'));
+const DailyPreparationLesson = lazy(() => import('./DailyPreparationLesson'));
 
 const difficultyColors = {
   Easy: 'text-emerald-400 light:text-emerald-700 bg-emerald-400/10 border-emerald-400/20',
@@ -15,6 +17,18 @@ const difficultyColors = {
 
 export default function DailyQuestions() {
   const [searchParams] = useSearchParams();
+  const prepare = searchParams.get('prepare');
+  if (prepare !== null) {
+    const entry = dailyQuestions.find(question => question.date === prepare);
+    const load = findPreparation(prepare);
+    if (!entry || !load) return <div className="space-y-4">
+      <h1 className="text-2xl font-bold">Practice lesson unavailable</h1>
+      <Link to="/daily" className="text-blue-400 hover:underline light:text-blue-700">Daily Questions</Link>
+    </div>;
+    return <Suspense fallback={<p role="status">Loading practice lesson…</p>}>
+      <DailyPreparationLesson key={prepare} entry={entry} load={load} />
+    </Suspense>;
+  }
   const practice = searchParams.get('practice');
   if (practice) return <Suspense fallback={<p role="status" className="text-sm text-gray-400 light:text-gray-600">Loading knapsack problem…</p>}>
     <KnapsackProblemContent key={practice} slug={practice} />

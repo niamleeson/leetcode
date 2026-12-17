@@ -29,3 +29,21 @@ export interface DailyQuestionDocument {
   };
   solutions: DailySavedSolution[];
 }
+
+export interface PreparationStep {
+  title: string;
+  concept: string;
+  prompt: string;
+  answer: number | number[] | string;
+  hint: string;
+  explanation: string;
+}
+
+export interface DailyPreparation {
+  id: number;
+  date: string;
+  title: string;
+  goal: string;
+  steps: PreparationStep[];
+  takeaway: string[];
+}

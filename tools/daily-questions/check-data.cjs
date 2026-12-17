@@ -1,9 +1,11 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const ts = require('typescript');
 
 const root = path.resolve(__dirname, '../..');
 const entriesDirectory = path.join(root, 'src/data/daily-questions/entries');
+const preparationDirectory = path.join(root, 'src/data/daily-questions/preparation');
 const importsDirectory = path.join(__dirname, 'imports');
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const references = new Map();
@@ -42,6 +44,24 @@ for (const filename of fs.readdirSync(importsDirectory).filter(name => /\.(js|py
 
 const entries = fs.readdirSync(entriesDirectory).filter(name => name.endsWith('.json'));
 assert.equal(entries.length, references.size, 'Every imported date has one saved entry');
+// Read the literal registration without executing the Vite-only article loaders.
+const indexPath = path.join(entriesDirectory, '../index.ts');
+const source = ts.createSourceFile(indexPath, fs.readFileSync(indexPath, 'utf8'), ts.ScriptTarget.Latest);
+const registration = source.statements.filter(ts.isVariableStatement).flatMap(s => [...s.declarationList.declarations])
+  .find(declaration => declaration.name.getText(source) === 'dailyQuestions')?.initializer;
+assert.ok(registration && ts.isArrayLiteralExpression(registration), 'The daily index declares its date and problem ID pairs');
+const indexedDates = new Set();
+for (const row of registration.elements) {
+  assert.ok(ts.isObjectLiteralExpression(row), 'Each daily index row contains a date and problem ID');
+  const property = name => row.properties.find(p => ts.isPropertyAssignment(p) && p.name.getText(source) === name)?.initializer;
+  const date = property('date');
+  const id = property('problemId');
+  assert.ok(date && ts.isStringLiteral(date) && id && ts.isNumericLiteral(id), 'Each daily index row needs a literal date and problem ID');
+  assert.ok(!indexedDates.has(date.text), `${date.text}: duplicate date in the daily index`);
+  assert.equal(Number(id.text), references.get(date.text)?.id, `${date.text}: indexed problem ID must match the imported question`);
+  indexedDates.add(date.text);
+}
+assert.deepEqual(indexedDates, new Set(references.keys()), 'The daily index includes every imported date');
 let solutionCount = 0;
 for (const filename of entries) {
   const document = JSON.parse(fs.readFileSync(path.join(entriesDirectory, filename), 'utf8'));
@@ -76,4 +96,37 @@ for (const filename of entries) {
     solutionCount++;
   }
 }
-console.log(JSON.stringify({ passed: true, dailyQuestions: entries.length, exactSavedSolutions: solutionCount }));
+const lessons = fs.readdirSync(preparationDirectory).filter(name => name.endsWith('.json'));
+const lessonFiles = new Set(lessons);
+for (const entry of entries) {
+  // These 28 entries were published before preparation lessons were introduced.
+  if (entry >= '2026-11-18.json' && entry <= '2026-12-15.json') continue;
+  assert.ok(lessonFiles.has(entry), `${entry}: add a matching preparation lesson`);
+}
+const hasText = value => typeof value === 'string' && value.trim().length > 0;
+for (const filename of lessons) {
+  const lesson = JSON.parse(fs.readFileSync(path.join(preparationDirectory, filename), 'utf8'));
+  assert.ok(/^\d{4}-\d{2}-\d{2}\.json$/.test(filename), `${filename}: name a preparation lesson YYYY-MM-DD.json`);
+  assert.equal(lesson?.date, filename.slice(0, -5), `${filename}: preparation date must match its filename`);
+  const date = Date.parse(lesson.date);
+  assert.ok(Number.isFinite(date) && new Date(date).toISOString().slice(0, 10) === lesson.date, `${filename}: valid calendar date`);
+  const reference = references.get(lesson.date);
+  assert.ok(reference, `${filename}: preparation lesson needs a matching daily question`);
+  assert.equal(lesson.id, reference.id, `${filename}: preparation problem ID must match the daily question`);
+  for (const field of ['title', 'goal']) assert.ok(hasText(lesson[field]), `${filename}: preparation ${field} is required`);
+  assert.ok(Array.isArray(lesson.steps) && lesson.steps.length >= 2, `${filename}: preparation needs at least two exercises`);
+  const prompts = new Set();
+  for (const [index, step] of lesson.steps.entries()) {
+    const exercise = `${filename} exercise ${index + 1}`;
+    for (const field of ['title', 'concept', 'prompt', 'hint', 'explanation']) {
+      assert.ok(hasText(step?.[field]), `${exercise}: ${field} is required`);
+    }
+    assert.ok(!prompts.has(step.prompt), `${exercise}: each exercise needs a distinct prompt to save responses independently`);
+    prompts.add(step.prompt);
+    const answer = step.answer;
+    const numericList = Array.isArray(answer) && answer.length > 0 && answer.every(Number.isFinite);
+    assert.ok(Number.isFinite(answer) || hasText(answer) || numericList, `${exercise}: use a finite number, nonempty short text, or a nonempty list of finite numbers for the answer`);
+  }
+  assert.ok(Array.isArray(lesson.takeaway) && lesson.takeaway.length > 0 && lesson.takeaway.every(hasText), `${filename}: add at least one nonempty takeaway`);
+}
+console.log(JSON.stringify({ passed: true, dailyQuestions: entries.length, exactSavedSolutions: solutionCount, preparationLessons: lessons.length }));
