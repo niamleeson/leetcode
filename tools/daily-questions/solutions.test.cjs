@@ -595,10 +595,11 @@ function bruteEditableSubarray(nums, replacements, isValid) {
   return best;
 }
 
-function checkStoredArraySolutions(id, name, cases) {
+function checkStoredSolutions(id, name, cases) {
   const solve = load(id, name);
-  for (const [nums, expected] of cases) {
-    assert.equal(solve([...nums]), expected, 'JavaScript input begins ' + nums.slice(0, 12));
+  for (const [index, item] of cases.entries()) {
+    const args = structuredClone(item.slice(0, -1));
+    assert.equal(solve(...args), item.at(-1), `${name} JavaScript case ${index + 1}`);
   }
   const { pythonCode } = readEntry(id).solutions[0];
   const runner = `
@@ -608,9 +609,10 @@ from typing import List
 code, method, cases = json.load(sys.stdin)
 exec(code)
 solve = getattr(Solution(), method)
-for nums, expected in cases:
-    actual = solve(nums)
-    assert actual == expected, (nums[:12], actual, expected)
+for index, item in enumerate(cases, start=1):
+    expected = item[-1]
+    actual = solve(*item[:-1])
+    assert actual == expected, (method, index, actual, expected)
 `;
   const result = spawnSync('python3', ['-c', runner], {
     input: JSON.stringify([pythonCode, name, cases]), encoding: 'utf8', timeout: 20000,
@@ -636,7 +638,7 @@ test('3738: one integer replacement can connect non-decreasing runs across a dro
   const long = Array.from({ length: 100000 }, (_, i) => i);
   long[50000] = -1000000000;
   cases.push([long, long.length], [Array.from({ length: 100000 }, (_, i) => -i), 2]);
-  checkStoredArraySolutions(3738, 'longestSubarray', cases);
+  checkStoredSolutions(3738, 'longestSubarray', cases);
 });
 
 test('3872: one change must yield a single integer common difference throughout the subarray', () => {
@@ -657,5 +659,54 @@ test('3872: one change must yield a single integer common difference throughout 
   const long = Array.from({ length: 100000 }, (_, i) => 100000 - i);
   long[50000] = 100000;
   cases.push([long, long.length], [Array.from({ length: 100000 }, (_, i) => i % 2 ? 100000 : 1), 3]);
-  checkStoredArraySolutions(3872, 'longestArithmetic', cases);
+  checkStoredSolutions(3872, 'longestArithmetic', cases);
+});
+
+test('3500: minimum cost matches every cut pattern under the original one-based block prices', () => {
+  function minimumByEnumeration(nums, cost, k) {
+    let best = Infinity;
+    for (let mask = 0; mask < 2 ** (nums.length - 1); mask++) {
+      let ordinal = 1;
+      let prefix = 0;
+      let blockCost = 0;
+      let total = 0;
+      for (let i = 0; i < nums.length; i++) {
+        prefix += nums[i];
+        blockCost += cost[i];
+        if (i === nums.length - 1 || (mask & (1 << i)) !== 0) {
+          total += (prefix + k * ordinal) * blockCost;
+          blockCost = 0;
+          ordinal++;
+        }
+      }
+      best = Math.min(best, total);
+    }
+    return best;
+  }
+  const cases = [
+    [[3, 1, 4], [4, 6, 6], 1, 110],
+    [[4, 8, 5, 1, 14, 2, 2, 12, 1], [7, 2, 8, 4, 2, 2, 1, 1, 2], 7, 985],
+    [[1000], [1000], 1000, 2000000],
+  ];
+  for (let n = 1; n <= 5; n++) {
+    for (const nums of arrays(n, 2)) {
+      for (const cost of arrays(n, 2)) {
+        for (const k of [1, 3, 1000]) {
+          cases.push([nums, cost, k, minimumByEnumeration(nums, cost, k)]);
+        }
+      }
+    }
+  }
+  for (let trial = 0; trial < 100; trial++) {
+    const n = 6 + random(5);
+    const nums = Array.from({ length: n }, () => 1 + random(1000));
+    const cost = Array.from({ length: n }, () => 1 + random(1000));
+    const k = 1 + random(1000);
+    cases.push([nums, cost, k, minimumByEnumeration(nums, cost, k)]);
+  }
+  // With k=1 and every input value 1000, adding a cut saves at least
+  // 1,000,000 on the preceding part and adds at most 999,000 to later weights.
+  // Singleton j therefore contributes (1000*j + j)*1000, for j = 1..1000.
+  cases.push([Array(1000).fill(1000), Array(1000).fill(1000), 1, 501000500000]);
+  checkStoredSolutions(3500, 'minimumCost', cases);
 });

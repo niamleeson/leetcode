@@ -291,6 +291,13 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
       const entry = entries[index];
       await dailyList(page).locator(`a[href="#/problem/${entry.id}?daily=${entry.date}"]`).click();
       await checkDaily(page, entry, index);
+      if (entry.id === 3500) {
+        const description = await page.getByRole('region', { name: 'Problem description', exact: true }).innerText();
+        assert.match(description, /Output:\s*110\b/, 'First minimum-cost partition example');
+        assert.match(description, /Output:\s*985\b/, 'Second minimum-cost partition example');
+        assert.equal(await page.getByRole('link', { name: 'Practice for this question', exact: true }).getAttribute('href'),
+          '#/daily?prepare=' + entry.date);
+      }
       const variants = page.locator('section[aria-label^="Saved solution:"]');
       for (let variantIndex = 0; variantIndex < entry.solutions.length; variantIndex++) {
         const variant = page.getByRole('region', { name: `Saved solution: ${entry.solutions[variantIndex].title}`, exact: true });
