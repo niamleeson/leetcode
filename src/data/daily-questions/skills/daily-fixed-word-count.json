@@ -1,0 +1,90 @@
+{
+  "descriptionMarkdown": "Write solve(s, words, k). Return true if the first k whole words together spell exactly s. You know in advance how many words to read. Use one position in s across all words and avoid joining strings. Assume nonempty lowercase English strings and 1 ≤ k ≤ the number of words.\n\n**Examples**\n\n```text\nsolve(\"sunday\", [\"sun\",\"day\",\"light\"], 2)\nOutput = true\n```\n\n```text\nsolve(\"sunday\", [\"sun\",\"day\",\"light\"], 1)\nOutput = false\n```",
+  "designCheck": {
+    "question": "If the first word matches all of s but k is 2, should you accept immediately?",
+    "answer": "You must consume exactly two words. The second word is nonempty and will overshoot. Conversely, after two successful matches there might still be target letters left. Check for equality only after all k words."
+  },
+  "solutions": [
+    {
+      "title": "Check a fixed number of words",
+      "code": "function solve(s, words, k) {\n    let pos = 0;\n    for (let i = 0; i < k; i++) {\n        for (const letter of words[i]) {\n            if (pos === s.length || s[pos] !== letter) return false;\n            pos++;\n        }\n    }\n    return pos === s.length;\n}",
+      "pythonCode": "def solve(s, words, k):\n    pos = 0\n    for i in range(k):\n        for letter in words[i]:\n            if pos == len(s) or s[pos] != letter:\n                return False\n            pos += 1\n    return pos == len(s)",
+      "englishPseudocode": {
+        "javascript": "FUNCTION test the first k words\n    Start at position zero\n    For each of the first k words\n        For each letter\n            Reject if the target has ended or the letter differs\n            Advance the position\n    Return whether all target letters were used",
+        "python": "FUNCTION test the first k words\n    Start at position zero\n    For each of the first k words\n        For each letter\n            Reject if the target has ended or the letter differs\n            Advance the position\n    Return whether all target letters were used"
+      },
+      "walkthrough": "With s = \"sunday\" and k = 2, match \"sun\" at positions 0 through 2. Keep pos = 3 for \"day\". After matching positions 3 through 5, pos = 6 equals the target length. Return true. For k = 1 the scan stops at 3, leaving \"day\" unread.",
+      "pythonWalkthrough": "With s = \"sunday\" and k = 2, match \"sun\" at positions 0 through 2. Keep pos = 3 for \"day\". After matching positions 3 through 5, pos = 6 equals the target length. Return true. For k = 1 the scan stops at 3, leaving \"day\" unread.",
+      "intuition": "The words change but the target stays the same. Carry the next unread position across word boundaries.",
+      "approach": "Read exactly k words. Reject a mismatch or an overrun immediately. After the final requested word, check for leftover letters.",
+      "hints": [
+        "Which variable must be initialized outside the outer loop?"
+      ],
+      "explanation": "You must consume exactly two words. The second word is nonempty and will overshoot. Conversely, after two successful matches there might still be target letters left. Check for equality only after all k words.",
+      "timeComplexity": "O(m)",
+      "spaceComplexity": "O(1) auxiliary space",
+      "variables": {
+        "m": "total letters in the first k words"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "sunday",
+        [
+          "sun",
+          "day",
+          "light"
+        ],
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "sunday",
+        [
+          "sun",
+          "day",
+          "light"
+        ],
+        1
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "sun",
+        [
+          "sun",
+          "day"
+        ],
+        2
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "abab",
+        [
+          "ab",
+          "ab"
+        ],
+        2
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "ac",
+        [
+          "a",
+          "b"
+        ],
+        2
+      ],
+      "want": false
+    }
+  ]
+}

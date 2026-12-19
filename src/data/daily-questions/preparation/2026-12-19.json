@@ -1,0 +1,87 @@
+{
+  "id": 1961,
+  "date": "2026-12-19",
+  "title": "Match a prefix one word at a time",
+  "goal": "Find the legal stopping points, compare letters without building a new string, then decide when a match is complete.",
+  "lessons": [
+    {
+      "slug": "daily-word-boundary",
+      "title": "Find a stopping point by length",
+      "checks": [
+        {
+          "title": "Mark the boundaries",
+          "concept": "A word of length 3 moves a boundary from 0 to 3. Each later length adds to the previous total.",
+          "prompt": "For [“a”, “blue”, “sky”], enter all three legal stopping lengths in order.",
+          "answer": [
+            1,
+            5,
+            8
+          ],
+          "hint": "Start with 1 and add 4, then 3.",
+          "explanation": "The totals are 1, 1 + 4 = 5 and 5 + 3 = 8. Stopping at 4 would split “blue”."
+        }
+      ]
+    },
+    {
+      "slug": "daily-match-at-offset",
+      "title": "Match one word at a given position",
+      "checks": [
+        {
+          "title": "Keep the next position",
+          "concept": "Each successful comparison consumes one target letter.",
+          "prompt": "In “raincoat”, start at 4 and match “co”. What position should the next word use?",
+          "answer": 6,
+          "hint": "The c is at index 4.",
+          "explanation": "After c at 4 and o at 5, the next unread letter is a at 6."
+        }
+      ]
+    },
+    {
+      "slug": "daily-fixed-word-count",
+      "title": "Check a fixed number of words",
+      "checks": [
+        {
+          "title": "Respect the requested count",
+          "concept": "When k is fixed, the match must end after exactly k words.",
+          "prompt": "For s = “abc” and words = [“a”, “bc”, “d”], which k is successful?",
+          "answer": 2,
+          "hint": "Compare the strings after taking one, two and three words.",
+          "explanation": "The first two words spell “abc”. The third adds an unwanted d."
+        }
+      ]
+    },
+    {
+      "slug": "match-whole-words",
+      "title": "Solve Check If String Is a Prefix of Array",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Choose when to stop",
+          "concept": "Now any positive number of initial words is allowed. Accept at the first complete match.",
+          "prompt": "For [“a”, “bc”, “d”], which targets work in order for “ab”, “abc”, “bc” and “abcd”? Enter 1 for yes and 0 for no.",
+          "answer": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "hint": "List the three strings obtainable by stopping at word ends.",
+          "explanation": "“ab” splits a word. “abc” uses two words. “bc” skips the first word. “abcd” uses all three."
+        },
+        {
+          "title": "Find the first mismatch",
+          "concept": "Once a letter differs, all longer candidates keep that letter.",
+          "prompt": "For s = “sunset” and words = [“sun”, “sea”, “t”], at which zero-based index does the first mismatch occur?",
+          "answer": 5,
+          "hint": "Compare the last letter of “sea” with the last letter of the target.",
+          "explanation": "“sunse” agrees at indices 0 through 4. The next letter is a where the target needs t. The final word cannot repair that mismatch."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Begin at the first word and keep one position in s across all words.",
+    "A mismatch or a word that cannot fit rules out every longer choice.",
+    "When k is unknown, check for success after each complete word. If words run out while letters remain, return false."
+  ]
+}

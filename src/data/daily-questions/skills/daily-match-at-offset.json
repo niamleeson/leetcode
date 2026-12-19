@@ -1,0 +1,81 @@
+{
+  "descriptionMarkdown": "Write solve(s, pos, word). Begin at the zero-based position pos in s. If the entire word matches there, return the position just after it. Otherwise return −1. Both strings contain lowercase English letters. The word is nonempty and pos can range from 0 through the length of s. Avoid taking a slice.\n\n**Examples**\n\n```text\nsolve(\"sunday\", 3, \"day\")\nOutput = 6\n```\n\n```text\nsolve(\"sunset\", 3, \"day\")\nOutput = -1\n```",
+  "designCheck": {
+    "question": "Why check whether the whole word fits before reading its letters?",
+    "answer": "If fewer letters remain than the word needs, matching the available letters would still leave part of the word unread. Checking the length up front also keeps every character access in bounds."
+  },
+  "solutions": [
+    {
+      "title": "Match one word at a given position",
+      "code": "function solve(s, pos, word) {\n    if (pos + word.length > s.length) return -1;\n    for (const letter of word) {\n        if (s[pos] !== letter) return -1;\n        pos++;\n    }\n    return pos;\n}",
+      "pythonCode": "def solve(s, pos, word):\n    if pos + len(word) > len(s):\n        return -1\n    for letter in word:\n        if s[pos] != letter:\n            return -1\n        pos += 1\n    return pos",
+      "englishPseudocode": {
+        "javascript": "FUNCTION match one word\n    Return −1 if the word extends past the target\n    For each letter of the word\n        Return −1 if the current letter differs\n        Advance the position by one\n    Return the new position",
+        "python": "FUNCTION match one word\n    Return −1 if the word extends past the target\n    For each letter of the word\n        Return −1 if the current letter differs\n        Advance the position by one\n    Return the new position"
+      },
+      "walkthrough": "In \"sunday\" at position 3, the word \"day\" fits exactly. Match d at 3, a at 4 and y at 5. Return 6, the next unread position. In \"sunset\" the first comparison is s against d, so return −1.",
+      "pythonWalkthrough": "In \"sunday\" at position 3, the word \"day\" fits exactly. Match d at 3, a at 4 and y at 5. Return 6, the next unread position. In \"sunset\" the first comparison is s against d, so return −1.",
+      "intuition": "A position tells you exactly where to resume after the previous word.",
+      "approach": "Verify the remaining length, then move the position forward once per matching letter.",
+      "hints": [
+        "If pos is 3 and the word has length 3, what is the last index you will read?"
+      ],
+      "explanation": "If fewer letters remain than the word needs, matching the available letters would still leave part of the word unread. Checking the length up front also keeps every character access in bounds.",
+      "timeComplexity": "O(w)",
+      "spaceComplexity": "O(1) auxiliary space",
+      "variables": {
+        "w": "length of the word"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "sunday",
+        3,
+        "day"
+      ],
+      "want": 6
+    },
+    {
+      "args": [
+        "sunset",
+        3,
+        "day"
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        "sund",
+        3,
+        "day"
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        "rainbow",
+        0,
+        "rain"
+      ],
+      "want": 4
+    },
+    {
+      "args": [
+        "a",
+        1,
+        "a"
+      ],
+      "want": -1
+    },
+    {
+      "args": [
+        "sun",
+        0,
+        "sum"
+      ],
+      "want": -1
+    }
+  ]
+}

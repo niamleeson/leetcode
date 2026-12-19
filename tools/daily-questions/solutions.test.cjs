@@ -710,3 +710,23 @@ test('3500: minimum cost matches every cut pattern under the original one-based 
   cases.push([Array(1000).fill(1000), Array(1000).fill(1000), 1, 501000500000]);
   checkStoredSolutions(3500, 'minimumCost', cases);
 });
+
+test('1961: accept exactly the strings formed by complete initial words', () => {
+  const words = ['a', 'b', 'ab', 'ba', 'aa', 'bb'];
+  const cases = [
+    ['iloveleetcode', ['i', 'love', 'leetcode', 'apples'], true],
+    ['iloveleetcode', ['apples', 'i', 'love', 'leetcode'], false],
+    ['a'.repeat(1000), Array(100).fill('a'.repeat(20)), true],
+    ['a'.repeat(999), Array(100).fill('a'.repeat(20)), false],
+  ];
+  for (const a of words) for (const b of words) for (const c of words) {
+    const valid = new Set([a, a + b, a + b + c]);
+    for (let length = 1; length <= 6; length++) {
+      for (const bits of arrays(length, 2)) {
+        const s = bits.map(bit => bit === 1 ? 'a' : 'b').join('');
+        cases.push([s, [a, b, c], valid.has(s)]);
+      }
+    }
+  }
+  checkStoredSolutions(1961, 'isPrefixString', cases);
+});
