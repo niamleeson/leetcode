@@ -1,41 +1,46 @@
 {
   "id": 3738,
   "date": "2026-12-16",
-  "title": "Prefix and suffix DP for non-decreasing runs",
-  "goal": "Build the ending and starting run lengths from small DP states. Use the two tables to test one replacement, then find the best replacement across the entire array.",
+  "title": "Longest non-decreasing run",
+  "goal": "Start with runs of 1s. Then use the counts on either side of one change to find the longest stretch that never goes down.",
   "lessons": [
     {
       "slug": "carry-one-state",
-      "title": "Carry one DP state"
+      "title": "Count the 1s at the end"
     },
     {
       "slug": "save-ending-states",
-      "title": "Save the state at every index"
+      "title": "Count 1s ending at each index"
     },
     {
       "slug": "build-starting-states",
-      "title": "Build the table from the right"
+      "title": "Count 1s starting at each index"
     },
     {
       "slug": "combine-around-a-pivot",
-      "title": "Join two runs at one index"
+      "title": "Join two runs of 1s"
     },
     {
       "slug": "nondecreasing-run-tables",
-      "title": "Build both non-decreasing run tables",
+      "title": "Measure runs that never go down",
       "checks": [
         {
           "title": "Spot the break",
-          "concept": "A run uses consecutive positions. In [2, 2, 5, 1], the equal pair and the rise belong to the same non-decreasing run. The drop from 5 to 1 ends it.",
-          "prompt": "Without changing any value in [4, 4, 1, 2, 2, 5, 0], what is the length of the longest non-decreasing run?",
+          "concept": "A drop ends a run. Equal values stay together.",
+          "input": "[4, 4, 1, 2, 2, 5, 0]",
+          "prompt": "How long is the longest run without changes?",
           "answer": 4,
-          "hint": "Split the array wherever the next value gets smaller. Count the values in each piece.",
-          "explanation": "The runs are [4, 4], [1, 2, 2, 5], and [0]. Their lengths are 2, 4, and 1."
+          "hint": "Split the array wherever the next value is smaller.",
+          "explanation": "The drops split it into [4, 4], [1, 2, 2, 5] and [0]. The middle run has length 4.",
+          "previous": {
+            "prompt": "Without changing any value in [4, 4, 1, 2, 2, 5, 0], what is the length of the longest non-decreasing run?"
+          }
         },
         {
           "title": "Count the run ending here",
-          "concept": "Let left[i] be the length of the run ending at index i. In [3, 5, 1], the lengths are [1, 2, 1]. The rise extends the old run by one, and the drop starts a new run of length one.",
-          "prompt": "For [2, 2, 1, 3, 3, 5], give the complete left array in index order.",
+          "concept": "Each value counts as one, even just after a drop.",
+          "input": "[2, 2, 1, 3, 3, 5]",
+          "prompt": "How long is the run ending at each index?",
           "answer": [
             1,
             2,
@@ -44,13 +49,17 @@
             3,
             4
           ],
-          "hint": "Start at 1. For each new value, add one to the previous length if the new value is at least the previous value.",
-          "explanation": "The first two values contribute 1 and 2. The drop to 1 resets the length, then 3, 3, and 5 each extend that new run."
+          "hint": "Start at 1. Add 1 until the value drops.",
+          "explanation": "The second 2 extends the first run. The drop to 1 starts a new run of four values.",
+          "previous": {
+            "prompt": "For [2, 2, 1, 3, 3, 5], give the complete left array in index order."
+          }
         },
         {
           "title": "Count the run starting here",
-          "concept": "Let right[i] be the length of the run starting at index i and continuing to the right. Fill the table from the last index toward the first. For [4, 1, 2], the table in index order is [1, 2, 1].",
-          "prompt": "For [2, 5, 5, 1, 4], give the complete right array in the original index order.",
+          "concept": "Count forward from each index until the first drop.",
+          "input": "[2, 5, 5, 1, 4]",
+          "prompt": "How long is the run starting at each index? Answer left to right.",
           "answer": [
             3,
             2,
@@ -58,102 +67,138 @@
             2,
             1
           ],
-          "hint": "The last entry is 1. At each earlier index, check whether its value can precede its right neighbor in a non-decreasing run.",
-          "explanation": "The run starting at the first 2 is [2, 5, 5]. Starting at the first 5 gives length 2. The second 5 stands alone before the drop. The last two starts give [1, 4] and [4]."
+          "hint": "From the first 5, you can include the second 5.",
+          "explanation": "[2, 5, 5] gives lengths 3, 2, 1. Then [1, 4] gives 2, 1.",
+          "previous": {
+            "prompt": "For [2, 5, 5, 1, 4], give the complete right array in the original index order."
+          }
         }
       ]
     },
     {
       "slug": "nondecreasing-bridge",
-      "title": "Choose an edit at a fixed index",
+      "title": "Change one value at a given index",
       "checks": [
         {
           "title": "Bridge the gap",
-          "concept": "An interior replacement must fit between its unchanged neighbors to join both runs. In [1, 8, 4], changing 8 to any integer from 1 through 4 connects all three positions.",
-          "prompt": "In [0, 2, 7, 2, 3, 4], you may replace the 7. Give the length of the run ending just before 7, the length of the run starting just after 7, and the longest run you can make through that position. Enter the three lengths in that order.",
-          "answer": [
-            2,
-            3,
-            6
-          ],
-          "hint": "Look at the values immediately on either side of 7. When they are equal, their shared value is a valid replacement.",
-          "explanation": "The two runs are [0, 2] and [2, 3, 4]. Replacing 7 with 2 joins them. Count the replacement itself once to get 2 + 1 + 3 = 6."
+          "concept": "Try fitting a value between the two 2s.",
+          "input": "[0, 2, 7, 2, 3, 4]",
+          "prompt": "How long is the longest run if you replace 7?",
+          "answer": 6,
+          "hint": "Equal values can sit next to each other.",
+          "explanation": "Replace 7 with 2. The two values on the left, the new 2 and three on the right give 2 + 1 + 3 = 6.",
+          "previous": {
+            "prompt": "In [0, 2, 7, 2, 3, 4], you may replace the 7. Give the length of the run ending just before 7, the length of the run starting just after 7, and the longest run you can make through that position. Enter the three lengths in that order.",
+            "answer": [
+              2,
+              3,
+              6
+            ]
+          }
         },
         {
           "title": "Keep the longer side",
-          "concept": "If the left neighbor exceeds the right neighbor, no replacement fits between them. In [7, 0, 2, 3], changing 0 to 2 gives [2, 2, 3] on the right. Changing it to 7 gives [7, 7] on the left.",
-          "prompt": "In [0, 4, 6, 8, -5, 2, 3], you may replace only -5. What is the longest non-decreasing run you can make through that position?",
+          "concept": "Try extending the left side or the right side.",
+          "input": "[0, 4, 6, 8, -5, 2, 3]",
+          "prompt": "How long is the longest run if you replace −5?",
           "answer": 5,
-          "hint": "Count how many consecutive values you can keep on the left and on the right. The replacement can copy either neighbor.",
-          "explanation": "The neighbors are 8 and 2. Copying 8 extends [0, 4, 6, 8] to length 5. Copying 2 extends [2, 3] to length 3."
+          "hint": "Can one value be at least 8 and at most 2?",
+          "explanation": "The sides cannot join. Changing −5 to 8 gives [0, 4, 6, 8, 8], longer than extending [2, 3].",
+          "previous": {
+            "prompt": "In [0, 4, 6, 8, -5, 2, 3], you may replace only -5. What is the longest non-decreasing run you can make through that position?"
+          }
         },
         {
-          "title": "Decide what the tables tell you",
-          "concept": "Two arrays can have the same run lengths at every index. To join runs through a changed value, check the values next to that position.",
-          "prompt": "A = [2, 6, 10, 6, 8] and B = [2, 6, 10, 4, 8] both have ending lengths [1, 2, 3, 1, 2] and starting lengths [3, 2, 1, 2, 1]. In each array you may change only index 2, the 10. What is the longest non-decreasing run that includes index 2? Enter [length in A, length in B].",
-          "answer": [
-            5,
-            3
-          ],
-          "hint": "Each side can supply two unchanged values. What value could replace 10 while keeping both immediate neighbors?",
-          "explanation": "In A the two neighbors are both 6. Replace 10 with 6 and all five values fit. In B a replacement would have to be at least 6 and at most 4 to keep both neighbors. You can extend either two-value side to length 3 by copying its neighbor."
+          "title": "Compare the neighbors",
+          "concept": "The two runs beside 10 have the same length.",
+          "input": "[2, 6, 10, 4, 8]",
+          "prompt": "How long is the longest run if you replace 10?",
+          "answer": 3,
+          "hint": "Compare the 6 and the 4 on either side of 10.",
+          "explanation": "Both sides have length 2, but 6 is greater than 4. Changing 10 to 6 gives [2, 6, 6].",
+          "previous": {
+            "prompt": "A = [2, 6, 10, 6, 8] and B = [2, 6, 10, 4, 8] both have ending lengths [1, 2, 3, 1, 2] and starting lengths [3, 2, 1, 2, 1]. In each array you may change only index 2, the 10. What is the longest non-decreasing run that includes index 2? Enter [length in A, length in B].",
+            "answer": [
+              5,
+              3
+            ]
+          }
         }
       ]
     },
     {
       "slug": "repair-a-nondecreasing-run",
-      "title": "Find the best non-decreasing run after one edit",
+      "title": "Choose where to make one change",
       "checks": [
         {
-          "title": "Handle the ends and the option to skip",
-          "concept": "An endpoint has just one neighbor to match. In [5, 1, 3], changing the first value to 1 brings it into the run. An array such as [1, 1, 3] already forms one run and needs zero edits.",
-          "prompt": "Find three longest run lengths. In [6, 1, 2, 2, 5], you may change only the first value. In [1, 4, 7, 0], you may change only the last. In [3, 3, 5], make no change. Give the lengths in that order.",
-          "answer": [
-            5,
-            4,
-            3
-          ],
-          "hint": "For the first two arrays, try copying the sole neighbor at the allowed endpoint. In the third, check the existing adjacent pairs.",
-          "explanation": "The choices produce [1, 1, 2, 2, 5], [1, 4, 7, 7], and [3, 3, 5]. In each case the whole array is non-decreasing."
+          "title": "Change the first value or skip?",
+          "concept": "You may change the first value or keep it.",
+          "input": "[6, 1, 2, 2, 5]",
+          "prompt": "How long can the first run be?",
+          "answer": 5,
+          "hint": "What could come before 1?",
+          "explanation": "Change 6 to 1 to get [1, 1, 2, 2, 5]. An array that already forms one run needs no edit.",
+          "previous": {
+            "prompt": "Find three longest run lengths. In [6, 1, 2, 2, 5], you may change only the first value. In [1, 4, 7, 0], you may change only the last. In [3, 3, 5], make no change. Give the lengths in that order.",
+            "answer": [
+              5,
+              4,
+              3
+            ]
+          }
         },
         {
           "title": "Choose the replacement yourself",
-          "concept": "For a fresh array, first find its drops. An edit that joins runs across a drop must change one of the two values touching that drop.",
-          "prompt": "Given [8, 1, 4, 7, 2, 9, 9, -2], what is the greatest length of a contiguous non-decreasing subarray after at most one replacement? You may choose any index.",
+          "concept": "You may replace any one value.",
+          "input": "[8, 1, 4, 7, 2, 9, 9, -2]",
+          "prompt": "What is the maximum run length?",
           "answer": 6,
-          "hint": "Inspect the runs on either side of the drop from 7 to 2. Which value can you change while keeping the next 9?",
-          "explanation": "Change 2 to 7. The six middle values become [1, 4, 7, 7, 9, 9]. Both seven-element slices contain two drops with disjoint endpoints, so neither can be fixed with one replacement."
+          "hint": "Try fixing the drop between 7 and 2.",
+          "explanation": "Change 2 to 7 to get [1, 4, 7, 7, 9, 9]. The 8 and −2 still fall outside the run.",
+          "previous": {
+            "prompt": "Given [8, 1, 4, 7, 2, 9, 9, -2], what is the greatest length of a contiguous non-decreasing subarray after at most one replacement? You may choose any index."
+          }
         },
         {
-          "title": "Decide which end of a drop to edit",
-          "concept": "The saved daily solution scans whole runs and keeps the lengths of two adjacent ones. At their shared drop, it tries changing the last value of the left run or the first value of the right run.",
-          "prompt": "A = [1, 5, 9, 2, 10, 12] and B = [1, 5, 9, 2, 3, 12] each contain two runs of length 3. In A, which zero-based index must change to join all six values? What is the best length in each array after at most one edit? Enter [index in A, length in A, length in B].",
-          "answer": [
-            3,
-            6,
-            4
-          ],
-          "hint": "To change 9, compare 5 with 2. To change 2, compare 9 with the value after 2. Which comparison changes between the arrays?",
-          "explanation": "In both arrays, replacing 9 cannot join the runs because it would have to fit between 5 and 2. In A, replace the 2 at index 3 with 9 to get [1, 5, 9, 9, 10, 12]. In B the same position lies between 9 and 3, so neither end of the drop can join both runs. Copying 9 still extends [1, 5, 9] to length 4. The two lengths and these boundary comparisons are enough for the constant-space scan."
+          "title": "Which value needs to change?",
+          "concept": "Change one value to make the whole array non-decreasing.",
+          "input": "[1, 5, 9, 2, 10, 12]",
+          "prompt": "Which index must change? Count from 0.",
+          "answer": 3,
+          "hint": "Try changing either 9 or 2. Which one can fit between its neighbors?",
+          "explanation": "Index 3 holds the 2. Replace it with 9. Changing the 9 instead would require a value between 5 and 2.",
+          "previous": {
+            "prompt": "A = [1, 5, 9, 2, 10, 12] and B = [1, 5, 9, 2, 3, 12] each contain two runs of length 3. In A, which zero-based index must change to join all six values? What is the best length in each array after at most one edit? Enter [index in A, length in A, length in B].",
+            "answer": [
+              3,
+              6,
+              4
+            ]
+          }
         },
         {
-          "title": "Transfer the rule to a deletion",
-          "concept": "Keep both adjacent runs, but change what happens to the chosen position. Decide exactly which original values count in the resulting subarray.",
-          "prompt": "In [1, 3, 5, 90, 6, 6, 8, 0], first delete the 90. Then, in a fresh copy, replace only the 90 with any integer. In both cases require the subarray to include its two original neighbors. Enter the two maximum non-decreasing lengths in that order.",
-          "answer": [
-            6,
-            7
-          ],
-          "hint": "The neighboring runs are the same for both operations. Does the position that used to hold 90 still contribute an element?",
-          "explanation": "The left run [1, 3, 5] and right run [6, 6, 8] fit because 5 ≤ 6. Deletion directly joins the six values. Replacement with 5 or 6 keeps an additional value between the runs, giving seven."
+          "title": "Delete one value",
+          "concept": "Delete the 90. Its neighbors now touch.",
+          "input": "[1, 3, 5, 90, 6, 6, 8, 0]",
+          "prompt": "How long is the longest run after deletion?",
+          "answer": 6,
+          "hint": "Does the run continue from 5 to 6?",
+          "explanation": "[1, 3, 5, 6, 6, 8] has length 6. Replacing 90 with 5 instead would keep one more position.",
+          "previous": {
+            "prompt": "In [1, 3, 5, 90, 6, 6, 8, 0], first delete the 90. Then, in a fresh copy, replace only the 90 with any integer. In both cases require the subarray to include its two original neighbors. Enter the two maximum non-decreasing lengths in that order.",
+            "answer": [
+              6,
+              7
+            ]
+          }
         }
       ]
     }
   ],
   "takeaway": [
-    "Scan forward to compute left[i]. Use left[i − 1] + 1 when nums[i − 1] ≤ nums[i], or 1 after a drop. Scan backward to compute right[i]. Use right[i + 1] + 1 when nums[i] ≤ nums[i + 1], or 1 otherwise. Start each scan with 1 at its endpoint.",
-    "For an interior index i, let L = left[i − 1] and R = right[i + 1]. If nums[i − 1] ≤ nums[i + 1], the replacement can join both runs for L + 1 + R. Otherwise it can reach 1 + max(L, R).",
-    "At an endpoint, count the replacement plus the one neighboring run. A single element has length 1. Keep the best original run as well because zero edits are allowed.",
-    "The daily solution uses the same neighbor comparison with O(1) extra space. It tracks two adjacent maximal runs at a time and tests the two possible edits at their shared drop."
+    "Scan forward for runs ending at each index and backward for runs starting there. A drop resets the count to 1.",
+    "Skip the value you might change. If its left neighbor is at most its right neighbor, join both runs and count the changed value once.",
+    "Otherwise, extend the longer side by one. Check the ends too, and keep the best unchanged run.",
+    "The daily solution saves space by tracking just the two runs that meet at each drop."
   ]
 }

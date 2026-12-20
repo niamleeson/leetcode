@@ -1,15 +1,13 @@
 {
-  "descriptionMarkdown": "Write `solve(nums, ending, starting, pivot)`. You may replace only `nums[pivot]` with any integer, or leave it alone. Return the longest length of an arithmetic subarray that **contains pivot**. The chosen stretch may start or finish at pivot. Pivot is a zero-based interior index with a neighbor on each side.\n\nThe two supplied arrays describe the original values. `ending[i]` is the longest arithmetic run ending at i, and `starting[i]` is the longest arithmetic run starting at i. Use them to answer for this one pivot in O(1) time.\n\n**Examples**\n\n```text\nnums = [18, 15, 12, 90, 6, 9, 12]\nending = [1, 2, 3, 2, 2, 2, 3]\nstarting = [3, 2, 2, 2, 3, 2, 1]\npivot = 3\nOutput = 5\n```\n\n```text\nnums = [2, 5, 8, 70, 11, 15, 19, 23]\nending = [1, 2, 3, 2, 2, 2, 3, 4]\nstarting = [3, 2, 2, 2, 4, 3, 2, 1]\npivot = 3\nOutput = 5\n```",
+  "descriptionMarkdown": "Only `nums[pivot]` may change. Keep it or replace it with any integer. Return the **length of the longest arithmetic run that includes this index**. The run can start or end here.\n\nWrite `solve(nums, ending, starting, pivot)` in O(1) time using the previous tables. The zero-based index `pivot` has two neighbors.\n\n**Examples**\n\n```text\nnums = [2, 4, 9, 8, 10]\nending = [1, 2, 2, 2, 2]\nstarting = [2, 2, 2, 2, 1]\npivot = 2\nOutput = 5\n```\n\nChange 9 to 6. All four steps are now +2.\n\n```text\nnums = [2, 5, 8, 70, 11, 15, 19, 23]\nending = [1, 2, 3, 2, 2, 2, 3, 4]\nstarting = [3, 2, 2, 2, 4, 3, 2, 1]\npivot = 3\nOutput = 5\n```\n\nThe midpoint of 8 and 11 is 9.5. Change 70 to 7 to get `[7, 11, 15, 19, 23]`.",
   "solutions": [
     {
-      "title": "Repair one interior position",
-      "intuition": "Imagine holding the values on both sides of a gap. The only way to keep both immediate neighbors is to place their average between them. You can also finish a run at the changed value by extending just its left side, or start there and extend just its right side.",
-      "approach": "Take one more than the longer adjacent run as the best one-sided result. For a two-sided result, subtract the left neighbor from the right neighbor. If the gap is even, its half is the required step. Count each immediate neighbor. If the next difference outward on a side matches that step, use the entire saved run on that side. Compare the joined total with the one-sided result.",
+      "title": "Try the midpoint and each side",
+      "intuition": "If the run uses both neighbors, they determine the new value. If it uses only one side, you can continue that side’s step.",
+      "approach": "First add 1 to the longer side. If the gap between the neighbors is even, also try joining them. Half the gap is the step. Check how far that step reaches on each side.",
       "hints": [
-        "What length can you guarantee by extending the whole run immediately to the left? What about the run immediately to the right?",
-        "When both neighbors are retained, the gap between them represents two equal steps. Can an odd gap have an integer halfway value?",
-        "If the middle step is −3 but the first outward step on the right is +3, exactly how many values on the right can stay?",
-        "If the midpoint keeps the whole left run, how does its total length compare with starting a fresh stretch at the edited index and using the step on the right?"
+        "An odd gap has no integer midpoint.",
+        "If a side has the wrong step, its nearest neighbor still fits."
       ],
       "code": "function solve(nums, ending, starting, pivot) {\n    const oneSide = 1 + Math.max(ending[pivot - 1], starting[pivot + 1]);\n    const gap = nums[pivot + 1] - nums[pivot - 1];\n    if (gap % 2 !== 0) return oneSide;\n    const step = gap / 2;\n    let left = 1;\n    if (pivot >= 2 && nums[pivot - 1] - nums[pivot - 2] === step) {\n        left = ending[pivot - 1];\n    }\n    let right = 1;\n    if (pivot + 2 < nums.length && nums[pivot + 2] - nums[pivot + 1] === step) {\n        right = starting[pivot + 1];\n    }\n    return Math.max(oneSide, left + 1 + right);\n}",
       "pythonCode": "def solve(nums, ending, starting, pivot):\n    one_side = 1 + max(ending[pivot - 1], starting[pivot + 1])\n    gap = nums[pivot + 1] - nums[pivot - 1]\n    if gap % 2:\n        return one_side\n    step = gap // 2\n    left = 1\n    if pivot >= 2 and nums[pivot - 1] - nums[pivot - 2] == step:\n        left = ending[pivot - 1]\n    right = 1\n    if pivot + 2 < len(nums) and nums[pivot + 2] - nums[pivot + 1] == step:\n        right = starting[pivot + 1]\n    return max(one_side, left + 1 + right)",
@@ -17,48 +15,42 @@
         "javascript": "FUNCTION find the best arithmetic run containing one editable index\n    Add one to the longer of the ending length just left and the starting length just right\n    Keep this one-sided candidate\n    Find the gap between the two neighbors\n    If the gap is odd, return the one-sided candidate\n    Set the required step to half the gap\n    Count one neighbor on the left and one on the right\n    If the preceding difference matches the required step, count the entire left run\n    If the following difference matches the required step, count the entire right run\n    Return the larger of the one-sided length and the left count plus one plus the right count",
         "python": "FUNCTION find the best arithmetic run containing one editable index\n    Add one to the longer of the ending length just left and the starting length just right\n    Keep this one-sided candidate\n    Find the gap between the two neighbors\n    If the gap is odd, return the one-sided candidate\n    Set the required step to half the gap\n    Count one neighbor on the left and one on the right\n    If the preceding difference matches the required step, count the entire left run\n    If the following difference matches the required step, count the entire right run\n    Return the larger of the one-sided length and the left count plus one plus the right count"
       },
-      "walkthrough": "1. In [18, 15, 12, 90, 6, 9, 12], only index 3 may change. The run ending at 12 on the left has length 3, and the run starting at 6 on the right also has length 3. Either side plus the pivot gives length 4.\n2. To keep both 12 and 6, cover a gap of −6 in two steps of −3. Replace 90 with 9.\n3. On the left, 15 to 12 uses −3, so take all three entries [18, 15, 12]. On the right, 6 to 9 uses +3, so only the immediate 6 fits the required step.\n4. The joined run [18, 15, 12, 9, 6] has length 5. Compare 5 with 4 and return 5.",
-      "explanation": "A run containing the pivot either stops there on one side or includes both neighbors. In the first case, any saved run can continue one more place because the replacement is unrestricted. In the second case, two equal steps span the neighbor gap. The midpoint determines the step, and each side can contribute its whole saved run only if that side uses it. An odd gap still allows either one-sided extension. In the second example, change 70 to 7 to start [7, 11, 15, 19, 23]. Its length is 5 even though both neighbors cannot be joined. Reading four nearby values and two saved lengths takes the same time for a short run or a long one.",
+      "walkthrough": "1. At index 2, each side has length 2. Extending one side gives 3.\n2. The neighbors are 4 and 8. Their midpoint is 6 and the required step is 2.\n3. Both [2, 4] and [8, 10] have step 2. Return 2 + 1 + 2 = 5.",
+      "explanation": "For a join, each side contributes at least its nearest neighbor. Use the whole stored run only when its step agrees. For example, in [2, 4, 6, 8, 11] the step changes after 8, so the right side contributes just the 8.",
       "timeComplexity": "O(1) with the supplied run tables",
       "spaceComplexity": "O(1) additional space",
       "variables": {
         "n": "number of values in nums and in each of the two supplied tables"
       },
-      "pythonWalkthrough": "1. In [18, 15, 12, 90, 6, 9, 12], only index 3 may change. The run ending at 12 on the left has length 3, and the run starting at 6 on the right also has length 3. Either side plus the pivot gives length 4.\n2. To keep both 12 and 6, cover a gap of −6 in two steps of −3. Replace 90 with 9.\n3. On the left, 15 to 12 uses −3, so take all three entries [18, 15, 12]. On the right, 6 to 9 uses +3, so only the immediate 6 fits the required step.\n4. The joined run [18, 15, 12, 9, 6] has length 5. Compare 5 with 4 and return 5.",
-      "example": "nums = [18, 15, 12, 90, 6, 9, 12]\nending = [1, 2, 3, 2, 2, 2, 3]\nstarting = [3, 2, 2, 2, 3, 2, 1]\npivot = 3\nOutput = 5"
+      "pythonWalkthrough": "1. At index 2, each side has length 2. Extending one side gives 3.\n2. The neighbors are 4 and 8. Their midpoint is 6 and the required step is 2.\n3. Both [2, 4] and [8, 10] have step 2. Return 2 + 1 + 2 = 5.",
+      "example": "nums = [2, 4, 9, 8, 10]\nending = [1, 2, 2, 2, 2]\nstarting = [2, 2, 2, 2, 1]\npivot = 2\nOutput = 5"
     }
   ],
   "cases": [
     {
       "args": [
         [
-          18,
-          15,
-          12,
-          90,
-          6,
+          2,
+          4,
           9,
-          12
+          8,
+          10
         ],
         [
           1,
           2,
-          3,
           2,
           2,
-          2,
-          3
+          2
         ],
         [
-          3,
           2,
           2,
           2,
-          3,
           2,
           1
         ],
-        3
+        2
       ],
       "want": 5
     },
@@ -90,6 +82,39 @@
           2,
           2,
           4,
+          3,
+          2,
+          1
+        ],
+        3
+      ],
+      "want": 5
+    },
+    {
+      "args": [
+        [
+          18,
+          15,
+          12,
+          90,
+          6,
+          9,
+          12
+        ],
+        [
+          1,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          2,
+          2,
           3,
           2,
           1
@@ -271,7 +296,7 @@
     }
   ],
   "designCheck": {
-    "question": "With one interior position free, what possibilities must you compare? Derive the value that would preserve both neighbors, explain how to find how far it reaches, and describe what to do when your best answer keeps only one neighbor.",
-    "answer": "For neighbors a and b, equal integer steps require an even gap and a replacement of (a + b) / 2. Either outer run may continue only if its step matches (b − a) / 2. Independently compare the best left-only and right-only extensions. A valid midpoint can still give a shorter run than one of those choices."
+    "question": "What value makes [4, ?, 8] arithmetic?",
+    "answer": "6. The gap is 4, so each of the two steps must be 2."
   }
 }

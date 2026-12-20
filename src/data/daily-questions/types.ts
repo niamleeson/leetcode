@@ -33,10 +33,12 @@ export interface DailyQuestionDocument {
 export interface PreparationStep {
   title: string;
   concept: string;
+  input?: string;
   prompt: string;
   answer: number | number[] | string;
   hint: string;
   explanation: string;
+  previous?: { prompt: string; answer?: number[] };
 }
 
 export interface DailyPreparation {

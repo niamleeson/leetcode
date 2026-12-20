@@ -22,8 +22,23 @@ function matchesAnswer(input: string, expected: PreparationStep['answer']) {
   return parts.length === expected.length && parts.every((part, i) => numberPattern.test(part) && Number(part) === expected[i]);
 }
 
+function previousSubmission(date: string, { previous, answer }: PreparationStep) {
+  if (!previous) return null;
+  try {
+    const raw = window.localStorage.getItem(`daily-preparation:${date}:${previous.prompt}`);
+    const saved = raw && JSON.parse(raw);
+    if (typeof saved !== 'string') return null;
+    // When a multi-part question becomes a single question, only carry over a full success.
+    if (previous.answer) return matchesAnswer(saved, previous.answer) ? String(answer) : null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
+
 function Exercise({ step, index, date }: { step: PreparationStep; index: number; date: string }) {
-  const [submitted, submit] = useLocalStorage<string | null>(`daily-preparation:${date}:${step.prompt}`, null);
+  const [previous] = useState(() => previousSubmission(date, step));
+  const [submitted, submit] = useLocalStorage<string | null>(`daily-preparation:${date}:${step.prompt}`, previous);
   const [input, setInput] = useState(typeof submitted === 'string' ? submitted : '');
   const checked = submitted === input && input.trim() !== '';
   const correct = checked && matchesAnswer(input, step.answer);
@@ -37,10 +52,12 @@ function Exercise({ step, index, date }: { step: PreparationStep; index: number;
       <h2 id={titleId} className="text-lg font-semibold">{step.title}</h2>
     </div>
     <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700">{step.concept}</p>
+    {step.input && <pre id={titleId + '-input'} className="whitespace-pre-wrap rounded-md bg-gray-950 p-3 font-mono text-sm light:bg-gray-100">{step.input}</pre>}
     <form onSubmit={event => { event.preventDefault(); if (input.trim()) submit(input); }} className="space-y-2">
       <label htmlFor={inputId} className="block font-medium">{step.prompt}</label>
       <div className="flex flex-wrap gap-2">
-        <input id={inputId} value={input} onChange={event => setInput(event.target.value)} autoComplete="off" required
+        <input id={inputId} aria-describedby={step.input ? titleId + '-input' : undefined}
+          value={input} onChange={event => setInput(event.target.value)} autoComplete="off" required
           placeholder={Array.isArray(step.answer) ? 'Numbers separated by commas' : typeof step.answer === 'number' ? 'Your number' : 'Your answer'}
           className="min-h-11 w-full min-w-0 rounded-md border border-gray-600 bg-gray-950 px-3 text-base text-white focus:border-blue-400 light:border-gray-400 light:bg-white light:text-gray-900 sm:w-64" />
         <button type="submit" disabled={!input.trim()} className={buttonStyle + ' disabled:cursor-default disabled:opacity-50'}>Check answer</button>

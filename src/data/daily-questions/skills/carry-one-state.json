@@ -1,13 +1,13 @@
 {
-  "descriptionMarkdown": "Write solve(bits). The array bits contains only 0 and 1. Return the number of consecutive ones at the very end. An empty array has a trailing run of length 0.\n\nDynamic programming (DP) solves a series of smaller questions by reusing answers it has already found. Here each smaller question asks how many ones end at the latest bit. That answer is the state. Read left to right and carry just this state into the next update.\n\n**Examples**\n\n```text\nbits = [1, 1, 1, 0, 1, 1]\nOutput = 2\n```\n\nThe earlier three ones form the longest run anywhere. Only the last two reach the end.\n\n```text\nbits = [0, 1, 1, 0]\nOutput = 0\n```\n\nThe final zero ends the run, even though two ones came immediately before it.",
+  "descriptionMarkdown": "Write `solve(bits)` to count the **consecutive 1s at the end** of a list of 0s and 1s. Return `0` for an empty list.\n\n**Examples**\n\n```text\nbits = [1, 1, 0, 1]\nOutput = 1\n```\n\nOnly the last 1 comes after the zero.\n\n```text\nbits = [0, 1, 1, 0]\nOutput = 0\n```\n\nThe list ends in 0.",
   "solutions": [
     {
-      "title": "Carry one DP state",
-      "intuition": "Imagine covering the old bits with your hand. If the last thing you remember is “my trailing run has length two,” a new 1 changes the answer to three. A new 0 changes it to zero regardless of what lies under your hand.",
-      "approach": "Start the run length at 0 before reading any bits. Visit each bit once. Increase the length on a 1 and reset it to 0 on a 0. Return the length after the final bit.",
+      "title": "Keep one count",
+      "intuition": "A run is a group of consecutive values. To extend a run of 1s, you only need its current length.",
+      "approach": "Start at 0. Read left to right. Add 1 for each 1 and reset to 0 at each 0. Return the final count.",
       "hints": [
-        "What should the answer be before the first bit arrives?",
-        "If the incoming bit is 1, which previous run touches it? What length can end at a 0?"
+        "What count should you have before reading any bits?",
+        "Try saying the count aloud after each bit."
       ],
       "code": "function solve(bits) {\n    let run = 0;\n    for (const bit of bits) {\n        if (bit === 1) {\n            run++;\n        } else {\n            run = 0;\n        }\n    }\n    return run;\n}",
       "pythonCode": "def solve(bits):\n    run = 0\n    for bit in bits:\n        if bit == 1:\n            run += 1\n        else:\n            run = 0\n    return run",
@@ -15,18 +15,40 @@
         "javascript": "FUNCTION count the trailing ones\n    Set the current run length to zero\n    FOR each bit from left to right\n        IF the bit is one, add one to the run length\n        OTHERWISE reset the run length to zero\n    RETURN the current run length",
         "python": "FUNCTION count the trailing ones\n    Begin with an empty run of length zero\n    FOR each bit in arrival order\n        Extend the run by one for a one\n        Reset the run to zero for a zero\n    RETURN the length after the last bit"
       },
-      "walkthrough": "1. For [1, 1, 1, 0, 1, 1], run starts at 0. Indices 0, 1, and 2 raise it to 1, 2, then 3.\n2. At index 3 the bit is 0, so set run to 0. The earlier three ones no longer touch the end.\n3. Indices 4 and 5 raise run to 1 and then 2. Return 2.",
-      "pythonWalkthrough": "1. Set run to 0 before the loop. On the first three iterations, bit equals 1 and run takes the values 1, 2, and 3.\n2. The fourth bit is 0. The else branch resets run to 0.\n3. The last two bits are 1, so the next lengths are 1 and 2. Return the final value, 2.",
-      "explanation": "The base case is the answer before any bits arrive. It is 0 because there are no ones yet. The transition updates the answer when one bit arrives. A 1 extends the previous trailing run by one, and a 0 ends it. For example, after [1, 1, 1, 0] the maximum seen so far is 3 but the trailing length is 0. If another 1 arrives, the new trailing length is 1. Reusing the old trailing length takes constant work per bit, for O(n) time and one counter overall.",
+      "walkthrough": "1. Start with run = 0.\n2. The first two 1s raise the count to 1, then 2.\n3. The 0 resets it. The last 1 brings it to 1. Return 1.",
+      "pythonWalkthrough": "1. Start with run = 0.\n2. The first two 1s raise the count to 1, then 2.\n3. The 0 resets it. The last 1 brings it to 1. Return 1.",
+      "explanation": "This is a small example of dynamic programming (DP). After each bit, you reuse the previous answer to get the next one. The count you carry forward is the DP state.",
       "timeComplexity": "O(n)",
       "spaceComplexity": "O(1)",
       "variables": {
         "n": "number of bits"
       },
-      "example": "bits = [1, 1, 1, 0, 1, 1]\nOutput = 2"
+      "example": "bits = [1, 1, 0, 1]\nOutput = 1"
     }
   ],
   "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "want": 1
+    },
+    {
+      "args": [
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "want": 0
+    },
     {
       "args": [
         [
@@ -76,17 +98,6 @@
     {
       "args": [
         [
-          0,
-          1,
-          1,
-          0
-        ]
-      ],
-      "want": 0
-    },
-    {
-      "args": [
-        [
           1,
           0,
           1,
@@ -98,7 +109,7 @@
     }
   ],
   "designCheck": {
-    "question": "Two streams end with [1, 1, 0] and [0, 1, 1]. Both have seen a longest run of 2. If the next bit is 1 in both streams, will their new trailing lengths agree? Describe the one number you would keep, its starting value, and how each possible bit changes it.",
-    "answer": "The new trailing lengths are 1 and 3. Before reading anything, the trailing length is 0. A zero resets it to 0 and a one adds 1. Remembering the longest run seen anywhere loses the information about what touches the end."
+    "question": "You counted two 1s in a row. What happens at a 0?",
+    "answer": "The count goes back to 0. Any new run starts after that zero."
   }
 }

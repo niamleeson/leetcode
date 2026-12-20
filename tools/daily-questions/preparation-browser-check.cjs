@@ -25,7 +25,7 @@ const savedAnswers = {
 };
 const originalChecks = {
   '2026-12-16': ['Spot the break', 'Count the run ending here', 'Count the run starting here', 'Bridge the gap',
-    'Keep the longer side', 'Handle the ends and the option to skip', 'Choose the replacement yourself'],
+    'Keep the longer side', 'Change the first value or skip?', 'Choose the replacement yourself'],
   '2026-12-17': ['Read the step', 'Count a run ending here', 'Count a run starting here', 'Find an integer midpoint',
     'Extend a run at one end', 'Check both sides of the midpoint', 'Choose the best change'],
 };
@@ -87,6 +87,11 @@ async function checkInlineSolution(page, chapter, lesson) {
 async function checkExercise(page, check, index) {
   const region = page.getByRole('region', { name: check.title, exact: true });
   const input = region.getByRole('textbox', { name: check.prompt, exact: true });
+  if (check.input) {
+    const example = region.locator('pre');
+    assert.equal(await example.textContent(), check.input);
+    assert.equal(await input.getAttribute('aria-describedby'), await example.getAttribute('id'));
+  }
   const submit = region.getByRole('button', { name: 'Check answer', exact: true });
   assert.equal(await input.inputValue(), '');
   assert.equal(await submit.isDisabled(), true);
@@ -188,7 +193,7 @@ async function checkFreshDeepLink(context, chapter) {
   try {
     const saved = savedAnswers[chapter.date];
     const lesson = chapter.lessons.find(item => item.slug === saved.slug);
-    const check = lesson.checks.find(item => item.prompt === saved.prompt);
+    const check = lesson.checks.find(item => (item.previous?.prompt ?? item.prompt) === saved.prompt);
     assert.ok(check, 'Original saved exercise must be available at its lesson URL');
     await page.addInitScript(({ date, prompt, answer }) => {
       localStorage.setItem('daily-preparation:' + date + ':' + prompt, JSON.stringify(answer));
@@ -197,6 +202,31 @@ async function checkFreshDeepLink(context, chapter) {
     await heading(page, lesson.title);
     await page.getByRole('region', { name: check.title, exact: true }).getByRole('status').filter({ hasText: /^Correct\./ }).waitFor();
     await checkInlineSolution(page, chapter, lesson);
+  } finally { await page.close(); }
+}
+
+async function checkShortenedAnswers(context, chapter) {
+  const page = await context.newPage();
+  try {
+    const lesson = chapter.lessons.find(item => item.checks?.some(check => check.previous?.answer));
+    const [correct, wrong] = lesson.checks.filter(check => check.previous?.answer);
+    await page.addInitScript(({ date, correct, wrong }) => {
+      const key = 'daily-preparation:' + date + ':';
+      localStorage.setItem(key + correct.prompt, JSON.stringify(correct.answer.join(' ')));
+      localStorage.setItem(key + wrong.prompt, JSON.stringify('0, 0, 0'));
+    }, { date: chapter.date, correct: correct.previous, wrong: wrong.previous });
+    await page.goto(url(lessonRoute(chapter.date, lesson.slug)));
+    const exercise = page.getByRole('region', { name: correct.title, exact: true });
+    await exercise.getByRole('status').filter({ hasText: /^Correct\./ }).waitFor();
+    const input = exercise.getByRole('textbox');
+    assert.equal(await input.inputValue(), String(correct.answer));
+    assert.equal(await page.getByRole('textbox', { name: wrong.prompt, exact: true }).inputValue(), '');
+    await input.fill('999');
+    await input.press('Enter');
+    await exercise.getByRole('status').filter({ hasText: /^Try again\./ }).waitFor();
+    await page.reload();
+    await exercise.getByRole('status').filter({ hasText: /^Try again\./ }).waitFor();
+    assert.equal(await input.inputValue(), '999');
   } finally { await page.close(); }
 }
 
@@ -254,7 +284,10 @@ async function checkRankedWarmup(page) {
     for (const chapter of chapters.filter(chapter => migratedDates.includes(chapter.date))) {
       const context = await browser.newContext();
       context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
-      try { await checkFreshDeepLink(context, chapter); } finally { await context.close(); }
+      try {
+        await checkFreshDeepLink(context, chapter);
+        await checkShortenedAnswers(context, chapter);
+      } finally { await context.close(); }
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ passed: true, chapters: chapters.length,

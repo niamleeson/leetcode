@@ -139,8 +139,21 @@ for (const filename of lessons) {
       for (const field of ['title', 'concept', 'prompt', 'hint', 'explanation']) {
         assert.ok(hasText(step?.[field]), `${exercise}: ${field} is required`);
       }
-      assert.ok(!prompts.has(step.prompt), `${exercise}: each exercise needs a distinct prompt to save responses independently`);
-      prompts.add(step.prompt);
+      if (step.input !== undefined) assert.ok(hasText(step.input), `${exercise}: input must contain text`);
+      const keys = [step.prompt];
+      if (step.previous !== undefined) {
+        assert.ok(hasText(step.previous?.prompt), `${exercise}: missing previous prompt`);
+        keys.push(step.previous.prompt);
+        const old = step.previous.answer;
+        if (old !== undefined) {
+          assert.ok(Array.isArray(old) && old.every(Number.isFinite) && old.includes(step.answer),
+            `${exercise}: the new answer must be part of the previous numeric answer`);
+        }
+      }
+      for (const key of keys) {
+        assert.ok(!prompts.has(key), `${exercise}: each exercise needs a distinct prompt to save responses independently`);
+        prompts.add(key);
+      }
       const answer = step.answer;
       const numericList = Array.isArray(answer) && answer.length > 0 && answer.every(Number.isFinite);
       assert.ok(Number.isFinite(answer) || hasText(answer) || numericList, `${exercise}: use a finite number, nonempty short text, or a nonempty list of finite numbers for the answer`);

@@ -1,14 +1,13 @@
 {
-  "descriptionMarkdown": "Write `solve(nums)` to return the largest length of a contiguous arithmetic subarray you can obtain by replacing at most one value in nums with any integer. You choose both the changed index and the stretch to keep. A subarray keeps every position between its endpoints. Arithmetic means that each consecutive difference has the same value.\n\nHandle up to 100,000 input values, each between −100,000 and 100,000. Return 0 for an empty array. Aim for O(n) time.\n\n**Examples**\n\n```text\nnums = [30, 1, 4, 7, 50, 13, 16, 19, 2]\nOutput = 7\n```\n\n```text\nnums = [12, 12, 12, 60]\nOutput = 4\n```\n\n```text\nnums = [15, 11, 7, 3]\nOutput = 4\n```",
+  "descriptionMarkdown": "You may replace **one number anywhere** with any integer, or make no change. Return the length of the longest stretch of consecutive positions with equal steps.\n\nWrite `solve(nums)` in O(n) time. The array has up to 100,000 integers from −100,000 to 100,000. Return `0` for empty input.\n\n**Examples**\n\n```text\nnums = [30, 1, 4, 7, 50, 13, 16, 19, 2]\nOutput = 7\n```\n\nChange 50 to 10. The run from 1 to 19 has seven values with step 3.\n\n```text\nnums = [15, 11, 7, 3]\nOutput = 4\n```\n\nThe step is already −4 throughout.",
   "solutions": [
     {
-      "title": "Find the best arithmetic repair",
-      "intuition": "The fixed-pivot exercise priced one change using nearby table entries. The same entries can answer for every pivot. Endpoint changes are simpler still. The longest unchanged run can usually gain one position just by continuing its step.",
-      "approach": "Fill the ending and starting length tables. Use the longest unchanged run plus one, capped at n, as the best result attainable by extending one end. Check each interior index as a possible two-sided join. If its neighbor gap is even, count how many values on each side agree with half that gap. Add those counts and the pivot, and keep the maximum.",
+      "title": "Extend one run or join two",
+      "intuition": "The changed number can sit at an end of the winning run or between two neighbors. Check both possibilities.",
+      "approach": "Build the ending and starting tables. Try extending the longest run by one, capped at the array length. Then try every interior index as a midpoint. Keep the best length.",
       "hints": [
-        "If an array of length n already has a run of length n, what is the best answer with at most one change? If a run is shorter, where can you attach one more element?",
-        "After the two tables are ready, which entries describe the unchanged runs immediately outside a candidate pivot?",
-        "When both sides are kept, what value forces the left step to equal the right step? When can you keep just the nearest value on one side?"
+        "A run shorter than the array has room to grow on at least one side.",
+        "For a middle change, check each side against half the neighbor gap."
       ],
       "code": "function solve(nums) {\n    if (nums.length <= 2) return nums.length;\n    const n = nums.length;\n    const ending = Array(n).fill(1);\n    const starting = Array(n).fill(1);\n    let longest = 1;\n    for (let i = 1; i < n; i++) {\n        const step = nums[i] - nums[i - 1];\n        const continues = i >= 2 && nums[i - 1] - nums[i - 2] === step;\n        ending[i] = continues ? ending[i - 1] + 1 : 2;\n        longest = Math.max(longest, ending[i]);\n    }\n    for (let i = n - 2; i >= 0; i--) {\n        const step = nums[i + 1] - nums[i];\n        const continues = i + 2 < n && nums[i + 2] - nums[i + 1] === step;\n        starting[i] = continues ? starting[i + 1] + 1 : 2;\n    }\n\n    let best = Math.min(n, longest + 1);\n    for (let pivot = 1; pivot + 1 < n; pivot++) {\n        const gap = nums[pivot + 1] - nums[pivot - 1];\n        if (gap % 2 !== 0) continue;\n        const step = gap / 2;\n        let left = 1;\n        if (pivot >= 2 && nums[pivot - 1] - nums[pivot - 2] === step) {\n            left = ending[pivot - 1];\n        }\n        let right = 1;\n        if (pivot + 2 < nums.length && nums[pivot + 2] - nums[pivot + 1] === step) {\n            right = starting[pivot + 1];\n        }\n        best = Math.max(best, left + 1 + right);\n    }\n    return best;\n}",
       "pythonCode": "def solve(nums):\n    if len(nums) <= 2:\n        return len(nums)\n    n = len(nums)\n    ending = [1] * n\n    starting = [1] * n\n    longest = 1\n    for i in range(1, n):\n        step = nums[i] - nums[i - 1]\n        continues = i >= 2 and nums[i - 1] - nums[i - 2] == step\n        ending[i] = ending[i - 1] + 1 if continues else 2\n        longest = max(longest, ending[i])\n    for i in range(n - 2, -1, -1):\n        step = nums[i + 1] - nums[i]\n        continues = i + 2 < n and nums[i + 2] - nums[i + 1] == step\n        starting[i] = starting[i + 1] + 1 if continues else 2\n\n    best = min(n, longest + 1)\n    for pivot in range(1, n - 1):\n        gap = nums[pivot + 1] - nums[pivot - 1]\n        if gap % 2:\n            continue\n        step = gap // 2\n        left = 1\n        if pivot >= 2 and nums[pivot - 1] - nums[pivot - 2] == step:\n            left = ending[pivot - 1]\n        right = 1\n        if pivot + 2 < len(nums) and nums[pivot + 2] - nums[pivot + 1] == step:\n            right = starting[pivot + 1]\n        best = max(best, left + 1 + right)\n    return best",
@@ -16,14 +15,14 @@
         "javascript": "FUNCTION find the best length after at most one change\n    For zero, one, or two values, return their count\n    Fill the ending and starting length tables with ones\n    Scan forward, extending the previous length when the last two steps agree\n        Otherwise record the final pair as length two\n        Remember the largest ending length seen\n    Scan backward, extending the next length when the next two steps agree\n        Otherwise record the first pair as length two\n    Set the best length to the largest ending length plus one, capped at the array size\n    For each interior pivot\n        If its two neighbors have an odd gap, skip this two-sided join\n        Set the required step to half the gap\n        Count the left neighbor, taking its full ending length if the preceding step agrees\n        Count the right neighbor, taking its full starting length if the following step agrees\n        Keep the larger of the best length and the two counts plus one\n    Return the best length",
         "python": "FUNCTION find the best length after at most one change\n    For zero, one, or two values, return their count\n    Fill the ending and starting length tables with ones\n    Scan forward, extending the previous length when the last two steps agree\n        Otherwise record the final pair as length two\n        Remember the largest ending length seen\n    Scan backward, extending the next length when the next two steps agree\n        Otherwise record the first pair as length two\n    Set the best length to the largest ending length plus one, capped at the array size\n    For each interior pivot\n        If its two neighbors have an odd gap, skip this two-sided join\n        Set the required step to half the gap\n        Count the left neighbor, taking its full ending length if the preceding step agrees\n        Count the right neighbor, taking its full starting length if the following step agrees\n        Keep the larger of the best length and the two counts plus one\n    Return the best length"
       },
-      "walkthrough": "1. For [30, 1, 4, 7, 50, 13, 16, 19, 2], the ending lengths are [1, 2, 2, 3, 2, 2, 2, 3, 2]. The starting lengths are [2, 3, 2, 2, 2, 3, 2, 2, 1]. The longest unchanged run has 3 values, so an endpoint extension can reach 4.\n2. At index 4, the neighbors of 50 are 7 and 13. Half their gap is 3. Changing 50 to 10 would keep both neighbors.\n3. The step from 4 to 7 matches 3. Look up ending[3] = 3 to keep [1, 4, 7]. The step from 13 to 16 also matches. Look up starting[5] = 3 to keep [13, 16, 19].\n4. These six unchanged values plus the edited one give 7. At the other interior indices the midpoint joins only the immediate neighbors. Return 7 for [1, 4, 7, 10, 13, 16, 19].",
-      "explanation": "Let L be the longest unchanged arithmetic run. Any answer with the edit at an endpoint consists of an unchanged run plus one value, so its length is at most L + 1. If L is shorter than the whole array, at least one end of that longest run has a neighboring position. Change that position to continue the run and attain L + 1. If L equals n, keep the original array.\n\nWhen the edit is strictly inside the chosen stretch, the two immediate neighbors belong to it. Their integer midpoint is the only possible replacement. Each matching outward step admits the full saved run on that side. An outward mismatch still allows the immediate neighbor to belong. These cases cover every edited position and every way it can fit the chosen stretch. Recounting both runs separately for each pivot can take O(n²) time on a long progression. Reusing the tables gives O(1) work per pivot.",
+      "walkthrough": "1. [1, 4, 7] and [13, 16, 19] each have length 3. Extending one gives 4.\n2. At index 4 the neighbors are 7 and 13. Their midpoint is 10, so the step is 3.\n3. Both runs match. Replace 50 with 10 for 3 + 1 + 3 = 7. No other change gives more.",
+      "explanation": "If the changed value sits at an end, removing it leaves an original run. This limits the new length to the longest original run plus one. A change in the middle must split the neighbor gap equally. Testing every integer midpoint covers those cases in one more scan.",
       "timeComplexity": "O(n)",
       "spaceComplexity": "O(n) auxiliary space",
       "variables": {
         "n": "number of values in nums"
       },
-      "pythonWalkthrough": "1. For [30, 1, 4, 7, 50, 13, 16, 19, 2], the ending lengths are [1, 2, 2, 3, 2, 2, 2, 3, 2]. The starting lengths are [2, 3, 2, 2, 2, 3, 2, 2, 1]. The longest unchanged run has 3 values, so an endpoint extension can reach 4.\n2. At index 4, the neighbors of 50 are 7 and 13. Half their gap is 3. Changing 50 to 10 would keep both neighbors.\n3. The step from 4 to 7 matches 3. Look up ending[3] = 3 to keep [1, 4, 7]. The step from 13 to 16 also matches. Look up starting[5] = 3 to keep [13, 16, 19].\n4. These six unchanged values plus the edited one give 7. At the other interior indices the midpoint joins only the immediate neighbors. Return 7 for [1, 4, 7, 10, 13, 16, 19].",
+      "pythonWalkthrough": "1. [1, 4, 7] and [13, 16, 19] each have length 3. Extending one gives 4.\n2. At index 4 the neighbors are 7 and 13. Their midpoint is 10, so the step is 3.\n3. Both runs match. Replace 50 with 10 for 3 + 1 + 3 = 7. No other change gives more.",
       "example": "nums = [30, 1, 4, 7, 50, 13, 16, 19, 2]\nOutput = 7"
     }
   ],
@@ -47,10 +46,10 @@
     {
       "args": [
         [
-          12,
-          12,
-          12,
-          60
+          15,
+          11,
+          7,
+          3
         ]
       ],
       "want": 4
@@ -58,10 +57,10 @@
     {
       "args": [
         [
-          15,
-          11,
-          7,
-          3
+          12,
+          12,
+          12,
+          60
         ]
       ],
       "want": 4
@@ -154,7 +153,7 @@
     }
   ],
   "designCheck": {
-    "question": "Sketch an O(n) solution before viewing the code. What information must be available on each side of an edit? Which comparisons decide how far to join? Explain how your algorithm can win with an edit at the end of a run, and how it handles zero changes.",
-    "answer": "Build ending and starting arithmetic lengths by comparing adjacent differences. The longest unchanged run can gain one position at an end, up to the array length. For each interior candidate, test whether its two unchanged neighbors have an integer midpoint. Extend each side independently if its step agrees, then compare that bridge against the best endpoint extension. An unchanged full-array run already attains the cap."
+    "question": "How far can one change extend an end of a run?",
+    "answer": "By one position. If the run fills the array, keep its current length."
   }
 }
