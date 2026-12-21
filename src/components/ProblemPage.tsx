@@ -75,7 +75,7 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
   const prose = solutionProse(solution, codeLanguage);
 
   return (
-    <div className={`space-y-6 ${dailyQuestion?.compareSolutions ? '' : 'max-w-3xl'}`}>
+    <div className={`space-y-6 ${dailyQuestion?.compareSolutions || dailyQuestion?.runKind ? '' : 'max-w-3xl'}`}>
       {track && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={position?.backUrl ?? trackUrl(track.slug)}>← {track.title}</Link>}
       {mostSolved && <Link className="text-sm text-blue-400 hover:underline light:text-blue-700" to={'/algo-practice/top-1000/' + problemId}>← Lessons for #{problemId}</Link>}
       {/* Back + Header */}

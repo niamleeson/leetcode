@@ -9,3 +9,7 @@ For a dedicated skill, store the worked coding task in `src/data/daily-questions
 For short answer checks, add `checks` to the relevant lesson reference. Each has a `title`, `concept`, `prompt`, `answer`, `hint`, and `explanation`. Use `input` to show an example on its own line. Ask for one number, one ordered list, or a short text answer. The app saves responses by date and prompt. When rewording the same exercise, keep its old prompt in `previous.prompt`. When narrowing a multi-part exercise to one number, also include the original list in `previous.answer` so only correct submissions carry over.
 
 Run `npm run daily:check`, `npm run daily:test`, and `node tools/algo-practice/check.cjs`. The last command runs the coding lesson cases in both languages. With Playwright available, run `node tools/daily-questions/preparation-browser-check.cjs http://127.0.0.1:5193/leetcode/` against a running app. Every saved date requires a chapter.
+
+## Animated walkthroughs
+
+The December 16 and 17 entries opt in with `runKind`. The player highlights the original saved source in both languages. If those implementations change, update their line numbers in `src/data/walkthroughs/dailyRuns.ts`. Run `npx vitest run --config vitest.walkthrough.config.ts src/data/walkthroughs/dailyRuns.test.ts` for the examples and exhaustive checks on short arrays. Run `node tools/daily-questions/animation-browser-check.cjs http://127.0.0.1:5193/leetcode/` against the app to check playback, highlighting, and narrow screens.

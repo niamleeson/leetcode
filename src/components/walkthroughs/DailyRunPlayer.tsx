@@ -1,0 +1,179 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import type { DailySavedSolution } from '../../data/daily-questions/types';
+import { buildRunFrames, runExamples, type RunKind } from '../../data/walkthroughs/dailyRuns';
+import { useProgrammingLanguage } from '../../hooks/useProgrammingLanguage';
+import ProgrammingLanguageToggle from '../ProgrammingLanguageToggle';
+import WalkthroughCode from './WalkthroughCode';
+import RunDiagram from './RunDiagram';
+import './dailyRunPlayer.css';
+
+const paths = {
+  reset: 'M3 10a9 9 0 1 1 2 8 M3 4v6h6',
+  expand: 'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',
+  close: 'M5 5l14 14M19 5L5 19',
+  previous: 'M20 12H4m7-7-7 7 7 7',
+  next: 'M4 12h16m-7-7 7 7-7 7',
+  play: 'M7 4v16l13-8z',
+  pause: 'M6 5h3v14H6zM15 5h3v14h-3z',
+};
+function Icon({ name }: {name: keyof typeof paths}) {
+  return <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"
+    fill={name === 'play' || name === 'pause' ? 'currentColor' : 'none'}
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d={paths[name]}/>
+  </svg>;
+}
+
+export default function DailyRunPlayer({ kind, solution }: { kind: RunKind; solution: DailySavedSolution }) {
+  const examples = runExamples[kind];
+  const [example, setExample] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [expanded, setExpanded] = useState(false);
+  const [language, setLanguage] = useProgrammingLanguage();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const codePane = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const { nums } = examples[example];
+  const frames = useMemo(() => buildRunFrames(kind, nums), [kind, nums]);
+  const last = frames.length - 1;
+  const frame = frames[index];
+  const lines = frame.lines[language];
+  const source = language === 'python' ? solution.pythonCode! : solution.code;
+  const title = kind === 'arithmetic' ? 'Join arithmetic runs' : 'Join non-decreasing runs';
+
+  function seek(target: number) {
+    setPlaying(false);
+    setIndex(Math.max(0, Math.min(last, target)));
+  }
+  function play() {
+    if (index === last) setIndex(0);
+    setPlaying(value => !value);
+  }
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      setIndex(index + 1);
+      if (index + 1 === last) setPlaying(false);
+    }, 3400 / speed);
+    return () => window.clearTimeout(timer);
+  }, [index, last, playing, speed]);
+
+  useLayoutEffect(() => {
+    if (expanded) dialog.current?.showModal();
+  }, [expanded]);
+
+  // Follow the active lines inside the code pane without moving the article.
+  useLayoutEffect(() => {
+    const pre = codePane.current?.querySelector('pre');
+    if (!pre) return;
+    function follow() {
+      const active = pre!.querySelectorAll<HTMLElement>('[aria-current="step"]');
+      if (!active.length) return;
+      const first = active[0].getBoundingClientRect();
+      const end = active[active.length - 1].getBoundingClientRect();
+      const box = pre!.getBoundingClientRect();
+      if (first.top < box.top + 12 || end.bottom > box.bottom - 12 || index === 0) {
+        pre!.scrollTop += (first.top + end.bottom - box.top - box.bottom) / 2;
+      }
+    }
+    follow();
+    if (typeof ResizeObserver === 'undefined') return;
+    const resize = new ResizeObserver(follow);
+    resize.observe(pre);
+    return () => resize.disconnect();
+  }, [lines, expanded, index]);
+
+  function keys(e: KeyboardEvent) {
+    if (e.altKey || e.metaKey || e.ctrlKey || (e.target as Element).closest('input, select, pre')) return;
+    if (e.key === 'ArrowLeft') seek(index - 1);
+    else if (e.key === 'ArrowRight') seek(index + 1);
+    else if (e.key === 'Home') seek(0);
+    else if (e.key === 'End') seek(last);
+    else if (e.key === ' ' && !(e.target as Element).closest('button, summary')) play();
+    else return;
+    e.preventDefault();
+  }
+
+  const content = <div className="run-player" ref={body} tabIndex={0} onKeyDown={keys}>
+    <header className="run-header">
+      <div><span className="run-kicker">Step by step</span><h2>{title}</h2></div>
+      <div className="run-tools">
+        <select aria-label="Walkthrough example" value={example} onChange={e => {
+          setExample(Number(e.target.value));
+          seek(0);
+        }}>
+          {examples.map(({ label }, i) => <option key={i} value={i}>{label}</option>)}
+        </select>
+        <button type="button" className="run-icon" title="Reset" aria-label="Reset walkthrough" onClick={() => seek(0)}><Icon name="reset"/></button>
+        <button type="button" className="run-icon" ref={toggle} title={expanded ? 'Exit full screen' : 'Full screen'}
+          aria-label={expanded ? 'Exit full screen' : 'Full screen'}
+          onClick={() => expanded ? dialog.current?.close() : setExpanded(true)}>
+          <Icon name={expanded ? 'close' : 'expand'}/>
+        </button>
+      </div>
+    </header>
+    <div className="run-layout">
+      <div className="run-stage">
+        <div className="run-phase">
+          <h3>{frame.title}</h3>
+          {(frame.longest ?? frame.best) !== undefined && <span className="run-metric">
+            {frame.best !== undefined ? 'best' : 'longest'} = <b key={frame.best ?? frame.longest}>{frame.best ?? frame.longest}</b>
+          </span>}
+        </div>
+        <RunDiagram kind={kind} nums={nums} frame={frame}/>
+        <div className="run-caption" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+          <div key={index} className="run-text">
+            <strong>{frame.formula}</strong>
+            <p>{frame.caption}</p>
+          </div>
+        </div>
+        <div className="run-timeline">
+          <input type="range" min={0} max={last} value={index} aria-label="Walkthrough step"
+            aria-valuetext={`Step ${index + 1} of ${last + 1}`} onChange={e => seek(Number(e.target.value))}/>
+          <div className="run-controls">
+            <button type="button" className="run-icon" title="Previous step" aria-label="Previous step"
+              disabled={!index} onClick={() => seek(index - 1)}><Icon name="previous"/></button>
+            <button type="button" className="run-play" onClick={play}>
+              <Icon name={playing ? 'pause' : index === last ? 'reset' : 'play'}/>
+              {playing ? 'Pause' : index === last ? 'Replay' : 'Play'}
+            </button>
+            <span className="run-step"><span>Step </span>{index + 1} / {last + 1}</span>
+            <select aria-label="Playback speed" value={speed} onChange={e => setSpeed(Number(e.target.value))}>
+              {[0.5, 1, 1.5, 2].map(s => <option key={s} value={s}>{s}×</option>)}
+            </select>
+            <button type="button" className="run-icon" title="Next step" aria-label="Next step"
+              disabled={index === last} onClick={() => seek(index + 1)}><Icon name="next"/></button>
+          </div>
+        </div>
+      </div>
+      <div className="run-code" ref={codePane}>
+        <ProgrammingLanguageToggle language={language} setLanguage={setLanguage}/>
+        <WalkthroughCode language={language} code={source} lines={lines} enabled/>
+      </div>
+    </div>
+    <details className="run-transcript">
+      <summary>All steps as text</summary>
+      <ol>{frames.map((item, i) => <li key={i}>
+        <button type="button" aria-current={i === index ? 'step' : undefined} onClick={() => {
+          seek(i);
+          body.current?.focus({ preventScroll: true });
+          body.current?.scrollIntoView({ block: 'start' });
+        }}>
+          <b>{i + 1}. {item.title}</b> · {item.formula}<br/>{item.caption}
+        </button>
+      </li>)}</ol>
+    </details>
+  </div>;
+
+  return <section aria-label="Animated walkthrough" className="run-shell">
+    {expanded
+      ? <dialog className="run-modal" ref={dialog} aria-label={title} onClose={() => {
+        setExpanded(false);
+        requestAnimationFrame(() => toggle.current?.focus({ preventScroll: true }));
+      }}>{content}</dialog>
+      : content}
+  </section>;
+}
