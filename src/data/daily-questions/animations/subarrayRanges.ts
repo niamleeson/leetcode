@@ -4,7 +4,7 @@ const term = (n: number) => (n < 0 ? `(${n})` : String(n));
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
 function ranges(nums: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const n = nums.length;
   const sums = [0, 0];
   const totals = () => `max sum = ${sums[0]}     min sum = ${sums[1]}`;
@@ -71,7 +71,7 @@ function ranges(nums: number[]) {
     const winner = nums.lastIndexOf(Math.max(...nums));
     const examples = range(winner + 1).flatMap((i) => range(n - winner, winner).map((j) => slice(i, j, winner)));
     const value = nums[winner];
-    show(
+    idea(
       27,
       25,
       'How often does one index win?',
@@ -100,14 +100,16 @@ function ranges(nums: number[]) {
       ],
       note: mid === undefined ? totals() : `Stack top = index ${mid}    New = index ${incoming}`,
     });
-    show(
+    (maximum && n === 1 ? idea : show)(
       [4, 5, 6],
       [5, 6, 7],
       `Count each ${kind}`,
       `A ${stronger} or equal value wins`,
-      maximum
-        ? 'The stack holds indices. Each waits to see how far its value can stay the largest.'
-        : 'Start over for the smallest values. A tie still goes to the later index.',
+      n === 1
+        ? 'A single number is both largest and smallest. Its two contributions cancel.'
+        : maximum
+          ? 'The stack holds indices. Each waits to see how far its value can stay the largest.'
+          : 'Start over for the smallest values. A tie still goes to the later index.',
       view(),
     );
     for (let right = 0; right <= n; right++) {

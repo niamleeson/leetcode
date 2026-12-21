@@ -1,7 +1,7 @@
 import { lesson, range, story, type Edge } from './story';
 
 function farmland(land: number[][]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const groups: number[][] = [],
     found: Edge[] = [];
   const view = (focus?: Edge, region?: Edge[]) => ({
@@ -21,7 +21,15 @@ function farmland(land: number[][]) {
     for (const [c, cell] of cells.entries()) {
       const spot: Edge = [r, c];
       if (!cell) {
-        if (!r && !c) show(8, [8, 9], 'Skip empty land', 'cell = 0', 'Only a 1 can start a field.', view(spot));
+        if (!r && !c)
+          (land.some((line) => line.includes(1)) ? show : idea)(
+            8,
+            [8, 9],
+            'Skip empty land',
+            'cell = 0',
+            'Only a 1 can start a field.',
+            view(spot),
+          );
         continue;
       }
       if (land[r - 1]?.[c] || cells[c - 1]) {
@@ -42,7 +50,7 @@ function farmland(land: number[][]) {
         range(bottom - r + 1, r).flatMap((i) => range(right - c + 1, c).map((j): Edge => [i, j]));
       show(
         [8, 9, 10],
-        [8, 10, 12],
+        [10, 12],
         'Mark the top left',
         `corner = [${r}, ${c}]`,
         'There is no 1 above or to the left. Follow the edges from here.',
@@ -73,13 +81,16 @@ function farmland(land: number[][]) {
       const box = [r, c, bottom, right];
       groups.push(box);
       found.push(...rectangle());
-      show(
+      (groups.length === 1 ? idea : show)(
         20,
         21,
         'Save the rectangle',
         JSON.stringify(box),
-        'Record the top row, left column, bottom row and right column.',
-        view(),
+        `From (${r}, ${c}) to (${bottom}, ${right}), both corners count. Save the two row and column pairs.`,
+        {
+          ...view(spot, rectangle()),
+          note: `${bottom - r + 1} × ${right - c + 1} = ${rectangle().length} cells    ·    Field ${groups.length}`,
+        },
       );
     }
   return end(
@@ -95,7 +106,7 @@ function farmland(land: number[][]) {
 }
 
 function pyramids(grid: number[][]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const cols = grid[0].length;
   const counts: number[] = [];
   const view = (heights?: number[][], focus?: Edge, region?: Edge[], note = '1 = fertile   ·   0 = barren') => ({
@@ -125,7 +136,7 @@ function pyramids(grid: number[][]) {
     .find(({ tip, dir }) => layer(tip, dir, 1).every(([r, c]) => grid[r]?.[c] === 1));
   if (preview) {
     const { tip, dir } = preview;
-    show(
+    idea(
       23,
       22,
       'Draw the smallest pyramid',
@@ -144,7 +155,7 @@ function pyramids(grid: number[][]) {
       );
     }
   } else {
-    show(
+    idea(
       23,
       22,
       'Look for the missing support',

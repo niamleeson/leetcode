@@ -1,7 +1,7 @@
 import { lesson, range, row, story, type Board } from './story';
 
 function multiples(n: number, a: number, b: number, c: number) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const gcd = (x: number, y: number): number => (y === 0 ? x : gcd(y, x % y));
   const lcm = (x: number, y: number) => (x / gcd(x, y)) * y;
   const divisors = [a, b, c],
@@ -31,7 +31,7 @@ function multiples(n: number, a: number, b: number, c: number) {
       note: 'Each row marks multiples of one divisor',
     },
   );
-  show(
+  idea(
     29,
     19,
     'Count each number once',
@@ -182,7 +182,7 @@ function multiples(n: number, a: number, b: number, c: number) {
 }
 
 function products(nums: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const gcd = (x: number, y: number): number => (y ? gcd(y, x % y) : x);
   let best = 0,
     start = 0;
@@ -196,26 +196,32 @@ function products(nums: number[]) {
       row('GCD', [g]),
       row('LCM', [l]),
     ];
-    show(
-      [18, 19, 20, 21],
-      [5, 6],
-      'Start a new range',
-      `start = ${i}   ·   best = ${best}`,
-      'Grow from this index. Look for a product equal to the GCD times the LCM.',
-      [row('nums', nums, i), row('best', [best])],
-    );
+    if (i === 0)
+      show(
+        [18, 19, 20, 21],
+        [5, 6],
+        'Start a new range',
+        `start = ${i}   ·   best = ${best}`,
+        'GCD is the largest shared divisor. LCM is the smallest shared multiple. Multiply them.',
+        [row('nums', nums, i), row('best', [best])],
+      );
     for (let j = i; j < nums.length; j++) {
       const x = nums[j];
       prod *= x;
       g = gcd(g, x);
       l = (l / gcd(l, x)) * x;
       const target = g * l;
-      show(
+      const equal = prod === target;
+      (i === 0 && j === 1 ? idea : show)(
         [25, 26, 27, 29],
         [8, 9, 10, 11],
-        `Include ${x}`,
-        `${prod} ${prod === target ? '=' : prod > target ? '>' : '<'} ${g} × ${l}`,
-        `The product is ${prod}. The GCD times the LCM is ${target}.`,
+        j === i && i > 0 ? `Start again at index ${i}` : `Include ${x}`,
+        `${prod} ${equal ? '=' : prod > target ? '>' : '<'} ${g} × ${l}`,
+        i === 0 && j === 1
+          ? `${nums[0]} × ${nums[1]} = ${prod}. For two values, the GCD and LCM always multiply to that same number.`
+          : equal
+            ? `Both sides equal ${prod}. The highlighted range qualifies.`
+            : `Compare the product ${prod} with GCD × LCM, which is ${target}.`,
         view(j),
       );
       if (prod === target) {
@@ -223,23 +229,30 @@ function products(nums: number[]) {
         if (longer) {
           best = j - i + 1;
           start = i;
+          show(
+            [31, 32],
+            [12, 13],
+            'Save a longer match',
+            `length = ${j - i + 1}   ·   best = ${best}`,
+            'The two sides match. Try extending the range again.',
+            {
+              rows: [row('nums', nums, undefined, { good: range(best, start) }), row('best', [best], 0)],
+              note: `${prod} = ${g} × ${l}`,
+            },
+          );
         }
-        show(
-          [31, 32],
-          [12, 13],
-          longer ? 'Save a longer match' : 'Keep the best length',
-          `length = ${j - i + 1}   ·   best = ${best}`,
-          'The two sides match. Try extending the range again.',
-          view(j),
-        );
       } else if (prod > target) {
         show(
           [33, 34],
           [14, 15],
           'Stop this range',
           `${prod} > ${target}`,
-          'The LCM can only grow as fast as the product. The GCD cannot increase, so this range can never catch up.',
-          view(j),
+          'Adding x multiplies the product by x. The LCM grows by at most x, and the GCD cannot grow.',
+          [
+            row('nums', nums, undefined, { bad: range(j - i + 1, i) }),
+            row('product', [prod], undefined, { bad: 0 }),
+            row('GCD×LCM', [target]),
+          ],
         );
         break;
       }
@@ -268,17 +281,27 @@ class Solution:
         return best`;
 
 function stream(nums: number[], queries: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   let prefix = [1];
   const result: number[] = [];
-  const view = (i: number, k?: number) => [
-    row('stream', nums, k ? undefined : i, {
-      dim: range(nums.length - i - 1, i + 1),
-      band: k ? [nums.length - k, nums.length - 1] : undefined,
-    }),
-    row('prefix', prefix, prefix.length - 1, { read: k ? prefix.length - 1 - k : -1 }),
-    row('answers', result),
-  ];
+  const view = (i: number, k?: number) => {
+    const base = i + 1 - (prefix.length - 1);
+    const boundary = k ? nums.length - k : -1;
+    const slots = nums.length + 1;
+    return [
+      row('stream', nums, k ? undefined : i, {
+        slots,
+        offset: 1,
+        columnLabels: ['', ...range(nums.length).map(String)],
+        dim: range(nums.length - i - 1, i + 1),
+        bad: k && boundary < base ? base - 1 : undefined,
+        read: k && boundary >= base ? range(boundary - base, base) : undefined,
+        band: k ? [boundary, nums.length - 1] : undefined,
+      }),
+      row('prefix', prefix, prefix.length - 1, { slots, offset: base, read: k ? boundary - base : -1 }),
+      row('answers', result),
+    ];
+  };
   show(
     3,
     3,
@@ -326,14 +349,16 @@ function stream(nums: number[], queries: number[]) {
       denom = prefix[count - k],
       answer = zero ? 0 : prefix[count] / denom;
     result.push(answer);
-    show(
+    (result.length === 1 ? idea : show)(
       zero ? 20 : [23, 24, 25],
       zero ? 14 : 15,
       zero ? 'The range crosses zero' : 'Divide out the earlier numbers',
       zero ? `${k} > ${count}   →   0` : `${prefix[count]} ÷ ${denom} = ${answer}`,
       zero
         ? 'The selected numbers include a zero. Their product is zero.'
-        : `The prefix before this range is ${denom}. Dividing cancels those earlier factors.`,
+        : k === count
+          ? 'The range starts at the reset. Divide by the starting product of 1.'
+          : `Divide out ${nums.slice(last + 1 - count, last + 1 - k).join(' × ')}. Only the selected factors ${nums.slice(-k).join(' × ')} remain.`,
       view(last, k),
     );
   }

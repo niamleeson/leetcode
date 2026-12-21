@@ -13,7 +13,7 @@ const examples = [
 ];
 
 async function check(browser, width) {
-  const page = await browser.newPage({ viewport: { width, height: 840 },
+  const page = await browser.newPage({ viewport: { width, height: width === 320 ? 667 : 840 },
     reducedMotion: width === 320 ? 'reduce' : 'no-preference' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -40,9 +40,41 @@ async function check(browser, width) {
         }
         if (document.documentElement.scrollWidth > innerWidth + 1 || r.scrollWidth > r.clientWidth + 1 ||
             r.querySelector('.run-stage').scrollWidth > r.querySelector('.run-stage').clientWidth + 1) issues.push('overflow');
+        // With reduced motion these are the final glyph positions, including on a narrow phone.
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const svg = r.querySelector('.run-diagram');
+          const box = svg.getBoundingClientRect();
+          const words = [...svg.querySelectorAll('text')].filter(t => t.textContent)
+            .map(t => ({ label: t.textContent, rect: t.getBoundingClientRect() })).filter(t => t.rect.width);
+          for (const [i, { label, rect }] of words.entries()) {
+            if (rect.left < box.left - 2 || rect.right > box.right + 2 ||
+                rect.top < box.top - 2 || rect.bottom > box.bottom + 2) issues.push('clipped ' + label);
+            for (let j = 0; j < i; j++) {
+              const other = words[j].rect;
+              if (Math.min(rect.right, other.right) - Math.max(rect.left, other.left) > 1 &&
+                  Math.min(rect.bottom, other.bottom) - Math.max(rect.top, other.top) > 1)
+                issues.push('overlap between ' + words[j].label + ' and ' + label);
+            }
+          }
+        }
         return issues;
       });
       assert.deepEqual(issues, [], width + 'px ' + page.url() + ' step ' + await step());
+    };
+    const checkIdea = async last => {
+      const jump = button('Jump to key idea');
+      await jump.click();
+      const index = await step();
+      assert.ok(index > 0 && index < last);
+      assert.equal(await jump.getAttribute('aria-current'), 'step');
+      assert.equal(await button('Play').count(), 1);
+      await checked();
+      const decision = await img.getAttribute('aria-label');
+      await button('Previous step').click();
+      assert.equal(await step(), index - 1);
+      await button('Next step').click();
+      assert.equal(await img.getAttribute('aria-label'), decision);
+      return index;
     };
     for (const [date, id, best, formula] of examples) {
       await page.goto(base + '#/problem/' + id + '?daily=' + date);
@@ -64,6 +96,8 @@ async function check(browser, width) {
         if (await root.locator('.run-text strong').textContent() === formula) winning = i;
       }
       assert.ok(winning);
+      assert.equal(await checkIdea(end), winning);
+      await slider.fill(String(end));
       assert.ok(await button('Next step').isDisabled());
       await button('Previous step').click();
       assert.equal(await root.locator('.run-text strong').textContent(), 'return ' + best);
@@ -102,6 +136,8 @@ async function check(browser, width) {
       await page.waitForFunction(() => document.querySelector('.run-player input').value === '1');
       await button('Pause').click();
       assert.equal(await step(), 1);
+      await button('Play').click();
+      await checkIdea(end);
       await slider.fill(String(end - 1));
       await button('Play').click();
       await button('Replay').waitFor();
@@ -111,7 +147,7 @@ async function check(browser, width) {
       console.log(width + 'px #' + id + ': ' + (end + 1) + ' frames, both languages, fullscreen, controls and 3 examples passed');
     }
     for (const {date, id} of entries) {
-      if (examples.some(([, problemId]) => problemId === id)) continue;
+      // Check every alternate input, including the two walkthroughs exercised above.
       await page.goto(base + '#/problem/' + id + '?daily=' + date);
       await page.locator('time[datetime="' + date + '"]').waitFor();
       await root.waitFor();
@@ -128,10 +164,11 @@ async function check(browser, width) {
         assert.equal(await step(), 0);
         const last = Number(await slider.getAttribute('max'));
         assert.ok(last > 0);
+        const key = await checkIdea(last);
         for (const lang of ['JavaScript', 'Python']) {
           await button(lang).click();
           await root.locator('pre code.language-' + lang.toLowerCase()).waitFor();
-          const steps = width === 320 ? Array.from({length: last + 1}, (_, j) => j) : [0, Math.floor(last / 2), last];
+          const steps = width === 320 ? Array.from({length: last + 1}, (_, j) => j) : [0, key, Math.floor(last / 2), last];
           for (const j of steps) {
             await slider.fill(String(j));
             await checked();

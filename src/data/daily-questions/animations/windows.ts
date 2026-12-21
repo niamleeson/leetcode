@@ -1,7 +1,7 @@
 import { lesson, range, row, story } from './story';
 
 function unique(nums: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const n = nums.length,
     levels = [nums];
   // Display the raw windows before introducing the compact names used by the solution.
@@ -38,13 +38,13 @@ function unique(nums: number[]) {
   for (let k = 1; k <= n; k++) {
     const board = byHand(k),
       hit = board.rows.find((r) => r.result === 'once');
-    show(
+    (hit ? idea : show)(
       1,
       2,
       `Compare length ${k} by hand`,
       hit ? `[${hit.cells.join(', ')}] occurs once` : 'Every window repeats',
       hit
-        ? `The green window starts at ${hit.offset}. No shorter window works.`
+        ? `The window at index ${hit.offset} occurs only once. No shorter window works.`
         : `The first row appears again. Every window repeats, so try length ${k + 1}.`,
       board,
     );
@@ -146,7 +146,7 @@ function unique(nums: number[]) {
       counts.set(key, (counts.get(key) ?? 0) + 1);
       pairs.push(key);
       show(
-        [26, 27, 28, 29],
+        [28, 29],
         [23, 24, 25],
         `Count the window at ${i}`,
         `(${key})   ·   count = ${counts.get(key)}`,

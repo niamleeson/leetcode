@@ -50,8 +50,9 @@
 .run-header { flex-wrap: wrap; padding: 3px 0 14px; }
 .run-kicker { color: var(--run-action); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
 .run-header h2 { font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.run-header > div:first-child { flex: 1 1 min-content; }
 .run-tools { gap: 8px; }
-.run-icon, .run-play, .run-player select {
+.run-icon, .run-play, .run-idea, .run-player select {
   justify-content: center;
   min-height: 42px;
   border: 1px solid var(--run-border);
@@ -62,6 +63,8 @@
   color: var(--run-text);
   cursor: pointer;
 }
+.run-player .run-idea { padding: 0 11px; color: var(--run-action); border-color: var(--run-action); }
+.run-player .run-idea:is(:hover, [aria-current="step"]) { color: var(--run-bg); background: var(--run-action); }
 .run-player select { padding: 0 8px; max-width: 100%; }
 .run-icon { flex: 0 0 42px; width: 42px; border-radius: 50%; }
 .run-icon:hover:not(:disabled), .run-player select:hover { border-color: var(--run-action); color: var(--run-action); }
@@ -192,6 +195,14 @@ body:has(.run-modal[open]) { overflow: hidden; }
     .run-diagram { max-height: 170px; }
     .run-phase { min-height: 24px; }
     .run-caption { min-height: 82px; }
+    .run-stage { padding-block: 6px; }
+    .run-player .run-code { gap: 4px; }
+    .run-player .run-code .traversal-source {
+      height: clamp(max(78px, var(--run-lines, 0px)), 100dvh - var(--run-inset) - var(--run-above-code, 550px), 230px);
+    }
+    .run-code .traversal-source-line { min-height: 17px; line-height: 17px; grid-template-columns: 26px minmax(0, 1fr); }
+    .run-timeline input { height: 26px; }
+    .run-text p { margin-top: 3px; line-height: 1.3; }
   }
 }
 @container run (max-width: 340px) {

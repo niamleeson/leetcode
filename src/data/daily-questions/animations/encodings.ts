@@ -7,7 +7,7 @@ const blanks = (n: number) => `${n} blank${n === 1 ? '' : 's'}`;
 type Reading = [string[], string[]];
 
 function encoded(s1: string, s2: string) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const inputs = [s1, s2];
   const seen = new Set<string>();
   // Only the small lesson examples are expanded. The algorithm stores the length difference.
@@ -95,7 +95,7 @@ function encoded(s1: string, s2: string) {
     `The highlighted ${example} hides ${Number(example) === 1 ? 'one letter' : 'nine letters'}. Can both rows describe the same word?`,
     view(split, { preview: true, focus: 1, note: '? can be any letter' }),
   );
-  show(
+  idea(
     34,
     38,
     `Read ${digits} as two numbers`,

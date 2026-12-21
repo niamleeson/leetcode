@@ -1,12 +1,14 @@
 import { lesson, range, row, story } from './story';
 
 function ordered(s: string) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   let first = -1;
   const view = (i?: number, fail = false) => [
     row('letters', s, i, {
       read: first,
-      bad: fail ? i : undefined,
+      bad: fail ? [first, i!] : undefined,
+      link: fail ? [first, i!] : undefined,
+      cuts: first > 0 ? [first] : undefined,
       good: i === undefined && first >= 0 ? range(first) : undefined,
     }),
     row('seen b', [first >= 0 ? 'true' : 'false']),
@@ -23,12 +25,14 @@ function ordered(s: string) {
     if (ch === 'b') {
       const newB = first < 0;
       if (newB) first = i;
-      show(
+      (newB ? idea : show)(
         [5, 6],
         [5, 6],
         newB ? 'Remember the first b' : 'Another b is fine',
         'seenB = true',
-        'Only b is allowed from here on.',
+        newB
+          ? `The first b is at index ${i}. A single a anywhere after this point would break the rule.`
+          : 'Only b is allowed from here on.',
         view(i),
       );
     } else if (first >= 0) {
@@ -63,12 +67,13 @@ const orderedPython = `class Solution:
         return True`;
 
 function changes(s: string) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
+  const cuts = range(s.length / 2 - 1, 1).map((i) => i * 2);
   const fixed = [...s],
     flips: number[] = [];
   const view = (i?: number) => [
-    row('bits', s, i === undefined ? undefined : [i, i + 1]),
-    row('one fix', fixed, undefined, { good: flips }),
+    row('bits', s, i === undefined ? undefined : [i, i + 1], { cuts }),
+    row('one fix', fixed, undefined, { good: flips, cuts }),
     row('changes', [flips.length]),
   ];
   show(
@@ -81,12 +86,14 @@ function changes(s: string) {
   );
   for (let i = 0; i < s.length; i += 2) {
     const different = s[i] !== s[i + 1];
-    show(
+    (i === 0 ? idea : show)(
       [4, 5],
       [4, 5],
       `Compare positions ${i} and ${i + 1}`,
       `${s[i]} ${different ? '≠' : '='} ${s[i + 1]}`,
-      different ? 'This pair needs one flip. Either bit could change.' : 'This pair already matches. Skip it.',
+      different
+        ? 'An even block cannot end inside this pair. Flip either bit to make them match.'
+        : 'Both bits match, so this pair can stand alone as an even block. No flip needed.',
       view(i),
     );
     if (different) {
@@ -119,7 +126,7 @@ const changesPython = `class Solution:
         return changes`;
 
 function extremes(nums: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const small: number[] = [],
     large: number[] = [];
   const view = (i?: number) => [
@@ -143,8 +150,8 @@ function extremes(nums: number[]) {
     large.sort((a, b) => b - a);
     if (large.length > 3) large.pop();
     show(
-      [6, 7, 8, 10, 11, 12],
-      [6, 7, 8, 9],
+      [10, 11, 12],
+      [8, 9],
       `Read ${x}`,
       `smallest = ${small[0]}   ·   largest = ${large[0]}`,
       'Keep the three smallest in rising order and the three largest in falling order.',
@@ -152,31 +159,34 @@ function extremes(nums: number[]) {
     );
   }
   const gaps: number[] = [];
+  // Display a concrete edit. The solution only tracks the three values at each end.
+  const sorted = [...nums].sort((a, b) => a - b);
+  const trial = (i: number, done = false) => {
+    const indices = [...range(2 - i), ...range(i, nums.length - i)];
+    const changed = sorted.map((x, j) => (j < 2 - i ? small[2 - i] : j >= nums.length - i ? large[i] : x));
+    return [
+      row('sorted', sorted, indices),
+      row('edited', changed, undefined, { good: indices }),
+      row('gaps', gaps, done ? undefined : i, { good: done ? i : undefined, slots: 3 }),
+    ];
+  };
   const choices = ['Change the two smallest', 'Change one at each end', 'Change the two largest'];
   for (let i = 0; i < 3; i++) {
     const a = small[2 - i],
       b = large[i];
     gaps.push(b - a);
-    show(
+    (i === 1 ? idea : show)(
       16 + i,
       11 + i,
       choices[i],
       `${b} − ${a} = ${b - a}`,
-      `Move the edited values inside [${a}, ${b}]. The remaining endpoints set the largest gap.`,
-      [
-        row('small', small, 2 - i, { dim: range(2 - i) }),
-        row('large', large, i, { dim: range(i) }),
-        row('gaps', gaps, i),
-      ],
+      `Copy the nearest kept values. A repeated number makes the smallest gap 0. The range is ${b - a}.`,
+      trial(i),
     );
   }
   const best = Math.min(...gaps),
     k = gaps.indexOf(best);
-  return end([15, 16 + k], [10, 11 + k], best, choices[k] + '. This gives the narrowest range.', [
-    row('small', small, 2 - k),
-    row('large', large, k),
-    row('gaps', gaps, undefined, { good: k }),
-  ]);
+  return end([15, 16 + k], [10, 11 + k], best, choices[k] + '. This gives the narrowest range.', trial(k, true));
 }
 const extremesPython = `class Solution:
     def minimizeSum(self, nums):

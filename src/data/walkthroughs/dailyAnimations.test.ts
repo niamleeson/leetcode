@@ -86,16 +86,37 @@ for (const { date, problemId: id, runKind } of dailyQuestions) {
       expect(ex.make()).toEqual(trace);
       expect(frames.length).toBeGreaterThan(1);
       expect(frames[frames.length - 1].result).toBe(true);
+      const ideas = frames.filter((f) => f.keyStep);
+      expect(ideas, ex.label + ' needs one key decision').toHaveLength(1);
+      expect(frames.indexOf(ideas[0])).toBeGreaterThan(0);
+      expect(ideas[0].result).toBeFalsy();
+      expect(ideas[0].caption.length, ex.label + ' key step').toBeLessThanOrEqual(105);
       if (!runKind && i === 0) {
         const states = new Set(frames.map((frame) => JSON.stringify(frame.board)));
         expect(states.size, 'The worked example must show the diagram changing').toBeGreaterThan(1);
       }
       for (const f of frames) {
+        const step = `#${id} ${ex.label} · ${f.title}`;
+        expect(f.caption.trim().length, step).toBeGreaterThan(0);
+        expect(f.caption.length, step).toBeLessThanOrEqual(110);
+        expect(f.formula.length, step).toBeLessThanOrEqual(36);
+        expect([f.title, f.formula, f.caption, JSON.stringify(f.board)].join(' '), step).not.toMatch(
+          /\b(undefined|NaN)\b/,
+        );
         if (!runKind) {
           const board = f.board;
           const visible =
             board?.rows.length || board?.grid?.cells.length || board?.graph?.nodes.length || board?.bounds;
           expect(visible, `${ex.label} · ${f.title} needs a diagram`).toBeTruthy();
+          for (const row of board?.rows ?? []) {
+            const start = row.offset ?? 0;
+            expect(start, step).toBeGreaterThanOrEqual(0);
+            expect(start + row.cells.length, step).toBeLessThanOrEqual(row.slots ?? row.cells.length);
+            for (const index of [...(row.link ?? []), ...(row.band ?? [])]) {
+              expect(index, step).toBeGreaterThanOrEqual(0);
+              expect(index, step).toBeLessThan(row.cells.length);
+            }
+          }
         }
         for (const lang of ['javascript', 'python'] as const) {
           expect(f.lines[lang].length).toBeGreaterThan(0);
@@ -298,3 +319,94 @@ for (const id of [3946, 3947]) {
     }
   });
 }
+
+it('#3983 edits only s, recovers the unused edit and shows a real subsequence of t', () => {
+  for (const ex of dailyAnimations[3983]!.examples) {
+    const [s, t] = ex.args as string[];
+    const { frames, answer } = ex.make();
+    for (const frame of frames) {
+      const [text, exact, chosen] = frame.board!.rows;
+      if (chosen?.label !== 'one edit') continue;
+      expect(text.cells.join('')).toBe(t);
+      for (const [index, row] of [exact, chosen].entries()) {
+        const kept = row.cells.flatMap((c, j) => (c === '' || c === '·' ? [] : [j]));
+        const actual = kept.map((j) => t[j]);
+        expect(kept.map((j) => row.cells[j])).toEqual(actual);
+        expect(actual.filter((letter, j) => letter !== s[j]).length).toBeLessThanOrEqual(index);
+        if (frame.result && index === 1) expect(actual.length === s.length).toBe(answer);
+      }
+    }
+  }
+  const { frames } = dailyAnimations[3983]!.examples[0].make();
+  const kept = frames.map((f) => f.board!.rows[2]?.cells.join(''));
+  expect(kept).toContain('x');
+  expect(kept[frames.findIndex((f) => f.keyStep)]).toBe('·a');
+  expect(kept[kept.length - 1]).toBe('·ayc');
+});
+
+it('#2301 checks replacements in the pattern-to-text direction and keeps failed matches visible', () => {
+  for (const ex of dailyAnimations[2301]!.examples) {
+    const [text, pattern, mappings] = ex.args as [string, string, string[][]];
+    const { frames, answer } = ex.make();
+    for (const f of frames) {
+      const done = f.board!.rows[2];
+      if (!done) continue;
+      for (const [i, c] of done.cells.entries()) {
+        if (c === '·' || done.bad === i) continue;
+        expect(c).toBe(text[done.offset! + i]);
+        if (c !== pattern[i]) expect(mappings).toContainEqual([pattern[i], c]);
+      }
+    }
+    const last = frames[frames.length - 1].board!.rows[2];
+    if (answer) expect(last.cells.join('')).toBe(text.slice(last.offset!, last.offset! + pattern.length));
+    else expect(Number(last.bad)).toBeGreaterThanOrEqual(0);
+  }
+});
+
+it('#2567 shows a feasible edit for each score, including the low gap of zero', () => {
+  for (const ex of dailyAnimations[2567]!.examples) {
+    const { frames, answer } = ex.make();
+    const trials = frames.filter((f) => f.board!.rows[1]?.label === 'edited' && !f.result);
+    expect(trials).toHaveLength(3);
+    const scores = trials.map((f) => {
+      const [before, after, gaps] = f.board!.rows;
+      expect(after.cells.filter((v, i) => v !== before.cells[i]).length).toBeLessThanOrEqual(2);
+      expect(new Set(after.cells).size).toBeLessThan(before.cells.length);
+      const score = Math.max(...after.cells.map(Number)) - Math.min(...after.cells.map(Number));
+      expect(gaps.cells[gaps.cells.length - 1]).toBe(score);
+      return score;
+    });
+    expect(Math.min(...scores)).toBe(answer);
+  }
+});
+
+it('#1357 keeps subtotals and completed bills separate and applies the discount once per eligible order', () => {
+  for (const ex of dailyAnimations[1357]!.examples) {
+    const [n, discount, ids, prices, orders] = ex.args as [number, number, number[], number[], number[][][]];
+    const { frames } = ex.make();
+    const bills: number[] = [];
+    for (const [i, [products, quantities]] of orders.entries()) {
+      const items = products.map((p, j) => prices[ids.indexOf(p)] * quantities[j]);
+      const sum = items.reduce((a, b) => a + b, 0);
+      const saved = (i + 1) % n === 0 ? (sum * discount) / 100 : 0;
+      bills.push(sum - saved);
+      expect(frames[2 * i + 1].board!.rows[3].cells).toEqual(items);
+      expect(frames[2 * i + 2].board!.rows.map((row) => row.cells)).toEqual([
+        bills,
+        [sum],
+        [saved],
+        [sum - saved],
+      ]);
+    }
+  }
+});
+
+it('#2097 reads backtracking in reverse and uses each original arrow once', () => {
+  for (const ex of dailyAnimations[2097]!.examples) {
+    const { frames, answer } = ex.make();
+    const [popped, path] = frames[frames.length - 2].board!.rows;
+    expect([...popped.cells].reverse()).toEqual(path.cells);
+    expect(path.cells.slice(1).map((v, i) => [path.cells[i], v])).toEqual(answer);
+    expect([...(answer as number[][])].sort()).toEqual([...(ex.args[0] as number[][])].sort());
+  }
+});

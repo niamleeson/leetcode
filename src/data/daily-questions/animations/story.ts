@@ -91,6 +91,10 @@ export function story() {
     const board = structuredClone(Array.isArray(view) ? { rows: view } : view);
     frames.push({ title, formula, caption, lines: { javascript: ids(js), python: ids(py) }, board });
   }
+  function idea(...args: Parameters<typeof show>) {
+    show(...args);
+    frames[frames.length - 1].keyStep = true;
+  }
   function end(
     js: Lines,
     py: Lines,
@@ -103,5 +107,5 @@ export function story() {
     frames[frames.length - 1].result = true;
     return { frames, answer };
   }
-  return { show, end };
+  return { show, idea, end };
 }

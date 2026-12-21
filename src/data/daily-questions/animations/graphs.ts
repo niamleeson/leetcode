@@ -1,7 +1,7 @@
 import { lesson, range, row, story, type Edge, type Row } from './story';
 
 function trail(pairs: Edge[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const nodes = [...new Set(pairs.flat())],
     id = (x: number) => nodes.indexOf(x);
   const balance = nodes.map(() => 0),
@@ -41,13 +41,18 @@ function trail(pairs: Edge[]) {
   }
   const first = balance.indexOf(1);
   const start = first === -1 ? pairs[0][0] : nodes[first];
-  show(
+  idea(
     first < 0 ? [15, 16, 17] : [16, 17, 18],
     first < 0 ? [14, 15, 16] : [15, 16, 17],
     'Choose the start',
     `start = ${start}`,
-    first < 0 ? 'Every node is balanced. Start at the first pair.' : 'Only this node has one extra outgoing edge.',
-    view(counts(), id(start)),
+    first < 0
+      ? 'Every arrival has a matching exit. The path loops back, so any node can start.'
+      : `Only ${start} has one extra exit. It must leave once before it can arrive.`,
+    view(
+      [row('node', nodes, id(start)), row('out − in', balance, id(start), { read: balance.indexOf(-1) })],
+      id(start),
+    ),
   );
   stack.push(start);
   show(
@@ -70,8 +75,8 @@ function trail(pairs: Edge[]) {
         1,
       );
       show(
-        [26, 27, 29, 30],
-        [23, 24, 25, 26],
+        [29, 30],
+        [25, 26],
         'Use an arrow',
         `${u} → ${v}`,
         `Push ${v}. This highlighted edge disappears after this step.`,
@@ -80,8 +85,8 @@ function trail(pairs: Edge[]) {
     } else {
       path.push(stack.pop()!);
       show(
-        [29, 33],
-        [25, 29],
+        33,
+        29,
         'Backtrack',
         `pop ${u}`,
         'No unused arrow leaves this node. Add it to the reversed path.',
@@ -89,6 +94,7 @@ function trail(pairs: Edge[]) {
       );
     }
   }
+  const popped = [...path];
   path.reverse();
   const answer = path.slice(1).map((v, i): Edge => [path[i], v]);
   edges.push(...answer.map(([a, b]): Edge => [id(a), id(b)]));
@@ -98,8 +104,8 @@ function trail(pairs: Edge[]) {
     31,
     'Reverse the popped nodes',
     path.join(' → '),
-    'The first node popped was the last stop. Read the path forward now.',
-    final,
+    `${popped[0]} ran out of arrows first. It belongs at the end. Reverse the saved order.`,
+    view([row('popped', popped, 0), row('path', path, path.length - 1)]),
   );
   return end(
     [40, 42],
@@ -129,7 +135,7 @@ function components(n: number) {
 }
 
 function swaps(s: string, pairs: Edge[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const nodes = range(s.length),
     result = [...s],
     edges: Edge[] = [];
@@ -139,7 +145,7 @@ function swaps(s: string, pairs: Edge[]) {
     rows: [row('letters', result, focus), extra ?? row('root', groups(), focus)],
   });
   show(
-    [2, 3, 4, 8],
+    8,
     [3, 4, 5],
     'Give each index a group',
     'one index per node',
@@ -164,22 +170,30 @@ function swaps(s: string, pairs: Edge[]) {
   const sets = new Map<number, number[]>();
   nodes.forEach((i) => sets.set(root(i), [...(sets.get(root(i)) ?? []), i]));
   show(
-    [44, 45, 51],
+    51,
     [30, 31, 34],
     'Collect connected indices',
     `${sets.size} ${sets.size === 1 ? 'group' : 'groups'}`,
     'Read the positions in order. Equal roots form a group.',
     view(),
   );
+  const largestGroup = [...sets].sort((a, b) => b[1].length - a[1].length)[0][0];
   for (const [r, indices] of sets) {
     const letters = indices.map((i) => s[i]).sort();
-    show(
+    const sorted = nodes.map((i) => (indices.includes(i) ? letters[indices.indexOf(i)] : '·'));
+    (r === largestGroup ? idea : show)(
       [61, 64],
       [38, 39],
       `Sort group ${r}`,
       letters.join('  '),
-      'Sort only the letters inside this group. Its smallest position gets the smallest letter.',
-      view(undefined, row('sorted', letters)),
+      `The letters at ${indices.join(', ')} can trade places. Put “${letters[0]}” at index ${indices[0]} first.`,
+      {
+        ...view(),
+        rows: [
+          row('before', result, undefined, { read: indices }),
+          row('sorted', sorted, undefined, { good: indices }),
+        ],
+      },
     );
     indices.forEach((i, k) => {
       result[i] = letters[k];
@@ -189,7 +203,11 @@ function swaps(s: string, pairs: Edge[]) {
         'Write one letter',
         `index ${i} ← ${letters[k]}`,
         'Use the next position in this group. Leave other groups alone.',
-        view([i, i], row('sorted', letters, k)),
+        {
+          ...view(),
+          graph: { ...view().graph, active: i },
+          rows: [row('letters', result, i), row('sorted', sorted, i)],
+        },
       );
     });
   }
@@ -203,7 +221,7 @@ function swaps(s: string, pairs: Edge[]) {
 }
 
 function friends(n: number, restrictions: Edge[], requests: Edge[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const nodes = range(n),
     edges: Edge[] = [],
     answers: boolean[] = [];
@@ -244,13 +262,21 @@ function friends(n: number, restrictions: Edge[], requests: Edge[]) {
       const c = root(x),
         d = root(y);
       ok = !((a === c && b === d) || (a === d && b === c));
-      show(
+      (!ok && !answers.includes(false) ? idea : show)(
         ok ? [40, 41] : [44, 45, 47],
         ok ? [34, 35] : [37, 38, 39],
         ok ? 'These groups can pass this check' : 'The request would break a rule',
         `blocked   ${x} ↔ ${y}`,
-        `${x} belongs to group ${c} and ${y} to group ${d}. ${ok ? 'This pair stays apart.' : 'Joining would put them together.'}`,
-        view([x, y], true),
+        ok
+          ? `${x} and ${y} would still be in separate groups. This rule allows the request.`
+          : `Connecting ${u} and ${v} would put ${x} and ${y} in one group. Reject the request.`,
+        {
+          ...view([x, y], true),
+          rows: [
+            row('request', [u, '↔', v], [0, 2], { result: `groups ${a}, ${b}` }),
+            row('blocked', [x, '↔', y], undefined, { bad: [0, 2], result: `groups ${c}, ${d}` }),
+          ],
+        },
       );
       if (!ok) break;
     }
@@ -283,7 +309,7 @@ function friends(n: number, restrictions: Edge[], requests: Edge[]) {
 }
 
 function order(n: number, m: number, group: number[], before: number[][]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const groups = [...group];
   const itemNodes = range(n),
     itemEdges: Edge[] = [],
@@ -325,7 +351,7 @@ function order(n: number, m: number, group: number[], before: number[][]) {
   if (blocked !== undefined) {
     const required = before[blocked].find((d) => grouped.indexOf(d) > grouped.indexOf(blocked))!;
     const bad = [grouped.indexOf(required), grouped.indexOf(blocked)];
-    show(
+    (m === 1 ? idea : show)(
       [26, 27],
       [14, 15],
       'Try grouping by hand',
@@ -365,8 +391,8 @@ function order(n: number, m: number, group: number[], before: number[][]) {
       );
       if (a === b) continue;
       groupEdges.push([a, b]);
-      show(
-        [36, 37, 38],
+      (groupEdges.length === 1 ? idea : show)(
+        [37, 38],
         [21, 22, 23],
         'Connect the whole groups',
         `${name(a)} → ${name(b)}`,
@@ -419,7 +445,7 @@ function order(n: number, m: number, group: number[], before: number[][]) {
           }
         }
       show(
-        added.length ? [64, 66, 67] : [58, 59, 60],
+        added.length ? [66, 67] : [58, 59, 60],
         added.length ? [35, 36, 37] : [30, 31, 32, 33],
         `Take ${label} ${display(i)}`,
         `${sorted.length} of ${count} placed`,

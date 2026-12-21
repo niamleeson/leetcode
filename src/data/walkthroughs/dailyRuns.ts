@@ -20,6 +20,9 @@ export type RunFrame = {
   edit?: Edit;
   rejected?: boolean;
   result?: boolean;
+  keyStep?: boolean;
+  // A slot counted by length or left open while testing its neighbors.
+  blank?: number;
   tables?: Record<Table, number[]>;
   write?: [Table, number];
   read?: Partial<Record<Table, number>>;
@@ -42,7 +45,7 @@ const lines = (javascript: number[], python = javascript) => ({ javascript, pyth
 const size = (run: Candidate) => run.to - run.from + 1;
 const signed = (n: number) => n > 0 ? '+' + n : String(n).replace('-', '−');
 
-// Show a concrete choice when the code counts a possible extension by length alone.
+// Save a valid edit for the final answer. A one-sided estimate only displays the slot.
 function extend(nums: number[], from: number, to: number, step = 0): Candidate {
   if (to + 1 < nums.length) {
     return { from, to: to + 1, edit: { index: to + 1, value: nums[to] + step } };
@@ -71,7 +74,7 @@ function finish(nums: number[], winner: Candidate, kind: RunKind): RunFrame[] {
       formula: arith ? 'O(n) time · O(n) space' : 'O(n) time · O(1) space',
       caption: arith
         ? 'Two scans fill the length tables. The last scan tests each middle position once.'
-        : 'Each run is scanned once. Only the previous length, the current run and the best length need to be kept.',
+        : 'Each run is scanned once. Keep the last two lengths and the best so far.',
     },
   ];
 }
@@ -80,17 +83,17 @@ function nondecreasing(nums: number[]): RunFrame[] {
   const n = nums.length;
   let winner: Candidate = { from: 0, to: 0 };
   let previousLength = 0;
+  let firstDrop: RunFrame | undefined;
+  let joinedRuns = false;
   const frames: RunFrame[] = [{
     title: 'Find the longest run',
-    caption: 'Equal values are allowed. How many values in a row can stay level or rise if you change one number?',
+    caption: 'Change at most one number. How long can you go without a drop? Equal neighbors count.',
     formula: 'One change allowed', lines: lines([1], [1, 2]),
     jumps: nums.slice(1).map((x, i) => [i, i + 1, nums[i] <= x ? '≤' : '>']),
   }];
-  function add(frame: RunFrame) {
-    frames.push({ ...frame, best: size(winner) });
-  }
-  add({
-    title: 'Start at index 0', caption: 'A single value always counts. Grow the run until a number drops.',
+
+  frames.push({
+    title: 'Start at index 0', best: 1, caption: 'A single value always counts. Grow the run until a number drops.',
     formula: 'start = 0   ·   best = 1', focus: [0], bands: [[0, 0]], lines: lines([2, 3, 4, 5], [3, 4, 5, 6]),
   });
 
@@ -104,28 +107,31 @@ function nondecreasing(nums: number[]): RunFrame[] {
       const ok = a <= b;
       const i = end;
       if (ok) end++;
-      add({
+      frames.push({
         title: ok ? 'Grow the run' : 'Stop at the drop',
         caption: ok
           ? `${a === b ? 'Equal values count.' : 'The next value is larger.'} The run now covers indices ${start} to ${end}.`
-          : `${a} drops to ${b}. The run stops at index ${end}.`,
+          : `${a} drops to ${b}. Changing any other number would leave this drop in place.`,
         formula: `${a} ${ok ? '≤' : '>'} ${b}   ·   length = ${end - start + 1}`,
         focus: [i, i + 1], jumps: [[i, i + 1, ok ? '≤' : '>']], bands: bands(), rejected: !ok,
-        lines: ok ? lines([9, 10], [10, 11]) : lines([9, 13], [10, 13]),
+        lines: ok ? lines([9, 10], [10, 11]) : lines([9], [10]),
       });
-      if (!ok) break;
+      if (!ok) {
+        firstDrop ??= frames[frames.length - 1];
+        break;
+      }
     }
     const length = end - start + 1;
     const trial = extend(nums, start, end);
     const edit = trial.edit;
     if (size(trial) > size(winner)) winner = trial;
-    add({
-      title: edit ? 'Extend by one' : 'The whole array fits',
+    frames.push({
+      title: edit ? 'Count one extra slot' : 'The whole array fits', best: size(winner),
       caption: edit
-        ? `Try changing ${nums[edit.index]} to ${edit.value} at index ${edit.index}. That gives ${size(trial)} values in a row.`
-        : 'There is no extra position to add. Keep the full length.',
+        ? 'The ? can copy its neighbor. Count just that slot for now. Joining two runs may do better.'
+        : 'Every pair stays level or rises. Stop at the array length, even with an edit left.',
       formula: edit ? `${length} + 1 = ${size(trial)}` : `min(${n}, ${length} + 1) = ${n}`,
-      bands: [[trial.from, trial.to]], edit, lines: lines([13, 14]),
+      bands: [[start, end]], blank: edit?.index, keyStep: !edit, lines: lines([13, 14]),
     });
 
     if (previousLength > 1 && length > 1) {
@@ -135,37 +141,41 @@ function nondecreasing(nums: number[]): RunFrame[] {
         const ok = left <= right;
         const change = ok ? { index: i, value: left } : undefined;
         if (change && !bridge) bridge = change;
-        add({
-          title: i < start ? 'Try the last value on the left' : 'Try the first value on the right',
+        frames.push({
+          title: i < start ? 'Try changing the left value' : 'Reset and try the right value',
           caption: ok
             ? `Replace ${nums[i]} with ${left}. It fits between ${left} and ${right}, so the two runs join.`
-            : `Ignore the ${nums[i]} at index ${i}. No number can be at least ${left} and at most ${right}.`,
+            : `No value fits the gap. The ? must be at least ${left} and at most ${right}.`,
           formula: ok ? `${left} ≤ ${left} ≤ ${right}` : `${left} > ${right}   ·   cannot join`,
-          focus: [i], jumps: [[i - 1, i + 1, ok ? '≤' : '>']], rejected: !ok,
-          edit: change, bands: bands(), lines: i < start ? lines([16, 17]) : lines([18]),
+          focus: [i], jumps: ok ? [[i - 1, i, '≤'], [i, i + 1, '≤']] : [[i - 1, i + 1, '>']], rejected: !ok,
+          edit: change, blank: ok ? undefined : i, bands: ok ? [[previousStart, end]] : undefined, lines: i < start ? lines([16, 17]) : lines([18]),
         });
       }
       const joined = previousLength + length;
       if (bridge && joined > size(winner)) winner = { from: previousStart, to: end, edit: bridge };
-      add({
+      frames.push({
         title: bridge ? 'Count both runs' : 'Keep the best so far',
+        best: size(winner), keyStep: !!bridge && !joinedRuns,
+        jumps: bridge ? [[bridge.index - 1, bridge.index, '≤'], [bridge.index, bridge.index + 1, '≤']] : undefined,
         caption: bridge
-          ? 'Replacing one number keeps every position. Add the two original lengths.'
+          ? `Change ${nums[bridge.index]} to ${bridge.value} to join the runs. Count the edited position just once.`
           : 'Neither edit connects the runs. The one-sided extension was already counted.',
         formula: bridge ? `${previousLength} + ${length} = ${joined}` : `best = ${size(winner)}`,
-        edit: bridge, bands: bridge ? [[previousStart, end]] : bands(),
+        edit: bridge, bands: bands(),
         lines: bridge ? lines([19, 20]) : lines([19]),
       });
+      if (bridge) joinedRuns = true;
     }
     previousLength = length;
     start = end + 1;
-    if (start < n) add({
+    if (start < n) frames.push({
       title: 'Move to the next run',
       caption: `Keep the length ${length}. Start again at index ${start} using the original numbers.`,
       formula: `start = ${end} + 1 = ${start}`, focus: [start], bands: [[start - length, end], [start, start]],
       lines: lines([24, 25], [22, 23]),
     });
   }
+  if (!joinedRuns && firstDrop) firstDrop.keyStep = true;
   return [...frames, ...finish(nums, winner, 'nondecreasing')];
 }
 
@@ -179,15 +189,38 @@ function arithmetic(nums: number[]): RunFrame[] {
   let last = 0;
   const frames: RunFrame[] = [{
     title: 'Find a constant step',
-    caption: 'Look at the jumps between neighbors. How many values in a row can share one step after at most one change?',
+    caption: 'Change at most one number. How many values in a row can have equal jumps?',
     formula: 'One change allowed', jumps: nums.slice(1).map((_, i) => jump(i)), lines: lines([1], [1, 2]),
   }];
   function add(frame: RunFrame) {
     frames.push({ ...frame, tables: { ending: [...ending], starting: [...starting] } });
   }
+  const middleIndex = Math.floor(n / 2);
+  if (n >= 3) {
+    const i = middleIndex;
+    const a = nums[i - 1], b = nums[i + 1];
+    frames.push({
+      title: 'Cover one number',
+      caption: `Two equal jumps must take you from ${a} to ${b}. What number belongs halfway between them?`,
+      formula: `${a} → ? → ${b}`, blank: i,
+      jumps: [[i - 1, i, '?'], [i, i + 1, '?']], lines: lines([1], [1, 2]),
+    });
+    const step = (b - a) / 2;
+    const possible = Number.isInteger(step);
+    frames.push({
+      title: possible ? 'Split the gap in half' : 'Both jumps must be whole',
+      caption: possible
+        ? `Each jump is ${signed(step)}. How far does this step continue on each side? Save those lengths next.`
+        : `Halfway is ${a + step}. Only integers are allowed. We need to try other positions.`,
+      formula: `(${a} + ${b}) ÷ 2 = ${a + step}`,
+      edit: possible && nums[i] !== a + step ? { index: i, value: a + step } : undefined,
+      blank: possible ? undefined : i, focus: [i], rejected: !possible,
+      jumps: [[i - 1, i, signed(step)], [i, i + 1, signed(step)]], lines: lines([1], [1, 2]),
+    });
+  }
   add({
     title: 'Start both rows at 1', longest, lines: lines([2, 3, 4, 5], [3, 4, 5, 6]),
-    caption: 'Each number alone has length 1. The first row counts runs ending here. The second counts runs starting here.',
+    caption: 'Restore the original values. Each one counts as a run of length 1 in both directions.',
     formula: 'one value = length 1',
   });
 
@@ -217,7 +250,7 @@ function arithmetic(nums: number[]): RunFrame[] {
         jumps: offset === 1 ? [jump(pair)] : [jump(other), jump(pair)],
         focus: [i], write: [row, i], read: continues ? { [row]: neighbor } : undefined,
         bands: [forward ? [i - table[i] + 1, i] : [i, i + table[i] - 1]], longest,
-        lines: forward ? lines([7, 8, 9, 10], [8, 9, 10, 11]) : lines([12, 13, 14]),
+        lines: forward ? lines([8, 9], [9, 10]) : lines([13, 14]),
       });
     }
   }
@@ -225,10 +258,10 @@ function arithmetic(nums: number[]): RunFrame[] {
   let winner = extend(nums, last - longest + 1, last, last ? gapAt(last - 1) : 0);
   const extension = winner.edit;
   add({
-    title: 'Try extending one end', best: size(winner), lines: lines([17], [16]),
-    bands: [[winner.from, winner.to]], edit: extension,
+    title: extension ? 'Count one extra slot' : 'All jumps already match', keyStep: n < 3, best: size(winner), lines: lines([17], [16]),
+    bands: [[last - longest + 1, last]], blank: extension?.index,
     caption: extension
-      ? `The longest run has ${longest} values. Changing ${nums[extension.index]} to ${extension.value} at index ${extension.index} adds one more.`
+      ? `The ? can continue the ${longest}-value run. Count one extra slot, then test for a longer join.`
       : 'The entire array already follows the same step.',
     formula: `min(${n}, ${longest} + 1) = ${size(winner)}`,
   });
@@ -243,11 +276,11 @@ function arithmetic(nums: number[]): RunFrame[] {
     add({
       title: odd ? 'Skip an odd gap' : 'Find the midpoint',
       caption: odd
-        ? `At index ${i}, the neighbors are ${a} and ${b}. Their midpoint would be ${value}, but the replacement must be an integer.`
+        ? `Halfway between ${a} and ${b} is ${value}. The ? needs a whole number, so try another index.`
         : `Two equal jumps must connect ${a} and ${b}. The middle value must be ${value}.`,
       formula: odd ? `(${a} + ${b}) ÷ 2 = ${value}` : `(${b} − ${a}) ÷ 2 = ${step} per jump`,
-      best: size(winner), rejected: odd, focus: [i], jumps: [[i - 1, i + 1, 'gap ' + signed(gap)]],
-      lines: odd ? lines([18, 19, 20], [17, 18, 19, 20]) : lines([18, 19, 20, 21], [17, 18, 19, 21]),
+      keyStep: odd && i === middleIndex, blank: i, best: size(winner), rejected: odd, focus: [i], jumps: [[i - 1, i + 1, 'gap ' + signed(gap)]],
+      lines: odd ? lines([19, 20], [18, 19, 20]) : lines([19, 20, 21], [18, 19, 21]),
     });
     if (odd) continue;
     const fitsLeft = i >= 2 && gapAt(i - 2) === step;
@@ -259,7 +292,7 @@ function arithmetic(nums: number[]): RunFrame[] {
     if (fitsLeft) read.ending = i - 1;
     const middle: Jump[] = [[i - 1, i, signed(step)], [i, i + 1, signed(step)]];
     add({
-      title: 'Check the left side', focus: [i], best: size(winner), edit, read: { ...read },
+      title: 'Check the left side', focus: [i], edit, read: { ...read },
       jumps: i >= 2 ? [jump(i - 2), ...middle] : middle,
       caption: fitsLeft
         ? `The jump into ${a} is also ${signed(step)}. Take all ${left} values ending at index ${i - 1}.`
@@ -270,7 +303,7 @@ function arithmetic(nums: number[]): RunFrame[] {
     if (fitsRight) read.starting = i + 1;
     const total = left + 1 + right;
     add({
-      title: 'Check the right side', focus: [i], best: size(winner), edit, read,
+      title: 'Check the right side', focus: [i], edit, read,
       jumps: i + 2 < n ? [...middle, jump(i + 1)] : middle,
       caption: fitsRight
         ? `The jump out of ${b} is ${signed(step)} too. Take all ${right} values starting at index ${i + 1}.`
@@ -282,11 +315,11 @@ function arithmetic(nums: number[]): RunFrame[] {
     const improved = total > size(winner);
     if (improved) winner = { from, to, edit };
     add({
-      title: improved ? 'A longer run' : 'Compare with the best',
+      keyStep: i === middleIndex, title: improved ? 'A longer run' : 'Compare with the best',
       focus: [i], best: size(winner), edit, read, lines: lines([31], [29]),
       jumps: Array.from({ length: total - 1 }, (_, k) => [from + k, from + k + 1, signed(step)]),
       caption: improved
-        ? `Count ${left} on the left, the middle value ${value}, and ${right} on the right. The new best is ${total}.`
+        ? `With ${value} in the middle, every jump is ${signed(step)}. Join ${left} on the left and ${right} on the right.`
         : `Count the middle once. This run has length ${total}, so the best stays at ${size(winner)}.`,
       formula: `${left} + 1 + ${right} = ${total}`, bands: [[from, i - 1], [i + 1, to]],
     });
@@ -296,7 +329,7 @@ function arithmetic(nums: number[]): RunFrame[] {
     const at = (k: number) => k === winner.edit?.index ? winner.edit.value : nums[k];
     return [i, i + 1, signed(at(i + 1) - at(i))];
   });
-  for (const frame of finish(nums, winner, 'arithmetic')) add({ ...frame, jumps });
+  for (const frame of finish(nums, winner, 'arithmetic')) frames.push({ ...frame, jumps });
   return frames;
 }
 

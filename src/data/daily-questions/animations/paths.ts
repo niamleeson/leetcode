@@ -1,7 +1,7 @@
 import { lesson, range, row, story, type Edge } from './story';
 
 function subtrees(parent: number[], s: string) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const nodes = [...s].map((ch, i) => i + ch),
     kids = nodes.map(() => [] as number[]);
   const chosen = parent.slice(),
@@ -24,18 +24,23 @@ function subtrees(parent: number[], s: string) {
     };
   };
   show(
-    [3, 4, 6, 7],
+    [6, 7],
     [3, 4, 5, 6],
     'Start with the original tree',
     'size = 1 per node',
     'Each circle shows a node number and its letter. Each node counts itself first.',
     view(),
   );
+  let foundMove = false;
   function dfs(u: number, last: Map<string, number>) {
     const ch = s[u],
       match = last.get(ch),
       p = match ?? parent[u];
-    show(
+    const ancestors = [u];
+    for (let a = parent[u]; a !== -1; a = parent[a]) ancestors.unshift(a);
+    const highlight = !foundMove && (p !== parent[u] || u === nodes.length - 1);
+    if (highlight) foundMove = true;
+    (highlight ? idea : show)(
       [12, 13, 15],
       [9, 10],
       `Visit ${nodes[u]}`,
@@ -47,7 +52,18 @@ function subtrees(parent: number[], s: string) {
           : p === parent[u]
             ? 'The current parent is already the nearest match.'
             : `Follow the original path upward. The first ${ch} is at node ${p}, above parent ${parent[u]}.`,
-      view(u),
+      {
+        ...view(u),
+        rows: [
+          row(
+            'old path',
+            ancestors.map((i) => nodes[i]),
+            ancestors.length - 1,
+            { good: ancestors.indexOf(match ?? -1) },
+          ),
+          row('parent', [parent[u] === -1 ? '—' : parent[u], '→', p === -1 ? '—' : p], 2),
+        ],
+      },
     );
     if (p !== parent[u]) {
       chosen[u] = p;
@@ -109,7 +125,7 @@ const treePython = `class Solution:
         return size`;
 
 function chains(nums: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const freq = new Map<number, number[]>(),
     vals = new Set<number>(),
     dp = new Map<number, number>();
@@ -137,7 +153,7 @@ function chains(nums: number[]) {
   );
   if (other !== -1) {
     const start = nums[other] === first ? first : first + 1;
-    show(
+    idea(
       [2, 3],
       [3, 4],
       'Make two consecutive values',

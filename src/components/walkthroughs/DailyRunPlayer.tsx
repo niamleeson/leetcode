@@ -55,6 +55,7 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
   const frames = useMemo<DailyFrame[]>(() => kind && nums
     ? buildRunFrames(kind, nums)
     : lesson?.examples[example].make().frames ?? [], [kind, nums, lesson, example]);
+  const ideaIndex = frames.findIndex(step => step.keyStep);
   const last = frames.length - 1;
   const frame = frames[index];
   const lines = frame?.lines[language];
@@ -74,9 +75,9 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
     const timer = window.setTimeout(() => {
       setIndex(index + 1);
       if (index + 1 === last) setPlaying(false);
-    }, 3400 / speed);
+    }, Math.max(3400, (frame.caption.split(/\s+/).length + 2) * 260) / speed);
     return () => window.clearTimeout(timer);
-  }, [index, last, playing, speed]);
+  }, [index, last, playing, speed, frame]);
 
   useLayoutEffect(() => {
     if (expanded) dialog.current?.showModal();
@@ -125,6 +126,9 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
   const content = <div className="run-player" ref={body} tabIndex={0} onKeyDown={keys}>
     <header className="run-header">
       <div><span className="run-kicker">Step by step</span><h2>{title}</h2></div>
+      {ideaIndex >= 0 && <button type="button" className="run-idea" title="Jump to key idea"
+        aria-label="Jump to key idea" aria-current={index === ideaIndex ? 'step' : undefined}
+        onClick={() => seek(ideaIndex)}>Key idea</button>}
       <div className="run-tools">
         <select aria-label="Walkthrough example" value={example} onChange={e => {
           setExample(Number(e.target.value));
@@ -145,7 +149,7 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
         <div className="run-phase">
           <h3>{frame.title}</h3>
           {(frame.longest ?? frame.best) !== undefined && <span className="run-metric">
-            {frame.best !== undefined ? 'best' : 'longest'} = <b key={frame.best ?? frame.longest}>{frame.best ?? frame.longest}</b>
+            {frame.best !== undefined ? 'best so far' : 'longest'} = <b key={frame.best ?? frame.longest}>{frame.best ?? frame.longest}</b>
           </span>}
         </div>
         {kind && nums && <RunDiagram kind={kind} nums={nums} frame={frame}/>}
@@ -189,7 +193,7 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
           body.current?.focus({ preventScroll: true });
           body.current?.scrollIntoView({ block: 'start' });
         }}>
-          <b>{i + 1}. {item.title}</b> · {item.formula}<br/>{item.caption}
+          <b>{i + 1}. {item.keyStep && 'Key idea · '}{item.title}</b> · {item.formula}<br/>{item.caption}
         </button>
       </li>)}</ol>
     </details>

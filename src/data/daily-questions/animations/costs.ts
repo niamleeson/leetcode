@@ -1,7 +1,7 @@
 import { lesson, range, row, story } from './story';
 
 function partition(nums: number[], cost: number[], k: number) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const n = nums.length;
   const sum = (values: number[]) => values.reduce((s, v) => s + v, 0);
   const prefix = [0],
@@ -66,7 +66,7 @@ function partition(nums: number[], cost: number[], k: number) {
         { cuts, read: range(n - start, start), result: `+ ${k * sum(cost.slice(start))}` },
       ),
     );
-    show(
+    idea(
       14,
       13,
       'Why charge the rest?',
@@ -116,7 +116,7 @@ function partition(nums: number[], cost: number[], k: number) {
     );
   }
   dp[n] = 0;
-  show(
+  (n === 1 ? idea : show)(
     [10, 11],
     10,
     'Start at the right edge',
@@ -127,7 +127,7 @@ function partition(nums: number[], cost: number[], k: number) {
   for (let i = n - 1; i >= 0; i--) {
     const charge = k * (weight[n] - weight[i]);
     show(
-      [12, 14],
+      14,
       [11, 13],
       `Start a block at ${i}`,
       `${k} × (${weight[n]} − ${weight[i]}) = ${charge}`,
@@ -155,7 +155,7 @@ function partition(nums: number[], cost: number[], k: number) {
       }
       show(
         [16, 17],
-        [14, 15, 16],
+        [15, 16],
         `Try [${nums.slice(i, j).join(', ')}]`,
         `${base} + ${charge} + ${dp[j]} = ${total}`,
         `Gold gives ${prefix[j]} × ${w} = ${base}. ${!isFinite(old) ? `Save this first option at index ${i}.` : cheaper ? `This beats ${old}. Move the cut to ${j}.` : `Keep the cheaper option at ${old}.`}`,
@@ -205,7 +205,7 @@ function partition(nums: number[], cost: number[], k: number) {
 }
 
 function sale(items: number[][], budget: number, second: boolean) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const dp = Array<number>(budget + 1).fill(0);
   const factors = items.map((item) => item[0]),
     prices = items.map((item) => item[1]);
@@ -236,7 +236,7 @@ function sale(items: number[][], budget: number, second: boolean) {
   );
   const free = (paid: number) => (second ? Math.min(paid, gifts.length) : paid > 0 ? gifts.length : 0);
   if (!copies) {
-    show(
+    idea(
       2,
       3,
       'Check the prices first',
@@ -248,7 +248,7 @@ function sale(items: number[][], budget: number, second: boolean) {
   for (let paid = 1; paid <= copies; paid++) {
     const earned = free(paid) - free(paid - 1);
     const purchases = range(paid, 1);
-    show(
+    (paid === 1 && (!gifts.length || copies < 2) ? idea : show)(
       1,
       2,
       `Buy copy ${paid}`,
@@ -287,7 +287,7 @@ function sale(items: number[][], budget: number, second: boolean) {
     );
   }
   if (gifts.length && copies >= 2) {
-    show(
+    idea(
       second ? 22 : 21,
       second ? 21 : 20,
       'Why go backward?',
@@ -315,8 +315,8 @@ function sale(items: number[][], budget: number, second: boolean) {
   for (const [i, [factor, price]] of items.entries()) {
     const rewards = multiples(i);
     show(
-      [10, 13],
-      [11, 14],
+      13,
+      14,
       `Check factor ${factor}`,
       `${price} coins   ·   ${rewards.length} free ${rewards.length === 1 ? 'item' : 'items'}`,
       !rewards.length
@@ -365,8 +365,8 @@ function sale(items: number[][], budget: number, second: boolean) {
           [p, p + 1, p + 2],
           'Keep the existing baskets',
           `No improvement from ${price} to ${budget}`,
-          `We checked each budget. Paying ${price} for ${gain} more never beats the saved counts.`,
-          { rows: table(), note },
+          `Even with ${budget} coins, buying earns ${dp[budget - price] + gain} items. We already have ${dp[budget]}.`,
+          { rows: table(budget, budget - price), note },
         );
         continue;
       }

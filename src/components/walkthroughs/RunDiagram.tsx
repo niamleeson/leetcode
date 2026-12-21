@@ -4,21 +4,23 @@ export default function RunDiagram({ kind, nums, frame }: {
   kind: RunKind; nums: number[]; frame: RunFrame;
 }) {
   const { edit, jumps, focus, bands, tables, result, rejected } = frame;
-  const hasRows = kind === 'arithmetic';
+  const hasRows = kind === 'arithmetic' && !!tables;
   const margin = hasRows ? 84 : 12;
   const pitch = Math.min(68, (480 - margin - 12) / nums.length);
   const x = (i: number) => (480 + margin - 12) / 2 + (i - (nums.length - 1) / 2) * pitch;
   const width = pitch - 8;
-  const value = (i: number) => i === edit?.index ? edit.value : nums[i];
+  const value = (i: number) => i === frame.blank ? '?' : i === edit?.index ? edit.value : nums[i];
   const alt = [
     'Values ' + nums.map((_, i) => value(i)).join(', '),
+    frame.blank !== undefined && `Open slot at index ${frame.blank}, originally ${nums[frame.blank]}`,
     edit && `Index ${edit.index} changes from ${nums[edit.index]} to ${edit.value}`,
+    ...(jumps ?? []).map(([a, b, label]) => `Index ${a} to ${b}, ${label}`),
     ...((bands ?? []).map(([a, b]) => `Run from index ${a} to ${b}`)),
-    tables && `Ending lengths ${tables.ending.join(', ')}. Starting lengths ${tables.starting.join(', ')}`,
+    tables && `Original ending lengths ${tables.ending.join(', ')}. Starting lengths ${tables.starting.join(', ')}`,
   ].filter(Boolean).join('. ');
 
-  return <svg className="run-diagram" viewBox="0 0 480 238" role="img" aria-label={alt} focusable="false">
-    <g className={bands || tables ? 'run-track' : 'run-track intro'}>
+  return <svg className="run-diagram" viewBox="0 0 480 258" role="img" aria-label={alt} focusable="false">
+    <g className={bands || tables || edit || frame.blank !== undefined ? 'run-track' : 'run-track intro'}>
       {jumps?.map(([a, b, label]) => {
         const color = result ? 'win' : rejected || label === '>' ? 'miss' : 'ink';
         const start = x(a) + 5, end = x(b) - 5;
@@ -30,7 +32,7 @@ export default function RunDiagram({ kind, nums, frame }: {
       })}
       {hasRows && <text className="row-label" x="6" y="104">nums</text>}
       {nums.map((_, i) => {
-        const active = focus?.includes(i) || edit?.index === i;
+        const active = focus?.includes(i) || edit?.index === i || frame.blank === i;
         const band = bands?.findIndex(([a, b]) => a <= i && i <= b) ?? -1;
         const color = active ? (rejected ? 'miss' : 'active') : band < 0 ? '' : result ? 'win' : band ? 'second' : 'first';
         return <g key={i} className={'array-cell ' + color} transform={`translate(${x(i)},0)`}>
@@ -51,6 +53,7 @@ export default function RunDiagram({ kind, nums, frame }: {
       {edit && <text className="was" x={x(edit.index)} y="148" key={edit.index + '-' + edit.value}>{nums[edit.index]}→{edit.value}</text>}
       {!hasRows && bands?.map(([a, b], i) => a === b ? null :
         <text className="range-label" key={i} x={(x(a) + x(b)) / 2} y="208">index {a}–{b}</text>)}
+      {tables && <text x="240" y="250" className="range-label">Run lengths before any change</text>}
       {tables && (['ending', 'starting'] as const).map((row, k) =>
         <g key={row} transform={`translate(0,${155 + k * 41})`}>
           <text className="row-label" x="6" y="22">{row}</text>

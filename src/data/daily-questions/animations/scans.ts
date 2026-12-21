@@ -1,7 +1,7 @@
 import { lesson, range, row, story } from './story';
 
 function magnitudes(nums: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const kept: number[] = [];
   const view = (i = -1) => [
     row('nums', nums, i, { read: kept }),
@@ -28,8 +28,8 @@ function magnitudes(nums: number[]) {
     else if (second) kept[1] = i;
     if (kept.length > 2) kept.pop();
     show(
-      first ? [6, 7, 8, 9] : second ? [7, 10, 11] : [6, 7, 10],
-      first ? [7, 8, 9, 10] : second ? [8, 11, 12] : [7, 8, 11],
+      first ? [7, 8, 9] : second ? [10, 11] : [10],
+      first ? [8, 9, 10] : second ? [11, 12] : [11],
       'Compare absolute values',
       `|${v}| = ${x}`,
       first
@@ -42,26 +42,63 @@ function magnitudes(nums: number[]) {
       view(i),
     );
   }
+  if (kept.length < 2) kept.push(nums.findIndex((_, i) => !kept.includes(i)));
   const [a, b] = kept.map((i) => nums[i] ?? 0);
   const factor = a * b < 0 ? -100000 : 100000;
+  const index = nums.findIndex((_, i) => !kept.includes(i));
+  const example = [
+    row('before', nums, index, { read: kept }),
+    row(
+      'after',
+      nums.map((v, i) => (i === index ? factor : v)),
+      index,
+      { good: kept },
+    ),
+    row('multiply', [a, b, factor]),
+  ];
+  idea(
+    15,
+    14,
+    a * b === 0 ? 'A zero must remain' : 'Choose the sign last',
+    `${a} × ${b} × ${factor}`,
+    a * b === 0
+      ? 'Only one original value is nonzero. Every triple still contains a zero.'
+      : a * b < 0
+        ? 'The two kept numbers have opposite signs. A negative third number makes the product positive.'
+        : 'The two kept numbers give a positive product. Use the largest allowed positive factor.',
+    example,
+  );
   return end(
     15,
     14,
     Math.abs(a * b) * 100000,
-    `Keep ${a} and ${b}. Choose ${factor} for another position to make the product as large as possible.`,
-    view(),
+    `Change index ${index} to ${factor}. Multiply it by ${a} and ${b}.`,
+    example,
   );
 }
 
 function changes(nums: number[], ops: number[][]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const values = [...nums],
     index = new Map<number, number>();
-  const view = (i = -1) => [
-    row('nums', values, i),
-    row('key', [...index.keys()], undefined, { read: [...index.values()].indexOf(i) }),
-    row('index', [...index.values()], [...index.values()].indexOf(i)),
-  ];
+  const view = (i = -1) => {
+    // Order the lookup by position, even when a deleted key comes back elsewhere.
+    const entries = [...index.entries()].sort((a, b) => a[1] - b[1]);
+    return [
+      row('nums', values, i),
+      row(
+        'key',
+        entries.map(([key]) => key),
+        undefined,
+        { read: i },
+      ),
+      row(
+        'index',
+        entries.map(([, at]) => at),
+        i,
+      ),
+    ];
+  };
   show(
     [1, 2],
     2,
@@ -79,7 +116,8 @@ function changes(nums: number[], ops: number[][]) {
     'Each key now points to the position directly below it.',
     view(),
   );
-  for (const [old, v] of ops) {
+  const reused = ops.findIndex(([, v], step) => ops.slice(0, step).some(([old]) => old === v));
+  for (const [step, [old, v]] of ops.entries()) {
     const i = index.get(old)!;
     show(
       [7, 8],
@@ -92,12 +130,14 @@ function changes(nums: number[], ops: number[][]) {
     index.delete(old);
     values[i] = v;
     index.set(v, i);
-    show(
+    (step === (reused < 0 ? 0 : reused) ? idea : show)(
       [9, 10, 11],
       [6, 7, 8],
       'Update both places',
       `${old} → ${v}`,
-      `Remove the old key. Write ${v} at index ${i} and record the new key.`,
+      step === reused
+        ? `${v} is back at index ${i}. Its old entry was removed, so lookups now find this position.`
+        : `Replace ${old} with ${v} at index ${i}. Now ${v} points here and the key ${old} is gone.`,
       view(i),
     );
   }
@@ -105,7 +145,7 @@ function changes(nums: number[], ops: number[][]) {
 }
 
 function averages(nums: number[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   let left = 0,
     best = Infinity,
     answer = 0;
@@ -113,10 +153,22 @@ function averages(nums: number[]) {
   const differences: number[] = [];
   const view = (i = -1) => [
     row('nums', nums, undefined, {
+      cuts: i >= 0 && i + 1 < nums.length ? [i + 1] : undefined,
       read: i < 0 ? [] : range(i + 1),
       band: i < 0 || i === nums.length - 1 ? undefined : [i + 1, nums.length - 1],
     }),
-    row('gap', differences, i, { slots: nums.length, good: answer }),
+    ...(i < 0
+      ? []
+      : [
+          row('left', nums.slice(0, i + 1), undefined, {
+            result: `avg ${Math.floor(left / (i + 1))}`,
+            read: range(i + 1),
+          }),
+          row('right', i + 1 < nums.length ? nums.slice(i + 1) : ['—'], undefined, {
+            result: `avg ${i + 1 === nums.length ? 0 : Math.floor((total - left) / (nums.length - i - 1))}`,
+          }),
+        ]),
+    row('gap', differences, undefined, { slots: nums.length, good: answer }),
   ];
   show(
     [2, 3, 4, 5],
@@ -133,8 +185,8 @@ function averages(nums: number[]) {
       b = count ? Math.floor((total - left) / count) : 0;
     const gap = Math.abs(a - b);
     show(
-      [8, 9, 10, 11, count ? 13 : 12],
-      [9, 10, 11, 12],
+      [10, 11, count ? 13 : 12],
+      [11, 12],
       `Split after index ${i}`,
       `left = ${a}   ·   right = ${b}`,
       count
@@ -149,15 +201,15 @@ function averages(nums: number[]) {
       answer = i;
       best = gap;
     }
-    show(
-      improves ? [14, 16, 17, 18] : [14, 16],
-      improves ? [13, 15, 16, 17] : [13, 15],
+    (i === Math.min(1, nums.length - 1) ? idea : show)(
+      improves ? [16, 17, 18] : [14, 16],
+      improves ? [15, 16, 17] : [13, 15],
       'Compare the gap',
       `|${a} − ${b}| = ${gap}`,
       improves
         ? `This is the smallest gap so far. Save index ${i}.`
         : tie
-          ? 'On a tie, keep the earlier index.'
+          ? `Index ${answer} has the same gap. Keep the earlier index.`
           : `Index ${answer} still has the smaller gap.`,
       view(i),
     );
@@ -166,7 +218,7 @@ function averages(nums: number[]) {
 }
 
 function buckets(hamsters: string) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const placed: number[] = [],
     fed: number[] = [];
   const view = (i = -1, k = -1) => ({
@@ -175,7 +227,12 @@ function buckets(hamsters: string) {
         'street',
         [...hamsters].map((ch, j) => (placed.includes(j) ? 'B' : ch)),
         i,
-        { good: fed, read: placed, link: k < 0 ? undefined : [k, i] },
+        {
+          good: fed,
+          read: placed,
+          link: k < 0 ? undefined : [k, i],
+          band: k === i + 1 && hamsters[i + 2] === 'H' ? [i, i + 2] : undefined,
+        },
       ),
     ],
     note: 'H = hamster    B = bucket    . = empty',
@@ -190,12 +247,14 @@ function buckets(hamsters: string) {
   );
   for (const [i, ch] of [...hamsters].entries()) {
     if (ch === '.') continue;
-    show(
+    (i === hamsters.indexOf('H') && hamsters[i + 1] !== '.' && hamsters[i - 1] !== '.' ? idea : show)(
       [5, 6, 7],
       [6, 7, 9],
       'Check this hamster',
       `position ${i}`,
-      'Is there already a bucket on the left?',
+      hamsters[i + 1] !== '.' && hamsters[i - 1] !== '.'
+        ? 'Both sides are blocked or out of bounds. There is nowhere to put a bucket.'
+        : 'Is there already a bucket on the left?',
       view(i),
     );
     if (placed.includes(i - 1)) {
@@ -216,46 +275,41 @@ function buckets(hamsters: string) {
       return end(15, 18, -1, 'Neither neighbor is free. This hamster cannot be fed.', view(i));
     placed.push(k);
     fed.push(i);
-    show(
+    (placed.length === 1 ? idea : show)(
       right ? [9, 11] : [12, 13],
       right ? [12, 14] : [15, 16],
       right ? 'Place on the right' : 'Use the left space',
       `last bucket = ${k}`,
       right
-        ? 'The next hamster may share this bucket.'
+        ? hamsters[i + 2] === 'H'
+          ? `Put the bucket at ${k}. It can feed both ${i} and ${i + 2}. A bucket on the left cannot.`
+          : 'Prefer the right side. Only that side could also feed a later hamster.'
         : 'There is no space on the right. Put the bucket on the left.',
-      view(i, k),
-    );
-    show(
-      18,
-      20,
-      'Count the new bucket',
-      `buckets = ${placed.length}`,
-      `The bucket at ${k} feeds the hamster at ${i}.`,
-      view(i, k),
+      {
+        ...view(i, k),
+        note: `${placed.length} ${placed.length === 1 ? 'bucket' : 'buckets'}    ·    B feeds adjacent H`,
+      },
     );
   }
   return end(21, 22, placed.length, 'Every hamster has a bucket within reach.', view());
 }
 
 function stones(n: number) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   let need = 10,
     alice = true;
   const turns: number[] = [];
-  const view = () => [
-    row(
-      'pile',
-      range(Math.ceil(n / 5)).map((i) => Math.min(5, n - i * 5)),
-    ),
-    row('moves', turns, turns.length - 1),
+  const view = (check = false) => [
+    row('left', [n], undefined, { columnLabels: [''], bad: check && n < need ? 0 : undefined }),
+    row(alice ? 'Alice' : 'Bob', [need], 0),
+    row('taken', turns, turns.length - 1),
   ];
   show(
     [2, 3],
     [3, 4],
     'Alice goes first',
     `${n} stones`,
-    'Each pile box holds up to five stones. Alice must remove 10. Each later turn takes one less.',
+    'Alice needs 10 stones. Each later turn needs one fewer. You lose if you cannot take enough.',
     view(),
   );
   while (n >= need) {
@@ -274,75 +328,87 @@ function stones(n: number) {
       view(),
     );
   }
-  show(
+  idea(
     6,
     7,
     `${alice ? 'Alice' : 'Bob'} cannot move`,
     `${n} < ${need}`,
-    'The pile has fewer stones than the required move.',
-    view(),
+    `Only ${n} stones remain. ${alice ? 'Alice' : 'Bob'} needs exactly ${need}, so the other player wins.`,
+    view(true),
   );
-  return end(
-    13,
-    13,
-    !alice,
-    alice ? 'Alice loses because she cannot move.' : 'Bob cannot move, so Alice wins.',
-    view(),
-  );
+  return end(13, 13, !alice, alice ? 'Alice loses because she cannot move.' : 'Bob cannot move, so Alice wins.', {
+    rows: view(true),
+    note: alice ? 'Bob wins' : 'Alice wins',
+  });
 }
 
 type Bill = [number[], number[]];
 function cashier(n: number, discount: number, products: number[], prices: number[], orders: Bill[]) {
-  const { show, end } = story();
+  const { show, idea, end } = story();
   const bills: number[] = [];
-  const view = (id = -1) => [
-    row('ID', products, products.indexOf(id)),
-    row('price', prices, undefined, { read: products.indexOf(id) }),
-    row('bills', bills, bills.length - 1, { slots: orders.length }),
-  ];
+  const receipt = (i: number, ids: number[], quantities: number[]) => {
+    const unit = ids.map((id) => prices[products.indexOf(id)]);
+    const line = unit.map((price, j) => price * quantities[j]);
+    const total = line.reduce((sum, x) => sum + x, 0);
+    const rows = [
+      row('product', ids, undefined, { columnLabels: ids.map(() => '') }),
+      row('price', unit),
+      row('quantity', quantities),
+      row('cost', line, undefined, { good: range(ids.length) }),
+    ];
+    return { total, rows, note: `Order ${i + 1}    ·    Subtotal ${total}` };
+  };
+  const payments = () =>
+    row('bills', bills, bills.length - 1, {
+      slots: orders.length,
+      columnLabels: orders.map((_, i) => String(i + 1)),
+    });
   show(
-    [2, 3, 4, 8, 9],
-    [3, 4, 5, 9, 10],
+    [8, 9],
+    [9, 10],
     'Build the price lookup',
     n === 1 ? `${discount}% off every order` : `${discount}% off every ${n} orders`,
     'Pair each product ID with its price. Count customers only when a full order is ready.',
-    view(),
+    [row('product', products, undefined, { columnLabels: products.map(() => '') }), row('price', prices)],
   );
   for (const [i, [ids, amounts]] of orders.entries()) {
-    let total = 0;
-    for (const [j, id] of ids.entries()) {
-      const price = prices[products.indexOf(id)],
-        line = price * amounts[j];
-      total += line;
-      show(
-        [17, 18, 19],
-        [16, 17, 18],
-        `Customer ${i + 1} · item ${j + 1}`,
-        `${amounts[j]} × ${price} = ${line}`,
-        `Add the cost of product ${id}. The subtotal is now ${total}.`,
-        view(id),
-      );
-    }
+    const { total, rows, note } = receipt(i, ids, amounts);
+    show(
+      [17, 18, 19],
+      [16, 17, 18],
+      `Customer ${i + 1} · add the costs`,
+      `${amounts[0]} × ${rows[1].cells[0]} = ${rows[3].cells[0]}`,
+      `Multiply price by quantity for each product. The costs add up to ${total} for this order.`,
+      { rows, note },
+    );
     const eligible = (i + 1) % n === 0;
     const due = eligible ? total * (1 - discount / 100) : total;
     bills.push(due);
-    show(
-      eligible ? [23, 26, 27, 30] : [23, 26, 30],
-      eligible ? [21, 24, 25, 27] : [21, 24, 27],
+    (i + 1 === n ? idea : show)(
+      eligible ? [26, 27] : [26, 30],
+      eligible ? [24, 25] : [24, 27],
       eligible ? 'Apply the discount' : 'Charge full price',
-      `bill ${i + 1} = ${due}`,
+      `${total} − ${total - due} = ${due}`,
       eligible
         ? `${i + 1} is a multiple of ${n}. Subtract ${discount}% of ${total}.`
         : `Customer ${i + 1} has no discount. Start the next order at zero.`,
-      view(),
+      {
+        rows: [payments(), row('order', [total]), row('saved', [total - due]), row('pay', [due], 0)],
+        note: `Customer ${i + 1}    ·    ${eligible ? discount : 0}% off`,
+      },
     );
   }
   return end(
     30,
     27,
     bills,
-    'The last row shows the bill returned for each customer in order.',
-    view(),
+    'Read the bills in order. The highlighted customers received the discount.',
+    [
+      row('bills', bills, undefined, {
+        columnLabels: bills.map((_, i) => String(i + 1)),
+        good: range(bills.length).filter((i) => (i + 1) % n === 0),
+      }),
+    ],
     `${bills.length} bills returned`,
   );
 }

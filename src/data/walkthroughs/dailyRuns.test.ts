@@ -46,6 +46,11 @@ for (const kind of ['arithmetic', 'nondecreasing'] as const) {
             for (const line of f.lines[lang]) expect(src[line - 1]?.trim()).toBeTruthy();
           }
           const visible = [...nums];
+          if (f.blank !== undefined) {
+            expect(f.edit).toBeUndefined();
+            expect(f.bands?.some(([a,b]) => a <= f.blank! && f.blank! <= b)).toBeFalsy();
+          }
+          if (f.result) expect(f.tables).toBeUndefined();
           if (f.edit) {
             expect(Number.isInteger(f.edit.value)).toBe(true);
             visible[f.edit.index] = f.edit.value;
@@ -86,7 +91,7 @@ for (const kind of ['arithmetic', 'nondecreasing'] as const) {
 
 it('keeps earlier DP rows intact and shows the two-sided repair only on its own trial', () => {
   const frames = buildRunFrames('arithmetic', runExamples.arithmetic[0].nums);
-  expect(frames[1].tables?.ending).toEqual([1, 1, 1, 1, 1, 1, 1]);
+  expect(frames.find(f => f.tables)?.tables?.ending).toEqual([1, 1, 1, 1, 1, 1, 1]);
   const trial = frames.findIndex(f => f.formula === '3 + 1 + 3 = 7');
   expect(frames[trial].edit).toEqual({ index: 3, value: 11 });
   expect(frames[trial].tables).toEqual({ ending: [1, 2, 3, 2, 2, 2, 3], starting: [3, 2, 2, 2, 3, 2, 1] });

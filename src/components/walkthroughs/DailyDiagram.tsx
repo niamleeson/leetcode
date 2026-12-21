@@ -215,6 +215,22 @@ function Network({ graph, height }: { graph: Graph; height: number }) {
   );
 }
 
+function describeRow(r: Row) {
+  const offset = r.offset ?? 0;
+  const marks = (['bad', 'hot', 'good', 'read'] as const).flatMap((key) => {
+    const indices = r.cells.flatMap((_, i) => (has(r[key], i) ? [i + offset] : []));
+    const labels = { bad: 'Rejected', hot: 'Current', good: 'Accepted', read: 'Referenced' };
+    return indices.length ? [labels[key] + ' at ' + indices.join(', ')] : [];
+  });
+  return [
+    r.label + ' ' + (r.cells.join(' ') || 'empty'),
+    offset ? 'Starts at index ' + offset : undefined,
+    r.band && 'Span ' + r.band.join(' to '),
+    r.link && 'Link ' + r.link.join(' to '),
+    ...marks,
+  ];
+}
+
 export default function DailyDiagram({ board }: { board: Board }) {
   const { rows, graph, grid, note, bounds, pairHeadings } = board;
   const compact = graph || grid || bounds;
@@ -234,13 +250,14 @@ export default function DailyDiagram({ board }: { board: Board }) {
     graph?.focus &&
       (graph.blocked ? 'Blocked ' : 'Selected ') + graph.focus.map((i) => graph.nodes[i]).join(' to '),
     grid?.focus && `Row ${grid.focus[0]}, column ${grid.focus[1]}`,
-    grid?.isolate && grid.region?.length && 'Base at ' + grid.region.map((p) => p.join(', ')).join(' to '),
+    grid?.region?.length &&
+      (grid.isolate ? 'Base at ' : 'Selected cells ') + grid.region.map((p) => p.join(', ')).join(' and '),
     grid &&
       (grid.heights ? 'Heights ' : 'Grid ') + (grid.heights ?? grid.cells).map((r) => r.join(' ')).join(', '),
     ...rows.flatMap((r, i) => [
       i % 2 === 0 && pairHeadings?.[i / 2],
       r.columnLabels?.join(', '),
-      r.label + ' ' + (r.cells.join(' ') || 'empty'),
+      ...describeRow(r),
       r.cuts?.length ? 'Cut before index ' + r.cuts.join(' and ') : undefined,
       r.result,
     ]),
