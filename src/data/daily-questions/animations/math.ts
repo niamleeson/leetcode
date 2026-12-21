@@ -23,9 +23,11 @@ function multiples(n: number, a: number, b: number, c: number) {
   show(
     1,
     2,
-    'List the first few numbers',
+    'Which numbers qualify?',
     `Find qualifying number ${n}`,
-    `Check 1 through 6. Keep each number divisible by ${a}, ${b} or ${c}.`,
+    a === c
+      ? `All three rows use ${a}. Keep each multiple of ${a} just once, starting with ${a} and ${2 * a}.`
+      : `Look at 1 through 6. Keep a number if ${a}, ${b}, or ${c} divides it evenly.`,
     {
       rows: [row('number', small, undefined, { columnLabels: small.map(String), good: match }), ...lists],
       note: 'Each row marks multiples of one divisor',
@@ -34,9 +36,9 @@ function multiples(n: number, a: number, b: number, c: number) {
   idea(
     29,
     19,
-    'Count each number once',
+    `How often should we count ${small[repeats[0]]}?`,
     `${total(hits)} hits → ${match.length} numbers`,
-    `Look down the columns. ${small[repeats[0]]} appears ${hits[repeats[0]] === 2 ? 'twice' : 'three times'} but takes just one place in the answer.`,
+    `Just once. Look down its column. ${small[repeats[0]]} shows up ${hits[repeats[0]] === 2 ? 'twice' : 'three times'} but gets one spot in the bottom row.`,
     {
       rows: [
         ...lists.map((r) => ({
@@ -90,9 +92,9 @@ function multiples(n: number, a: number, b: number, c: number) {
   show(
     [37, 39],
     [23, 24],
-    'Put one copy back',
+    `Why add ${all} back once?`,
     `${total(singles)} − ${total(shared)} + 1 = ${total(singles) - total(shared) + 1}`,
-    `Up to ${all}, add the three counts, subtract pair overlaps and restore the one triple match.`,
+    `We took out all three copies of ${all}. Putting one back brings our count to ${total(singles) - total(shared) + 1}.`,
     {
       rows: [
         row('counts', singles, undefined, { result: `+ ${total(singles)}` }),
@@ -107,9 +109,9 @@ function multiples(n: number, a: number, b: number, c: number) {
   show(
     [42, 43],
     [26, 27],
-    'Find the first useful limit',
+    'Why can we search by halves?',
     `Target = ${n} distinct numbers`,
-    `Raising the limit can only add matches. Search for the first limit with at least ${n}.`,
+    `Raising the limit can’t remove a match. We want the smallest limit that gives us ${n} matches.`,
     [row('low', [lo]), row('high', [hi])],
   );
   // Carry out every probe, summarizing the long run of identical early reductions.
@@ -130,33 +132,33 @@ function multiples(n: number, a: number, b: number, c: number) {
       show(
         [46, 47, 49, 50],
         [29, 30, 31, 32],
-        'Skip repeated halvings',
+        'Why did the high end shrink?',
         `${skipped} more cuts → high = ${hi}`,
-        `Every midpoint still had at least ${n} matches. The code kept halving. Now try ${mid}.`,
+        `We kept finding at least ${n} matches. After ${skipped} more cuts, the high end is ${hi}. Now try ${mid}.`,
         { bounds: [lo, mid, hi], rows: [row('need', [n])] },
       );
       show(
         29,
         19,
-        'Count through the midpoint',
+        `How many hits through ${mid}?`,
         `${perList.join(' + ')} = ${total(perList)}`,
-        `Divide ${mid} by each divisor and round down. Shared multiples still appear more than once.`,
+        `Divide ${mid} by each divisor and round down. We get ${total(perList)} hits, including repeats.`,
         { bounds: [lo, mid, hi], rows: [row('divisor', divisors), row('hits', perList)] },
       );
       show(
         [32, 33, 34],
         [20, 21, 22],
-        'Subtract the pair overlaps',
+        'How many overlaps do we remove?',
         `${total(perList)} − ${total(perPair)} = ${total(perList) - total(perPair)}`,
-        'Each pair shares every multiple of its LCM. Subtract the three counts below.',
+        `The bottom row counts the multiples each pair shares. Subtract all ${total(perPair)} overlaps.`,
         { bounds: [lo, mid, hi], rows: [row('LCM', pairs), row('shared', perPair)] },
       );
       show(
         [37, 39],
         [23, 24],
-        'Restore triple matches',
+        'What’s the count without repeats?',
         `${total(perList) - total(perPair)} + ${count(all)} = ${matches}`,
-        `Add back the multiples of ${all}. This gives the distinct count through ${mid}.`,
+        `Put back one copy of each multiple of ${all}. Now we have ${matches} distinct numbers through ${mid}.`,
         view,
       );
       skipped = 0;
@@ -165,20 +167,28 @@ function multiples(n: number, a: number, b: number, c: number) {
     show(
       [47, 49, enough ? 50 : 52],
       [30, 31, enough ? 32 : 34],
-      enough ? 'Keep the midpoint and below' : 'Go above the midpoint',
+      mid > 60 ? 'Can we lower the upper limit?' : `Does ${mid} give us enough matches?`,
       `${matches} ${enough ? '≥' : '<'} ${n}`,
       enough
-        ? `${mid} is big enough. Keep it and try a smaller limit.`
-        : `Only ${matches} qualify. The answer must be at least ${mid + 1}.`,
+        ? mid > 60
+          ? `Yes. Even halfway up, we have far more than ${n} matches. Cut away the upper half.`
+          : `Yes. We need ${n} and have ${matches}. Keep ${mid} as the upper limit in case it’s the first one that works.`
+        : `No. Only ${matches} qualify, and we need ${n}. Raise the lower limit to ${mid + 1}.`,
       view,
     );
     if (enough) hi = mid;
     else lo = mid + 1;
   }
-  return end(56, 36, lo, `${lo - 1} includes just ${n - 1} matches. ${lo} adds the one we need.`, {
-    bounds: [lo, lo, hi],
-    rows: [row('divisor', divisors, undefined, { good: range(3).filter((i) => lo % divisors[i] === 0) })],
-  });
+  return end(
+    56,
+    36,
+    lo,
+    `Return ${lo}. Through ${lo - 1} we have only ${n - 1} matches, and ${lo} brings the count to ${n}.`,
+    {
+      bounds: [lo, lo, hi],
+      rows: [row('divisor', divisors, undefined, { good: range(3).filter((i) => lo % divisors[i] === 0) })],
+    },
+  );
 }
 
 function products(nums: number[]) {
@@ -200,9 +210,9 @@ function products(nums: number[]) {
       show(
         [18, 19, 20, 21],
         [5, 6],
-        'Start a new range',
+        'What makes a range count?',
         `start = ${i}   ·   best = ${best}`,
-        'GCD is the largest shared divisor. LCM is the smallest shared multiple. Multiply them.',
+        'Its product must equal the largest shared divisor times the smallest shared multiple. Start with one number.',
         [row('nums', nums, i), row('best', [best])],
       );
     for (let j = i; j < nums.length; j++) {
@@ -215,13 +225,13 @@ function products(nums: number[]) {
       (i === 0 && j === 1 ? idea : show)(
         [25, 26, 27, 29],
         [8, 9, 10, 11],
-        j === i && i > 0 ? `Start again at index ${i}` : `Include ${x}`,
+        j === i ? `Does ${x} alone count?` : `Does including ${x} work?`,
         `${prod} ${equal ? '=' : prod > target ? '>' : '<'} ${g} × ${l}`,
         i === 0 && j === 1
-          ? `${nums[0]} × ${nums[1]} = ${prod}. For two values, the GCD and LCM always multiply to that same number.`
+          ? `Yes. ${nums[0]} times ${nums[1]} gives ${prod}. For any pair, the bottom two numbers always give the same product.`
           : equal
-            ? `Both sides equal ${prod}. The highlighted range qualifies.`
-            : `Compare the product ${prod} with GCD × LCM, which is ${target}.`,
+            ? `Yes. The bottom two numbers, ${g} and ${l}, multiply to ${prod}. That matches the highlighted product.`
+            : `No. The product is ${prod}, while the bottom two numbers multiply to ${target}.`,
         view(j),
       );
       if (prod === target) {
@@ -232,9 +242,9 @@ function products(nums: number[]) {
           show(
             [31, 32],
             [12, 13],
-            'Save a longer match',
+            'What’s the best length now?',
             `length = ${j - i + 1}   ·   best = ${best}`,
-            'The two sides match. Try extending the range again.',
+            `The highlighted stretch has length ${best}. Both products match, so we can save this new best.`,
             {
               rows: [row('nums', nums, undefined, { good: range(best, start) }), row('best', [best], 0)],
               note: `${prod} = ${g} × ${l}`,
@@ -245,9 +255,9 @@ function products(nums: number[]) {
         show(
           [33, 34],
           [14, 15],
-          'Stop this range',
+          'Why can we stop here?',
           `${prod} > ${target}`,
-          'Adding x multiplies the product by x. The LCM grows by at most x, and the GCD cannot grow.',
+          `${prod} already exceeds ${target}. Each new factor multiplies the product in full. The other side can’t catch up.`,
           [
             row('nums', nums, undefined, { bad: range(j - i + 1, i) }),
             row('product', [prod], undefined, { bad: 0 }),
@@ -258,9 +268,13 @@ function products(nums: number[]) {
       }
     }
   }
-  return end(39, 16, best, `A longest match starts at index ${start} and uses ${best} values.`, [
-    row('nums', nums, undefined, { good: range(best, start), band: [start, start + best - 1] }),
-  ]);
+  return end(
+    39,
+    16,
+    best,
+    `Return ${best}. The highlighted range starts at index ${start}, and no longer range passed the test.`,
+    [row('nums', nums, undefined, { good: range(best, start), band: [start, start + best - 1] })],
+  );
 }
 
 const productPython = `from math import gcd, lcm
@@ -305,9 +319,9 @@ function stream(nums: number[], queries: number[]) {
   show(
     3,
     3,
-    'Start with an empty product',
+    'Why start the product at 1?',
     'prefix = [1]',
-    'Store the product so far after each addition. A zero starts a fresh list.',
+    'Multiplying by 1 leaves the first number unchanged. The middle row will store each running product.',
     view(-1),
   );
   for (const [i, x] of nums.entries()) {
@@ -316,9 +330,9 @@ function stream(nums: number[], queries: number[]) {
       show(
         [7, 8, 9],
         [6, 7],
-        'Reset at zero',
+        'Why start over at zero?',
         'prefix = [1]',
-        'Any range crossing this zero has product zero. Only keep products after it.',
+        'Any range that includes this zero has product zero. Restart at 1 to track just the numbers after it.',
         view(i),
       );
     } else {
@@ -327,9 +341,9 @@ function stream(nums: number[], queries: number[]) {
       show(
         [12, 13],
         [8, 9],
-        `Add ${x}`,
+        `How does ${x} change the product?`,
         `${prev} × ${x} = ${prev * x}`,
-        'Multiply the last prefix by the new number. Append the result.',
+        `Multiply the last product, ${prev}, by ${x}. Write ${prev * x} below the new number.`,
         view(i),
       );
     }
@@ -340,9 +354,13 @@ function stream(nums: number[], queries: number[]) {
     show(
       [17, 19],
       [12, 13],
-      `Ask for the last ${k}`,
+      k === 1 ? 'Is the last number zero?' : `Do the last ${k} include a zero?`,
       `k = ${k}   ·   count = ${count}`,
-      `We have ${count} numbers since the last reset. Does the range cross a zero?`,
+      k > count
+        ? count === 0
+          ? `Yes. The very last number is zero, so the bracket includes it.`
+          : `Yes. Only ${count} numbers follow the last zero, and we need ${k}. The bracket reaches that zero.`
+        : `No. The last ${count} numbers are all nonzero, so the bracket stays within the current row of products.`,
       view(last, k),
     );
     const zero = k > count,
@@ -352,13 +370,13 @@ function stream(nums: number[], queries: number[]) {
     (result.length === 1 ? idea : show)(
       zero ? 20 : [23, 24, 25],
       zero ? 14 : 15,
-      zero ? 'The range crosses zero' : 'Divide out the earlier numbers',
+      zero ? 'What does that zero do?' : 'How do we isolate the bracket?',
       zero ? `${k} > ${count}   →   0` : `${prefix[count]} ÷ ${denom} = ${answer}`,
       zero
-        ? 'The selected numbers include a zero. Their product is zero.'
+        ? 'It makes the whole product zero. Record 0 in the answers row without dividing.'
         : k === count
-          ? 'The range starts at the reset. Divide by the starting product of 1.'
-          : `Divide out ${nums.slice(last + 1 - count, last + 1 - k).join(' × ')}. Only the selected factors ${nums.slice(-k).join(' × ')} remain.`,
+          ? `We want the whole run. Divide ${prefix[count]} by the starting value, 1, and we keep ${answer}.`
+          : `Divide ${prefix[count]} by ${denom}, the product just before the bracket. That leaves ${nums.slice(-k).join(' times ')}${k === 1 ? '' : `, or ${answer}`}.`,
       view(last, k),
     );
   }
@@ -367,7 +385,7 @@ function stream(nums: number[], queries: number[]) {
     k > count ? 20 : 25,
     k > count ? 14 : 15,
     result,
-    'Each answer is the product of the last k numbers for that query.',
+    `Read the bottom row in order. The two requested products are ${result.join(' and ')}.`,
     view(nums.length - 1, k),
     `answers = [${result.join(', ')}]`,
   );

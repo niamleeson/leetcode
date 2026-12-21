@@ -30,9 +30,11 @@ function ranges(nums: number[]) {
   show(
     27,
     25,
-    'Find the range of one subarray',
+    'What is the range of this slice?',
     'range = largest − smallest',
-    `A subarray is a continuous slice. In [${first.cells.join(', ')}], subtract the smallest value from the largest.`,
+    n === 1
+      ? `Its only number is ${nums[0]}, so the largest and smallest values are equal. The range is zero.`
+      : `Subtract the smallest value, ${Math.min(nums[0], nums[1])}, from the largest, ${Math.max(nums[0], nums[1])}. The range is ${Math.abs(nums[0] - nums[1])}.`,
     [header, first],
   );
   const slices = n === 1 ? [first] : nums.flatMap((_, i) => range(n - i - 1, i + 1).map((j) => slice(i, j)));
@@ -44,17 +46,17 @@ function ranges(nums: number[]) {
     show(
       27,
       25,
-      'Add up the ranges',
+      'What do all the ranges add up to?',
       `${differences.join(' + ')} = ${sum(differences)}`,
-      'These are all the slices with at least two numbers. A single number has range zero.',
+      `Add the ranges on the right to get ${sum(differences)}. We can skip single numbers because their range is zero.`,
       { rows: [header, ...slices], note: 'Each row is one subarray' },
     );
     show(
       27,
       25,
-      'Group the largest values first',
+      'Can we add each row separately?',
       `${sum(highs)} − ${term(sum(lows))} = ${sum(differences)}`,
-      'Add the largest values, then subtract the smallest. A single number adds equally to both sums.',
+      `Yes. The largest values total ${sum(highs)} and the smallest total ${sum(lows)}. Subtract the second total to get ${sum(differences)}.`,
       {
         rows: [
           row('largest', highs, undefined, {
@@ -74,9 +76,9 @@ function ranges(nums: number[]) {
     idea(
       27,
       25,
-      'How often does one index win?',
+      `How often does index ${winner} win?`,
       `${examples.map(() => term(value)).join(' + ')} = ${value} × ${examples.length}`,
-      `Index ${winner} wins ${examples.length} times. Add ${value} once for each slice. The later index wins ties.`,
+      `The highlighted ${value} is the maximum in ${examples.length} slices. ${nums.indexOf(value) !== winner ? 'The later copy wins ties.' : 'Add it once per slice.'}`,
       {
         rows: [row('nums', nums, winner, { result: 'maximum' }), ...examples],
         note: 'Include single numbers in both passes',
@@ -103,13 +105,15 @@ function ranges(nums: number[]) {
     (maximum && n === 1 ? idea : show)(
       [4, 5, 6],
       [5, 6, 7],
-      `Count each ${kind}`,
+      maximum ? 'Why save indices on a stack?' : 'What changes for the minimum?',
       `A ${stronger} or equal value wins`,
       n === 1
-        ? 'A single number is both largest and smallest. Its two contributions cancel.'
+        ? maximum
+          ? 'Save the position until we know how far the slice can go. With one number it stops right here.'
+          : 'Nothing changes. The only number is also the smallest, so the two sums will cancel.'
         : maximum
-          ? 'The stack holds indices. Each waits to see how far its value can stay the largest.'
-          : 'Start over for the smallest values. A tie still goes to the later index.',
+          ? 'Each index waits on the stack until we see how far its value can stay the largest.'
+          : 'Start with an empty stack. This time, smaller values win. Ties still go to the later index.',
       view(),
     );
     for (let right = 0; right <= n; right++) {
@@ -117,9 +121,9 @@ function ranges(nums: number[]) {
         show(
           [7, 8, 10],
           [8, 9, 11],
-          'Reach the end of the array',
+          'What happens at the end?',
           `Last possible end = ${n - 1}`,
-          'Nothing else can arrive. Count the slices for each index still on the stack.',
+          `No slice can go past index ${n - 1}. We can now count the slices for each index still on the stack.`,
           view(),
         );
       }
@@ -133,17 +137,13 @@ function ranges(nums: number[]) {
           show(
             [maximum ? 12 : 13, 14],
             [maximum ? 12 : 13, 14],
-            keep
-              ? `${value} can still be the ${kind}`
-              : tie
-                ? 'The later copy wins the tie'
-                : `${other} takes over as ${kind}`,
+            tie ? `Which ${value} wins the tie?` : `Can ${value} stay the ${kind}?`,
             `${short}(${value}, ${other}) = ${keep ? value : other}`,
             keep
-              ? `A slice can include ${other} and still have ${value} as its ${kind}. Keep index ${mid}.`
+              ? `Yes. Adding ${other} leaves ${value} as the ${kind}, so keep index ${mid} on the stack.`
               : tie
-                ? `Pop index ${mid}. If a slice includes both copies of ${value}, count it only at index ${right}.`
-                : `Once a slice includes ${other}, ${value} can’t be its ${kind}. Stop before index ${right}.`,
+                ? `The later copy at index ${right} wins. Remove index ${mid} so we count a slice with both copies only once.`
+                : `No. The new value, ${other}, is ${stronger} than ${value}. Only slices ending before index ${right} can still count here.`,
             view(right, mid),
           );
           if (keep) break;
@@ -163,7 +163,7 @@ function ranges(nums: number[]) {
             [17, 18],
             'How far left can we go?',
             `First start = ${left} + 1 = ${left + 1}`,
-            `After popping ${mid}, index ${left} is on top. Its ${nums[left]} is ${stronger} than ${value}, so start after it.`,
+            `We can start at index ${left + 1}. The new stack top points to ${nums[left]}, which is ${stronger} than ${value}, so stop there.`,
             {
               rows: [row('nums', nums, mid, { bad: left }), row('stack', stack, stack.length - 1, { slots: n })],
               note: `Index ${left} blocks the slice on the left`,
@@ -174,7 +174,7 @@ function ranges(nums: number[]) {
           length === 2 ? `${start} or ${start + 1}` : `${start}, ${start + 1} or ${start + 2}`;
         const why =
           ways === 1
-            ? `Only [${value}] counts here. A longer slice would give the ${kind} to another index.`
+            ? `Only the slice containing ${value} alone counts here. In a longer slice another index wins.`
             : starts === 1
               ? `Start at index ${mid}. The slice can end at index ${positions(mid, ends)}.`
               : ends === 1
@@ -194,11 +194,11 @@ function ranges(nums: number[]) {
         show(
           20,
           20,
-          `Add to the ${kind} sum`,
+          `How much does index ${mid} add?`,
           `${old} + (${value} × ${ways}) = ${sums[pass]}`,
           ways === 1
-            ? `Add ${value} once for this single slice.`
-            : `Each slice adds ${value}. Together they add ${amount} to the ${kind} sum.`,
+            ? `Just ${value}. It wins one slice, so the ${kind} sum is now ${sums[pass]}.`
+            : `Count ${value} once for each of the ${ways} slices. That adds ${amount}, bringing the ${kind} sum to ${sums[pass]}.`,
           { rows, note: totals() },
         );
       }
@@ -207,9 +207,11 @@ function ranges(nums: number[]) {
         show(
           22,
           [21, 22],
-          `Push index ${right}`,
+          `Why save index ${right}?`,
           `nums[${right}] = ${nums[right]}`,
-          `Keep index ${right} on the stack until a ${stronger} or equal value arrives or the array ends.`,
+          n === 1
+            ? `This is our only value. Save its index so we can count it as the ${kind}.`
+            : `The value ${nums[right]} can win new slices. Save its index until a ${stronger} or equal number arrives or we run out.`,
           view(right),
         );
       }
@@ -217,11 +219,11 @@ function ranges(nums: number[]) {
     show(
       24,
       23,
-      `Finish the ${kind} pass`,
+      `What is the ${kind} total?`,
       `${kind} sum = ${sums[pass]}`,
       n === 1
         ? `Our only slice has ${nums[0]} as its ${kind}.`
-        : `All ${(n * (n + 1)) / 2} slices have now contributed their ${kind}.`,
+        : `The total is ${sums[pass]}. Each of the ${(n * (n + 1)) / 2} slices has contributed its ${kind} exactly once.`,
       view(),
     );
   }
@@ -231,8 +233,8 @@ function ranges(nums: number[]) {
     25,
     answer,
     n === 1
-      ? 'The largest and smallest values are equal. The only slice has range zero.'
-      : `The single numbers added ${nums.reduce((a, b) => a + b, 0)} to both sums. They cancel, giving the same answer as before.`,
+      ? 'Return zero. The largest and smallest values are equal, so their difference is zero.'
+      : `Return ${answer}. Subtract ${sums[1]} from ${sums[0]}. Single numbers added the same amount to both totals, so they cancel.`,
     { rows: [header, ...slices], note: totals() },
     `${sums[0]} − ${term(sums[1])} = ${answer}`,
   );

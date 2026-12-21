@@ -15,9 +15,9 @@ function magnitudes(nums: number[]) {
   show(
     [2, 3],
     [3, 4],
-    'Keep two magnitudes',
+    'Which two numbers should we keep?',
     'largest = second = 0',
-    'One other number can become 100,000 or −100,000. Which two values should stay?',
+    'Keep the two values farthest from zero. We can pick the sign of the third number later.',
     view(),
   );
   for (const [i, v] of nums.entries()) {
@@ -30,15 +30,17 @@ function magnitudes(nums: number[]) {
     show(
       first ? [7, 8, 9] : second ? [10, 11] : [10],
       first ? [8, 9, 10] : second ? [11, 12] : [11],
-      'Compare absolute values',
+      i === 0 ? 'What goes in the first box?' : `Does ${v} belong in the top two?`,
       `|${v}| = ${x}`,
       first
         ? i === 0
-          ? 'Start with this value in first place.'
-          : 'Move the old leader to second place. This value takes first.'
+          ? `The distance from ${v} to zero is ${x}. Save ${x} in the first box of the lower row.`
+          : x === Math.abs(nums[kept[1]])
+            ? `Yes. Both values are ${x} away from zero. They come from different positions, so we can keep both.`
+            : `Yes. Its distance from zero is ${x}. That takes first place, moving the old leader to second.`
         : second
-          ? 'This value beats the runner-up. Replace only the second slot.'
-          : 'Keep the current two largest magnitudes.',
+          ? `Yes. The largest distance stays at ${Math.abs(nums[kept[0]])}. Put ${x} in the second box.`
+          : `No. The second box already holds ${Math.abs(nums[kept[1]] ?? 0)}. A distance of ${x} cannot beat it.`,
       view(i),
     );
   }
@@ -59,20 +61,20 @@ function magnitudes(nums: number[]) {
   idea(
     15,
     14,
-    a * b === 0 ? 'A zero must remain' : 'Choose the sign last',
+    a * b === 0 ? 'Can we get rid of both zeros?' : 'Which sign should we choose?',
     `${a} × ${b} × ${factor}`,
     a * b === 0
-      ? 'Only one original value is nonzero. Every triple still contains a zero.'
+      ? 'No. We can replace one zero, but the other stays in the bottom row. The product must be zero.'
       : a * b < 0
-        ? 'The two kept numbers have opposite signs. A negative third number makes the product positive.'
-        : 'The two kept numbers give a positive product. Use the largest allowed positive factor.',
+        ? `Negative. ${a} times ${b} is negative. Multiplying by negative 100,000 turns the product positive.`
+        : `Positive. ${a} times ${b} is already positive. Use 100,000, the largest value allowed.`,
     example,
   );
   return end(
     15,
     14,
     Math.abs(a * b) * 100000,
-    `Change index ${index} to ${factor}. Multiply it by ${a} and ${b}.`,
+    `Return ${(Math.abs(a * b) * 100000).toLocaleString('en-US')}. That is the product of the three numbers in the bottom row.`,
     example,
   );
 }
@@ -102,18 +104,18 @@ function changes(nums: number[], ops: number[][]) {
   show(
     [1, 2],
     2,
-    'Find a value quickly',
+    'How can we find a value quickly?',
     `${ops.length} replacements`,
-    'Build a lookup from each value to its current position.',
+    'Remember the index of each number. Then we can go straight to its box when we need to replace it.',
     view(),
   );
   nums.forEach((v, i) => index.set(v, i));
   show(
     [3, 4],
     3,
-    'Index the original array',
+    'How do we read the bottom rows?',
     'value → index',
-    'Each key now points to the position directly below it.',
+    `Find ${nums[0]} in the key row. Directly below it is zero, its index in the original array.`,
     view(),
   );
   const reused = ops.findIndex(([, v], step) => ops.slice(0, step).some(([old]) => old === v));
@@ -122,9 +124,9 @@ function changes(nums: number[], ops: number[][]) {
     show(
       [7, 8],
       [5, 6],
-      'Look up the old value',
+      `Where is ${old} now?`,
       `${old} → index ${i}`,
-      `The map locates ${old} without scanning the array.`,
+      `The index under ${old} is ${i}. That tells us exactly where to put ${v} in the top row.`,
       view(i),
     );
     index.delete(old);
@@ -133,15 +135,21 @@ function changes(nums: number[], ops: number[][]) {
     (step === (reused < 0 ? 0 : reused) ? idea : show)(
       [9, 10, 11],
       [6, 7, 8],
-      'Update both places',
+      step === reused ? `Can ${v} come back?` : `What changes when we write ${v}?`,
       `${old} → ${v}`,
       step === reused
-        ? `${v} is back at index ${i}. Its old entry was removed, so lookups now find this position.`
-        : `Replace ${old} with ${v} at index ${i}. Now ${v} points here and the key ${old} is gone.`,
+        ? `Yes. We removed the old entry for ${v} earlier. Now ${v} replaces ${old} and points to index ${i}.`
+        : `At index ${i}, ${v} replaces ${old}. Remove the key for ${old} and give ${v} that same index.`,
       view(i),
     );
   }
-  return end(14, 10, values, 'All replacements are complete. Read the top row.', view());
+  return end(
+    14,
+    10,
+    values,
+    `Return the updated array. Read the top row from left to right to get ${values.join(', ')}.`,
+    view(),
+  );
 }
 
 function averages(nums: number[]) {
@@ -173,9 +181,9 @@ function averages(nums: number[]) {
   show(
     [2, 3, 4, 5],
     [3, 4, 5, 6],
-    'Find the total',
+    'Why add up the whole row first?',
     `total = ${total}`,
-    'Split the array after each index. Compare the two averages rounded down.',
+    `The total is ${total}. At each split, subtract the sum on the left to get the sum on the right.`,
     view(),
   );
   for (const [i, v] of nums.entries()) {
@@ -187,11 +195,11 @@ function averages(nums: number[]) {
     show(
       [10, 11, count ? 13 : 12],
       [11, 12],
-      `Split after index ${i}`,
+      count ? `What if we split after index ${i}?` : 'What if the right side is empty?',
       `left = ${a}   ·   right = ${b}`,
       count
-        ? `Round down ${left} ÷ ${i + 1} and ${total - left} ÷ ${count}.`
-        : 'The right side is empty. Use 0 for its average.',
+        ? `Divide ${left} by ${i + 1} on the left and ${total - left} by ${count} on the right. Rounding down gives ${a} and ${b}.`
+        : `Use zero on the right. The left side has the whole array, so its average is ${a}.`,
       view(i),
     );
     differences.push(gap);
@@ -204,17 +212,25 @@ function averages(nums: number[]) {
     (i === Math.min(1, nums.length - 1) ? idea : show)(
       improves ? [16, 17, 18] : [14, 16],
       improves ? [15, 16, 17] : [13, 15],
-      'Compare the gap',
+      i === 0 ? 'How far apart are the averages?' : 'Is this the smallest gap so far?',
       `|${a} − ${b}| = ${gap}`,
       improves
-        ? `This is the smallest gap so far. Save index ${i}.`
+        ? i === 0
+          ? `The gap between ${a} and ${b} is ${gap}. Record that in the first box of the gap row.`
+          : `Yes. The gap fell to ${gap}. Move the highlight to index ${i} to remember the new best split.`
         : tie
-          ? `Index ${answer} has the same gap. Keep the earlier index.`
-          : `Index ${answer} still has the smaller gap.`,
+          ? `It ties the gap of ${gap} at index ${answer}. The question asks for the first such index, so keep ${answer}.`
+          : `No. This gap is ${gap}. The highlighted gap at index ${answer} is only ${best}, so we keep it.`,
       view(i),
     );
   }
-  return end(22, 19, answer, `The smallest gap is ${best}. Its first position is ${answer}.`, view());
+  return end(
+    22,
+    19,
+    answer,
+    `Return index ${answer}. That is where the smallest gap, ${best}, first appears in the bottom row.`,
+    view(),
+  );
 }
 
 function buckets(hamsters: string) {
@@ -240,9 +256,9 @@ function buckets(hamsters: string) {
   show(
     [2, 3],
     [3, 4],
-    'Share a bucket',
+    'When can two hamsters share?',
     'buckets = 0',
-    'A bucket can feed the hamsters immediately to its left and right.',
+    'Look for two hamsters with one dot between them. A bucket in that spot can feed both.',
     view(),
   );
   for (const [i, ch] of [...hamsters].entries()) {
@@ -250,11 +266,13 @@ function buckets(hamsters: string) {
     (i === hamsters.indexOf('H') && hamsters[i + 1] !== '.' && hamsters[i - 1] !== '.' ? idea : show)(
       [5, 6, 7],
       [6, 7, 9],
-      'Check this hamster',
+      `Can the hamster at ${i} eat yet?`,
       `position ${i}`,
       hamsters[i + 1] !== '.' && hamsters[i - 1] !== '.'
-        ? 'Both sides are blocked or out of bounds. There is nowhere to put a bucket.'
-        : 'Is there already a bucket on the left?',
+        ? 'No. There is no empty spot next to this hamster. A bucket farther away would be out of reach.'
+        : placed.includes(i - 1)
+          ? `Yes. Look one spot to the left. The bucket at ${i - 1} already reaches this hamster.`
+          : 'No. There is no bucket on the left, so we need to put one in a neighboring empty spot.',
       view(i),
     );
     if (placed.includes(i - 1)) {
@@ -262,9 +280,9 @@ function buckets(hamsters: string) {
       show(
         7,
         [9, 10],
-        'Reuse the previous bucket',
+        'Does our bucket count change?',
         `buckets = ${placed.length}`,
-        'The bucket on the left reaches this hamster too. Skip a new placement.',
+        `No. The arrow shows how the same bucket feeds this hamster. Our count stays at ${placed.length}.`,
         view(i, i - 1),
       );
       continue;
@@ -272,26 +290,38 @@ function buckets(hamsters: string) {
     const right = hamsters[i + 1] === '.';
     const k = right ? i + 1 : i - 1;
     if (hamsters[k] !== '.')
-      return end(15, 18, -1, 'Neither neighbor is free. This hamster cannot be fed.', view(i));
+      return end(
+        15,
+        18,
+        -1,
+        `Return minus one. We cannot feed the hamster at position ${i}, so there is no solution.`,
+        view(i),
+      );
     placed.push(k);
     fed.push(i);
     (placed.length === 1 ? idea : show)(
       right ? [9, 11] : [12, 13],
       right ? [12, 14] : [15, 16],
-      right ? 'Place on the right' : 'Use the left space',
+      right ? 'Why put the bucket on the right?' : 'Where can we put a bucket?',
       `last bucket = ${k}`,
       right
         ? hamsters[i + 2] === 'H'
-          ? `Put the bucket at ${k}. It can feed both ${i} and ${i + 2}. A bucket on the left cannot.`
-          : 'Prefer the right side. Only that side could also feed a later hamster.'
-        : 'There is no space on the right. Put the bucket on the left.',
+          ? `Position ${k} sits between the two hamsters at ${i} and ${i + 2}. One bucket there can feed both.`
+          : 'Only the right side could help another hamster farther along the street. It costs the same either way.'
+        : `The right side is blocked. The empty spot at ${k} on the left is the only place within reach.`,
       {
         ...view(i, k),
         note: `${placed.length} ${placed.length === 1 ? 'bucket' : 'buckets'}    ·    B feeds adjacent H`,
       },
     );
   }
-  return end(21, 22, placed.length, 'Every hamster has a bucket within reach.', view());
+  return end(
+    21,
+    22,
+    placed.length,
+    `Return ${placed.length}. Each hamster is next to a bucket, and we shared whenever we could.`,
+    view(),
+  );
 }
 
 function stones(n: number) {
@@ -307,9 +337,9 @@ function stones(n: number) {
   show(
     [2, 3],
     [3, 4],
-    'Alice goes first',
+    'How many stones must Alice take?',
     `${n} stones`,
-    'Alice needs 10 stones. Each later turn needs one fewer. You lose if you cannot take enough.',
+    'Alice must take exactly 10. Each turn after that takes one fewer. Whoever falls short loses.',
     view(),
   );
   while (n >= need) {
@@ -322,24 +352,32 @@ function stones(n: number) {
     show(
       [6, 7, 8, 9],
       [7, 8, 9, 10],
-      `${player} takes ${need + 1}`,
+      `What happens after ${player} takes ${need + 1}?`,
       `${old} − ${need + 1} = ${n}`,
-      `${alice ? 'Alice' : 'Bob'} must take exactly ${need} next.`,
+      `That leaves ${n} of the ${old} stones. Now ${alice ? 'Alice' : 'Bob'} must take one fewer than ${player} did, which means ${need}.`,
       view(),
     );
   }
   idea(
     6,
     7,
-    `${alice ? 'Alice' : 'Bob'} cannot move`,
+    `Can ${alice ? 'Alice' : 'Bob'} take ${need} stones?`,
     `${n} < ${need}`,
-    `Only ${n} stones remain. ${alice ? 'Alice' : 'Bob'} needs exactly ${need}, so the other player wins.`,
+    `No. ${n === 0 ? 'The pile is empty' : n === 1 ? 'Only one stone remains' : 'Only ' + n + ' stones remain'}. ${alice ? 'Alice' : 'Bob'} needs exactly ${need}, so ${alice ? 'Bob' : 'Alice'} wins.`,
     view(true),
   );
-  return end(13, 13, !alice, alice ? 'Alice loses because she cannot move.' : 'Bob cannot move, so Alice wins.', {
-    rows: view(true),
-    note: alice ? 'Bob wins' : 'Alice wins',
-  });
+  return end(
+    13,
+    13,
+    !alice,
+    alice
+      ? 'False. Alice cannot make her required move, so she loses.'
+      : 'True. Bob cannot make his required move, so Alice wins.',
+    {
+      rows: view(true),
+      note: alice ? 'Bob wins' : 'Alice wins',
+    },
+  );
 }
 
 type Bill = [number[], number[]];
@@ -366,9 +404,9 @@ function cashier(n: number, discount: number, products: number[], prices: number
   show(
     [8, 9],
     [9, 10],
-    'Build the price lookup',
+    'How do we work out a bill?',
     n === 1 ? `${discount}% off every order` : `${discount}% off every ${n} orders`,
-    'Pair each product ID with its price. Count customers only when a full order is ready.',
+    `Product ${products[0]} costs ${prices[0]} per unit. Apply ${discount} percent off ${n === 1 ? 'every order' : 'on orders ' + n + ', ' + 2 * n + ', and so on'}.`,
     [row('product', products, undefined, { columnLabels: products.map(() => '') }), row('price', prices)],
   );
   for (const [i, [ids, amounts]] of orders.entries()) {
@@ -376,9 +414,11 @@ function cashier(n: number, discount: number, products: number[], prices: number
     show(
       [17, 18, 19],
       [16, 17, 18],
-      `Customer ${i + 1} · add the costs`,
+      `What is the total for order ${i + 1}?`,
       `${amounts[0]} × ${rows[1].cells[0]} = ${rows[3].cells[0]}`,
-      `Multiply price by quantity for each product. The costs add up to ${total} for this order.`,
+      ids.length === 1
+        ? `Multiply ${rows[1].cells[0]} by ${amounts[0]}. The order costs ${total} before any discount.`
+        : `For the first product, ${amounts[0]} times ${rows[1].cells[0]} gives ${rows[3].cells[0]}. Add ${ids.length === 2 ? 'both' : 'all ' + ids.length} costs to get ${total}.`,
       { rows, note },
     );
     const eligible = (i + 1) % n === 0;
@@ -387,11 +427,11 @@ function cashier(n: number, discount: number, products: number[], prices: number
     (i + 1 === n ? idea : show)(
       eligible ? [26, 27] : [26, 30],
       eligible ? [24, 25] : [24, 27],
-      eligible ? 'Apply the discount' : 'Charge full price',
+      `Does customer ${i + 1} get a discount?`,
       `${total} − ${total - due} = ${due}`,
       eligible
-        ? `${i + 1} is a multiple of ${n}. Subtract ${discount}% of ${total}.`
-        : `Customer ${i + 1} has no discount. Start the next order at zero.`,
+        ? `Yes. ${n === 1 ? 'Every order qualifies' : i + 1 + ' is a multiple of ' + n}. Taking ${discount} percent off saves ${total - due}, so the bill is ${due}.`
+        : `No. The next discount goes to customer ${(Math.floor((i + 1) / n) + 1) * n}. Add the full amount of ${due} to the bills row.`,
       {
         rows: [payments(), row('order', [total]), row('saved', [total - due]), row('pay', [due], 0)],
         note: `Customer ${i + 1}    ·    ${eligible ? discount : 0}% off`,
@@ -402,7 +442,7 @@ function cashier(n: number, discount: number, products: number[], prices: number
     30,
     27,
     bills,
-    'Read the bills in order. The highlighted customers received the discount.',
+    `The bills are ${bills.join(', ')}. The highlighted amounts include the discount.`,
     [
       row('bills', bills, undefined, {
         columnLabels: bills.map((_, i) => String(i + 1)),

@@ -16,9 +16,9 @@ function ordered(s: string) {
   show(
     2,
     3,
-    'Read from left to right',
+    'What would break the order?',
     'seenB = false',
-    'Watch for the first b. Once it appears, every remaining letter must be b.',
+    'A letter “a” anywhere after a “b” would break it. Scan from the left and remember the first “b”.',
     view(),
   );
   for (const [i, ch] of [...s].entries()) {
@@ -28,11 +28,11 @@ function ordered(s: string) {
       (newB ? idea : show)(
         [5, 6],
         [5, 6],
-        newB ? 'Remember the first b' : 'Another b is fine',
+        newB ? 'What changes at the first “b”?' : 'Is another “b” allowed?',
         'seenB = true',
         newB
-          ? `The first b is at index ${i}. A single a anywhere after this point would break the rule.`
-          : 'Only b is allowed from here on.',
+          ? `We found it at index ${i}. The bottom row switches to true. From here on we can only accept “b”.`
+          : `Yes. The “b” at index ${i} keeps the order intact. We still remember the first one at index ${first}.`,
         view(i),
       );
     } else if (first >= 0) {
@@ -40,21 +40,23 @@ function ordered(s: string) {
         [8, 9],
         [7, 8],
         false,
-        `This a at index ${i} comes after the b at index ${first}. We can stop here.`,
+        `False. Follow the arrow. The “b” at index ${first} comes before the “a” at index ${i}.`,
         view(i, true),
       );
     } else {
       show(
         [4, 5, 8],
         [4, 5, 7],
-        'An a is allowed',
+        `Is the “a” at index ${i} allowed?`,
         `s[${i}] = a`,
-        'We have not seen a b yet. Keep going.',
+        i === 0
+          ? 'Yes. We started with “a”, so there is no earlier “b” to worry about.'
+          : `Yes. All ${i + 1} letters so far are “a”. The bottom row still says false.`,
         view(i),
       );
     }
   }
-  return end(13, 9, true, 'We reached the end without finding an a after a b.', view());
+  return end(13, 9, true, 'True. All the letters “a” came before the first “b”, so the order holds.', view());
 }
 const orderedPython = `class Solution:
     def checkString(self, s):
@@ -79,9 +81,9 @@ function changes(s: string) {
   show(
     2,
     3,
-    'Look at pairs',
+    'Why split the bits into pairs?',
     'changes = 0',
-    'Every even-length block starts on a pair boundary. The two bits in each pair must match.',
+    'Each block needs an even number of identical bits. It can only end between pairs.',
     view(),
   );
   for (let i = 0; i < s.length; i += 2) {
@@ -89,11 +91,11 @@ function changes(s: string) {
     (i === 0 ? idea : show)(
       [4, 5],
       [4, 5],
-      `Compare positions ${i} and ${i + 1}`,
+      `Do we need a flip at ${i} or ${i + 1}?`,
       `${s[i]} ${different ? '≠' : '='} ${s[i + 1]}`,
       different
-        ? 'An even block cannot end inside this pair. Flip either bit to make them match.'
-        : 'Both bits match, so this pair can stand alone as an even block. No flip needed.',
+        ? 'Yes. One bit is zero and the other is one. Flip either bit and the pair will match.'
+        : `No. Both bits are ${s[i]}. This pair already works as an even block on its own.`,
       view(i),
     );
     if (different) {
@@ -102,9 +104,9 @@ function changes(s: string) {
       show(
         6,
         6,
-        'Count one flip',
+        'What if we flip the second bit?',
         `changes = ${flips.length}`,
-        'For example, flip the second bit. The code only needs the count.',
+        `At index ${i + 1}, change ${s[i + 1]} to ${s[i]}. Now both bits match. Add one to our total.`,
         view(i),
       );
     }
@@ -113,7 +115,9 @@ function changes(s: string) {
     10,
     7,
     flips.length,
-    'Each mismatched pair needs exactly one change. All the pairs now match.',
+    flips.length
+      ? `Return ${flips.length}. Each mismatched pair needed one flip, and the second row shows those fixes.`
+      : 'Return zero. Every pair matched from the start.',
     view(),
   );
 }
@@ -137,9 +141,9 @@ function extremes(nums: number[]) {
   show(
     [2, 3],
     [3, 4],
-    'Track both ends',
+    'Why focus on the two ends?',
     '2 edits   ·   3 choices',
-    'We can make two numbers equal, so the smallest gap becomes zero. Now shrink the full range.',
+    'Copy a value to make the smallest gap zero. Then bring the lowest and highest values closer.',
     view(),
   );
   for (const [i, x] of nums.entries()) {
@@ -152,9 +156,25 @@ function extremes(nums: number[]) {
     show(
       [10, 11, 12],
       [8, 9],
-      `Read ${x}`,
+      i === 0
+        ? 'Which row gets the first number?'
+        : i === 1
+          ? 'Why keep three at each end?'
+          : nums[i - 1] === x
+            ? `Do we keep the second ${x}?`
+            : `Where does ${x} fit?`,
       `smallest = ${small[0]}   ·   largest = ${large[0]}`,
-      'Keep the three smallest in rising order and the three largest in falling order.',
+      i === 0
+        ? `Both. So far ${x} is the smallest value and the largest value.`
+        : i === 1
+          ? 'Change both low values and the third becomes the new minimum. The same goes for the top end.'
+          : nums[i - 1] === x
+            ? `Yes. The two copies of ${x} are separate numbers. We could change one and keep the other.`
+            : small.includes(x) && large.includes(x)
+              ? `${x} fits in both rows. It is among the three smallest values and the three largest so far.`
+              : small.includes(x)
+                ? `${x} goes in the small row. The three largest values are all bigger than ${x}.`
+                : `${x} goes in the large row. The three smallest values are all less than ${x}.`,
       view(i),
     );
   }
@@ -178,15 +198,29 @@ function extremes(nums: number[]) {
     (i === 1 ? idea : show)(
       16 + i,
       11 + i,
-      choices[i],
+      [
+        'What if we raise both low values?',
+        'What if we change one at each end?',
+        'What if we lower both high values?',
+      ][i],
       `${b} − ${a} = ${b - a}`,
-      `Copy the nearest kept values. A repeated number makes the smallest gap 0. The range is ${b - a}.`,
+      i === 1
+        ? `Raise the lowest to ${a} and lower the highest to ${b}. We now have equal neighbors and a range of ${b - a}.`
+        : i === 0
+          ? `Copy ${a} into the first two slots. Our smallest value is now ${a}, and the largest stays at ${b}.`
+          : `Copy ${b} into the last two slots. The largest is now ${b}, leaving a range of ${b - a}.`,
       trial(i),
     );
   }
   const best = Math.min(...gaps),
     k = gaps.indexOf(best);
-  return end([15, 16 + k], [10, 11 + k], best, choices[k] + '. This gives the narrowest range.', trial(k, true));
+  return end(
+    [15, 16 + k],
+    [10, 11 + k],
+    best,
+    `Return ${best}. ${choices[k]}. ${gaps.filter((v) => v === best).length > 1 ? 'The next choice ties this score.' : 'That gives the smallest of the three gaps.'}`,
+    trial(k, true),
+  );
 }
 const extremesPython = `class Solution:
     def minimizeSum(self, nums):

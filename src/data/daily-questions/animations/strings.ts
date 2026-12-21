@@ -23,9 +23,9 @@ function prefix(s: string, words: string[]) {
   show(
     [1, 2],
     [2, 3],
-    'Start with the first word',
+    `How can we spell “${s}”?`,
     'matched = 0',
-    'Use whole words in order. Can you spell the target exactly?',
+    `Start with “${words[0]}” and add whole words in order. We have to stop exactly at the end of “${s}”.`,
     { rows: [row('target', s)], note: words.join('  ·  ') },
   );
   for (const [i, word] of words.entries()) {
@@ -34,23 +34,29 @@ function prefix(s: string, words: string[]) {
       idea(
         [3, 4],
         [4, 5],
-        'Where does the word end?',
+        `Will all of “${word}” fit?`,
         `${pos} + ${word.length} = ${length} letters`,
         length > s.length
-          ? `“${word}” crosses the end of “${s}”. We cannot keep just part of a word.`
-          : `“${word}” fits the remaining space. Now check that its letters match the target too.`,
+          ? `No. “${word}” needs ${word.length} spaces. Only ${s.length - pos} remain, so the last letter sticks out.`
+          : `Yes. “${word}” fills the last ${word.length} spaces. Now we need to check each letter.`,
         view(i),
       );
     }
     if (pos + word.length > s.length)
-      return end(4, [5, 6], false, 'This word would run past the end. A partial word cannot count.', view(i));
+      return end(
+        4,
+        [5, 6],
+        false,
+        `False. We would need just part of “${word}”, and only whole words count.`,
+        view(i),
+      );
     if (i !== 1)
       show(
         [3, 4],
         [4, 5],
-        'Check the boundary',
+        `Is there room for “${word}”?`,
         `${word.length} letters fit`,
-        `There are ${s.length - pos} places left. Try “${word}” here.`,
+        `Yes. We need ${word.length} of the ${s.length - pos} spaces. Line up “${word}” under the target.`,
         view(i),
       );
     for (let j = 0; j < word.length; j++) {
@@ -59,18 +65,26 @@ function prefix(s: string, words: string[]) {
           7,
           [9, 10],
           false,
-          `At index ${pos}, “${word[j]}” differs from “${s[pos]}”. We cannot skip a letter.`,
+          `False. At index ${pos} we need “${s[pos]}”, but the word has “${word[j]}”. We cannot skip it.`,
           view(i, j, true),
         );
       const k = pos++;
       show(
         [6, 7, 8],
         [8, 9, 11],
-        'Match one letter',
+        j === word.length - 1
+          ? `Did we finish “${word}”?`
+          : j === 0
+            ? `What lines up at index ${k}?`
+            : 'How much matches now?',
         `${s[k]} = ${word[j]}   ·   pos = ${pos}`,
         pos === s.length
-          ? 'The last target letter matches. Check whether the word also ends here.'
-          : `Index ${k} matches. Keep reading the word.`,
+          ? `Yes. Both rows end on “${s[k]}”. We used the whole word and filled the whole target.`
+          : j === word.length - 1
+            ? `Yes. The last “${s[k]}” completes “${word}”. There are ${s.length - pos} letters left in the target.`
+            : j === 0
+              ? `Both rows show “${s[k]}”. Keep it and move one place to the right.`
+              : `We matched ${pos} letters, including this “${s[k]}”. Compare the next letter of “${word}”.`,
         view(i, j + 1),
       );
     }
@@ -79,7 +93,10 @@ function prefix(s: string, words: string[]) {
         11,
         [13, 14],
         true,
-        'The target ends exactly where this word ends. Later words do not matter.',
+        `True. Joining ${words
+          .slice(0, i + 1)
+          .map((w) => '“' + w + '”')
+          .join(' and ')} spells “${s}” exactly.`,
         view(i, word.length),
       );
   }
@@ -87,7 +104,7 @@ function prefix(s: string, words: string[]) {
     13,
     15,
     false,
-    'The words ran out before the target did.',
+    'False. We ran out of words before filling the target.',
     view(words.length - 1, words[words.length - 1].length),
   );
 }
@@ -99,9 +116,9 @@ function shift(s: string) {
   show(
     2,
     3,
-    'Copy the characters',
+    'What does each digit tell us?',
     'letter, digit, letter…',
-    'Each digit tells us how far to move from the letter before it.',
+    'Start at the letter just before the digit. Count that many steps forward in the alphabet.',
     view(),
   );
   for (let i = 1; i < s.length; i += 2) {
@@ -111,11 +128,11 @@ function shift(s: string) {
     (i === 1 ? idea : show)(
       [3, 4, 5],
       [4, 5, 6],
-      step ? 'Count moves from zero' : 'Stay on the same letter',
+      step ? `Where do we land from “${s[i - 1]}”?` : 'What if the digit is zero?',
       `${s[i - 1]} + ${step} = ${path[step]}`,
       step
-        ? `Start on “${s[i - 1]}” at zero. Move one letter per step. Stop on “${path[step]}”.`
-        : `Zero moves leaves you at “${s[i - 1]}”. Copy that letter over the digit.`,
+        ? `“${s[i - 1]}” is step zero. Move ${step} ${step === 1 ? 'step' : 'steps'} to reach “${path[step]}” in the letters row.`
+        : `We stay on “${s[i - 1]}”. The zero sits right above it in the moves row.`,
       [
         row('moves', range(step + 1), step, { columnLabels: path.map(() => '') }),
         row('letters', path, undefined, { good: step }),
@@ -126,13 +143,19 @@ function shift(s: string) {
     show(
       6,
       7,
-      'Replace the digit',
+      `What replaces the ${step}?`,
       `${code} + ${step} = ${code + step}`,
-      `The character with code ${code + step} is “${letters[i]}”. Write it at index ${i}.`,
+      `Adding ${step} to the letter code gives ${code + step}, the code for “${letters[i]}”. Write “${letters[i]}” at index ${i}.`,
       view(i),
     );
   }
-  return end(8, 8, letters.join(''), 'Join the output letters in their original order.', view());
+  return end(
+    8,
+    8,
+    letters.join(''),
+    `Read the output row from left to right. The letters are ${letters.join(', ')}.`,
+    view(),
+  );
 }
 
 function subsequence(s: string, t: string) {
@@ -158,9 +181,9 @@ function subsequence(s: string, t: string) {
   show(
     1,
     2,
-    'Match s inside t',
+    'Which string can we change?',
     `s = “${s}”    t = “${t}”`,
-    'Skip letters in t. Can you match s in order if you change one letter of s at most?',
+    'Only s can change, at most once. Read t from left to right, skipping letters to match s in order.',
     [row('read t', t), row('target s', s)],
   );
   if (tooShort) {
@@ -171,21 +194,21 @@ function subsequence(s: string, t: string) {
     idea(
       2,
       [3, 4],
-      'Count the available slots',
+      'Is there room for all of s?',
       `${t.length} slots < ${s.length} letters`,
-      'Even using every slot leaves part of the target uncovered.',
+      `No. We need ${s.length} positions, but t has only ${t.length}. Each red letter needs a space of its own.`,
       rows,
     );
-    return end(2, [3, 4], false, 'A replacement cannot create an extra position.', rows);
+    return end(2, [3, 4], false, 'False. We can change a letter in s, but we cannot make s shorter.', rows);
   }
   let exact = 0,
     one = 0;
   show(
     [4, 5],
     [6, 7],
-    'Start with two empty matches',
+    'Why track two matches?',
     '0 matched in each row',
-    'A dot marks a skipped letter. Count the letters kept in each row.',
+    'The exact row saves our edit. The bottom row can use it to get ahead. Dots mark skipped letters.',
     view(),
   );
   for (const [i, c] of [...t].entries()) {
@@ -200,13 +223,17 @@ function subsequence(s: string, t: string) {
     show(
       hit ? [10, 11] : [8, 10],
       hit ? [10, 11, 12] : [10, 12],
-      hit ? 'Match without spending an edit' : free ? 'Use the replacement' : 'Skip this letter',
+      hit
+        ? `Can we keep “${c}” as it is?`
+        : free
+          ? `Can we use our edit on “${needed}”?`
+          : `Can the bottom row take “${c}”?`,
       `one edit = ${one}`,
       hit
-        ? `“${c}” matches the next target letter.`
+        ? `Yes. “${c}” is exactly what we need. The bottom row now reads ${chosen.map((j) => t[j]).join(', ')}.`
         : free
-          ? `The counts were equal. Change “${needed}” to “${c}” in s to match t at index ${i}.`
-          : `We need “${needed}”. The lower row already used its edit.`,
+          ? `Yes. The rows were tied, so we have an edit. Change “${needed}” to “${c}” in s to match index ${i} of t.`
+          : `No. It needs “${needed}” and used its edit. Skip “${c}” in this row and check the exact row next.`,
       view(i, true),
     );
     if (exactHit) {
@@ -219,20 +246,20 @@ function subsequence(s: string, t: string) {
       exactHit ? [14, 15] : 14,
       exactHit ? [14, 15] : 14,
       caught
-        ? 'Get the edit back'
+        ? 'Why do we get the edit back?'
         : i === t.length - 1 && one < s.length
-          ? 'One edit is not enough'
-          : 'Update the exact match',
+          ? 'Can we finish the match?'
+          : `Can the exact row use “${c}”?`,
       `exact = ${exact}   ·   one edit = ${one}`,
       exact === one
         ? free
-          ? 'Both rows matched this letter. The edit is still available.'
-          : `The exact row matched “${s.slice(0, exact)}” for free. Undo the earlier change to s and save it for later.`
+          ? `Yes. Both rows now spell “${s.slice(0, exact)}”. We still have the edit.`
+          : `We matched “${s.slice(0, exact)}” without changing s. Both rows can skip the earlier letter and save the edit.`
         : exactHit
-          ? 'This letter extends the exact match too.'
+          ? `Yes. “${c}” adds one more exact match, giving us “${s.slice(0, exact)}”.`
           : i === t.length - 1 && one < s.length
-            ? `We still need “${s[one]}”. The lower row already spent its one edit.`
-            : 'This letter does not extend the exact match.',
+            ? `No. We ran out of text. The bottom row still needs “${s[one]}” and has no edits left.`
+            : `No. The exact row needs “${s[exact]}”. Skip “${c}” and keep looking.`,
       view(i),
     );
     if (one === s.length)
@@ -240,11 +267,17 @@ function subsequence(s: string, t: string) {
         18,
         [16, 17],
         true,
-        `The bottom row spells “${edited()}” at indices ${chosen.join(', ')} of t. It uses at most one change to s.`,
+        `True. We read ${[...edited()].join(', ')} at indices ${chosen.join(', ')} of t. ${edited() === s ? 'No edit needed.' : 'One change to s was enough.'}`,
         view(i),
       );
   }
-  return end(21, 18, false, 'Even the lower row is missing part of the target.', view(t.length - 1));
+  return end(
+    21,
+    18,
+    false,
+    `False. Even with the edit, we only matched ${one} of the ${s.length} letters.`,
+    view(t.length - 1),
+  );
 }
 
 function windowMatch(s: string, sub: string, mappings: string[][]) {
@@ -281,14 +314,23 @@ function windowMatch(s: string, sub: string, mappings: string[][]) {
   show(
     [2, 3, 4],
     3,
-    'Store the allowed changes',
+    'Which letters can we change?',
     'pattern → text',
-    'Each arrow works in one direction. A letter may also match itself.',
+    keys.length
+      ? 'Only the pattern can change. Follow each arrow in its direction, at most once per position.'
+      : 'There are no arrows here. Every pattern letter has to match the text exactly.',
     { rows: [row('text', s), row('pattern', sub)], note: view(0).note },
   );
   let lastFailure = view(0);
   for (let i = 0; i <= s.length - sub.length; i++) {
-    show([7, 8], [5, 6], 'Align the pattern', `start = ${i}`, 'Check every letter against this window.', view(i));
+    show(
+      [7, 8],
+      [5, 6],
+      i === 0 ? 'Where do we start looking?' : 'Where do we try next?',
+      `start = ${i}`,
+      `Line up the pattern at index ${i}. Read the symbols inside the bracket one at a time.`,
+      view(i),
+    );
     let j = 0;
     for (; j < sub.length; j++) {
       const a = sub[j],
@@ -299,17 +341,17 @@ function windowMatch(s: string, sub: string, mappings: string[][]) {
       (highlight ? idea : show)(
         ok ? [10, 11, 12] : [12, 13, 14],
         ok ? [7, 8, 9] : [9, 10, 11],
-        ok ? 'Match this position' : 'Reject this window',
+        a === b ? `Does index ${i + j} need a change?` : `Can “${a}” become “${b}”?`,
         `${a} ${a === b ? '=' : ok ? '→' : '↛'} ${b}`,
         a === b
           ? highlight
-            ? 'This window matches without changing any letters. Read the aligned rows.'
-            : 'The letters already match.'
+            ? 'No. This last letter matches too. The whole pattern lines up without a single change.'
+            : `No. The letters line up. Copy “${a}” straight down to the bottom row.`
           : ok
-            ? `Turn “${a}” into “${b}” at this position only. Other copies of “${a}” can stay as they are.`
+            ? `Yes. The arrow allows “${a}” to become “${b}”. Change only this position in the pattern.`
             : keys.includes(b + a)
-              ? `We can change ${b} to ${a}, but the pattern needs the reverse direction.`
-              : 'This change is missing. Stop checking this window.',
+              ? `No. The arrow goes from “${b}” to “${a}”. We need it to go the other way.`
+              : `No. There is no rule for changing “${a}” into “${b}”. One mismatch rules out this whole window.`,
         view(i, j, !ok),
       );
       if (!ok) {
@@ -318,9 +360,15 @@ function windowMatch(s: string, sub: string, mappings: string[][]) {
       }
     }
     if (j === sub.length)
-      return end(17, [12, 13], true, `Every position works in the window starting at ${i}.`, view(i, j));
+      return end(
+        17,
+        [12, 13],
+        true,
+        `True. The bottom row reads ${[...s.slice(i, i + sub.length)].join(', ')}. It matches the text from index ${i}.`,
+        view(i, j),
+      );
   }
-  return end(20, 15, false, 'No window matched the entire pattern.', lastFailure);
+  return end(20, 15, false, 'False. Every window had a mismatch we could not fix.', lastFailure);
 }
 
 function cancel(s: string) {
@@ -334,9 +382,9 @@ function cancel(s: string) {
   show(
     2,
     3,
-    'Keep the survivors',
+    'Why store the letters we keep?',
     'stack = []',
-    'Only the last surviving letter can touch the next one.',
+    'A pair can disappear. Then the last letter on the stack meets the next letter in the input.',
     view(-1),
   );
   for (const [i, c] of [...s].entries()) {
@@ -347,13 +395,13 @@ function cancel(s: string) {
       show(
         [6, 7],
         [7, 8],
-        'Compare with the top',
+        `Can “${last}” and “${c}” cancel?`,
         `${last} and ${c}   ·   gap ${gap}`,
         gap === 25
-          ? 'The alphabet wraps around. The letters a and z touch.'
+          ? 'Yes. The alphabet wraps around, so the letters a and z are neighbors.'
           : pop
-            ? 'These letters are neighbors in the alphabet.'
-            : 'Only gaps of 1 or 25 form a pair.',
+            ? 'Yes. They sit next to each other in the alphabet. Either order counts.'
+            : `No. They are ${gap} letters apart. We need a gap of one, or 25 for the wraparound.`,
         view(i, stack.length - 1),
       );
       if (pop) {
@@ -363,11 +411,13 @@ function cancel(s: string) {
         (removed ? show : idea)(
           [11, 12],
           [12, 13],
-          'Remove the pair',
+          `What if we remove “${last}” and “${c}”?`,
           `remove ${last}${c}`,
           next
-            ? `Now “${stack[stack.length - 1]}” touches “${s[i + 1]}”. Check this new pair next.`
-            : `The pair disappears. Continue with “${remaining}”.`,
+            ? `The gap closes. Now “${stack[stack.length - 1]}” touches “${s[i + 1]}” in the bottom row. Check that pair next.`
+            : remaining
+              ? `The stack is empty. We still have ${[...remaining].join(', ')} to read.`
+              : 'The stack is empty and we used the last letter. Nothing remains.',
           [...view(i), row('left', remaining, undefined, { read: next ? [stack.length - 1, stack.length] : [] })],
         );
         removed = true;
@@ -378,13 +428,23 @@ function cancel(s: string) {
     show(
       16,
       15,
-      'Keep this letter',
+      `Where does “${c}” go?`,
       `push ${c}`,
-      `“${c}” becomes the new top of the stack.`,
+      i + 1 < s.length
+        ? `Keep “${c}” at the top of the stack. It will meet “${s[i + 1]}” next.`
+        : `Keep “${c}” at the top of the stack. It is the last letter in the input.`,
       view(i, stack.length - 1),
     );
   }
-  return end(19, 17, stack.join(''), 'Read the surviving letters from left to right.', view(s.length));
+  return end(
+    19,
+    17,
+    stack.join(''),
+    stack.length
+      ? `Read the stack from left to right. We have “${stack.join('')}” left.`
+      : 'An empty string. Every letter disappeared in a pair.',
+    view(s.length),
+  );
 }
 
 function mirror(s: string) {
@@ -399,9 +459,9 @@ function mirror(s: string) {
   show(
     [2, 3],
     [3, 4],
-    'Start at both ends',
+    'Which letters do we compare first?',
     `left = 0   ·   right = ${r}`,
-    'Compare characters at equal distances from the two ends.',
+    `Start with “${s[l]}” and “${s[r]}” at the ends. We want the first matching pair as we move inward.`,
     [row('text', s, [l, r])],
   );
   while (l <= r) {
@@ -409,29 +469,29 @@ function mirror(s: string) {
       idea(
         [5, 6],
         [6, 7],
-        'The letters match',
+        l === r ? 'Does the middle count?' : `Do the rows match in column ${l}?`,
         `${s[l]} = ${s[r]}`,
         l === r
-          ? 'The middle letter matches itself.'
-          : `Indices ${l} and ${r} sit equally far from the ends. Their letters line up in column ${l}.`,
+          ? `Yes. Both sides reached the same “${s[l]}” at index ${l}. A letter always matches itself.`
+          : `Yes. Both rows show “${s[l]}”. Look up at the text and you can see the pair at indices ${l} and ${r}.`,
         view(),
       );
-      return end(7, 8, l, 'Return the left index of this pair.', view());
+      return end(7, 8, l, `Return ${l}. It is the first index whose letter matches its mirror.`, view());
     }
     (r === l + 1 ? idea : show)(
       [6, 10, 11],
       [7, 10, 11],
-      'Move inward',
+      `Do “${s[l]}” and “${s[r]}” match?`,
       `${s[l]} ≠ ${s[r]}`,
       r === l + 1
-        ? 'This last pair differs too. Moving inward now crosses the pointers.'
-        : `Column ${l} differs. Move one place inward from each end.`,
+        ? 'No. This is the last pair. If we move inward again, the two positions cross.'
+        : `No. The letters differ in column ${l}. Move one place inward from each end and compare again.`,
       view(),
     );
     l++;
     r--;
   }
-  return end(14, 13, -1, 'The pointers crossed without finding a match.', [
+  return end(14, 13, -1, 'Return minus one. We checked every pair without finding a match.', [
     row('text', s, undefined, { dim: range(s.length) }),
   ]);
 }

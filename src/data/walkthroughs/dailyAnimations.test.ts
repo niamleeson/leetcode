@@ -97,7 +97,11 @@ for (const { date, problemId: id, runKind } of dailyQuestions) {
       }
       for (const f of frames) {
         const step = `#${id} ${ex.label} · ${f.title}`;
-        expect(f.caption.trim().length, step).toBeGreaterThan(0);
+        expect(f.title, step + ' needs a spoken question').toMatch(/^[^?]+\?$/);
+        expect(f.title.length, step).toBeLessThanOrEqual(44);
+        expect(f.caption, step + ' needs a spoken answer').toMatch(/\w[^?]*[.!]$/);
+        expect(f.caption, step).not.toContain('?');
+        expect(f.caption.trim(), step).not.toBe(f.formula.trim());
         expect(f.caption.length, step).toBeLessThanOrEqual(110);
         expect(f.formula.length, step).toBeLessThanOrEqual(36);
         expect([f.title, f.formula, f.caption, JSON.stringify(f.board)].join(' '), step).not.toMatch(

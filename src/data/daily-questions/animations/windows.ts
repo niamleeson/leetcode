@@ -26,9 +26,9 @@ function unique(nums: number[]) {
   show(
     1,
     2,
-    'Find a slice that occurs once',
+    'What makes a window unique?',
     'Start with single numbers',
-    'Slide one place at a time. A window is a contiguous slice. Even overlapping copies count.',
+    'It appears just once. Slide a window along neighboring numbers and find the shortest one with no copy.',
     [
       row('nums', nums),
       row('first', [nums[0]], 0, { slots: n }),
@@ -41,11 +41,13 @@ function unique(nums: number[]) {
     (hit ? idea : show)(
       1,
       2,
-      `Compare length ${k} by hand`,
+      k === 1 ? 'Does any number appear just once?' : `Is any window of length ${k} unique?`,
       hit ? `[${hit.cells.join(', ')}] occurs once` : 'Every window repeats',
       hit
-        ? `The window at index ${hit.offset} occurs only once. No shorter window works.`
-        : `The first row appears again. Every window repeats, so try length ${k + 1}.`,
+        ? `Yes. The green row starts at index ${hit.offset} and has no copy. ${k === 1 ? 'One number is enough.' : 'Every shorter window repeats.'}`
+        : k === 1
+          ? 'No. Every number appears at least twice. Try looking at pairs.'
+          : `No. Even overlapping copies count. Each row has a match, so try length ${k + 1}.`,
       board,
     );
     if (hit) break;
@@ -53,9 +55,9 @@ function unique(nums: number[]) {
   show(
     [2, 3],
     [3, 4],
-    'Give equal pieces the same ID',
+    'How can we compare windows faster?',
     'Length 1 · ID = value',
-    'Repeated comparisons are slow. Name each piece once, then use two names for a longer window.',
+    'Give equal pieces the same ID. For a single number, use the number itself. Then join pieces in pairs.',
     [row('nums', nums), row('IDs', nums)],
   );
   for (let len = 2; len <= n; len *= 2) {
@@ -73,11 +75,11 @@ function unique(nums: number[]) {
       show(
         seen ? [13, 16] : [13, 14, 16],
         seen ? [12, 14] : [12, 13, 14],
-        `Join two halves · length ${len}`,
+        `How do we label the block at ${i}?`,
         `(${key}) → ID ${id}`,
         seen
-          ? 'We already saw this pair of IDs. Reuse its name.'
-          : `The highlighted halves make a new block. Its name at length ${len} is ID ${id}.`,
+          ? `Use ID ${id} again. The two highlighted halves match the pair we saw at index ${ids.indexOf(id)}.`
+          : `The two highlighted halves form a new pair. Give this block of ${len} numbers ID ${id}.`,
         [
           row('nums', nums, undefined, { band: [i, i + len - 1] }),
           row('len ' + half, prev, [i, j], { slots: n }),
@@ -93,9 +95,9 @@ function unique(nums: number[]) {
   show(
     [36, 37],
     [29, 30],
-    'Search for the shortest length',
+    'Can we skip some lengths?',
     `1 ≤ length ≤ ${n}`,
-    'A longer slice containing a unique one is also unique. Binary search can skip lengths.',
+    'Yes. Extending a unique slice keeps it unique. A copy of the longer slice would repeat the shorter one.',
     [row('nums', nums), row('length', range(n, 1))],
   );
   while (lo < hi) {
@@ -108,11 +110,11 @@ function unique(nums: number[]) {
     show(
       [21, 22, 23],
       [19, 20, 21],
-      `Try length ${k}`,
+      `How can we test length ${k}?`,
       `use two length-${len} IDs`,
       len === k
-        ? 'The first and last blocks coincide. Use the same ID twice.'
-        : 'Take a block from each end. They overlap, so together they cover the entire window.',
+        ? 'One saved block covers the entire window. Use its ID twice, once for each end.'
+        : `Take ${len} numbers from each end. The two blocks overlap and leave no gaps.`,
       {
         bounds: [lo, k, hi],
         rows: [row('nums', nums, undefined, { band: [0, k - 1] }), row('IDs', ids, [0, k - len], { slots: n })],
@@ -123,9 +125,9 @@ function unique(nums: number[]) {
       show(
         [21, 22, 23],
         [19, 20, 21],
-        'Cover the window from both ends',
+        'Does the overlap cause a problem?',
         `[${nums.slice(0, k).join(', ')}] → (${ids[0]}, ${ids[start]})`,
-        'The gold cells overlap. The two pieces cover every position, so their IDs identify the full window.',
+        'No. The gold cells belong to both pieces. Together the two IDs tell us every number in the window.',
         {
           rows: [
             row('window', nums.slice(0, k), undefined, { slots: k, result: `length ${k}` }),
@@ -148,9 +150,11 @@ function unique(nums: number[]) {
       show(
         [28, 29],
         [23, 24, 25],
-        `Count the window at ${i}`,
+        `Is the pair at index ${i} new?`,
         `(${key})   ·   count = ${counts.get(key)}`,
-        `Read the IDs at ${i} and ${j}. Every copy of [${nums.slice(i, i + k).join(', ')}] has this same pair.`,
+        counts.get(key) === 1
+          ? `Yes. Read the IDs ${ids[i]} and ${ids[j]} in order. This is the first copy of that pair.`
+          : `No. The pair matches the one at index ${pairs.indexOf(key)}. The count for every copy rises to ${counts.get(key)}.`,
         [
           row('nums', nums, undefined, { band: [i, i + k - 1] }),
           row('IDs', ids, [i, j], { slots: n }),
@@ -169,11 +173,11 @@ function unique(nums: number[]) {
     show(
       match ? 32 : 34,
       match ? 27 : 28,
-      match ? 'A window occurs once' : 'Every window repeats',
+      `Does length ${k} work?`,
       `length ${k}   ·   ${match ? 'yes' : 'no'}`,
       match
-        ? `Only the window starting at ${uniqueAt} has this pair. Length ${k} works.`
-        : 'Each pair occurs at least twice. No window of this length is unique.',
+        ? `Yes. The count at index ${uniqueAt} is one. Only the highlighted window has that pair of IDs.`
+        : 'No. Every count in the bottom row is at least two. Each window has a copy.',
       [
         row('nums', nums, undefined, { band: match ? [uniqueAt, uniqueAt + k - 1] : undefined }),
         row('pairs', pairs, uniqueAt, { slots: n }),
@@ -192,11 +196,19 @@ function unique(nums: number[]) {
     show(
       match ? 41 : 43,
       match ? 34 : 36,
-      match ? 'Try a shorter window' : 'Try a longer window',
+      lo === hi
+        ? 'Which length is left?'
+        : match
+          ? 'Can we try a shorter window?'
+          : 'Which lengths can we rule out?',
       `${lo} ≤ length ≤ ${hi}`,
-      match
-        ? 'Keep this length as the upper bound. Smaller lengths may work too.'
-        : 'All shorter lengths also fail. Move the lower bound up.',
+      lo === hi
+        ? match
+          ? `Length ${lo} works and nothing shorter is left to try.`
+          : `Length ${k} failed. Only ${lo} remains, and we already know it works.`
+        : match
+          ? `Yes. Keep ${k} as our longest candidate and look for a shorter one in the highlighted range.`
+          : `Length ${k} fails, so anything shorter fails too. Move the left edge up to ${lo}.`,
       [
         row('length', range(n, 1), undefined, {
           band: [lo - 1, hi - 1],
@@ -209,7 +221,7 @@ function unique(nums: number[]) {
     46,
     37,
     lo,
-    `[${nums.slice(first, first + lo).join(', ')}] occurs once. Every shorter window repeats.`,
+    `Return ${lo}. The window at index ${first} occurs once. ${lo === 1 ? 'One number is enough.' : 'Every shorter window repeats.'}`,
     byHand(lo),
   );
 }

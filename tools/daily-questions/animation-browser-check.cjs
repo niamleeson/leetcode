@@ -32,6 +32,8 @@ async function check(browser, width) {
         const rows = [...pre.querySelectorAll('[aria-current="step"]')];
         const issues = [];
         if (!rows.length) issues.push('no lines highlighted');
+        if (!r.querySelector('.run-phase h3').textContent.endsWith('?') ||
+            !r.querySelector('.run-text p').textContent.trim()) issues.push('missing question or explanation');
         if (rows.some(el => el.getBoundingClientRect().top < box.top - 2 || el.getBoundingClientRect().bottom > box.bottom + 2)) issues.push('highlight offscreen');
         // The active code must also fit below the diagram when jumping from the article.
         const anchor = r.getBoundingClientRect().top - parseFloat(getComputedStyle(r).scrollMarginTop);
@@ -197,9 +199,99 @@ async function check(browser, width) {
   } finally { await page.close(); }
 }
 
+// Drive the actual player with controlled speech events. The test does not need a speaker
+// or a particular system voice, and a slow answer must never race the normal playback timer.
+async function checkNarration(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    const test = window.voiceTest = { spoken: [], cancelled: 0, current: null };
+    Object.defineProperty(window, 'speechSynthesis', { value: {
+      getVoices: () => [],
+      speak(utterance) {
+        if (test.current) throw new Error('Overlapping speech');
+        test.current = utterance;
+        test.spoken.push(utterance.text);
+      },
+      cancel() {
+        test.cancelled++;
+        test.current = null;
+      },
+    } });
+  });
+  try {
+    const player = page.locator('.run-player');
+    const button = name => player.getByRole('button', { name, exact: true });
+    const listen = button('Listen');
+    const slider = player.getByRole('slider');
+    const expectSpeech = async part => {
+      await page.waitForFunction(p => window.voiceTest.current &&
+        document.querySelector('.run-stage')?.dataset.speaking === p, part);
+      const text = await player.locator(part === 'question' ? 'h3' : '.run-text p').textContent();
+      assert.equal(await page.evaluate(() => window.voiceTest.current.text), text);
+    };
+    const finish = async (event = 'end') => page.evaluate(type => {
+      const test = window.voiceTest;
+      const utterance = test.current;
+      test.current = null;
+      utterance.dispatchEvent(new Event(type));
+    }, event);
+    await page.goto(base + '#/problem/3872?daily=2026-12-17&view=animation');
+    await listen.waitFor();
+    assert.equal(await listen.getAttribute('aria-pressed'), 'false');
+    assert.deepEqual(await page.evaluate(() => window.voiceTest.spoken), []);
+    await player.getByLabel('Playback speed').selectOption('2');
+    await listen.click();
+    await expectSpeech('question');
+    assert.equal(await page.evaluate(() => window.voiceTest.current.rate), 2);
+    await finish();
+    await expectSpeech('answer');
+    await finish();
+    await player.locator('[data-speaking]').waitFor({state: 'detached'});
+    assert.equal(await slider.inputValue(), '0');
+    await button('Next step').click();
+    await expectSpeech('question');
+    await button('Play').click();
+    assert.equal(await page.evaluate(() => window.voiceTest.spoken.length), 3);
+    await finish();
+    await expectSpeech('answer');
+    await finish();
+    await page.waitForFunction(() => document.querySelector('.run-player input').value === '2');
+    await expectSpeech('question');
+    await button('Pause').click();
+    assert.equal(await page.evaluate(() => window.voiceTest.current), null);
+    await button('Previous step').click();
+    await expectSpeech('question');
+    await player.getByLabel('Walkthrough example').selectOption('1');
+    await expectSpeech('question');
+    assert.equal(await slider.inputValue(), '0');
+    await button('Jump to key idea').click();
+    await expectSpeech('question');
+    assert.ok(await page.evaluate(() => window.voiceTest.cancelled >= 3));
+    await listen.click();
+    assert.equal(await page.evaluate(() => window.voiceTest.current), null);
+    await listen.click();
+    await expectSpeech('question');
+    await finish('error');
+    await player.getByRole('status').waitFor();
+    assert.equal(await listen.getAttribute('aria-pressed'), 'false');
+    await button('Next step').click();
+    assert.equal(await page.evaluate(() => window.voiceTest.current), null);
+    await listen.click();
+    await expectSpeech('question');
+    await page.goto(base + '#/daily');
+    await player.waitFor({state: 'detached'});
+    assert.equal(await page.evaluate(() => window.voiceTest.current), null);
+    assert.deepEqual(errors, []);
+    console.log('Narration order, manual steps, automatic advance, cancellation and fallback passed');
+  } finally { await page.close(); }
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
   try {
-    await Promise.all([320, 390, 1280].map(width => check(browser, width)));
+    await Promise.all([checkNarration(browser), ...[320, 390, 1280].map(width => check(browser, width))]);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

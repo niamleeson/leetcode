@@ -12,9 +12,9 @@ function farmland(land: number[][]) {
   show(
     [2, 3, 4],
     [3, 4],
-    'Look for corners',
+    'How can we spot a new field?',
     '1 = farmland   ·   0 = empty',
-    'A new field starts at a 1 with no farmland above it or to its left.',
+    'Look for a 1 with no farmland above it or to its left. That’s the top left corner of a new field.',
     view(),
   );
   for (const [r, cells] of land.entries())
@@ -25,9 +25,9 @@ function farmland(land: number[][]) {
           (land.some((line) => line.includes(1)) ? show : idea)(
             8,
             [8, 9],
-            'Skip empty land',
+            'Can this square start a field?',
             'cell = 0',
-            'Only a 1 can start a field.',
+            'No. The highlighted 0 means there’s no farmland here. Only a 1 can start a field.',
             view(spot),
           );
         continue;
@@ -37,9 +37,11 @@ function farmland(land: number[][]) {
         show(
           above ? 9 : 10,
           above ? [10, 11] : [12, 13],
-          'Already counted',
+          `Have we counted row ${r}, column ${c}?`,
           `row ${r} · column ${c}`,
-          `The cell ${above ? 'above' : 'to the left'} is also farmland. This is part of an earlier field.`,
+          above
+            ? `Yes. It touches the field above it in column ${c}. Skip this square.`
+            : `Yes. It touches the same field to the left in column ${c - 1}. Keep moving.`,
           view(spot),
         );
         continue;
@@ -51,9 +53,9 @@ function farmland(land: number[][]) {
       show(
         [8, 9, 10],
         [10, 12],
-        'Mark the top left',
+        'Why start here?',
         `corner = [${r}, ${c}]`,
-        'There is no 1 above or to the left. Follow the edges from here.',
+        `There’s no 1 above or to the left. Mark row ${r}, column ${c} as the top left corner.`,
         view(spot),
       );
       while (land[bottom + 1]?.[c]) {
@@ -61,9 +63,9 @@ function farmland(land: number[][]) {
         show(
           [13, 14],
           [16, 17],
-          'Follow the left edge',
+          'Does the field go farther down?',
           `bottom = ${bottom}`,
-          'Move down while the next cell is farmland.',
+          `Yes. The next square in column ${c} is a 1, so the field reaches row ${bottom}.`,
           view([bottom, c], rectangle()),
         );
       }
@@ -72,9 +74,9 @@ function farmland(land: number[][]) {
         show(
           [17, 18],
           [19, 20],
-          'Follow the top edge',
+          'How far right does it reach?',
           `right = ${right}`,
-          'The field is rectangular. Every cell between these corners belongs to it.',
+          `The next 1 extends the field to column ${right}. Since fields are rectangles, include that whole strip.`,
           view([r, right], rectangle()),
         );
       }
@@ -84,9 +86,11 @@ function farmland(land: number[][]) {
       (groups.length === 1 ? idea : show)(
         20,
         21,
-        'Save the rectangle',
+        'Which corners define the field?',
         JSON.stringify(box),
-        `From (${r}, ${c}) to (${bottom}, ${right}), both corners count. Save the two row and column pairs.`,
+        r === bottom && c === right
+          ? `It’s a single square. Both corners are at row ${r}, column ${c}, so save that spot twice.`
+          : `Save the top left at row ${r}, column ${c}, and the bottom right at row ${bottom}, column ${right}.`,
         {
           ...view(spot, rectangle()),
           note: `${bottom - r + 1} × ${right - c + 1} = ${rectangle().length} cells    ·    Field ${groups.length}`,
@@ -98,7 +102,7 @@ function farmland(land: number[][]) {
     23,
     groups,
     groups.length
-      ? `Return the corners in scan order. ${JSON.stringify(groups)}`
+      ? `We found ${groups.length === 1 ? 'one field' : groups.length + ' fields'}. Return both corners of each field in the order we found them.`
       : 'No farmland was found. Return an empty list.',
     view(),
     `${groups.length} ${groups.length === 1 ? 'rectangle' : 'rectangles'}`,
@@ -125,9 +129,9 @@ function pyramids(grid: number[][]) {
   show(
     [2, 3],
     3,
-    'Look for a tip and a base',
+    'What counts as a pyramid?',
     '1 cell above or below 3 cells',
-    'The smallest pyramid has two rows. Every cell inside it must be fertile, including the middle.',
+    'Look for a 1 centered above or below three more ones in a row. That’s the smallest pyramid.',
     view(),
   );
   const tips = grid.flatMap((line, r) => line.flatMap((v, c) => (v ? [[r, c] as Edge] : [])));
@@ -139,18 +143,18 @@ function pyramids(grid: number[][]) {
     idea(
       23,
       22,
-      'Draw the smallest pyramid',
+      'Does this tip make a pyramid?',
       'Height 2 → one pyramid',
-      `Start at the gold tip. All three cells ${dir < 0 ? 'below' : 'above'} it are fertile, so this shape counts.`,
+      `Yes. The gold tip and all three blue squares ${dir < 0 ? 'below' : 'above'} it are fertile. That gives us two full rows.`,
       shape(tip, dir, 2, 'Gold tip   ·   Blue base'),
     );
     if (layer(tip, dir, 2).every(([r, c]) => grid[r]?.[c] === 1)) {
       show(
         23,
         22,
-        'Grow from the same tip',
+        'Can this tip count twice?',
         'Height 3 → two pyramids',
-        'Add a base of five cells. The smaller pyramid still fits inside, so count both heights.',
+        'Yes. Five more fertile squares give us a third row. Count both the small pyramid and the taller one.',
         shape(tip, dir, 3, 'Green was the base   ·   Blue is the new base'),
       );
     }
@@ -158,18 +162,18 @@ function pyramids(grid: number[][]) {
     idea(
       23,
       22,
-      'Look for the missing support',
+      'Why don’t the corners count?',
       'No complete base',
-      'A gap in the middle breaks the base. Two corners alone cannot support a pyramid.',
+      'Look right below the tip. The middle square is a 0, so the two outer ones can’t form a full base.',
       view(undefined, tips[0]),
     );
   }
   show(
     14,
     15,
-    'Reuse the row next to the tip',
+    'What limits the height?',
     'height = 1 + shortest support',
-    'Each of the three neighbors has its own height. All three must reach the next row to grow again.',
+    'All three neighbors must reach the next row. Take the shortest of their heights and add one for the tip.',
     view(),
   );
   for (const dir of [-1, 1]) {
@@ -180,9 +184,11 @@ function pyramids(grid: number[][]) {
     show(
       [5, 6, 7],
       [5, 6, 7],
-      `${direction} pyramids`,
+      dir < 0 ? 'Why start at the bottom?' : 'Why start at the top this time?',
       dir < 0 ? 'bottom → top' : 'top → bottom',
-      `Read heights from the row ${dir < 0 ? 'below' : 'above'}. A missing cell counts as zero.`,
+      dir < 0
+        ? 'Upright pyramids grow downward. Work upward so we already know the heights below each tip.'
+        : 'Upside-down pyramids grow upward. Work downward so the heights above each tip are ready.',
       view(),
     );
     for (let r = dir < 0 ? grid.length - 1 : 0; grid[r]; r += dir) {
@@ -194,15 +200,26 @@ function pyramids(grid: number[][]) {
         const tip: Edge = [r, c];
         current[c + 1] = h;
         heights[r][c] = h;
+        const atEdge = !grid[r - dir];
         const region = layer(tip, dir, 1).filter(([y, x]) => grid[y]?.[x] !== undefined);
         show(
           [14, 15],
           [15, 16],
-          h > 1 ? 'Find the tallest pyramid' : 'Check the three supports',
+          h > 1
+            ? `How tall is the tip in column ${c}?`
+            : atEdge && grid[r].slice(0, c).includes(1)
+              ? `What about column ${c}?`
+              : `Can column ${c} support a pyramid?`,
           `1 + min(${supports.join(', ')}) = ${h}`,
           h === 1
-            ? 'One support is missing or barren. A single fertile cell adds nothing.'
-            : `The shortest support reaches ${h - 1}. Add the gold tip to reach height ${h}.`,
+            ? atEdge
+              ? !grid[r].slice(0, c).includes(1)
+                ? `No. There’s no row ${dir < 0 ? 'below' : 'above'} this tip, so we can’t build a base.`
+                : `Column ${c} is on that same edge. Save a height of one.`
+              : c === 0 || c === cols - 1
+                ? `No. The base would stick out past the ${c === 0 ? 'left' : 'right'} edge of the grid.`
+                : `No. The support in column ${c + supports.indexOf(0) - 1} has height zero. All three supports must be present.`
+            : `The shortest support has height ${h - 1}. The gold tip adds one more row, giving us height ${h}.`,
           view(heights, tip, region, `${direction} count = ${total}   ·   Cells show heights`),
         );
         for (let size = 2; size <= h; size++) {
@@ -210,10 +227,10 @@ function pyramids(grid: number[][]) {
           show(
             16,
             17,
-            `Count height ${size}`,
+            `Why count height ${size} here?`,
             `${direction} count   ${total - 1} + 1 = ${total}`,
             size === 2
-              ? 'This tip and its three neighbors make a complete pyramid.'
+              ? `The tip and its three neighbors make a complete pyramid. That brings the count to ${total}.`
               : `The same tip also reaches a wider base. That makes ${size - 1} pyramids at this tip.`,
             shape(tip, dir, size, `Height ${size}   ·   ${size - 1} of ${h - 1} at this tip`),
           );
@@ -225,9 +242,11 @@ function pyramids(grid: number[][]) {
     show(
       20,
       20,
-      'Finish this direction',
+      dir < 0 ? 'How many point up?' : 'How many point down?',
       `${direction} = ${total}`,
-      'Height 1 never counts. A tip of height h contributes one pyramid for each height from 2 to h.',
+      total
+        ? `We found ${total}. Each tip counts once for every height from 2 up to the number in its square.`
+        : 'None. No square reaches height 2 in this direction, and one square alone doesn’t count.',
       view(heights, undefined, undefined, 'The cells now show heights'),
     );
   }
@@ -235,7 +254,7 @@ function pyramids(grid: number[][]) {
     23,
     22,
     counts[0] + counts[1],
-    'Add the upright and inverted counts. Each shape has one tip and one direction.',
+    `We counted ${counts[0]} pointing up and ${counts[1]} pointing down. Add them and return ${counts[0] + counts[1]}.`,
     view(),
     `${counts[0]} + ${counts[1]} = ${counts[0] + counts[1]}`,
   );

@@ -26,9 +26,9 @@ function subtrees(parent: number[], s: string) {
   show(
     [6, 7],
     [3, 4, 5, 6],
-    'Start with the original tree',
+    'Why does every size start at 1?',
     'size = 1 per node',
-    'Each circle shows a node number and its letter. Each node counts itself first.',
+    'Every circle counts itself first. We’ll add its children once we know where they belong.',
     view(),
   );
   let foundMove = false;
@@ -43,15 +43,15 @@ function subtrees(parent: number[], s: string) {
     (highlight ? idea : show)(
       [12, 13, 15],
       [9, 10],
-      `Visit ${nodes[u]}`,
+      u === 0 ? 'Where do we start?' : `Who should be node ${u}’s parent?`,
       match === undefined ? `no earlier ${ch} on this path` : `nearest ${ch} = node ${match}`,
       u === 0
-        ? 'The root has no parent. Save its letter for the nodes below.'
+        ? `Start at node 0, the root. It has no parent. Remember its letter “${ch}” for the nodes below.`
         : match === undefined
-          ? `No ancestor has this letter. Keep parent ${p}.`
+          ? `No one above node ${u} on its original path has the letter “${ch}”. Keep node ${p} as its parent.`
           : p === parent[u]
-            ? 'The current parent is already the nearest match.'
-            : `Follow the original path upward. The first ${ch} is at node ${p}, above parent ${parent[u]}.`,
+            ? `Node ${p} already has the same letter, “${ch}”. It’s the closest match, so keep it as the parent.`
+            : `Read the old path from right to left. The nearest earlier “${ch}” is at node ${p}, above node ${parent[u]}.`,
       {
         ...view(u),
         rows: [
@@ -70,9 +70,9 @@ function subtrees(parent: number[], s: string) {
       show(
         16,
         10,
-        'Choose a new parent',
+        `Where does node ${u} move?`,
         `parent of ${u}   ·   ${parent[u]} → ${p}`,
-        `Node ${p} will receive this subtree’s size. We still search children using the original tree.`,
+        `Move its branch under node ${p}. We still use the original paths when choosing parents for other nodes.`,
         view(u, [p, u]),
       );
     }
@@ -81,9 +81,9 @@ function subtrees(parent: number[], s: string) {
       show(
         [20, 22, 23],
         [11, 12, 13],
-        'Follow an original edge',
+        `Which path does node ${v} use?`,
         `${nodes[u]} → ${nodes[v]}`,
-        'Give this child its own copy of the path. Its siblings will never count as ancestors.',
+        `Follow the original path through node ${u}. Node ${v} gets its own copy so siblings can’t affect its choice.`,
         view(v, [u, v]),
       );
       dfs(v, new Map(last));
@@ -95,15 +95,21 @@ function subtrees(parent: number[], s: string) {
       show(
         [27, 28],
         [14, 15],
-        `Add node ${u}’s subtree`,
+        `Whose count grows by ${size[u]}?`,
         `size[${p}] = ${before} + ${size[u]} = ${size[p]}`,
-        `All children of node ${u} are done. Send its size to node ${p} exactly once.`,
+        `Node ${p} gets all of node ${u}’s branch. Its count goes from ${before} to ${size[p]}.`,
         view(p, [p, u]),
       );
     }
   }
   dfs(0, new Map());
-  return end(33, 18, size, 'Read the final sizes in node-number order. The root counts every node.', view());
+  return end(
+    33,
+    18,
+    size,
+    `Return the sizes in node order, ${size.join(', ')}. The first count covers all ${size[0]} nodes.`,
+    view(),
+  );
 }
 const treePython = `class Solution:
     def findSubtreeSizes(self, parent, s):
@@ -142,9 +148,9 @@ function chains(nums: number[]) {
   show(
     [2, 3],
     [3, 4],
-    'Choose what one copy becomes',
+    `What can we do with this ${first}?`,
     `${first} or ${first + 1}`,
-    `Keep this ${first} or increase it by one. One copy cannot fill both places in a chain.`,
+    `Keep it as ${first} or raise it to ${first + 1}. This one copy can fill only one spot in a chain of consecutive numbers.`,
     [
       row('nums', nums, index),
       row('keep', [first], 0, { slots: nums.length, offset: index }),
@@ -156,7 +162,7 @@ function chains(nums: number[]) {
     idea(
       [2, 3],
       [3, 4],
-      'Make two consecutive values',
+      'How can these two be consecutive?',
       `[${start}, ${start + 1}]`,
       start === first
         ? `Use two different copies of ${first}. Keep one and raise the other to ${first + 1}.`
@@ -199,9 +205,9 @@ function chains(nums: number[]) {
   show(
     [7, 8, 9, 10],
     [5, 6, 7, 8],
-    'Group equal numbers',
+    'What does each column track?',
     'dp[v] = length ending at v',
-    'A value with zero copies can still come from its neighbor. Keep just the longest chain for each ending.',
+    'The middle row counts original copies. The bottom row tracks the longest chain ending at that value.',
     { rows: view(), note: 'Each column is a possible ending value' },
   );
   for (const start of vals) {
@@ -209,9 +215,9 @@ function chains(nums: number[]) {
     show(
       [29, 31],
       [10, 11, 12, 13],
-      'Find a chain start',
+      `Why start a fresh chain at ${start}?`,
       `${start - 1} is missing`,
-      `No copy can become ${start - 1}. Start a fresh chain at ${start}.`,
+      `No input can become ${start - 1}. A chain that includes ${start} can’t reach across that gap.`,
       view(start),
     );
     for (let x = start; vals.has(x); x++) {
@@ -226,18 +232,26 @@ function chains(nums: number[]) {
         show(
           [16, 17],
           [16, 17],
-          `Read ${x} · copy ${j + 1} of ${copies.length}`,
+          copies.length === 1 ? `Which chains can ${x} extend?` : `Can copy ${j + 1} extend a chain?`,
           `dp[${x - 1}] = ${prev}   ·   dp[${x}] = ${curr}`,
-          'Save both old lengths first. Otherwise this copy could be used twice.',
+          !prev && !curr
+            ? `Both old lengths are zero. This copy starts a chain with ${x} or ${x + 1}.`
+            : !prev
+              ? `Yes. Raise this ${x} to ${x + 1} and it can follow the ${x} we already have. Use each copy once.`
+              : !curr
+                ? `Only the chain ending at ${x - 1}. Raising ${x} would start a new chain instead.`
+                : `It can follow ${x - 1} or ${x}. Save both old lengths, ${prev} and ${curr}, so we can’t count this copy twice.`,
           { rows: view(x), note: `Input index ${idx}   ·   Best so far ${best}` },
         );
         const slots = Math.max(keep, inc);
         show(
           [19, 20],
           [18, 19],
-          'Try both chains',
+          `Should we keep ${x} or raise it?`,
           `Keep ${x} or raise it to ${x + 1}`,
-          `Gold is the same input in two possible chains. ${keep === inc ? 'Both lengths tie.' : inc > keep ? 'Raising it makes the longer chain.' : 'Keeping it makes the longer chain.'}`,
+          keep === inc
+            ? `Both choices give length ${keep}. The gold squares show two possible uses of the same input.`
+            : `${inc > keep ? 'Raising' : 'Keeping'} it gives length ${Math.max(keep, inc)}, compared with ${Math.min(keep, inc)} in the other row. Each row uses it once.`,
           {
             rows: [
               row('keep', range(keep, x - keep + 1), keep - 1, { slots, result: `length ${keep}` }),
@@ -261,9 +275,9 @@ function chains(nums: number[]) {
         show(
           [22, 23, 24],
           [20, 21, 22],
-          'Save the two lengths',
+          'Why save both possibilities?',
           `best = ${best}`,
-          `A later copy can build on either ending. Save ${keep} under ${x} and ${inc} under ${x + 1}.`,
+          `A later number may need either ending. Save length ${keep} under ${x} and length ${inc} under ${x + 1}.`,
           { rows: view(x, true), note: `Best chain   [${range(best, tail - best + 1).join(', ')}]` },
         );
       }
@@ -271,22 +285,28 @@ function chains(nums: number[]) {
   }
   const chosen = sources.get(tail)!;
   const chain = range(best, tail - best + 1);
-  return end(41, 24, best, 'Read down each column. Every chosen input stays the same or goes up by one.', {
-    rows: [
-      row(
-        'input',
-        chosen.map((i) => nums[i]),
-        undefined,
-        { columnLabels: chosen.map((i) => 'i=' + i) },
-      ),
-      row(
-        'change',
-        chosen.map((i, j) => (chain[j] === nums[i] ? 'keep' : '+1')),
-      ),
-      row('chain', chain, undefined, { good: range(best) }),
-    ],
-    note: 'All chosen input indices are different',
-  });
+  return end(
+    41,
+    24,
+    best,
+    `Return ${best}. The bottom row runs from ${chain[0]} to ${tail}, and each column uses a different input.`,
+    {
+      rows: [
+        row(
+          'input',
+          chosen.map((i) => nums[i]),
+          undefined,
+          { columnLabels: chosen.map((i) => 'i=' + i) },
+        ),
+        row(
+          'change',
+          chosen.map((i, j) => (chain[j] === nums[i] ? 'keep' : '+1')),
+        ),
+        row('chain', chain, undefined, { good: range(best) }),
+      ],
+      note: 'All chosen input indices are different',
+    },
+  );
 }
 
 const chainPython = `class Solution:

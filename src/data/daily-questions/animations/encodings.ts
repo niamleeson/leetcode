@@ -90,39 +90,39 @@ function encoded(s1: string, s2: string) {
   show(
     34,
     38,
-    'What does a number hide?',
+    'Could both rows hide one word?',
     'Each ? stands for one letter',
-    `The highlighted ${example} hides ${Number(example) === 1 ? 'one letter' : 'nine letters'}. Can both rows describe the same word?`,
+    `They could if every column lines up. The highlighted ${example} stands for ${Number(example) === 1 ? 'one unknown letter' : 'nine unknown letters'}.`,
     view(split, { preview: true, focus: 1, note: '? can be any letter' }),
   );
   idea(
     34,
     38,
-    `Read ${digits} as two numbers`,
+    `What if we split ${digits}?`,
     `${splitLabel} = ${blanks(total)}`,
     expand(split[0]).length < expand(split[1]).length
-      ? `The first row ends after ${expand(split[0]).length} letters. The second needs ${expand(split[1]).length}. This split is too short.`
-      : 'The lengths match. Check whether the letters can match in every column too.',
+      ? `The two digits give us ${total} blanks. The first row has ${expand(split[0]).length} letters, too short for the ${expand(split[1]).length} in the second.`
+      : `Each digit gives one blank. Both rows have ${expand(split[0]).length} places. We still need the letters to agree.`,
     view(split, { preview: true }),
   );
   show(
     34,
     38,
-    `Read ${digits} as one number`,
+    `What if ${digits} is one number?`,
     `One block of ${digits} blanks`,
     expand(joined[0]).length === expand(joined[1]).length
       ? digits === '12'
         ? 'Now both rows have 14 letters. The 12 blanks can cover the nine blanks plus x, y and z.'
-        : 'The lengths still match. The last letters must agree too.'
-      : 'Now the first row is too long. Only the split can work.',
+        : 'Each row now has 11 blanks and one letter. The lengths match, but the last letters still differ.'
+      : `The first row grows to ${expand(joined[0]).length} places and the second has only ${expand(joined[1]).length}. Only the split can work.`,
     view(joined, { preview: true, focus: 0 }),
   );
   show(
     34,
     38,
-    'Track the length difference',
+    'How do we track who is ahead?',
     'gap = s1 count − s2 count',
-    'Count decoded positions so far. Positive means s1 is ahead. Negative means s2 is ahead.',
+    'Track the gap in lengths. A positive gap puts the first row ahead. A negative gap puts the second ahead.',
     view([[], []], { note: 'Both start at zero' }),
   );
 
@@ -137,11 +137,11 @@ function encoded(s1: string, s2: string) {
       show(
         6,
         [8, 9],
-        'Check both ends',
+        'Did the rows finish together?',
         `gap = ${signed(gap)}`,
         gap === 0
-          ? 'Both strings ended together. Each column can hold the same letter in both rows.'
-          : 'Both strings ended, but one still has extra blanks.',
+          ? 'Yes. The gap is zero, and every column can hold the same letter in both rows.'
+          : `No. Both strings ended, but the ${gap > 0 ? 'first' : 'second'} row still has ${blanks(Math.abs(gap))} left over.`,
         view(path, { failed: gap !== 0 }),
       );
       return gap === 0;
@@ -151,9 +151,9 @@ function encoded(s1: string, s2: string) {
       show(
         [7, 8],
         [6, 7],
-        'Skip a repeated mismatch',
+        'Have we tried this match before?',
         `${s1.slice(i)} ≠ ${s2.slice(j)}   ·   gap = ${gap}`,
-        'We already tried these remaining letters with the same gap. The earlier failure still applies.',
+        'Yes. We saw these last letters with the same gap. They failed before, so we can skip this attempt.',
         view(path, { failed: true }),
       );
       return false;
@@ -161,8 +161,7 @@ function encoded(s1: string, s2: string) {
     seen.add(key);
     const first = gap <= 0 && digit(s1[i]);
     if (first || (gap >= 0 && digit(s2[j]))) {
-      const side = first ? 0 : 1,
-        name = first ? 's1' : 's2';
+      const side = first ? 0 : 1;
       const s = inputs[side],
         from = first ? i : j;
       const run = s.slice(from).match(/^\d+/)![0];
@@ -170,9 +169,9 @@ function encoded(s1: string, s2: string) {
         show(
           first ? [11, 12] : [19, 20],
           first ? [11, 12] : [20, 21],
-          `Try splitting ${run} in ${name}`,
+          `How should we try ${run} first?`,
           `${run} → ${[...run].join(' + ')}`,
-          `Read just the first ${run[0]} now. Leave the next digit for a later step.`,
+          `Try two separate digits. Read the highlighted ${run[0]} in the ${first ? 'first' : 'second'} row and save the next digit for later.`,
           view(path, { focus: side }),
         );
       }
@@ -183,11 +182,11 @@ function encoded(s1: string, s2: string) {
           show(
             first ? 13 : 21,
             first ? 13 : 22,
-            `Go back and join ${token}`,
+            `Can we read ${token} another way?`,
             `${failed} failed. Try ${token}.`,
             path[0].join('') === 'a' && path[1].join('') === 'a'
-              ? 'Keep the matching “a” in both rows. Rewind everything after it and read 12 together.'
-              : `Undo this split in ${name}. Read both digits as one number.`,
+              ? `Yes. Keep the matching letter A in both rows. Undo the split and try ${token} blanks together.`
+              : `Yes. Undo the split in the ${first ? 'first' : 'second'} row and read both highlighted digits as one number.`,
             view(path, { focus: side, join: true, note: `${failed}  ✕     →     ${token} blanks` }),
           );
         }
@@ -198,15 +197,15 @@ function encoded(s1: string, s2: string) {
         const status =
           nextGap === 0
             ? 'The rows are level.'
-            : `${nextGap > 0 ? 's1' : 's2'} has ${blanks(Math.abs(nextGap))} left.`;
+            : `The ${nextGap > 0 ? 'first' : 'second'} row has ${blanks(Math.abs(nextGap))} left.`;
         show(
           first ? [14, 15] : [22, 23],
           first ? [16, 17] : [25, 26],
-          `Read ${size} in ${name}`,
+          `What does ${size} add in row ${side + 1}?`,
           `${signed(gap)} ${first ? '+' : '−'} ${size} = ${signed(nextGap)}`,
           paired
-            ? `Match ${blanks(paired)} from each row. ${status}`
-            : `${name} opens ${blanks(size)}. Read from ${first ? 's2' : 's1'} to fill ${size === 1 ? 'it' : 'them'}.`,
+            ? `Add ${blanks(size)} and pair up ${blanks(paired)} from each row. ${status}`
+            : `It opens ${blanks(size)}. Read from the ${first ? 'second' : 'first'} row to fill ${size === 1 ? 'it' : 'them'}.`,
           view(next, { before: path }),
         );
         if (match(next)) return true;
@@ -215,9 +214,9 @@ function encoded(s1: string, s2: string) {
         show(
           first ? 17 : 25,
           first ? 19 : 28,
-          `Both choices failed in ${name}`,
+          `Can either reading of ${run} work?`,
           `${[...run].join(' + ')} and ${run} both failed`,
-          'This branch has no choices left. Go back to the previous decision.',
+          `No. We tried both readings in the ${first ? 'first' : 'second'} row. ${i === 0 && j === 0 ? 'That exhausts our options.' : 'Go back to the previous choice.'}`,
           view(path, { failed: true }),
         );
       return false;
@@ -233,11 +232,11 @@ function encoded(s1: string, s2: string) {
         show(
           js,
           py,
-          `${name} ran out of letters`,
+          `Can row ${side + 1} catch up?`,
           `${blanks(Math.abs(gap))} still open`,
           unread
-            ? `${name} ended too soon. The other row still needs ${blanks(Math.abs(gap))} plus “${unread}”.`
-            : `${name} has ended too soon. This choice fails.`,
+            ? `No. It has ended. The other row still has ${blanks(Math.abs(gap))} plus ${unread.length === 1 ? 'one unread letter' : unread.length + ' unread letters'}.`
+            : 'No. It ended with blanks still open in the other row.',
           view(path, { failed: true, note: `${name} ended after ${side === 1 ? b : a} letters` }),
         );
         return false;
@@ -247,9 +246,9 @@ function encoded(s1: string, s2: string) {
       show(
         js,
         py,
-        `Fill a blank with “${letter}”`,
+        `Where does the letter ${letter.toUpperCase()} go?`,
         `${signed(gap)} ${side === 1 ? '−' : '+'} 1 = ${signed(gap + (side === 1 ? -1 : 1))}`,
-        `Use “${letter}” from ${name} in the highlighted spot. ${left ? `${blanks(left)} left to fill.` : 'The rows are level again.'}`,
+        `It fills the highlighted blank in the ${side === 1 ? 'first' : 'second'} row. ${left ? `We have ${blanks(left)} left to fill.` : 'The rows are level again.'}`,
         view(next, { before: path }),
       );
       return match(next);
@@ -258,9 +257,9 @@ function encoded(s1: string, s2: string) {
       show(
         30,
         [34, 35],
-        'The next letters disagree',
+        'Can these letters share a column?',
         `${s1[i] ?? 'end'} ≠ ${s2[j] ?? 'end'}`,
-        'There are no spare blanks. These letters would occupy the same position, so this choice fails.',
+        'No. The letters differ and neither side has a blank to fill. This reading fails.',
         view(path, { failed: true }),
       );
       return false;
@@ -272,9 +271,9 @@ function encoded(s1: string, s2: string) {
     show(
       [30, 31],
       [34, 36],
-      `Match “${s1[i]}” in both rows`,
+      'What if the gap is zero?',
       `${s1[i]} = ${s2[j]}`,
-      'With no spare blanks, the next letters must match. They do, so advance both rows.',
+      `There are no spare blanks. Both rows show the letter ${s1[i].toUpperCase()}, so advance one place in each.`,
       view(next, { before: path }),
     );
     return match(next);
@@ -286,8 +285,8 @@ function encoded(s1: string, s2: string) {
     38,
     answer,
     success
-      ? 'Fill each remaining ? with “m”. Both rows give the same word, so this reading works.'
-      : 'Different lengths cannot match. At equal lengths the last letters still disagree.',
+      ? 'Return true. Fill the remaining blanks with the letter M. Both rows now spell the same word.'
+      : `Return false. Even when the lengths match, the last letters are ${s1.slice(-1).toUpperCase()} and ${s2.slice(-1).toUpperCase()}. They cannot both fit.`,
     success
       ? view(success, { witness: true, note: 'One possible original word' })
       : view(split, {

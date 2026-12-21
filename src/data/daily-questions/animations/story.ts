@@ -103,7 +103,7 @@ export function story() {
     view: Board | Row[],
     formula?: string,
   ): Trace {
-    show(js, py, 'Return the answer', formula ?? 'return ' + JSON.stringify(answer), caption, view);
+    show(js, py, 'What do we return?', formula ?? 'return ' + JSON.stringify(answer), caption, view);
     frames[frames.length - 1].result = true;
     return { frames, answer };
   }

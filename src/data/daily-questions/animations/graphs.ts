@@ -18,9 +18,9 @@ function trail(pairs: Edge[]) {
   show(
     [2, 3],
     [3, 4],
-    'Turn pairs into arrows',
+    'How do we link the pairs?',
     'one pair = one edge',
-    'Use each directed edge once. The end of one pair must start the next.',
+    'Each pair is an arrow. Follow every arrow once, starting each one where the last one ended.',
     view(counts()),
   );
   for (const [u, v] of pairs) {
@@ -33,9 +33,9 @@ function trail(pairs: Edge[]) {
     show(
       [9, 10, 11],
       [9, 10, 11],
-      'Update the balance',
+      `What changes at ${u} and ${v}?`,
       `${u} → ${v}`,
-      `Add one outgoing edge to ${u} and one incoming edge to ${v}.`,
+      `The arrow leaves ${u}, so add one there. It enters ${v}, so subtract one there.`,
       view(counts(), a, [a, b]),
     );
   }
@@ -44,11 +44,11 @@ function trail(pairs: Edge[]) {
   idea(
     first < 0 ? [15, 16, 17] : [16, 17, 18],
     first < 0 ? [14, 15, 16] : [15, 16, 17],
-    'Choose the start',
+    'Where should the path start?',
     `start = ${start}`,
     first < 0
-      ? 'Every arrival has a matching exit. The path loops back, so any node can start.'
-      : `Only ${start} has one extra exit. It must leave once before it can arrive.`,
+      ? `Every entry has a matching exit. We can start anywhere and loop back, so pick ${start}.`
+      : `Start at ${start}. It has one more exit than entry, so we need to leave it before we ever arrive.`,
     view(
       [row('node', nodes, id(start)), row('out − in', balance, id(start), { read: balance.indexOf(-1) })],
       id(start),
@@ -58,9 +58,9 @@ function trail(pairs: Edge[]) {
   show(
     [23, 24],
     [20, 21],
-    'Push the start',
+    'What does the stack track?',
     'stack = [' + start + ']',
-    'Follow unused arrows. Save a node only when it has no way out.',
+    `The stack holds our route so far. Put ${start} there first so we can come back to it.`,
     view(working(), id(start)),
   );
   while (stack.length) {
@@ -77,9 +77,9 @@ function trail(pairs: Edge[]) {
       show(
         [29, 30],
         [25, 26],
-        'Use an arrow',
+        `Where can we go from ${u}?`,
         `${u} → ${v}`,
-        `Push ${v}. This highlighted edge disappears after this step.`,
+        `Follow the arrow to ${v} and add ${v} to the stack. That arrow disappears so we can’t use it twice.`,
         view(working(), b, [a, b]),
       );
     } else {
@@ -87,9 +87,11 @@ function trail(pairs: Edge[]) {
       show(
         33,
         29,
-        'Backtrack',
+        `Why take ${u} off the stack?`,
         `pop ${u}`,
-        'No unused arrow leaves this node. Add it to the reversed path.',
+        stack.length
+          ? `There’s no unused exit from ${u}. Save it below and go back to ${stack[stack.length - 1]} on the stack.`
+          : `We’ve used every arrow. Save ${u} last because it’s the start of our path.`,
         view(working(), a),
       );
     }
@@ -102,16 +104,16 @@ function trail(pairs: Edge[]) {
   show(
     37,
     31,
-    'Reverse the popped nodes',
+    'Why reverse the saved order?',
     path.join(' → '),
-    `${popped[0]} ran out of arrows first. It belongs at the end. Reverse the saved order.`,
+    `We saved ${popped[0]} first because we ran out of exits there. It belongs at the end of the path.`,
     view([row('popped', popped, 0), row('path', path, path.length - 1)]),
   );
   return end(
     [40, 42],
     [34, 35],
     answer,
-    'Consecutive nodes give the pairs in their new order.',
+    `Return the pairs in path order. Read them left to right, ${answer.map(([a, b]) => `${a} to ${b}`).join(', ')}.`,
     final,
     answer.map((p) => p.join('→')).join('   '),
   );
@@ -147,9 +149,9 @@ function swaps(s: string, pairs: Edge[]) {
   show(
     8,
     [3, 4, 5],
-    'Give each index a group',
+    'Which letters can trade places?',
     'one index per node',
-    'Edges connect positions that may swap letters. Letters can travel along a chain of swaps.',
+    'Each circle starts alone. Once we connect the allowed swaps, a letter can travel along any chain.',
     view(),
   );
   for (const [a, b] of pairs) {
@@ -159,11 +161,11 @@ function swaps(s: string, pairs: Edge[]) {
     show(
       same ? [22, 23, 25] : [31, 32],
       same ? [13, 14, 15] : [22, 23],
-      'Connect swap partners',
+      `Can we join positions ${a} and ${b}?`,
       `${a} ↔ ${b}`,
       same
-        ? 'These positions already belong to one group.'
-        : `Both indices now have root ${root(a)}. Each can reach all letters in the group.`,
+        ? 'They already share a group. Another swap between them leaves the groups unchanged.'
+        : `Yes. Link them and mark both with group number ${root(a)}. Any letter in that group can now reach either spot.`,
       view([a, b]),
     );
   }
@@ -172,9 +174,9 @@ function swaps(s: string, pairs: Edge[]) {
   show(
     51,
     [30, 31, 34],
-    'Collect connected indices',
+    'How do we spot a group?',
     `${sets.size} ${sets.size === 1 ? 'group' : 'groups'}`,
-    'Read the positions in order. Equal roots form a group.',
+    'Look at the bottom row. Positions with the same number can exchange letters through a series of swaps.',
     view(),
   );
   const largestGroup = [...sets].sort((a, b) => b[1].length - a[1].length)[0][0];
@@ -184,9 +186,11 @@ function swaps(s: string, pairs: Edge[]) {
     (r === largestGroup ? idea : show)(
       [61, 64],
       [38, 39],
-      `Sort group ${r}`,
+      `What goes first in group ${r}?`,
       letters.join('  '),
-      `The letters at ${indices.join(', ')} can trade places. Put “${letters[0]}” at index ${indices[0]} first.`,
+      indices.length === 1
+        ? `Only index ${indices[0]} belongs to this group, so “${letters[0]}” stays put.`
+        : `The smallest letter is “${letters[0]}”. Put it at index ${indices[0]}, the earliest spot this group can reach.`,
       {
         ...view(),
         rows: [
@@ -200,9 +204,9 @@ function swaps(s: string, pairs: Edge[]) {
       show(
         [67, 68],
         [40, 41],
-        'Write one letter',
+        `Which letter goes at index ${i}?`,
         `index ${i} ← ${letters[k]}`,
-        'Use the next position in this group. Leave other groups alone.',
+        `Copy “${letters[k]}” from the sorted row into position ${i}. Leave the other positions alone for now.`,
         {
           ...view(),
           graph: { ...view().graph, active: i },
@@ -215,7 +219,7 @@ function swaps(s: string, pairs: Edge[]) {
     72,
     43,
     result.join(''),
-    'The smallest reachable letters now occupy the earliest possible positions.',
+    `Return “${result.join('')}”. Each group puts its smallest letters in the earliest positions it can reach.`,
     view(),
   );
 }
@@ -241,9 +245,9 @@ function friends(n: number, restrictions: Edge[], requests: Edge[]) {
   show(
     [2, 3],
     [3, 4],
-    'Start with separate groups',
+    'Who has to stay apart?',
     `blocked   ${restrictions.map((e) => e.join('–')).join(', ')}`,
-    'A blocked pair cannot belong to the same friend group, even indirectly.',
+    'The blocked pairs must stay in separate groups. Even a chain of friends would connect them.',
     view(),
   );
   for (const [u, v] of requests) {
@@ -252,9 +256,11 @@ function friends(n: number, restrictions: Edge[], requests: Edge[]) {
     show(
       [32, 33, 34],
       [28, 29, 30],
-      'Find both groups',
+      `Which groups are ${u} and ${v} in?`,
       `request   ${u} ↔ ${v}`,
-      `The group representatives are ${a} and ${b}. Test the restrictions before merging.`,
+      a === b
+        ? `Both already belong to group ${a}. Connecting them won’t change who can reach whom.`
+        : `Read the numbers below their circles. Person ${u} is in group ${a}, and person ${v} is in group ${b}.`,
       view([u, v]),
     );
     let ok = true;
@@ -265,11 +271,11 @@ function friends(n: number, restrictions: Edge[], requests: Edge[]) {
       (!ok && !answers.includes(false) ? idea : show)(
         ok ? [40, 41] : [44, 45, 47],
         ok ? [34, 35] : [37, 38, 39],
-        ok ? 'These groups can pass this check' : 'The request would break a rule',
+        `Would ${x} and ${y} end up together?`,
         `blocked   ${x} ↔ ${y}`,
         ok
-          ? `${x} and ${y} would still be in separate groups. This rule allows the request.`
-          : `Connecting ${u} and ${v} would put ${x} and ${y} in one group. Reject the request.`,
+          ? `No. The two rows show different pairs of groups, so ${x} and ${y} would stay apart.`
+          : `Yes. Both rows list the same two groups. Connecting ${u} to ${v} would also connect ${x} to ${y}.`,
         {
           ...view([x, y], true),
           rows: [
@@ -288,13 +294,13 @@ function friends(n: number, restrictions: Edge[], requests: Edge[]) {
     show(
       ok ? [53, 54, 57] : [53, 57],
       ok ? [42, 43, 45] : [42, 45],
-      ok ? 'Accept the request' : 'Reject the request',
+      `Can ${u} and ${v} be friends?`,
       `${u} ↔ ${v}   ·   ${ok ? 'yes' : 'no'}`,
       !ok
-        ? 'Keep the groups separate.'
+        ? 'No. A blocked pair would be connected, so leave the groups separate and record no.'
         : a === b
-          ? 'These two were already connected.'
-          : `Both now belong to group ${root(u)}.`,
+          ? 'Yes. They were already connected, so the group numbers stay the same.'
+          : `Yes. No rule blocks the request, so both people now belong to group ${root(u)}.`,
       view([u, v], !ok),
     );
   }
@@ -302,7 +308,7 @@ function friends(n: number, restrictions: Edge[], requests: Edge[]) {
     60,
     47,
     answers,
-    'Read the decisions in the original request order.',
+    `Read the bottom row in request order. The answers are ${answers.map((x) => (x ? 'yes' : 'no')).join(', ')}.`,
     view(),
     answers.map((x) => (x ? 'yes' : 'no')).join(' · '),
   );
@@ -321,9 +327,9 @@ function order(n: number, m: number, group: number[], before: number[][]) {
   show(
     2,
     3,
-    'Keep teammates together',
+    'Which items must stay together?',
     `${name(firstGroup)} has items ${members.join(', ')}`,
-    'Items from one group must stay together. An arrow also means the first item must come earlier.',
+    `Items ${members.join(' and ')} share group ${firstGroup}. Keep them side by side as the other items move.`,
     {
       rows: [
         row('item', itemNodes, undefined, { good: members }),
@@ -338,9 +344,9 @@ function order(n: number, m: number, group: number[], before: number[][]) {
     show(
       [6, 7, 8],
       [5, 6, 7],
-      'Give a loose item its own group',
+      `Where does item ${i} belong?`,
       `Item ${i} → ${name(groups[i])}`,
-      'This item can now move as a group of one.',
+      `It has no group yet. Give it group ${groups[i]} so we can move it like any other block.`,
       assigned(i),
     );
   }
@@ -354,9 +360,9 @@ function order(n: number, m: number, group: number[], before: number[][]) {
     (m === 1 ? idea : show)(
       [26, 27],
       [14, 15],
-      'Try grouping by hand',
+      'Is grouping alone enough?',
       `${required} must come before ${blocked}`,
-      'The blocks stay together, but the two red items are in the wrong order. We need the arrows too.',
+      `No. Look at the red pair. Item ${required} must come before ${blocked}, but they’re in the opposite order.`,
       {
         rows: [
           row('items', grouped, undefined, { cuts: dividers(grouped), bad }),
@@ -379,11 +385,11 @@ function order(n: number, m: number, group: number[], before: number[][]) {
       show(
         [29, 30],
         [16, 17],
-        a === b ? 'Order two teammates' : 'Connect two items',
+        `What must come before item ${item}?`,
         `Item ${d} → item ${item}`,
         a === b
-          ? `Both belong to ${name(a)}. Order them inside this block. No arrow between groups is needed.`
-          : `Item ${d} in ${name(a)} must come before item ${item} in ${name(b)}. What does that imply for their groups?`,
+          ? `Item ${d} must come first. Both are in group ${a}, so we can satisfy this arrow inside the group.`
+          : `Item ${d} must come first. Since the items belong to different groups, this arrow affects both blocks.`,
         {
           graph: { nodes: [d, item], edges: [[0, 1]], focus: [0, 1], directed: true },
           rows: [row('item', [d, item]), row('group', [name(a), name(b)], undefined, { read: [0, 1] })],
@@ -394,9 +400,9 @@ function order(n: number, m: number, group: number[], before: number[][]) {
       (groupEdges.length === 1 ? idea : show)(
         [37, 38],
         [21, 22, 23],
-        'Connect the whole groups',
+        'Which group must come first?',
         `${name(a)} → ${name(b)}`,
-        `The groups cannot interleave. Put all of ${name(a)} before ${name(b)} to respect the item arrow.`,
+        `Group ${a} must come before group ${b}. That keeps item ${d} ahead of ${item} without splitting either group.`,
         {
           graph: { nodes: [name(a), name(b)], edges: [[0, 1]], focus: [0, 1], directed: true, square: true },
           rows: [
@@ -422,11 +428,13 @@ function order(n: number, m: number, group: number[], before: number[][]) {
     show(
       [49, 50, 51],
       26,
-      `Sort the ${label}s`,
+      `Which ${label}s can go first?`,
       `${ready.length} ready`,
-      groupPass
-        ? 'Squares are groups. Start with those that have no incoming arrows.'
-        : 'Circles are items. Start with the items that have no prerequisites.',
+      !ready.length
+        ? `None. Every ${label} has an arrow pointing into it, so the ready row is empty.`
+        : groupPass
+          ? 'Look for squares with no arrows pointing into them. Those groups can go in the ready row.'
+          : 'Circles with no incoming arrows can go in the ready row. They’re waiting for nothing else.',
       view(),
     );
     while (ready.length) {
@@ -447,11 +455,13 @@ function order(n: number, m: number, group: number[], before: number[][]) {
       show(
         added.length ? [66, 67] : [58, 59, 60],
         added.length ? [35, 36, 37] : [30, 31, 32, 33],
-        `Take ${label} ${display(i)}`,
+        `What happens after ${label} ${i}?`,
         `${sorted.length} of ${count} placed`,
         added.length
-          ? `Remove the outgoing arrows. ${added.map(display).join(', ')} can now enter the queue.`
-          : 'Take the front of the queue. No new node becomes ready.',
+          ? `Remove its outgoing arrows. ${added.length === 1 ? `The last arrow into ${label} ${added[0]} is gone, so it’s ready.` : `Now these ${label}s are ready, ${added.join(', ')}.`}`
+          : sorted.length === count
+            ? `That fills the last spot. The bottom row now shows the complete ${label} order.`
+            : `Move ${label} ${i} to the bottom row. No other ${label} becomes ready this time.`,
         view(i),
       );
     }
@@ -459,11 +469,11 @@ function order(n: number, m: number, group: number[], before: number[][]) {
       show(
         [73, 74],
         [39, 40],
-        'Detect a cycle',
+        'Why can’t we place the rest?',
         'ready queue empty',
         groupPass
-          ? 'Each remaining group waits for another group. There is no first block.'
-          : 'The remaining items depend on each other. No item can go next.',
+          ? 'The arrows form a loop. Each remaining group is waiting on another, so none can go first.'
+          : 'Follow the arrows and you come back to the same item. No item in that loop can go first.',
         view(),
       );
       return [];
@@ -478,8 +488,8 @@ function order(n: number, m: number, group: number[], before: number[][]) {
       [45, 46],
       [],
       groupOrder.length !== m
-        ? 'The group requirements form a cycle. Keeping each group together is impossible.'
-        : 'The item requirements form a cycle. No item order can satisfy them all.',
+        ? 'Return an empty list. The groups form a loop, so no order can keep every group together.'
+        : 'Return an empty list. The items form a loop, so no order satisfies every arrow.',
       {
         graph:
           groupOrder.length !== m
@@ -501,9 +511,9 @@ function order(n: number, m: number, group: number[], before: number[][]) {
   show(
     [96, 97],
     [49, 50],
-    'Collect items by group',
+    'How do we combine the two orders?',
     'keep the item order',
-    'Read the item order from left to right. Keep that order inside each group.',
+    'Follow the groups in the top row. For each one, pick its items from the middle row, left to right.',
     view(),
   );
   for (const [k, g] of groupOrder.entries()) {
@@ -512,24 +522,32 @@ function order(n: number, m: number, group: number[], before: number[][]) {
     show(
       [103, 104, 105],
       [53, 54, 55],
-      `Append group ${name(g)}`,
+      `What goes in group ${g}’s block?`,
       `add [${part.join(', ')}]`,
-      `Take the marked items in order. Keep them together in the ${name(g)} block.`,
+      part.length === 1
+        ? `Only item ${part[0]} belongs here. Copy it to the result row as a block of one.`
+        : `Copy the highlighted items, ${part.join(', ')}, into the result row in the order you see them.`,
       view(k),
     );
   }
-  return end(109, 56, result, 'Each block stays together. Read the top row for the final item order.', {
-    rows: [
-      row('items', result, undefined, { cuts: dividers(result), good: range(n) }),
-      row(
-        'groups',
-        result.map((i) => name(groups[i])),
-        undefined,
-        { cuts: dividers(result) },
-      ),
-    ],
-    note: 'All prerequisites come first',
-  });
+  return end(
+    109,
+    56,
+    result,
+    `Return the top row, ${result.join(', ')}. Each group stays together, and all the arrows point forward.`,
+    {
+      rows: [
+        row('items', result, undefined, { cuts: dividers(result), good: range(n) }),
+        row(
+          'groups',
+          result.map((i) => name(groups[i])),
+          undefined,
+          { cuts: dividers(result) },
+        ),
+      ],
+      note: 'All prerequisites come first',
+    },
+  );
 }
 
 export const graphs = {

@@ -8,6 +8,7 @@ import { useProgrammingLanguage } from '../../hooks/useProgrammingLanguage';
 import ProgrammingLanguageToggle from '../ProgrammingLanguageToggle';
 import WalkthroughCode from './WalkthroughCode';
 import RunDiagram from './RunDiagram';
+import useDailyPlayback from './useDailyPlayback';
 import './dailyRunPlayer.css';
 
 const paths = {
@@ -17,6 +18,7 @@ const paths = {
   previous: 'M20 12H4m7-7-7 7 7 7',
   next: 'M4 12h16m-7-7 7 7-7 7',
   play: 'M7 4v16l13-8z',
+  listen: 'M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14',
   pause: 'M6 5h3v14H6zM15 5h3v14h-3z',
 };
 function Icon({ name }: {name: keyof typeof paths}) {
@@ -34,9 +36,6 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
   const solution = daily.solutions[lesson?.solutionIndex ?? 0];
   const examples = kind ? runExamples[kind] : lesson?.examples;
   const [example, setExample] = useState(0);
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(1);
   const [expanded, setExpanded] = useState(false);
   const [language, setLanguage] = useProgrammingLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -56,28 +55,11 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
     ? buildRunFrames(kind, nums)
     : lesson?.examples[example].make().frames ?? [], [kind, nums, lesson, example]);
   const ideaIndex = frames.findIndex(step => step.keyStep);
-  const last = frames.length - 1;
-  const frame = frames[index];
+  const { index, last, frame, speed, setSpeed, seek, play, playing,
+    canListen, listening, toggleVoice, speaking, voiceError } = useDailyPlayback(frames);
   const lines = frame?.lines[language];
   const source = language === 'python' ? (solution.pythonCode ?? lesson?.python) : solution.code;
   const title = lesson?.title ?? (kind === 'arithmetic' ? 'Join arithmetic runs' : 'Join non-decreasing runs');
-
-  function seek(target: number) {
-    setPlaying(false);
-    setIndex(Math.max(0, Math.min(last, target)));
-  }
-  function play() {
-    if (index === last) setIndex(0);
-    setPlaying(value => !value);
-  }
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setTimeout(() => {
-      setIndex(index + 1);
-      if (index + 1 === last) setPlaying(false);
-    }, Math.max(3400, (frame.caption.split(/\s+/).length + 2) * 260) / speed);
-    return () => window.clearTimeout(timer);
-  }, [index, last, playing, speed, frame]);
 
   useLayoutEffect(() => {
     if (expanded) dialog.current?.showModal();
@@ -126,6 +108,9 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
   const content = <div className="run-player" ref={body} tabIndex={0} onKeyDown={keys}>
     <header className="run-header">
       <div><span className="run-kicker">Step by step</span><h2>{title}</h2></div>
+      {canListen && <button type="button" className="run-listen" aria-pressed={listening}
+        title={listening ? 'Turn off narration' : 'Read each question and explanation aloud'}
+        onClick={toggleVoice}><Icon name="listen"/>Listen</button>}
       {ideaIndex >= 0 && <button type="button" className="run-idea" title="Jump to key idea"
         aria-label="Jump to key idea" aria-current={index === ideaIndex ? 'step' : undefined}
         onClick={() => seek(ideaIndex)}>Key idea</button>}
@@ -144,8 +129,9 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
         </button>
       </div>
     </header>
+    {voiceError && <p className="run-voice-error" role="status">Voice unavailable. Follow the text or try Listen again.</p>}
     <div className="run-layout">
-      <div className="run-stage">
+      <div className="run-stage" data-speaking={speaking}>
         <div className="run-phase">
           <h3>{frame.title}</h3>
           {(frame.longest ?? frame.best) !== undefined && <span className="run-metric">
@@ -154,8 +140,9 @@ export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
         </div>
         {kind && nums && <RunDiagram kind={kind} nums={nums} frame={frame}/>}
         {frame.board && <DailyDiagram board={frame.board}/>}
-        <div className="run-caption" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+        <div className="run-caption" aria-live={playing || listening ? 'off' : 'polite'} aria-atomic="true">
           <div key={index} className="run-text">
+            <span className="sr-only">{frame.title}</span>
             <strong>{frame.formula}</strong>
             <p>{frame.caption}</p>
           </div>

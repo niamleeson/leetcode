@@ -22,9 +22,9 @@ function partition(nums: number[], cost: number[], k: number) {
   show(
     1,
     2,
-    'Price one block',
+    'What if we make no cuts?',
     `(${one.p} + ${k}) × ${one.w} = ${one.amount}`,
-    `Add ${k} for block 1 to the running sum. Multiply by the total cost inside the block.`,
+    `The top row adds up to ${one.p}. Add ${k} for the first block, then multiply by ${one.w} from the cost row. We pay ${one.amount}.`,
     {
       rows: [
         row('nums', nums, undefined, { result: `sum = ${one.p}` }),
@@ -41,11 +41,11 @@ function partition(nums: number[], cost: number[], k: number) {
       show(
         1,
         2,
-        i === 0 ? 'Cut before the last number' : 'Price the second block',
+        i === 0 ? 'How much is the first block?' : 'What changes for block two?',
         `(${p} + ${k * (i + 1)}) × ${w} = ${amount}`,
         i === 0
-          ? `The first block ends at index ${stop - 1}. Use only the highlighted numbers and costs.`
-          : `The running sum includes both blocks. Use only the last cost and add 2 × ${k} for block 2.`,
+          ? `Look left of the cut. Add ${k} to the highlighted sum of ${p}, then multiply by ${w}. The first block costs ${amount}.`
+          : `Use the whole top row, add ${2 * k} for block two, then multiply by just the last cost. This block costs ${amount}.`,
         {
           rows: [
             row('nums', nums, range(stop), { cuts, result: `sum = ${p}` }),
@@ -69,9 +69,9 @@ function partition(nums: number[], cost: number[], k: number) {
     idea(
       14,
       13,
-      'Why charge the rest?',
+      'Why pay twice for the last cost?',
       `k = ${k}   ·   ${pair.length} starts`,
-      'Each block start adds k times every cost from there onward. The last cost gets charged twice.',
+      `Each block start adds a fee to every column from there on. The last column pays ${k * cost[n - 1]} for each start.`,
       {
         rows: [row('cost', cost, undefined, { cuts, result: 'original' }), ...chargeRows],
         note: 'Only the extra charges are shown below cost',
@@ -80,9 +80,9 @@ function partition(nums: number[], cost: number[], k: number) {
     show(
       17,
       16,
-      'Reuse the work after a cut',
+      'What can we reuse after a cut?',
       'dp[i] = cheapest finish from i',
-      'Try each cut once. If two plans reach the same next index, reuse its saved cost.',
+      `The cheapest way to finish from index ${n - 1} stays the same. Save it for every plan that cuts here.`,
       {
         rows: [row('nums', nums, undefined, { cuts }), row('cost', cost, undefined, { cuts })],
         note: 'The suffix starts just after the cut',
@@ -102,9 +102,11 @@ function partition(nums: number[], cost: number[], k: number) {
     show(
       [5, 6, 7],
       [6, 7, 8],
-      'Save running sums',
+      i === 0 ? 'Why do both totals start at zero?' : `What do we add at index ${i}?`,
       `${i + 1} numbers   ·   ${prefix[i + 1]} and ${weight[i + 1]}`,
-      'Start both rows at zero. Subtract two running totals to get the cost between them.',
+      i === 0
+        ? `We start with no numbers. Add the first column and the totals become ${prefix[i + 1]} and ${weight[i + 1]}.`
+        : `Add ${nums[i]} to the top total and ${cost[i]} to the cost total. The new totals are ${prefix[i + 1]} and ${weight[i + 1]}.`,
       {
         rows: [
           row('nums', nums, i, { slots: n + 1 }),
@@ -119,9 +121,9 @@ function partition(nums: number[], cost: number[], k: number) {
   (n === 1 ? idea : show)(
     [10, 11],
     10,
-    'Start at the right edge',
+    'Why start on the right?',
     `dp[${n}] = 0`,
-    'Past the last number there is nothing to pay. Work left so each later cost is ready.',
+    'Past the last number, we owe zero. Moving left lets us use the cost we already know on the right.',
     [row('nums', nums, undefined, { slots: n + 1 }), states(n)],
   );
   for (let i = n - 1; i >= 0; i--) {
@@ -129,9 +131,9 @@ function partition(nums: number[], cost: number[], k: number) {
     show(
       14,
       [11, 13],
-      `Start a block at ${i}`,
+      `What does starting at ${i} add?`,
       `${k} × (${weight[n]} − ${weight[i]}) = ${charge}`,
-      `Every cut from here pays this same extra ${charge}. The highlighted costs all come after this start.`,
+      `Multiply the highlighted total of ${weight[n] - weight[i]} by ${k}. The fee for starting this block is ${charge}.`,
       [row('cost', cost, range(n - i, i), { slots: n + 1 }), row('weight', weight, [i, n]), states(i)],
     );
     for (let j = i + 1; j <= n; j++) {
@@ -156,9 +158,9 @@ function partition(nums: number[], cost: number[], k: number) {
       show(
         [16, 17],
         [15, 16],
-        `Try [${nums.slice(i, j).join(', ')}]`,
+        j === n ? 'What if we take the rest?' : `What if we cut before index ${j}?`,
         `${base} + ${charge} + ${dp[j]} = ${total}`,
-        `Gold gives ${prefix[j]} × ${w} = ${base}. ${!isFinite(old) ? `Save this first option at index ${i}.` : cheaper ? `This beats ${old}. Move the cut to ${j}.` : `Keep the cheaper option at ${old}.`}`,
+        `The block costs ${base}, the fee is ${charge}, and the rest costs ${dp[j]}. ${!isFinite(old) ? `Save ${total} as our first total.` : cheaper ? `${total} beats ${old}, so save it.` : `Keep ${old}. This option costs ${total}.`}`,
         view(),
       );
     }
@@ -178,11 +180,11 @@ function partition(nums: number[], cost: number[], k: number) {
   show(
     20,
     17,
-    'Compare the possible cuts',
+    'Which plan costs the least?',
     `Lowest cost = ${dp[0]}`,
     n === 1
-      ? 'A single number leaves no place for a cut.'
-      : 'Each line between numbers starts another block. The green plan has the lowest total.',
+      ? `With just one number there is no place for a cut. Our only plan costs ${dp[0]}.`
+      : `Each dashed line shows a cut. Compare the totals on the right. The green plan wins at ${dp[0]}.`,
     { rows: options, note: 'Check the result by pricing each plan' },
   );
   const blocks = price(bestCuts);
@@ -191,8 +193,8 @@ function partition(nums: number[], cost: number[], k: number) {
     17,
     dp[0],
     bestCuts.length
-      ? `The winning blocks cost ${blocks.map((b) => b.amount).join(' + ')} = ${dp[0]}.`
-      : 'Keep the whole array together. One block gives the lowest cost.',
+      ? `Return ${dp[0]}. The winning blocks cost ${blocks.map((b) => b.amount).join(' and ')}. Adding them gives the lowest total.`
+      : `Return ${dp[0]}. Keeping the whole array in one block gives the lowest cost.`,
     {
       rows: [
         row('nums', nums, undefined, { cuts: bestCuts, good: range(n) }),
@@ -224,9 +226,13 @@ function sale(items: number[][], budget: number, second: boolean) {
   show(
     1,
     2,
-    'Pick an item to buy',
+    `What can factor ${factors[0]} unlock?`,
     `Budget ${budget}   ·   price ${price}`,
-    `Try the item with factor ${factors[0]}. Each other multiple of ${factors[0]} unlocks one free item.`,
+    !gifts.length
+      ? `No gifts here. None of the other factors is a multiple of ${factors[0]}.`
+      : second
+        ? `Other multiples of ${factors[0]} are possible gifts. Each paid copy can claim one new gift.`
+        : `The first purchase unlocks every other multiple of ${factors[0]}. Each green cell marks a possible gift.`,
     {
       rows: list(0, gifts),
       note: gifts.length
@@ -239,9 +245,9 @@ function sale(items: number[][], budget: number, second: boolean) {
     idea(
       2,
       3,
-      'Check the prices first',
+      'Can we afford a single item?',
       `${Math.min(...prices)} > ${budget}`,
-      'Even the cheapest item is out of reach. A reward needs a paid purchase first.',
+      `No. The lowest price is ${Math.min(...prices)} coins, and we have ${budget}. Without a purchase, there are no gifts.`,
       { rows: list(), note: 'No purchase fits the budget' },
     );
   }
@@ -251,15 +257,15 @@ function sale(items: number[][], budget: number, second: boolean) {
     (paid === 1 && (!gifts.length || copies < 2) ? idea : show)(
       1,
       2,
-      `Buy copy ${paid}`,
+      paid === 1 ? 'What comes with the first copy?' : `Does copy ${paid} earn a gift?`,
       `${paid} paid + ${free(paid)} free = ${paid + free(paid)}`,
       !gifts.length
-        ? 'No other factor is a multiple. Each purchase adds one paid item.'
+        ? `No gift. Each purchase adds just the paid item. The total is now ${paid}.`
         : earned
           ? second
-            ? `One paid copy earns one gift. Rewards left = ${gifts.length - free(paid)}.`
-            : 'The first purchase gets all the rewards for this factor at once.'
-          : 'The rewards are used up. This copy adds just the paid item.',
+            ? `${paid === 1 ? 'One gift.' : 'Yes, a different gift.'} We now have ${paid} paid and ${free(paid)} free, for ${paid + free(paid)} in all.`
+            : `We get ${earned} free ${earned === 1 ? 'item' : 'items'} on the first purchase. With the paid copy, that makes ${1 + earned} items.`
+          : `No. We already claimed every gift for this factor. The paid copy brings our total to ${paid + free(paid)}.`,
       {
         rows: [
           row('copy', purchases, paid - 1, { slots: copies, columnLabels: range(copies, 1).map((i) => '#' + i) }),
@@ -290,9 +296,9 @@ function sale(items: number[][], budget: number, second: boolean) {
     idea(
       second ? 22 : 21,
       second ? 21 : 20,
-      'Why go backward?',
+      'Why start with the larger budget?',
       'Use reward 1 only once',
-      `If budget ${price} updates first, budget ${2 * price} can reuse the same reward. Start from the right.`,
+      `Filling the ${price} coin column first would count the gift twice at ${2 * price} coins. Start on the right to avoid it.`,
       {
         rows: [
           row('budget', [0, price, price * 2], undefined, { columnLabels: ['start', 'price', '2×price'] }),
@@ -307,9 +313,9 @@ function sale(items: number[][], budget: number, second: boolean) {
   show(
     2,
     3,
-    'Compare all the budgets',
+    'What does each column track?',
     'dp[c] = most items for c coins',
-    'Buying just one type gave us a starting plan. Now let each budget choose among all types.',
+    'The top row is our budget. The bottom row saves the most items we can get. We start with empty baskets.',
     { rows: table(), note: 'Before shopping, every basket is empty' },
   );
   for (const [i, [factor, price]] of items.entries()) {
@@ -317,13 +323,13 @@ function sale(items: number[][], budget: number, second: boolean) {
     show(
       13,
       14,
-      `Check factor ${factor}`,
+      `Which gifts go with factor ${factor}?`,
       `${price} coins   ·   ${rewards.length} free ${rewards.length === 1 ? 'item' : 'items'}`,
       !rewards.length
-        ? 'Skip the item itself. No other factor is a multiple, so there are no free items.'
+        ? `None. Skip the item itself. No other factor is a multiple of ${factor}.`
         : second
-          ? 'Green marks the multiples. Each paid copy can claim at most one reward.'
-          : 'Green marks the multiples. The first paid copy claims all of them.',
+          ? `The green factors are multiples of ${factor}. Each paid copy can claim one unused gift.`
+          : `The green factors are multiples of ${factor}. The first paid copy claims them all.`,
       { rows: list(i, rewards), note: `Budget = ${budget}` },
     );
     const passes = second ? rewards.length : 1;
@@ -347,15 +353,21 @@ function sale(items: number[][], budget: number, second: boolean) {
       const tag = bonus ? (second ? `Reward ${pass + 1} of ${passes}` : 'First purchase') : 'Repeat purchases';
       const improves = next.some((v, c) => v > dp[c]);
       const explain = bonus
-        ? 'Go from high to low. Each smaller budget still holds its old basket, so this offer is used once.'
-        : 'Go from low to high. Now a bigger budget can reuse a purchase from a smaller budget.';
+        ? `Work down from ${budget} coins to ${price}. The smaller budgets still have their old counts, so we cannot buy twice.`
+        : `Start at ${price} coins and move right. A larger budget can use a smaller basket that already has this item.`;
       const note = `${tag}   ·   factor ${factor}`;
       show(
         js,
         py,
-        !moves.length ? 'Skip an unaffordable item' : bonus ? 'Use this offer once' : 'Allow repeat purchases',
+        !moves.length
+          ? `Can we spend ${price} coins?`
+          : bonus
+            ? second
+              ? `How do we claim gift ${pass + 1} once?`
+              : 'How do we count one purchase?'
+            : 'How can we buy more copies?',
         !moves.length ? `${price} > ${budget}` : `Pay ${price} → get ${gain}`,
-        !moves.length ? 'Even the largest budget is too small. The loop skips this purchase.' : explain,
+        !moves.length ? `No. Even our largest budget is only ${budget} coins, so we skip this item.` : explain,
         { rows: table(), note },
       );
       if (!moves.length) break;
@@ -363,21 +375,29 @@ function sale(items: number[][], budget: number, second: boolean) {
         show(
           [line, line + 1, line + 2],
           [p, p + 1, p + 2],
-          'Keep the existing baskets',
+          'Does any basket improve?',
           `No improvement from ${price} to ${budget}`,
-          `Even with ${budget} coins, buying earns ${dp[budget - price] + gain} items. We already have ${dp[budget]}.`,
+          `No. For example, with ${budget} coins this option gives ${dp[budget - price] + gain} items. We already have ${dp[budget]}.`,
           { rows: table(budget, budget - price), note },
         );
         continue;
       }
       for (const { c, src, old, base } of moves) {
         dp[c] = Math.max(old, base + gain);
+        const option =
+          src === 0
+            ? `Spending it all here gives us ${gain} ${gain === 1 ? 'item' : 'items'}.`
+            : base === 0
+              ? `The arrow starts at an empty basket. This purchase gives us ${gain} ${gain === 1 ? 'item' : 'items'}.`
+              : `Follow the arrow from column ${src}. Add ${gain} to the saved count of ${base} to get ${base + gain}.`;
         show(
           [line, line + 1, line + 2],
           [p, p + 1, p + 2],
-          `Shop with ${c} coins`,
+          bonus ? `Does the offer help at ${c} coins?` : `Can ${c} coins buy more items now?`,
           `max(${old}, ${base} + ${gain}) = ${dp[c]}`,
-          `Pay ${price}. The ${src} coins left can buy ${base} more. ${dp[c] > old ? `Save ${dp[c]} items here.` : 'Keep the old count.'}`,
+          dp[c] > old
+            ? `Yes. ${option} Save ${dp[c]} instead of ${old}.`
+            : `No. ${option} ${base + gain === old ? `That ties our best of ${old}.` : `Keep ${old}, which beats ${base + gain}.`}`,
           { rows: table(c, src), note },
         );
       }
@@ -388,8 +408,10 @@ function sale(items: number[][], budget: number, second: boolean) {
     second ? 35 : 33,
     dp[budget],
     copies + free(copies) === dp[budget]
-      ? `With ${budget} coins, ${copies} paid and ${free(copies)} free give the best total.`
-      : 'The final budget includes paid items and all earned rewards.',
+      ? copies
+        ? `Return ${dp[budget]}. With ${budget} coins we can get ${copies} paid and ${free(copies)} free. No other basket beats that.`
+        : 'Return zero. Our budget cannot cover even the cheapest item.'
+      : `Return ${dp[budget]}. The last column counts both the paid items and their gifts.`,
     table(budget),
   );
 }
