@@ -1,5 +1,8 @@
+import DailyDiagram from './DailyDiagram';
+import { dailyAnimations } from '../../data/daily-questions/animations';
+import type { DailyFrame } from '../../data/daily-questions/animations/story';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import type { DailySavedSolution } from '../../data/daily-questions/types';
+import type { DailyQuestionDocument } from '../../data/daily-questions/types';
 import { buildRunFrames, runExamples, type RunKind } from '../../data/walkthroughs/dailyRuns';
 import { useProgrammingLanguage } from '../../hooks/useProgrammingLanguage';
 import ProgrammingLanguageToggle from '../ProgrammingLanguageToggle';
@@ -24,8 +27,10 @@ function Icon({ name }: {name: keyof typeof paths}) {
   </svg>;
 }
 
-export default function DailyRunPlayer({ kind, solution }: { kind: RunKind; solution: DailySavedSolution }) {
-  const examples = runExamples[kind];
+export default function DailyRunPlayer({ kind, daily }: { kind?: RunKind; daily: DailyQuestionDocument }) {
+  const lesson = dailyAnimations[daily.id];
+  const solution = daily.solutions[lesson?.solutionIndex ?? 0];
+  const examples = kind ? runExamples[kind] : lesson?.examples;
   const [example, setExample] = useState(0);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -36,13 +41,15 @@ export default function DailyRunPlayer({ kind, solution }: { kind: RunKind; solu
   const codePane = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const { nums } = examples[example];
-  const frames = useMemo(() => buildRunFrames(kind, nums), [kind, nums]);
+  const nums = kind ? runExamples[kind][example].nums : undefined;
+  const frames = useMemo<DailyFrame[]>(() => kind && nums
+    ? buildRunFrames(kind, nums)
+    : lesson?.examples[example].make().frames ?? [], [kind, nums, lesson, example]);
   const last = frames.length - 1;
   const frame = frames[index];
-  const lines = frame.lines[language];
-  const source = language === 'python' ? solution.pythonCode! : solution.code;
-  const title = kind === 'arithmetic' ? 'Join arithmetic runs' : 'Join non-decreasing runs';
+  const lines = frame?.lines[language];
+  const source = language === 'python' ? (solution.pythonCode ?? lesson?.python) : solution.code;
+  const title = lesson?.title ?? (kind === 'arithmetic' ? 'Join arithmetic runs' : 'Join non-decreasing runs');
 
   function seek(target: number) {
     setPlaying(false);
@@ -97,6 +104,7 @@ export default function DailyRunPlayer({ kind, solution }: { kind: RunKind; solu
     e.preventDefault();
   }
 
+  if (!frame || !examples || !source) return null;
   const content = <div className="run-player" ref={body} tabIndex={0} onKeyDown={keys}>
     <header className="run-header">
       <div><span className="run-kicker">Step by step</span><h2>{title}</h2></div>
@@ -123,7 +131,8 @@ export default function DailyRunPlayer({ kind, solution }: { kind: RunKind; solu
             {frame.best !== undefined ? 'best' : 'longest'} = <b key={frame.best ?? frame.longest}>{frame.best ?? frame.longest}</b>
           </span>}
         </div>
-        <RunDiagram kind={kind} nums={nums} frame={frame}/>
+        {kind && nums && <RunDiagram kind={kind} nums={nums} frame={frame}/>}
+        {frame.board && <DailyDiagram board={frame.board}/>}
         <div className="run-caption" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
           <div key={index} className="run-text">
             <strong>{frame.formula}</strong>
@@ -151,6 +160,7 @@ export default function DailyRunPlayer({ kind, solution }: { kind: RunKind; solu
       </div>
       <div className="run-code" ref={codePane}>
         <ProgrammingLanguageToggle language={language} setLanguage={setLanguage}/>
+        {language === 'python' && !solution.pythonCode && <span className="run-translation">Python translation</span>}
         <WalkthroughCode language={language} code={source} lines={lines} enabled/>
       </div>
     </div>

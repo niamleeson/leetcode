@@ -328,6 +328,9 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
       if (entry.id === 2914) await page.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, 'daily-template-desktop.png'), fullPage: true });
       if (entry.id === 1352) {
         await page.getByRole('link', { name: 'View existing app solution', exact: true }).click();
+        // The daily player also has a Python button. Wait for the catalog view first.
+        await page.waitForURL(url => url.hash === '#/problem/1352');
+        await page.locator('#daily-animation').waitFor({ state: 'detached' });
         await page.getByRole('button', { name: 'Python', exact: true }).waitFor();
         assert.equal(await page.getByRole('button', { name: 'Python', exact: true }).getAttribute('aria-pressed'), 'true', 'Daily view preserved the shared Python preference');
         const example = page.locator('main pre').filter({ hasText: 'Output: [null,null,null,null,0,null,0]' });
@@ -393,7 +396,8 @@ fs.mkdirSync(screenshotDirectory, { recursive: true });
           await checkOverflow(themedPage);
           await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `daily-python-${width}-${theme}.png`) });
         }
-        await themedPage.locator('section[aria-label$=" walkthrough"]').first().getByRole('heading', { name: 'Step-by-Step Walkthrough', exact: true }).scrollIntoViewIfNeeded();
+        await themedPage.getByRole('region', { name: `${latest.solutions[0].title} walkthrough`, exact: true })
+          .getByRole('heading', { name: 'Step-by-Step Walkthrough', exact: true }).scrollIntoViewIfNeeded();
         await checkOverflow(themedPage);
         await themedPage.screenshot({ animations: 'disabled', path: path.join(screenshotDirectory, `sale-walkthrough-${width}-${theme}.png`) });
         await themedPage.locator('[data-solution-section="pseudocode"]').first().scrollIntoViewIfNeeded();

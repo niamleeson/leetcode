@@ -43,22 +43,22 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
       {findPreparation(date) && <Link to={preparationUrl(date)} className="inline-flex min-h-11 items-center rounded-md border border-blue-800 px-4 py-2 text-sm font-medium text-blue-300 hover:bg-blue-950 focus-visible:outline-blue-400 light:border-blue-300 light:text-blue-700 light:hover:bg-blue-50">
         Practice for this question
       </Link>}
-      {runKind && <button type="button" aria-controls="daily-animation" onClick={() => {
+      <button type="button" aria-controls="daily-animation" onClick={() => {
         player.current?.querySelector<HTMLElement>('.run-player')?.focus({ preventScroll: true });
         player.current?.scrollIntoView({ block: 'start' });
       }} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
         <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M5 3v14l12-7z"/></svg>
         Animated walkthrough
-      </button>}
+      </button>
     </div>
 
     <CatalogProblemContent id={id} descriptionOnly />
 
-    {runKind && <div ref={player} id="daily-animation" tabIndex={-1} className="scroll-mt-14 outline-none md:scroll-mt-6">
+    <div ref={player} id="daily-animation" tabIndex={-1} className="scroll-mt-14 outline-none md:scroll-mt-6">
       {document && <Suspense fallback={<p role="status">Loading animation…</p>}>
-        <DailyRunPlayer kind={runKind} solution={document.solutions[0]} />
+        <DailyRunPlayer kind={runKind} daily={document} />
       </Suspense>}
-    </div>}
+    </div>
 
     {!document ? <div role={error ? 'alert' : 'status'} className="space-y-2 text-sm text-gray-400 light:text-gray-600">
       <p>{error ?? 'Loading saved solutions…'}</p>

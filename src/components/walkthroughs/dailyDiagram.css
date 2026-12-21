@@ -1,0 +1,91 @@
+.daily-board .strip-label {
+  text-anchor: end;
+  font-weight: 600;
+  font-size: 16px;
+  fill: var(--run-muted);
+}
+.daily-board .strip-note {
+  font-size: 17px;
+  fill: var(--run-muted);
+}
+.daily-board .strip-link {
+  color: var(--run-second);
+}
+.daily-board .strip-bracket {
+  stroke: var(--run-first);
+}
+.daily-board .empty,
+.daily-board .past {
+  opacity: 0.48;
+}
+.daily-board .edge {
+  stroke: var(--run-outline);
+}
+.daily-board .joining,
+.daily-board .blocked {
+  stroke-width: 3;
+  stroke: var(--run-second);
+}
+.daily-board .blocked {
+  stroke: var(--run-miss);
+  stroke-dasharray: 6 4;
+}
+.daily-board .strip .digit {
+  font-weight: 600;
+}
+.daily-board .strip .active .digit {
+  font-weight: 750;
+}
+.run-player .run-code .run-translation {
+  position: absolute;
+  top: 12px;
+  right: 90px;
+  font-size: 11px;
+  color: var(--run-muted);
+}
+.run-player .run-code {
+  position: relative;
+  container: code / inline-size;
+}
+.run-player .run-phase h3 {
+  text-wrap: balance;
+}
+.run-player .run-text {
+  overflow-wrap: anywhere;
+}
+@container code (max-width: 380px) {
+  .run-player .run-code .run-translation {
+    position: static;
+    order: 1;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daily-board .vertex {
+    transition: transform 0.33s ease;
+  }
+  .daily-board .array-cell {
+    transition: opacity 0.25s;
+  }
+  .daily-board .array-cell text {
+    transition: x 0.33s;
+  }
+  .daily-board .array-cell rect {
+    transition:
+      x 0.33s,
+      width 0.33s,
+      fill 0.3s,
+      stroke 0.3s;
+  }
+  .daily-board .strip-bracket,
+  .daily-board .edge {
+    transition: d 0.33s ease;
+  }
+  .daily-board .active .digit {
+    animation: run-write 0.4s ease-out;
+  }
+  .daily-board .strip-link,
+  .daily-board .strip-note {
+    animation: run-in 0.35s ease-out;
+  }
+}

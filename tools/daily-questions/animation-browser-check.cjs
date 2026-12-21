@@ -1,5 +1,10 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const directory = path.resolve(__dirname, '../../src/data/daily-questions/entries');
+const entries = fs.readdirSync(directory).filter(name => name.endsWith('.json')).sort()
+  .map(name => JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8')));
 
 const base = process.argv[2] || 'http://127.0.0.1:5193/leetcode/';
 const examples = [
@@ -100,8 +105,40 @@ async function check(browser, width) {
       assert.equal(await step(), 0);
       console.log(width + 'px #' + id + ': ' + (end + 1) + ' frames, both languages, fullscreen, controls and 3 examples passed');
     }
-    await page.goto(base + '#/problem/1961?daily=2026-12-19');
-    await page.locator('.study-solution').waitFor();
+    for (const {date, id} of entries) {
+      if (examples.some(([, problemId]) => problemId === id)) continue;
+      await page.goto(base + '#/problem/' + id + '?daily=' + date);
+      await page.locator('time[datetime="' + date + '"]').waitFor();
+      await root.waitFor();
+      await page.getByRole('button', { name: 'Animated walkthrough', exact: true }).click();
+      assert.equal(await step(), 0);
+      const select = root.getByLabel('Walkthrough example');
+      assert.equal(await select.locator('option').count(), 3);
+      await button('Next step').click();
+      assert.equal(await step(), 1);
+      await button('Previous step').click();
+      assert.equal(await step(), 0);
+      for (const i of [0, 1, 2]) {
+        await select.selectOption(String(i));
+        assert.equal(await step(), 0);
+        const last = Number(await slider.getAttribute('max'));
+        assert.ok(last > 0);
+        for (const lang of ['JavaScript', 'Python']) {
+          await button(lang).click();
+          await root.locator('pre code.language-' + lang.toLowerCase()).waitFor();
+          const steps = width === 320 ? Array.from({length: last + 1}, (_, j) => j) : [0, Math.floor(last / 2), last];
+          for (const j of steps) {
+            await slider.fill(String(j));
+            await checked();
+          }
+          assert.ok(await button('Next step').isDisabled());
+        }
+        await button('JavaScript').click();
+      }
+      console.log(width + 'px #' + id + ': 3 examples, both languages passed');
+    }
+    await page.goto(base + '#/problem/1961');
+    await page.locator('time[datetime]').waitFor({state: 'detached'});
     assert.equal(await root.count(), 0);
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
