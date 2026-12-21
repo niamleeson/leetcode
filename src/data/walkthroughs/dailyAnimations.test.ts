@@ -174,3 +174,127 @@ it('#2060 supplies a valid common word for each success and shows the conflictin
     }
   }
 });
+
+it('#3500 prices each cut using its block number and highlights the cheapest partition', () => {
+  for (const ex of dailyAnimations[3500]!.examples) {
+    const [nums, cost, k] = ex.args as [number[], number[], number];
+    const { frames, answer } = ex.make();
+    const options = frames[frames.length - 2].board!.rows;
+    expect(new Set(options.map((r) => r.cuts!.join(','))).size).toBe(2 ** (nums.length - 1));
+    for (const option of options) {
+      let start = 0,
+        block = 1,
+        price = 0;
+      for (const stop of [...option.cuts!, nums.length]) {
+        const subtotal = nums.slice(0, stop).reduce((a, b) => a + b, 0) + k * block++;
+        for (let j = start; j < stop; j++) price += subtotal * cost[j];
+        start = stop;
+      }
+      expect(option.result).toBe('cost ' + price);
+      expect(option.label === 'best').toBe(price === answer);
+    }
+  }
+});
+
+it('#1201 counts repeated multiples once and skips the repetitive early probes', () => {
+  for (const ex of dailyAnimations[1201]!.examples) {
+    const [n, ...divisors] = ex.args as number[];
+    const { frames, answer } = ex.make();
+    const qualifying = (limit: number) =>
+      Array.from({ length: limit }, (_, i) => i + 1).filter((i) => divisors.some((d) => i % d === 0));
+    expect(frames[1].board!.rows[3].cells.filter(Number)).toEqual(qualifying(6));
+    expect(qualifying(answer as number)).toHaveLength(n);
+    expect(frames.length).toBeLessThan(25);
+    for (const { board } of frames) {
+      if (!board?.bounds || board.bounds[1] > 1000 || board.rows[0]?.label !== 'count') continue;
+      expect(board.rows[0].cells).toEqual([qualifying(board.bounds[1]).length]);
+    }
+  }
+});
+
+it('#3041 maps a consecutive chain back to distinct input copies', () => {
+  for (const ex of dailyAnimations[3041]!.examples) {
+    const { frames, answer } = ex.make();
+    const [input, changes, chain] = frames[frames.length - 1].board!.rows;
+    const indices = input.columnLabels!.map((s) => Number(s.slice(2)));
+    expect(new Set(indices).size).toBe(answer);
+    expect(input.cells).toEqual(indices.map((i) => (ex.args[0] as number[])[i]));
+    expect(chain.cells).toEqual(input.cells.map((v, i) => Number(v) + (changes.cells[i] === 'keep' ? 0 : 1)));
+    expect(chain.cells).toEqual(chain.cells.map((_, i) => Number(chain.cells[0]) + i));
+  }
+});
+
+it('#2088 draws every counted pyramid, including each height at the same tip', () => {
+  for (const ex of dailyAnimations[2088]!.examples) {
+    const { frames, answer } = ex.make();
+    const shapes = new Set<string>();
+    for (const f of frames.filter((f) => f.lines.javascript.includes(16))) {
+      const g = f.board!.grid!;
+      const [r, c] = g.focus!,
+        base = g.region!,
+        inside = g.found!;
+      const direction = Math.sign(base[0][0] - r);
+      const h = 1 + Math.abs(base[0][0] - r);
+      const cells = [...inside, ...base];
+      expect(cells.length).toBe(h * h);
+      for (let d = 0; d < h; d++)
+        for (let col = c - d; col <= c + d; col++) {
+          const y = r + direction * d;
+          expect(cells).toContainEqual([y, col]);
+          expect(g.cells[y][col]).toBe(1);
+        }
+      shapes.add([r, c, direction, h].join());
+    }
+    expect(shapes.size).toBe(answer);
+  }
+});
+
+it('#1203 promotes only cross-group item dependencies to group arrows', () => {
+  for (const ex of dailyAnimations[1203]!.examples) {
+    const { frames } = ex.make();
+    const [, m, group, before] = ex.args as [number, number, number[], number[][]];
+    let next = m;
+    const groups = group.map((g) => (g === -1 ? next++ : g));
+    const edges = before.flatMap((deps, i) => deps.map((d) => [d, i]));
+    const arrows = frames.flatMap((f) => (f.board!.graph?.focus ? [f.board!.graph] : []));
+    expect(arrows.filter((g) => !g.square).map((g) => g.nodes)).toEqual(edges);
+    expect(arrows.filter((g) => g.square).map((g) => g.nodes)).toEqual(
+      edges.filter(([d, i]) => groups[d] !== groups[i]).map(([d, i]) => ['G' + groups[d], 'G' + groups[i]]),
+    );
+  }
+});
+
+it('#3934 raw examples include every overlapping window and the right number of copies', () => {
+  for (const ex of dailyAnimations[3934]!.examples) {
+    const nums = ex.args[0] as number[];
+    const { frames, answer } = ex.make();
+    for (let k = 1; k <= Number(answer); k++) {
+      const rows = frames[k].board!.rows;
+      expect(rows.length).toBe(nums.length - k + 1);
+      rows.forEach((row, i) => {
+        expect(row.cells).toEqual(nums.slice(i, i + k));
+        const copies = rows.filter((r) => r.cells.join(',') === row.cells.join(',')).length;
+        expect(row.result).toBe(copies === 1 ? 'once' : copies + ' copies');
+      });
+    }
+  }
+});
+
+for (const id of [3946, 3947]) {
+  it('#' + id + ' shows the purchase and reward totals before optimizing budgets', () => {
+    for (const ex of dailyAnimations[id]!.examples) {
+      const [items, budget] = ex.args as [number[][], number];
+      const [[factor, price]] = items;
+      const rewards = items.slice(1).filter(([v]) => v % factor === 0).length;
+      const buys = ex.make().frames.filter((f) => f.board!.rows[0]?.label === 'copy');
+      expect(buys).toHaveLength(Math.floor(budget / price));
+      buys.forEach(({ board }, i) => {
+        const [, prices, free, totals] = board!.rows;
+        const earned = id === 3946 ? rewards : Math.min(i + 1, rewards);
+        expect(prices.cells[i]).toBe(price);
+        expect(free.cells.map(Number).reduce((a, b) => a + b, 0)).toBe(earned);
+        expect(totals.cells[i]).toBe(i + 1 + earned);
+      });
+    }
+  });
+}

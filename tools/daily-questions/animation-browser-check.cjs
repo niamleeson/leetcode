@@ -142,6 +142,17 @@ async function check(browser, width) {
       }
       console.log(width + 'px #' + id + ': 3 examples, both languages passed');
     }
+    await page.goto(base + '#/problem/3500?daily=2026-12-18&view=animation');
+    await page.locator('time[datetime="2026-12-18"]').waitFor();
+    await page.waitForFunction(() => document.activeElement?.classList.contains('run-player'));
+    await page.getByRole('region', { name: 'Problem description', exact: true }).waitFor();
+    assert.equal(await step(), 0);
+    assert.ok(await root.evaluate(r => {
+      const top = r.getBoundingClientRect().top;
+      const article = document.querySelector('[aria-label="Problem description"]');
+      return top >= 0 && top <= 24 && article.getBoundingClientRect().top > top;
+    }), 'Direct animation link should open at the player');
+    await checked();
     await page.goto(base + '#/problem/1961');
     await page.locator('time[datetime]').waitFor({state: 'detached'});
     assert.equal(await root.count(), 0);

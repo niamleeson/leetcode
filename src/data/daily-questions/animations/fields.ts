@@ -103,12 +103,62 @@ function pyramids(grid: number[][]) {
     grid: { cells: grid, focus, region, heights },
     note,
   });
+  // A pyramid grows by a horizontal strip of width 1, 3, 5, ... from the same tip.
+  const layer = ([r, c]: Edge, dir: number, d: number) =>
+    range(2 * d + 1, c - d).map((x): Edge => [r - dir * d, x]);
+  function shape(tip: Edge, dir: number, h: number, note: string) {
+    const base = layer(tip, dir, h - 1);
+    const inside = range(h - 1).flatMap((d) => layer(tip, dir, d));
+    return { rows: [], grid: { cells: grid, focus: tip, isolate: true, region: base, found: inside }, note };
+  }
   show(
     [2, 3],
     3,
-    'Count both directions',
-    'height must reach 2',
-    'One fertile cell can be the tip of several pyramids. Count upright and upside-down shapes separately.',
+    'Look for a tip and a base',
+    '1 cell above or below 3 cells',
+    'The smallest pyramid has two rows. Every cell inside it must be fertile, including the middle.',
+    view(),
+  );
+  const tips = grid.flatMap((line, r) => line.flatMap((v, c) => (v ? [[r, c] as Edge] : [])));
+  const preview = tips
+    .flatMap((tip) => [-1, 1].map((dir) => ({ tip, dir })))
+    .find(({ tip, dir }) => layer(tip, dir, 1).every(([r, c]) => grid[r]?.[c] === 1));
+  if (preview) {
+    const { tip, dir } = preview;
+    show(
+      23,
+      22,
+      'Draw the smallest pyramid',
+      'Height 2 → one pyramid',
+      `Start at the gold tip. All three cells ${dir < 0 ? 'below' : 'above'} it are fertile, so this shape counts.`,
+      shape(tip, dir, 2, 'Gold tip   ·   Blue base'),
+    );
+    if (layer(tip, dir, 2).every(([r, c]) => grid[r]?.[c] === 1)) {
+      show(
+        23,
+        22,
+        'Grow from the same tip',
+        'Height 3 → two pyramids',
+        'Add a base of five cells. The smaller pyramid still fits inside, so count both heights.',
+        shape(tip, dir, 3, 'Green was the base   ·   Blue is the new base'),
+      );
+    }
+  } else {
+    show(
+      23,
+      22,
+      'Look for the missing support',
+      'No complete base',
+      'A gap in the middle breaks the base. Two corners alone cannot support a pyramid.',
+      view(undefined, tips[0]),
+    );
+  }
+  show(
+    14,
+    15,
+    'Reuse the row next to the tip',
+    'height = 1 + shortest support',
+    'Each of the three neighbors has its own height. All three must reach the next row to grow again.',
     view(),
   );
   for (const dir of [-1, 1]) {
@@ -119,9 +169,9 @@ function pyramids(grid: number[][]) {
     show(
       [5, 6, 7],
       [5, 6, 7],
-      direction + ' pyramids',
+      `${direction} pyramids`,
       dir < 0 ? 'bottom → top' : 'top → bottom',
-      'Replace each fertile cell with its height. The shortest of three supports limits the height.',
+      `Read heights from the row ${dir < 0 ? 'below' : 'above'}. A missing cell counts as zero.`,
       view(),
     );
     for (let r = dir < 0 ? grid.length - 1 : 0; grid[r]; r += dir) {
@@ -130,28 +180,33 @@ function pyramids(grid: number[][]) {
         if (!cell) continue;
         const supports = previous.slice(c, c + 3),
           h = 1 + Math.min(...supports);
+        const tip: Edge = [r, c];
         current[c + 1] = h;
         heights[r][c] = h;
-        total += h - 1;
-        const triangle: Edge[] = [];
-        for (let d = 1; d < h; d++) for (let x = c - d; x <= c + d; x++) triangle.push([r - dir * d, x]);
-        const region = grid[r - dir]
-          ? range(3, c - 1)
-              .filter((x) => x >= 0 && x < cols)
-              .map((x): Edge => [r - dir, x])
-          : [];
+        const region = layer(tip, dir, 1).filter(([y, x]) => grid[y]?.[x] !== undefined);
         show(
-          [14, 15, 16],
-          [15, 16, 17],
-          h > 1 ? 'Count this tip' : 'Check the supports',
+          [14, 15],
+          [15, 16],
+          h > 1 ? 'Find the tallest pyramid' : 'Check the three supports',
           `1 + min(${supports.join(', ')}) = ${h}`,
-          h === 2
-            ? 'Three fertile neighbors support the tip. Count one pyramid of height 2.'
-            : h > 2
-              ? `Height ${h} adds ${h - 1} pyramids. Every height from 2 to ${h} fits.`
-              : 'A missing or barren support counts as zero. Height 1 adds nothing.',
-          view(heights, [r, c], h > 1 ? triangle : region, `${direction} count   ${total}`),
+          h === 1
+            ? 'One support is missing or barren. A single fertile cell adds nothing.'
+            : `The shortest support reaches ${h - 1}. Add the gold tip to reach height ${h}.`,
+          view(heights, tip, region, `${direction} count = ${total}   ·   Cells show heights`),
         );
+        for (let size = 2; size <= h; size++) {
+          total++;
+          show(
+            16,
+            17,
+            `Count height ${size}`,
+            `${direction} count   ${total - 1} + 1 = ${total}`,
+            size === 2
+              ? 'This tip and its three neighbors make a complete pyramid.'
+              : `The same tip also reaches a wider base. That makes ${size - 1} pyramids at this tip.`,
+            shape(tip, dir, size, `Height ${size}   ·   ${size - 1} of ${h - 1} at this tip`),
+          );
+        }
       }
       previous = current;
     }
@@ -161,7 +216,7 @@ function pyramids(grid: number[][]) {
       20,
       'Finish this direction',
       `${direction} = ${total}`,
-      'Each tip contributed its height minus one.',
+      'Height 1 never counts. A tip of height h contributes one pyramid for each height from 2 to h.',
       view(heights, undefined, undefined, 'The cells now show heights'),
     );
   }
@@ -169,7 +224,7 @@ function pyramids(grid: number[][]) {
     23,
     22,
     counts[0] + counts[1],
-    'Add the two counts. Each pyramid has one tip and one direction.',
+    'Add the upright and inverted counts. Each shape has one tip and one direction.',
     view(),
     `${counts[0]} + ${counts[1]} = ${counts[0] + counts[1]}`,
   );

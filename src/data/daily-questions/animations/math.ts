@@ -2,94 +2,180 @@ import { lesson, range, row, story, type Board } from './story';
 
 function multiples(n: number, a: number, b: number, c: number) {
   const { show, end } = story();
-  // The example divisors are small, so even their product fits in a safe integer.
   const gcd = (x: number, y: number): number => (y === 0 ? x : gcd(y, x % y));
   const lcm = (x: number, y: number) => (x / gcd(x, y)) * y;
   const divisors = [a, b, c],
     pairs = [lcm(a, b), lcm(a, c), lcm(b, c)],
     all = lcm(pairs[0], c);
-  const rows = [row('divisor', divisors), row('pairs', pairs), row('all', [all])];
+  const total = (ns: number[]) => ns.reduce((x, y) => x + y, 0);
+  const small = range(6, 1);
+  const hits = small.map((x) => divisors.filter((d) => x % d === 0).length);
+  const match = range(small.length).filter((i) => hits[i] > 0);
+  const lists = divisors.map((d) =>
+    row(
+      `× ${d}`,
+      small.map((x) => (x % d === 0 ? x : '·')),
+      undefined,
+      { read: range(6).filter((i) => small[i] % d === 0), dim: range(6).filter((i) => small[i] % d !== 0) },
+    ),
+  );
+  const repeats = range(6).filter((i) => hits[i] > 1);
+  show(
+    1,
+    2,
+    'List the first few numbers',
+    `Find qualifying number ${n}`,
+    `Check 1 through 6. Keep each number divisible by ${a}, ${b} or ${c}.`,
+    {
+      rows: [row('number', small, undefined, { columnLabels: small.map(String), good: match }), ...lists],
+      note: 'Each row marks multiples of one divisor',
+    },
+  );
+  show(
+    29,
+    19,
+    'Count each number once',
+    `${total(hits)} hits → ${match.length} numbers`,
+    `Look down the columns. ${small[repeats[0]]} appears ${hits[repeats[0]] === 2 ? 'twice' : 'three times'} but takes just one place in the answer.`,
+    {
+      rows: [
+        ...lists.map((r) => ({
+          ...r,
+          columnLabels: small.map(String),
+          hot: repeats.filter((i) => r.cells[i] !== '·'),
+        })),
+        row(
+          'keep',
+          small.map((x, i) => (hits[i] ? x : '·')),
+          undefined,
+          { good: match },
+        ),
+      ],
+      note: 'Gold marks repeated hits',
+    },
+  );
   show(
     [22, 23, 24, 25],
     [13, 14, 15, 16],
-    'Find the overlaps',
-    `LCM(${divisors.join(', ')}) = ${all}`,
-    'A multiple of two divisors appears in both lists. Their least common multiple tells us where they overlap.',
-    rows,
+    'Where do two lists meet?',
+    `LCM(${a}, ${b}) = ${pairs[0]}`,
+    `${pairs[0]} is the first positive multiple shared by ${a} and ${b}. Every multiple of ${pairs[0]} appears in both lists.`,
+    {
+      rows: [row('pair', [`${a},${b}`, `${a},${c}`, `${b},${c}`], 0), row('first', pairs, 0)],
+      note: 'LCM = least common multiple',
+    },
+  );
+  show(
+    [32, 33, 34],
+    [20, 21, 22],
+    'What if all three lists match?',
+    '3 hits − 3 pairs = 0',
+    `${all} belongs to all three lists. Removing one copy for each pair removes all three copies.`,
+    {
+      rows: [
+        row('divisor', divisors),
+        row('hits', [all, all, all], undefined, { good: [0, 1, 2] }),
+        row(
+          'remove',
+          pairs.map(() => all),
+          undefined,
+          { bad: [0, 1, 2] },
+        ),
+      ],
+      note: `First shared by all three = ${all}`,
+    },
+  );
+  const singles = divisors.map((d) => all / d),
+    shared = pairs.map((d) => all / d);
+  show(
+    [37, 39],
+    [23, 24],
+    'Put one copy back',
+    `${total(singles)} − ${total(shared)} + 1 = ${total(singles) - total(shared) + 1}`,
+    `Up to ${all}, add the three counts, subtract pair overlaps and restore the one triple match.`,
+    {
+      rows: [
+        row('counts', singles, undefined, { result: `+ ${total(singles)}` }),
+        row('pairs', shared, undefined, { result: `− ${total(shared)}` }),
+        row('all 3', [all], 0, { result: '+ 1' }),
+      ],
+      note: `Count through ${all}   ·   divide and round down`,
+    },
   );
   let lo = 1,
-    hi = 2_000_000_000,
-    explained = false;
+    hi = 2_000_000_000;
   show(
     [42, 43],
     [26, 27],
-    'Search for the first valid number',
-    `target count = ${n}`,
-    `Find the smallest limit that includes at least ${n} numbers divisible by any of these divisors.`,
-    [row('divisor', divisors), row('low', [lo]), row('high', [hi])],
+    'Find the first useful limit',
+    `Target = ${n} distinct numbers`,
+    `Raising the limit can only add matches. Search for the first limit with at least ${n}.`,
+    [row('low', [lo]), row('high', [hi])],
   );
+  // Carry out every probe, summarizing the long run of identical early reductions.
+  let skipped = 0;
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2);
     const count = (d: number) => Math.floor(mid / d);
-    const singles = divisors.map(count),
-      duplicates = pairs.map(count);
-    const sum = singles.reduce((a, b) => a + b),
-      overlap = duplicates.reduce((a, b) => a + b);
-    const total = sum - overlap + count(all);
-    const view = (label: string, values: number[]): Board => ({
-      bounds: [lo, mid, hi],
-      rows: [row(label, values), row('need', [n])],
-    });
-    if (!explained && mid <= 60) {
-      explained = true;
+    const perList = divisors.map(count),
+      perPair = pairs.map(count);
+    const matches = total(perList) - total(perPair) + count(all);
+    const view: Board = { bounds: [lo, mid, hi], rows: [row('count', [matches]), row('need', [n])] };
+    if (mid > 60 && hi < 2_000_000_000 && matches >= n) {
+      skipped++;
+      hi = mid;
+      continue;
+    }
+    if (skipped) {
       show(
-        47,
-        30,
-        'Zoom in on one count',
-        `mid = ${mid}`,
-        `How many numbers from 1 to ${mid} are multiples of ${a}, ${b} or ${c}?`,
-        view('divisor', divisors),
+        [46, 47, 49, 50],
+        [29, 30, 31, 32],
+        'Skip repeated halvings',
+        `${skipped} more cuts → high = ${hi}`,
+        `Every midpoint still had at least ${n} matches. The code kept halving. Now try ${mid}.`,
+        { bounds: [lo, mid, hi], rows: [row('need', [n])] },
       );
       show(
         29,
         19,
-        'Count each list',
-        `${singles.join(' + ')} = ${sum}`,
-        'Divide by each divisor and round down. A shared number was counted more than once.',
-        view('counts', singles),
+        'Count through the midpoint',
+        `${perList.join(' + ')} = ${total(perList)}`,
+        `Divide ${mid} by each divisor and round down. Shared multiples still appear more than once.`,
+        { bounds: [lo, mid, hi], rows: [row('divisor', divisors), row('hits', perList)] },
       );
       show(
         [32, 33, 34],
         [20, 21, 22],
-        'Subtract the overlaps',
-        `${sum} − ${overlap} = ${sum - overlap}`,
-        `Subtract the counts for multiples of ${pairs.join(', ')}. A number in all three lists now counts zero times.`,
-        view('shared', duplicates),
+        'Subtract the pair overlaps',
+        `${total(perList)} − ${total(perPair)} = ${total(perList) - total(perPair)}`,
+        'Each pair shares every multiple of its LCM. Subtract the three counts below.',
+        { bounds: [lo, mid, hi], rows: [row('LCM', pairs), row('shared', perPair)] },
       );
       show(
         [37, 39],
         [23, 24],
-        'Restore the triple overlap',
-        `${sum - overlap} + ${count(all)} = ${total}`,
-        `Add back the multiples of ${all} once. Now each number counts exactly once.`,
-        view('count', [total]),
+        'Restore triple matches',
+        `${total(perList) - total(perPair)} + ${count(all)} = ${matches}`,
+        `Add back the multiples of ${all}. This gives the distinct count through ${mid}.`,
+        view,
       );
+      skipped = 0;
     }
-    const enough = total >= n;
+    const enough = matches >= n;
     show(
       [47, 49, enough ? 50 : 52],
       [30, 31, enough ? 32 : 34],
-      enough ? 'Keep the lower half' : 'Rule out the lower half',
-      `${total} ${enough ? '≥' : '<'} ${n}`,
+      enough ? 'Keep the midpoint and below' : 'Go above the midpoint',
+      `${matches} ${enough ? '≥' : '<'} ${n}`,
       enough
-        ? `Enough numbers qualify. Keep ${mid} as the new high and look for a smaller limit.`
-        : `Too few qualify. The answer must be at least ${mid + 1}.`,
-      view('count', [total]),
+        ? `${mid} is big enough. Keep it and try a smaller limit.`
+        : `Only ${matches} qualify. The answer must be at least ${mid + 1}.`,
+      view,
     );
     if (enough) hi = mid;
     else lo = mid + 1;
   }
-  return end(56, 36, lo, `The bounds meet at ${lo}. This is the first limit with ${n} qualifying numbers.`, {
+  return end(56, 36, lo, `${lo - 1} includes just ${n - 1} matches. ${lo} adds the one we need.`, {
     bounds: [lo, lo, hi],
     rows: [row('divisor', divisors, undefined, { good: range(3).filter((i) => lo % divisors[i] === 0) })],
   });

@@ -20,9 +20,10 @@ function Strip({
 }) {
   const n = Math.max(1, row.slots ?? row.cells.length);
   const space = row.result ? 202 : paired ? 428 : 380;
-  const pitch = Math.min(paired ? 50 : 72, space / n);
+  const longNumber = n === 1 && String(row.cells[0]).length > 4;
+  const pitch = Math.min(paired ? 50 : longNumber ? 148 : 72, space / n);
   const x = (i: number) => (row.result ? 196 : paired ? 260 : 280) + center(n, i + (row.offset ?? 0), pitch);
-  const width = pitch - (paired && n > 10 ? 4 : 6);
+  const width = pitch - (row.cuts ? 14 : paired && n > 10 ? 4 : 6);
   const { link, band } = row;
   return (
     <g className="strip" transform={`translate(0,${y})`}>
@@ -77,6 +78,9 @@ function Strip({
           </g>
         );
       })}
+      {row.cuts?.map((cut) => (
+        <path className="slice-cut" key={cut} d={`M${x(cut) - pitch / 2} -1 v${height + 2}`} />
+      ))}
       {band && (
         <path
           className="strip-bracket"
@@ -113,9 +117,11 @@ function Field({ grid, height }: { grid: Grid; height: number }) {
                 ? 'first'
                 : grid.found?.some(inside)
                   ? 'win'
-                  : cell
-                    ? 'second'
-                    : 'past';
+                  : grid.isolate
+                    ? 'past'
+                    : cell
+                      ? 'second'
+                      : 'past';
             const value = grid.heights?.[r]?.[c] ?? cell;
             return (
               <g key={c} className={color}>
@@ -135,7 +141,7 @@ function Field({ grid, height }: { grid: Grid; height: number }) {
 function Network({ graph, height }: { graph: Graph; height: number }) {
   const { nodes, edges, levels, directed, active, focus, groups, blocked } = graph;
   const marker = useId().replace(/:/g, '');
-  const radius = levels ? 18 : 20;
+  const radius = levels ? 18 : nodes.length >= 8 ? 17 : 20;
   const positions = nodes.map((_, i) => {
     if (levels) {
       const r = levels.findIndex((level) => level.includes(i));
@@ -198,7 +204,7 @@ function Network({ graph, height }: { graph: Graph; height: number }) {
             className={`vertex ${color}`}
             style={{ transform: `translate(${positions[i][0]}px, ${positions[i][1]}px)` }}
           >
-            <rect x={-radius} y={-radius} rx={radius} width={2 * radius} height={2 * radius} />
+            <rect x={-radius} y={-radius} rx={graph.square ? 5 : radius} width={2 * radius} height={2 * radius} />
             <text className="digit" style={{ fontSize: String(node).length > 1 ? 16 : 21 }} y="6">
               {node}
             </text>
@@ -228,12 +234,14 @@ export default function DailyDiagram({ board }: { board: Board }) {
     graph?.focus &&
       (graph.blocked ? 'Blocked ' : 'Selected ') + graph.focus.map((i) => graph.nodes[i]).join(' to '),
     grid?.focus && `Row ${grid.focus[0]}, column ${grid.focus[1]}`,
+    grid?.isolate && grid.region?.length && 'Base at ' + grid.region.map((p) => p.join(', ')).join(' to '),
     grid &&
       (grid.heights ? 'Heights ' : 'Grid ') + (grid.heights ?? grid.cells).map((r) => r.join(' ')).join(', '),
     ...rows.flatMap((r, i) => [
       i % 2 === 0 && pairHeadings?.[i / 2],
       r.columnLabels?.join(', '),
       r.label + ' ' + (r.cells.join(' ') || 'empty'),
+      r.cuts?.length ? 'Cut before index ' + r.cuts.join(' and ') : undefined,
       r.result,
     ]),
     note,

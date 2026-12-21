@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { dailyQuestions, formatDailyDate, loadDailyQuestion } from '../data/daily-questions';
 import { findPreparation, preparationUrl } from '../data/daily-questions/preparation';
 import type { DailyQuestionDocument } from '../data/daily-questions/types';
@@ -30,6 +30,10 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
   const index = dailyQuestions.findIndex(question => question.date === date);
   const runKind = dailyQuestions[index]?.runKind;
   const player = useRef<HTMLDivElement>(null);
+  const [params] = useSearchParams();
+  // A direct walkthrough link should stay anchored while the description and its images load.
+  const animationFirst = params.get('view') === 'animation';
+  const description = <CatalogProblemContent id={id} descriptionOnly />;
   const previous = dailyQuestions[index - 1];
   const next = dailyQuestions[index + 1];
 
@@ -52,13 +56,15 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
       </button>
     </div>
 
-    <CatalogProblemContent id={id} descriptionOnly />
+    {!animationFirst && description}
 
     <div ref={player} id="daily-animation" tabIndex={-1} className="scroll-mt-4 outline-none">
       {document && <Suspense fallback={<p role="status">Loading animation…</p>}>
-        <DailyRunPlayer kind={runKind} daily={document} />
+        <DailyRunPlayer kind={runKind} daily={document} openAtPlayer={animationFirst} />
       </Suspense>}
     </div>
+
+    {animationFirst && description}
 
     {!document ? <div role={error ? 'alert' : 'status'} className="space-y-2 text-sm text-gray-400 light:text-gray-600">
       <p>{error ?? 'Loading saved solutions…'}</p>

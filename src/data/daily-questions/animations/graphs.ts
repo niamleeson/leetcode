@@ -288,63 +288,119 @@ function order(n: number, m: number, group: number[], before: number[][]) {
   const itemNodes = range(n),
     itemEdges: Edge[] = [],
     groupEdges: Edge[] = [];
-  const assigned = (i = -1) => [row('item', itemNodes, i), row('group', groups, i)];
+  const name = (g: number) => (g === -1 ? '–' : `G${g}`);
+  const assigned = (i = -1) => [row('item', itemNodes, i), row('group', groups.map(name), i)];
+  const firstGroup = groups.find((g) => g >= 0)!;
+  const members = itemNodes.filter((i) => groups[i] === firstGroup);
   show(
     2,
     3,
-    'Keep groups together',
-    '−1 = no group',
-    'Give every unassigned item its own group before sorting.',
-    assigned(),
+    'Keep teammates together',
+    `${name(firstGroup)} has items ${members.join(', ')}`,
+    'Items from one group must stay together. An arrow also means the first item must come earlier.',
+    {
+      rows: [
+        row('item', itemNodes, undefined, { good: members }),
+        row('group', groups.map(name), undefined, { good: members }),
+      ],
+      note: 'A dash means the item has no group yet',
+    },
   );
-  for (const i of itemNodes)
-    if (groups[i] === -1) {
-      groups[i] = m++;
-      show(
-        [6, 7, 8],
-        [5, 6, 7],
-        'Assign a new group',
-        `item ${i} → group ${groups[i]}`,
-        'This item can now move independently in the group order.',
-        assigned(i),
-      );
-    }
-  for (const [item, deps] of before.entries())
+  for (const i of itemNodes) {
+    if (groups[i] !== -1) continue;
+    groups[i] = m++;
+    show(
+      [6, 7, 8],
+      [5, 6, 7],
+      'Give a loose item its own group',
+      `Item ${i} → ${name(groups[i])}`,
+      'This item can now move as a group of one.',
+      assigned(i),
+    );
+  }
+  const grouped = range(m).flatMap((g) => itemNodes.filter((i) => groups[i] === g));
+  const dividers = (order: number[]) =>
+    range(order.length).filter((i) => i > 0 && groups[order[i]] !== groups[order[i - 1]]);
+  const blocked = grouped.find((i) => before[i].some((d) => grouped.indexOf(d) > grouped.indexOf(i)));
+  if (blocked !== undefined) {
+    const required = before[blocked].find((d) => grouped.indexOf(d) > grouped.indexOf(blocked))!;
+    const bad = [grouped.indexOf(required), grouped.indexOf(blocked)];
+    show(
+      [26, 27],
+      [14, 15],
+      'Try grouping by hand',
+      `${required} must come before ${blocked}`,
+      'The blocks stay together, but the two red items are in the wrong order. We need the arrows too.',
+      {
+        rows: [
+          row('items', grouped, undefined, { cuts: dividers(grouped), bad }),
+          row(
+            'groups',
+            grouped.map((i) => name(groups[i])),
+            undefined,
+            { cuts: dividers(grouped) },
+          ),
+        ],
+        note: 'A possible grouping, before sorting',
+      },
+    );
+  }
+  for (const [item, deps] of before.entries()) {
     for (const d of deps) {
       itemEdges.push([d, item]);
       const a = groups[d],
         b = groups[item];
-      if (a !== b) groupEdges.push([a, b]);
       show(
-        a === b ? [29, 30] : [36, 37, 38],
-        a === b ? [16, 17] : [21, 22, 23],
-        'Add a prerequisite',
-        `item ${d} → item ${item}`,
+        [29, 30],
+        [16, 17],
+        a === b ? 'Order two teammates' : 'Connect two items',
+        `Item ${d} → item ${item}`,
         a === b
-          ? 'These items share a group. Only the item order changes.'
-          : `Group ${a} must also precede group ${b}. Add that edge too.`,
+          ? `Both belong to ${name(a)}. Order them inside this block. No arrow between groups is needed.`
+          : `Item ${d} in ${name(a)} must come before item ${item} in ${name(b)}. What does that imply for their groups?`,
         {
-          graph: { nodes: itemNodes, edges: itemEdges, directed: true, focus: [d, item] },
-          rows: [row('group', groups, [d, item])],
+          graph: { nodes: [d, item], edges: [[0, 1]], focus: [0, 1], directed: true },
+          rows: [row('item', [d, item]), row('group', [name(a), name(b)], undefined, { read: [0, 1] })],
+        },
+      );
+      if (a === b) continue;
+      groupEdges.push([a, b]);
+      show(
+        [36, 37, 38],
+        [21, 22, 23],
+        'Connect the whole groups',
+        `${name(a)} → ${name(b)}`,
+        `The groups cannot interleave. Put all of ${name(a)} before ${name(b)} to respect the item arrow.`,
+        {
+          graph: { nodes: [name(a), name(b)], edges: [[0, 1]], focus: [0, 1], directed: true, square: true },
+          rows: [
+            row('items', [d, '→', item]),
+            row('groups', [name(a), '→', name(b)], undefined, { read: [0, 2] }),
+          ],
         },
       );
     }
+  }
   function topo(count: number, source: Edge[], label: string) {
     const nodes = range(count),
       edges = [...source],
       sorted: number[] = [];
+    const groupPass = label === 'group';
+    const display = (i: number) => (groupPass ? name(i) : i);
     const degree = nodes.map((i) => edges.filter((e) => e[1] === i).length);
     const ready = nodes.filter((i) => degree[i] === 0);
     const view = (active?: number) => ({
-      graph: { nodes, edges, directed: true, visited: sorted, active },
-      rows: [row('ready', ready), row('order', sorted, sorted.length - 1)],
+      graph: { nodes: nodes.map(display), edges, directed: true, visited: sorted, active, square: groupPass },
+      rows: [row('ready', ready.map(display)), row('order', sorted.map(display), sorted.length - 1)],
     });
     show(
       [49, 50, 51],
       26,
       `Sort the ${label}s`,
       `${ready.length} ready`,
-      'Only nodes with no incoming arrows can go first. Put them in a queue.',
+      groupPass
+        ? 'Squares are groups. Start with those that have no incoming arrows.'
+        : 'Circles are items. Start with the items that have no prerequisites.',
       view(),
     );
     while (ready.length) {
@@ -363,12 +419,12 @@ function order(n: number, m: number, group: number[], before: number[][]) {
           }
         }
       show(
-        added.length ? [63, 64, 66, 67] : [58, 59, 60],
-        added.length ? [34, 35, 36, 37] : [30, 31, 32, 33],
-        `Take ${label} ${i}`,
+        added.length ? [64, 66, 67] : [58, 59, 60],
+        added.length ? [35, 36, 37] : [30, 31, 32, 33],
+        `Take ${label} ${display(i)}`,
         `${sorted.length} of ${count} placed`,
         added.length
-          ? `Remove the outgoing edges. Add ${added.join(', ')} to the queue.`
+          ? `Remove the outgoing arrows. ${added.map(display).join(', ')} can now enter the queue.`
           : 'Take the front of the queue. No new node becomes ready.',
         view(i),
       );
@@ -379,7 +435,9 @@ function order(n: number, m: number, group: number[], before: number[][]) {
         [39, 40],
         'Detect a cycle',
         'ready queue empty',
-        'The remaining arrows form a cycle. No node can go next.',
+        groupPass
+          ? 'Each remaining group waits for another group. There is no first block.'
+          : 'The remaining items depend on each other. No item can go next.',
         view(),
       );
       return [];
@@ -396,20 +454,30 @@ function order(n: number, m: number, group: number[], before: number[][]) {
       groupOrder.length !== m
         ? 'The group requirements form a cycle. Keeping each group together is impossible.'
         : 'The item requirements form a cycle. No item order can satisfy them all.',
-      [row('groups', groupOrder), row('items', itemOrder)],
+      {
+        graph:
+          groupOrder.length !== m
+            ? { nodes: range(m).map(name), edges: groupEdges, directed: true, square: true }
+            : { nodes: itemNodes, edges: itemEdges, directed: true },
+        rows: [row('groups', groupOrder.map(name)), row('items', itemOrder)],
+      },
     );
   const result: number[] = [];
   const view = (k = -1) => [
-    row('groups', groupOrder, k),
+    row('groups', groupOrder.map(name), k),
     row('items', itemOrder, undefined, { read: range(n).filter((j) => groups[itemOrder[j]] === groupOrder[k]) }),
-    row('result', result, undefined, { slots: n }),
+    row('result', result, undefined, {
+      slots: n,
+      cuts: dividers(result),
+      good: range(result.length).filter((i) => groups[result[i]] === groupOrder[k]),
+    }),
   ];
   show(
     [96, 97],
     [49, 50],
     'Collect items by group',
     'keep the item order',
-    'Place each item in its own group without changing the order inside the group.',
+    'Read the item order from left to right. Keep that order inside each group.',
     view(),
   );
   for (const [k, g] of groupOrder.entries()) {
@@ -418,13 +486,24 @@ function order(n: number, m: number, group: number[], before: number[][]) {
     show(
       [103, 104, 105],
       [53, 54, 55],
-      `Append group ${g}`,
+      `Append group ${name(g)}`,
       `add [${part.join(', ')}]`,
-      'Follow the group order above. Add this group’s items together.',
+      `Take the marked items in order. Keep them together in the ${name(g)} block.`,
       view(k),
     );
   }
-  return end(109, 56, result, 'Every group is contiguous and each prerequisite appears first.', view());
+  return end(109, 56, result, 'Each block stays together. Read the top row for the final item order.', {
+    rows: [
+      row('items', result, undefined, { cuts: dividers(result), good: range(n) }),
+      row(
+        'groups',
+        result.map((i) => name(groups[i])),
+        undefined,
+        { cuts: dividers(result) },
+      ),
+    ],
+    note: 'All prerequisites come first',
+  });
 }
 
 export const graphs = {

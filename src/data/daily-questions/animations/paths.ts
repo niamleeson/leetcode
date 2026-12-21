@@ -110,33 +110,66 @@ const treePython = `class Solution:
 
 function chains(nums: number[]) {
   const { show, end } = story();
-  const freq = new Map<number, number>(),
+  const freq = new Map<number, number[]>(),
     vals = new Set<number>(),
     dp = new Map<number, number>();
-  let best = 0,
-    tail = 0;
-  show(
-    [2, 3, 4, 5],
-    [3, 4],
-    'Keep a number or add one',
-    'best = 0',
-    'Build a chain of consecutive values. Each copy can fill just one place.',
-    [row('nums', nums)],
-  );
-  for (const x of nums) {
-    freq.set(x, (freq.get(x) ?? 0) + 1);
+  for (const [i, x] of nums.entries()) {
+    if (!freq.has(x)) freq.set(x, []);
+    freq.get(x)!.push(i);
     vals.add(x);
     vals.add(x + 1);
   }
-  // Arrange columns by value for display. Traverse runs in the solution's insertion order.
   const keys = [...vals].sort((a, b) => a - b);
+  const first = keys[0],
+    index = nums.indexOf(first);
+  const other = nums.findIndex((v, i) => i !== index && (v === first || v === first + 2));
+  show(
+    [2, 3],
+    [3, 4],
+    'Choose what one copy becomes',
+    `${first} or ${first + 1}`,
+    `Keep this ${first} or increase it by one. One copy cannot fill both places in a chain.`,
+    [
+      row('nums', nums, index),
+      row('keep', [first], 0, { slots: nums.length, offset: index }),
+      row('raise', [first + 1], 0, { slots: nums.length, offset: index }),
+    ],
+  );
+  if (other !== -1) {
+    const start = nums[other] === first ? first : first + 1;
+    show(
+      [2, 3],
+      [3, 4],
+      'Make two consecutive values',
+      `[${start}, ${start + 1}]`,
+      start === first
+        ? `Use two different copies of ${first}. Keep one and raise the other to ${first + 1}.`
+        : `Raise ${first} to ${first + 1} to close the gap before ${start + 1}.`,
+      {
+        rows: [
+          row('input', [first, nums[other]], undefined, { columnLabels: [index, other].map((i) => 'i=' + i) }),
+          row(
+            'change',
+            [start - first, start + 1 - nums[other]].map((d) => (d ? '+1' : 'keep')),
+            start === first ? 1 : 0,
+          ),
+          row('chain', [start, start + 1], undefined, { good: [0, 1] }),
+        ],
+        note: 'Each column uses a different input',
+      },
+    );
+  }
+  let best = 0,
+    tail = 0;
+  // The code stores lengths. Keep the source indices too so we can show a witness for every choice.
+  const sources = new Map<number, number[]>();
   const view = (x?: number, write = false) => {
     const i = x === undefined ? -1 : keys.indexOf(x);
     return [
-      row('value', keys, i, { read: i >= 0 ? i + 1 : undefined }),
+      row('value', keys, i, { columnLabels: keys.map(String), read: i >= 0 ? i + 1 : undefined }),
       row(
         'copies',
-        keys.map((k) => freq.get(k) ?? 0),
+        keys.map((k) => freq.get(k)?.length ?? 0),
         i,
       ),
       row(
@@ -145,44 +178,62 @@ function chains(nums: number[]) {
         write ? [i, i + 1] : undefined,
         { read: write || x === undefined ? [] : [keys.indexOf(x - 1), i] },
       ),
-      row('best', [best]),
     ];
   };
   show(
     [7, 8, 9, 10],
     [5, 6, 7, 8],
-    'Count copies and possible values',
+    'Group equal numbers',
     'dp[v] = length ending at v',
-    'A value with zero copies can still come from increasing its neighbor by one.',
-    view(),
+    'A value with zero copies can still come from its neighbor. Keep just the longest chain for each ending.',
+    { rows: view(), note: 'Each column is a possible ending value' },
   );
   for (const start of vals) {
     if (vals.has(start - 1)) continue;
     show(
-      [27, 29, 31],
+      [29, 31],
       [10, 11, 12, 13],
       'Find a chain start',
       `${start - 1} is missing`,
-      `Begin at ${start}. Process values in order until the next gap.`,
+      `No copy can become ${start - 1}. Start a fresh chain at ${start}.`,
       view(start),
     );
     for (let x = start; vals.has(x); x++) {
-      const count = freq.get(x) ?? 0;
-      for (let j = 1; j <= count; j++) {
+      const copies = freq.get(x) ?? [];
+      for (const [j, idx] of copies.entries()) {
         const prev = dp.get(x - 1) ?? 0,
           curr = dp.get(x) ?? 0;
+        const kept = [...(sources.get(x - 1) ?? []), idx],
+          raised = [...(sources.get(x) ?? []), idx];
+        const keep = prev + 1,
+          inc = curr + 1;
         show(
           [16, 17],
           [16, 17],
-          `Read ${x} · copy ${j} of ${count}`,
+          `Read ${x} · copy ${j + 1} of ${copies.length}`,
           `dp[${x - 1}] = ${prev}   ·   dp[${x}] = ${curr}`,
-          'Read both lengths before writing. Otherwise this copy could extend its own chain.',
-          view(x),
+          'Save both old lengths first. Otherwise this copy could be used twice.',
+          { rows: view(x), note: `Input index ${idx}   ·   Best so far ${best}` },
         );
-        const keep = prev + 1,
-          inc = curr + 1;
+        const slots = Math.max(keep, inc);
+        show(
+          [19, 20],
+          [18, 19],
+          'Try both chains',
+          `Keep ${x} or raise it to ${x + 1}`,
+          `Gold is the same input in two possible chains. ${keep === inc ? 'Both lengths tie.' : inc > keep ? 'Raising it makes the longer chain.' : 'Keeping it makes the longer chain.'}`,
+          {
+            rows: [
+              row('keep', range(keep, x - keep + 1), keep - 1, { slots, result: `length ${keep}` }),
+              row('raise', range(inc, x - inc + 2), inc - 1, { slots, result: `length ${inc}` }),
+            ],
+            note: `Both options use index ${idx} only once`,
+          },
+        );
         dp.set(x, keep);
         dp.set(x + 1, inc);
+        sources.set(x, kept);
+        sources.set(x + 1, raised);
         if (keep > best) {
           best = keep;
           tail = x;
@@ -192,22 +243,36 @@ function chains(nums: number[]) {
           tail = x + 1;
         }
         show(
-          [19, 20, 22, 23, 24],
-          [18, 19, 20, 21, 22],
-          'Compare the two choices',
-          `keep ${x} → ${keep}   ·   use ${x + 1} → ${inc}`,
-          `Keeping ${x} extends a chain ending at ${x - 1}. Raising it extends one ending at ${x}.`,
-          view(x, true),
+          [22, 23, 24],
+          [20, 21, 22],
+          'Save the two lengths',
+          `best = ${best}`,
+          `A later copy can build on either ending. Save ${keep} under ${x} and ${inc} under ${x + 1}.`,
+          { rows: view(x, true), note: `Best chain   [${range(best, tail - best + 1).join(', ')}]` },
         );
       }
     }
   }
+  const chosen = sources.get(tail)!;
   const chain = range(best, tail - best + 1);
-  return end(41, 24, best, 'The longest chain uses each of these consecutive values once.', [
-    row('nums', nums),
-    row('chain', chain, undefined, { good: range(best) }),
-  ]);
+  return end(41, 24, best, 'Read down each column. Every chosen input stays the same or goes up by one.', {
+    rows: [
+      row(
+        'input',
+        chosen.map((i) => nums[i]),
+        undefined,
+        { columnLabels: chosen.map((i) => 'i=' + i) },
+      ),
+      row(
+        'change',
+        chosen.map((i, j) => (chain[j] === nums[i] ? 'keep' : '+1')),
+      ),
+      row('chain', chain, undefined, { good: range(best) }),
+    ],
+    note: 'All chosen input indices are different',
+  });
 }
+
 const chainPython = `class Solution:
     def maxSelectedElements(self, nums):
         freq, vals, dp = {}, {}, {}

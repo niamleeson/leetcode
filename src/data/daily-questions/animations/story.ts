@@ -6,6 +6,7 @@ export type Row = {
   label: string;
   cells: Cell[];
   columnLabels?: string[];
+  cuts?: number[];
   result?: string;
   hot?: Indices;
   good?: Indices;
@@ -22,6 +23,7 @@ export interface Graph {
   nodes: Cell[];
   edges: Edge[];
   directed?: boolean;
+  square?: boolean;
   levels?: number[][];
   focus?: Edge;
   active?: number;
@@ -31,6 +33,7 @@ export interface Graph {
 }
 export interface Grid {
   cells: number[][];
+  isolate?: boolean;
   focus?: Edge;
   region?: Edge[];
   found?: Edge[];

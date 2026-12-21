@@ -27,7 +27,9 @@ function Icon({ name }: {name: keyof typeof paths}) {
   </svg>;
 }
 
-export default function DailyRunPlayer({ kind, daily }: { kind?: RunKind; daily: DailyQuestionDocument }) {
+export default function DailyRunPlayer({ kind, daily, openAtPlayer }: {
+  kind?: RunKind; daily: DailyQuestionDocument; openAtPlayer?: boolean;
+}) {
   const lesson = dailyAnimations[daily.id];
   const solution = daily.solutions[lesson?.solutionIndex ?? 0];
   const examples = kind ? runExamples[kind] : lesson?.examples;
@@ -40,6 +42,14 @@ export default function DailyRunPlayer({ kind, daily }: { kind?: RunKind; daily:
   const dialog = useRef<HTMLDialogElement>(null);
   const codePane = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!openAtPlayer) return;
+    const id = requestAnimationFrame(() => {
+      body.current?.focus({ preventScroll: true });
+      body.current?.scrollIntoView({ block: 'start' });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [openAtPlayer, daily.date]);
   const toggle = useRef<HTMLButtonElement>(null);
   const nums = kind ? runExamples[kind][example].nums : undefined;
   const frames = useMemo<DailyFrame[]>(() => kind && nums

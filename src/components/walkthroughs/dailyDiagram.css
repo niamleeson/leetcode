@@ -25,6 +25,14 @@
 .daily-board .strip-bracket {
   stroke: var(--run-first);
 }
+.daily-board .slice-cut {
+  stroke: var(--run-second);
+  stroke-width: 3;
+  stroke-dasharray: 4 5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daily-board .slice-cut { animation: run-in .3s ease-out; }
+}
 .daily-board .empty,
 .daily-board .past {
   opacity: 0.48;

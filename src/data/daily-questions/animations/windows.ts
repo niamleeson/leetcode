@@ -4,12 +4,58 @@ function unique(nums: number[]) {
   const { show, end } = story();
   const n = nums.length,
     levels = [nums];
+  // Display the raw windows before introducing the compact names used by the solution.
+  const windows = (k: number) => range(n - k + 1).map((i) => nums.slice(i, i + k));
+  const byHand = (k: number) => {
+    const values = windows(k);
+    const copies = values.map((v) => values.filter((t) => t.every((x, j) => x === v[j])).length);
+    return {
+      rows: values.map((v, i) =>
+        row(`at ${i}`, v, undefined, {
+          offset: i,
+          slots: n,
+          result: copies[i] === 1 ? 'once' : `${copies[i]} copies`,
+          good: copies[i] === 1 ? range(k) : [],
+          read: copies[i] > 1 && v.every((x, j) => x === values[0][j]) ? range(k) : [],
+          columnLabels: range(n).map(String),
+        }),
+      ),
+      note: `Each row is a window of length ${k}`,
+    };
+  };
+  show(
+    1,
+    2,
+    'Find a slice that occurs once',
+    'Start with single numbers',
+    'Slide one place at a time. A window is a contiguous slice. Even overlapping copies count.',
+    [
+      row('nums', nums),
+      row('first', [nums[0]], 0, { slots: n }),
+      row('next', [nums[1]], 0, { slots: n, offset: 1 }),
+    ],
+  );
+  for (let k = 1; k <= n; k++) {
+    const board = byHand(k),
+      hit = board.rows.find((r) => r.result === 'once');
+    show(
+      1,
+      2,
+      `Compare length ${k} by hand`,
+      hit ? `[${hit.cells.join(', ')}] occurs once` : 'Every window repeats',
+      hit
+        ? `The green window starts at ${hit.offset}. No shorter window works.`
+        : `The first row appears again. Every window repeats, so try length ${k + 1}.`,
+      board,
+    );
+    if (hit) break;
+  }
   show(
     [2, 3],
     [3, 4],
-    'Name each block',
-    'length 1   ·   ID = value',
-    'Equal blocks get the same ID. Start with single numbers, then double the block length.',
+    'Give equal pieces the same ID',
+    'Length 1 · ID = value',
+    'Repeated comparisons are slow. Name each piece once, then use two names for a longer window.',
     [row('nums', nums), row('IDs', nums)],
   );
   for (let len = 2; len <= n; len *= 2) {
@@ -25,13 +71,13 @@ function unique(nums: number[]) {
       const id = map.get(key)!;
       ids.push(id);
       show(
-        seen ? [10, 11, 12, 13, 16] : [12, 13, 14, 16],
-        seen ? [11, 12, 14] : [11, 12, 13, 14],
+        seen ? [13, 16] : [13, 14, 16],
+        seen ? [12, 14] : [12, 13, 14],
         `Join two halves · length ${len}`,
         `(${key}) → ID ${id}`,
         seen
           ? 'We already saw this pair of IDs. Reuse its name.'
-          : `This pair is new at length ${len}. Give it the next ID.`,
+          : `The highlighted halves make a new block. Its name at length ${len} is ID ${id}.`,
         [
           row('nums', nums, undefined, { band: [i, i + len - 1] }),
           row('len ' + half, prev, [i, j], { slots: n }),
@@ -49,7 +95,7 @@ function unique(nums: number[]) {
     [29, 30],
     'Search for the shortest length',
     `1 ≤ length ≤ ${n}`,
-    'A unique block stays unique if we extend it. That lets us use binary search.',
+    'A longer slice containing a unique one is also unique. Binary search can skip lengths.',
     [row('nums', nums), row('length', range(n, 1))],
   );
   while (lo < hi) {
@@ -72,6 +118,28 @@ function unique(nums: number[]) {
         rows: [row('nums', nums, undefined, { band: [0, k - 1] }), row('IDs', ids, [0, k - len], { slots: n })],
       },
     );
+    if (len < k) {
+      const start = k - len;
+      show(
+        [21, 22, 23],
+        [19, 20, 21],
+        'Cover the window from both ends',
+        `[${nums.slice(0, k).join(', ')}] → (${ids[0]}, ${ids[start]})`,
+        'The gold cells overlap. The two pieces cover every position, so their IDs identify the full window.',
+        {
+          rows: [
+            row('window', nums.slice(0, k), undefined, { slots: k, result: `length ${k}` }),
+            row('left', nums.slice(0, len), range(len - start, start), { slots: k, result: `ID ${ids[0]}` }),
+            row('right', nums.slice(start, k), range(len - start), {
+              slots: k,
+              offset: start,
+              result: `ID ${ids[start]}`,
+            }),
+          ],
+          note: 'Compare the pair of IDs in this order',
+        },
+      );
+    }
     for (let i = 0; i + k <= n; i++) {
       const j = i + k - len,
         key = ids[i] + ',' + ids[j];
@@ -142,7 +210,7 @@ function unique(nums: number[]) {
     37,
     lo,
     `[${nums.slice(first, first + lo).join(', ')}] occurs once. Every shorter window repeats.`,
-    [row('nums', nums, undefined, { band: [first, first + lo - 1], good: range(lo, first) })],
+    byHand(lo),
   );
 }
 
