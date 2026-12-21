@@ -38,7 +38,7 @@
 .run-shell { min-width: 0; border-radius: 16px; }
 .run-player {
   container: run / inline-size;
-  scroll-margin-block: 3.5rem;
+  scroll-margin-block: 1rem;
   position: relative;
   outline: none;
 }
@@ -158,26 +158,41 @@ body:has(.run-modal[open]) { overflow: hidden; }
 .run-shell:has(.run-modal[open]) { min-height: 650px; }
 
 @container run (max-width: 820px) {
-  .run-layout { grid-template-columns: minmax(0, 1fr); }
-  .run-code .traversal-source { flex: none; height: 300px; }
-  .run-diagram { margin-block: 8px; max-height: 243px; }
+  .run-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .run-header { padding: 2px 0 8px; gap: 4px; }
+  .run-kicker { display: none; }
+  .run-code { gap: 6px; --run-inset: 1.5rem; }
+  .run-modal .run-code { --run-inset: calc(3vw + 10px); }
+  .run-code .copy-code-button { top: -50px; }
+  .run-code .traversal-source {
+    flex: none;
+    height: clamp(max(120px, var(--run-lines, 0px)), 100dvh - var(--run-inset) - var(--run-above-code, 550px), 300px);
+  }
+  .run-code .traversal-source-line { padding-block: 0; min-height: 18px; line-height: 18px; }
+  .run-diagram { margin-block: 4px; max-height: 226px; }
+  .run-timeline input { margin: 2px 0; }
 }
 @container run (max-width: 450px) {
   .run-tools { width: 100%; }
   .run-tools select { min-width: 0; flex: 1; }
-  .run-header h2 { font-size: 19px; }
-  .run-stage { padding: 12px; }
-  .run-phase { min-height: 40px; }
+  .run-header h2 { font-size: 17px; }
+  .run-stage { padding: 10px; }
+  .run-phase { min-height: 30px; }
   .run-phase h3 { font-size: 16px; }
   .run-metric { font-size: 12px; }
-  .run-caption { min-height: 114px; }
-  .run-text p { font-size: 14px; }
+  .run-caption { min-height: 98px; }
+  .run-text p { font-size: 14px; line-height: 1.4; margin-top: 5px; }
   .run-text strong { font-size: 14px; }
   .run-controls { gap: 4px; }
   .run-step span { display: none; }
   .run-step { font-size: 12px; }
   .run-play { min-width: 82px; gap: 4px; }
-  .run-code .traversal-source { height: 272px; }
+  @media (max-height: 745px) {
+    .run-header h2 { font-size: 15px; }
+    .run-diagram { max-height: 170px; }
+    .run-phase { min-height: 24px; }
+    .run-caption { min-height: 82px; }
+  }
 }
 @container run (max-width: 340px) {
   .run-stage { padding-inline: 8px; }

@@ -8,6 +8,17 @@
   font-size: 17px;
   fill: var(--run-muted);
 }
+.daily-board .pair-heading, .daily-board .strip-result {
+  font-weight: 600;
+  font-size: 18px;
+}
+.daily-board .pair-heading {
+  fill: var(--run-muted);
+  font-family: system-ui, sans-serif;
+}
+.daily-board .strip-result {
+  fill: var(--run-second);
+}
 .daily-board .strip-link {
   color: var(--run-second);
 }
@@ -61,6 +72,13 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .daily-board[data-results] .strip,
+  .daily-board[data-paired] .array-cell {
+    animation: run-in .25s ease-out backwards;
+  }
+  .daily-board[data-results] .strip:nth-of-type(3) { animation-delay: .08s; }
+  .daily-board[data-results] .strip:nth-of-type(4) { animation-delay: .16s; }
+  .daily-board[data-results] .strip:nth-of-type(5) { animation-delay: .24s; }
   .daily-board .vertex {
     transition: transform 0.33s ease;
   }

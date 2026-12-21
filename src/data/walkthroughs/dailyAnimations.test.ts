@@ -107,3 +107,70 @@ for (const { date, problemId: id, runKind } of dailyQuestions) {
     }
   });
 }
+
+// Check what learners actually see, not just the final solver results.
+it('#2104 shows each subarray exactly once per pass, with ties at the rightmost extreme', () => {
+  for (const example of dailyAnimations[2104]!.examples) {
+    const nums = example.args[0] as number[];
+    const { frames } = example.make();
+    for (const kind of ['maximum', 'minimum']) {
+      const expected: number[][] = [];
+      for (let i = 0; i < nums.length; i++) {
+        for (let j = i; j < nums.length; j++) {
+          const slice = nums.slice(i, j + 1);
+          const extreme = kind === 'maximum' ? Math.max(...slice) : Math.min(...slice);
+          expected.push([i, j, i + slice.lastIndexOf(extreme)]);
+        }
+      }
+      const actual: number[][] = [];
+      for (const frame of frames) {
+        const [source, ...slices] = frame.board!.rows;
+        if (source.result !== kind || !frame.lines.javascript.includes(19)) continue;
+        for (const slice of slices) {
+          const start = slice.offset!;
+          const stop = start + slice.cells.length - 1;
+          expect(slice.cells).toEqual(nums.slice(start, stop + 1));
+          expect(start + Number(slice.hot)).toBe(source.hot);
+          actual.push([start, stop, Number(source.hot)]);
+        }
+      }
+      expect(actual.sort(), example.label + ' ' + kind).toEqual(expected.sort());
+    }
+  }
+});
+
+it('#2060 rewinds both prefixes before retrying 12 and shows the letters filling the gap', () => {
+  const { frames } = dailyAnimations[2060]!.examples[0].make();
+  const prefixes = frames.map(({ board }) => board!.rows.slice(2).map((r) => r.cells.join('')));
+  const retry = frames.findIndex((f) => f.lines.javascript.includes(13));
+  expect(retry).toBeGreaterThan(0);
+  expect(prefixes[retry - 1]).toEqual(['a???b', 'a???b?????']);
+  expect(frames[retry - 1].board!.rows[3].bad).toEqual([5, 6, 7, 8, 9]);
+  expect(prefixes[retry]).toEqual(['a', 'a']);
+  expect(prefixes[retry + 1]).toEqual(['a' + '?'.repeat(12), 'a']);
+  const common = 'a' + '?'.repeat(9);
+  for (let i = 0; i <= 3; i++) {
+    const prefix = common + 'xyz'.slice(0, i);
+    expect(prefixes[retry + 2 + i]).toEqual([prefix + '?'.repeat(3 - i), prefix]);
+  }
+});
+
+it('#2060 supplies a valid common word for each success and shows the conflicting letters on failure', () => {
+  for (const example of dailyAnimations[2060]!.examples) {
+    const { frames, answer } = example.make();
+    const rows = frames[frames.length - 1].board!.rows;
+    const [a, b] = rows.slice(2).map((r) => r.cells.join(''));
+    if (answer) {
+      expect(a).toBe(b);
+      expect(a).toMatch(/^[a-z]+$/);
+      for (const [side, row] of rows.slice(0, 2).entries()) {
+        expect(row.cells.join('')).toBe(example.args[side]);
+        const pattern = row.cells.map((t) => (Number(t) ? '.'.repeat(Number(t)) : t)).join('');
+        expect(a).toMatch(new RegExp('^' + pattern + '$'));
+      }
+    } else {
+      expect([a, b]).toEqual(['??b', '??c']);
+      expect(rows.slice(2).map((r) => r.bad)).toEqual([[2], [2]]);
+    }
+  }
+});

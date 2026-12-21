@@ -33,6 +33,11 @@ async function check(browser, width) {
         const issues = [];
         if (!rows.length) issues.push('no lines highlighted');
         if (rows.some(el => el.getBoundingClientRect().top < box.top - 2 || el.getBoundingClientRect().bottom > box.bottom + 2)) issues.push('highlight offscreen');
+        // The active code must also fit below the diagram when jumping from the article.
+        const anchor = r.getBoundingClientRect().top - parseFloat(getComputedStyle(r).scrollMarginTop);
+        if (innerWidth <= 390 && rows.some(el => el.getBoundingClientRect().bottom - anchor > innerHeight + 1)) {
+          issues.push('active code below the mobile viewport');
+        }
         if (document.documentElement.scrollWidth > innerWidth + 1 || r.scrollWidth > r.clientWidth + 1 ||
             r.querySelector('.run-stage').scrollWidth > r.querySelector('.run-stage').clientWidth + 1) issues.push('overflow');
         return issues;

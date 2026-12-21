@@ -5,21 +5,39 @@ import './dailyDiagram.css';
 const has = (indices: Row['hot'], i: number) => (Array.isArray(indices) ? indices.includes(i) : indices === i);
 const center = (n: number, i: number, pitch: number) => (i - (n - 1) / 2) * pitch;
 
-function Strip({ row, y, height, indices }: { row: Row; y: number; height: number; indices: boolean }) {
+function Strip({
+  row,
+  y,
+  height,
+  indices,
+  paired,
+}: {
+  row: Row;
+  y: number;
+  height: number;
+  indices: boolean;
+  paired?: boolean;
+}) {
   const n = Math.max(1, row.slots ?? row.cells.length);
-  const pitch = Math.min(72, 380 / n);
-  const x = (i: number) => 280 + center(n, i + (row.offset ?? 0), pitch);
-  const width = pitch - 6;
+  const space = row.result ? 202 : paired ? 428 : 380;
+  const pitch = Math.min(paired ? 50 : 72, space / n);
+  const x = (i: number) => (row.result ? 196 : paired ? 260 : 280) + center(n, i + (row.offset ?? 0), pitch);
+  const width = pitch - (paired && n > 10 ? 4 : 6);
   const { link, band } = row;
   return (
     <g className="strip" transform={`translate(0,${y})`}>
-      <text className="strip-label" x="86" y={height / 2 + 5}>
+      <text className="strip-label" x={paired ? 36 : 86} y={height / 2 + 5}>
         {row.label}
       </text>
+      {row.result && (
+        <text className="strip-result" x="386" y={height / 2 + 6}>
+          {row.result}
+        </text>
+      )}
       {indices &&
         Array.from({ length: n }, (_, i) => (
           <text className="index" key={i} x={x(i - (row.offset ?? 0))} y="-10">
-            {i}
+            {row.columnLabels?.[i] ?? i}
           </text>
         ))}
       {link && link[0] !== link[1] && (
@@ -192,14 +210,14 @@ function Network({ graph, height }: { graph: Graph; height: number }) {
 }
 
 export default function DailyDiagram({ board }: { board: Board }) {
-  const { rows, graph, grid, note, bounds } = board;
+  const { rows, graph, grid, note, bounds, pairHeadings } = board;
   const compact = graph || grid || bounds;
   const top = graph || grid ? 244 - rows.length * 48 : bounds ? 92 : 0;
   const showIndices = !compact && !rows[0]?.link;
   const count = rows.length;
   const available = 254 - top - (note ? 30 : 0) - (showIndices ? 21 : 0);
   const pitch = Math.min(78, available / Math.max(1, count));
-  const height = Math.min(49, pitch - (rows.some((r) => r.link) ? 25 : 14));
+  const height = Math.min(49, pitch - (rows.some((r) => r.link) ? 25 : rows[0]?.result ? 10 : 14));
   const start = top + (showIndices ? 21 : 0) + (available - pitch * count) / 2 + pitch - height - 7;
   const alt = [
     bounds && `Low ${bounds[0]}, midpoint ${bounds[1]}, high ${bounds[2]}`,
@@ -212,13 +230,25 @@ export default function DailyDiagram({ board }: { board: Board }) {
     grid?.focus && `Row ${grid.focus[0]}, column ${grid.focus[1]}`,
     grid &&
       (grid.heights ? 'Heights ' : 'Grid ') + (grid.heights ?? grid.cells).map((r) => r.join(' ')).join(', '),
-    ...rows.map((r) => r.label + ' ' + (r.cells.join(' ') || 'empty')),
+    ...rows.flatMap((r, i) => [
+      i % 2 === 0 && pairHeadings?.[i / 2],
+      r.columnLabels?.join(', '),
+      r.label + ' ' + (r.cells.join(' ') || 'empty'),
+      r.result,
+    ]),
     note,
   ]
     .filter(Boolean)
     .join('. ');
   return (
-    <svg className="run-diagram daily-board" viewBox="0 0 480 260" role="img" aria-label={alt}>
+    <svg
+      className="run-diagram daily-board"
+      viewBox="0 0 480 260"
+      role="img"
+      aria-label={alt}
+      data-paired={pairHeadings ? '' : undefined}
+      data-results={rows[0]?.result ? '' : undefined}
+    >
       {grid && <Field grid={grid} height={top - 4} />}
       {graph && <Network graph={graph} height={top - 5} />}
       {bounds && (
@@ -237,8 +267,20 @@ export default function DailyDiagram({ board }: { board: Board }) {
           ))}
         </g>
       )}
+      {pairHeadings?.map((heading, i) => (
+        <text key={i} className="pair-heading" x="240" y={18 + 114 * i}>
+          {heading}
+        </text>
+      ))}
       {rows.map((r, i) => (
-        <Strip key={r.label} row={r} y={start + i * pitch} height={height} indices={i === 0 && showIndices} />
+        <Strip
+          key={i + r.label}
+          row={r}
+          paired={!!pairHeadings}
+          y={pairHeadings ? 26 + Math.floor(i / 2) * 114 + (i % 2) * 41 : start + i * pitch}
+          height={pairHeadings ? 34 : height}
+          indices={!pairHeadings && i === 0 && showIndices}
+        />
       ))}
       {note && (
         <text className="strip-note" x="240" y="250">

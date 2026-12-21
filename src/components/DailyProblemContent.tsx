@@ -54,7 +54,7 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
 
     <CatalogProblemContent id={id} descriptionOnly />
 
-    <div ref={player} id="daily-animation" tabIndex={-1} className="scroll-mt-14 outline-none md:scroll-mt-6">
+    <div ref={player} id="daily-animation" tabIndex={-1} className="scroll-mt-4 outline-none">
       {document && <Suspense fallback={<p role="status">Loading animation…</p>}>
         <DailyRunPlayer kind={runKind} daily={document} />
       </Suspense>}

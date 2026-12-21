@@ -1,0 +1,1 @@
+import{g as e,r as t,j as a}from"./index-d4w6JWRi.js";import"./CodeBlock-CE-8EDjA.js";import"./CopyableBlock-CzGVLgRo.js";import{u as i}from"./useGlossary-sTxDTBT7.js";e();function m({text:r,className:s}){i();const[l,o]=t.useState(null);return t.useCallback(()=>o(null),[]),a.jsx("span",{className:s,children:r})}export{m as G};

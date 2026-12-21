@@ -5,6 +5,8 @@ type Indices = number | number[];
 export type Row = {
   label: string;
   cells: Cell[];
+  columnLabels?: string[];
+  result?: string;
   hot?: Indices;
   good?: Indices;
   bad?: Indices;
@@ -36,6 +38,7 @@ export interface Grid {
 }
 export interface Board {
   rows: Row[];
+  pairHeadings?: [string, string];
   graph?: Graph;
   grid?: Grid;
   bounds?: [number, number, number];

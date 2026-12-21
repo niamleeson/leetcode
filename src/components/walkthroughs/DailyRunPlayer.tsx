@@ -74,22 +74,29 @@ export default function DailyRunPlayer({ kind, daily }: { kind?: RunKind; daily:
 
   // Follow the active lines inside the code pane without moving the article.
   useLayoutEffect(() => {
-    const pre = codePane.current?.querySelector('pre');
-    if (!pre) return;
-    function follow() {
-      const active = pre!.querySelectorAll<HTMLElement>('[aria-current="step"]');
+    const player = body.current;
+    const pane = codePane.current;
+    const pre = pane?.querySelector('pre');
+    if (!player || !pane || !pre) return;
+    const follow = () => {
+      const active = pre.querySelectorAll<HTMLElement>('[aria-current="step"]');
       if (!active.length) return;
       const first = active[0].getBoundingClientRect();
       const end = active[active.length - 1].getBoundingClientRect();
-      const box = pre!.getBoundingClientRect();
+      // Size the stacked pane relative to the player, independent of article scrolling.
+      const above = pre.getBoundingClientRect().top - player.getBoundingClientRect().top;
+      pane.style.setProperty('--run-above-code', Math.ceil(above) + 'px');
+      pane.style.setProperty('--run-lines', Math.ceil(end.bottom - first.top + 16) + 'px');
+      const box = pre.getBoundingClientRect();
       if (first.top < box.top + 12 || end.bottom > box.bottom - 12 || index === 0) {
-        pre!.scrollTop += (first.top + end.bottom - box.top - box.bottom) / 2;
+        pre.scrollTop += (first.top + end.bottom - box.top - box.bottom) / 2;
       }
-    }
+    };
     follow();
     if (typeof ResizeObserver === 'undefined') return;
     const resize = new ResizeObserver(follow);
     resize.observe(pre);
+    resize.observe(player);
     return () => resize.disconnect();
   }, [lines, expanded, index]);
 
