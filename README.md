@@ -35,6 +35,7 @@ Open http://localhost:5173
 |---|---|
 | `/` | Redirects to NeetCode 250 |
 | `/neetcode` | NeetCode 250 |
+| `/daily` | [Daily questions](tools/daily-questions/README.md) with guided practice and animated walkthroughs |
 | `/problems` | All problems (searchable and filterable) |
 | `/search` | Legacy link redirects to All Problems |
 | `/system-design` | 50 Hello Interview articles, grouped and searchable |

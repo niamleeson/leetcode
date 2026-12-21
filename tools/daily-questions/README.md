@@ -1,5 +1,7 @@
 # Adding a daily question
 
+Every daily question requires a saved solution, a practice chapter, and an interactive **Animated walkthrough** on the question page. Include all three in the same change. Both `npm run daily:check` and `npm run build` enforce this requirement.
+
 Save the dated problem and its selected implementations in `imports/`, add the matching question in `src/data/daily-questions/entries/YYYY-MM-DD.json`, and register it in the daily index.
 
 Add a chapter in `src/data/daily-questions/preparation/YYYY-MM-DD.json` with the same `id` and `date`. Give it a `title`, a learning `goal`, an ordered `lessons` list, and closing `takeaway` points. Each lesson reference has a stable `slug` and a `title`. For existing Algo Practice material, set `source` to the lesson filename without the extension or `legacy` to a DP practice step slug. Use `dailySolution` with a zero-based solution index to teach the full problem using its saved bilingual implementation. Omit these fields for a dedicated daily skill. Start with the smallest useful coding decision, introduce one dependency at a time, then ask for a complete solution to the daily problem.
@@ -10,8 +12,10 @@ For short answer checks, add `checks` to the relevant lesson reference. Each has
 
 Run `npm run daily:check`, `npm run daily:test`, and `node tools/algo-practice/check.cjs`. The last command runs the coding lesson cases in both languages. With Playwright available, run `node tools/daily-questions/preparation-browser-check.cjs http://127.0.0.1:5193/leetcode/` against a running app. Every saved date requires a chapter.
 
-## Animated walkthroughs
+## Required animated walkthrough
 
-Each daily question has an animated walkthrough. For a new entry, register the problem ID in `src/data/daily-questions/animations/`. Use `lesson` and `story` to trace the saved example and two contrasting cases. Each step records one decision, a diagram, and the corresponding one-based JavaScript and Python line numbers. Pass `solutionIndex` if the animation follows a later saved solution. Older entries without Python use a labeled translation in the player. The two original run visualizations use `runKind` and `src/data/walkthroughs/dailyRuns.ts`.
+1. Register the problem ID in `src/data/daily-questions/animations/index.ts` through the appropriate lesson module. Set `solutionIndex` if the walkthrough follows a later saved solution. The two original run visualizations use `runKind` and `src/data/walkthroughs/dailyRuns.ts`.
+2. Use `lesson` and `story` to trace the saved example and two contrasting cases. Show one decision per step with a short explanation, a diagram that follows the algorithm's state, and the matching one-based JavaScript and Python line numbers. Older entries without saved Python use a labeled translation in the player.
+3. Use the shared player so learners can play, pause, step in either direction, scrub, change speed, and switch languages without losing their place. Keep the written walkthrough available alongside the animation.
 
-When changing a saved implementation, check its line references. Run `npm run walkthroughs:test -- src/data/walkthroughs/dailyAnimations.test.ts src/data/walkthroughs/dailyRuns.test.ts` to compare the examples with both implementations and run the short-array checks. With Playwright available, run `node tools/daily-questions/animation-browser-check.cjs http://127.0.0.1:5193/leetcode/` to check playback and highlighting on mobile and desktop.
+Run `npm run daily:animations` for a focused check of coverage, replay, code references, and example results in both languages. With Playwright available, run `node tools/daily-questions/animation-browser-check.cjs http://127.0.0.1:5193/leetcode/` against the running app to check playback and highlighting on mobile and desktop.

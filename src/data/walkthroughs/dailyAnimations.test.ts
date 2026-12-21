@@ -65,7 +65,11 @@ for (const { date, problemId: id, runKind } of dailyQuestions) {
           },
         }))
       : lesson?.examples;
-    if (!examples) throw new Error('Missing animation for ' + id);
+    if (!examples) {
+      throw new Error(
+        `${date} #${id} requires an animated walkthrough. Register it in src/data/daily-questions/animations/index.ts.`,
+      );
+    }
     expect(examples).toHaveLength(3);
     const python = solution.pythonCode ?? lesson?.python;
     if (!python) throw new Error('Missing Python for ' + id);
@@ -82,8 +86,17 @@ for (const { date, problemId: id, runKind } of dailyQuestions) {
       expect(ex.make()).toEqual(trace);
       expect(frames.length).toBeGreaterThan(1);
       expect(frames[frames.length - 1].result).toBe(true);
+      if (!runKind && i === 0) {
+        const states = new Set(frames.map((frame) => JSON.stringify(frame.board)));
+        expect(states.size, 'The worked example must show the diagram changing').toBeGreaterThan(1);
+      }
       for (const f of frames) {
-        if (!runKind) expect(f.board?.rows).toBeDefined();
+        if (!runKind) {
+          const board = f.board;
+          const visible =
+            board?.rows.length || board?.grid?.cells.length || board?.graph?.nodes.length || board?.bounds;
+          expect(visible, `${ex.label} · ${f.title} needs a diagram`).toBeTruthy();
+        }
         for (const lang of ['javascript', 'python'] as const) {
           expect(f.lines[lang].length).toBeGreaterThan(0);
           for (const line of f.lines[lang]) {
