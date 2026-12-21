@@ -1,0 +1,114 @@
+{
+  "id": 2060,
+  "date": "2026-12-21",
+  "title": "Match two encoded strings",
+  "goal": "Learn to skip hidden letters, track the difference between two lengths, and try each reading of a digit run. Combine those skills in a cached search.",
+  "lessons": [
+    {
+      "slug": "daily-hidden-letters",
+      "title": "Match blanks against a known word",
+      "checks": [
+        {
+          "title": "Land on the next letter",
+          "concept": "A digit advances the word position by its value.",
+          "input": "Pattern “c3s” against “caves”.",
+          "prompt": "At what zero-based index must s match?",
+          "answer": 4,
+          "hint": "Read c, then skip three places.",
+          "explanation": "The c uses position 0. The 3 skips a, v and e, leaving position 4."
+        }
+      ]
+    },
+    {
+      "slug": "daily-signed-gap",
+      "title": "Compare two patterns with single digits",
+      "checks": [
+        {
+          "title": "Cross zero",
+          "concept": "Gap equals the length read from the first pattern minus the length read from the second.",
+          "input": "The gap is 2. The second pattern now supplies 5 blanks.",
+          "prompt": "What is the new signed gap?",
+          "answer": -3,
+          "hint": "Subtract 5 from 2.",
+          "explanation": "2 − 5 = −3. Now the second pattern has three blanks to fill."
+        }
+      ]
+    },
+    {
+      "slug": "daily-split-digit-run",
+      "title": "Try every way to read a digit run",
+      "checks": [
+        {
+          "title": "Extend a number",
+          "concept": "To append a digit to a number, multiply the number by 10 and add the digit.",
+          "input": "The digits are “234”.",
+          "prompt": "What first numbers can you try, shortest first?",
+          "answer": [
+            2,
+            23,
+            234
+          ],
+          "hint": "Stop after one, two or three digits.",
+          "explanation": "The first number must start at the first digit. The rest will be handled by the next call."
+        }
+      ]
+    },
+    {
+      "slug": "daily-cache-pattern",
+      "title": "Try digit splits against one word",
+      "checks": [
+        {
+          "title": "Choose the cache key",
+          "concept": "Different digit splits can leave identical work.",
+          "input": "The readings 1 + 11 and 11 + 1 both use all three digits in “111b”.",
+          "prompt": "Which two zero-based positions come next in the pattern and the word?",
+          "answer": [
+            3,
+            12
+          ],
+          "hint": "Count digits read, then count letters skipped.",
+          "explanation": "Both paths have consumed three digits and twelve letters. They share the result for (3, 12)."
+        }
+      ]
+    },
+    {
+      "slug": "match-two-encodings",
+      "title": "Solve the two-encoding problem",
+      "dailySolution": 0,
+      "checks": [
+        {
+          "title": "Pick the next side",
+          "concept": "A positive gap means the first side has unused blanks.",
+          "input": "The gap is 3. The next character on the second side is x.",
+          "prompt": "What gap remains after reading x?",
+          "answer": 2,
+          "hint": "One letter fills one blank.",
+          "explanation": "The x uses one of the three positions already available from the first side."
+        },
+        {
+          "title": "Try the other reading",
+          "concept": "A digit run can represent several lengths.",
+          "input": "First string “a12b”, second string “a9xyzb”.",
+          "prompt": "How many hidden letters must “12” represent here?",
+          "answer": 12,
+          "hint": "Count the nine blanks and the visible letters between a and b.",
+          "explanation": "The 9 covers nine positions. The x, y and z take three more. Only the single number 12 fits."
+        },
+        {
+          "title": "Finish at the same length",
+          "concept": "After both encodings end, every blank must be filled.",
+          "input": "Both inputs have ended.",
+          "prompt": "What gap allows a match?",
+          "answer": 0,
+          "hint": "Neither side has any characters left.",
+          "explanation": "A nonzero gap would still require more letters from one side."
+        }
+      ]
+    }
+  ],
+  "takeaway": [
+    "Gap is the first decoded length minus the second. Read from the side that is behind.",
+    "Try every possible numeric prefix before ruling out a match.",
+    "Cache the two positions and the gap. Both positions must finish with a zero gap."
+  ]
+}

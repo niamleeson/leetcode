@@ -1,0 +1,102 @@
+{
+  "descriptionMarkdown": "Write solve(nums). For each index, find the first index to its right with an equal or larger value. Use the array length if none exists. Return the indices in a list. Use a nonempty integer array.\n\n**Examples**\n\n```text\nsolve([3,1,2,3])\nOutput = [3,2,3,4]\n```\n\n```text\nsolve([4,4,1])\nOutput = [1,3,3]\n```",
+  "designCheck": {
+    "question": "Why do we keep indices on the stack instead of the values alone?",
+    "answer": "The answer belongs to a particular position. An index tells us both where to write and which value to compare."
+  },
+  "solutions": [
+    {
+      "title": "Find the next equal or larger value",
+      "code": "function solve(nums) {\n    const next = Array(nums.length).fill(nums.length);\n    const stack = [];\n    for (let i = 0; i < nums.length; i++) {\n        while (stack.length && nums[stack[stack.length - 1]] <= nums[i]) {\n            next[stack.pop()] = i;\n        }\n        stack.push(i);\n    }\n    return next;\n}",
+      "pythonCode": "def solve(nums):\n    nxt = [len(nums)] * len(nums)\n    stack = []\n    for i, x in enumerate(nums):\n        while stack and nums[stack[-1]] <= x:\n            nxt[stack.pop()] = i\n        stack.append(i)\n    return nxt",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find the next equal or larger value\n    Default every answer to the array length\n    For each index from left to right\n        While the top value is at most the current value\n            Pop its index and record the current index as its answer\n        Push the current index\n    Return the answers",
+        "python": "FUNCTION find the next equal or larger value\n    Default every answer to the array length\n    For each index from left to right\n        While the top value is at most the current value\n            Pop its index and record the current index as its answer\n        Push the current index\n    Return the answers"
+      },
+      "walkthrough": "For [3, 1, 2, 3], push 0 and 1. The 2 at index 2 pops 1, so next[1] = 2. Push 2. The final 3 pops 2 and 0, giving both answer 3. Index 3 keeps the default 4. Return [3, 2, 3, 4].",
+      "pythonWalkthrough": "For [3, 1, 2, 3], stack reaches [0, 1]. At i = 2 pop 1, write nxt[1] = 2 and append 2. At i = 3 pop 2, then 0, and write 3 for both. Return [3, 2, 3, 4].",
+      "intuition": "Each index waits for a number that can end its stretch as the rightmost maximum. A single new value can settle several waiting indices.",
+      "approach": "Keep waiting indices in decreasing order of value. As each new value arrives, pop every smaller or equal value and record the answer.",
+      "hints": [
+        "What does a 5 settle if the waiting values are 8, 4 and 2?",
+        "Pop until the top is strictly larger than the new value."
+      ],
+      "explanation": "If an earlier number could have answered a waiting index, that index would already be gone. So the first value to pop it supplies exactly the right boundary. Each index enters and leaves the stack at most once.",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "variables": {
+        "n": "number of indices"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          3
+        ]
+      ],
+      "want": [
+        3,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          4,
+          4,
+          1
+        ]
+      ],
+      "want": [
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          4
+        ]
+      ],
+      "want": [
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          -3,
+          0
+        ]
+      ],
+      "want": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          4,
+          3
+        ]
+      ],
+      "want": [
+        3,
+        3,
+        3
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import type { DailyQuestionDocument } from './types';
 import type { RunKind } from '../walkthroughs/dailyRuns';
 
 export const dailyQuestions: { date: string; problemId: number; compareSolutions?: boolean; runKind?: RunKind }[] = [
+  { date: '2026-12-21', problemId: 2060 },
+  { date: '2026-12-20', problemId: 2104 },
   { date: '2026-12-19', problemId: 1961 },
   { date: '2026-12-18', problemId: 3500 },
   { date: '2026-12-17', problemId: 3872, runKind: 'arithmetic' },

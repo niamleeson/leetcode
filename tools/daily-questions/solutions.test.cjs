@@ -730,3 +730,56 @@ test('1961: accept exactly the strings formed by complete initial words', () => 
   }
   checkStoredSolutions(1961, 'isPrefixString', cases);
 });
+
+test('2104: maximum and minimum contributions agree with every short subarray, including ties', () => {
+  const cases = [
+    [[1, 3, 3], 4],
+    [[4, -2, -3, 4, 1], 59],
+    [Array.from({ length: 1000 }, (_, i) => i % 2 ? 1e9 : -1e9), 1000 * 999 * 1e9],
+  ];
+  for (let n = 1; n <= 7; n++) for (const values of arrays(n, 3)) {
+    const nums = values.map(x => x - 2);
+    let total = 0;
+    for (let start = 0; start < n; start++) for (let end = start + 1; end <= n; end++) {
+      const window = nums.slice(start, end);
+      total += Math.max(...window) - Math.min(...window);
+    }
+    cases.push([nums, total]);
+  }
+  checkStoredSolutions(2104, 'subArrayRanges', cases);
+});
+
+test('2060: signed gaps agree with independently expanded strings and all digit splits', () => {
+  // Expand short inputs literally. Each question mark can match any single letter.
+  function expand(s) {
+    if (!s) return [''];
+    if (!/^[0-9]/.test(s)) return expand(s.slice(1)).map(tail => s[0] + tail);
+    const options = [];
+    for (let k = 1; k <= s.length && /^\d+$/.test(s.slice(0, k)); k++) {
+      const prefix = '?'.repeat(Number(s.slice(0, k)));
+      for (const tail of expand(s.slice(k))) options.push(prefix + tail);
+    }
+    return options;
+  }
+  const matches = (a, b) => a.length === b.length &&
+    [...a].every((c, i) => c === '?' || b[i] === '?' || c === b[i]);
+  const cases = [
+    ['internationalization', 'i18n', true],
+    ['l123e', '44', true],
+    ['a5b', 'c5b', false],
+    ['a12b', 'a9xyzb', true],
+    ['111b', '12c', false],
+    ['999', '99', false],
+    ['999a'.repeat(10), '999a'.repeat(10), true],
+    ['a'.repeat(40), '39a', true],
+  ];
+  const decoded = new Map();
+  for (let n = 1; n <= 3; n++) for (const values of arrays(n, 4)) {
+    const s = values.map(x => 'ab12'[x - 1]).join('');
+    decoded.set(s, expand(s));
+  }
+  for (const [a, first] of decoded) for (const [b, second] of decoded) {
+    cases.push([a, b, first.some(x => second.some(y => matches(x, y)))]);
+  }
+  checkStoredSolutions(2060, 'possiblyEquals', cases);
+});

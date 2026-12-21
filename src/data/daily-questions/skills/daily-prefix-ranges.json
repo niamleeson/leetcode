@@ -1,0 +1,104 @@
+{
+  "descriptionMarkdown": "Write solve(nums). For each nonempty prefix, return its largest value minus its smallest. The result is a list, one number per prefix. The input contains at least one integer.\n\n**Examples**\n\n```text\nsolve([3,1,2,5])\nOutput = [0,2,2,4]\n```\n\n```text\nsolve([-3,-3,-5])\nOutput = [0,0,2]\n```",
+  "designCheck": {
+    "question": "When the next number lies between the current minimum and maximum, what changes?",
+    "answer": "The prefix grows by one, but its range stays the same. Keep both extremes and append the same difference."
+  },
+  "solutions": [
+    {
+      "title": "Grow a subarray one value at a time",
+      "code": "function solve(nums) {\n    let low = nums[0], high = nums[0];\n    const ranges = [];\n    for (const x of nums) {\n        low = Math.min(low, x);\n        high = Math.max(high, x);\n        ranges.push(high - low);\n    }\n    return ranges;\n}",
+      "pythonCode": "def solve(nums):\n    low = high = nums[0]\n    ranges = []\n    for x in nums:\n        low = min(low, x)\n        high = max(high, x)\n        ranges.append(high - low)\n    return ranges",
+      "englishPseudocode": {
+        "javascript": "FUNCTION find each prefix range\n    Set both extremes to the first number\n    For each number from left to right\n        Update the smallest and largest values\n        Record the largest minus the smallest\n    Return the recorded differences",
+        "python": "FUNCTION find each prefix range\n    Set both extremes to the first number\n    For each number from left to right\n        Update the smallest and largest values\n        Record the largest minus the smallest\n    Return the recorded differences"
+      },
+      "walkthrough": "For [3, 1, 2, 5], start with low = high = 3 and push 0. The 1 lowers low, so push 2. The 2 is inside [1, 3], so push 2 again. Finally 5 raises high. Push 4 and return [0, 2, 2, 4].",
+      "pythonWalkthrough": "On [3, 1, 2, 5], the pairs (low, high) are (3, 3), (1, 3), (1, 3) and (1, 5). Append their differences in order, giving [0, 2, 2, 4].",
+      "intuition": "Fix the left end. A new number can change the range only by setting a new low or high.",
+      "approach": "Scan once and append high − low after each update.",
+      "hints": [
+        "What is the range of a single number?",
+        "Which two values from the last prefix must you remember?"
+      ],
+      "explanation": "The previous extremes summarize every value already included. Comparing them with the next number gives both extremes of the longer prefix. This is the range calculation the daily question needs for every start.",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(1) extra space plus O(n) output",
+      "variables": {
+        "n": "number of input values"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          5
+        ]
+      ],
+      "want": [
+        0,
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          -3,
+          -3,
+          -5
+        ]
+      ],
+      "want": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "want": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "want": [
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "want": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

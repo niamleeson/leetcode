@@ -1,0 +1,98 @@
+{
+  "descriptionMarkdown": "Write solve(a, b). Both patterns contain lowercase letters and digits 1–9. No two digits touch. Each digit hides that many letters. Return whether both patterns can describe the same word.\n\n**Examples**\n\n```text\nsolve(\"2x\", \"3\")\nOutput = true\n```\n\n```text\nsolve(\"2x\", \"abz\")\nOutput = false\n```",
+  "designCheck": {
+    "question": "With a gap of −2, which pattern must provide the next letter?",
+    "answer": "The second pattern has two unused blanks. Read from the first pattern. A letter there fills one blank and raises the gap to −1."
+  },
+  "solutions": [
+    {
+      "title": "Compare two patterns with single digits",
+      "code": "function solve(a, b) {\n    const digit = c => c >= '1' && c <= '9';\n    let i = 0, j = 0, gap = 0;\n    while (i < a.length || j < b.length) {\n        if (gap <= 0 && digit(a[i])) gap += Number(a[i++]);\n        else if (gap >= 0 && digit(b[j])) gap -= Number(b[j++]);\n        else if (gap > 0 && j < b.length) {\n            j++;\n            gap--;\n        } else if (gap < 0 && i < a.length) {\n            i++;\n            gap++;\n        } else if (gap === 0 && a[i] === b[j]) {\n            i++;\n            j++;\n        } else return false;\n    }\n    return gap === 0;\n}",
+      "pythonCode": "def solve(a, b):\n    i = j = gap = 0\n    while i < len(a) or j < len(b):\n        if gap <= 0 and i < len(a) and a[i].isdigit():\n            gap += int(a[i])\n            i += 1\n        elif gap >= 0 and j < len(b) and b[j].isdigit():\n            gap -= int(b[j])\n            j += 1\n        elif gap > 0 and j < len(b):\n            j += 1\n            gap -= 1\n        elif gap < 0 and i < len(a):\n            i += 1\n            gap += 1\n        elif gap == 0 and i < len(a) and j < len(b) and a[i] == b[j]:\n            i += 1\n            j += 1\n        else:\n            return False\n    return gap == 0",
+      "englishPseudocode": {
+        "javascript": "FUNCTION compare two patterns\n    Start both positions and the gap at zero\n    While either pattern has unread characters\n        Read an eligible digit on the first side and add its value\n        Otherwise read an eligible digit on the second side and subtract its value\n        Otherwise use a letter on the shorter side to close one blank\n        If level, require matching letters and advance both positions\n        If no move works, return false\n    Return whether the gap is zero",
+        "python": "FUNCTION compare two patterns\n    Start both positions and the gap at zero\n    While either pattern has unread characters\n        Read an eligible digit on the first side and add its value\n        Otherwise read an eligible digit on the second side and subtract its value\n        Otherwise use a letter on the shorter side to close one blank\n        If level, require matching letters and advance both positions\n        If no move works, return false\n    Return whether the gap is zero"
+      },
+      "walkthrough": "For “2x” and “3”, read the 2 on the first side. gap = 2. Read the 3 on the second side. gap = −1. The x on the first side fills the last blank. Both inputs end at gap = 0. Return true.",
+      "pythonWalkthrough": "For “2x” and “3”, (i, j, gap) changes from (0, 0, 0) to (1, 0, 2), then (1, 1, −1). Read x to reach (2, 1, 0). Both patterns end together, so return True.",
+      "intuition": "Keep one difference, the number of positions read on the first side minus those read on the second. A positive gap means the first side has unused blanks.",
+      "approach": "Read from the side that is behind. A digit can cross zero and reverse which side is ahead. At zero, compare visible letters directly if there is no digit.",
+      "hints": [
+        "Add lengths on the first side and subtract them on the second.",
+        "When the gap is positive, which side must catch up?"
+      ],
+      "explanation": "We only read a literal against another matching literal or an available blank. Thus all unmatched positions are blanks. Their count and side are enough to continue. Since the digits never touch, every number has exactly one reading.",
+      "timeComplexity": "O(n + m)",
+      "spaceComplexity": "O(1) extra space",
+      "variables": {
+        "n": "length of a",
+        "m": "length of b"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "args": [
+        "2x",
+        "3"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "2x",
+        "abz"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "a2b",
+        "1x1b"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "a",
+        "1"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "2",
+        "1"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "a1",
+        "b1"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "abc",
+        "a1c"
+      ],
+      "want": true
+    },
+    {
+      "args": [
+        "3x",
+        "2"
+      ],
+      "want": false
+    },
+    {
+      "args": [
+        "2",
+        "abc"
+      ],
+      "want": false
+    }
+  ]
+}

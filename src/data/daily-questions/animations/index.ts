@@ -7,6 +7,8 @@ import { math } from './math';
 import { pairs } from './pairs';
 import { paths } from './paths';
 import { windows } from './windows';
+import { encodings } from './encodings';
+import { subarrayRanges } from './subarrayRanges';
 import type { Lesson } from './story';
 
 export const dailyAnimations: Partial<Record<number, Lesson>> = {
@@ -19,4 +21,6 @@ export const dailyAnimations: Partial<Record<number, Lesson>> = {
   ...pairs,
   ...paths,
   ...windows,
+  ...encodings,
+  ...subarrayRanges,
 };
