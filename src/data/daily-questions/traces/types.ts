@@ -1,10 +1,10 @@
 export interface TraceTable {
   title: string;
   columns: string[];
-  /** The first column (or this many leading columns) stays visible as a cue. */
-  given?: number;
-  /** Pre-fill given data such as an indexed copy of the input. */
-  givenRows?: number;
+  /** Number of leading columns that identify each row. Defaults to one. */
+  rowHeaders?: number;
+  /** Use a compact layout for values aligned by array index. */
+  indexed?: boolean;
   /** Relative column widths. */
   widths?: number[];
   rows: (string | number)[][];

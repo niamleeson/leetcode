@@ -10,20 +10,19 @@ it('has a trace sheet for exactly the registered daily problems', () => {
 
 for (const entry of dailyQuestions) {
   const { date, problemId: id, runKind } = entry;
-  it(`has a blank and worked trace matching #${id} on ${date}`, () => {
+  it(`has a fully worked trace matching #${id} on ${date}`, () => {
     const sheet = dailyTraces[id];
     if (!sheet) throw new Error('Add a trace sheet in src/data/daily-questions/traces for ' + id);
     expect(sheet.question).toMatch(/\?$/);
     expect(sheet.check).toMatch(/\?$/);
     for (const text of [sheet.input, sheet.guide, sheet.explanation]) expect(text.trim()).toBeTruthy();
     expect(sheet.tables.length).toBeGreaterThan(0);
-    for (const { title, columns, rows, widths, given = 1, givenRows = 0 } of sheet.tables) {
+    for (const { title, columns, rows, widths, rowHeaders = 1 } of sheet.tables) {
       expect(title.trim()).toBeTruthy();
       expect(columns.every(label => label.trim())).toBe(true);
-      expect(given).toBeGreaterThanOrEqual(1);
-      expect(given).toBeLessThan(columns.length);
-      expect(givenRows).toBeGreaterThanOrEqual(0);
-      expect(givenRows).toBeLessThan(rows.length);
+      expect(rowHeaders).toBeGreaterThanOrEqual(1);
+      expect(rowHeaders).toBeLessThan(columns.length);
+      expect(rows.length).toBeGreaterThan(0);
       if (widths) {
         expect(widths).toHaveLength(columns.length);
         expect(widths.every(w => w > 0 && Number.isFinite(w))).toBe(true);

@@ -10,7 +10,7 @@ export const scanTraces: Record<number, TraceSheet> = {
         title: 'Find the run length ending at each index. Go backward for the starting lengths.',
         columns: ['Index', '0', '1', '2', '3', '4', '5', '6'],
         widths: [2.6, 1, 1, 1, 1, 1, 1, 1],
-        givenRows: 1,
+        indexed: true,
         rows: [
           ['Input', 2, 5, 8, 30, 14, 17, 20],
           ['Jump into i', '-', '+3', '+3', '+22', '-16', '+3', '+3'],
@@ -54,7 +54,7 @@ export const scanTraces: Record<number, TraceSheet> = {
       {
         title: 'Cover one index at a time. Is its left neighbor at most its right neighbor?',
         columns: ['Runs', 'Hide index', 'Compare', 'What fits?', 'Joined length', 'Best'],
-        given: 2,
+        rowHeaders: 2,
         widths: [1.1, 1.4, 1.5, 2, 1.8, 1],
         rows: [
           ['A + B', 2, '2 ≤ 2', 'Change 9 to 2', '3 + 3 = 6', 6],
@@ -137,7 +137,7 @@ export const scanTraces: Record<number, TraceSheet> = {
     tables: [{
       title: 'Track the last bucket and the street after each spot.',
       columns: ['Index', 'Spot', 'Action', 'Last bucket', 'Count', 'Street after'],
-      given: 2, widths: [1, 0.9, 2.3, 1.6, 1, 1.8],
+      rowHeaders: 2, widths: [1, 0.9, 2.3, 1.6, 1, 1.8],
       rows: [
         [0, '.', 'Skip', '-', 0, '.H.H..H'],
         [1, 'H', 'Place on right', 2, 1, '.HBH..H'],
@@ -183,7 +183,7 @@ export const scanTraces: Record<number, TraceSheet> = {
     tables: [{
       title: 'Work out one bill per row. Keep counting after each discount.',
       columns: ['Bill', 'ID × quantity', 'Subtotal', 'Discount', 'Paid'],
-      given: 2, widths: [0.7, 3.7, 1.4, 1.4, 1.3],
+      rowHeaders: 2, widths: [0.7, 3.7, 1.4, 1.4, 1.3],
       rows: [
         [1, '1×1, 2×2', 500, 0, 500],
         [2, '3×10, 7×10', 4000, 0, 4000],

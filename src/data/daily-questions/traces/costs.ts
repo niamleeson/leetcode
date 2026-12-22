@@ -202,7 +202,7 @@ export const costTraces: Record<number, TraceSheet> = {
         title: 'Build IDs for blocks of length 2, then length 4.',
         columns: ['Length', 'Start', 'Values', 'Half IDs', 'Block ID'],
         widths: [1, 1, 2, 1.5, 1.3],
-        given: 2,
+        rowHeaders: 2,
         rows: [
           [2, 0, '[1, 2]', '(1, 2)', 0],
           [2, 1, '[2, 1]', '(2, 1)', 1],
@@ -216,7 +216,7 @@ export const costTraces: Record<number, TraceSheet> = {
         title: 'Pair the length-2 IDs at both ends. Count copies at the same window length.',
         columns: ['Length', 'Start', 'Window', 'End IDs', 'Final count'],
         widths: [1, 1, 2, 1.5, 1.3],
-        given: 2,
+        rowHeaders: 2,
         rows: [
           [3, 0, '[1, 2, 1]', '(0, 1)', 2],
           [3, 1, '[2, 1, 2]', '(1, 0)', 1],

@@ -159,7 +159,7 @@ export const graphTraces: Record<number, TraceSheet> = {
       {
         title: 'For upright pyramids, work upward and write heights in column order.',
         columns: ['Row', 'Grid cells', 'Heights below', 'New heights', 'Added', 'Total'],
-        given: 2,
+        rowHeaders: 2,
         widths: [0.65, 1.35, 1.5, 1.5, 0.85, 0.8],
         rows: [
           [2, '1 1 1 1 1', '0 0 0 0 0', '1 1 1 1 1', 0, 0],
@@ -170,7 +170,7 @@ export const graphTraces: Record<number, TraceSheet> = {
       {
         title: 'For inverted pyramids, reset heights and total, then work downward.',
         columns: ['Row', 'Grid cells', 'Heights above', 'New heights', 'Added', 'Total'],
-        given: 2,
+        rowHeaders: 2,
         widths: [0.65, 1.35, 1.5, 1.5, 0.85, 0.8],
         rows: [
           [0, '0 0 1 0 0', '0 0 0 0 0', '0 0 1 0 0', 0, 0],

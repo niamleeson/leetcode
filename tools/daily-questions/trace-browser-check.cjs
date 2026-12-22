@@ -16,6 +16,34 @@ async function check(browser, width) {
   if (width > 600) await page.addInitScript(() => localStorage.setItem('theme', 'light'));
   const button = name => page.getByRole('button', { name, exact: true });
   const table = page.getByRole('region', { name: 'Trace table', exact: true });
+  const checkWorkedTrace = async () => {
+    const issues = await table.evaluate(el => {
+      const failures = [];
+      const visibleText = node => node && node.getClientRects().length > 0 &&
+        getComputedStyle(node).visibility === 'visible' && node.innerText.trim();
+      if (el.querySelector('input, textarea, select, button, [role="button"], [contenteditable], summary')) {
+        failures.push('editable cell or toggle');
+      }
+      const grids = el.querySelectorAll('table');
+      if (!grids.length) failures.push('missing table');
+      for (const grid of grids) {
+        const rows = grid.querySelectorAll('tbody tr');
+        if (!rows.length || [...rows].some(row =>
+          !row.querySelector('td') || ![...row.cells].every(visibleText))) {
+          failures.push('missing or blank worked values in ' + grid.getAttribute('aria-label'));
+        }
+      }
+      const paragraphs = el.querySelectorAll('p');
+      if (paragraphs.length < 2 || !visibleText(paragraphs[paragraphs.length - 1])) {
+        failures.push('missing explanation');
+      }
+      if (![...el.querySelectorAll('code')].some(node => /^Return\s+\S/.test(visibleText(node)))) {
+        failures.push('missing return value');
+      }
+      return failures;
+    });
+    assert.deepEqual(issues, [], width + 'px ' + page.url());
+  };
   const noOverflow = async () => assert.ok(
     await table.evaluate(el => el.getBoundingClientRect().right <= innerWidth + 1 &&
       el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1),
@@ -29,25 +57,17 @@ async function check(browser, width) {
     await page.locator('.run-player').waitFor();
     assert.ok(await table.evaluate(el =>
       document.querySelector('.run-player').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
+    await checkWorkedTrace();
     await button('Trace table').click();
     assert.equal(page.url(), url);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'daily-trace');
-    const cell = table.getByRole('textbox').first();
-    assert.equal(await cell.inputValue(), '');
-    await cell.fill('My guess');
     await noOverflow();
-    await button('Show worked trace').click();
-    assert.equal(await table.getByRole('textbox').count(), 0);
-    assert.ok(await table.locator('tbody td').evaluateAll(cells => cells.every(c => c.textContent.trim())));
-    assert.ok((await table.locator('code').last().textContent()).startsWith('Return '));
-    await noOverflow();
-    await button('Back to my table').click();
-    assert.equal(await cell.inputValue(), 'My guess');
   }
   await page.goto(base + '#/problem/3872?daily=2026-12-17&view=trace');
   await page.locator('#daily-trace:focus').waitFor();
   await page.locator('.run-player').waitFor();
   assert.ok(await table.evaluate(el => el.getBoundingClientRect().top < 80));
+  await checkWorkedTrace();
   assert.deepEqual(errors, []);
   await page.close();
   console.log(width + 'px verified ' + entries.length + ' inline trace tables');

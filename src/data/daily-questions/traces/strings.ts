@@ -6,13 +6,12 @@ export const stringTraces: Record<number, TraceSheet> = {
     input: 's = "sunday"    words = ["sun", "day", "light"]',
     guide: 'Start pos at 0. Check that the whole word fits, then advance pos with each match. Stop on a mismatch or when a whole word finishes s.',
     tables: [{
-      title: 'Before each word, check how many letters fit. Cross out unused words.',
+      title: 'Does the whole word fit in the remaining space?',
       columns: ['Word', 'pos before', 'Spaces left', 'Word length', 'Does it fit?'],
       widths: [16, 19, 20, 20, 25],
       rows: [
         ['sun', 0, 6, 3, 'Yes'],
         ['day', 3, 3, 3, 'Yes'],
-        ['light', '-', '-', '-', 'Already stopped'],
       ],
     }, {
       title: 'For each word that fits, compare one letter at a time.',
@@ -38,7 +37,7 @@ export const stringTraces: Record<number, TraceSheet> = {
     tables: [{
       title: 'Build the output from left to right.',
       columns: ['Index', 'Read', 'Start letter', 'Steps', 'Write', 'Output so far'],
-      given: 2,
+      rowHeaders: 2,
       widths: [12, 12, 19, 13, 14, 30],
       rows: [
         [0, 'b', '-', '-', 'b', 'b'],
@@ -57,7 +56,7 @@ export const stringTraces: Record<number, TraceSheet> = {
   3983: {
     question: 'Can we find s in order in t with at most one change to s?',
     input: 's = "abc"    t = "xayc"',
-    guide: 'Count how much of s matches from the start with no edits (exact) or at most one (withOne). A tie frees the edit for the next letter. Write one possible match under Kept.',
+    guide: 'Count how much of s matches from the start with no edits (exact) or at most one (withOne). A tie frees the edit for the next letter. Kept shows one possible match.',
     tables: [{
       title: 'Check the edit before each letter. Record the counts afterward.',
       columns: ['Letter', 'Edit free before?', 'exact', 'withOne', 'Kept', 'Why?'],
@@ -81,7 +80,7 @@ export const stringTraces: Record<number, TraceSheet> = {
     tables: [{
       title: 'Does each position match at this start?',
       columns: ['Start', 'Offset', 'Text index', 'Pattern', 'Text', 'Decision'],
-      given: 2,
+      rowHeaders: 2,
       widths: [11, 12, 17, 14, 11, 35],
       rows: [
         [0, 0, 0, 'a', 'a', 'Keep a'],
@@ -123,7 +122,7 @@ export const stringTraces: Record<number, TraceSheet> = {
   3884: {
     question: 'Which index first matches its mirror?',
     input: 's = "abcacbd"',
-    guide: 'Start left at 0 and right at the last index. If the letters differ, move both pointers inward by one. Stop at the first match and cross out unused rows.',
+    guide: 'Start left at 0 and right at the last index. If the letters differ, move both pointers inward by one. Stop at the first match.',
     tables: [{
       title: 'Compare the letters before moving either pointer.',
       columns: ['Step', 'left', 'right', 's[left]', 's[right]', 'Decision'],
@@ -131,8 +130,6 @@ export const stringTraces: Record<number, TraceSheet> = {
       rows: [
         [1, 0, 6, 'a', 'd', 'Differ. Move inward.'],
         [2, 1, 5, 'b', 'b', 'Match. Return left.'],
-        [3, '-', '-', '-', '-', 'Already stopped'],
-        [4, '-', '-', '-', '-', 'Already stopped'],
       ],
     }],
     check: 'Why can we stop before reaching the center?',
@@ -146,13 +143,12 @@ export const stringTraces: Record<number, TraceSheet> = {
     tables: [{
       title: 'What does seenB tell us before we read the next letter?',
       columns: ['Index', 'Read', 'seenB before', 'seenB after', 'Decision'],
-      given: 2,
+      rowHeaders: 2,
       widths: [11, 11, 20, 20, 38],
       rows: [
         [0, 'a', 'false', 'false', 'No earlier b. Continue.'],
         [1, 'b', 'false', 'true', 'Remember the first b'],
         [2, 'a', 'true', 'true', '“a” follows “b”. Stop.'],
-        [3, 'b', '-', '-', 'Already stopped'],
       ],
     }],
     check: 'Which two positions settle the question?',
@@ -172,9 +168,9 @@ export const stringTraces: Record<number, TraceSheet> = {
         ['2, 3', '01', 'No', 1, '00', 2],
       ],
     }, {
-      title: 'Check your fix. Do the identical bits form even blocks?',
+      title: 'Do the identical bits form even blocks after the flips?',
       columns: ['Index', 'Before', 'Flip?', 'After', 'Result so far'],
-      given: 2,
+      rowHeaders: 2,
       widths: [14, 16, 16, 16, 38],
       rows: [
         [0, '1', 'No', '1', '1'],

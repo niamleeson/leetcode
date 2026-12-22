@@ -1,6 +1,6 @@
 # Adding a daily question
 
-Every daily question requires a saved solution, a practice chapter, an interactive **Animated walkthrough** and an inline **Trace table** on the question page. Include all four in the same change. Both `npm run daily:check` and `npm run build` enforce this requirement.
+Every daily question requires a saved solution, a practice chapter, an interactive **Animated walkthrough** and a fully worked inline **Trace table** on the question page. Include all four in the same change. Both `npm run daily:check` and `npm run build` enforce this requirement.
 
 Save the dated problem and its selected implementations in `imports/`, add the matching question in `src/data/daily-questions/entries/YYYY-MM-DD.json`, and register it in the daily index.
 
@@ -30,6 +30,8 @@ Run `npm run daily:animations` for a focused check of coverage, replay, code ref
 
 Register the problem in `src/data/daily-questions/traces/`. Use the first example from its animated walkthrough. Write a short question, the inputs, and a guide to what each row records. Ask a final question about the key decision, explain it using the example values, and include the actual return value in `answer`.
 
-Choose the state columns for this algorithm. Include one decision per row or group repeated operations when needed. Mark which values describe the state before and after the decision. The first column stays visible as a prompt. Use `given` for more leading columns and `givenRows` for a prefilled input row. Keep the remaining cells, explanation and answer out of the blank copy. Optional `widths` are relative to each other.
+Choose the state columns for this algorithm. Include one decision per row or group repeated operations when needed. Mark which values describe the state before and after the decision. Use `rowHeaders` to specify how many leading columns label each row (default 1). Set `indexed` to true for a compact layout with one column per index. Optional `widths` are relative to each other.
 
-Check the worked rows against the solution. The daily checks compare every final answer with the walkthrough. Run `node tools/daily-questions/trace-browser-check.cjs http://127.0.0.1:5193/leetcode/` with Playwright and Chrome to verify the inline tables, editable cells and worked examples on desktop and mobile.
+Always show every worked row, the explanation and the return value as soon as the question page opens. Keep the table read-only and omit blank cells and reveal controls.
+
+Check the worked rows against the solution. The daily checks compare every final answer with the walkthrough. Run `node tools/daily-questions/trace-browser-check.cjs http://127.0.0.1:5193/leetcode/` with Playwright and Chrome to verify that the complete worked traces appear immediately on desktop and mobile.

@@ -1,7 +1,6 @@
 .daily-trace {
   --line: #364761;
   --accent: #6de1d2;
-  --action: #99c2ff;
   --head: #19283e;
   --cell: #101929;
   --muted: #bccbdd;
@@ -13,35 +12,16 @@
 .light .daily-trace {
   --line: #c2cfdb;
   --accent: #096b61;
-  --action: #205ab0;
   --head: #f1f5f9;
   --cell: white;
   --muted: #465969;
   color: #162339;
 }
-.daily-trace header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
 .daily-trace h2 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
 .daily-trace h3 { font-weight: 600; margin: 14px 0 6px; }
-.daily-trace header + h3 { font-size: 16px; margin-top: 6px; }
+.daily-trace h2 + h3 { font-size: 16px; margin-top: 6px; }
 .daily-trace p { color: var(--muted); }
 .daily-trace code { display: block; margin: 6px 0; color: var(--accent); white-space: pre-wrap; }
-.daily-trace button {
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 12px;
-  min-height: 42px;
-  color: var(--action);
-  background: var(--cell);
-}
-.daily-trace button:hover { border-color: var(--action); }
 .daily-trace-grid {
   border-radius: 9px;
   overflow-x: auto;
@@ -69,22 +49,8 @@
 .daily-trace th { background: var(--head); font-weight: 600; }
 .daily-trace tr > th:first-child { position: sticky; left: 0; }
 .daily-trace tbody th { color: var(--accent); }
-.daily-trace td:has(input:not([hidden])) { padding: 0; }
-.daily-trace td input {
-  background: transparent;
-  color: inherit;
-  text-align: center;
-  padding: 0 3px;
-  width: 100%;
-  min-width: 0;
-  height: 40px;
-}
-.daily-trace td input:hover { background: var(--head); }
-.daily-trace td input:focus { outline: 2px solid var(--action); outline-offset: -2px; }
 @media (max-width: 600px) {
   .daily-trace h2 { font-size: 18px; }
-  .daily-trace button { padding-inline: 8px; }
-  .daily-trace td input { font-size: 16px; }
   .daily-trace table.daily-trace-indexed { min-width: 300px; }
   .daily-trace-indexed :is(th,td) { padding-inline: 2px; font-size: 13px; }
 }
