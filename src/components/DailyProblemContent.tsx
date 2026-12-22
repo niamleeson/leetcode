@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { dailyQuestions, formatDailyDate, loadDailyQuestion, traceSheetUrl } from '../data/daily-questions';
+import { dailyQuestions, formatDailyDate, loadDailyQuestion } from '../data/daily-questions';
 import { findPreparation, preparationUrl } from '../data/daily-questions/preparation';
 import type { DailyQuestionDocument } from '../data/daily-questions/types';
 import CatalogProblemContent from './CatalogProblemContent';
+import DailyTraceTable from './DailyTraceTable';
 import StudySolution from './StudySolution';
 import SolutionComparison from './SolutionComparison';
 
@@ -14,7 +15,6 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
   const [document, setDocument] = useState<DailyQuestionDocument>();
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
-  useEffect(() => { window.scrollTo({ top: 0, left: 0 }); }, [date]);
   useEffect(() => {
     let active = true;
     setError(undefined);
@@ -33,6 +33,19 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
   const [params] = useSearchParams();
   // A direct walkthrough link should stay anchored while the description and its images load.
   const animationFirst = params.get('view') === 'animation';
+  const traceFirst = params.get('view') === 'trace';
+  const trace = useRef<HTMLDivElement>(null);
+  const showTrace = () => {
+    trace.current?.focus({ preventScroll: true });
+    trace.current?.scrollIntoView({ block: 'start' });
+  };
+  useEffect(() => {
+    if (traceFirst) showTrace();
+    else window.scrollTo({ top: 0, left: 0 });
+  }, [date, traceFirst]);
+  const table = <div ref={trace} id="daily-trace" tabIndex={-1} className="scroll-mt-4 outline-none">
+    <DailyTraceTable id={id}/>
+  </div>;
   const description = <CatalogProblemContent id={id} descriptionOnly />;
   const previous = dailyQuestions[index - 1];
   const next = dailyQuestions[index + 1];
@@ -54,14 +67,15 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
         <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M5 3v14l12-7z"/></svg>
         Animated walkthrough
       </button>
-      <Link to={traceSheetUrl(dailyQuestions[index])} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-blue-800 px-4 py-2 text-sm font-medium text-blue-300 hover:bg-blue-950 focus-visible:outline-blue-400 light:border-blue-300 light:text-blue-700 light:hover:bg-blue-50">
+      <button type="button" aria-controls="daily-trace" onClick={showTrace} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-blue-800 px-4 py-2 text-sm font-medium text-blue-300 hover:bg-blue-950 focus-visible:outline-blue-400 light:border-blue-300 light:text-blue-700 light:hover:bg-blue-50">
         <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.5">
           <rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M2 12.5h16M7 8v9"/>
         </svg>
-        Trace sheet
-      </Link>
+        Trace table
+      </button>
     </div>
 
+    {traceFirst && table}
     {!animationFirst && description}
 
     <div ref={player} id="daily-animation" tabIndex={-1} className="scroll-mt-4 outline-none">
@@ -70,6 +84,7 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
       </Suspense>}
     </div>
 
+    {!traceFirst && table}
     {animationFirst && description}
 
     {!document ? <div role={error ? 'alert' : 'status'} className="space-y-2 text-sm text-gray-400 light:text-gray-600">

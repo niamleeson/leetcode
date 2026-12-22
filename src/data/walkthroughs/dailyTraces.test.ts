@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { dailyQuestions, traceSheetUrl } from '../daily-questions';
+import { dailyQuestions } from '../daily-questions';
 import { dailyAnimations } from '../daily-questions/animations';
 import { dailyTraces } from '../daily-questions/traces';
 import { buildRunFrames, runExamples } from './dailyRuns';
@@ -10,10 +10,9 @@ it('has a trace sheet for exactly the registered daily problems', () => {
 
 for (const entry of dailyQuestions) {
   const { date, problemId: id, runKind } = entry;
-  it(`has a printable blank and worked trace matching #${id} on ${date}`, () => {
+  it(`has a blank and worked trace matching #${id} on ${date}`, () => {
     const sheet = dailyTraces[id];
     if (!sheet) throw new Error('Add a trace sheet in src/data/daily-questions/traces for ' + id);
-    expect(traceSheetUrl(entry)).toEqual(`/problem/${id}?daily=${date}&view=trace`);
     expect(sheet.question).toMatch(/\?$/);
     expect(sheet.check).toMatch(/\?$/);
     for (const text of [sheet.input, sheet.guide, sheet.explanation]) expect(text.trim()).toBeTruthy();

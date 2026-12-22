@@ -5,7 +5,7 @@ export interface TraceTable {
   given?: number;
   /** Pre-fill given data such as an indexed copy of the input. */
   givenRows?: number;
-  /** Relative column widths on paper. */
+  /** Relative column widths. */
   widths?: number[];
   rows: (string | number)[][];
 }

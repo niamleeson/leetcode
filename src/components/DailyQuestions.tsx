@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { dailyQuestions, formatDailyDate, traceSheetUrl } from '../data/daily-questions';
+import { dailyQuestions, formatDailyDate } from '../data/daily-questions';
 import { findPreparation } from '../data/daily-questions/preparation';
 import { knapsackProblems } from '../data/knapsack';
 import { uniqueProblems } from '../data/problems';
@@ -35,14 +35,9 @@ export default function DailyQuestions() {
   </Suspense>;
   return (
     <div className="space-y-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-white light:text-gray-900">Daily Questions</h1>
-          <p className="mt-1 text-sm text-gray-400 light:text-gray-600">{dailyQuestions.length} questions · Newest first</p>
-        </div>
-        {dailyQuestions.length > 0 && <Link to={traceSheetUrl(dailyQuestions[0])} className="inline-flex min-h-11 items-center rounded-md border border-blue-800 px-4 py-2 text-sm font-medium text-blue-300 hover:bg-blue-950 light:border-blue-300 light:text-blue-700 light:hover:bg-blue-50">
-          Trace sheets
-        </Link>}
+      <header>
+        <h1 className="text-2xl font-bold text-white light:text-gray-900">Daily Questions</h1>
+        <p className="mt-1 text-sm text-gray-400 light:text-gray-600">{dailyQuestions.length} questions · Newest first</p>
       </header>
 
       <ol aria-label="Daily questions" className="space-y-2">
