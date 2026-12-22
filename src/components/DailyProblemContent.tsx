@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { dailyQuestions, formatDailyDate, loadDailyQuestion } from '../data/daily-questions';
+import { dailyQuestions, formatDailyDate, loadDailyQuestion, traceSheetUrl } from '../data/daily-questions';
 import { findPreparation, preparationUrl } from '../data/daily-questions/preparation';
 import type { DailyQuestionDocument } from '../data/daily-questions/types';
 import CatalogProblemContent from './CatalogProblemContent';
@@ -54,6 +54,12 @@ export default function DailyProblemContent({ id, date, compareSolutions = false
         <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M5 3v14l12-7z"/></svg>
         Animated walkthrough
       </button>
+      <Link to={traceSheetUrl(dailyQuestions[index])} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-blue-800 px-4 py-2 text-sm font-medium text-blue-300 hover:bg-blue-950 focus-visible:outline-blue-400 light:border-blue-300 light:text-blue-700 light:hover:bg-blue-50">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M2 12.5h16M7 8v9"/>
+        </svg>
+        Trace sheet
+      </Link>
     </div>
 
     {!animationFirst && description}

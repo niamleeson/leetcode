@@ -44,6 +44,10 @@ export function formatDailyDate(date: string): string {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 }
 
+export function traceSheetUrl({ problemId, date }: { problemId: number; date: string }) {
+  return `/problem/${problemId}?daily=${date}&view=trace`;
+}
+
 export function findDailyQuestion(problemId: number, date: string | null) {
   return dailyQuestions.find(question => question.problemId === problemId && question.date === date);
 }

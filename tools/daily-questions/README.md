@@ -1,6 +1,6 @@
 # Adding a daily question
 
-Every daily question requires a saved solution, a practice chapter, and an interactive **Animated walkthrough** on the question page. Include all three in the same change. Both `npm run daily:check` and `npm run build` enforce this requirement.
+Every daily question requires a saved solution, a practice chapter, an interactive **Animated walkthrough** and a printable **Trace sheet** on the question page. Include all four in the same change. Both `npm run daily:check` and `npm run build` enforce this requirement.
 
 Save the dated problem and its selected implementations in `imports/`, add the matching question in `src/data/daily-questions/entries/YYYY-MM-DD.json`, and register it in the daily index.
 
@@ -25,3 +25,11 @@ Run `npm run daily:check`, `npm run daily:test`, and `node tools/algo-practice/c
 6. Open the walkthrough on a short phone screen and desktop. Try Listen, Play, Key idea, rewind, and replay. Check that the question and answer stay on the right frame, including when stepping manually or switching examples. Check the layout, labels, code, and meaning of the picture at each step. Fix problems in the same change and run the checks across every date.
 
 Run `npm run daily:animations` for a focused check of coverage, replay, code references, and example results in both languages. With Playwright available, run `node tools/daily-questions/animation-browser-check.cjs http://127.0.0.1:5193/leetcode/` against the running app to check playback, key steps, diagram labels, and code highlighting on mobile and desktop.
+
+## Required paper trace sheet
+
+Register the problem in `src/data/daily-questions/traces/`. Use the first example from its animated walkthrough. Write a short question, the inputs, and a guide to what each row records. Ask a final question about the key decision, explain it using the example values, and include the actual return value in `answer`.
+
+Choose the state columns for this algorithm. Include one decision per row or group repeated operations when needed. Mark which values describe the state before and after the decision. The first column stays on paper as a prompt. Use `given` for more leading columns and `givenRows` for a prefilled input row. Keep the remaining cells, explanation and answer out of the blank copy. Optional `widths` are relative to each other.
+
+Check the worked rows against the solution. The daily checks compare every final answer with the walkthrough. Run `node tools/daily-questions/trace-browser-check.cjs http://127.0.0.1:5193/leetcode/` with Playwright, Chrome and Poppler to verify the links, blank and worked modes, and one page per question in both Letter and A4 printouts.

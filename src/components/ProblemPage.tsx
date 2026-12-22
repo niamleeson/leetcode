@@ -22,6 +22,7 @@ import { trackUrl, loadTrack, locateStep, findPracticeTrack, type Track } from '
 const CatalogProblemContent = lazy(() => import('./CatalogProblemContent'));
 const PracticeLessonContents = lazy(() => import('./PracticeLessonContents'));
 const MostSolvedProblemNav = lazy(() => import('./MostSolvedProblemNav'));
+const DailyTraceSheet = lazy(() => import('./DailyTraceSheet'));
 const DailyProblemContent = lazy(() => import('./DailyProblemContent'));
 
 interface ProblemPageProps {
@@ -67,6 +68,10 @@ export default function ProblemPage({ getProgress, onReset }: ProblemPageProps) 
   if (mostSolved && published) return <Navigate replace to={published.problem}/>;
   if (waitingForChapter) return trackFailed ? <p role="alert">The chapter could not load. <button className="text-blue-400 hover:underline" onClick={() => retryTrack(n => n + 1)}>Retry</button></p> : <p role="status">Loading chapter…</p>;
   if (!problem) return <Navigate to="/problems" replace />;
+
+  if (dailyQuestion && searchParams.get('view') === 'trace') {
+    return <DailyTraceSheet key={dailyQuestion.date} entry={dailyQuestion} />;
+  }
 
   const progress = getProgress(problem.id);
   const codeLanguage = language === 'javascript' && solution?.jsCode ? 'javascript' : 'python';
