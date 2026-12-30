@@ -27,6 +27,28 @@ async function check(browser, width) {
   assert.equal(await links.count(), 40);
   assert.equal(await book.locator('.arch svg.map').count(), 75);
   assert.equal(await book.locator('#additional [data-topic="uber-continued"]').count(), 2);
+  // Check actual body, comparison, diagram and API text in the embedded reader.
+  const typography = await book.locator('body').evaluate(body => {
+    const family = node => getComputedStyle(node).fontFamily;
+    const prose = family(body);
+    const code = family(body.querySelector('pre.code'));
+    const mismatches = [];
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const el = node.parentElement;
+      if (!node.data.trim() || el.closest('script,style')) continue;
+      const isCode = el.closest('code, pre.code, pre.api') && !el.closest('.annotation');
+      if (family(el) !== (isCode ? code : prose)) mismatches.push(node.data.slice(0, 40));
+    }
+    const examples = ['CAP theorem', 'Fail closed', '10M auctions per week', '5,500 tokens left'];
+    const inCode = [...body.querySelectorAll('pre,code')].some(el => examples.some(text => el.textContent.includes(text)));
+    return { prose, code, mismatches, inCode };
+  });
+  assert.match(typography.prose, /sans-serif$/);
+  assert.match(typography.code, /monospace$/);
+  assert.equal(typography.inCode, false);
+  assert.deepEqual(typography.mismatches, []);
   await save(page, 'contents-' + width);
   const fits = () => [document.documentElement.scrollWidth <= innerWidth, document.body.scrollWidth <= innerWidth];
   assert.deepEqual(await page.evaluate(fits), [true, true]);
@@ -77,7 +99,7 @@ async function check(browser, width) {
   await page.waitForURL(base + '#/system-design?view=practice');
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(width, '40 notebook links, back/forward navigation, 75 diagrams and PDF passed');
+  console.log(width, 'consistent typography, 40 notebook links, back/forward navigation, 75 diagrams and PDF passed');
 }
 (async () => {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });

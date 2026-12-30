@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>System design</title>
-<style>:root{--paper:#fff;--ink:#20211f;--muted:#62645f;--line:#dededa;--serif:'Iowan Old Style',Georgia,'Times New Roman',serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:Menlo,Consolas,monospace;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:17px;-webkit-text-size-adjust:100%}
+<style>:root{--paper:#fff;--ink:#20211f;--muted:#62645f;--line:#dededa;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:Menlo,Consolas,monospace;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:17px;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p,pre,figure,ul,li{margin:0;padding:0}
 body{padding:0 34px 80px;line-height:1.55}
@@ -11,8 +11,8 @@ button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
 header,main{max-width:904px;margin:auto}
 header{padding-top:60px}
 .mast{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
-h1,h2{font:normal 2.35em/1.13 var(--serif);letter-spacing:-.032em;text-wrap:balance}
-h1{font-size:3.4em;letter-spacing:-.045em}
+h1,h2{font:550 2.05em/1.16 var(--sans);letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:2.9em;letter-spacing:-.04em}
 nav{display:grid;grid-template-columns:2fr 1fr;gap:44px;margin:42px 0 58px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 nav h2,.divide{font:500 13px/1.28 var(--sans);color:var(--muted);padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.01em}
@@ -40,15 +40,16 @@ h2+h3,h2+h4,.sheet>:first-child{margin-top:0}
 .indent1{margin-left:1.35em}.indent2{margin-left:2.7em}
 .names{display:flex;flex-wrap:wrap;gap:.35em 1.4em}
 .rule{width:5rem;color:transparent;line-height:0;font-size:0;border-top:1px solid var(--line);margin:1.1rem 0}
-pre{font:normal .85em/1.48 var(--mono);font-variant-ligatures:none;overflow-x:auto;white-space:pre;margin:.85em 0;max-width:100%;tab-size:3}
+pre{font:inherit;font-variant-ligatures:none;overflow-x:auto;white-space:pre;margin:.85em 0;max-width:100%;tab-size:3}
+pre.api,pre.code,code{font:normal .85em/1.48 var(--mono)}
 .curve{width:10em;margin:.95em 0 0 1em;font-size:.8em}
 .curve svg{display:block}
-.curve figcaption{font-family:var(--mono);word-spacing:1.3em;text-align:center}
+.curve figcaption{word-spacing:1.3em;text-align:center}
 .divide{max-width:780px;margin:5em auto 0;padding-bottom:1em}
 #additional .sheet:first-of-type h2{border:0}
 .api{white-space:pre-wrap;overflow-wrap:anywhere}
 @media screen and (min-width:950px){
- .diagram{font-size:clamp(13px,var(--fit,15px),.85em)}
+ pre.code{font-size:clamp(13px,var(--fit,15px),.85em)}
 }
 @media screen and (max-width:949px){
  nav{grid-template-columns:1fr;gap:30px}
@@ -67,7 +68,7 @@ pre{font:normal .85em/1.48 var(--mono);font-variant-ligatures:none;overflow-x:au
  .sheet h2{font-size:2em}
  .sheet+.start{margin-top:3em}
  .indent1{margin-left:1em}.indent2{margin-left:1.8em}
- pre{font-size:.83em}
+ pre.code,pre.api,code{font-size:.83em}
 }
 @media screen and (max-width:470px){
  .cols{display:contents}
@@ -83,7 +84,7 @@ pre{font:normal .85em/1.48 var(--mono);font-variant-ligatures:none;overflow-x:au
  body,main{padding:0}
  header,main,.sheet{max-width:none;margin:0}
  header{padding-top:14px}
- h1{font-size:3.26em}
+ h1{font-size:2.8em}
  nav{display:block;margin:44px 0 0}
  nav h2{font-size:15px;letter-spacing:0;margin-bottom:11px}
  .new{margin-top:37px}
@@ -94,7 +95,7 @@ pre{font:normal .85em/1.48 var(--mono);font-variant-ligatures:none;overflow-x:au
  button,.up,.divide{display:none}
  .sheet{break-before:page;font-size:var(--fs,16px);line-height:var(--lh,1.37);padding-top:1px;display:flow-root;font-variant-ligatures:none}
  .sheet+.start,.sheet:not(.start){margin:0}
- .sheet h2{margin:0 0 .6em;padding:0;border:0;font-size:2.24em}
+ .sheet h2{margin:0 0 .6em;padding:0;border:0;font-size:2em}
  .line{margin-block:.065em}
  .line.space,.names.space{margin-top:.44em}
  h3{margin:.91em 0 .26em;line-height:1.24}
@@ -103,7 +104,7 @@ pre{font:normal .85em/1.48 var(--mono);font-variant-ligatures:none;overflow-x:au
  .sheet>:first-child{margin-top:0}
  .sheet>:last-child{margin-bottom:0}
  .rule{margin:.5rem 0}
- pre{font-size:min(.87em,var(--fit,19px));margin:.55em 0;overflow:visible;line-height:1.29}
+ pre.code,pre.api{font-size:min(.87em,var(--fit,19px));margin:.55em 0;overflow:visible;line-height:1.29}
 }
 .byline{display:none}
 @media print{.byline{display:block;font:500 12px/1.4 var(--sans);color:var(--muted);margin-bottom:1.1em}}
@@ -120,9 +121,88 @@ pre{font:normal .85em/1.48 var(--mono);font-variant-ligatures:none;overflow-x:au
  .added .api{word-break:normal}
  .added.continuation{margin-top:1.2em}
 }
+/* Original notebook comparisons retain their column structure at normal text size. */
+.annotation{font:normal 1.12em/1.3 var(--sans)}
+.note-lines,.note-table,.ratio{margin:.7em 0;font-variant-numeric:tabular-nums;break-inside:avoid}
+.note-lines>div+div{margin-top:.12em}
+.note-table .note-row{display:grid;grid-template-columns:var(--tracks,repeat(var(--cols),minmax(0,1fr)));column-gap:1.2em}
+.note-row>.col1{grid-column:1}
+.note-row>.col2{grid-column:2}
+.note-row>.col3{grid-column:3}
+.note-row>.col4{grid-column:4}
+.note-table span,.query span,.ratio span{min-width:0}
+.note-table .note-row+.note-row{margin-top:.15em}
+.headed .note-row:first-child,.cap .note-row:first-child,.methods .note-row .col1{font-weight:550}
+.headed .note-row:first-child{border-bottom:1px solid var(--line);padding-bottom:.3em;margin-bottom:.35em}
+.comparison{--tracks: .95fr 1.3fr}
+.compact{max-width:27em}
+.methods{--tracks:1fr 1.1fr 1.38fr;line-height:1.38}
+.methods .note-row:has(.col1):not(:first-child){border-top:1px solid var(--line);margin-top:.4em;padding-top:.4em}
+.versus{--tracks:1fr 1.7em 1fr}
+.versus .note-row:first-child span:nth-child(2){text-align:center;color:var(--muted);font-weight:400}
+.fraction,.ratio{line-height:1.25}
+.fraction{max-width:29em;text-align:center}
+.fraction .note-row+.note-row{margin-top:0}
+.fraction .note-row:nth-child(2) span:first-child,.ratio .bar{font-size:0;border-top:1px solid currentColor;align-self:center}
+.ratio .bar{margin:3px 0}
+.ratio{display:grid;grid-template-columns:max-content 10.5em 1fr;column-gap:.6em;align-items:center}
+.ratio .numerator,.ratio .bar,.ratio .denominator{grid-column:2;text-align:center}
+.ratio .lhs{grid-column:1;grid-row:1 / 4}
+.ratio .rhs{grid-column:3;grid-row:1 / 4}
+.query{display:grid;grid-template-columns:62% 1fr;column-gap:1em}
+.query .aside{color:var(--muted)}
+.query .wide{grid-column:1/-1}
+.bloom{--tracks:9.5em 3em 1fr}
+.bloom .note-row:nth-child(2) span:first-child{text-align:right;padding-right:.65em}
+.bloom .note-row:nth-child(2) span:last-child{text-align:center}
+.entities{--tracks:4em 1fr}
+.revision{--tracks:6em 1fr}
+.revision .col2{display:grid;grid-template-columns:repeat(4,1.4em);text-align:center}
+.metric{--tracks:auto max-content max-content}
+.payment{--tracks:1fr 1.3fr .72fr 1.2fr}
+@media screen and (max-width:630px){
+ .note-table .note-row{column-gap:.65em}
+ .cap,.comparison{--tracks:1fr 1fr}
+ .versus{--tracks:1fr 1.2em 1fr}
+ .methods .note-row{grid-template-columns:1fr 1fr}
+ .methods .note-row>.col1{grid-column:1 / -1}
+ .methods .note-row>.col2{grid-column:1}
+ .methods .note-row>.col3{grid-column:2}
+ .fraction .note-row,.ratio{grid-template-columns:1fr 1fr}
+ .fraction .note-row{column-gap:.45em}
+ .ratio .rhs{grid-column:1/-1;grid-row:4;padding-top:.55em}
+ .ratio .lhs{text-align:right}
+ .query{display:flex;flex-direction:column}
+ .query .aside{order:2}
+ .bloom .note-row:first-child span:last-child{grid-column:1/-1;grid-row:3}
+ .bloom{display:grid;grid-template-columns:1.8fr 1fr;gap:.15em 1.2em}
+ .bloom .note-row{display:contents}
+ .metric .note-row{grid-template-columns:1fr 1fr}
+ .metric .note-row span:first-child{grid-column:1/-1}
+ .metric .note-row span+span{grid-column:auto}
+ /* Turn the payment header and two records into aligned vertical columns on small screens. */
+ .payment{display:grid;grid-template-columns:1.3fr 1fr 1fr;column-gap:.5em;row-gap:.25em}
+ .payment .note-row{display:contents}
+ .payment .note-row:first-child span{grid-column:1}
+ .payment .note-row:nth-child(2) span{grid-column:2}
+ .payment .note-row:nth-child(3) span{grid-column:3}
+ .payment .col1{grid-row:1}
+ .payment .col2{grid-row:2}
+ .payment .col3{grid-row:3}
+ .payment .col4{grid-row:4}
+}
+@media screen and (max-width:365px){
+ .payment{column-gap:.2em;grid-template-columns:max-content minmax(0,1fr) max-content}
+}
+@media print{
+ .note-lines,.note-table,.ratio{margin:.5em 0}
+ .note-table .note-row{column-gap:.9em}
+ .methods .note-row:has(.col1):not(:first-child){margin-top:.28em;padding-top:.28em}
+ .note-lines>div+div{margin-top:.045em}
+}
 .arch{position:relative;margin:1em auto 1.32em;break-inside:avoid;max-width:100%;font-variant-ligatures:none}
 .arch[role=button]{cursor:zoom-in}
-svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-kerning:normal;letter-spacing:0;font-variant-ligatures:none}
+svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;font-family:var(--sans);font-kerning:normal;letter-spacing:0;font-variant-ligatures:none}
 .schema{display:flex;flex-wrap:wrap;gap:1em;line-height:1.4;color:#475361;font-size:.92em;margin:.55em 0 0}
 .schema>div{flex:1 1 140px;border-top:1px solid #dae2e6;padding-top:.36em}
 .schema strong{font-weight:550;color:#192e3b;margin-right:.35em}
@@ -140,7 +220,7 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 #viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 #viewer::backdrop{background:white}
 #viewer .controls{display:flex;gap:14px;align-items:center;min-height:59px;padding:6px 20px;border-bottom:1px solid #dce2e6}
-#viewer .caption{margin-right:auto;font:1.25em var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewer .caption{margin-right:auto;font:1.15em var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #viewer button{min-height:36px;min-width:36px;font-size:15px;color:#344951}
 #viewer .inc{font-size:21px}
 #viewer .x{font-size:26px;margin-left:12px}
@@ -164,32 +244,28 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
  .schema>div{min-width:0;flex-basis:0}
  .schema>div:only-child{border:0;padding:0}
 }
-#handwritten .sheet:nth-of-type(1) pre:nth-of-type(1){--fit:17.5px}
-#handwritten .sheet:nth-of-type(1) pre:nth-of-type(2){--fit:25.1px}
-#handwritten .sheet:nth-of-type(1){--fs:15.7px;--lh:1.37}
-#handwritten .sheet:nth-of-type(2) pre:nth-of-type(1){--fit:16.7px}
+#handwritten .sheet:nth-of-type(1) pre:nth-of-type(1){--fit:30.5px}
+#handwritten .sheet:nth-of-type(1){--fs:15.6px;--lh:1.37}
 #handwritten .sheet:nth-of-type(2){--fs:15.7px;--lh:1.37}
 #handwritten .sheet:nth-of-type(3) pre:nth-of-type(1){--fit:16px}
 #handwritten .sheet:nth-of-type(3){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(4) pre:nth-of-type(1){--fit:55px}
 #handwritten .sheet:nth-of-type(4){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(5){--fs:17px;--lh:1.47}
 #handwritten .sheet:nth-of-type(6) pre:nth-of-type(1){--fit:20.2px}
 #handwritten .sheet:nth-of-type(6) pre:nth-of-type(2){--fit:21.8px}
 #handwritten .sheet:nth-of-type(6) pre:nth-of-type(3){--fit:32.1px}
-#handwritten .sheet:nth-of-type(6){--fs:14.6px;--lh:1.37}
+#handwritten .sheet:nth-of-type(6){--fs:14.7px;--lh:1.37}
 #handwritten .sheet:nth-of-type(7){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(8) pre:nth-of-type(1){--fit:21.8px}
-#handwritten .sheet:nth-of-type(8){--fs:15.4px;--lh:1.37}
+#handwritten .sheet:nth-of-type(8){--fs:15.5px;--lh:1.37}
 #handwritten .sheet:nth-of-type(9){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(10) pre:nth-of-type(1){--fit:16.5px}
 #handwritten .sheet:nth-of-type(10){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(11){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(12){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(13) pre:nth-of-type(1){--fit:13.1px}
-#handwritten .sheet:nth-of-type(13){--fs:15.4px;--lh:1.37}
+#handwritten .sheet:nth-of-type(13){--fs:15.1px;--lh:1.37}
 #handwritten .sheet:nth-of-type(14) pre:nth-of-type(1){--fit:37.2px}
-#handwritten .sheet:nth-of-type(14){--fs:15.8px;--lh:1.37}
+#handwritten .sheet:nth-of-type(14){--fs:16px;--lh:1.37}
 #handwritten .sheet:nth-of-type(15){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(16){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(17) pre:nth-of-type(1){--fit:19.5px}
@@ -197,19 +273,14 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 #handwritten .sheet:nth-of-type(18) pre:nth-of-type(1){--fit:33px}
 #handwritten .sheet:nth-of-type(18){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(19) pre:nth-of-type(1){--fit:28.1px}
-#handwritten .sheet:nth-of-type(19) pre:nth-of-type(2){--fit:21.8px}
-#handwritten .sheet:nth-of-type(19){--fs:13.8px;--lh:1.37}
+#handwritten .sheet:nth-of-type(19){--fs:13.6px;--lh:1.37}
 #handwritten .sheet:nth-of-type(20){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(21) pre:nth-of-type(1){--fit:20.6px}
 #handwritten .sheet:nth-of-type(21){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(22) pre:nth-of-type(1){--fit:18.6px}
 #handwritten .sheet:nth-of-type(22){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(23) pre:nth-of-type(1){--fit:34px}
 #handwritten .sheet:nth-of-type(23){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(24) pre:nth-of-type(1){--fit:24.5px}
-#handwritten .sheet:nth-of-type(24){--fs:15.8px;--lh:1.37}
-#handwritten .sheet:nth-of-type(25) pre:nth-of-type(1){--fit:24px}
-#handwritten .sheet:nth-of-type(25) pre:nth-of-type(2){--fit:16.2px}
+#handwritten .sheet:nth-of-type(24){--fs:15.2px;--lh:1.37}
 #handwritten .sheet:nth-of-type(25){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(26){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(27) pre:nth-of-type(1){--fit:88.9px}
@@ -217,41 +288,30 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 #handwritten .sheet:nth-of-type(28) pre:nth-of-type(1){--fit:60.8px}
 #handwritten .sheet:nth-of-type(28) pre:nth-of-type(2){--fit:35px}
 #handwritten .sheet:nth-of-type(28){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(29) pre:nth-of-type(1){--fit:17.7px}
 #handwritten .sheet:nth-of-type(29){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(30) pre:nth-of-type(1){--fit:46.2px}
 #handwritten .sheet:nth-of-type(30){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(31) pre:nth-of-type(1){--fit:55px}
-#handwritten .sheet:nth-of-type(31) pre:nth-of-type(2){--fit:19.5px}
 #handwritten .sheet:nth-of-type(31){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(32) pre:nth-of-type(1){--fit:50.2px}
-#handwritten .sheet:nth-of-type(32) pre:nth-of-type(2){--fit:27.5px}
 #handwritten .sheet:nth-of-type(32){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(33) pre:nth-of-type(1){--fit:28.9px}
-#handwritten .sheet:nth-of-type(33){--fs:17px;--lh:1.45}
-#handwritten .sheet:nth-of-type(34) pre:nth-of-type(1){--fit:31.7px}
-#handwritten .sheet:nth-of-type(34){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(35) pre:nth-of-type(1){--fit:17.7px}
-#handwritten .sheet:nth-of-type(35) pre:nth-of-type(2){--fit:23.5px}
-#handwritten .sheet:nth-of-type(35){--fs:16.9px;--lh:1.37}
+#handwritten .sheet:nth-of-type(33){--fs:17px;--lh:1.47}
+#handwritten .sheet:nth-of-type(34){--fs:17px;--lh:1.39}
+#handwritten .sheet:nth-of-type(35){--fs:16.2px;--lh:1.37}
 #handwritten .sheet:nth-of-type(36) pre:nth-of-type(1){--fit:48.1px}
 #handwritten .sheet:nth-of-type(36){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(37){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(38) pre:nth-of-type(1){--fit:19.9px}
 #handwritten .sheet:nth-of-type(38){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(39) pre:nth-of-type(1){--fit:32.1px}
 #handwritten .sheet:nth-of-type(39){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(40){--fs:16.8px;--lh:1.37}
-#handwritten .sheet:nth-of-type(41) pre:nth-of-type(1){--fit:14.6px}
-#handwritten .sheet:nth-of-type(41) pre:nth-of-type(2){--fit:22.6px}
-#handwritten .sheet:nth-of-type(41) pre:nth-of-type(3){--fit:22.2px}
-#handwritten .sheet:nth-of-type(41) pre:nth-of-type(4){--fit:21.4px}
-#handwritten .sheet:nth-of-type(41){--fs:15px;--lh:1.37}
-#handwritten .sheet:nth-of-type(42) pre:nth-of-type(1){--fit:33px}
-#handwritten .sheet:nth-of-type(42) pre:nth-of-type(2){--fit:34px}
-#handwritten .sheet:nth-of-type(42){--fs:17px;--lh:1.51}
+#handwritten .sheet:nth-of-type(41) pre:nth-of-type(1){--fit:22.6px}
+#handwritten .sheet:nth-of-type(41) pre:nth-of-type(2){--fit:22.2px}
+#handwritten .sheet:nth-of-type(41) pre:nth-of-type(3){--fit:21.4px}
+#handwritten .sheet:nth-of-type(41){--fs:14.9px;--lh:1.37}
+#handwritten .sheet:nth-of-type(42) pre:nth-of-type(1){--fit:34px}
+#handwritten .sheet:nth-of-type(42){--fs:16.6px;--lh:1.37}
 #handwritten .sheet:nth-of-type(43) pre:nth-of-type(1){--fit:26.8px}
-#handwritten .sheet:nth-of-type(43){--fs:15.7px;--lh:1.37}
+#handwritten .sheet:nth-of-type(43){--fs:15.8px;--lh:1.37}
 #handwritten .sheet:nth-of-type(44) pre:nth-of-type(1){--fit:17px}
 #handwritten .sheet:nth-of-type(44) pre:nth-of-type(2){--fit:18px}
 #handwritten .sheet:nth-of-type(44){--fs:17px;--lh:1.51}
@@ -261,48 +321,45 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 #handwritten .sheet:nth-of-type(47){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(48){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(49) pre:nth-of-type(1){--fit:21px}
-#handwritten .sheet:nth-of-type(49){--fs:17px;--lh:1.47}
+#handwritten .sheet:nth-of-type(49){--fs:17px;--lh:1.49}
 #handwritten .sheet:nth-of-type(50){--fs:17px;--lh:1.49}
 #handwritten .sheet:nth-of-type(51) pre:nth-of-type(1){--fit:30.4px}
-#handwritten .sheet:nth-of-type(51){--fs:17px;--lh:1.45}
+#handwritten .sheet:nth-of-type(51){--fs:17px;--lh:1.49}
 #handwritten .sheet:nth-of-type(52){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(53){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(54){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(55){--fs:15.2px;--lh:1.37}
+#handwritten .sheet:nth-of-type(55){--fs:15.3px;--lh:1.37}
 #handwritten .sheet:nth-of-type(56){--fs:17px;--lh:1.43}
 #handwritten .sheet:nth-of-type(57){--fs:14.5px;--lh:1.37}
 #handwritten .sheet:nth-of-type(58) pre:nth-of-type(1){--fit:25.1px}
 #handwritten .sheet:nth-of-type(58) pre:nth-of-type(2){--fit:42.8px}
-#handwritten .sheet:nth-of-type(58) pre:nth-of-type(3){--fit:18px}
-#handwritten .sheet:nth-of-type(58){--fs:15.8px;--lh:1.37}
-#handwritten .sheet:nth-of-type(59) pre:nth-of-type(1){--fit:12.5px}
+#handwritten .sheet:nth-of-type(58){--fs:15.4px;--lh:1.37}
 #handwritten .sheet:nth-of-type(59){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(60){--fs:17px;--lh:1.51}
-#handwritten .sheet:nth-of-type(61) pre:nth-of-type(1){--fit:13.2px}
 #handwritten .sheet:nth-of-type(61){--fs:17px;--lh:1.51}
 #handwritten .sheet:nth-of-type(62) pre:nth-of-type(1){--fit:30.4px}
-#handwritten .sheet:nth-of-type(62){--fs:13.8px;--lh:1.37}
+#handwritten .sheet:nth-of-type(62){--fs:13.9px;--lh:1.37}
 #additional .sheet:nth-of-type(1){--fs:17px;--lh:1.51}
 #additional .sheet:nth-of-type(2){--fs:16.8px;--lh:1.37}
-#additional .sheet:nth-of-type(3){--fs:17px;--lh:1.43}
+#additional .sheet:nth-of-type(3){--fs:17px;--lh:1.47}
 #additional .sheet:nth-of-type(4){--fs:17px;--lh:1.49}
-#additional .sheet:nth-of-type(5){--fs:16.1px;--lh:1.37}
+#additional .sheet:nth-of-type(5){--fs:16.2px;--lh:1.37}
 #additional .sheet:nth-of-type(6){--fs:17px;--lh:1.51}
-#additional .sheet:nth-of-type(7){--fs:14.6px;--lh:1.37}
+#additional .sheet:nth-of-type(7){--fs:14.7px;--lh:1.37}
 #additional .sheet:nth-of-type(8){--fs:17px;--lh:1.51}
-#additional .sheet:nth-of-type(9){--fs:15.1px;--lh:1.37}
+#additional .sheet:nth-of-type(9){--fs:14.9px;--lh:1.37}
 #additional .sheet:nth-of-type(10){--fs:17px;--lh:1.51}
-#additional .sheet:nth-of-type(11){--fs:16.8px;--lh:1.37}
+#additional .sheet:nth-of-type(11){--fs:16.9px;--lh:1.37}
 #additional .sheet:nth-of-type(12){--fs:17px;--lh:1.51}
-#additional .sheet:nth-of-type(13){--fs:15.1px;--lh:1.37}
+#additional .sheet:nth-of-type(13){--fs:15.2px;--lh:1.37}
 #additional .sheet:nth-of-type(14){--fs:17px;--lh:1.51}
 #additional .sheet:nth-of-type(15){--fs:17px;--lh:1.37}
 #additional .sheet:nth-of-type(16){--fs:17px;--lh:1.51}
-#additional .sheet:nth-of-type(17){--fs:17px;--lh:1.43}
+#additional .sheet:nth-of-type(17){--fs:17px;--lh:1.41}
 #additional .sheet:nth-of-type(18){--fs:17px;--lh:1.51}
-#additional .sheet:nth-of-type(19){--fs:16.1px;--lh:1.37}
+#additional .sheet:nth-of-type(19){--fs:16.3px;--lh:1.37}
 #additional .sheet:nth-of-type(20){--fs:17px;--lh:1.51}
-#additional .sheet:nth-of-type(21){--fs:15.8px;--lh:1.37}
+#additional .sheet:nth-of-type(21){--fs:16px;--lh:1.37}
 #additional .sheet:nth-of-type(22){--fs:17px;--lh:1.51}</style></head>
 <body><header id="contents"><div class="mast"><h1>System design</h1><button onclick="window.print()">Save as PDF</button></div>
  <nav aria-label="Contents"><div class="personal"><h2>My notes</h2><div class="cols"><ul><li><a href="#bitly"><span>URL shortening</span><span class="pg">2</span></a></li><li><a href="#dropbox"><span>Design a drop box</span><span class="pg">4</span></a></li><li><a href="#yelp"><span>Yelp</span><span class="pg">7</span></a></li><li><a href="#local-delivery-service"><span>Local Delivery Service</span><span class="pg">9</span></a></li><li><a href="#ticketmaster"><span>Ticketmaster</span><span class="pg">11</span></a></li><li><a href="#dealing-with-contention"><span>Dealing With Contention</span><span class="pg">14</span></a></li><li><a href="#instagram"><span>Instagram</span><span class="pg">15</span></a></li><li><a href="#managing-long-running-tasks"><span>Managing long running tasks</span><span class="pg">17</span></a></li><li><a href="#handling-large-blobs"><span>Handling large blobs</span><span class="pg">18</span></a></li><li><a href="#tinder"><span>Tinder</span><span class="pg">19</span></a></li><li><a href="#leetcode"><span>Leetcode</span><span class="pg">22</span></a></li><li><a href="#whatsapp"><span>WhatsApp</span><span class="pg">25</span></a></li><li><a href="#real-time-updates"><span>Real time updates</span><span class="pg">26</span></a></li><li><a href="#distributed-cache"><span>Distributed Cache</span><span class="pg">28</span></a></li><li><a href="#rate-limiter"><span>Rate limiter</span><span class="pg">31</span></a></li></ul><ul><li><a href="#online-auction"><span>Online Auction</span><span class="pg">34</span></a></li><li><a href="#youtube"><span>Youtube</span><span class="pg">37</span></a></li><li><a href="#job-scheduler"><span>Job scheduler</span><span class="pg">39</span></a></li><li><a href="#fb-live-comments"><span>FB Live Comments on Video</span><span class="pg">42</span></a></li><li><a href="#news-aggregator"><span>News Aggregator</span><span class="pg">44</span></a></li><li><a href="#price-tracking-service"><span>Price Tracking Service</span><span class="pg">47</span></a></li><li><a href="#notification-system"><span>Notification system</span><span class="pg">50</span></a></li><li><a href="#multi-step-processes"><span>Multi-step Process</span><span class="pg">52</span></a></li><li><a href="#note-59"><span>Notification System Deep dive</span><span class="pg">55</span></a></li><li><a href="#scaling-writes"><span>Scaling Writes</span><span class="pg">56</span></a></li><li><a href="#numbers-to-know"><span>Numbers to know</span><span class="pg">56</span></a></li><li><a href="#youtube-top-k"><span>Youtube Top K</span><span class="pg">59</span></a></li><li><a href="#data-structures-for-big-data"><span>Data Structures for Big Data</span><span class="pg">62</span></a></li><li><a href="#uber"><span>Uber</span><span class="pg">63</span></a></li></ul></div></div>
@@ -325,8 +382,8 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 <h3>Non functional requirements - how a system operates</h3>
 <p class="line bullet">- ensure uniqueness for short codes</p>
 <p class="line bullet">- minimum delay on redirection</p>
-<pre class="diagram">                                                   CAP theorem
-- reliable and available 99.99% time    availability &gt; consistency</pre>
+<div class="note-table cap" style="--cols:2"><div class="note-row">                                                   <span class="col2">CAP theorem</span></div>
+<div class="note-row"><span class="col1">- reliable and available 99.99% time</span>    <span class="col2">availability &gt; consistency</span></div></div>
 <p class="line bullet">- should scale to support 1B shortened URLs and 100M DAU</p>
 
 <h3>out of scope</h3>
@@ -339,7 +396,7 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 <p class="line bullet">- user</p>
 
 <h3>API</h3>
-<pre class="diagram">- POST urls
+<pre class="code">- POST urls
   { long_urls: ~
     custom alias: ~
     expiration date: ~
@@ -347,7 +404,7 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 → { short_url: ~
   }
 - GET /{shortcode}
-  → HTTP 302 redirect to the original long url</pre></section><section class="sheet">
+  → HTTP 302 <span class="annotation">redirect to the original long url</span></pre></section><section class="sheet">
 
 <h3>High level design</h3>
 <h4>1. users should be able to submit a long URL and receive a short version</h4>
@@ -370,8 +427,8 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 <p class="line indent1">  use in memory cache - decisions to be made for cache invalidation
                         cache warm up</p>
 <p class="line indent1">  use CDN</p>
-<pre class="diagram">         - additional configuration    memory limitations
-         - higher cost                 adding a cache adds complexity</pre>
+<div class="note-table comparison" style="--cols:2"><div class="note-row">         <span class="col1">- additional configuration</span>    <span class="col2">memory limitations</span></div>
+<div class="note-row">         <span class="col1">- higher cost</span>                 <span class="col2">adding a cache adds complexity</span></div></div>
 
 <h4>3 support 1B 100 DAU</h4>
 <p class="line indent1">  DB replication. DB backup</p>
@@ -411,8 +468,8 @@ svg.map{width:100%;display:block;height:auto;overflow:visible;background:#fff;fo
 <p class="line">User - users</p>
 
 <h3>API</h3>
-<pre class="diagram">POST /files
-request
+<pre class="code">POST /files
+<span class="annotation">request</span>
 { file, filemetadata }
 
 GET /files/file_id → File &amp; Filemetadata
@@ -443,7 +500,7 @@ GET /files/changes?since={timestamp} → changeEvent[]
 
 <h3>Sharing</h3>
 <p class="line bullet">- maintain shared file id table</p>
-<pre class="diagram">   user_id    file_id</pre>
+<div class="note-table compact" style="--cols:2"><div class="note-row">   <span class="col1">user_id</span>    <span class="col2">file_id</span></div></div>
 <p class="line bullet">- form composite primary key and allow multiple file sharing</p>
 
 <h3>File syncing</h3>
@@ -524,13 +581,13 @@ GET /files/changes?since={timestamp} → changeEvent[]
 <p class="line bullet">- reviews - rating and text</p>
 
 <h3>API</h3>
-<pre class="diagram">GET /businesses?query&amp;location&amp;category&amp;page → Business[]
+<pre class="code">GET /businesses?query&amp;location&amp;category&amp;page → Business[]
 GET /businesses/business_id → Business &amp; Review[]</pre>
 <p class="line"> or you can split business and review so you can have pagination</p>
-<pre class="diagram">GET /businesses/business_id → Business
+<pre class="code">GET /businesses/business_id → Business
 GET /businesses/business_id/reviews?page=1 → Review[]</pre>
 
-<pre class="diagram">POST /businesses/business_id/reviews
+<pre class="code">POST /businesses/business_id/reviews
  { rating: number, text?: string }</pre>
 
 <h3>High level design</h3>
@@ -600,7 +657,7 @@ GET /businesses/business_id/reviews?page=1 → Review[]</pre>
 <p class="line">Order Item</p>
 
 <h3>API</h3>
-<pre class="diagram">GET /availability?lat&amp;long&amp;keyword&amp;page_size&amp;page_num
+<pre class="code">GET /availability?lat&amp;long&amp;keyword&amp;page_size&amp;page_num
 { Items: { name, quantity }[] }
 POST /order
 { lat, lng, items } → Order | Failure</pre>
@@ -661,8 +718,8 @@ POST /order
 <span>Booking</span></div>
 
 <h3>API</h3>
-<pre class="diagram">GET /events/events_id → Event &amp; Venue &amp; Performer &amp; Ticket[]
-Search
+<pre class="code">GET /events/events_id → Event &amp; Venue &amp; Performer &amp; Ticket[]
+<span class="annotation">Search</span>
 GET /events/search?keyword&amp;start_date&amp;end_date&amp;page_size&amp;page_number
                                                              → Event[]
 POST /bookings/event id → booking_id
@@ -728,16 +785,16 @@ POST /bookings/event id → booking_id
 <p class="line bullet indent1">   - pros - robustness</p>
 <p class="line bullet indent1">   - cons - operational complexity</p>
 
-<pre class="diagram">Conditional write        Simple check                 update only when condition is true
+<div class="note-table methods" style="--cols:3"><div class="note-row"><span class="col1">Conditional write</span>        <span class="col2">Simple check</span>                 <span class="col3">update only when condition is true</span></div>
 
-Pessimistic locking      read-decide-write
-                         high collision
+<div class="note-row"><span class="col1">Pessimistic locking</span>      <span class="col2">read-decide-write</span></div>
+<div class="note-row">                         <span class="col2">high collision</span></div>
 
-Optimistic Concurrency   read-decide-write            update only if nothing changed
-                         low collision, high write    since the last read
-SERIALIZABLE isolation   skew or cross-row invariant  run transaction one at a time
+<div class="note-row"><span class="col1">Optimistic Concurrency</span>   <span class="col2">read-decide-write</span>            <span class="col3">update only if nothing changed</span></div>
+<div class="note-row">                         <span class="col2">low collision, high write</span>    <span class="col3">since the last read</span></div>
+<div class="note-row"><span class="col1">SERIALIZABLE isolation</span>   <span class="col2">skew or cross-row invariant</span>  <span class="col3">run transaction one at a time</span></div>
 
-Distributed locks        reserving</pre>
+<div class="note-row"><span class="col1">Distributed locks</span>        <span class="col2">reserving</span></div></div>
 
 <h3>Contention patterns</h3>
 <p class="line">multiple users competing for limited resources</p>
@@ -784,7 +841,7 @@ Distributed locks        reserving</pre>
 
 <h3>API</h3>
 <h4>Create posts</h4>
-<pre class="diagram">POST /posts → post id
+<pre class="code">POST /posts → post id
 { media, caption }
 
 POST /follows
@@ -856,7 +913,7 @@ GET /feed?cursor&amp;limit → POST[]</pre>
 <p class="line bullet">1. client sends server request for upload</p>
 <p class="line bullet">2. validate user, check quota, generate presigned URL</p>
 <p class="line">It looks like this:</p>
-<pre class="diagram">https://mybucket.S3.amazonaws.com/uploads/user123/video.mp4
+<pre class="code">https://mybucket.S3.amazonaws.com/uploads/user123/video.mp4
 ?X-Amz-Algorithm=AWS4-HMAC-SHA256
 &amp;X-Amz-Credential=~~~
 &amp;X-Amz-Date=____
@@ -899,7 +956,7 @@ GET /feed?cursor&amp;limit → POST[]</pre>
 <span>Swipe</span>
 <span>Match</span></div>
 <h3>API</h3>
-<pre class="diagram">POST /profile
+<pre class="code">POST /profile
 { age, location, interest }
 
 GET /feed?lat&amp;lng&amp;distance → User[]
@@ -914,7 +971,7 @@ POST /swipe/:user_id
 
 <h4>users can see stack of matches</h4>
 <p class="line">first set up a simple one</p>
-<pre class="diagram">SELECT * from USERS
+<pre class="code">SELECT * from USERS
 WHERE age BETWEEN 18 AND 35
 AND interest = &#x27;female&#x27;
 AND lat BETWEEN lat - maxD AND lat + maxD
@@ -931,8 +988,8 @@ AND lng BETWEEN lng - maxD AND lng + maxD</pre>
 <h3>Deep dive</h3>
 <h4>consistent and low latency swiping?</h4>
 <p class="line bullet">- use Redis for handling consistency</p>
-<pre class="diagram">  Key: swipes:123:456 → sort id so it is consistent
-  Value: { 123_swipe: yes | no, 456_swipe: yes | no }</pre>
+<div class="note-lines "><div><code>  Key: swipes:123:456</code> → sort id so it is consistent</div>
+<div><code>  Value: { 123_swipe: yes | no, 456_swipe: yes | no }</code></div></div>
 <p class="line bullet">- make sure to handle node failures</p>
 <p class="line bullet">- rebalancing of consistent hashing ring</p>
 
@@ -976,7 +1033,7 @@ AND lng BETWEEN lng - maxD AND lng + maxD</pre>
 <span>Leaderboard</span></div>
 
 <h3>API</h3>
-<pre class="diagram">GET /problems&amp;page&amp;limit → Problem[]
+<pre class="code">GET /problems&amp;page&amp;limit → Problem[]
 
 GET /problems/id&amp;language → Problem
 
@@ -1003,7 +1060,7 @@ GET /leaderboard/competition_id&amp;page&amp;limit → Leaderboard</pre></sectio
 
 <h4>users can see leaderboards</h4>
 <p class="line bullet">- query submission where competitionId is the same then group by userId</p>
-<pre class="diagram">SELECT userId, COUNT(DISTINCT problemId) as numSolvedProblems,
+<pre class="code">SELECT userId, COUNT(DISTINCT problemId) as numSolvedProblems,
        MIN(submittedAt) as lastSolveTime
 FROM submissions
 WHERE competitionId = :competitionId AND passed = true
@@ -1020,10 +1077,10 @@ ORDER BY numSolvedProblems DESC, lastSolvedTime ASC</pre></section><section clas
 
 <h4>Make fetching leaderboard more efficient</h4>
 <p class="line bullet">- Redis sorted set with periodic polling</p>
-<pre class="diagram">  ZADD &lt;set&gt; &lt;value&gt; &lt;key&gt;
-  ZRANGE &lt;set&gt; 0 -1 REV WITHSCORES
-              start stop
-                    (all members)</pre>
+<div class="note-lines "><div><code>  ZADD &lt;set&gt; &lt;value&gt; &lt;key&gt;</code></div>
+<div><code>  ZRANGE &lt;set&gt; 0 -1 REV WITHSCORES</code></div></div>
+<div class="note-lines indent1"><div>              start stop</div>
+<div>                    (all members)</div></div>
 
 <h4>Support competition with 100k users</h4>
 <p class="line bullet">- dynamic horizontal scaling</p>
@@ -1056,11 +1113,11 @@ ORDER BY numSolvedProblems DESC, lastSolvedTime ASC</pre></section><section clas
 
 <h3>API</h3>
 <p class="line">you can provide a summary first and say &quot;I&#x27;ll come back to this&quot;</p>
-<pre class="diagram">Commands sent                 Commands received
-createChat                    newMessage
-sendMessage                   chatUpdate
-createAttachment
-modifyParticipants</pre>
+<div class="note-table headed" style="--cols:2"><div class="note-row"><span class="col1">Commands sent</span>                 <span class="col2">Commands received</span></div>
+<div class="note-row"><span class="col1"><code>createChat</code></span>                    <span class="col2"><code>newMessage</code></span></div>
+<div class="note-row"><span class="col1"><code>sendMessage</code></span>                   <span class="col2"><code>chatUpdate</code></span></div>
+<div class="note-row"><span class="col1"><code>createAttachment</code></span></div>
+<div class="note-row"><span class="col1"><code>modifyParticipants</code></span></div></div>
 
 <h3>High level design</h3>
 <h4>user can chat with 100 participants</h4>
@@ -1078,18 +1135,18 @@ modifyParticipants</pre>
 
 <h2 id="real-time-updates">Real time updates<a class="up" aria-label="Back to contents" href="#contents"></a></h2>
 <h3>short polling</h3>
-<pre class="diagram">- simple                  - high latency
-- stateless               - high bandwidth usage
-                          - resource intensive</pre>
+<div class="note-table comparison" style="--cols:2"><div class="note-row"><span class="col1">- simple</span>                  <span class="col2">- high latency</span></div>
+<div class="note-row"><span class="col1">- stateless</span>               <span class="col2">- high bandwidth usage</span></div>
+<div class="note-row">                          <span class="col2">- resource intensive</span></div></div>
 
 <h3>long polling</h3>
-<pre class="diagram">- also simple             - high latency
-- stateless server side   - resource intensive
-- good for near-time      - not good for frequent updates
-  update                  - browser has limit on concurrent connections
-- good for handling
-  long running processes
-  like payment processing</pre>
+<div class="note-table comparison" style="--cols:2"><div class="note-row"><span class="col1">- also simple</span>             <span class="col2">- high latency</span></div>
+<div class="note-row"><span class="col1">- stateless server side</span>   <span class="col2">- resource intensive</span></div>
+<div class="note-row"><span class="col1">- good for near-time</span>      <span class="col2">- not good for frequent updates</span></div>
+<div class="note-row">  <span class="col1">update</span>                  <span class="col2">- browser has limit on concurrent connections</span></div>
+<div class="note-row"><span class="col1">- good for handling</span></div>
+<div class="note-row">  <span class="col1">long running processes</span></div>
+<div class="note-row">  <span class="col1">like payment processing</span></div></div>
 
 <p class="line space bullet">- infrastructure needs to be aware some can take long and avoid hanging up too early</p>
 
@@ -1153,7 +1210,7 @@ modifyParticipants</pre>
 <p class="line bullet">- just key and value</p>
 
 <h3>API</h3>
-<pre class="diagram">POST /:key
+<pre class="code">POST /:key
 { value: ~~ }
 GET /:key
 { value: ~ }
@@ -1161,14 +1218,14 @@ DELETE /:key</pre></section><section class="sheet">
 
 <h3>High level design</h3>
 <p class="line bullet">- users can get, set, delete key-value pairs</p>
-<pre class="diagram">  class Cache
+<pre class="code">  class Cache
     data = {}
     get(key)
     set(key, value)
     delete(key)</pre>
 
 <h4>2. users can set expiration time</h4>
-<pre class="diagram">   get(key)
+<pre class="code">   get(key)
      (value, expiry) = data[key]
      if expiry &lt; currentTime()
         delete data[key]
@@ -1196,8 +1253,8 @@ DELETE /:key</pre></section><section class="sheet">
 
 <h4>4. hot key that is read a lot?</h4>
 <p class="line bullet">- create copies of hot keys across nodes and distribute traffic</p>
-<pre class="diagram">   user:123#1
-   user:123#2 → use different suffixes and create multiple copies</pre>
+<div class="note-lines "><div>   user:123#1</div>
+<div>   user:123#2 → use different suffixes and create multiple copies</div></div>
 <p class="line indent1">  Then, clients choose randomly one of the suffixes</p>
 
 <p class="line space bullet">- for write, all these copies must be updated</p>
@@ -1233,16 +1290,16 @@ DELETE /:key</pre></section><section class="sheet">
 <h4>1. Identify by user ID, address, or API key</h4>
 <p class="line">place rate limiter at API gateway</p>
 <p class="line">Then use HTTP headers for identifying</p>
-<pre class="diagram">Authorization → User ID
-X-Forwarded-For → Address
-X-API-key</pre></section><section class="sheet">
+<div class="note-lines "><div><code>Authorization</code> → User ID</div>
+<div><code>X-Forwarded-For</code> → Address</div>
+<div><code>X-API-key</code></div></div></section><section class="sheet">
 
 <h3>2. configurable request limit rules</h3>
 <h4>Fixed window counter</h4>
 <p class="line bullet">- store 1-minute buckets and count</p>
 <p class="line">ex)</p>
-<pre class="diagram">    user1:0:0:1 : 100
-    user1:0:0:2 : 5</pre>
+<div class="note-lines "><div>    user1:0:0:1 : 100</div>
+<div>    user1:0:0:2 : 5</div></div>
 <p class="line">The downside is that you can have a burst of 200 in a minute at the
 boundary</p>
 
@@ -1256,9 +1313,9 @@ boundary</p>
 <p class="line bullet">- calculate how much % has passed current minute</p>
 <p class="line bullet">- Then take 100% - N% i.o.w. take remaining % of previous
   minute&#x27;s requests and calculate how many requests are left</p>
-<pre class="diagram">  prev minute     curr minute   30% passed
-     100              10
-  100 · 70% + 10 = 70 + 10 = 80, so 20 requests can be made</pre>
+<div class="note-table headed" style="--cols:3"><div class="note-row">  <span class="col1">prev minute</span>     <span class="col2">curr minute</span>   <span class="col3">30% passed</span></div>
+<div class="note-row">     <span class="col1">100</span>              <span class="col2">10</span></div></div>
+<div class="note-lines "><div>  100 · 70% + 10 = 70 + 10 = 80, so 20 requests can be made</div></div>
 
 <p class="line space bullet">- The downside is the math can get tricky.</p>
 
@@ -1270,7 +1327,7 @@ boundary</p>
 
 <h3>3. reject with 429 and helpful headers</h3>
 
-<pre class="diagram">- X-RateLimit-Limit
+<pre class="code">- X-RateLimit-Limit
 - X-RateLimit-Remaining
 - X-RateLimit-Reset</pre>
 
@@ -1282,9 +1339,9 @@ boundary</p>
 
 <h4>2. handle high availability and fault tolerance</h4>
 
-<pre class="diagram">Fail closed       vs    Fail open
-if redis is down,       if redis is down,
-reject all requests     allow all requests</pre>
+<div class="note-table headed versus" style="--cols:3"><div class="note-row"><span class="col1">Fail closed</span>       <span class="col2">vs</span>    <span class="col3">Fail open</span></div>
+<div class="note-row"><span class="col1">if redis is down,</span>       <span class="col3">if redis is down,</span></div>
+<div class="note-row"><span class="col1">reject all requests</span>     <span class="col3">allow all requests</span></div></div>
 
 <h4>3. Minimize latency overhead?</h4>
 <p class="line bullet">- connection pooling</p>
@@ -1331,7 +1388,7 @@ reject all requests     allow all requests</pre>
 <p class="line bullet">- User</p>
 
 <h3>API</h3>
-<pre class="diagram">POST /auctions
+<pre class="code">POST /auctions
 { item, startDate, endDate, startPrice }
 
 POST /auctions/:auctionId/bids
@@ -1356,11 +1413,11 @@ GET /auctions/:auctionId</pre></section><section class="sheet">
 <h3>Deep dives</h3>
 <h4>1. Strong consistency for bids?</h4>
 <p class="line bullet">- Store maxBid on Auction table (pessimistic locking approach)</p>
-<pre class="diagram">① lock auction row
-② read max bid       (Auction table)
-③ write bid to DB    (Bid table)
-④ update max bid on Auction table
-⑤ Commit and release auction row</pre>
+<div class="note-lines "><div>① lock auction row</div>
+<div>② read max bid       (Auction table)</div>
+<div>③ write bid to DB    (Bid table)</div>
+<div>④ update max bid on Auction table</div>
+<div>⑤ Commit and release auction row</div></div>
 
 <p class="line space bullet">- or use optimistic concurrency control</p>
 <p class="line bullet indent1">  ① read max bid</p>
@@ -1385,17 +1442,17 @@ GET /auctions/:auctionId</pre></section><section class="sheet">
 <p class="line indent2">    What are storage, compute, bandwidth resource requirements at peak?</p>
 <p class="line indent2">    And how can we scale them?</p>
 
-<pre class="diagram">10M auctions per week → 1400 bids per second → we need 10x
- 10M x 100 bids                                     ↓
-────────────────────                           14000 bids per sec
-  7 days · 100000 sec</pre>
+<div class="note-lines "><div>10M auctions per week → 1400 bids per second → we need 10x</div></div>
+<div class="note-table fraction" style="--cols:2"><div class="note-row"> <span class="col1">10M x 100 bids</span>                                     <span class="col2">↓</span></div>
+<div class="note-row"><span class="col1">────────────────────</span>                           <span class="col2">14000 bids per sec</span></div>
+<div class="note-row">  <span class="col1">7 days · 100000 sec</span></div></div>
 
 <p class="line space">14K is comfortable for Kafka</p>
 <p class="line">Bid service can be scaled up</p>
 <p class="line">Database   Auction 1kb, Bid 500 bytes.</p>
 
-<pre class="diagram">10M per week x 52 weeks in a year = 520M auctions
-520M x (1kb + (0.5 kb x 100 bids)) = 25TB</pre>
+<div class="note-lines "><div>10M per week x 52 weeks in a year = 520M auctions</div>
+<div>520M x (1kb + (0.5 kb x 100 bids)) = 25TB</div></div>
 
 <p class="line space">SSE should be scaled with Redis pub sub</p>
 <p class="line bullet">- When disconnected the request from client tells which auction so</p>
@@ -1423,7 +1480,7 @@ GET /auctions/:auctionId</pre></section><section class="sheet">
 <span>Video Metadata</span></div>
 
 <h3>API</h3>
-<pre class="diagram">POST /upload
+<pre class="code">POST /upload
 { video, videoMetadata }
 GET /videos/:videoId</pre>
 
@@ -1480,7 +1537,7 @@ GET /videos/:videoId</pre>
 <span>User</span></div>
 
 <h3>API</h3>
-<pre class="diagram">POST /jobs
+<pre class="code">POST /jobs
 { taskId, schedule, parameters }
 
 GET /jobs?user_id &amp; status &amp; start_time &amp; end_time → Job[]</pre>
@@ -1509,8 +1566,8 @@ GET /jobs?user_id &amp; status &amp; start_time &amp; end_time → Job[]</pre>
 <p class="line bullet indent1">  ① query Jobs table by userId (inefficient table scan)</p>
 <p class="line bullet indent1">  ② query Executions table to find statuses</p>
 <p class="line bullet">- To solve this, add Global Secondary Index on Executions table</p>
-<pre class="diagram">  partition key : user id
-  sort key : execution time + job id</pre>
+<div class="note-lines "><div>  partition key : user id</div>
+<div>  sort key : execution time + job id</div></div>
 
 <h3>Deep dive</h3>
 
@@ -1539,7 +1596,7 @@ GET /jobs?user_id &amp; status &amp; start_time &amp; end_time → Job[]</pre>
   partition under load</p>
 <p class="line bullet">- So we write sharding by appending random suffix to the partition key
   like time_bucket# shard_3</p>
-<p class="line bullet">- By adding random keys, DynamoDB can hash(key) and get random partition</p>
+<p class="line bullet">- By adding random keys, DynamoDB can <code>hash(key)</code> and get random partition</p>
 <p class="line bullet">- But now, you need to make sure to query all time buckets and merge the results
     time_bucket#0, time_bucket#1, time_bucket#2 etc.</p>
 
@@ -1581,8 +1638,8 @@ GET /jobs?user_id &amp; status &amp; start_time &amp; end_time → Job[]</pre>
 <span>User</span></div>
 
 <h3>API</h3>
-<pre class="diagram">POST /comments/{video_id} → create a comment. obtain user ID from session token
-GET /comments/{video_id}?cursor = {last-comment-id}&amp;pageSize=10 &amp; sort=desc</pre>
+<div class="note-lines "><div><code>POST /comments/{video_id}</code> → create a comment. obtain user ID from session token</div>
+<div><code>GET /comments/{video_id}?cursor = {last-comment-id}&amp;pageSize=10 &amp; sort=desc</code></div></div>
 
 <p class="line space">SSE or Websockets to receive new comments</p>
 <p class="line">Responses include comment IDs and ordering information that client uses to
@@ -1593,16 +1650,16 @@ GET /comments/{video_id}?cursor = {last-comment-id}&amp;pageSize=10 &amp; sort=d
 <figure class="arch" data-fig="p47-28" data-source="    client ↔ Comment ↔ Comments DB&#10;             service&#10;&#10;                       Comment&#10;                       - Comment ID&#10;                       - video ID&#10;                       - content&#10;                       - author&#10;                       - created At" aria-label="Enlarge diagram.     client ↔ Comment ↔ Comments DB&#10;             service&#10;&#10;                       Comment&#10;                       - Comment ID&#10;                       - video ID&#10;                       - content&#10;                       - author&#10;                       - created At" tabindex="0" role="button" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" class="map" viewBox="0 0 720 70" aria-hidden="true"><g fill="none" class="link" data-from="client.r" data-to="service.l"><path d="M164.6,35 L231.4,35" stroke="white" stroke-width="5"/><path d="M164.6,35 L231.4,35" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M235.75,35 L227.25,38.99 L227.25,31Z"/><path fill="#405467" d="M160.25,35 L168.75,31 L168.75,38.99Z"/></g><g fill="none" class="link" data-from="service.r" data-to="comments.l"><path d="M414.6,35 L481.4,35" stroke="white" stroke-width="5"/><path d="M414.6,35 L481.4,35" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M485.75,35 L477.25,38.99 L477.25,31Z"/><path fill="#405467" d="M410.25,35 L418.75,31 L418.75,38.99Z"/></g><g class="node client" data-key="client" data-x="51.0" data-y="13.0" data-w="108" data-h="44"><rect x="51.0" y="13.0" width="108" height="44" rx="22.0" fill="#fff" stroke="#576571" stroke-width="1.45"/><text x="105" y="40.52" fill="#223341" font-size="16" font-weight="500" text-anchor="middle">client</text></g><g class="node service" data-key="service" data-x="237.0" data-y="13.0" data-w="172" data-h="44"><rect x="237.0" y="13.0" width="172" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="323" y="40.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">Comment service</text></g><g class="node db" data-key="comments" data-x="487.0" data-y="7.0" data-w="170" data-h="56"><path fill="#e3f2f0" stroke="#43837d" stroke-width="1.45" d="M487.0,13.8 V56.2 A85.0,6.8 0 0 0 657.0,56.2 V13.8"/><ellipse cx="572" cy="13.8" rx="85.0" ry="6.8" fill="#e3f2f0" stroke="#43837d" stroke-width="1.45"/><text x="572" y="45.02" fill="#174e4a" font-size="16" font-weight="500" text-anchor="middle">Comments DB</text></g></svg><figcaption class="schema"><div><strong>Comment</strong> <span>Comment ID, video ID, content, author, created At</span></div></figcaption></figure>
 
 <h4>2. See new comments</h4>
-<pre class="diagram"> GET /comments/:liveVideoId?since={last_comment_id}</pre>
+<pre class="code"> GET /comments/:liveVideoId?since={last_comment_id}</pre>
 <p class="line bullet">- use polling (note this doesn&#x27;t scale)</p>
 
 <h4>3. Viewers can see comments that were made since live stream started</h4>
 <p class="line bullet">- Cursor based pagination</p>
 <p class="line bullet">- create index on DB</p>
-<pre class="diagram">    CREATE INDEX comments_pagination_index
+<pre class="code">    CREATE INDEX comments_pagination_index
     ON comments (video_id, created_at DESC, id DESC)</pre>
 <p class="line bullet">- Then query</p>
-<pre class="diagram">  SELECT id, created_at, body
+<pre class="code">  SELECT id, created_at, body
   FROM comments
   WHERE video_id = $1
   AND (created_at, id) &lt; ($2::timestamptz, $3::bigint)
@@ -1615,15 +1672,15 @@ GET /comments/{video_id}?cursor = {last-comment-id}&amp;pageSize=10 &amp; sort=d
 <h4>2. scaling to millions of concurrent users.</h4>
 <p class="line bullet">- Scaling SSE</p>
 <p class="line bullet">- Use L7 load balancer and Redis</p>
-<pre class="diagram">Redis
-channel          subscribed servers
-comments:A          S1, S2
-comments:B          S1, S3
-channel selection
-channel = hash(videoId) % N</pre>
+<div class="note-lines "><div>Redis</div></div>
+<div class="note-table headed" style="--cols:2"><div class="note-row"><span class="col1">channel</span>          <span class="col2">subscribed servers</span></div>
+<div class="note-row"><span class="col1">comments:A</span>          <span class="col2">S1, S2</span></div>
+<div class="note-row"><span class="col1">comments:B</span>          <span class="col2">S1, S3</span></div></div>
+<div class="note-lines "><div>channel selection</div></div>
+<div class="note-lines "><div><code>channel = hash(videoId) % N</code></div></div>
 
 <p class="line space">L7 load balancer&#x27;s server selection</p>
-<pre class="diagram">  hash $arg_liveVideoId consistent</pre>
+<pre class="code">  hash $arg_liveVideoId consistent</pre>
 
 <h4>Handling mega streams</h4>
 <p class="line bullet">- Use a ring buffer to write JSON format of comments</p>
@@ -1658,7 +1715,7 @@ channel = hash(videoId) % N</pre>
 <span>User</span></div>
 
 <h3>API</h3>
-<pre class="diagram">GET /feed?page &amp; limit &amp; region → Article[]</pre>
+<pre class="code">GET /feed?page &amp; limit &amp; region → Article[]</pre>
 
 <h3>High level design</h3>
 
@@ -1683,7 +1740,7 @@ channel = hash(videoId) % N</pre>
 <h4>1. Improve pagination consistency and efficiency</h4>
 <p class="line bullet">- use composite cursor</p>
 <p class="line bullet">- Rely on SQL tuple comparison capabilities</p>
-<pre class="diagram">    WHERE (published_at, article_id) &lt; (cursor_timestamp, cursor_id)
+<pre class="code">    WHERE (published_at, article_id) &lt; (cursor_timestamp, cursor_id)
     ORDER BY published_at DESC, article_id DESC LIMIT 20</pre>
 <p class="line bullet">- create composite index on (published_at, article_id)</p>
 
@@ -1695,7 +1752,7 @@ channel = hash(videoId) % N</pre>
 <h4>Approach 2</h4>
 <p class="line bullet">- use monotonically increasing ID or time-ordered UUID</p>
 <p class="line bullet">- use id as cursor</p>
-<pre class="diagram">  WHERE article_id &lt; cursor_id ORDER BY article_id DESC LIMIT 20</pre>
+<pre class="code">  WHERE article_id &lt; cursor_id ORDER BY article_id DESC LIMIT 20</pre>
 <p class="line bullet">- Modern systems use ULIDs (Universally Unique Lexicographically Sortable Identifiers)</p>
 <h4>challenges</h4>
 <p class="line bullet">- planning the ID strategy upfront</p>
@@ -1760,7 +1817,7 @@ channel = hash(videoId) % N</pre>
 <p class="line bullet">- Price</p>
 
 <h3>API</h3>
-<pre class="diagram">GET /products/:id/price?period=30d &amp; granularity=daily
+<pre class="code">GET /products/:id/price?period=30d &amp; granularity=daily
 
 POST /subscriptions
 { product_id, price_threshold, notification_type }</pre>
@@ -1833,7 +1890,7 @@ POST /subscriptions
 <p class="line bullet">- Segment</p>
 <p class="line bullet">- User</p>
 <h3>API</h3>
-<pre class="diagram">POST /notifications → 200 {id, status}
+<pre class="code">POST /notifications → 200 {id, status}
 {user id, channel, priority, content, scheduledAt}
 POST /campaigns → 202 Accepted
 {segmentId, channel, priority, templateId, scheduledAt}
@@ -1873,7 +1930,7 @@ POST /users/:id/preferences
 
 <h4>① single server primitive</h4>
 <p class="line bullet">- one server handling all the steps</p>
-<pre class="diagram">  fulfillOrder(order)
+<pre class="code">  fulfillOrder(order)
     await chargePayment(order)
     await reserveInventory(order)
     await createShippingLabel(order)
@@ -2103,7 +2160,7 @@ POST /users/:id/preferences
 <span>Time Window</span></div>
 
 <h3>API</h3>
-<pre class="diagram">GET /views/top-k?window &amp; k → {videoId, views}</pre>
+<pre class="code">GET /views/top-k?window &amp; k → {videoId, views}</pre>
 
 <h3>High Level Design</h3>
 <h4>1. query top k videos</h4>
@@ -2111,17 +2168,17 @@ POST /users/:id/preferences
 <figure class="arch" data-fig="p64-27" data-source="ViewEvent → View Consumer → Views DB       index on Views&#10;  Kafka                         ↑&#10;  Client → API gateway → Top-K Service" aria-label="Enlarge diagram. ViewEvent → View Consumer → Views DB       index on Views&#10;  Kafka                         ↑&#10;  Client → API gateway → Top-K Service" tabindex="0" role="button" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" class="map" viewBox="0 0 720 145" aria-hidden="true"><g fill="none" class="link" data-from="v.r" data-to="p.l"><path d="M170,37 L219.4,37" stroke="white" stroke-width="5"/><path d="M170,37 L219.4,37" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M223.75,37 L215.25,40.99 L215.25,33.01Z"/></g><g fill="none" class="link" data-from="p.r" data-to="d.l"><path d="M381,37 L448.4,37" stroke="white" stroke-width="5"/><path d="M381,37 L448.4,37" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M452.75,37 L444.25,40.99 L444.25,33.01Z"/></g><g fill="none" class="link" data-from="c.r" data-to="a.l"><path d="M170,117 L219.4,117" stroke="white" stroke-width="5"/><path d="M170,117 L219.4,117" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M223.75,117 L215.25,121 L215.25,113Z"/></g><g fill="none" class="link" data-from="a.r" data-to="t.l"><path d="M381,117 L448.4,117" stroke="white" stroke-width="5"/><path d="M381,117 L448.4,117" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M452.75,117 L444.25,121 L444.25,113Z"/></g><g fill="none" class="link" data-from="t.t" data-to="d.b"><path d="M526,95 L526,70.6" stroke="white" stroke-width="5"/><path d="M526,95 L526,70.6" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M526,66.25 L530,74.75 L522,74.75Z"/></g><g class="node queue" data-key="v" data-x="20.0" data-y="10.0" data-w="150" data-h="54"><rect x="20.0" y="10.0" width="150" height="54" rx="4" fill="#fff5e5" stroke="#b48d54" stroke-width="1.45"/><path d="M26.0,11.0V63.0 M164.0,11.0V63.0" stroke="#b48d54" stroke-width="1.3"/><text x="95" y="33.24" fill="#664713" font-size="16" font-weight="500" text-anchor="middle">ViewEvent</text><text x="95" y="51.8" fill="#664713" font-size="16" font-weight="500" text-anchor="middle">Kafka</text></g><g class="node service" data-key="p" data-x="225.0" data-y="15.0" data-w="156" data-h="44"><rect x="225.0" y="15.0" width="156" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="303" y="42.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">View Consumer</text></g><g class="node db" data-key="d" data-x="454.0" data-y="9.0" data-w="144" data-h="56"><path fill="#e3f2f0" stroke="#43837d" stroke-width="1.45" d="M454.0,15.8 V58.2 A72.0,6.8 0 0 0 598.0,58.2 V15.8"/><ellipse cx="526" cy="15.8" rx="72.0" ry="6.8" fill="#e3f2f0" stroke="#43837d" stroke-width="1.45"/><text x="526" y="47.02" fill="#174e4a" font-size="16" font-weight="500" text-anchor="middle">Views DB</text></g><g class="node client" data-key="c" data-x="20.0" data-y="96.0" data-w="150" data-h="42"><rect x="20.0" y="96.0" width="150" height="42" rx="21.0" fill="#fff" stroke="#576571" stroke-width="1.45"/><text x="95" y="122.52" fill="#223341" font-size="16" font-weight="500" text-anchor="middle">Client</text></g><g class="node service" data-key="a" data-x="225.0" data-y="95.0" data-w="156" data-h="44"><rect x="225.0" y="95.0" width="156" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="303" y="122.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">API gateway</text></g><g class="node service" data-key="t" data-x="454.0" data-y="95.0" data-w="144" data-h="44"><rect x="454.0" y="95.0" width="144" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="526" y="122.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">Top-K Service</text></g><g class="edge-tag"><rect x="633.25" y="20.26" width="63.5" height="33.48" rx="3" fill="#fff"/><text x="665" y="33.71" fill="#395269" font-size="14" font-weight="500" text-anchor="middle">index on</text><text x="665" y="49.95" fill="#395269" font-size="14" font-weight="500" text-anchor="middle">Views</text></g></svg></figure>
 
 <h4>SQL Query</h4>
-<pre class="diagram">SELECT videoId, views
+<pre class="code">SELECT videoId, views
 FROM VideoViews
 ORDER BY views DESC LIMIT k</pre>
 
 <h4>2. query tumbling window of 1 hr/day/month</h4>
-<pre class="diagram">index on timestamp                          ☆ Doing it this way
-SELECT videoId, SUM(views) as views           takes long, so we
-FROM VideoViews                               need to improve it
-WHERE timestamp &gt;= windowStart AND timestamp &lt;= windowEnd
-GROUP BY videoId
-ORDER BY SUM(views) DESC LIMIT k</pre></section><section class="sheet">
+<div class="note-lines query"><span>index on timestamp</span>                          <span class="aside">☆ Doing it this way</span>
+<span><code>SELECT videoId, SUM(views) as views</code></span>           <span class="aside">takes long, so we</span>
+<span><code>FROM VideoViews</code></span>                               <span class="aside">need to improve it</span>
+<span class="wide"><code>WHERE timestamp &gt;= windowStart AND timestamp &lt;= windowEnd</code></span>
+<span class="wide"><code>GROUP BY videoId</code></span>
+<span class="wide"><code>ORDER BY SUM(views) DESC LIMIT k</code></span></div></section><section class="sheet">
 
 <h3>Deep dive</h3>
 <h4>1. Reduce number of queries to DB</h4>
@@ -2135,9 +2192,9 @@ ORDER BY SUM(views) DESC LIMIT k</pre></section><section class="sheet">
 <p class="line">70B views/day / 100k sec/day = 700k tps   ☆ this is way above 10k tps</p>
 
 <h4>Storage estimate</h4>
-<pre class="diagram">              upload 1 hr/sec
-videos/day = ─────────────────── = 10 videos/sec → 10 vid/sec · 100k sec/day = 1M videos/day
-              6 min content/video</pre>
+<div class="ratio"><span class="numerator">              upload 1 hr/sec</span>
+<span class="lhs">videos/day = </span><span class="bar">───────────────────</span><span class="rhs"> = 10 videos/sec → 10 vid/sec · 100k sec/day = 1M videos/day</span>
+<span class="denominator">              6 min content/video</span></div>
 
 <p class="line space">1M videos/day · 365 · 10 yrs = 3.6 B videos</p>
 
@@ -2174,8 +2231,8 @@ videos/day = ─────────────────── = 10 vide
 <p class="line bullet">- can tell if item is likely in a set, with tweakable probability</p>
 <p class="line bullet">- can tell if item is definitely not in a set</p>
 <p class="line bullet">- hash each item → get bitmask → overlapping OR bitwise operation</p>
-<pre class="diagram">  For example, item 1   item 2  and if bloom filter is 10, we know item2 isn&#x27;t included
-                 10       11</pre>
+<div class="note-table bloom" style="--cols:3"><div class="note-row">  <span class="col1">For example, item 1</span>   <span class="col2">item 2</span>  <span class="col3">and if bloom filter is 10, we know item2 isn&#x27;t included</span></div>
+<div class="note-row">                 <span class="col1">10</span>       <span class="col2">11</span></div></div>
 <p class="line bullet">- ☆ does not support removing elements</p>
 
 <h3>Count-Min Sketch</h3>
@@ -2227,7 +2284,7 @@ videos/day = ─────────────────── = 10 vide
 <span>Location</span></div>
 
 <h3>API</h3>
-<pre class="diagram">POST /fare → Fare
+<pre class="code">POST /fare → Fare
 {location, destination}
 POST /rides → Ride
 {fareId}
@@ -2245,16 +2302,16 @@ PATCH /rides/:rideId → Ride
 </article><article id="additional"><div class="divide">Additional notes</div><section class="sheet added start" data-topic="uber-continued"><div class="byline">Additional notes</div>
 <h2 id="uber-continued">Uber continued<a class="up" aria-label="Back to contents" href="#contents"></a></h2>
 <figure class="arch" data-fig="s22-0-1" data-source="Rider → Ride Service → Ride DB → Relay → Matching queue" aria-label="Enlarge diagram. Rider → Ride Service → Ride DB → Relay → Matching queue" tabindex="0" role="button" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" class="map" viewBox="0 0 720 70" aria-hidden="true"><g fill="none" class="link" data-from="0.r" data-to="1.l"><path d="M102,35 L129.65,35" stroke="white" stroke-width="5"/><path d="M102,35 L129.65,35" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M134,35 L125.5,38.99 L125.5,31Z"/></g><g fill="none" class="link" data-from="1.r" data-to="2.l"><path d="M265.25,35 L292.9,35" stroke="white" stroke-width="5"/><path d="M265.25,35 L292.9,35" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M297.25,35 L288.75,38.99 L288.75,31Z"/></g><g fill="none" class="link" data-from="2.r" data-to="3.l"><path d="M395.5,35 L423.15,35" stroke="white" stroke-width="5"/><path d="M395.5,35 L423.15,35" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M427.5,35 L419,38.99 L419,31Z"/></g><g fill="none" class="link" data-from="3.r" data-to="4.l"><path d="M522.75,35 L550.4,35" stroke="white" stroke-width="5"/><path d="M522.75,35 L550.4,35" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M554.75,35 L546.25,38.99 L546.25,31Z"/></g><g class="node client" data-key="0" data-x="8.0" data-y="13.0" data-w="94" data-h="44"><rect x="8.0" y="13.0" width="94" height="44" rx="22.0" fill="#fff" stroke="#576571" stroke-width="1.45"/><text x="55" y="40.52" fill="#223341" font-size="16" font-weight="500" text-anchor="middle">Rider</text></g><g class="node service" data-key="1" data-x="135.25" data-y="13.0" data-w="130" data-h="44"><rect x="135.25" y="13.0" width="130" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="200.25" y="40.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">Ride Service</text></g><g class="node db" data-key="2" data-x="298.5" data-y="7.0" data-w="97" data-h="56"><path fill="#e3f2f0" stroke="#43837d" stroke-width="1.45" d="M298.5,13.8 V56.2 A48.5,6.8 0 0 0 395.5,56.2 V13.8"/><ellipse cx="347.0" cy="13.8" rx="48.5" ry="6.8" fill="#e3f2f0" stroke="#43837d" stroke-width="1.45"/><text x="347" y="45.02" fill="#174e4a" font-size="16" font-weight="500" text-anchor="middle">Ride DB</text></g><g class="node service" data-key="3" data-x="428.75" data-y="13.0" data-w="94" data-h="44"><rect x="428.75" y="13.0" width="94" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="475.75" y="40.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">Relay</text></g><g class="node queue" data-key="4" data-x="556.0" data-y="13.0" data-w="156" data-h="44"><rect x="556.0" y="13.0" width="156" height="44" rx="4" fill="#fff5e5" stroke="#b48d54" stroke-width="1.45"/><path d="M562.0,14.0V56.0 M706.0,14.0V56.0" stroke="#b48d54" stroke-width="1.3"/><text x="634" y="40.52" fill="#664713" font-size="16" font-weight="500" text-anchor="middle">Matching queue</text></g></svg></figure>
-<p class="line space bullet">① POST /rides {fareId}. Check fare belongs to rider and hasn&#x27;t expired</p>
+<p class="line space bullet">① <code>POST /rides {fareId}</code>. Check fare belongs to rider and hasn&#x27;t expired</p>
 <p class="line bullet">② use saved price. Create Ride with fareId, status = REQUESTED, driverId = null</p>
 <p class="line bullet">③ in the same transaction, save a message to start matching (outbox)</p>
 <p class="line bullet">④ relay reads the outbox and sends rideId to the queue</p>
 <p class="line space bullet">- server crashes after saving ride? Relay still has the message</p>
-<p class="line bullet">- rider taps twice? UNIQUE(fareId) prevents a second ride. Return the first</p>
+<p class="line bullet">- rider taps twice? <code>UNIQUE(fareId)</code> prevents a second ride. Return the first</p>
 <h4>3. match rider with a nearby available driver</h4>
 <figure class="arch" data-fig="s22-0-14" data-source="Matching queue → Matcher → APNs / FCM → Driver&#10;Driver → Location Service → GEOADD → Redis&#10;Matcher ↔ GEOSEARCH ↔ Redis" aria-label="Enlarge diagram. Matching queue → Matcher → APNs / FCM → Driver&#10;Driver → Location Service → GEOADD → Redis&#10;Matcher ↔ GEOSEARCH ↔ Redis" tabindex="0" role="button" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" class="map" viewBox="0 0 720 162" aria-hidden="true"><g fill="none" class="link" data-from="q.r" data-to="m.l"><path d="M173,34 L219.4,34" stroke="white" stroke-width="5"/><path d="M173,34 L219.4,34" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M223.75,34 L215.25,37.99 L215.25,30Z"/></g><g fill="none" class="link" data-from="m.r" data-to="push.l"><path d="M357,34 L407.4,34" stroke="white" stroke-width="5"/><path d="M357,34 L407.4,34" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M411.75,34 L403.25,37.99 L403.25,30Z"/></g><g fill="none" class="link" data-from="push.r" data-to="d.l"><path d="M543,34 L572.4,34" stroke="white" stroke-width="5"/><path d="M543,34 L572.4,34" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M576.75,34 L568.25,37.99 L568.25,30Z"/></g><g fill="none" class="link" data-from="d.b" data-to="loc.t"><path d="M634,56 L634,102.4" stroke="white" stroke-width="5"/><path d="M634,56 L634,102.4" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M634,106.75 L630,98.25 L638,98.25Z"/></g><g fill="none" class="link" data-from="loc.l" data-to="geo.r"><path d="M553,130 L362.6,130" stroke="white" stroke-width="5"/><path d="M553,130 L362.6,130" stroke="#15776e" stroke-width="1.75"/><path fill="#15776e" d="M358.25,130 L366.75,126 L366.75,134Z"/></g><g fill="none" class="link" data-from="m.b" data-to="geo.t"><path d="M291,61.6 L291,102.4" stroke="white" stroke-width="5"/><path d="M291,61.6 L291,102.4" stroke="#405467" stroke-width="1.75"/><path fill="#405467" d="M291,106.75 L287,98.25 L295,98.25Z"/><path fill="#405467" d="M291,57.25 L295,65.75 L287,65.75Z"/></g><g class="node queue" data-key="q" data-x="9.0" data-y="12.0" data-w="164" data-h="44"><rect x="9.0" y="12.0" width="164" height="44" rx="4" fill="#fff5e5" stroke="#b48d54" stroke-width="1.45"/><path d="M15.0,13.0V55.0 M167.0,13.0V55.0" stroke="#b48d54" stroke-width="1.3"/><text x="91" y="39.52" fill="#664713" font-size="16" font-weight="500" text-anchor="middle">Matching queue</text></g><g class="node service" data-key="m" data-x="225.0" data-y="12.0" data-w="132" data-h="44"><rect x="225.0" y="12.0" width="132" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="291" y="39.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">Matcher</text></g><g class="node external" data-key="push" data-x="413.0" data-y="12.0" data-w="130" data-h="44"><rect x="413.0" y="12.0" width="130" height="44" rx="8" fill="#f7f7f6" stroke="#828883" stroke-width="1.45" stroke-dasharray="5 3.5"/><text x="478" y="39.52" fill="#343c40" font-size="16" font-weight="500" text-anchor="middle">APNs / FCM</text></g><g class="node client" data-key="d" data-x="578.0" data-y="12.0" data-w="112" data-h="44"><rect x="578.0" y="12.0" width="112" height="44" rx="22.0" fill="#fff" stroke="#576571" stroke-width="1.45"/><text x="634" y="39.52" fill="#223341" font-size="16" font-weight="500" text-anchor="middle">Driver</text></g><g class="node service" data-key="loc" data-x="553.0" data-y="108.0" data-w="162" data-h="44"><rect x="553.0" y="108.0" width="162" height="44" rx="8" fill="#edf3fa" stroke="#6c8aac" stroke-width="1.45"/><text x="634" y="135.52" fill="#183956" font-size="16" font-weight="500" text-anchor="middle">Location Service</text></g><g class="node cache" data-key="geo" data-x="225.0" data-y="108.0" data-w="132" data-h="44"><rect x="225.0" y="108.0" width="132" height="44" rx="8" fill="#e3f2f0" stroke="#43837d" stroke-width="1.45"/><path d="M234.0,147.0 H348.0" stroke="#43837d" stroke-width="1.3"/><text x="291" y="135.52" fill="#174e4a" font-size="16" font-weight="500" text-anchor="middle">Redis</text></g><g class="edge-tag"><rect x="421.25" y="101.38" width="67.5" height="17.24" rx="3" fill="#fff"/><text x="455" y="114.83" fill="#395269" font-size="14" font-weight="500" text-anchor="middle">GEOADD</text></g><g class="edge-tag"><rect x="179.5" y="73.38" width="95" height="17.24" rx="3" fill="#fff"/><text x="227" y="86.83" fill="#395269" font-size="14" font-weight="500" text-anchor="middle">GEOSEARCH</text></g></svg></figure>
-<p class="line space bullet">① driver sends lat, lng to POST /drivers/location. Get driverId from JWT</p>
-<p class="line bullet">② GEOADD drivers lng lat driverId → update position. Longitude comes first</p>
+<p class="line space bullet">① driver sends lat, lng to <code>POST /drivers/location</code>. Get driverId from JWT</p>
+<p class="line bullet">② <code>GEOADD drivers lng lat driverId</code> → update position. Longitude comes first</p>
 <p class="line bullet">③ GEOSEARCH around pickup. Skip busy drivers and old locations</p>
 <p class="line bullet">④ rank by pickup ETA. Hold driver for 10 sec. Save offer ID, expiry and send push</p>
 <p class="line space bullet">- driver 3 is closer but across the river. ETA 8 min</p>
@@ -2378,13 +2435,13 @@ updateCursor {position}</pre>
 <p class="line bullet">④ save edit, acknowledge sender and broadcast to other editors</p></section><section class="sheet added continuation" data-topic="google-docs"><div class="byline">Google Docs</div>
 <h3>Deep dives</h3>
 <h4>1. concurrent edits? (operational transformation)</h4>
-<pre class="api">revision 10     C A T
-index           0 1 2</pre>
+<div class="note-table revision" style="--cols:2"><div class="note-row"><span class="col1">revision 10</span>     <span class="col2"><span>C</span> <span>A</span> <span>T</span></span></div>
+<div class="note-row"><span class="col1">index</span>           <span class="col2"><span>0</span> <span>1</span> <span>2</span></span></div></div>
 <p class="line space bullet">- I delete T at index 2. You insert S at index 0</p>
 <p class="line bullet">- both edits start at revision 10</p>
 <p class="line space bullet">① your edit reaches server first</p>
-<pre class="api">revision 11     S C A T
-index           0 1 2 3</pre>
+<div class="note-table revision" style="--cols:2"><div class="note-row"><span class="col1">revision 11</span>     <span class="col2"><span>S</span> <span>C</span> <span>A</span> <span>T</span></span></div>
+<div class="note-row"><span class="col1">index</span>           <span class="col2"><span>0</span> <span>1</span> <span>2</span> <span>3</span></span></div></div>
 <p class="line bullet">② deleting at 2 now removes A</p>
 <p class="line bullet">③ shift my delete to 3 → SCA (revision 12)</p>
 <h4>2. why adjust edits in browser too?</h4>
@@ -2483,8 +2540,8 @@ Query {adId, start, end, interval} → click counts</pre>
 <p class="line bullet">- Flink keeps first click per impressionId</p>
 <p class="line bullet">- group by adId and minute of click</p>
 <p class="line bullet">- save totals by (adId, minute). Query requested time range</p>
-<pre class="api">adId    minute    clicks
-A       09:01     35</pre></section><section class="sheet added continuation" data-topic="ad-click-aggregator"><div class="byline">Ad Click Aggregator</div>
+<div class="note-table headed compact" style="--cols:3"><div class="note-row"><span class="col1">adId</span>    <span class="col2">minute</span>    <span class="col3">clicks</span></div>
+<div class="note-row"><span class="col1">A</span>       <span class="col2">09:01</span>     <span class="col3">35</span></div></div></section><section class="sheet added continuation" data-topic="ad-click-aggregator"><div class="byline">Ad Click Aggregator</div>
 <h3>Deep dives</h3>
 <h4>1. why write to Kafka first?</h4>
 <p class="line bullet">- cache then crash → retry skips Kafka. Lost click</p>
@@ -2492,10 +2549,10 @@ A       09:01     35</pre></section><section class="sheet added continuation" da
 <p class="line bullet">- same impressionId → Flink counts once</p>
 <h4>2. one viral ad?</h4>
 <p class="line bullet">- partition by adId → one overloaded worker</p>
-<p class="line bullet">- partition by hash(impressionId) to spread load</p>
+<p class="line bullet">- partition by <code>hash(impressionId)</code> to spread load</p>
 <p class="line bullet">- duplicates still go to same worker</p>
 <p class="line bullet">- add partial counts for same ad and minute</p>
-<pre class="api">A   09:01    20 + 15 = 35 clicks</pre>
+<div class="note-lines "><div>A   09:01    20 + 15 = 35 clicks</div></div>
 <h4>3. worker crashes?</h4>
 <p class="line bullet">- 7 days of Kafka retention</p>
 <p class="line bullet">- restore Flink state and offsets from last checkpoint</p>
@@ -2601,9 +2658,9 @@ GET /payment-intents/:id → status</pre>
 <h3>Deep dives</h3>
 <h4>1. why separate PaymentIntent and Transaction?</h4>
 <p class="line bullet">- 1 purchase, 2 attempts</p>
-<pre class="api">intentId   transactionId   card   status
-P1         T1              A      DECLINED
-P1         T2              B      CAPTURED</pre>
+<div class="note-table headed payment" style="--cols:4"><div class="note-row"><span class="col1">intentId</span>   <span class="col2">transactionId</span>   <span class="col3">card</span>   <span class="col4">status</span></div>
+<div class="note-row"><span class="col1">P1</span>         <span class="col2">T1</span>              <span class="col3">A</span>      <span class="col4">DECLINED</span></div>
+<div class="note-row"><span class="col1">P1</span>         <span class="col2">T2</span>              <span class="col3">B</span>      <span class="col4">CAPTURED</span></div></div>
 <h4>2. customer taps pay twice?</h4>
 <p class="line bullet">- use same idempotency key for retries of one attempt</p>
 <p class="line bullet">- unique constraint on (merchantId, idempotencyKey)</p>
@@ -2632,7 +2689,7 @@ P1         T2              B      CAPTURED</pre>
 <p class="line bullet">- alert within 1 min of rule being met</p>
 <h3>Core Entities</h3>
 <div class="names"><span>Metric</span> <span>Sample</span> <span>Time series</span> <span>Alert rule</span></div>
-<pre class="api">cpu_usage{host=&quot;h7&quot;, cluster=&quot;east&quot;}   12:00:00   94%</pre>
+<div class="note-table metric" style="--cols:3"><div class="note-row"><span class="col1"><code>cpu_usage{host=&quot;h7&quot;, cluster=&quot;east&quot;}</code></span>   <span class="col2">12:00:00</span>   <span class="col3">94%</span></div></div>
 <p class="line bullet">- name + labels identify series. Each sample = timestamp + value</p>
 <h3>API</h3>
 <pre class="api">POST /metrics/ingest {metrics[]}
@@ -2680,8 +2737,8 @@ POST /alerts/rules {query, threshold, duration, notify}</pre>
 <p class="line bullet">- moves &lt; 200ms. Leaderboard can lag</p>
 <h3>Core Entities</h3>
 <div class="names"><span>Player</span> <span>MatchRequest</span> <span>Game</span> <span>Move</span></div>
-<pre class="api">Game    gameId, white, black, board, turn, moveNumber, clocks
-Move    (gameId, moveNumber), playerId, move</pre>
+<div class="note-table entities" style="--cols:2"><div class="note-row"><span class="col1">Game</span>    <span class="col2">gameId, white, black, board, turn, moveNumber, clocks</span></div>
+<div class="note-row"><span class="col1">Move</span>    <span class="col2">(gameId, moveNumber), playerId, move</span></div></div>
 <h3>API</h3>
 <pre class="api">POST /matchmaking → requestId
 GET /matchmaking/:requestId → status, gameId
@@ -2752,8 +2809,8 @@ GET /chats/:chatId/messages?cursor=... → messages</pre>
 <p class="line bullet">- user asks for a draft → assistant writes 3 paragraphs</p>
 <p class="line bullet">- send draft + “make it shorter” together to the GPU worker</p>
 <h4>Example with an 8k token context window</h4>
-<pre class="api">8,000 - 2,000 for reply - 500 for instructions and prompt
-= 5,500 tokens left for chat history</pre>
+<div class="note-lines "><div>8,000 - 2,000 for reply - 500 for instructions and prompt</div>
+<div>= 5,500 tokens left for chat history</div></div>
 <p class="line bullet">- recent turns take 4,500 → 1,000 left for summary of older turns</p>
 <p class="line bullet">- send summary first, then recent turns, then new prompt</p>
 <p class="line bullet">- summary may lose details. Keep original messages in DB</p>
