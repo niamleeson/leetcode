@@ -39,6 +39,7 @@ Open http://localhost:5173
 | `/problems` | All problems (searchable and filterable) |
 | `/search` | Legacy link redirects to All Problems |
 | `/system-design` | 50 Hello Interview articles, grouped and searchable |
+| `/system-design/notebook` | Single-page notebook with linked contents, zoomable diagrams and PDF. Link directly with `?lesson=uber-continued`. |
 | `/system-design/:slug` | Full article by default. Use `?view=condensed` for notes with diagrams. |
 | `/system-design?view=practice` | Existing 30-problem system design reference |
 | `/hackerrank-react` | React interview questions and references |

@@ -1,0 +1,35 @@
+/* Only the embedded copy gets app chrome. The downloadable PDF and print view use paper colors. */
+@media screen {
+  header { padding-top: clamp(24px, 4vw, 44px); }
+  .mast button { display: none; }
+  [tabindex="-1"]:focus { outline: none; }
+  nav a:hover, nav a:focus-visible { color: #1d4ed8; }
+  .dark {
+    color-scheme: dark;
+    --paper: #030712;
+    --ink: #e5e7eb;
+    --muted: #a4adbc;
+    --line: #303848;
+  }
+  .dark nav a:hover, .dark nav a:focus-visible, .dark .up:hover { color: #93c5fd; }
+  .dark .up, .dark .schema { color: #a4adbc; }
+  .dark .schema strong { color: var(--ink); }
+  .dark .schema > div { border-color: var(--line); }
+  .dark .arch[role=button]::after { filter: brightness(2.6); }
+  .dark .arch .map { border-radius: 5px; background: #111827; }
+  .dark .arch .node text { fill: #f1f5f9; }
+  .dark .arch .node :where(rect, ellipse, path[fill]) { fill: #192f49; stroke: #7798bd; }
+  .dark .arch :is(.db, .cache) :is(rect, ellipse, path[fill]) { fill: #0d3836; stroke: #49aaa1; }
+  .dark .arch :is(.event, .queue) rect { fill: #402f14; stroke: #c7974d; }
+  .dark .arch :is(.client, .external, .note) rect { fill: #202938; stroke: #94a3b8; }
+  .dark .arch .edge-tag rect { fill: #111827; }
+  .dark .arch .edge-tag text { fill: #cbd5e1; }
+  .dark .arch .link path[stroke="white"] { stroke: #111827; }
+  .dark .arch .link path[stroke="#405467"] { stroke: #9dacc0; }
+  .dark .arch .link path[fill="#405467"] { fill: #9dacc0; }
+  .dark .arch .link path[stroke="#15776e"] { stroke: #5ecbbd; }
+  .dark .arch .link path[fill="#15776e"] { fill: #5ecbbd; }
+  .dark .arch .link path[stroke="#976324"] { stroke: #e4b768; }
+  .dark .arch .link path[fill="#976324"] { fill: #e4b768; }
+  #viewer { color-scheme: light; }
+}
